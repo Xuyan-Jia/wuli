@@ -4,10 +4,39 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>薄膜干涉 · 悟理</title>
+    <link rel="stylesheet" href="./opening.css">
 </head>
 <body>
 <a class="back-home" href="../../../index.html">← 返回悟理</a>
 <div class="reveal"><div class="slides">
+    <!-- WULI L4 OPENING BEGIN: new pages 1–3; original slides follow unchanged. -->
+    <section id="l4-opening-01" class="wuli-opening wo-cover" data-background-color="#100e17">
+      <img class="wo-hero" src="./assets/opening-soap.webp" alt="肥皂膜中流动的金色、紫色与蓝色干涉纹理，真实摄影">
+      <div class="wo-cover-shade"></div>
+      <div class="wo-mast"><span>悟理　/　大学物理</span><span>波动光学　·　WAVE OPTICS</span></div>
+      <div class="wo-cover-title"><p class="wo-kicker">THIN-FILM INTERFERENCE</p><h1>薄膜干涉</h1><p class="wo-cover-sub">从自然的色彩<br>到光的精密测量</p></div>
+      <div class="wo-cover-credit">真实肥皂膜摄影 · <a href="https://commons.wikimedia.org/wiki/File:Soap_Film_3.jpg" target="_blank" rel="noopener">Smouss / Soap Film 3</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · 缩放及裁切</div>
+      <aside class="notes">先不解释颜色。请学生观察：为什么同一种透明液膜会产生如此丰富的色彩？照片为真实摄影，不是数值图。</aside>
+    </section>
+    <section id="l4-opening-02" class="wuli-opening wo-spectrum" data-background-color="#f6f3eb">
+      <div class="wo-mast"><span>悟理　/　观察</span><span>01　·　FROM COLOR TO SPECTRUM</span></div>
+      <h2>同一种透明薄膜，何以生出不同颜色？</h2>
+      <div class="wo-photo-detail"><img src="./assets/opening-soap.webp" alt="真实肥皂膜干涉纹理的局部放大"><div class="wo-detail-credit">肥皂膜局部 · Smouss / CC BY 4.0 · 裁切</div></div>
+      <div class="wo-spectral"><p class="wo-overline">物理模型　/　白光垂直入射</p><h3>厚度改变，反射光谱随之改变。</h3><svg id="wo-spectrum-plot" viewBox="0 0 700 382" role="img" aria-label="空气、肥皂液膜、空气结构的反射率随波长的变化，比较100和200纳米膜厚"></svg><p class="wo-caption">空气–液膜–空气，n = 1.33；无吸收、忽略色散。<br>光谱由薄膜多光束反射模型计算，非照片反演。</p></div>
+      <p class="wo-bottom-thought">颜色不是膜厚的直接读数，而是光波叠加留下的线索。</p>
+      <aside class="notes">两个厚度只是模型示例，不对应照片中的特定位置。反射光谱还取决于入射光谱、角度和折射率。反射率采用对称无吸收薄膜的精确正入射表达式。课堂上先展示照片，再讨论曲线，不要求此时推导公式。</aside>
+    </section>
+    <section id="l4-opening-03" class="wuli-opening wo-metrology" data-background-color="#101b21">
+      <div class="wo-mast"><span>悟理　/　测量</span><span>02　·　FROM PHASE TO LENGTH</span></div>
+      <h2>让肉眼不可见的厚度，成为可测量的条纹。</h2>
+      <div class="wo-ring-field"><canvas id="wo-ring-canvas" width="760" height="670" aria-label="钠黄光反射牛顿环的归一化光强计算，中心暗、外圈逐渐密集"></canvas><svg class="wo-ring-annotation" viewBox="0 0 760 670" aria-hidden="true"><g fill="none" stroke="#e2d6a9" stroke-width="1.4"><path d="M380 335H600" stroke-dasharray="5 6"/><path d="M553.4 329v12M580.2 329v12M553.4 335v-55h94"/><path d="M580.2 335v49h67"/></g><g fill="#e2d6a9" font-size="25" stroke="#101b21" stroke-width="6" paint-order="stroke"><text x="650" y="284">暗环 3</text><text x="650" y="389">暗环 4</text></g></svg><div class="wo-ring-caption">牛顿环 · 589.3 nm 单色光 · 归一化光强模拟</div></div>
+      <div class="wo-metrology-copy"><p class="wo-overline">一个可测量的物理量</p><svg class="wo-gap" viewBox="0 0 610 225" role="img" aria-label="球面透镜和平板之间的空气间隙，两相邻暗环位置对应的膜厚差"><defs><linearGradient id="wo-glass" x2="0" y2="1"><stop stop-color="#6d939f" stop-opacity=".35"/><stop offset="1" stop-color="#304d59" stop-opacity=".12"/></linearGradient></defs><path d="M22 22H588V110Q305 210 22 110Z" fill="url(#wo-glass)" stroke="#81a2ad" stroke-width="1.5"/><path d="M22 160H588V200H22Z" fill="#617e87" fill-opacity=".23" stroke="#81a2ad" stroke-width="1.5"/><path d="M22 110Q305 210 588 110" fill="none" stroke="#d0dedb" stroke-width="2"/><g stroke="#e8cb88" stroke-width="2" fill="none"><path d="M475 142V160M469 142H481M469 160H481"/><path d="M501 136V160M495 136H507M495 160H507"/><path d="M475 128L434 99H405M501 122L542 99H568" stroke-dasharray="4 5"/></g><g fill="#d6ded9" font-size="20"><text x="37" y="49">球面透镜</text><text x="37" y="190">平板玻璃</text><text x="55" y="147">空气膜</text><text x="378" y="105">d₃</text><text x="573" y="105">d₄</text></g><text x="447" y="74" fill="#e8cb88" font-size="19">相邻暗环</text></svg>
+        <p class="wo-formula-label">相邻暗环的空气膜厚度差</p><div class="wo-number">294.65 <span>nm</span></div><p class="wo-formula">\[\Delta d=\frac{\lambda_0}{2}\]</p><p class="wo-caption">理想空气膜，近垂直入射，反射光具有相对 π 相位变化。<br>示意截面纵向夸张，非比例图。</p></div>
+      <p class="wo-bottom-thought">不直接测微小的距离，而是读出光的相位变化。</p>
+      <aside class="notes">取曲率半径 R = 1 m，空气膜，波长 589.3 nm，近轴近似 d≈r²/(2R)。等振幅双光束归一化光强 I=sin²(πr²/(Rλ₀))，第 m 个暗环满足 r_m²=mRλ₀。两相邻暗环的膜厚差为 λ₀/2=294.65 nm；这不是仪器测量精度。截面仅示意，不按比例绘制。</aside>
+    </section>
+    <!-- WULI L4 OPENING END -->
+
     <!-- P01. Artwork is an illustrative spectral thin-film calculation. -->
     <section class="cover" data-background-color="#0a1c2b">
         <img class="cover-image" src="./assets/film-cover.webp" alt="" aria-hidden="true">
@@ -2050,6 +2079,7 @@
 <!-- WULI P35-P36 END -->
 
 </div></div>
+<script type="module" src="./opening.js"></script>
 <script type="module" src="./lesson.js"></script>
 </body>
 </html>

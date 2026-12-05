@@ -1,0 +1,37 @@
+/* Wuli / independent opening art direction; scope all changes to the new three slides. */
+.reveal .slides>section.wuli-opening{position:absolute;box-sizing:border-box;width:1600px;height:900px;overflow:hidden;text-align:left;line-height:1.4;background:#f6f3eb;color:#152d32;--wo-serif:'Noto Serif CJK SC','Songti SC','STSong',serif;--wo-sans:'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-family:var(--wo-sans)}
+.wuli-opening .wo-mast{position:absolute;top:52px;left:78px;right:78px;display:flex;justify-content:space-between;border-bottom:1px solid currentColor;padding-bottom:17px;font-size:20px;letter-spacing:2px;font-weight:400;z-index:3}
+.wuli-opening h2{position:absolute;left:78px;top:115px;right:78px;font:700 53px/1.35 var(--wo-serif);letter-spacing:1px;margin:0}
+.wuli-opening .wo-overline{font-size:21px;letter-spacing:2px;color:#8a5b38;margin:0 0 15px}
+.reveal .slides>section.wo-cover{background:#100e17;color:#fff3df}
+.wo-cover .wo-hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.wo-cover .wo-cover-shade{position:absolute;inset:0;background:linear-gradient(90deg,#110f1aee 0%,#110f1abb 26%,#110f1a40 52%,transparent 76%),linear-gradient(0deg,#100d17ad,transparent 24%)}
+.wo-cover .wo-cover-title{position:absolute;left:84px;top:252px;z-index:2}
+.wo-cover .wo-kicker{font-size:22px;letter-spacing:6px;color:#e9c58f;margin-bottom:24px}
+.reveal .wo-cover h1{font:700 126px/1.15 var(--wo-serif);letter-spacing:7px;margin:0 0 34px}
+.wo-cover .wo-cover-sub{font-size:38px;line-height:1.65;font-weight:400;border-left:3px solid #e9c58f;padding-left:26px}
+.wo-cover .wo-cover-credit{position:absolute;left:78px;bottom:50px;font-size:19px;color:#eee2d3}
+.wo-cover .wo-cover-credit a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.wo-spectrum .wo-photo-detail{position:absolute;left:78px;top:229px;width:714px;height:498px;overflow:hidden;background:#16141d}
+.wo-photo-detail img{width:100%;height:100%;object-fit:cover;object-position:80% 33%;transform:scale(1.46);transform-origin:76% 34%}
+.wo-photo-detail .wo-detail-credit{position:absolute;bottom:0;left:0;right:0;padding:15px 18px;background:linear-gradient(transparent,#17131ce8);color:#fff;font-size:20px}
+.wo-spectrum .wo-spectral{position:absolute;left:830px;top:224px;width:692px}
+.wo-spectral h3{font-size:31px;line-height:1.45;font-weight:600;margin:0 0 12px}
+.wo-spectral svg{display:block;width:100%;height:357px}
+.wuli-opening .wo-caption{font-size:21px;line-height:1.55;color:#546c70;margin:8px 0 0}
+.wuli-opening .wo-bottom-thought{position:absolute;left:78px;right:78px;bottom:49px;border-top:1px solid #b6b9ac;padding-top:23px;font:600 33px/1.4 var(--wo-serif);letter-spacing:.5px}
+.reveal .slides>section.wo-metrology{background:#101b21;color:#f1ede1}
+.wo-metrology h2{font-size:51px}
+.wo-metrology .wo-ring-field{position:absolute;left:54px;top:205px;width:760px;height:557px}
+.wo-ring-field canvas,.wo-ring-field .wo-ring-annotation{position:absolute;left:0;top:0;width:760px;height:536px;object-fit:contain}
+.wo-ring-field .wo-ring-caption{position:absolute;left:22px;bottom:0;font-size:21px;color:#bacac9}
+.wo-metrology .wo-metrology-copy{position:absolute;left:864px;top:210px;width:658px}
+.wo-metrology .wo-overline{color:#d1b97e;margin:0 0 10px}
+.wo-metrology .wo-gap{display:block;width:100%;height:200px;margin-bottom:10px}
+.wo-metrology .wo-formula-label{font-size:27px;color:#e0e7df}
+.wo-metrology .wo-number{font:400 82px/1.1 Georgia,serif;letter-spacing:-2px;color:#f0d38b;margin:10px 0 8px;font-variant-numeric:lining-nums tabular-nums}
+.wo-number span{font-size:39px;letter-spacing:0}
+.wo-metrology .wo-formula{font-size:31px;text-align:left;margin:6px 0 8px}
+.wo-metrology .wo-formula .katex-display>.katex{text-align:left}
+.wo-metrology .wo-caption{color:#b4c5c5}
+.wo-metrology .wo-bottom-thought{border-color:#50646a;color:#eee7d1}
