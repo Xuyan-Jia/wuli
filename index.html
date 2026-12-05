@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>悟理 · 大学物理教学平台</title>
+    <link rel="stylesheet" href="./shared/themes/home.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="brand" href="./index.html">
+        <span class="brand-symbol">Φ</span>
+        <span>悟理</span>
+    </a>
+    <nav>
+        <a href="#home">首页</a>
+        <a href="#modules">教学中心</a>
+        <a href="#courses">课程</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <canvas id="universe" aria-hidden="true"></canvas>
+        <div class="hero-content">
+            <p class="eyebrow">UNIVERSITY PHYSICS</p>
+            <h1>理解自然<br>探索规律</h1>
+            <p class="hero-description">
+                让抽象的物理规律变得可见、可感、可探索。
+            </p>
+            <a class="primary-button" href="#courses">
+                开始探索 <span>→</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="section" id="modules">
+        <p class="eyebrow">DISCOVER & LEARN</p>
+        <h2>教学与探索</h2>
+
+        <div class="module-grid">
+
+            <a class="module" href="#courses">
+                <span class="module-icon">▤</span>
+                <h3>课程中心</h3>
+                <p>交互式数字教材与课堂课件</p>
+                <span class="status available">进入课程 →</span>
+            </a>
+
+            <article class="module">
+                <span class="module-icon">⚗</span>
+                <h3>虚拟实验</h3>
+                <p>通过观察与操作探索物理规律</p>
+                <span class="status">建设中</span>
+            </article>
+
+            <article class="module">
+                <span class="module-icon">◇</span>
+                <h3>物理游戏</h3>
+                <p>在挑战与实践中理解科学</p>
+                <span class="status">建设中</span>
+            </article>
+
+            
+
+            
+
+            
+
+        </div>
+    </section>
+
+    <section class="section" id="courses">
+        <p class="eyebrow">FEATURED LESSON</p>
+        <h2>当前课程</h2>
+
+        <a class="course-card"
+           href="./courses/optics/thin-film/index.html">
+            <div class="course-art">
+                <canvas id="newton-rings"
+                        aria-label="牛顿环干涉光强示意"></canvas>
+            </div>
+            <div class="course-content">
+                <p class="eyebrow">OPTICS · 波动光学</p>
+                <h3>薄膜干涉</h3>
+                <p>从光的相位到纳米尺度的精密测量</p>
+                <div class="tags">
+                    <span>等倾干涉</span>
+                    <span>劈尖干涉</span>
+                    <span>牛顿环</span>
+                </div>
+                <span class="course-link">进入课程 →</span>
+            </div>
+        </a>
+    </section>
+</main>
+
+<footer>
+    <p>观察 · 思考 · 推导 · 实验 · 应用</p>
+    <p class="footer-small">
+        UNIVERSITY PHYSICS · V0.1
+    </p>
+</footer>
+
+<script type="module" src="./shared/components/home.js"></script>
+</body>
+</html>

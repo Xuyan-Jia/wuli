@@ -1,0 +1,155 @@
+/* WULI / 光韵 V3 — 1600 × 900 fixed logical stage.
+   Common typographic and laboratory vocabulary; layouts remain lesson-specific. */
+:root {
+    --paper:#f9f7f0;
+    --ink:#192f3c;
+    --muted:#486273;
+    --blue:#286b82;
+    --violet:#745698;
+    --gold:#9a651d;
+    --gold-light:#e3bf81;
+    --line:#cbd6d7;
+    --lab:#eaf0ef;
+    --deep:#0a1c2b;
+    --r-background-color:var(--paper);
+    --r-main-font:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif;
+    --r-main-color:var(--ink);
+    --r-main-font-size:32px;
+    --r-link-color:var(--blue);
+}
+html,body { margin:0; width:100%; height:100%; background:var(--paper); }
+body.dark-slide { background:var(--deep); }
+.reveal { font-family:var(--r-main-font); font-size:32px; line-height:1.4; color:var(--ink); }
+.reveal .slides { text-align:left; }
+.reveal .slides > section { box-sizing:border-box; height:900px; padding:0; }
+.reveal h1,.reveal h2,.reveal h3,.reveal p { margin:0; color:inherit; text-transform:none; }
+.reveal h1,.reveal h2,.reveal h3 { line-height:1.25; font-weight:600; }
+.reveal h2 { font-size:53px; letter-spacing:.1px; }
+.reveal .katex-display { margin:0; }
+.reveal .katex { font-size:1.14em; }
+/* Explicit safety boundary. No nested scroll panels and no auto-scaling individual slides. */
+.lesson-frame {
+    box-sizing:border-box; position:absolute; inset:56px 86px 52px;
+    display:grid; grid-template-rows:126px minmax(0,1fr) 124px; gap:20px;
+}
+.slide-heading { display:grid; align-content:start; gap:13px; border-bottom:1px solid var(--line); padding-bottom:14px; }
+.chapter-line { display:flex; justify-content:space-between; align-items:center; font-size:22px; color:var(--muted); letter-spacing:2px; }
+.chapter-line .chapter-name { display:flex; align-items:center; gap:15px; }
+.chapter-line .chapter-name::before { content:''; width:36px; height:3px; background:var(--gold); }
+.chapter-line .serial { font-size:20px; font-variant-numeric:tabular-nums; letter-spacing:1px; }
+/* Cover: the entire picture has a single continuous composition. */
+.reveal .cover { color:#f9f7f0; background:var(--deep); }
+.cover-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.cover-inner { position:absolute; left:86px; top:72px; bottom:70px; width:780px; display:grid; grid-template-rows:auto 1fr auto; align-items:start; }
+.cover-brand { color:#d1e2e8; font-size:25px; letter-spacing:3px; }
+.cover-main { align-self:center; }
+.cover-kicker { font-size:24px; color:#e3bf81!important; letter-spacing:4px; margin-bottom:23px!important; }
+.reveal .cover h1 { font-size:105px; font-weight:600; letter-spacing:9px; line-height:1.15; }
+.reveal .english-title { color:#b9d3dc; font-size:23px; letter-spacing:3px; margin-top:22px; }
+.gold-line { width:92px; height:3px; background:var(--gold-light); margin:32px 0 27px; }
+.reveal .subtitle { font-size:36px; font-weight:400; color:#e6eef0; line-height:1.55; }
+.cover-note { color:#b6cbd2!important; font-size:21px; letter-spacing:2px; }
+.cover-caption { position:absolute; right:86px; bottom:54px; color:#adbec7!important; font-size:18px; }
+/* Theory: one observation, two logical steps, one highlighted definition. */
+.theory-grid { display:grid; grid-template-columns:790px minmax(0,1fr); gap:40px; align-items:center; min-height:0; }
+.observation { min-width:0; display:grid; align-content:center; gap:13px; }
+.observation .lead { font-size:30px; color:var(--ink); font-weight:500; }
+.diagram { width:100%; display:block; }
+.derivation { border-left:1px solid var(--line); padding-left:38px; display:grid; gap:24px; align-content:center; min-width:0; }
+.step { display:grid; gap:13px; }
+.step-label { color:var(--muted)!important; font-size:27px; display:flex; align-items:center; gap:14px; }
+.step-label b { font-size:23px; color:var(--gold); font-weight:600; font-variant-numeric:tabular-nums; }
+.step .equation { font-size:40px; text-align:left; }
+.step .equation .katex-display > .katex { text-align:left; }
+.step .note { color:var(--muted)!important; font-size:25px; }
+.definition { border-top:2px solid var(--blue); background:#e9efec; padding:15px 25px; display:grid; grid-template-columns:505px minmax(0,1fr); align-items:center; gap:30px; }
+.definition .equation { font-size:34px; }
+.definition .concept { border-left:1px solid #b9cacc; padding-left:28px; font-size:29px; line-height:1.45; }
+.definition .concept strong { display:block; font-size:24px; color:var(--blue); margin-bottom:5px; }
+/* Experiment: plot and control panel on the left, equations and feedback on the right. */
+.lab-frame { grid-template-rows:126px minmax(0,1fr) 66px; }
+.lab-grid { min-height:0; display:grid; grid-template-columns:795px minmax(0,1fr); gap:38px; align-items:stretch; grid-template-rows:minmax(0,1fr); }
+.experiment { min-width:0; display:grid; grid-template-rows:32px 294px auto auto; gap:10px; align-content:start; background:var(--lab); border:1px solid #b8cbcc; border-radius:12px; padding:16px 21px; min-height:0; box-sizing:border-box; }
+.lab-heading { display:flex; justify-content:space-between; align-items:center; }
+.lab-heading strong { font-size:25px; color:var(--ink); }
+.lab-heading span { font-size:21px; color:var(--muted); }
+.experiment svg { display:block; width:100%; height:294px; }
+.controls-grid { display:grid; gap:8px; }
+.control { display:grid; grid-template-columns:150px minmax(0,1fr) 95px; gap:12px; align-items:center; font-size:26px; min-height:35px; }
+.control label { font-weight:500; }
+.control output { text-align:right; font-variant-numeric:tabular-nums; color:var(--ink); font-weight:500; }
+/* Safari and Chromium use the same instrument-style slider, not the OS default. */
+.control input[type=range] { appearance:none; -webkit-appearance:none; width:100%; height:24px; margin:0; background:transparent; cursor:pointer; }
+.control input[type=range]::-webkit-slider-runnable-track { height:7px; background:linear-gradient(to right,var(--blue) 0 var(--fill,0%),#b9cacc var(--fill,0%) 100%); border-radius:10px; }
+.control input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:23px; height:23px; margin-top:-8px; border:3px solid var(--blue); border-radius:50%; background:#fffdf7; box-shadow:0 1px 3px #193a4b33; }
+.control input[type=range]::-moz-range-track { height:7px; background:#b9cacc; border-radius:10px; }
+.control input[type=range]::-moz-range-progress { height:7px; background:var(--blue); border-radius:10px; }
+.control input[type=range]::-moz-range-thumb { width:17px; height:17px; border:3px solid var(--blue); border-radius:50%; background:#fffdf7; }
+.presets { display:flex; align-items:center; gap:12px; }
+.presets button { min-height:42px; font:inherit; font-size:24px; color:var(--blue); background:#f9f7f0; border:1px solid #92b3ba; border-radius:6px; padding:5px 17px; cursor:pointer; }
+.presets button:hover { background:#dce8e7; }
+.presets button.is-selected { background:var(--blue); color:white; border-color:var(--blue); }
+.presets button:last-child { margin-left:auto; border-color:transparent; background:transparent; }
+.lab-theory { display:grid; align-content:start; gap:9px; min-width:0; min-height:0; padding:2px 0 0 1px; }
+.lab-theory h3 { font-size:28px; color:var(--ink); }
+.lab-theory .equation { font-size:34px; padding:0; }
+.lab-theory .conditions { font-size:25px; color:var(--muted); line-height:1.4; }
+.readout-box { border-top:2px solid var(--blue); background:#e9efec; padding:12px 20px 12px; }
+.readout { display:grid; grid-template-columns:1fr 1fr; gap:18px; font-size:23px; color:var(--muted); }
+.readout strong { display:block; color:var(--ink); font-size:36px; line-height:1.25; font-weight:600; font-variant-numeric:tabular-nums; margin-top:4px; }
+.readout > div + div { border-left:1px solid #bacccd; padding-left:18px; }
+.meter { margin-top:10px; height:8px; border-radius:8px; background:#c8d8d7; overflow:hidden; }
+.meter span { height:100%; display:block; background:#9b6a28; }
+.meter-scale { display:flex; justify-content:space-between; margin-top:5px; color:var(--muted); font-size:19px; font-variant-numeric:tabular-nums; }
+.question { display:flex; align-items:center; gap:18px; border-top:1px solid var(--line); font-size:29px; color:var(--ink); }
+.question b { color:var(--gold); font-size:23px; font-weight:600; white-space:nowrap; }
+/* Browser-level controls outside the logical slide. In fullscreen they fade out. */
+.back-home,.presentation-toolbar { position:fixed; z-index:1000; font:14px system-ui,sans-serif; }
+.back-home { top:10px; left:15px; color:var(--muted); text-decoration:none; padding:6px 10px; border-radius:5px; background:var(--paper); border:1px solid var(--line); }
+body.dark-slide .back-home { background:#132a38; color:#d1e2e8; border-color:#3d5665; }
+.presentation-toolbar { bottom:8px; right:14px; display:flex; align-items:center; gap:7px; color:var(--muted); background:var(--paper); padding:3px 6px; border:1px solid var(--line); border-radius:8px; }
+.presentation-toolbar button { cursor:pointer; font:inherit; background:none; border:0; color:inherit; border-radius:4px; min-width:28px; height:29px; }
+.presentation-toolbar button[data-action=prev],.presentation-toolbar button[data-action=next] { font-size:24px; line-height:1; }
+.presentation-toolbar button:disabled { opacity:.25; cursor:default; }
+.presentation-toolbar button:not(:disabled):hover { background:#dfe9e8; }
+.page-counter { min-width:43px; text-align:center; font-variant-numeric:tabular-nums; }
+.toolbar-divider { height:19px; width:1px; background:var(--line); }
+body.dark-slide .presentation-toolbar { color:#d1e2e8; background:#132a38; border-color:#3d5665; }
+body.dark-slide .presentation-toolbar button:not(:disabled):hover { background:#294453; }
+:fullscreen .back-home { display:none; }
+:fullscreen .presentation-toolbar { opacity:0; transition:opacity .18s; }
+:fullscreen .presentation-toolbar:hover,:fullscreen .presentation-toolbar:focus-within { opacity:1; }
+button:focus-visible,input:focus-visible,a:focus-visible { outline:3px solid #bd8c42; outline-offset:3px; }
+@media(prefers-reduced-motion:reduce) { .reveal .slides section,.presentation-toolbar { transition:none!important; } }
+
+
+/* WULI: strict 16:9 presentation */
+
+html,
+body,
+body.dark-slide,
+body:fullscreen,
+html:fullscreen {
+    background: #000 !important;
+    overflow: hidden;
+}
+
+.reveal {
+    position: absolute !important;
+
+    width: min(100vw, 177.77777778vh) !important;
+    height: min(100vh, 56.25vw) !important;
+
+    left: 50% !important;
+    top: 50% !important;
+
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+
+    background: var(--paper);
+}
+
+body.dark-slide .reveal {
+    background: var(--deep);
+}
+

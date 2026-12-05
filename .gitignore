@@ -1,0 +1,21 @@
+# 第三方依赖
+node_modules/
+
+# 网站构建产物
+dist/
+
+# macOS 系统文件
+.DS_Store
+
+# 环境变量及敏感信息
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*apiKey*.csv
+
+# 缓存及日志
+.cache/
+*.log
+__pycache__/
