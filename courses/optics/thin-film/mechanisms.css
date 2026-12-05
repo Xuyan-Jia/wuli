@@ -1,0 +1,46 @@
+/* Wuli / optical mechanisms: the same editorial vocabulary, distinct compositions. */
+.reveal .slides>section.wm-page{width:1600px;height:900px;box-sizing:border-box;overflow:hidden;text-align:left;--wm-serif:'Noto Serif CJK SC','Songti SC','STSong',serif;--wm-sans:'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;--wm-gold:#e9c681;--wm-muted:#b6c9c9;font-family:var(--wm-sans);color:#f1ede1;background:#101b21;font-size:28px;line-height:1.4}
+.wm-page .wm-mast{position:absolute;top:52px;left:78px;right:78px;display:flex;justify-content:space-between;border-bottom:1px solid currentColor;padding-bottom:17px;font-size:20px;letter-spacing:2px;font-weight:400}
+.reveal .wm-page h2{position:absolute;left:78px;right:78px;top:115px;font:700 53px/1.35 var(--wm-serif);letter-spacing:1px;margin:0}
+.reveal .wm-page .wm-footer{position:absolute;left:78px;right:78px;bottom:49px;border-top:1px solid #50646a;padding-top:23px;font:600 33px/1.4 var(--wm-serif);letter-spacing:.5px;color:#eee7d1;margin:0}
+.wm-rays .wm-ray-art{position:absolute;left:78px;top:223px;width:895px;height:480px}
+.wm-ray-art svg,.wm-wave-art svg{width:100%;height:100%;display:block}
+.wm-beam{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.wm-rays .wm-ray-copy{position:absolute;left:1010px;right:78px;top:225px;display:flex;flex-direction:column;gap:28px}
+.wm-ray-copy .wm-intro{font:500 29px/1.55 var(--wm-serif);color:#f1ede1;padding-bottom:18px;border-bottom:1px solid #50646a}
+.wm-ray-copy .wm-ray-line{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}
+.wm-ray-line .wm-index{font:400 35px/1.2 KaTeX_Main,serif}
+.wm-cyan{color:#88c7d8}.wm-amber{color:#e9c681}
+.wm-ray-line strong{font-size:29px;font-weight:600}
+.reveal .wm-ray-line p,.reveal .wm-ray-formula p{font-size:23px;line-height:1.5;color:#b6c9c9;margin:9px 0 0}
+.wm-ray-formula{padding-top:15px;border-top:1px solid #50646a;font-size:32px}
+.wm-ray-formula .katex-display>.katex{text-align:left}
+.wm-controls{display:flex;align-items:center;gap:22px;box-sizing:border-box;font-size:20px;color:#b6c9c9}
+.wm-rays .wm-controls{position:absolute;left:78px;top:708px;width:895px}
+.wm-controls label{display:grid;grid-template-columns:1fr auto;gap:7px;flex:1;min-width:0}
+.wm-controls output{color:#e9c681;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wm-controls input[type=range]{grid-column:1/-1;display:block;width:100%;margin:0;accent-color:#e9c681;cursor:pointer}
+.wm-controls button{font:inherit;white-space:nowrap;color:#e9e9dc;background:transparent;border:1px solid #64818a;border-radius:3px;padding:8px 12px;cursor:pointer}
+.wm-controls button:hover,.wm-controls button:focus-visible{border-color:#e9c681;color:#e9c681}
+.reveal .slides>section.wm-coherence{background:#f6f3eb;color:#152d32}
+.reveal .wm-coherence .wm-subtitle{position:absolute;left:78px;top:198px;color:#60777b;font-size:27px;margin:0}
+.wm-comparison{position:absolute;left:78px;right:78px;top:265px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.wm-method+ .wm-method{border-left:1px solid #b6b9ac;padding-left:32px;margin-left:-1px}
+.wm-method-head{display:flex;align-items:baseline;gap:21px;padding-bottom:18px;border-bottom:1px solid #b6b9ac}
+.wm-method-head>span{font:400 34px KaTeX_Main,serif;color:#9b673a}
+.reveal .wm-method-head h3{font:700 36px/1.3 var(--wm-serif);margin:0}
+.wm-method-head small{margin-left:auto;font-size:22px;color:#60777b}
+.wm-method svg{display:block;width:100%;height:320px;margin:15px 0 19px}
+.reveal .wm-method p{font-size:26px;line-height:1.5;margin:0;color:#29454a}
+.wm-coherence-footer{position:absolute;left:78px;right:78px;bottom:52px;padding-top:24px;border-top:1px solid #b6b9ac;display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.wm-coherence-footer strong{font:700 29px var(--wm-serif);color:#152d32}
+.wm-coherence-footer span{font-size:25px;color:#496367}
+.wm-medium .wm-wave-art{position:absolute;left:78px;right:78px;top:207px;height:331px}
+.wm-relations{position:absolute;left:78px;right:78px;top:552px;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:36px}
+.wm-relations>div{border-top:1px solid #50646a;padding-top:15px;min-width:0}
+.wm-relations>div>span{font-size:23px;color:#b6c9c9}
+.wm-relations>div>div{margin-top:12px;font-size:33px;color:#f1ede1}
+.wm-relations .katex-display>.katex{text-align:left}
+.wm-medium .wm-controls{position:absolute;left:78px;right:78px;top:711px}
+.wm-readout{font-size:20px;white-space:nowrap;color:#b6c9c9}
+.wm-readout strong{font:400 28px KaTeX_Main,serif;color:#e9c681;margin-left:8px}
