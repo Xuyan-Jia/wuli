@@ -1588,6 +1588,467 @@
 </section>
 
 <!-- WULI P33-P34 END -->
+
+<!-- WULI P35-P36 BEGIN -->
+
+<section id="p35" data-background-color="#f9f7f0">
+
+<div class="lesson-frame"
+     style="display:grid;grid-template-rows:126px 1fr 65px;
+            gap:18px;">
+
+    <header class="slide-heading">
+        <div class="chapter-line">
+            <span class="chapter-name">波动光学 · 牛顿环</span>
+            <span class="serial">悟理 / 35</span>
+        </div>
+        <h2>为什么牛顿环外密内疏？</h2>
+    </header>
+
+    <div style="display:grid;
+                grid-template-columns:640px 1fr;
+                gap:54px;min-height:0;">
+
+        <div style="display:flex;flex-direction:column;
+                    align-items:center;justify-content:center;">
+
+            <svg viewBox="0 0 640 590"
+                 style="width:100%;height:550px;"
+                 role="img"
+                 aria-label="牛顿环径向暗纹分布">
+
+                <g id="nr35-pattern"></g>
+
+                <circle cx="320" cy="290" r="268"
+                        fill="none" stroke="#192f3c"
+                        stroke-width="1.5"/>
+
+                <g class="fragment" data-fragment-index="0">
+                    <path d="M320 290 H588"
+                          stroke="#ffffff"
+                          stroke-width="1.5"/>
+
+                    <g id="nr35-marks"></g>
+                </g>
+
+                <text x="320" y="585"
+                      text-anchor="middle"
+                      font-size="23" fill="#486273">
+                    反射干涉图样 · 归一化光强
+                </text>
+
+            </svg>
+
+        </div>
+
+        <div style="display:grid;
+                    grid-template-rows:230px 1fr;
+                    gap:24px;min-height:0;">
+
+            <div class="fragment" data-fragment-index="0">
+
+                <p style="font-size:25px;color:#9a651d;
+                          margin:0 0 8px;">
+                    01 / 相同的膜厚增量
+                </p>
+
+                <svg viewBox="0 0 730 245"
+                     style="width:100%;height:190px;"
+                     role="img"
+                     aria-label="膜厚与径向距离的平方关系">
+
+                    <path d="M65 205 H700 M65 205 V20"
+                          stroke="#829ba4" stroke-width="1.5"
+                          fill="none"/>
+
+                    <g id="nr35-thickness-guides"></g>
+
+                    <path id="nr35-thickness-curve"
+                          stroke="#286b82" stroke-width="3.5"
+                          fill="none"/>
+
+                    <g font-size="23" fill="#486273">
+                        <text x="43" y="26">d</text>
+                        <text x="704" y="228">ρ</text>
+                        <text x="52" y="228">0</text>
+                        <text x="430" y="36"
+                              fill="#286b82">
+                            d = ρ² / 2R
+                        </text>
+                    </g>
+
+                </svg>
+
+            </div>
+
+            <div class="fragment" data-fragment-index="1"
+                 style="border-top:1px solid #cbd6d7;
+                        padding-top:12px;">
+
+                <p style="font-size:25px;color:#9a651d;
+                          margin:0;">
+                    02 / 相邻暗纹的径向间距
+                </p>
+
+                <div style="font-size:31px;">
+                    \[
+                    \Delta\rho_m=
+                    \sqrt{\lambda_0R}
+                    \left(\sqrt{m+1}-\sqrt m\right)
+                    \]
+                </div>
+
+                <div style="font-size:35px;color:#286b82;margin-top:24px;">
+                    \[
+                    =\frac{\sqrt{\lambda_0R}}
+                    {\sqrt{m+1}+\sqrt m}
+                    \]
+                </div>
+
+            </div>
+
+            
+        </div>
+    </div>
+
+    <div class="fragment" data-fragment-index="2"
+         style="border-top:1px solid #cbd6d7;
+                display:flex;align-items:center;
+                gap:24px;font-size:27px;">
+
+        <strong style="color:#9a651d;">
+            核心思想
+        </strong>
+
+        <span>
+            膜厚的空间变化率越大，干涉条纹越密集。
+        </span>
+
+    </div>
+</div>
+
+<aside class="notes">
+    初始画面仅展示牛顿环。
+    请学生观察条纹外密内疏的现象。
+
+    第一次点击：呈现暗纹级次和膜厚函数。
+    相邻暗纹的膜厚差为λ₀/2。
+    膜厚随径向距离按平方关系增长。
+
+    第二次点击：推导相邻暗纹的径向间距。
+    随着级次增加，间距不断减小。
+
+    第三次点击：从空间变化率理解现象。
+    dd/dρ=ρ/R。
+    相同膜厚增量对应越来越小的径向距离。
+    这一思想可以推广至等高线、等势线等问题。
+
+    本页假设空气膜、理想接触及近垂直入射。
+</aside>
+
+</section>
+
+
+<section id="p36"
+         data-background-color="#0a1c2b"
+         style="color:#f9f7f0;">
+
+<div class="lesson-frame"
+     style="display:grid;
+            grid-template-rows:126px 1fr 65px;
+            gap:16px;color:#f9f7f0;">
+
+    <header class="slide-heading"
+            style="color:#f9f7f0;
+                   border-color:#36515f;">
+
+        <div class="chapter-line"
+             style="color:#a8c3cd;">
+
+            <span class="chapter-name">
+                波动光学 · 数字光学实验室
+            </span>
+
+            <span class="serial"
+                  style="color:#a8c3cd;">悟理 / 36</span>
+
+        </div>
+
+        <h2 style="color:#f9f7f0;">
+            探索牛顿环的参数空间
+        </h2>
+
+    </header>
+
+    <div data-no-advance
+         style="display:grid;
+                grid-template-columns:850px 1fr;
+                grid-template-rows:430px 155px;
+                column-gap:60px;row-gap:18px;
+                min-height:0;">
+
+        <div style="display:flex;
+                    align-items:center;
+                    justify-content:center;">
+
+            <svg viewBox="0 0 850 430"
+                 style="width:850px;height:430px;"
+                 role="img"
+                 aria-label="固定视场牛顿环反射干涉实验">
+
+                <circle cx="270" cy="210" r="195"
+                        fill="#07131d"
+                        stroke="#36515f"
+                        stroke-width="1.5"/>
+
+                <g id="nr36-pattern"></g>
+                <g id="nr36-scale"></g>
+
+                <path d="M258 210 H282 M270 198 V222"
+                      stroke="#dce9ec" opacity=".55"/>
+
+                <path d="M270 210 H450"
+                      stroke="#dce9ec"
+                      stroke-dasharray="5 6"
+                      opacity=".55"/>
+
+                <g font-size="22" fill="#a8c3cd">
+                    <text x="500" y="90"
+                          fill="#e3bf81" font-size="24">
+                        反射干涉
+                    </text>
+
+                    <text x="500" y="139">固定观察半径</text>
+
+                    <text x="500" y="184"
+                          font-size="42" fill="#f9f7f0">
+                        3.00 mm
+                    </text>
+
+                    <path d="M500 210 H800"
+                          stroke="#36515f"/>
+
+                    <text x="500" y="254">
+                        第一级暗纹半径
+                    </text>
+
+                    <text id="nr36-radius"
+                          x="500" y="310"
+                          font-size="47"
+                          fill="#e3bf81">0.768 mm</text>
+
+                    <text x="500" y="365">
+                        等振幅双光束模型
+                    </text>
+
+                    <text x="500" y="397"
+                          font-size="20">
+                        光谱色示意 · 非绝对反射率
+                    </text>
+                </g>
+
+            </svg>
+
+        </div>
+
+        <div style="display:flex;flex-direction:column;
+                    justify-content:space-between;
+                    border-left:1px solid #36515f;
+                    padding-left:35px;">
+
+            <p style="font-size:22px;letter-spacing:2px;
+                      color:#e3bf81;margin:0;">
+                OPTICAL PARAMETERS
+            </p>
+
+            <div>
+                <div style="display:flex;
+                            justify-content:space-between;
+                            align-items:baseline;
+                            font-size:26px;">
+
+                    <label for="nr36-lambda">真空波长 λ₀</label>
+                    <output id="nr36-lambda-out"
+                            style="font-size:31px;
+                                   font-variant-numeric:tabular-nums;">
+                    </output>
+
+                </div>
+
+                <input id="nr36-lambda" type="range"
+                       min="400" max="700"
+                       step="0.1" value="589.3"
+                       style="width:100%;
+                              accent-color:#e3bf81;">
+
+                <div style="height:7px;border-radius:3px;
+                    background:linear-gradient(
+                    to right,#7100ff,#245cff,#00cfff,
+                    #00d760,#e9ec00,#ff9700,#df1600);">
+                </div>
+            </div>
+
+            <div>
+                <div style="display:flex;
+                            justify-content:space-between;
+                            align-items:baseline;
+                            font-size:26px;">
+
+                    <label for="nr36-R">曲率半径 R</label>
+                    <output id="nr36-R-out"
+                            style="font-size:31px;
+                                   font-variant-numeric:tabular-nums;">
+                    </output>
+
+                </div>
+
+                <input id="nr36-R" type="range"
+                       min="0.5" max="2"
+                       step="0.05" value="1"
+                       style="width:100%;
+                              accent-color:#e3bf81;">
+            </div>
+
+            <div>
+                <div style="display:flex;
+                            justify-content:space-between;
+                            align-items:baseline;
+                            font-size:26px;">
+
+                    <label for="nr36-n">膜层折射率 n</label>
+                    <output id="nr36-n-out"
+                            style="font-size:31px;
+                                   font-variant-numeric:tabular-nums;">
+                    </output>
+
+                </div>
+
+                <input id="nr36-n" type="range"
+                       min="1" max="1.45"
+                       step="0.01" value="1"
+                       style="width:100%;
+                              accent-color:#e3bf81;">
+            </div>
+
+            <button id="nr36-reset" type="button"
+                    style="font:inherit;font-size:23px;
+                           color:#c7dce1;
+                           background:transparent;
+                           border:1px solid #486273;
+                           border-radius:5px;
+                           padding:9px 18px;cursor:pointer;">
+                ↺ 恢复初始参数
+            </button>
+
+        </div>
+
+        <div>
+            <svg viewBox="0 0 850 155"
+                 style="width:850px;height:155px;"
+                 role="img"
+                 aria-label="径向归一化干涉光强曲线">
+
+                <text x="55" y="18" font-size="19"
+                      fill="#a8c3cd">
+                    径向归一化光强
+                </text>
+
+                <g stroke="#36515f" stroke-width="1">
+                    <path d="M55 35 H800
+                             M55 77.5 H800
+                             M55 120 H800"/>
+
+                    <path d="M303.33 35 V120
+                             M551.67 35 V120
+                             M800 35 V120"/>
+                </g>
+
+                <path d="M55 30 V120 H810"
+                      fill="none" stroke="#829ba4"/>
+
+                <path id="nr36-profile"
+                      fill="none" stroke="#e3bf81"
+                      stroke-width="2.3"/>
+
+                <g font-size="18" fill="#a8c3cd">
+                    <text x="42" y="41"
+                          text-anchor="end">1</text>
+
+                    <text x="42" y="84"
+                          text-anchor="end">0.5</text>
+
+                    <text x="42" y="126"
+                          text-anchor="end">0</text>
+
+                    <text x="55" y="145"
+                          text-anchor="middle">0</text>
+
+                    <text x="303.33" y="145"
+                          text-anchor="middle">1</text>
+
+                    <text x="551.67" y="145"
+                          text-anchor="middle">2</text>
+
+                    <text x="800" y="145"
+                          text-anchor="middle">3</text>
+
+                    <text x="850" y="145"
+                          text-anchor="end">mm</text>
+                </g>
+
+            </svg>
+        </div>
+
+        <div style="display:flex;
+                    flex-direction:column;
+                    justify-content:center;
+                    border-top:1px solid #36515f;
+                    font-size:38px;color:#f9f7f0;">
+
+            \[
+            \rho_m=\sqrt{\frac{m\lambda_0R}{n}}
+            \]
+
+        </div>
+
+    </div>
+
+    <div style="border-top:1px solid #36515f;
+                display:flex;align-items:center;
+                gap:24px;font-size:26px;">
+
+        <strong style="color:#e3bf81;">
+            先预测，再操作
+        </strong>
+
+        <span style="color:#c7dce1;">
+            改变一个参数，观察圆环如何收缩或扩张。
+        </span>
+
+    </div>
+
+</div>
+
+<aside class="notes">
+    固定观察半径为3 mm。
+    玻璃折射率固定为1.52，膜层折射率为1至1.45。
+    两束反射光存在相对π相位差。
+
+    增大波长：同一级暗环半径增大。
+    增大曲率半径：同一级暗环半径增大。
+    增大膜层折射率：同一级暗环半径减小。
+
+    每次只改变一个参数。
+    鼓励学生先预测，再通过实验验证。
+
+    光强采用等振幅双光束归一化模型。
+    屏幕光谱色仅用于近似可视化。
+</aside>
+
+</section>
+
+<!-- WULI P35-P36 END -->
+
 </div></div>
 <script type="module" src="./lesson.js"></script>
 </body>
