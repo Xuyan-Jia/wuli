@@ -14,7 +14,7 @@
 
 `name` 为简单英文文件名，支持 jpg/jpeg/png/webp/gif/tif/tiff。`url` 是直接 HTTPS 原图地址，不是文章页面。可附 source、credit、purpose。无需 API key。禁止提交私有链接、带凭据的 URL 或个人信息。仓库公开，Issue 和 Actions artifact 可能被其他用户访问。
 
-## ChatGPT 调用流程（须先通过端到端试验）
+## ChatGPT 调用流程（已通过单图端到端试验）
 
 1. 检查最新仓库树与本说明。搜索、比较真实作品，确认原图地址。
 2. 调用 GitHub 创建 Issue 接口，仓库 `Xuyan-Jia/wuli`，标题 `wuli-assets: <批次主题>`，正文为原始 JSON。仅在获得用户授权后执行这一远程写操作。工作流仅接受仓库所有者创建的请求；不接受公众提交的任务，不执行 Issue 中的命令。
@@ -37,7 +37,9 @@ GitHub 手动备选：Actions → Wuli visual assets → Run workflow，粘贴 J
 
 ## 状态
 
-v0.1 是待安装、待云端和文件交接实测的方案。GitHub 里的 Markdown 是工作约定，不是自动注册到 ChatGPT 的可执行技能。ChatGPT 必须实际读取本说明并调用可用 GitHub 工具。GitHub Actions 能否由当前连接器创建 Issue 触发、能否将二进制 ZIP 直接转入制作容器，仍待端到端测试；不能保证无人干预。若直传失败，用户可从 Actions 下载 ZIP 后上传到对话。
+v0.1 已于 2026-12-05 完成单张 Wikimedia 高清图像的端到端测试：[Issue #2](https://github.com/Xuyan-Jia/wuli/issues/2) → [Actions 成功运行](https://github.com/Xuyan-Jia/wuli/actions/runs/47525945534) → artifact 15935133082 → 原图 ZIP 回传、完整性检查与图像解码。测试图片为 Soap Film 3.jpg（5184 × 2916）。其他网站与多图批次仍需按实际结果核验。
+
+GitHub 里的 Markdown 是工作约定，不是自动注册到 ChatGPT 的可执行技能。ChatGPT 必须实际读取本说明并调用可用 GitHub 工具。若直传失败，用户可从 Actions 下载 ZIP 后上传到对话。
 
 ## 素材存放规范
 
