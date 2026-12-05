@@ -140,7 +140,7 @@
 
 <section id="p24" class="batch-three" data-background-color="#f9f7f0"><div class="lesson-frame b3-frame"><header class="slide-heading"><div class="chapter-line"><span class="chapter-name">波动光学 · 条纹间距</span><span class="serial">悟理 / 24</span></div><h2>相邻暗纹为什么等间距？</h2></header><div class="b3-body"><div class="b3-pair"><div class="b3-left"><svg id="b3-spacing" viewBox="0 0 760 480" role="img" aria-label="劈尖截面和相邻暗条纹对应位置"></svg></div><div class="b3-right"><p class="b3-step"><b>01</b>相邻暗纹对应的厚度</p><div class="b3-eq">\[d_m=\frac{m\lambda_0}{2n}\]</div><div class="b3-eq">\[\Delta d=\frac{\lambda_0}{2n}\]</div><p class="b3-step"><b>02</b>利用劈尖的几何关系</p><div class="b3-eq">\[x_m=\frac{m\lambda_0}{2n\tan\theta}\]</div><div class="b3-highlight"><div class="b3-eq">\[\boxed{\Delta x=\frac{\lambda_0}{2n\tan\theta}\simeq\frac{\lambda_0}{2n\theta}}\]</div></div></div></div></div><p class="b3-foot"><b>推论</b><span>膜厚线性变化 → 等厚条纹是平行、等间距的直线。</span></p></div></section>
 
-<section id="p25" class="batch-three" data-background-color="#f9f7f0"><div class="lesson-frame b3-frame"><header class="slide-heading"><div class="chapter-line"><span class="chapter-name">波动光学 · 虚拟实验</span><span class="serial">悟理 / 25</span></div><h2>改变劈尖角，观察干涉条纹</h2></header><div class="b3-body"><div class="b3-pair"><div class="b3-left"><div class="b3-lab" data-prevent-swipe><div class="b3-labtitle"><strong>反射干涉条纹</strong><span>等振幅双光束 · 归一化光强</span></div><svg id="b3-wedge-lab" viewBox="0 0 760 260" role="img" aria-label="劈尖反射条纹和横向强度曲线"></svg><div class="b3-control"><label for="b3-alpha">劈尖角 θ</label><input type="range" id="b3-alpha" min="0.2" max="1.5" step="0.01" value="0.6"><output id="b3-alpha-out" for="b3-alpha"></output></div><div class="b3-control"><label for="b3-index">膜层 n</label><input type="range" id="b3-index" min="1" max="1.45" step="0.01" value="1"><output id="b3-index-out" for="b3-index"></output></div><div class="b3-select"><label for="b3-lambda">真空波长</label><select id="b3-lambda"><option value="450">450 nm</option><option selected value="589.3">589.3 nm</option><option value="650">650 nm</option></select></div><div class="b3-buttons"><button type="button" id="b3-wedge-reset">↺ 重置</button></div></div></div><div class="b3-right"><h3>条纹间距的实时测量</h3><div class="b3-eq">\[\Delta x=\frac{\lambda_0}{2n\tan\theta}\]</div><div class="b3-values"><div>相邻暗纹间距<strong id="b3-spacing-out"></strong></div><div>相邻暗纹厚度差<strong id="b3-dd-out"></strong></div></div><p class="b3-note">θ 以 mrad 显示；计算时换算为 rad。固定玻璃折射率 1.52，膜层 n < 1.52，存在相对半波损失。</p><div class="b3-highlight"><p>先预测，再改变参数：</p><p>θ 增大 → 条纹变密还是变疏？</p><p>λ₀ 增大 → 条纹如何变化？</p></div></div></div></div><p class="b3-foot"><b>模型说明</b><span>显示的是等振幅双光束归一化光强，并非实际反射率；单色光色调为示意。</span></p></div></section>
+<section id="p25" class="batch-three" data-background-color="#f9f7f0"><div class="lesson-frame b3-frame"><header class="slide-heading"><div class="chapter-line"><span class="chapter-name">波动光学 · 虚拟实验</span><span class="serial">悟理 / 25</span></div><h2>改变劈尖角，观察干涉条纹</h2></header><div class="b3-body"><div class="b3-pair"><div class="b3-left"><div class="b3-lab" data-prevent-swipe><div class="b3-labtitle"><strong>反射干涉条纹</strong><span>等振幅双光束 · 归一化光强</span></div><svg id="b3-wedge-lab" viewBox="0 0 760 260" role="img" aria-label="劈尖反射条纹和横向强度曲线"></svg><div class="b3-control"><label for="b3-alpha">劈尖角 θ</label><input type="range" id="b3-alpha" min="0.2" max="1.5" step="0.01" value="0.6"><output id="b3-alpha-out" for="b3-alpha"></output></div><div class="b3-control"><label for="b3-index">膜层 n</label><input type="range" id="b3-index" min="1" max="1.45" step="0.01" value="1"><output id="b3-index-out" for="b3-index"></output></div><div class="b3-select"><label for="b3-lambda">真空波长</label><select id="b3-lambda"><option value="450">450 nm</option><option selected value="589.3">589.3 nm</option><option value="650">650 nm</option></select></div><div class="b3-buttons"><button type="button" id="b3-wedge-reset">↺ 重置</button></div></div></div><div class="b3-right"><h3>条纹间距的实时测量</h3><div class="b3-eq">\[\Delta x=\frac{\lambda_0}{2n\tan\theta}\]</div><div class="b3-values"><div>相邻暗纹间距<strong id="b3-spacing-out"></strong></div><div>相邻暗纹厚度差<strong id="b3-dd-out"></strong></div></div><p class="b3-note">θ 以 mrad 显示；计算时换算为 rad。固定玻璃折射率 1.52，膜层 n &lt; 1.52，存在相对半波损失。</p><div class="b3-highlight"><p>先预测，再改变参数：</p><p>θ 增大 → 条纹变密还是变疏？</p><p>λ₀ 增大 → 条纹如何变化？</p></div></div></div></div><p class="b3-foot"><b>模型说明</b><span>显示的是等振幅双光束归一化光强，并非实际反射率；单色光色调为示意。</span></p></div></section>
 
 <section id="p26" class="batch-three" data-background-color="#f9f7f0"><div class="lesson-frame b3-frame"><header class="slide-heading"><div class="chapter-line"><span class="chapter-name">波动光学 · 测量方法</span><span class="serial">悟理 / 26</span></div><h2>数条纹，还是数条纹之间的间隔？</h2></header><div class="b3-body"><div class="b3-pair"><div class="b3-left"><svg id="b3-count" viewBox="0 0 760 480" role="img" aria-label="七条暗纹之间有六个间隔的示例"></svg></div><div class="b3-right"><h3>用多个间隔降低读数误差</h3><p class="b3-step"><b>01</b>从第 m 条暗纹量到第 m+k 条暗纹</p><div class="b3-eq">\[\ell=x_{m+k}-x_m\]</div><p class="b3-step"><b>02</b>共有 k 个间隔</p><div class="b3-highlight"><div class="b3-eq">\[\boxed{\Delta x=\frac{\ell}{k}}\]</div><p class="b3-note">若首尾都计入，共有 N 条暗纹，则 k=N−1。</p></div><p class="b3-note">必须比较同类条纹：暗纹到暗纹，或亮纹到亮纹。</p></div></div></div><p class="b3-foot"><b>易错点</b><span>21 条暗纹（包括首尾）对应 20 个间隔，不是 21 个。</span></p></div></section>
 
@@ -1186,6 +1186,408 @@
 
 
 <!-- WULI P21-P30 END -->
+
+<!-- WULI P33-P34 BEGIN -->
+
+<!-- P33 Newton rings: optical path difference -->
+
+<section id="p33" class="batch-three"
+         data-background-color="#f9f7f0">
+
+<div class="lesson-frame b3-frame">
+
+    <header class="slide-heading">
+        <div class="chapter-line">
+            <span class="chapter-name">波动光学 · 牛顿环</span>
+            <span class="serial">悟理 / 33</span>
+        </div>
+        <h2>牛顿环的光程差从哪里来？</h2>
+    </header>
+
+    <div class="b3-body">
+        <div class="b3-pair">
+
+            <!-- 左侧：局部平行薄膜光路 -->
+
+            <div class="b3-left">
+
+                <svg viewBox="0 0 760 480"
+                     role="img"
+                     aria-label="玻璃空气玻璃局部薄膜的两束反射光">
+
+                    <defs>
+                        <marker id="nr33-blue"
+                                markerWidth="8" markerHeight="8"
+                                refX="7" refY="4" orient="auto">
+                            <path d="M0 0 L8 4 L0 8 Z"
+                                  fill="#286b82"/>
+                        </marker>
+
+                        <marker id="nr33-gold"
+                                markerWidth="8" markerHeight="8"
+                                refX="7" refY="4" orient="auto">
+                            <path d="M0 0 L8 4 L0 8 Z"
+                                  fill="#a36b20"/>
+                        </marker>
+
+                        <marker id="nr33-dimension"
+                                markerWidth="7" markerHeight="7"
+                                refX="6" refY="3"
+                                orient="auto-start-reverse">
+                            <path d="M0 0 L6 3 L0 6 Z"
+                                  fill="#a36b20"/>
+                        </marker>
+                    </defs>
+
+                    <!-- 三层介质 -->
+
+                    <rect x="45" y="36"
+                          width="670" height="129"
+                          fill="#dce9ec"/>
+
+                    <rect x="45" y="165"
+                          width="670" height="155"
+                          fill="#f2e6c9"/>
+
+                    <rect x="45" y="320"
+                          width="670" height="100"
+                          fill="#c7dce1"/>
+
+                    <path d="M45 165 H715 M45 320 H715"
+                          fill="none"
+                          stroke="#486273"
+                          stroke-width="2"/>
+
+                    <!-- 第一束：玻璃到空气界面反射 -->
+
+                    <path d="M184 36 L210 165"
+                          fill="none"
+                          stroke="#286b82"
+                          stroke-width="3.5"
+                          marker-end="url(#nr33-blue)"/>
+
+                    <path d="M210 165 L236 36"
+                          fill="none"
+                          stroke="#286b82"
+                          stroke-width="3.5"
+                          marker-end="url(#nr33-blue)"/>
+
+                    <!-- 第二束：空气层往返传播 -->
+
+                    <path d="M210 165 L259 320 L308 165 L334 36"
+                          fill="none"
+                          stroke="#a36b20"
+                          stroke-width="3.5"
+                          marker-end="url(#nr33-gold)"/>
+
+                    <!-- 局部法线 -->
+
+                    <path d="M210 108 V225
+                             M259 275 V365
+                             M308 108 V225"
+                          fill="none"
+                          stroke="#829ba4"
+                          stroke-dasharray="6 6"
+                          stroke-width="1.5"/>
+
+                    <!-- 膜厚 d -->
+
+                    <path d="M90 165 H150
+                             M90 320 H150"
+                          stroke="#829ba4"
+                          stroke-dasharray="5 5"/>
+
+                    <line x1="110" y1="170"
+                          x2="110" y2="315"
+                          stroke="#a36b20"
+                          stroke-width="2"
+                          marker-start="url(#nr33-dimension)"
+                          marker-end="url(#nr33-dimension)"/>
+
+                    <g font-family="sans-serif"
+                       font-size="24"
+                       fill="#192f3c">
+
+                        <text x="72" y="250"
+                              fill="#a36b20"
+                              font-size="30"
+                              font-style="italic">d</text>
+
+                        <text x="410" y="80"
+                              font-size="28">平凸透镜</text>
+
+                        <text x="410" y="121"
+                              fill="#286b82">玻璃 → 空气</text>
+
+                        <text x="410" y="150"
+                              fill="#286b82"
+                              font-size="22">反射 1：相位不变</text>
+
+                        <text x="410" y="230"
+                              font-size="28">空气薄膜</text>
+
+                        <text x="410" y="278"
+                              fill="#a36b20">空气 → 玻璃</text>
+
+                        <text x="410" y="307"
+                              fill="#a36b20"
+                              font-size="22">反射 2：相位改变 π</text>
+
+                        <text x="410" y="380"
+                              font-size="28">平玻璃板</text>
+
+                        <text x="380" y="458"
+                              text-anchor="middle"
+                              fill="#486273"
+                              font-size="21">
+                            局部平行薄膜近似 · 膜厚与入射角均作示意
+                        </text>
+                    </g>
+
+                    <circle cx="210" cy="165" r="4.5"
+                            fill="#286b82"/>
+
+                    <circle cx="259" cy="320" r="4.5"
+                            fill="#a36b20"/>
+
+                </svg>
+
+            </div>
+
+            <!-- 右侧：光程差推导 -->
+
+            <div class="b3-right">
+
+                <p class="b3-step">
+                    <b>01</b> 空气膜中的传播光程差
+                </p>
+
+                <div class="b3-eq">
+                    \[
+                    \Delta_p\simeq 2d
+                    =\frac{\rho^2}{R}
+                    \]
+                </div>
+
+                <p class="b3-step">
+                    <b>02</b> 两次反射的相对相位差
+                </p>
+
+                <div class="b3-eq">
+                    \[
+                    \Delta\varphi_r=\pi
+                    \quad\Longleftrightarrow\quad
+                    \frac{\lambda_0}{2}
+                    \]
+                </div>
+
+                <div class="b3-highlight">
+
+                    <p>等效总光程差</p>
+
+                    <div class="b3-eq" style="font-size:36px;">
+                        \[
+                        \boxed{
+                        \Delta\simeq
+                        \frac{\rho^2}{R}
+                        +\frac{\lambda_0}{2}
+                        }
+                        \]
+                    </div>
+
+                </div>
+
+                <p class="b3-note">
+                    半波损失表示反射相位变化，
+                    并不意味着光实际多传播了半个波长。
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+
+    <p class="b3-foot">
+        <b>核心思想</b>
+        <span>
+            膜厚的空间分布决定两束反射光的相位差。
+        </span>
+    </p>
+
+</div>
+
+<aside class="notes">
+    假定透镜与平玻璃板理想接触，空气折射率近似为1。
+    在近轴、近垂直入射和局部平行薄膜近似下，
+    传播光程差为2d。
+    上界面反射发生于玻璃向空气，下界面反射发生于空气向玻璃，
+    两束反射光具有一个相对的π相位变化。
+    等效光程差因此包含半个真空波长。
+</aside>
+
+</section>
+
+<!-- P34 Newton rings: dark and bright radii -->
+
+<section id="p34" class="batch-three"
+         data-background-color="#f9f7f0">
+
+<div class="lesson-frame b3-frame">
+
+    <header class="slide-heading">
+        <div class="chapter-line">
+            <span class="chapter-name">波动光学 · 牛顿环</span>
+            <span class="serial">悟理 / 34</span>
+        </div>
+        <h2>牛顿环的明暗纹半径</h2>
+    </header>
+
+    <div class="b3-body">
+        <div class="b3-pair">
+
+            <!-- 左侧：数值生成的反射干涉图样 -->
+
+            <div class="b3-left">
+
+                <svg id="nr34-pattern"
+                     viewBox="0 0 760 480"
+                     role="img"
+                     aria-label="牛顿环归一化反射干涉图样">
+
+                    <g id="nr34-rings"></g>
+
+                    <line x1="285" y1="230"
+                          x2="477" y2="230"
+                          stroke="#f9f7f0"
+                          stroke-width="1.5"
+                          stroke-dasharray="5 5"/>
+
+                    <text x="390" y="216"
+                          font-size="24"
+                          font-style="italic"
+                          fill="#f9f7f0">ρ</text>
+
+                    <circle cx="285" cy="230"
+                            r="3.5"
+                            fill="#f9f7f0"/>
+
+                    <g font-family="sans-serif"
+                       font-size="23"
+                       fill="#192f3c">
+
+                        <text x="512" y="134"
+                              fill="#486273">
+                            中心
+                        </text>
+
+                        <text x="512" y="173"
+                              font-size="31">m = 0</text>
+
+                        <text x="512" y="214">
+                            暗点
+                        </text>
+
+                        <path d="M490 247 H690"
+                              stroke="#cbd6d7"/>
+
+                        <text x="512" y="292"
+                              fill="#486273">
+                            暗纹圆环
+                        </text>
+
+                        <text x="512" y="331"
+                              font-size="27">
+                            m = 1, 2, 3, …
+                        </text>
+
+                        <text x="380" y="460"
+                              text-anchor="middle"
+                              font-size="22"
+                              fill="#486273">
+                            等振幅双光束反射图样 · 归一化强度
+                        </text>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+            <!-- 右侧：由干涉条件确定半径 -->
+
+            <div class="b3-right">
+
+                <p class="b3-step">
+                    <b>01</b> 暗纹条件
+                </p>
+
+                <div class="b3-eq">
+                    \[
+                    2d=m\lambda_0
+                    \]
+                </div>
+
+                <div class="b3-highlight">
+                    <div class="b3-eq" style="font-size:37px;">
+                        \[
+                        \boxed{
+                        \rho_m=\sqrt{m\lambda_0R}
+                        }
+                        \]
+                    </div>
+                </div>
+
+                <p class="b3-step">
+                    <b>02</b> 亮纹条件
+                </p>
+
+                <div class="b3-eq">
+                    \[
+                    2d=\left(m+\frac12\right)\lambda_0
+                    \]
+                </div>
+
+                <div class="b3-highlight">
+                    <div class="b3-eq" style="font-size:35px;">
+                        \[
+                        \boxed{
+                        \rho'_m=
+                        \sqrt{\left(m+\frac12\right)\lambda_0R}
+                        }
+                        \]
+                    </div>
+                </div>
+
+                <p class="b3-note">
+                    \(m=0,1,2,\ldots\)；
+                    空气膜、理想接触、近垂直入射。
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+
+    <p class="b3-foot">
+        <b>思考</b>
+        <span>
+            为什么中心为暗，而圆环并不是等间距分布的？
+        </span>
+    </p>
+
+</div>
+
+<aside class="notes">
+    由前一页的光程差和反射干涉条件，
+    得到暗纹满足2d=mλ，亮纹满足2d=(m+1/2)λ。
+    代入近轴膜厚关系d=ρ²/(2R)即可得到半径公式。
+    m=0暗纹为中心暗点，而不是具有非零半径的圆环。
+    图样采用等振幅双光束近似，不表示实际绝对反射率。
+</aside>
+
+</section>
+
+<!-- WULI P33-P34 END -->
 </div></div>
 <script type="module" src="./lesson.js"></script>
 </body>

@@ -1,3 +1,4 @@
+import { initPart4 } from './part4.js';
 import { createSlides } from '../../../shared/components/slides.js';
 import '../../../shared/themes/optics.css';
 import './lesson-extra.css';
@@ -93,5 +94,6 @@ drawOpticalPath();
 updateSuperposition();
 initPart2();
 initPart3();
+initPart4();
 const deck = await createSlides();
 bindExperimentLifecycle(deck);

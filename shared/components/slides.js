@@ -33,7 +33,22 @@ export async function createSlides(options = {}) {
     bar.className = 'presentation-toolbar';
     bar.setAttribute('aria-label', '放映控制');
     bar.innerHTML = `<button type="button" data-action="prev" aria-label="上一页" title="上一页（←）">‹</button>
-        <span class="page-counter" aria-live="polite"></span>
+        <span class="page-counter"
+        style="display:inline-flex;align-items:center;gap:5px;">
+        <input class="page-jump"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            aria-label="输入页码并按回车跳转"
+            title="点击输入页码，回车跳转"
+            style="font:inherit;color:inherit;
+                   background:transparent;
+                   border:0;border-radius:4px;
+                   width:3ch;height:27px;
+                   padding:0 3px;text-align:center;
+                   cursor:text;box-sizing:content-box;">
+        <span class="page-total"></span>
+    </span>
         <button type="button" data-action="next" aria-label="下一页" title="下一页（→）">›</button>
         <span class="toolbar-divider" aria-hidden="true"></span>
         <button type="button" data-action="fullscreen" class="fullscreen-button" aria-label="全屏放映" title="全屏放映">⛶ <span>全屏</span></button>`;
@@ -41,11 +56,58 @@ export async function createSlides(options = {}) {
     const previous = bar.querySelector('[data-action="prev"]');
     const next = bar.querySelector('[data-action="next"]');
     const fullscreen = bar.querySelector('[data-action="fullscreen"]');
+    const pageJump = bar.querySelector('.page-jump');
+
+    pageJump.addEventListener('focus', () => {
+        pageJump.style.background = '#ffffff';
+        pageJump.style.outline = '1px solid #286b82';
+        pageJump.select();
+    });
+
+    pageJump.addEventListener('click', () => {
+        pageJump.select();
+    });
+
+    pageJump.addEventListener('keydown', e => {
+        e.stopPropagation();
+
+        if (e.key === 'Enter') {
+            e.preventDefault();
+
+            const slides = deck.getSlides();
+            const value = pageJump.value.trim();
+            const page = Number(value);
+
+            if (value && Number.isInteger(page)
+                && page >= 1 && page <= slides.length) {
+                const indices = deck.getIndices(slides[page-1]);
+                deck.slide(indices.h, indices.v);
+                pageJump.blur();
+            } else {
+                pageJump.select();
+            }
+        }
+
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            pageJump.blur();
+        }
+    });
+
+    pageJump.addEventListener('blur', () => {
+        pageJump.style.background = 'transparent';
+        pageJump.style.outline = 'none';
+        sync();
+    });
+
     function sync() {
         const slides = deck.getSlides();
         const current = deck.getCurrentSlide();
         const index = slides.indexOf(current);
-        bar.querySelector('.page-counter').textContent = `${index+1} / ${slides.length}`;
+        if (document.activeElement !== pageJump) {
+            pageJump.value = String(index+1);
+        }
+        bar.querySelector('.page-total').textContent = `/ ${slides.length}`;
         previous.disabled = index <= 0;
         next.disabled = index >= slides.length-1;
         document.body.classList.toggle('dark-slide', current?.classList.contains('cover') ?? false);
