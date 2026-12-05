@@ -35,3 +35,18 @@
 .wo-metrology .wo-formula .katex-display>.katex{text-align:left}
 .wo-metrology .wo-caption{color:#b4c5c5}
 .wo-metrology .wo-bottom-thought{border-color:#50646a;color:#eee7d1}
+
+/* Classroom projection: explicit spacing and lining figures, independent of CSS load order. */
+.reveal .wuli-opening .wo-spectral .wo-overline{margin:0 0 12px}
+.reveal .wuli-opening .wo-spectral h3{font-size:29px;line-height:1.4;margin:0 0 25px}
+.reveal .wuli-opening .wo-spectral svg{height:330px}
+.reveal .wuli-opening .wo-spectral .wo-caption{margin:14px 0 0}
+.wo-photo-detail .wo-detail-credit{font-size:18px}
+.wo-photo-detail .wo-detail-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.reveal .wo-metrology .wo-overline{margin:0 0 12px}
+.reveal .wo-metrology .wo-gap{height:190px;margin:0 0 15px}
+.reveal .wo-metrology .wo-formula-label{margin:0 0 12px}
+.reveal .wo-metrology .wo-number{font:400 74px/1.18 Arial,Helvetica,sans-serif;letter-spacing:-1.5px;margin:0 0 13px;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.reveal .wo-metrology .wo-number span{font-size:37px;letter-spacing:0;vertical-align:baseline}
+.reveal .wo-metrology .wo-formula{margin:0 0 14px;line-height:1.4}
+.reveal .wo-metrology .wo-caption{margin:0}
