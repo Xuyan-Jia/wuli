@@ -28,7 +28,7 @@
 把素材清单保存为 JSON，然后在 website 根目录运行：
 
 ```bash
-python3 tools/fetch_assets.py /path/to/manifest.json --output "$HOME/Desktop/wuli-assets-batch-01"
+python3 tools/fetch_assets.py /path/to/manifest.json --output ".cache/visual-assets/batch-01"
 ```
 
 已有终端代理优先；没有代理环境变量时自动读取 macOS 系统 HTTPS/SOCKS 代理（例如 127.0.0.1:6789），不修改系统设置。无第三方 Python 依赖。每张图片上限 40 MiB，连接超时 10 秒、下载超时 90 秒；只接受 HTTPS 与匹配的图像 MIME 签名；不会覆盖已有输出目录。原始图像不压缩。`file` 类型识别不是完整图像解码验证，制作时仍需打开核查。任一下载失败则整批不发布输出目录。
@@ -38,3 +38,11 @@ GitHub 手动备选：Actions → Wuli visual assets → Run workflow，粘贴 J
 ## 状态
 
 v0.1 是待安装、待云端和文件交接实测的方案。GitHub 里的 Markdown 是工作约定，不是自动注册到 ChatGPT 的可执行技能。ChatGPT 必须实际读取本说明并调用可用 GitHub 工具。GitHub Actions 能否由当前连接器创建 Issue 触发、能否将二进制 ZIP 直接转入制作容器，仍待端到端测试；不能保证无人干预。若直传失败，用户可从 Actions 下载 ZIP 后上传到对话。
+
+## 素材存放规范
+
+- 禁止将悟理素材下载到桌面。
+- 候选原图统一存放在 website/.cache/visual-assets/。
+- 正式课件素材存放在对应课程的 assets/。
+- 跨课程公共素材存放在 shared/assets/。
+- 安装包默认从 ~/Downloads/ 读取，自动解压安装。
