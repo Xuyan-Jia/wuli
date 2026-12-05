@@ -11,7 +11,7 @@
         html[data-wuli-startup] .back-home,
         html[data-wuli-startup] .presentation-toolbar { opacity:0 !important; pointer-events:none !important; }
         #wuli-startup-status { display:none; }
-        html[data-wuli-startup] #wuli-startup-status {
+        html[data-wuli-startup="error"] #wuli-startup-status {
             display:grid; place-content:center; gap:16px; position:fixed; inset:0;
             text-align:center; color:#e8ded0; background:#100e17; z-index:10000;
             font:16px/1.6 system-ui,sans-serif;
@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="./opening.css">
 </head>
 <body>
-<div id="wuli-startup-status" role="status"><span>正在载入课件…</span><a href="../../../index.html">返回悟理</a></div>
+<div id="wuli-startup-status" role="status"><span>课件加载失败，请刷新页面重试。</span><a href="../../../index.html">返回悟理</a></div>
 <a class="back-home" href="../../../index.html">← 返回悟理</a>
 <div class="reveal"><div class="slides">
     <!-- WULI L4 OPENING BEGIN: new pages 1–3; original slides follow unchanged. -->
@@ -2107,7 +2107,6 @@
         requestAnimationFrame(() => root.removeAttribute('data-wuli-startup'));
     } catch (error) {
         root.dataset.wuliStartup = 'error';
-        document.querySelector('#wuli-startup-status span').textContent = '课件加载失败，请刷新页面重试。';
         console.error('课件初始化失败', error);
     }
 </script>
