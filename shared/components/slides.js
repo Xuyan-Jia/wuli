@@ -22,7 +22,7 @@ export async function createSlides(options = {}) {
         controls:false, progress:false, slideNumber:false,
         hash:true, history:false, center:false,
         transition:'fade', transitionSpeed:'fast', autoSlide:0,
-        loop:false, touch:false,
+        loop:false, touch:false, fragments:true,
         keyboardCondition: e => !e.target?.closest?.('input, select, textarea, button, [contenteditable]'),
         ...options
     });
@@ -81,7 +81,7 @@ export async function createSlides(options = {}) {
             if (value && Number.isInteger(page)
                 && page >= 1 && page <= slides.length) {
                 const indices = deck.getIndices(slides[page-1]);
-                deck.slide(indices.h, indices.v);
+                deck.slide(indices.h, indices.v, -1);
                 pageJump.blur();
             } else {
                 pageJump.select();
@@ -108,8 +108,15 @@ export async function createSlides(options = {}) {
             pageJump.value = String(index+1);
         }
         bar.querySelector('.page-total').textContent = `/ ${slides.length}`;
-        previous.disabled = index <= 0;
-        next.disabled = index >= slides.length-1;
+        const fragments = deck.availableFragments();
+        previous.disabled = index <= 0 && !fragments.prev;
+        next.disabled = index >= slides.length-1 && !fragments.next;
+
+        previous.title = fragments.prev ? '上一步动画' : '上一页';
+        next.title = fragments.next ? '下一步动画' : '下一页';
+
+        previous.setAttribute('aria-label', previous.title);
+        next.setAttribute('aria-label', next.title);
         document.body.classList.toggle('dark-slide', current?.classList.contains('cover') ?? false);
     }
     previous.addEventListener('click', e => { deck.prev(); if(e.detail) previous.blur(); });
@@ -155,6 +162,38 @@ export async function createSlides(options = {}) {
             deck.layout(); sync(); checkLayout();
         });
     }
+
+    // WULI STEP NAVIGATION
+    // Interactive elements never trigger presentation navigation.
+    const interactiveSelector = [
+        'a', 'button', 'input', 'select', 'textarea',
+        'label', 'audio', 'video', 'iframe',
+        'summary', '[contenteditable]',
+        '[role="button"]', '[role="slider"]',
+        '[data-prevent-swipe]', '[data-no-advance]',
+        '.experiment', '.b3-lab',
+        '.presentation-toolbar'
+    ].join(',');
+
+    container.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0) return;
+        if (event.ctrlKey || event.metaKey ||
+            event.altKey || event.shiftKey) return;
+
+        if (!(event.target instanceof Element)) return;
+        if (event.target.closest(interactiveSelector)) return;
+        if (deck.isOverview() || deck.isPaused()) return;
+
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed) return;
+
+        deck.next();
+    });
+
+    // Synchronize toolbar state when fragments change.
+    deck.on('fragmentshown', sync);
+    deck.on('fragmenthidden', sync);
+
     deck.on('slidechanged', refresh);
     window.addEventListener('resize', refresh);
     document.addEventListener('fullscreenchange', () => {
