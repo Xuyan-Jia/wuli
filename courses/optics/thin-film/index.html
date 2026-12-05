@@ -1,12 +1,28 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-wuli-startup="loading">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>薄膜干涉 · 悟理</title>
+    <!-- Critical first-paint guard: keep the presentation hidden until initialization succeeds. -->
+    <style>
+        html[data-wuli-startup], html[data-wuli-startup] body { margin:0; background:#100e17; }
+        html[data-wuli-startup] .reveal,
+        html[data-wuli-startup] .back-home,
+        html[data-wuli-startup] .presentation-toolbar { opacity:0 !important; pointer-events:none !important; }
+        #wuli-startup-status { display:none; }
+        html[data-wuli-startup] #wuli-startup-status {
+            display:grid; place-content:center; gap:16px; position:fixed; inset:0;
+            text-align:center; color:#e8ded0; background:#100e17; z-index:10000;
+            font:16px/1.6 system-ui,sans-serif;
+        }
+        #wuli-startup-status a { display:none; color:inherit; }
+        html[data-wuli-startup="error"] #wuli-startup-status a { display:inline; }
+    </style>
     <link rel="stylesheet" href="./opening.css">
 </head>
 <body>
+<div id="wuli-startup-status" role="status"><span>正在载入课件…</span><a href="../../../index.html">返回悟理</a></div>
 <a class="back-home" href="../../../index.html">← 返回悟理</a>
 <div class="reveal"><div class="slides">
     <!-- WULI L4 OPENING BEGIN: new pages 1–3; original slides follow unchanged. -->
@@ -2079,7 +2095,21 @@
 <!-- WULI P35-P36 END -->
 
 </div></div>
-<script type="module" src="./opening.js"></script>
-<script type="module" src="./lesson.js"></script>
+<script type="module">
+    const root = document.documentElement;
+    try {
+        await Promise.all([import('./opening.js'), import('./lesson.js')]);
+        const current = document.querySelector('.reveal .slides section.present');
+        await Promise.all([
+            document.fonts.ready,
+            ...Array.from(current?.querySelectorAll('img') ?? [], img => img.decode())
+        ]);
+        requestAnimationFrame(() => root.removeAttribute('data-wuli-startup'));
+    } catch (error) {
+        root.dataset.wuliStartup = 'error';
+        document.querySelector('#wuli-startup-status span').textContent = '课件加载失败，请刷新页面重试。';
+        console.error('课件初始化失败', error);
+    }
+</script>
 </body>
 </html>
