@@ -39,3 +39,30 @@ jobs:
           path: ${{ runner.temp }}/wuli-assets/
           if-no-files-found: error
           retention-days: 3
+
+  snapshot:
+    # Export only committed public source; no credentials, dependencies or caches.
+    if: >-
+      github.event_name == 'issues' &&
+      github.actor == github.repository_owner &&
+      github.event.issue.user.login == github.repository_owner &&
+      startsWith(github.event.issue.title, 'wuli-source:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Archive checked-out revision
+        run: |
+          mkdir -p "$RUNNER_TEMP/wuli-source"
+          git archive --format=zip --output="$RUNNER_TEMP/wuli-source/source.zip" HEAD
+          git rev-parse HEAD > "$RUNNER_TEMP/wuli-source/revision.txt"
+          cd "$RUNNER_TEMP/wuli-source"
+          sha256sum source.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wuli-source-${{ github.run_id }}
+          path: ${{ runner.temp }}/wuli-source/
+          if-no-files-found: error
+          retention-days: 1
