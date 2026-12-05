@@ -46,7 +46,7 @@
 .reveal .wo-metrology .wo-overline{margin:0 0 12px}
 .reveal .wo-metrology .wo-gap{height:190px;margin:0 0 15px}
 .reveal .wo-metrology .wo-formula-label{margin:0 0 12px}
-.reveal .wo-metrology .wo-number{font:400 74px/1.18 Arial,Helvetica,sans-serif;letter-spacing:-1.5px;margin:0 0 13px;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
-.reveal .wo-metrology .wo-number span{font-size:37px;letter-spacing:0;vertical-align:baseline}
+.reveal .wo-metrology .wo-number{font:400 80px/1.10 KaTeX_Main,"Times New Roman",serif;letter-spacing:0;margin:0 0 13px;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.reveal .wo-metrology .wo-number span{font-size:38px;letter-spacing:0;vertical-align:baseline}
 .reveal .wo-metrology .wo-formula{margin:0 0 14px;line-height:1.4}
 .reveal .wo-metrology .wo-caption{margin:0}
