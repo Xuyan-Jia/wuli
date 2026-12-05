@@ -1,0 +1,40 @@
+name: Wuli visual assets
+run-name: Wuli assets ${{ github.event_name == 'issues' && format('issue #{0}', github.event.issue.number) || format('manual #{0}', github.run_number) }}
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: 'JSON manifest with direct HTTPS image URLs'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  fetch:
+    # Public repo: only the owner can trigger downloads. Never execute issue text.
+    if: >-
+      github.actor == github.repository_owner &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.issue.user.login == github.repository_owner &&
+        startsWith(github.event.issue.title, 'wuli-assets:')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download images
+        env:
+          ASSET_MANIFEST: ${{ github.event_name == 'issues' && github.event.issue.body || inputs.manifest }}
+        run: |
+          printf '%s' "$ASSET_MANIFEST" > "$RUNNER_TEMP/wuli-assets.json"
+          python3 tools/fetch_assets.py "$RUNNER_TEMP/wuli-assets.json" --output "$RUNNER_TEMP/wuli-assets"
+      - name: Package original images
+        uses: actions/upload-artifact@v4
+        with:
+          name: wuli-assets-${{ github.run_id }}
+          path: ${{ runner.temp }}/wuli-assets/
+          if-no-files-found: error
+          retention-days: 3
