@@ -1,7 +1,5 @@
 import Reveal from 'reveal.js';
 import renderMathInElement from 'katex/contrib/auto-render';
-import 'reveal.js/reveal.css';
-import 'katex/dist/katex.min.css';
 
 // One logical slide, regardless of browser window or projector aspect ratio.
 export async function createSlides(options = {}) {

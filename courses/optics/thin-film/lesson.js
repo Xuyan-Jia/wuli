@@ -1,10 +1,6 @@
 import { initPart4 } from './part4.js';
 import { createSlides } from '../../../shared/components/slides.js';
-import '../../../shared/themes/optics.css';
-import './lesson-extra.css';
-import './part2.css';
 import { initPart2 } from './part2.js';
-import './part3.css';
 import { initPart3 } from './part3.js';
 import { bindExperimentLifecycle } from './experiments.js';
 
