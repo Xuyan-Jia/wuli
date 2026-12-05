@@ -1,5 +1,6 @@
 name: Wuli visual assets
-run-name: Wuli assets ${{ github.event_name == 'issues' && format('issue #{0}', github.event.issue.number) || format('manual #{0}', github.run_number) }}
+run-name: >-
+  Wuli assets ${{ github.event_name == 'issues' && format('issue #{0}', github.event.issue.number) || format('manual #{0}', github.run_number) }}
 on:
   issues:
     types: [opened]
