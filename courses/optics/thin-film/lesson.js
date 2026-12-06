@@ -1,4 +1,4 @@
-import './phase.js';
+import { bindPhaseLifecycle } from './phase.js';
 import { bindMechanismLifecycle } from './mechanisms.js';
 import { initPart4 } from './part4.js';
 import { createSlides } from '../../../shared/components/slides.js';
@@ -96,3 +96,4 @@ initPart4();
 const deck = await createSlides();
 bindExperimentLifecycle(deck);
 bindMechanismLifecycle(deck);
+bindPhaseLifecycle(deck);
