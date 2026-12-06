@@ -1,117 +1,43 @@
-// 首页科学视觉：星空、波纹与牛顿环。
-// 不依赖第三方库，可离线运行。
-
-function prepareCanvas(canvas) {
-    const rect = canvas.getBoundingClientRect();
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-
-    canvas.width = Math.max(1, Math.round(rect.width * ratio));
-    canvas.height = Math.max(1, Math.round(rect.height * ratio));
-
-    const ctx = canvas.getContext("2d");
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-    return {
-        ctx,
-        width: rect.width,
-        height: rect.height
-    };
+// Two coherent point sources: equal-amplitude scalar model, not a photograph.
+// All distances use the same arbitrary spatial unit. Colour and edge taper are artistic.
+const canvas = document.getElementById('interference-field');
+const slider = document.getElementById('phase');
+const output = document.getElementById('phase-value');
+const reset = document.getElementById('phase-reset');
+const ctx = canvas.getContext('2d', {alpha:false});
+const w = canvas.width, h = canvas.height, size = w*h;
+const separation = 1.1, wavelength = .19, scale = w/4.2;
+const real = new Float32Array(size), imag = new Float32Array(size), taper = new Float32Array(size);
+const image = ctx.createImageData(w,h);
+for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const u=(x-w/2)/scale,v=(y-h/2)/scale,k=y*w+x;
+  const r1=Math.hypot(u+separation/2,v),r2=Math.hypot(u-separation/2,v);
+  const phase=2*Math.PI*(r2-r1)/wavelength;
+  real[k]=Math.cos(phase);imag[k]=Math.sin(phase);
+  taper[k]=Math.max(0,Math.min(1,(1-Math.pow(Math.abs(u)/2.12,4))*(1-Math.pow(Math.abs(v)/1.58,4))));
 }
-
-const universe = document.getElementById("universe");
-
-const stars = Array.from({ length: 180 }, () => ({
-    x: Math.random(),
-    y: Math.random(),
-    radius: 0.3 + Math.random() * 1.1,
-    alpha: 0.15 + Math.random() * 0.65
-}));
-
-function drawUniverse(time = 0) {
-    const { ctx, width: w, height: h } = prepareCanvas(universe);
-
-    for (const star of stars) {
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(205, 228, 242, ${star.alpha})`;
-        ctx.arc(star.x * w, star.y * h,
-                star.radius, 0, 2 * Math.PI);
-        ctx.fill();
-    }
-
-    const count = 35;
-
-    for (let i = 0; i < count; i++) {
-        ctx.beginPath();
-
-        const gradient = ctx.createLinearGradient(0, 0, w, 0);
-        gradient.addColorStop(0, "rgba(155,191,203,0.02)");
-        gradient.addColorStop(0.65, "rgba(155,191,203,0.40)");
-        gradient.addColorStop(1, "rgba(217,180,119,0.12)");
-
-        ctx.strokeStyle = gradient;
-        ctx.lineWidth = 0.8;
-
-        for (let j = 0; j <= 180; j++) {
-            const u = j / 180;
-            const envelope = Math.exp(-Math.pow((u - 0.72) / 0.32, 2));
-
-            const y = h * (
-                0.65 + i * 0.009
-                + 0.10 * envelope
-                * Math.sin(9 * u + i * 0.12 + time)
-            );
-
-            if (j === 0) ctx.moveTo(u * w, y);
-            else ctx.lineTo(u * w, y);
-        }
-
-        ctx.stroke();
-    }
+function draw(){
+  const angle=Number(slider.value),phi=angle*Math.PI/180,c=Math.cos(phi),s=Math.sin(phi);
+  output.value=angle+'°';
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const k=y*w+x,p=4*k;
+    const I=Math.max(0,Math.min(1,.5*(1+real[k]*c-imag[k]*s)));
+    const value=Math.pow(I,2.5)*taper[k];
+    const warm=.5+.5*Math.sin((x/w-.5)*Math.PI);
+    image.data[p]=16+value*(61+153*warm);
+    image.data[p+1]=27+value*(147+28*warm);
+    image.data[p+2]=33+value*(153-51*warm);
+    image.data[p+3]=255;
+  }
+  ctx.putImageData(image,0,0);
+  for(const sign of [-1,1]){
+    const x=w/2+sign*separation/2*scale,y=h/2;
+    ctx.beginPath();ctx.arc(x,y,5,0,2*Math.PI);ctx.fillStyle='#fff0bc';ctx.fill();
+    ctx.beginPath();ctx.arc(x,y,10,0,2*Math.PI);ctx.strokeStyle='#fff0bc';ctx.lineWidth=1;ctx.stroke();
+  }
 }
-
-// 牛顿环：等振幅双光束、近轴近似、一次相对半波损失。
-// I / Imax = sin²(π r² / (λ R))
-// 采用归一化空间坐标和艺术化色调作为课程封面。
-
-function drawNewtonRings() {
-    const canvas = document.getElementById("newton-rings");
-    const { ctx, width: w, height: h } = prepareCanvas(canvas);
-
-    if (w < 1 || h < 1) return;
-
-    const W = canvas.width;
-    const H = canvas.height;
-    const image = ctx.createImageData(W, H);
-    const scale = Math.min(W, H) * 0.5;
-
-    for (let y = 0; y < H; y++) {
-        for (let x = 0; x < W; x++) {
-            const dx = (x - W / 2) / scale;
-            const dy = (y - H / 2) / scale;
-            const r2 = dx * dx + dy * dy;
-
-            const intensity = Math.pow(
-                Math.sin(Math.PI * 12 * r2), 2
-            );
-
-            const envelope = Math.exp(-0.55 * r2);
-            const value = intensity * envelope;
-            const k = (y * W + x) * 4;
-
-            image.data[k]     = 9  + 142 * value;
-            image.data[k + 1] = 20 + 171 * value;
-            image.data[k + 2] = 30 + 179 * value;
-            image.data[k + 3] = 255;
-        }
-    }
-
-    ctx.putImageData(image, 0, 0);
-}
-
-function render() {
-    drawUniverse();
-    drawNewtonRings();
-}
-
-window.addEventListener("resize", render);
-render();
+let frame=0;
+function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw);}
+slider.addEventListener('input',schedule);
+reset.addEventListener('click',()=>{slider.value='0';schedule();});
+draw();
