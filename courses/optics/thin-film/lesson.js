@@ -1,3 +1,4 @@
+import { bindReflectionLifecycle } from './reflection.js';
 import { bindPhaseLifecycle } from './phase.js';
 import { bindMechanismLifecycle } from './mechanisms.js';
 import { initPart4 } from './part4.js';
@@ -97,3 +98,4 @@ const deck = await createSlides();
 bindExperimentLifecycle(deck);
 bindMechanismLifecycle(deck);
 bindPhaseLifecycle(deck);
+bindReflectionLifecycle(deck);

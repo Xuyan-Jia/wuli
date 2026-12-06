@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="./opening.css">
     <link rel="stylesheet" href="./mechanisms.css">
     <link rel="stylesheet" href="./phase.css">
+    <link rel="stylesheet" href="./reflection.css">
     <link rel="preload" as="image" href="./assets/opening-soap.webp">
     <!-- Until Reveal takes over, render the actual first slide at its normal 16:9 scale. -->
     <style>
@@ -150,6 +151,42 @@
       <aside class="notes">对应原 P08。两波同频、同偏振、同一介质且同向传播，以 A₁ 为振幅单位；I₁ 为第一束的时间平均光强。两波初相位相同，传播光程差决定相位差，暂不计反射附加相位。合成振幅为 A₁√(1+a²+2a cos Δφ)。极小仅在等振幅时为零；a=0 时无干涉调制。播放仅推进共同时间，相位差固定，时间平均光强不变。预设相长相消取 a=1。</aside>
     </section>
     <!-- WULI L4 PHASE END -->
+    <!-- WULI L4 REFLECTION BEGIN -->
+    <section id="l4-reflection-09" class="wr-page wr-lab" data-background-color="#101b21">
+      <div class="wr-mast"><span>悟理　/　反射相位</span><span>08　·　PHASE ON REFLECTION</span></div>
+      <h2>反射，不只是改变传播方向。</h2>
+      <div class="wr-art"><svg id="wr-waves" viewBox="0 0 910 380" role="img" aria-label="入射、反射及透射电场在同一空间和振幅尺度下的波形；界面处用圆点标记瞬时电场"></svg></div>
+      <div class="wr-reading fragment fade-in" data-fragment-index="0">
+        <p class="wr-label">界面处 · 反射相位变化</p>
+        <div id="wr-phase" class="wr-phase" aria-live="polite">π <small>反相</small></div>
+        <div class="wr-energy"><div><span>反射率 R</span><strong id="wr-R">11.1%</strong></div><div><span>透射率 T</span><strong id="wr-T">88.9%</strong></div></div>
+        <div class="wr-energy-track" aria-hidden="true"><i id="wr-energy-r"></i><i id="wr-energy-t"></i></div>
+        <div class="wr-rules fragment fade-in" data-fragment-index="1"><p id="wr-low">疏 → 密　反射相位增加 π</p><p id="wr-high">密 → 疏　反射相位不变</p><p id="wr-equal">折射率相同　无反射</p></div>
+      </div>
+      <div class="wr-controls fragment fade-in" data-fragment-index="1" data-prevent-swipe data-no-advance>
+        <div class="wr-sliders"><label>入射介质 n₁ <output id="wr-n1-out">1.0</output><input id="wr-n1" type="range" min="1" max="2.5" step=".1" value="1"></label><label>透射介质 n₂ <output id="wr-n2-out">2.0</output><input id="wr-n2" type="range" min="1" max="2.5" step=".1" value="2"></label><label>时间 t/T <output id="wr-time-out">0.00</output><input id="wr-time" type="range" min="0" max="1" step=".01" value="0"></label></div>
+        <div class="wr-buttons"><button id="wr-play" type="button" aria-pressed="false">▶ 播放</button><button id="wr-swap" type="button">交换介质</button><button id="wr-reset" type="button">↺ 重置</button><span>垂直入射 · 透明、非磁介质</span></div>
+      </div>
+      <p class="wr-footer fragment fade-in" data-fragment-index="2">半波损失，是相位的跃迁，而不是损失一半的能量。</p>
+      <aside class="notes">对应原 P09。三个电场采用统一振幅尺度，分别绘制而非把它们误作三条空间光路；横轴为 x/λ₀。界面 x=0，E_i=cos(k₁x−ωt)，E_r=r_E cos(−k₁x−ωt)，E_t=t_E cos(k₂x−ωt)。圆点是界面处瞬时电场，比较入射与反射的相位。采用共享 Fresnel 法向入射模型，R+T=1；n₁=n₂ 时无反射，反射相位无定义。动画仅推进时间，反射率和透射率不变。</aside>
+    </section>
+    <section id="l4-reflection-10" class="wr-page wr-proof" data-background-color="#f6f3eb">
+      <div class="wr-mast"><span>悟理　/　电磁场边界条件</span><span>09　·　BOUNDARY CONDITIONS</span></div>
+      <h2>半波损失，源于场在界面上的连续性。</h2>
+      <div class="wr-boundary"><svg viewBox="0 0 640 230" role="img" aria-label="法向入射的三束波；入射和透射沿正 x 方向，反射沿负 x 方向；统一电场偏振方向为 y">
+        <defs><marker id="wr-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+        <rect x="322" y="8" width="310" height="188" fill="#dce9e6"/><path d="M322 8V196" stroke="#76979b" stroke-width="2"/>
+        <g font-size="23" fill="#526e73"><text x="16" y="30">介质 n₁</text><text x="340" y="30">介质 n₂</text><text x="322" y="225" text-anchor="middle">x = 0</text></g>
+        <g fill="none" stroke-width="4" marker-end="url(#wr-arrow)"><path d="M46 76H306" stroke="#236e80"/><path d="M306 140H46" stroke="#745698"/><path d="M338 76H600" stroke="#98602d"/></g>
+        <g font-size="24"><text x="49" y="65" fill="#236e80">入射 Eᵢ</text><text x="49" y="129" fill="#745698">反射 Eᵣ</text><text x="340" y="65" fill="#98602d">透射 Eₜ</text></g>
+        <g stroke="#526e73" stroke-width="1.8" fill="none" marker-end="url(#wr-arrow)"><path d="M523 174h72"/><path d="M523 174v-48"/></g><g font-size="20" fill="#526e73"><text x="600" y="181">x</text><text x="511" y="120">y</text><text x="375" y="177">E 沿 y 方向</text></g>
+      </svg><p>取同一电场偏振方向，振幅带符号。</p></div>
+      <div class="wr-boundary-eqs fragment fade-in" data-fragment-index="0"><div><span>电场切向分量连续</span><div>\[E_i+E_r=E_t\]</div></div><div><span>磁场切向分量连续</span><div>\[n_1(E_i-E_r)=n_2E_t\]</div><small>反射波传播方向相反，磁场项变号。</small></div></div>
+      <div class="wr-derivation"><div class="wr-coeff fragment fade-in" data-fragment-index="1"><p class="wr-label">联立边界条件 · 振幅反射系数</p><div>\[r_E=\frac{E_r}{E_i}=\frac{n_1-n_2}{n_1+n_2}\]</div></div><div class="wr-minus fragment fade-in" data-fragment-index="2"><p>当 \(n_1&lt;n_2\) 时，\(r_E&lt;0\)。</p><div>\[-\cos\theta=\cos(\theta+\pi)\]</div></div><div class="wr-equivalent fragment fade-in" data-fragment-index="3"><span>相位 π 等效于附加光程</span><div>\[\Delta L_r=\frac{\lambda_0}{2}\]</div><small>模 λ₀</small></div></div>
+      <p class="wr-footer fragment fade-in" data-fragment-index="3">透明、非磁介质 · 垂直入射 · n₁ = n₂ 时反射相位无定义。</p>
+      <aside class="notes">对应原 P10。无自由面电流，电、磁场切向分量连续；非磁介质中 H=nE/Z₀，反射波传播方向反转故 H_r=−n₁E_r/Z₀。联立得 r_E。相位增加 π 等效光程 λ₀/2（模 λ₀）。这里只讨论垂直入射，斜入射及全反射需区分偏振和相位，不将本结论无条件推广。</aside>
+    </section>
+    <!-- WULI L4 REFLECTION END -->
 
     <!-- P01. Artwork is an illustrative spectral thin-film calculation. -->
     <section class="cover" data-background-color="#0a1c2b">
