@@ -1,3 +1,4 @@
+import './total.js';
 import './geometry.js';
 import { bindReflectionLifecycle } from './reflection.js';
 import { bindPhaseLifecycle } from './phase.js';

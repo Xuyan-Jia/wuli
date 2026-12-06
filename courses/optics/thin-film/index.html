@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="./phase.css">
     <link rel="stylesheet" href="./reflection.css">
     <link rel="stylesheet" href="./geometry.css">
+    <link rel="stylesheet" href="./total.css">
     <link rel="preload" as="image" href="./assets/opening-soap.webp">
     <!-- Until Reveal takes over, render the actual first slide at its normal 16:9 scale. -->
     <style>
@@ -215,6 +216,46 @@
       <aside class="notes">对应原 P13。AD=AC sin i，AB=BC=d/cos r。n₁sin i=n₂sin r，因此 ΔL_p=2n₂d/cos r−2n₂d tan r sin r=2n₂d(1−sin²r)/cos r=2n₂d cos r。结果只包含传播光程差，不含反射附加相位。图中直角三角形沿用前页 A、B、C、D；辅助点 H 是 B 到 AC 的垂足。</aside>
     </section>
     <!-- WULI L4 GEOMETRY END -->
+    <!-- WULI L4 TOTAL BEGIN -->
+    <section id="l4-total-14" class="wt-page wt-sum" data-background-color="#101b21">
+      <div class="wt-mast"><span>悟理　/　总相位差</span><span>13　·　THE TWO ORIGINS OF PHASE</span></div>
+      <h2>光的相位，记住了路径，也记住了界面。</h2>
+      <div class="wt-causes">
+        <article><h3><span>01</span> 传播相位差</h3><svg id="wt-propagation" viewBox="0 0 660 208" role="img" aria-label="两束光因不同传播光程产生相位差的电场示意"></svg><div class="wt-equation">\[\Delta\phi_p=\frac{4\pi n_2d\cos r}{\lambda_0}\]</div><p>不同的光程，不同的相位积累。</p></article>
+        <article class="fragment fade-in" data-fragment-index="0"><h3><span>02</span> 反射附加相位差</h3><svg id="wt-reflection" viewBox="0 0 660 208" role="img" aria-label="反射相位增加π时，电场波形反相"></svg><div class="wt-equation">\[\Delta\phi_r=\phi_{r2}-\phi_{r1}\]</div><p>近垂直入射，有相对半波损失时为 π（模 2π）。</p></article>
+      </div>
+      <div class="wt-total fragment fade-in" data-fragment-index="1"><span>同一参考面上的总相位差</span><div>\[\Delta\phi=\frac{4\pi n_2d\cos r}{\lambda_0}+\Delta\phi_r\]</div></div>
+      <p class="wt-footer fragment fade-in" data-fragment-index="1">附加相位不是实际传播距离，也不是能量损失。</p>
+      <aside class="notes">原 P14。两束反射光来自同一入射波，在共同参考面比较相位。左图以 π/3 为示例，右图以一次反相为示例，波形分别归一化；不表示特定薄膜的反射振幅。近垂直入射透明非磁介质的反射相位为 0 或 π；一般角度须考虑偏振及复反射系数。相位按前述正传播积累约定。</aside>
+    </section>
+    <section id="l4-total-15" class="wt-page wt-paper wt-layer" data-background-color="#f6f3eb">
+      <div class="wt-mast"><span>悟理　/　相对半波损失</span><span>14　·　RELATIVE REFLECTION PHASE</span></div>
+      <h2>两次反射，究竟相差多少相位？</h2>
+      <div class="wt-layer-art"><svg viewBox="0 0 850 350" role="img" aria-label="垂直入射的两条主要反射路径，分别在上界面和下界面反射；路径横向错开以便示意">
+        <defs><marker id="wt-blue-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#236e80"/></marker><marker id="wt-gold-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#98602d"/></marker></defs>
+        <path d="M0 112H850V247H0Z" fill="#dce9e6"/><path d="M0 247H850V318H0Z" fill="#e9e2d4"/><path d="M0 112H850M0 247H850" stroke="#809a99" stroke-width="1.5"/>
+        <g fill="#526e73" font-size="23"><text id="wt-label1" x="18" y="70">上层 n₁ = 1.00</text><text id="wt-label2" x="18" y="185">薄膜 n₂ = 1.50</text><text id="wt-label3" x="18" y="289">下层 n₃ = 1.00</text><text x="850" y="345" text-anchor="end" font-size="20">垂直光路横向错开，仅为示意</text></g>
+        <g fill="none" stroke="#236e80" stroke-width="4" marker-end="url(#wt-blue-arrow)"><path d="M322 45V112"/><path id="wt-ray1" d="M354 112V45"/></g><path id="wt-join1" d="M322 112H354" stroke="#236e80" stroke-dasharray="3 4" stroke-width="1.4"/>
+        <g fill="none" stroke="#98602d" stroke-width="4" marker-end="url(#wt-gold-arrow)"><path d="M580 45V247"/><path id="wt-ray2" d="M612 247V45"/></g><path id="wt-join2" d="M580 247H612" stroke="#98602d" stroke-dasharray="3 4" stroke-width="1.4"/>
+        <g font-size="24"><text x="338" y="27" text-anchor="middle" fill="#236e80">光束 1</text><text x="596" y="27" text-anchor="middle" fill="#98602d">光束 2</text><text id="wt-top-phase" class="fragment fade-in" data-fragment-index="0" x="378" y="103" fill="#236e80">π</text><text id="wt-bottom-phase" class="fragment fade-in" data-fragment-index="1" x="636" y="239" fill="#98602d">0</text></g>
+      </svg></div>
+      <div class="wt-layer-read"><div class="wt-interface fragment fade-in" data-fragment-index="0"><span>上界面 · 光束 1</span><div>\[r_{12}=\frac{n_1-n_2}{n_1+n_2}\]</div><strong id="wt-phase1">π · 反相</strong></div><div class="wt-interface fragment fade-in" data-fragment-index="1"><span>下界面 · 光束 2</span><div>\[r_{23}=\frac{n_2-n_3}{n_2+n_3}\]</div><strong id="wt-phase2">0 · 同相</strong></div><div class="wt-relative fragment fade-in" data-fragment-index="2"><span>相对反射相位（模 2π）</span><div id="wt-relative" aria-live="polite">π <small>有相对半波损失</small></div></div></div>
+      <div class="wt-controls fragment fade-in" data-fragment-index="2" data-no-advance data-prevent-swipe><div class="wt-sliders"><label>上层 n₁ <output id="wt-n1-out">1.00</output><input id="wt-n1" type="range" min="1" max="2.5" step=".01" value="1"></label><label>薄膜 n₂ <output id="wt-n2-out">1.50</output><input id="wt-n2" type="range" min="1" max="2.5" step=".01" value="1.5"></label><label>下层 n₃ <output id="wt-n3-out">1.00</output><input id="wt-n3" type="range" min="1" max="2.5" step=".01" value="1"></label></div><div class="wt-presets"><button type="button" id="wt-air">空气–膜–空气</button><button type="button" id="wt-ar">增透膜</button><button type="button" id="wt-wedge">空气劈尖</button></div></div>
+      <p class="wt-footer fragment fade-in" data-fragment-index="2">两次都反相，是否仍有相对半波损失？<small>透明、非磁介质 · 垂直入射；任一界面无反射，此两束光不能形成干涉。</small></p>
+      <aside class="notes">原 P15。垂直入射时两条路径在几何上重合，图中横向错开以区分光束，虚线不代表传播。透明非磁介质的透射振幅系数为正，不引入额外相位。任一反射系数为零则该反射束不存在，相对反射相位无定义。增透膜预设只演示反射相位，实际减反还需膜厚与振幅条件；空气劈尖预设只演示局部三层介质的反射相位。</aside>
+    </section>
+    <section id="l4-total-16" class="wt-page wt-fringes" data-background-color="#101b21">
+      <div class="wt-mast"><span>悟理　/　明暗条件</span><span>15　·　CONTRAST REVERSAL</span></div>
+      <h2>半个周期，足以让明暗互换。</h2>
+      <div class="wt-fringe-body"><div class="wt-axis">传播光程差 / 真空波长 <span>ΔLₚ/λ₀</span></div>
+        <div class="wt-band-row"><div><h3>无相对半波损失 <span>Δφᵣ = 0</span></h3><svg id="wt-band0" viewBox="0 0 820 105" role="img" aria-label="无相对半波损失，整数光程差处为亮纹，半整数处为暗纹"></svg></div><div class="wt-conditions"><div><span>亮 · 极大</span><div>\[2n_2d\cos r=m\lambda_0\]</div></div><div><span>暗 · 极小</span><div>\[2n_2d\cos r=(m+\tfrac12)\lambda_0\]</div></div></div></div>
+        <div class="wt-band-row fragment fade-in" data-fragment-index="0"><div><h3>有相对半波损失 <span>Δφᵣ = π</span></h3><svg id="wt-band1" viewBox="0 0 820 105" role="img" aria-label="有相对半波损失，整数光程差处为暗纹，半整数处为亮纹"></svg></div><div class="wt-conditions"><div><span>亮 · 极大</span><div>\[2n_2d\cos r=(m+\tfrac12)\lambda_0\]</div></div><div><span>暗 · 极小</span><div>\[2n_2d\cos r=m\lambda_0\]</div></div></div></div>
+      </div>
+      <div class="wt-intensity fragment fade-in" data-fragment-index="1"><div>\[I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\phi\]</div><p>相消是光强极小；只有等振幅时，才完全变暗。<small>光强带：等振幅双光束归一化模型 · 非实际空间条纹或反射率</small></p></div>
+      <p class="wt-footer fragment fade-in" data-fragment-index="1">m 为非负整数，取满足几何条件的级次；反射相位按近垂直入射处理。</p>
+      <aside class="notes">原 P16。横轴不是空间位置，而是传播光程差与真空波长之比；同一横坐标的两条光强带相反。带图采用等振幅模型 I/Imax=(1+cos(2πu+Δφr))/2，并以金色编码亮度。任意非零两束振幅的极值相位条件相同，但极小未必为零。实际反射光需考虑偏振、振幅、多光束等条件。</aside>
+    </section>
+    <!-- WULI L4 TOTAL END -->
 
     <!-- P01. Artwork is an illustrative spectral thin-film calculation. -->
     <section class="cover" data-background-color="#0a1c2b">
