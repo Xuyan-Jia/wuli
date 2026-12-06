@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="./mechanisms.css">
     <link rel="stylesheet" href="./phase.css">
     <link rel="stylesheet" href="./reflection.css">
+    <link rel="stylesheet" href="./geometry.css">
     <link rel="preload" as="image" href="./assets/opening-soap.webp">
     <!-- Until Reveal takes over, render the actual first slide at its normal 16:9 scale. -->
     <style>
@@ -187,6 +188,33 @@
       <aside class="notes">对应原 P10。无自由面电流，电、磁场切向分量连续；非磁介质中 H=nE/Z₀，反射波传播方向反转故 H_r=−n₁E_r/Z₀。联立得 r_E。相位增加 π 等效光程 λ₀/2（模 λ₀）。这里只讨论垂直入射，斜入射及全反射需区分偏振和相位，不将本结论无条件推广。</aside>
     </section>
     <!-- WULI L4 REFLECTION END -->
+    <!-- WULI L4 GEOMETRY BEGIN -->
+    <section id="l4-geometry-11" class="wg-page wg-dark" data-background-color="#101b21">
+      <div class="wg-mast"><span>悟理　/　薄膜光路</span><span>10　·　TWO REFLECTED RAYS</span></div>
+      <h2>同源的两束光，究竟相差多远？</h2>
+      <div class="wg-art"><svg id="wg-rays" viewBox="0 0 940 540" role="img" aria-label="三层平行介质中的两束反射光，标记共同起点 A、下界面反射点 B、出射点 C"></svg></div>
+      <div class="wg-copy"><p class="wg-kicker">已知条件</p><p class="wg-lead">膜厚 d，三层折射率，<br>入射角 i 与折射角 r。</p><div class="wg-math">\[n_1\sin i=n_2\sin r\]</div><div class="wg-block fragment fade-in" data-fragment-index="1"><p class="wg-kicker">所求：传播光程差</p><div class="wg-math wg-gold">\[\Delta L_p=L_{2,p}-L_{1,p}\]</div><p>先只比较传播路径，<br>暂不计反射附加相位。</p></div></div>
+      <p class="wg-footer fragment fade-in" data-fragment-index="1">光束 2 多走了 AB + BC，但光束 1 也在前进。如何公平比较？</p>
+      <aside class="notes">对应原 P11。局部平行薄膜，示意取 n₁=1、n₂=1.5、i=48°；光路按斯涅尔定律绘制，厚度非实际比例。假定两界面均有反射，忽略更高阶反射。此处只求传播光程差，反射附加相位在后续计入。</aside>
+    </section>
+    <section id="l4-geometry-12" class="wg-page wg-dark" data-background-color="#101b21">
+      <div class="wg-mast"><span>悟理　/　共同参考面</span><span>11　·　A COMMON REFERENCE</span></div>
+      <h2>在同一个参考面上比较光程。</h2>
+      <div class="wg-art"><svg id="wg-reference" viewBox="0 0 940 540" role="img" aria-label="共同参考面 CD 垂直于两束平行出射光，第一束光从 A 传播到 D，第二束从 A 经 B 传播到 C"></svg></div>
+      <div class="wg-copy wg-reference-copy"><p class="wg-kicker">01　同一起点 A</p><p class="wg-lead">两束光的终点不同，<br>不能直接比较 A 与 C。</p><div class="wg-block fragment fade-in" data-fragment-index="0"><p class="wg-kicker">02　作 CD 垂直于出射光</p><p>C 与 D 位于同一出射参考面。</p></div><div class="wg-block fragment fade-in" data-fragment-index="1"><p class="wg-kicker">03　比较传播光程</p><div class="wg-math">\[\begin{aligned}L_{1,p}&=n_1AD\\L_{2,p}&=n_2(AB+BC)\end{aligned}\]</div></div></div>
+      <div class="wg-conclusion fragment fade-in" data-fragment-index="2"><div>\[\Delta L_p=n_2(AB+BC)-n_1AD\]</div><p>CD 是相位比较的参考面，<br>不是第三束光。</p></div>
+      <aside class="notes">对应原 P12。CD 是垂直于出射方向的共同参考面在图中的截线，不意味着两束光总相位相同。出射光同向，在均匀上层介质中继续传播相同距离不会改变两者的传播相位差。D 为 C 在第一束出射光上的正交投影，AD=AC sin i。</aside>
+    </section>
+    <section id="l4-geometry-13" class="wg-page wg-paper" data-background-color="#f6f3eb">
+      <div class="wg-mast"><span>悟理　/　几何推导</span><span>12　·　THE GEOMETRY OF PHASE</span></div>
+      <h2>两条路径，一个简洁的结果。</h2>
+      <div class="wg-triangles"><svg id="wg-triangles" viewBox="0 0 700 390" role="img" aria-label="薄膜内直角三角形与外部直角三角形，展示膜厚、折射角和 AD 投影关系"></svg></div>
+      <div class="wg-lengths"><div><span>膜内往返</span><div>\[AB=BC=\frac{d}{\cos r},\quad AC=2d\tan r\]</div></div><div class="fragment fade-in" data-fragment-index="0"><span>外部投影</span><div>\[AD=AC\sin i=2d\tan r\sin i\]</div></div></div>
+      <div class="wg-proof"><p class="wg-kicker">传播光程差</p><div class="wg-math">\[\Delta L_p=n_2(AB+BC)-n_1AD\]</div><div class="fragment fade-in wg-proof-step" data-fragment-index="0"><p>代入几何长度</p><div>\[\frac{2n_2d}{\cos r}-2n_1d\tan r\sin i\]</div></div><div class="fragment fade-in wg-proof-step" data-fragment-index="1"><p>用斯涅尔定律消去 i</p><div>\[\frac{2n_2d(1-\sin^2r)}{\cos r}\]</div></div><div class="fragment fade-in wg-final" data-fragment-index="2"><div>\[\Delta L_p=2n_2d\cos r\]</div></div></div>
+      <p class="wg-footer fragment fade-in" data-fragment-index="2">几何给出路径，折射定律将两个角度化为一个。</p>
+      <aside class="notes">对应原 P13。AD=AC sin i，AB=BC=d/cos r。n₁sin i=n₂sin r，因此 ΔL_p=2n₂d/cos r−2n₂d tan r sin r=2n₂d(1−sin²r)/cos r=2n₂d cos r。结果只包含传播光程差，不含反射附加相位。图中直角三角形沿用前页 A、B、C、D；辅助点 H 是 B 到 AC 的垂足。</aside>
+    </section>
+    <!-- WULI L4 GEOMETRY END -->
 
     <!-- P01. Artwork is an illustrative spectral thin-film calculation. -->
     <section class="cover" data-background-color="#0a1c2b">
