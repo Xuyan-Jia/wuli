@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="./part3.css">
     <link rel="stylesheet" href="./opening.css">
     <link rel="stylesheet" href="./mechanisms.css">
+    <link rel="stylesheet" href="./phase.css">
     <link rel="preload" as="image" href="./assets/opening-soap.webp">
     <!-- Until Reveal takes over, render the actual first slide at its normal 16:9 scale. -->
     <style>
@@ -128,6 +129,24 @@
       <aside class="notes">原 P06 知识内容。两列波共享时间频率，空间窗口为 3λ₀，分别归一化振幅，不比较实际透射振幅。改变 n，介质波峰在相同时间内移动距离减小。后续引入光程，解释空间相位积累。</aside>
     </section>
     <!-- WULI L4 MECHANISMS END -->
+    <!-- WULI L4 PHASE BEGIN -->
+    <section id="l4-phase-07" class="wp-page wp-path" data-background-color="#f6f3eb">
+      <div class="wp-mast"><span>悟理　/　光程</span><span>06　·　OPTICAL PATH</span></div>
+      <h2>光程：把相位积累换成距离。</h2>
+      <div class="wp-path-art"><svg id="wp-path-plot" viewBox="0 0 900 450" role="img" aria-label="相同空间尺度上，真空传播两个波长与折射率为二的介质传播四个波长的对比；真空传播两倍几何距离时相位积累相同"></svg></div>
+      <div class="wp-path-copy"><p class="wp-lead">同样的几何距离，<br>不一定有同样的相位积累。</p><div class="fragment fade-in wp-step" data-fragment-index="0"><span>01　空间相位</span><div>\[\lambda=\frac{\lambda_0}{n}\]</div><div>\[\phi=\frac{2\pi l}{\lambda}=\frac{2\pi nl}{\lambda_0}\]</div></div><div class="fragment fade-in wp-step" data-fragment-index="1"><span>02　等效真空距离</span><div class="wp-emphasis">\[L=nl\]</div><p>产生相同传播相位积累的真空距离。</p></div></div>
+      <div class="wp-path-bottom fragment fade-in" data-fragment-index="2"><div>\[\phi=\frac{2\pi L}{\lambda_0}\]</div><p>光程，是用长度表达的相位积累。<small>均匀介质 · 真空波长为 λ₀</small></p></div>
+      <aside class="notes">对应原 P07。图中选择 l=2λ₀、n=2，介质内传播四个周期，真空中需要传播 2l 才有同样的相位积累。图中电场振幅分别归一化，比较的是空间相位而非透射振幅；同一空间尺度、同一时刻、起点相位相同。φ 表示正的传播相位积累 k l，不是规定某一时谐场的符号约定。均匀介质 L=nl。</aside>
+    </section>
+    <section id="l4-phase-08" class="wp-page wp-interference" data-background-color="#101b21">
+      <div class="wp-mast"><span>悟理　/　相位与叠加</span><span>07　·　PHASE &amp; SUPERPOSITION</span></div>
+      <h2>两列波相遇，相位决定怎样叠加。</h2>
+      <div class="wp-lab" data-prevent-swipe><div class="wp-plot-head"><span>同一时刻 · 电场 E/A₁</span><span>横轴 x/λ · 统一纵轴尺度</span></div><svg id="wp-sum-plot" viewBox="0 0 850 334" role="img" aria-label="两列同频波及其合成电场，三条波形采用相同振幅尺度"></svg><div class="wp-controls fragment fade-in" data-fragment-index="2"><label>相位差 <output id="wp-phase-out">90°</output><input id="wp-phase" type="range" min="0" max="360" step="5" value="90"></label><label>振幅比 <output id="wp-a-out">1.00</output><input id="wp-a" type="range" min="0" max="1" step=".05" value="1"></label><label>时间 t/T <output id="wp-time-out">0.00</output><input id="wp-time" type="range" min="0" max="1" step=".01" value="0"></label><div class="wp-presets"><button id="wp-max" type="button">相长</button><button id="wp-min" type="button">相消</button><button id="wp-reset" type="button">↺ 重置</button></div></div><p class="wp-conditions fragment fade-in" data-fragment-index="2">同频、同偏振、同初相位，在同一介质中叠加；暂不计反射附加相位。a = A₂/A₁。</p></div>
+      <div class="wp-interference-copy"><div class="wp-step fragment fade-in" data-fragment-index="0"><span>从光程差到相位差</span><div>\[\Delta\phi=\frac{2\pi\Delta L}{\lambda_0}\]</div></div><div class="wp-step fragment fade-in" data-fragment-index="1"><span>从相位差到光强</span><div>\[\frac{I}{I_1}=1+a^2+2a\cos\Delta\phi\]</div><div class="wp-intensity"><svg id="wp-intensity-plot" viewBox="0 0 500 130" role="img" aria-label="相对光强随相位差的变化，标出当前相位"></svg><div class="wp-values"><div><small>合成振幅 / A₁</small><strong id="wp-result-a">1.414</strong></div><div><small>相对光强 / I₁</small><strong id="wp-result-i">2.000</strong></div></div></div></div><div class="wp-rules fragment fade-in" data-fragment-index="2"><span>相长　\(\Delta L=m\lambda_0\)</span><span>相消　\(\Delta L=(m+\tfrac12)\lambda_0\)</span></div></div>
+      <p class="wp-footer fragment fade-in" data-fragment-index="2">相位差为 π，振幅不相等的两列波还能完全相消吗？</p>
+      <aside class="notes">对应原 P08。两列波采用相同空间波长和时间频率，以 A₁ 为振幅单位；I₁ 为第一束波的时间平均光强。在同一介质、同偏振条件下，合成振幅为 A₁√(1+a²+2a cos Δφ)。相长/相消条件指极大/极小，只有等振幅时相消才完全为零；a=0 时无干涉调制。滑块控制相位差、振幅比和同一时刻，预设相长/相消取 a=1。反射附加相位在下一教学单元引入。</aside>
+    </section>
+    <!-- WULI L4 PHASE END -->
 
     <!-- P01. Artwork is an illustrative spectral thin-film calculation. -->
     <section class="cover" data-background-color="#0a1c2b">

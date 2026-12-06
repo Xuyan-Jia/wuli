@@ -1,3 +1,4 @@
+import './phase.js';
 import { bindMechanismLifecycle } from './mechanisms.js';
 import { initPart4 } from './part4.js';
 import { createSlides } from '../../../shared/components/slides.js';
