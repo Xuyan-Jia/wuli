@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="./reflection.css">
     <link rel="stylesheet" href="./geometry.css">
     <link rel="stylesheet" href="./total.css">
+    <link rel="stylesheet" href="./observation.css">
     <link rel="preload" as="image" href="./assets/opening-soap.webp">
     <!-- Until Reveal takes over, render the actual first slide at its normal 16:9 scale. -->
     <style>
@@ -256,6 +257,35 @@
       <aside class="notes">原 P16。横轴不是空间位置，而是传播光程差与真空波长之比；同一横坐标的两条光强带相反。带图采用等振幅模型 I/Imax=(1+cos(2πu+Δφr))/2，并以金色编码亮度。任意非零两束振幅的极值相位条件相同，但极小未必为零。实际反射光需考虑偏振、振幅、多光束等条件。</aside>
     </section>
     <!-- WULI L4 TOTAL END -->
+    <!-- WULI L4 OBSERVATION BEGIN -->
+    <section id="l4-observation-17" class="wv-page wv-lab" data-background-color="#f6f3eb">
+      <div class="wv-mast"><span>悟理　/　综合实验</span><span>16　·　THE INTERFERENCE LABORATORY</span></div>
+      <h2>改变一层薄膜，光强如何回应？</h2>
+      <div class="wv-theory"><div>\[\Delta L_p=2nd\cos r\]</div><div>\[\frac{I}{I_{\max}}=\frac{1+\cos(2\pi\Delta L_p/\lambda_0+\Delta\phi_r)}{2}\]</div></div>
+      <div class="wv-chart"><svg id="wv-curve" viewBox="0 0 900 330" role="img" aria-label="归一化双光束干涉光强随膜厚的变化曲线，金色圆点为当前膜厚"></svg></div>
+      <div class="wv-read fragment fade-in" data-fragment-index="0"><div id="wv-swatch" class="wv-swatch" role="img" aria-label="归一化光强的亮度示意"></div><div class="wv-value"><span>归一化光强 I/Iₘₐₓ</span><strong id="wv-value">0.000</strong></div><div class="wv-details"><span>传播光程差 <b id="wv-opl">600.0 nm</b></span><span>折射角 r <b id="wv-r">0.0°</b></span></div></div>
+      <div class="wv-panel" data-no-advance data-prevent-swipe>
+        <h3>调节实验条件</h3>
+        <div class="wv-sliders"><label>膜厚 d <output id="wv-d-out">200 nm</output><input id="wv-d" type="range" min="0" max="1000" value="200" step="1"></label><label>折射率 n <output id="wv-n-out">1.50</output><input id="wv-n" type="range" min="1.1" max="2.5" value="1.5" step=".01"></label><label>入射角 i <output id="wv-i-out">0°</output><input id="wv-i" type="range" min="0" max="60" value="0" step="1"></label></div>
+        <div class="wv-selects"><label>真空波长 λ₀<select id="wv-lambda"><option value="450">450 nm</option><option value="589.3" selected>589.3 nm</option><option value="650">650 nm</option></select></label><label>附加相位 Δφᵣ<select id="wv-phase"><option value="0">0</option><option value="1" selected>π</option></select></label></div>
+        <div class="wv-actions"><button id="wv-play" type="button" aria-pressed="false">▶ 扫描膜厚</button><button id="wv-reset" type="button">↺ 重置</button></div>
+        <p class="wv-note">空气入射 · 等振幅双光束模型。反射附加相位独立指定；亮度设色为示意，非实际反射率。</p>
+      </div>
+      <p class="wv-footer fragment fade-in" data-fragment-index="1">其他条件固定，相邻两次光强极大对应的膜厚相差多少？</p>
+      <aside class="notes">对应原 P17。使用公共 thinFilmOpticalPath、thinFilmIntensity 和 refractionAngle；单位统一为 nm，内部角度弧度。改变膜厚时其余参数固定，扫描是一种人为的参数扫描，不是光场时间振荡。等振幅模型、附加相位作为独立变量，即使在大角度处也不是具体 Fresnel 反射率模型。相邻极大膜厚差为 λ₀/(2n cos r)。</aside>
+    </section>
+    <section id="l4-observation-18" class="wv-page wv-gallery" data-background-color="#101b21">
+      <div class="wv-mast"><span>悟理　/　统一规律</span><span>17　·　TWO WAYS TO SEE INTERFERENCE</span></div>
+      <h2>同一个规律，两种条纹。</h2>
+      <div class="wv-unify"><div>\[\Delta L_p=2nd\cos r\]</div><div class="wv-model"><span>同一折射率、波长与反射附加相位</span><small>n = 1.5 · λ₀ = 589.3 nm · Δφᵣ = π · 等振幅光强（示意设色）</small></div></div>
+      <div class="wv-pair">
+        <article><h3>等倾干涉 <span>膜厚不变 · 倾角变化</span></h3><div class="wv-visual wv-angular"><canvas id="wv-angular" width="330" height="330" role="img" aria-label="从零到十五度的入射方向角空间中，由相同极角形成的同心光强环"></canvas><div class="wv-art-text"><span>方向角空间 · d = 60 μm</span><strong>0° → 15°</strong><p>空气入射，圆心 i = 0。<br>沿半径向外，入射角增大。</p></div></div><div class="wv-explain fragment fade-in" data-fragment-index="0"><div>\[d=\mathrm{const.},\quad r\ \text{变化}\]</div><p>相同倾角，对应相同干涉相位。</p></div></article>
+        <article><h3>等厚干涉 <span>近垂直入射 · 膜厚变化</span></h3><div class="wv-visual wv-thickness"><canvas id="wv-thickness" width="620" height="240" role="img" aria-label="膜厚沿水平方向线性增加的局部薄膜，产生竖直等厚条纹"></canvas><div class="wv-thick-axis"><span>0 nm</span><span>膜厚 d →</span><span>1000 nm</span></div></div><div class="wv-explain fragment fade-in" data-fragment-index="1"><div>\[r\simeq\mathrm{const.},\quad d\ \text{变化}\]</div><p>相同膜厚，对应相同干涉相位。</p></div></article>
+      </div>
+      <p class="wv-footer fragment fade-in" data-fragment-index="2">固定不同的变量，便看见同一规律的不同形态。</p>
+      <aside class="notes">对应原 P18。两图均由 thinFilmIntensity 计算。左图是入射方向角空间的极坐标映射，不是未经透镜的实际空间屏幕图；后续 P19 解释方向如何映射到焦平面。右图采用缓变膜厚、局部平行、近垂直入射近似；相同膜厚的直线对应相同相位。两图条件相同之处为折射率、波长及附加相位，左图膜厚固定而入射角变化，右图入射角固定为零而膜厚变化。艺术设色只表达归一化强度，不表示真实反射颜色。</aside>
+    </section>
+    <!-- WULI L4 OBSERVATION END -->
 
     <!-- P01. Artwork is an illustrative spectral thin-film calculation. -->
     <section class="cover" data-background-color="#0a1c2b">

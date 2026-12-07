@@ -1,3 +1,4 @@
+import { bindObservationLifecycle } from './observation.js';
 import './total.js';
 import './geometry.js';
 import { bindReflectionLifecycle } from './reflection.js';
@@ -101,3 +102,4 @@ bindExperimentLifecycle(deck);
 bindMechanismLifecycle(deck);
 bindPhaseLifecycle(deck);
 bindReflectionLifecycle(deck);
+bindObservationLifecycle(deck);
