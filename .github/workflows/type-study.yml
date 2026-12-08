@@ -36,6 +36,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wuli-mixed-type-study
-          path: /tmp/wuli-mixed-type-study/
+          name: wuli-small-type-study
+          path: /tmp/wuli-small-type-study/
           retention-days: 1
