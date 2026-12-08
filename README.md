@@ -91,8 +91,8 @@
 - HTML 中新版标记包括 l4-opening-01 至 l4-opening-03、l4-mechanism-04 至 l4-mechanism-06、l4-phase-07 至 l4-phase-08、l4-reflection-09 至 l4-reflection-10、l4-geometry-11 至 l4-geometry-13、l4-total-14 至 l4-total-16、l4-observation-17 至 l4-observation-18；旧版 36 页已从当前 HTML 删除。
 
 - 正式备课：教师已认可力学第一章《质点运动学》六节独立课件的教学内容与总体设计。当前 [§1.1 确定质点位置的方法](courses/mechanics/kinematics-1-1/index.html) 第一批 P01–P03 已完成新一轮重构、自审及交付，待教师最终验收；首页设有创作中入口，Vite 设有独立构建入口。力学采用深墨绿、米纸、青绿、铜金的视觉语言，并根据各页科学思想选择衬线或无衬线字体。
-- P01–P03 整体重构（此前构图弃用）：P01 采用开普勒椭圆轨道等时间采样与等面积扇形，P02 以原创列车侧视图、实体与质点的同位置转换说明理想化，P03 用对数尺度比较地球半径与日地平均距离，并用地球过轴截面说明不同纬度的转动半径。保留机械运动、运动学、质点模型及适用条件等既定内容；教材知识点覆盖记录保持有效。
-- 本轮实际自审：两轮 1600×900 Chromium 资源内嵌渲染，逐个查看全部8个分步状态，正向/反向导航通过，2处 KaTeX 公式正常，未捕获页面运行错误。修正封面轨道与文字冲突、公共 definition 样式污染、尺度引线穿越数字以及初始状态留白。公共 CSS 与放映组件的 Git 哈希均与当前仓库一致；内嵌预览关闭 hash 和过渡并使用 UMD 依赖，真实 HTTP 导航受环境策略限制，尚未验证完整 Vite/Safari。课件 blob 与最终渲染源码哈希一致；直接同步 main。
+- P01–P03 再次整体重构：弃用纯程序示意图作为主视觉，采用 NASA/JSC Don Pettit 的真实星轨叠加摄影、Junyu-K 列车追随摄影和 Apollo 17 地球照片。P01 沉浸式摄影与克制标题；P02 由实拍物体和代表点标记逐步揭示质点定义、保留与忽略的信息；P03 以真实地球和独立的过轴截面示意对照公转与自转的研究目的与尺度，保留两处公式。既定知识覆盖记录不变。
+- 本轮实际自审：按 §4、§9 逐项核对；通过 GitHub Actions 获取真实摄影，核对原图 SHA-256、图像解码及授权；比较火箭长曝光与星轨照片后选择星轨。两轮 1600×900 Chromium 内嵌渲染，查看全部8个放映状态，检查3张图像解码、2处 KaTeX 公式、正反向放映，无捕获的 JavaScript 异常或公式错误。第二轮修正 P02 代表点标签、P03 图注与分隔线净空并改变整体构图；公共 CSS 和放映组件与当前仓库 Git 哈希一致，使用 UMD 内嵌适配（关闭 hash、过渡），尚未进行完整 Vite/Safari 回归。提交的源码及3张实际渲染资产逐一核对 Git blob 哈希。
 - 下一批 P04 起：参考系、运动相对性与坐标系；后续位置的三种表示及运动方程、轨迹方程。学校习题册第一章全部8题按知识归属安排：§1.3 第1、2、5、6、7题，§1.4 第3题，§1.5 第4题，§1.6 第8题；§1.1 采用教材例1.1、1.2及复习思考题。学校习题册题号不与教材章末题号混用。
 
 #### §1.1 知识覆盖记录（随批次更新）
@@ -446,6 +446,11 @@ python3 tools/fetch_assets.py /path/to/manifest.json --output ".cache/visual-ass
 ### 摄影素材署名
 
 - **Soap Film 3** — 摄影：Smouss；[Wikimedia Commons 原图与作者信息](https://commons.wikimedia.org/wiki/File:Soap_Film_3.jpg)；[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本项目对原图进行缩放、WebP 转码及展示裁切，使用于主页缩略图和薄膜干涉新版序章。文件：`courses/optics/thin-film/assets/opening-soap.webp`。完整署名保留在此处及课程相应署名/备注中。
+
+
+- **Stars in Motion** — NASA/JSC Earth Observatory，Don Pettit 摄于国际空间站，2012-04-23；ISS030-E-271644 至 ISS030-E-271714，多张长曝光叠加。NASA 公共领域影像，[原图及说明](https://science.nasa.gov/earth/earth-observatory/stars-in-motion-147990/)。文件 `courses/mechanics/kinematics-1-1/assets/stars.webp`；缩放、WebP 转码，页面展示裁切和局部渐变遮罩。不作为实际星体轨道测量图。
+- **202412 Taiwan Railway Haifeng EMU500 Tourist Train (panning photo A).jpg** — 摄影：Junyu-K，[原图及署名](https://commons.wikimedia.org/wiki/File:202412_Taiwan_Railway_Haifeng_EMU500_Tourist_Train_(panning_photo_A).jpg)，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。文件 `courses/mechanics/kinematics-1-1/assets/train.webp`；缩放、WebP 转码、展示裁切，图片衍生版本沿用 CC BY-SA 4.0；课件上的代表点为独立示意标注，不是照片测量所得质心。
+- **The Blue Marble** — Apollo 17 / NASA，AS17-148-22727，1972-12-07；[Wikimedia Commons 原图与授权说明](https://commons.wikimedia.org/wiki/File:The_Blue_Marble.jpg)，NASA 公共领域影像。文件 `courses/mechanics/kinematics-1-1/assets/earth.webp`；缩放及 WebP 转码。自转过轴截面为独立示意图，不与实拍照片进行地理配准。
 
 ## 9. 质量审核与交付标准
 
