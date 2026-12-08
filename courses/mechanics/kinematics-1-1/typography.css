@@ -1,31 +1,32 @@
 /* §1.1 typography contract — 1600 × 900 logical canvas.
-   Three controlled text roles, plus KaTeX. No remote font dependency.
+   Editorial display contrast and quiet text, plus KaTeX. No remote font dependency.
    Use these role tokens rather than introducing page-specific font families. */
 :root {
   --kin-serif: 'Source Han Serif SC','Noto Serif CJK SC','Songti SC','STSong',serif;
   --kin-sans: 'Source Han Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;
-  --kin-calligraphy: 'Kaiti SC','KaiTi','STKaiti','AR PL KaitiM GB',var(--kin-serif);
+  --kin-display: 'Source Han Serif SC','Noto Serif CJK SC','Songti SC','STSong',serif;
+  --kin-latin: 'Inter','Helvetica Neue',Arial,var(--kin-sans);
   --kin-math: KaTeX_Main,serif;
   --kin-math-italic: KaTeX_Math,KaTeX_Main,serif;
-  --kin-type-cover: 400 118px/1.15 var(--kin-calligraphy);
-  --kin-type-headline: 400 58px/1.3 var(--kin-serif);
-  --kin-type-term: 400 76px/1.2 var(--kin-calligraphy);
-  --kin-type-question: 400 46px/1.37 var(--kin-calligraphy);
-  --kin-type-closing: 400 33px/1.4 var(--kin-calligraphy);
+  --kin-type-cover: 900 128px/1.10 var(--kin-display);
+  --kin-type-headline: 600 58px/1.3 var(--kin-display);
+  --kin-type-term: 800 76px/1.2 var(--kin-display);
+  --kin-type-question: 400 46px/1.37 var(--kin-serif);
+  --kin-type-closing: 400 33px/1.4 var(--kin-serif);
   --kin-type-subtitle: 400 34px/1.55 var(--kin-serif);
   --kin-type-subheading: 500 32px/1.4 var(--kin-sans);
   --kin-type-definition: 400 31px/1.6 var(--kin-sans);
   --kin-type-body: 400 28px/1.6 var(--kin-sans);
   --kin-type-explanation: 400 26px/1.55 var(--kin-sans);
-  --kin-type-meta: 400 20px/1.45 var(--kin-sans);
+  --kin-type-meta: 400 20px/1.45 var(--kin-latin);
   --kin-type-caption: 400 20px/1.5 var(--kin-sans);
-  --kin-type-credit: 400 19px/1.45 var(--kin-sans);
+  --kin-type-credit: 400 19px/1.45 var(--kin-latin);
   --kin-type-footnote: 400 24px/1.5 var(--kin-sans);
   --kin-type-label: 500 21px/1.45 var(--kin-sans);
   --kin-size-formula: 45px;
   --kin-size-formula-compact: 43px;
-  --kin-track-cover: 8px;
-  --kin-track-headline: 2.5px;
+  --kin-track-cover: 1.5px;
+  --kin-track-headline: 1.2px;
   --kin-track-meta: 1.8px;
 }
 /* Reusable roles for future §1.1 slides. SVG text inherits the text system. */
