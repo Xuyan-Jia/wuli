@@ -16,26 +16,22 @@ jobs:
         with:
           node-version: '22'
       - run: |
-          npm ci
-          mkdir -p courses/mechanics/kinematics-1-1/.type-lab
-          curl -fLsS --retry 2 --connect-timeout 10 --max-time 60 https://github.com/TrionesType/zhuque/releases/download/v0.212/ZhuqueFangsong-v0.212.zip -o /tmp/zhuque.zip
-          unzip -q /tmp/zhuque.zip -d /tmp/zhuque
-          find /tmp/zhuque -type f
-          FONT=$(find /tmp/zhuque -iname '*.ttf' | head -n 1)
-          if [ -z "$FONT" ]; then FONT=$(find /tmp/zhuque -iname '*.otf' | head -n 1); fi
-          test -n "$FONT"
-          cp "$FONT" courses/mechanics/kinematics-1-1/.type-lab/zhuque.font
-          sed -i '/@import.*fontsource/d' courses/mechanics/kinematics-1-1/typography.css
+          npm uninstall @fontsource/zcool-xiaowei
+          npm install --save-exact @free-fonts/zhuque-fangsong@1.0.0
+          mkdir -p /tmp/wuli-approved-type
+          cp package.json package-lock.json /tmp/wuli-approved-type/
+          node -e 'let p=require("./package-lock.json");console.log("FONT_LOCK="+JSON.stringify({dependency:p.packages[""].dependencies["@free-fonts/zhuque-fangsong"],entry:p.packages["node_modules/@free-fonts/zhuque-fangsong"]}))'
+          npm run build > /tmp/wuli-approved-type/build.log 2>&1
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk
           npm install --no-save playwright
           npx playwright install chromium
       - run: |
-          npm run dev -- --host 127.0.0.1 > /tmp/wuli-vite.log 2>&1 &
+          npm run preview -- --host 127.0.0.1 > /tmp/wuli-preview.log 2>&1 &
           node tools/type-study.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wuli-small-type-study
-          path: /tmp/wuli-small-type-study/
+          name: wuli-approved-type
+          path: /tmp/wuli-approved-type/
           retention-days: 1

@@ -1,35 +1,36 @@
-@import '@fontsource/zcool-xiaowei/400.css';
+@import '@free-fonts/zhuque-fangsong/zhuque-fangsong.css';
 
 /* §1.1 typography contract — 1600 × 900 logical canvas.
-   Expressive XiaoWei display lettering, restrained reading text, and KaTeX. Local npm font, no runtime CDN.
+   Approved Zhuque cover; optical editorial typography on all teaching pages. Local npm font, no runtime CDN.
    Use these role tokens rather than introducing page-specific font families. */
 :root {
-  --kin-serif: 'ZCOOL XiaoWei',serif;
-  --kin-sans: 'Source Han Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;
-  --kin-display: 'ZCOOL XiaoWei',serif;
-  --kin-latin: 'Inter','Helvetica Neue',Arial,var(--kin-sans);
+  --kin-serif: 'Noto Serif CJK SC','Songti SC','STSong',serif;
+  --kin-cover-serif: 'Zhuque Fangsong',var(--kin-serif);
+  --kin-sans: 'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif;
+  --kin-display: var(--kin-serif);
+  --kin-latin: var(--kin-sans);
   --kin-math: KaTeX_Main,serif;
   --kin-math-italic: KaTeX_Math,KaTeX_Main,serif;
-  --kin-type-cover: 400 126px/1.10 var(--kin-display);
-  --kin-type-headline: 400 58px/1.3 var(--kin-display);
-  --kin-type-term: 400 76px/1.2 var(--kin-display);
-  --kin-type-question: 400 46px/1.37 var(--kin-serif);
-  --kin-type-closing: 400 33px/1.4 var(--kin-serif);
-  --kin-type-subtitle: 400 34px/1.55 var(--kin-serif);
-  --kin-type-subheading: 500 32px/1.4 var(--kin-sans);
-  --kin-type-definition: 400 31px/1.6 var(--kin-sans);
-  --kin-type-body: 400 28px/1.6 var(--kin-sans);
-  --kin-type-explanation: 400 26px/1.55 var(--kin-sans);
+  --kin-type-cover: 400 132px/1.15 var(--kin-cover-serif);
+  --kin-type-headline: 700 53px/1.35 var(--kin-serif);
+  --kin-type-term: 600 76px/1.2 var(--kin-serif);
+  --kin-type-question: 600 43px/1.4 var(--kin-serif);
+  --kin-type-closing: 600 30px/1.4 var(--kin-serif);
+  --kin-type-subtitle: 400 36px/1.55 var(--kin-cover-serif);
+  --kin-type-subheading: 600 32px/1.4 var(--kin-serif);
+  --kin-type-definition: 400 29px/1.45 var(--kin-sans);
+  --kin-type-body: 400 28px/1.5 var(--kin-sans);
+  --kin-type-explanation: 400 25px/1.55 var(--kin-sans);
   --kin-type-meta: 400 20px/1.45 var(--kin-latin);
-  --kin-type-caption: 400 20px/1.5 var(--kin-sans);
+  --kin-type-caption: 400 21px/1.55 var(--kin-sans);
   --kin-type-credit: 400 19px/1.45 var(--kin-latin);
   --kin-type-footnote: 400 24px/1.5 var(--kin-sans);
-  --kin-type-label: 500 21px/1.45 var(--kin-sans);
+  --kin-type-label: 400 21px/1.5 var(--kin-sans);
   --kin-size-formula: 45px;
   --kin-size-formula-compact: 43px;
-  --kin-track-cover: 4px;
-  --kin-track-headline: 1.5px;
-  --kin-track-meta: 1.8px;
+  --kin-track-cover: 5px;
+  --kin-track-headline: 1px;
+  --kin-track-meta: 2px;
 }
 /* Reusable roles for future §1.1 slides. SVG text inherits the text system. */
 .reveal .kin {font-family:var(--kin-sans);font-synthesis:weight;}
@@ -44,3 +45,9 @@
 .reveal .kin .type-formula {font-size:var(--kin-size-formula)}
 .reveal .kin .type-formula-compact {font-size:var(--kin-size-formula-compact)}
 .reveal .kin .katex {font-size:1em;letter-spacing:normal}
+
+/* Preserve the accepted G cover exactly; teaching-page roles follow optics. */
+.reveal .kin-cover{--kin-type-meta:400 20px/1.45 var(--kin-sans);--kin-type-credit:400 19px/1.45 var(--kin-sans);--kin-type-footnote:400 24px/1.5 var(--kin-sans)}
+.reveal .kin-model .selection b,.reveal .kin-earth .decision strong{font-weight:500}
+.reveal .kin-model .micro{letter-spacing:2px}
+.reveal .kin-earth .closing{letter-spacing:.5px}
