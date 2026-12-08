@@ -1,0 +1,42 @@
+/* §1.1 typography contract — 1600 × 900 logical canvas.
+   Two complementary text families, plus KaTeX. No remote font dependency.
+   Use these role tokens rather than introducing page-specific font families. */
+:root {
+  --kin-serif: 'Source Han Serif SC','Noto Serif CJK SC','Songti SC','STSong',serif;
+  --kin-sans: 'Source Han Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --kin-math: KaTeX_Main,serif;
+  --kin-math-italic: KaTeX_Math,KaTeX_Main,serif;
+  --kin-type-cover: 500 106px/1.23 var(--kin-serif);
+  --kin-type-headline: 500 56px/1.35 var(--kin-serif);
+  --kin-type-term: 500 70px/1.25 var(--kin-serif);
+  --kin-type-question: 400 43px/1.47 var(--kin-serif);
+  --kin-type-closing: 500 29px/1.5 var(--kin-serif);
+  --kin-type-subtitle: 400 33px/1.65 var(--kin-sans);
+  --kin-type-subheading: 500 32px/1.4 var(--kin-sans);
+  --kin-type-definition: 400 31px/1.6 var(--kin-sans);
+  --kin-type-body: 400 28px/1.6 var(--kin-sans);
+  --kin-type-explanation: 400 26px/1.55 var(--kin-sans);
+  --kin-type-meta: 400 20px/1.45 var(--kin-sans);
+  --kin-type-caption: 400 20px/1.5 var(--kin-sans);
+  --kin-type-credit: 400 19px/1.45 var(--kin-sans);
+  --kin-type-footnote: 400 24px/1.5 var(--kin-sans);
+  --kin-type-label: 500 21px/1.45 var(--kin-sans);
+  --kin-size-formula: 45px;
+  --kin-size-formula-compact: 43px;
+  --kin-track-cover: 5px;
+  --kin-track-headline: 1.5px;
+  --kin-track-meta: 1.8px;
+}
+/* Reusable roles for future §1.1 slides. SVG text inherits the text system. */
+.reveal .kin {font-family:var(--kin-sans);font-synthesis:weight;}
+.reveal .kin .type-subheading {font:var(--kin-type-subheading)}
+.reveal .kin .type-body {font:var(--kin-type-body)}
+.reveal .kin .type-definition {font:var(--kin-type-definition)}
+.reveal .kin .type-question {font:var(--kin-type-question)}
+.reveal .kin .type-closing {font:var(--kin-type-closing)}
+.reveal .kin .type-footnote {font:var(--kin-type-footnote)}
+.reveal .kin .type-label {font:var(--kin-type-label)}
+.reveal .kin .type-value {font-family:var(--kin-math);font-variant-numeric:tabular-nums}
+.reveal .kin .type-formula {font-size:var(--kin-size-formula)}
+.reveal .kin .type-formula-compact {font-size:var(--kin-size-formula-compact)}
+.reveal .kin .katex {font-size:1em;letter-spacing:normal}
