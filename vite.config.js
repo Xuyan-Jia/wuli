@@ -20,6 +20,10 @@ export default defineConfig({
                     new URL('./index.html', import.meta.url)
                 ),
 
+                kinematics11: fileURLToPath(
+                    new URL('./courses/mechanics/kinematics-1-1/index.html', import.meta.url)
+                ),
+
                 thinFilm: fileURLToPath(
                     new URL(
                         './courses/optics/thin-film/index.html',
