@@ -15,25 +15,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm ci
       - run: |
-          mkdir -p courses/mechanics/kinematics-1-1/.type-lab
-          for f in zhuque wenkai smiley tiejili; do
-            curl --fail --retry 2 --connect-timeout 10 --max-time 45 -LsS "https://raw.githubusercontent.com/joeseesun/qiaomu-cover-fonts/415ea71650d6ba896759a2d7fde05ac5317ca3d1/fonts/$f.woff2" -o "courses/mechanics/kinematics-1-1/.type-lab/$f.woff2" &
-          done
-          curl --fail --retry 2 --max-time 45 -LsS https://raw.githubusercontent.com/google/fonts/main/ofl/zcoolxiaowei/ZCOOLXiaoWei-Regular.ttf -o courses/mechanics/kinematics-1-1/.type-lab/xiaowei.ttf &
-          wait
-          ls -l courses/mechanics/kinematics-1-1/.type-lab
+          npm ci
+          npm install --save-exact @fontsource/zcool-xiaowei
+          mkdir -p /tmp/wuli-type-final
+          cp package.json package-lock.json /tmp/wuli-type-final/
+          node -e 'let p=require("./package-lock.json");console.log("FONT_LOCK="+JSON.stringify({dependency:p.packages[""].dependencies["@fontsource/zcool-xiaowei"],entry:p.packages["node_modules/@fontsource/zcool-xiaowei"]}))'
+          npm run build > /tmp/wuli-type-final/build.log 2>&1
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk
           npm install --no-save playwright
           npx playwright install chromium
       - run: |
-          npm run dev -- --host 127.0.0.1 > /tmp/wuli-vite.log 2>&1 &
+          npm run preview -- --host 127.0.0.1 > /tmp/wuli-preview.log 2>&1 &
           node tools/type-study.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wuli-type-study
-          path: /tmp/wuli-type-study/
+          name: wuli-type-final
+          path: /tmp/wuli-type-final/
           retention-days: 1
