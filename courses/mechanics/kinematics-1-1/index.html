@@ -135,6 +135,51 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .kin-model[data-layout="c"] .latitude-control{font-size:20px;gap:9px}
 .kin-model[data-layout="c"] .latitude-control input{width:128px}
 .kin-model[data-layout="c"] .model-footer{top:762px}
+/* P04 — Motion study, three editorial layouts; only this slide. */
+.reveal .slides>section.kin-car{--c-bg:#182322;--c-ink:#f7f3e7;--c-muted:#c3cec3;--c-gold:#efc88d;--c-teal:#91cfc5;--c-line:#607a73;--c-road:#344847;--c-car:#527b78;--c-glass:#203938;background:var(--c-bg);color:var(--c-ink)}
+.kin-car .meta{top:52px;color:var(--c-muted)}
+.reveal .kin-car h2{position:absolute;left:80px;top:105px;font:700 58px/1.2 'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);letter-spacing:1.5px;color:var(--c-ink)}
+.reveal .kin-car .car-lead{position:absolute;left:82px;top:188px;font:400 28px/1.45 var(--kin-sans);color:var(--c-muted)}
+.kin-car .car-panels{position:absolute;left:80px;right:80px;top:253px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.kin-car .car-panel{min-width:0}
+.reveal .kin-car h3{font:600 31px/1.35 var(--kin-sans);color:var(--c-ink);display:flex;align-items:baseline;gap:12px}
+.kin-car h3 span{font:400 25px/1 var(--kin-math);color:var(--c-gold)}
+.kin-car .car-art{display:block;width:100%;height:auto;max-width:none;max-height:none;margin:12px 0 8px;overflow:visible;font-family:var(--kin-sans)}
+.reveal .kin-car .car-copy{font:400 27px/1.5 var(--kin-sans);color:var(--c-ink)}
+.reveal .kin-car .car-copy strong{color:var(--c-teal);font-weight:600}
+.reveal .kin-car .car-detail .no{color:var(--c-gold)}
+.reveal .kin-car .car-detail{font:400 22px/1.45 var(--kin-sans);color:var(--c-muted);margin-top:6px}
+.kin-car .car-controls{position:absolute;left:80px;right:80px;top:673px;display:flex;align-items:center;gap:16px;color:var(--c-muted);font:400 21px/1.4 var(--kin-sans)}
+.kin-car .car-controls button{min-height:42px;min-width:112px;padding:5px 14px;border:1px solid var(--c-line);border-radius:5px;background:var(--c-ink);color:var(--c-bg);font:500 21px/1.4 var(--kin-sans);cursor:pointer}
+.kin-car .car-controls button:focus-visible,.kin-car .car-controls input:focus-visible{outline:2px solid var(--c-gold);outline-offset:4px}
+.kin-car .car-controls input{width:360px;accent-color:var(--c-gold);cursor:pointer;margin:0}
+.kin-car .car-controls output{width:56px;font-variant-numeric:tabular-nums}
+.kin-car .car-controls .legend{margin-left:auto;text-align:right;font-size:19px}
+.kin-car .car-footer{position:absolute;left:80px;right:80px;top:755px;border-top:1px solid var(--c-line)}
+.kin-car .car-footer>p,.kin-car .car-footer>div{position:absolute;left:0;right:0;top:19px}
+.reveal .kin-car .car-footer>p{font:400 30px/1.5 var(--kin-sans);color:var(--c-muted)}
+.reveal .kin-car .car-thought{font:600 34px/1.4 var(--kin-serif);color:var(--c-ink)}
+.kin-car .car-thought strong{color:var(--c-gold);font-weight:600}
+.reveal .kin-car .car-extension{font:400 25px/1.5 var(--kin-sans);color:var(--c-muted);margin-top:6px}
+/* B — a large straight study and two small exceptions, editorial paper. */
+.reveal .slides>section.kin-car[data-layout="b"]{--c-bg:#f7f4ed;--c-ink:#233b39;--c-muted:#536761;--c-gold:#89592f;--c-teal:#236c63;--c-line:#a6b7ad;--c-road:#d8e0d9;--c-car:#729b92;--c-glass:#d8e7df}
+.kin-car[data-layout="b"] .car-panels{top:242px;grid-template-columns:650px 1fr;grid-template-rows:192px 192px;gap:14px 46px}
+.kin-car[data-layout="b"] .car-panel:first-child{grid-row:1/span 2}
+.kin-car[data-layout="b"] .car-panel:first-child .car-art{width:610px;height:240px;margin:5px 0}
+.kin-car[data-layout="b"] .car-panel:not(:first-child){display:grid;grid-template-columns:350px 1fr;grid-template-rows:42px 1fr;gap:3px 20px;align-items:start}
+.kin-car[data-layout="b"] .car-panel:not(:first-child) h3{grid-column:1/span 2}
+.kin-car[data-layout="b"] .car-panel:not(:first-child) .car-art{grid-column:1;grid-row:2;width:350px;height:148px;margin:0}
+.kin-car[data-layout="b"] .car-panel:not(:first-child) .car-text{grid-column:2;grid-row:2}
+.reveal .kin-car[data-layout="b"] .car-panel:not(:first-child) .car-copy{font-size:24px;line-height:1.38}
+.reveal .kin-car[data-layout="b"] .car-panel:not(:first-child) .car-detail{font-size:20px;line-height:1.4;margin-top:5px}
+/* C — three horizontal motion studies, a blueprint-like sequence. */
+.reveal .slides>section.kin-car[data-layout="c"]{--c-bg:#10212b;--c-ink:#eef3ed;--c-muted:#bdd0d3;--c-gold:#e7c18a;--c-teal:#8ad5c8;--c-line:#43636b;--c-road:#263e48;--c-car:#446c80;--c-glass:#172f3b}
+.kin-car[data-layout="c"] .car-panels{top:235px;grid-template-columns:1fr;gap:6px}
+.kin-car[data-layout="c"] .car-panel{display:grid;grid-template-columns:222px 520px minmax(0,1fr);align-items:center;gap:25px;height:139px}
+.kin-car[data-layout="c"] .car-art{width:520px;height:139px;margin:0}
+.reveal .kin-car[data-layout="c"] h3{font-size:29px}
+.reveal .kin-car[data-layout="c"] .car-copy{font-size:26px}
+.reveal .kin-car[data-layout="c"] .car-detail{font-size:22px;margin-top:4px}
 </style>
 <script>(()=>{const r=document.documentElement;const resize=()=>{if(!r.hasAttribute('data-wuli-startup')){removeEventListener('resize',resize);return}r.style.setProperty('--kin-preview',String(Math.min(innerWidth/1600,innerHeight/900)))};resize();addEventListener('resize',resize)})();</script>
 </head>
@@ -191,6 +236,19 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <div class="model-footer"><p class="fragment fade-out" data-fragment-index="1">想一想：如果研究地球自转，一个点还能告诉我们什么？</p><div class="fragment fade-in" data-fragment-index="1"><p class="model-thought">能否视为质点，主要取决于<span>所研究问题的性质。</span></p><p class="model-extension">即使是约 \(10^{-10}\,\mathrm m\) 的原子，研究其内部结构时也不能视为质点。</p></div></div>
 <aside class="notes">吴百诗《大学物理》上册（2019）印刷第2页 §1.1.1；参考课件PDF第3–4页。第0步观察不同研究问题；第1步揭示日地尺度，借鉴 NASA JPL 比例模型教学，以1 m日地距离对应约0.043 mm地球半径；第2步揭示极点与赤道速率差异，拖动纬度φ，以球形近似ρ=R_E cosφ，v=ωρ（仅自转速度），并引出结论。L用轨道半长轴149.6×10⁶ km近似日地平均距离，R_E取平均半径6371 km；比值4.26×10⁻⁵。天体标记放大，正视图为沿赤道面方向观察的示意。原子反例出自主教材。下一页补充平动、转动及汽车案例。图形与交互独立实现。教学资源：NASA Earth Fact Sheet https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html；NASA JPL 比例模型 https://www.jpl.nasa.gov/edu/resources/project/make-a-scale-solar-system/；比例视频 https://www.jpl.nasa.gov/edu/resources/video/solar-system-size-and-distance/；NASA Blue Marble 自转动画 https://science.nasa.gov/svs/rotating-blue-marble/；Bartosz Ciechanowski Earth and Sun https://ciechanow.ski/earth-and-sun/；PhET 氢原子模型 https://phet.colorado.edu/en/simulations/models-of-the-hydrogen-atom 。设计参考：Eames《十的幂》 https://www.eamesoffice.com/the-work/powers-of-ten/；Kandinsky《几个圆》 https://www.guggenheim.org/artwork/1992；Scientific American 编辑网格 https://www.pentagram.com/work/scientific-american/story；National Geographic 太阳系图解 https://education.nationalgeographic.org/resource/designing-solar-system/ 。未复制原作品或加载外部运行资源。</aside>
 </section>
+<section id="mk-1-1-04" class="kin kin-car" data-layout="a" data-background-color="#182322">
+<div class="meta"><span>悟理　/　质点运动学</span><span>03　·　MOTION &amp; ABSTRACTION</span></div>
+<h2>运动的细节，何时可以忽略？</h2>
+<p class="car-lead">同一辆汽车，研究整体位置，还是研究车身姿态与车轮受力？</p>
+<div class="car-panels">
+<div class="car-panel"><h3><span>01</span> 平直道路</h3><svg class="car-art" id="p4-straight" viewBox="0 0 440 210" role="img" aria-label="汽车平直行驶，车身上两点位移相同"></svg><div class="car-text"><p class="car-copy">车身各点运动相同，<br>车轮转动可忽略时，<strong>可视为质点。</strong></p><p class="car-detail">观察 A、B：两点位移相同。</p></div></div>
+<div class="car-panel"><h3><span>02</span> 突然制动</h3><svg class="car-art" id="p4-brake" viewBox="0 0 440 210" role="img" aria-label="制动时车身前倾，车身两点位移不同，示意夸张"></svg><div class="car-text fragment fade-in" data-fragment-index="0"><p class="car-copy">若研究制动前倾，<br>车身姿态与轮荷差异不可忽略。</p><p class="car-detail">研究这些细节时，<strong class="no">不能视为质点。</strong></p></div></div>
+<div class="car-panel"><h3><span>03</span> 转弯</h3><svg class="car-art" id="p4-turn" viewBox="0 0 440 210" role="img" aria-label="转弯俯视图，车身方向改变，车身两点路径不同"></svg><div class="car-text fragment fade-in" data-fragment-index="0"><p class="car-copy">若研究转弯姿态或轮荷，<br>各点运动与受力差异不可忽略。</p><p class="car-detail">研究这些细节时，<strong class="no">不能视为质点。</strong></p></div></div>
+</div>
+<div class="car-controls" data-no-advance><button id="p4-play" type="button" aria-pressed="false">▶ 播放</button><label for="p4-time">过程进度</label><input id="p4-time" type="range" min="0" max="100" value="100" aria-label="同步观察运动过程"><output id="p4-progress">100%</output><span class="legend">虚影：起始　实影：当前　虚线：点的位移或路径</span></div>
+<div class="car-footer"><p class="fragment fade-out" data-fragment-index="1">思考：只追踪汽车的路线时，转弯中的汽车还可以作为质点吗？</p><div class="fragment fade-in" data-fragment-index="1"><p class="car-thought">平动时任一点可代表整体运动；<strong>理想化是为了抓住主要规律。</strong></p><p class="car-extension">只研究路线且尺寸影响可忽略，转弯也可用质点；研究姿态或各轮受力，则必须保留结构。</p></div></div>
+<aside class="notes">依据吴百诗《大学物理》上册2019印刷第2页 §1.1.1 和参考课件第5–7页。第0步观察三种运动，播放或拖动对比直路车身A、B两点；轮子仍转动，关注整体位置时可忽略。第1步揭示制动前倾与转弯对照结论。前倾为悬架俯仰的示意（角度夸张、轮荷未定量模拟）；转弯为俯视示意，汽车沿圆弧切向改变朝向；三个过程同一进度但不是同一实测时间。第2步课堂预测：只研究路线时转弯能否视为质点？可以，前提是尺寸、姿态和内部运动对所求量影响可忽略。纯平动时任一点的位移相同；物体大小仍可能影响其他问题。主教材进一步说明，不能简化为一个质点的刚体、流体或弹性体可视为大量质点组成；理想模型有适用条件并须经实践检验。教学资源：OpenStax rolling motion https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion；MIT OCW 35.1 Translation and Rotation of a Wheel https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/35/；PhET 中英双语运动学探究 https://phet.colorado.edu/as/activities/5907；Purdue 演示目录 https://www-veritas.physics.purdue.edu/demos/categories.php；Algodoo 物理沙盒 https://www.algodoo.com/what-is-it/；Physics Playground 教育游戏 https://myweb.fsu.edu/ralmond/PhysicsDataPlayground/Overview.html；Exploratorium 运动几何摄影 https://annex.exploratorium.edu/geometry-playground/moving.html。动画过程示意非实测。艺术参考：杜尚《下楼梯的裸女2号》 https://www.philamuseum.org/objects/51449；巴拉《牵着链子的狗的动态》 https://buffaloakg.org/artworks/196416-dinamismo-di-un-cane-al-guinzaglio-dynamism-dog-leash；博乔尼《空间中连续性的独特形式》 https://www.moma.org/collection/works/81179；MoMA Magazine https://www.moma.org/magazine/articles/669；Pentagram IEEE Spectrum https://www.pentagram.com/work/ieee-spectrum/story 。借鉴运动残影、连续形体和分步观察方法，不复制作品。原创SVG与时间轴，无外部运行依赖。</aside>
+</section>
 </div></div>
-<script type="module">const root=document.documentElement;try{const params=new URLSearchParams(location.search);const variant=params.get("p02"),modelVariant=params.get("p03");const layouts={a:"#f8f5ee",b:"#182322",c:"#eeeee6"},modelLayouts={a:"#182322",b:"#f7f4ed",c:"#10212b"};const motion=document.getElementById("mk-1-1-02"),model=document.getElementById("mk-1-1-03");const review=["a","b","c"].includes(variant),modelReview=["a","b","c"].includes(modelVariant);if(review){motion.dataset.layout=variant;motion.dataset.backgroundColor=layouts[variant]}if(modelReview){model.dataset.layout=modelVariant;model.dataset.backgroundColor=modelLayouts[modelVariant]}const hasHash=!!location.hash;const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);const{bindModelScale}=await import("./model.js");bindModelScale(deck);if(!hasHash){if(modelReview)deck.slide(2,0,-1);else if(review)deck.slide(1,0,-1)}requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
+<script type="module">const root=document.documentElement;try{const params=new URLSearchParams(location.search);const variant=params.get("p02"),modelVariant=params.get("p03"),carVariant=params.get("p04");const layouts={a:"#f8f5ee",b:"#182322",c:"#eeeee6"},modelLayouts={a:"#182322",b:"#f7f4ed",c:"#10212b"};const motion=document.getElementById("mk-1-1-02"),model=document.getElementById("mk-1-1-03"),car=document.getElementById("mk-1-1-04");const review=["a","b","c"].includes(variant),modelReview=["a","b","c"].includes(modelVariant),carReview=["a","b","c"].includes(carVariant);if(review){motion.dataset.layout=variant;motion.dataset.backgroundColor=layouts[variant]}if(modelReview){model.dataset.layout=modelVariant;model.dataset.backgroundColor=modelLayouts[modelVariant]}if(carReview){car.dataset.layout=carVariant;car.dataset.backgroundColor=modelLayouts[carVariant]}const hasHash=!!location.hash;const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);const{bindModelScale}=await import("./model.js");bindModelScale(deck);const{bindCarStudy}=await import("./car.js");bindCarStudy(deck);if(!hasHash){if(carReview)deck.slide(3,0,-1);else if(modelReview)deck.slide(2,0,-1);else if(review)deck.slide(1,0,-1)}requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
 </body></html>
