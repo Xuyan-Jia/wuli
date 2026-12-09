@@ -18,7 +18,7 @@
 .kin-cover .meta{color:#e4e6e2}.kin-cover .cover-copy{position:absolute;top:241px;left:80px;width:720px}.reveal .kin-cover .eyebrow{font:var(--kin-type-credit);letter-spacing:3px;color:#edc48a;margin-bottom:26px}.reveal .kin-cover h1{font:var(--kin-type-cover);letter-spacing:var(--kin-track-cover);color:#fff6e7;white-space:nowrap}.reveal .kin-cover .tagline{font:var(--kin-type-subtitle);color:#e5e8e3;margin-top:24px;letter-spacing:1.4px}.kin-cover .section-name{position:absolute;left:82px;bottom:73px;font:var(--kin-type-footnote);color:#eee3d1}.kin-cover .photo-credit{position:absolute;right:82px;bottom:73px;color:#e7e2d9;font:var(--kin-type-credit);text-align:right}
 html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:hidden!important;opacity:0!important;pointer-events:none!important}html[data-wuli-startup] .reveal>.slides{position:absolute!important;inset:auto!important;left:50%!important;top:50%!important;width:1600px!important;height:900px!important;margin:0!important;transform:translate(-50%,-50%) scale(var(--kin-preview,1))!important;transform-origin:center!important}html[data-wuli-startup] .reveal>.slides>section:first-of-type{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0 auto auto 0!important;transform:none!important;transition:none!important;width:1600px!important;height:900px!important}html[data-wuli-startup] .reveal .backgrounds,html[data-wuli-startup] .presentation-toolbar{visibility:hidden!important}html[data-wuli-startup] aside.notes{display:none!important}#kin-error{display:none}html[data-wuli-startup="error"] #kin-error{display:grid;place-content:center;position:fixed;inset:0;background:#14282d;color:#f4edda;z-index:10000;font:24px var(--kin-sans)}
 
-/* P02: shared photographic and typographic vocabulary. Three art directions. */
+/* P02 — accepted cinematic motion archive. */
 .reveal .slides>section.kin-motion{--m-paper:#f8f5ee;--m-ink:#26352f;--m-muted:#52635b;--m-accent:#8a592f;--m-line:#b9c1b5;background:var(--m-paper);color:var(--m-ink)}
 .kin-motion .meta{left:80px;right:80px;top:48px;color:var(--m-muted);font:400 19px/1.4 var(--kin-sans);letter-spacing:1.6px}
 .reveal .kin-motion h2{position:absolute;left:80px;top:96px;font:500 58px/1.25 var(--kin-serif);letter-spacing:1px;color:var(--m-ink)}
@@ -43,51 +43,27 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .reveal .kin-motion .answer-state h3{font:500 66px/1.14 var(--kin-serif);letter-spacing:3px;color:var(--m-accent)}
 .reveal .kin-motion .answer-state .model-def{font:500 29px/1.5 var(--kin-sans);color:var(--m-ink)}
 .reveal .kin-motion .answer-state .thought{font:400 24px/1.55 var(--kin-sans);color:var(--m-muted);margin-top:12px}
-/* A / Gallery: dominant moving frame, subordinate comparison, single reading column. */
-.kin-motion[data-layout="a"] .archive{left:80px;top:213px;width:878px;display:grid;grid-template-columns:590px 264px;grid-template-rows:206px auto;gap:20px 24px;align-items:start}
-.kin-motion[data-layout="a"] .shot:nth-child(2){grid-column:1;grid-row:1/span 2}
-.kin-motion[data-layout="a"] .shot:nth-child(1){grid-column:2;grid-row:1}
-.kin-motion[data-layout="a"] .shot:nth-child(3){grid-column:2;grid-row:2}
-.kin-motion[data-layout="a"] .intro{left:1010px;top:209px;width:510px;display:grid;gap:24px}
-.kin-motion[data-layout="a"] .lesson{left:1010px;top:465px;width:510px;height:320px;border-top:1px solid var(--m-line);padding-top:24px}
-.kin-motion[data-layout="a"] .lesson>div{top:24px}
-.kin-motion[data-layout="a"] .credit{left:80px;top:744px}
-.kin-motion[data-layout="a"] .caveat{left:664px;top:744px;text-align:right}
 /* B / Cinema: monochrome dark stage, equal temporal samples. */
-.kin-motion[data-layout="b"] .meta{top:52px}
-.reveal .slides>section.kin-motion[data-layout="b"]{--m-paper:#182322;--m-ink:#f7f3e7;--m-muted:#c5cec2;--m-accent:#efc88d;--m-line:#60726c}
-.reveal .kin-motion[data-layout="b"] h2{font:700 62px/1.2 'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);letter-spacing:1.5px;top:106px}
-.kin-motion[data-layout="b"] .archive{left:80px;right:80px;top:223px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.kin-motion[data-layout="b"] .credit{left:80px;top:609px}
-.kin-motion[data-layout="b"] .caveat{right:80px;top:609px;text-align:right}
-.kin-motion[data-layout="b"] .intro{left:80px;top:710px;width:590px;display:grid;gap:11px}
-.reveal .kin-motion[data-layout="b"] .intro p{font-size:26px;line-height:1.45}
-.reveal .kin-motion[data-layout="b"] .intro b{display:inline;font-size:24px;margin-right:12px}
-.kin-motion[data-layout="b"] .lesson{left:735px;right:80px;top:710px;height:170px}
-.kin-motion[data-layout="b"] .lesson>div{grid-template-columns:150px 1fr;align-items:start;gap:20px}
-.reveal .kin-motion[data-layout="b"] .answer-state h3{font-size:58px}
-.reveal .kin-motion[data-layout="b"] .question-state .ask{font-size:29px;line-height:1.45}
-.reveal .kin-motion[data-layout="b"] .answer-state .model-def{font-size:28px;line-height:1.45}
-.reveal .kin-motion[data-layout="b"] .answer-state .thought{font-size:22px;line-height:1.45;margin-top:8px}
-/* C / Reading spread: restrained column of text and a compact visual study. */
-.reveal .slides>section.kin-motion[data-layout="c"]{--m-paper:#eeeee6;--m-ink:#26383d;--m-muted:#53656a;--m-accent:#805c3a;--m-line:#aeb9b8}
-.reveal .kin-motion[data-layout="c"] h2{left:80px;top:105px;width:620px;font:500 58px/1.25 var(--kin-serif);letter-spacing:1px}
-.kin-motion[data-layout="c"] .intro{left:80px;top:270px;width:570px;display:grid;gap:22px}
-.kin-motion[data-layout="c"] .lesson{left:80px;top:535px;width:570px;height:290px;border-top:1px solid var(--m-line)}
-.kin-motion[data-layout="c"] .lesson>div{top:21px}
-.kin-motion[data-layout="c"] .archive{left:730px;right:80px;top:112px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
-.kin-motion[data-layout="c"] .shot:nth-child(2){grid-column:1/span 2;grid-row:1;width:520px;justify-self:center}
-.kin-motion[data-layout="c"] .shot:nth-child(1){grid-column:1;grid-row:2;width:250px;justify-self:end}
-.kin-motion[data-layout="c"] .shot:nth-child(3){grid-column:2;grid-row:2;width:250px;justify-self:start}
-.kin-motion[data-layout="c"] .credit{left:730px;right:80px;top:803px;text-align:center}
-.kin-motion[data-layout="c"] .caveat{left:730px;right:80px;top:834px;text-align:center}
+.kin-motion .meta{top:52px}
+.reveal .slides>section.kin-motion{--m-paper:#182322;--m-ink:#f7f3e7;--m-muted:#c5cec2;--m-accent:#efc88d;--m-line:#60726c}
+.reveal .kin-motion h2{font:700 62px/1.2 'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);letter-spacing:1.5px;top:106px}
+.kin-motion .archive{left:80px;right:80px;top:223px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.kin-motion .credit{left:80px;top:609px}
+.kin-motion .caveat{right:80px;top:609px;text-align:right}
+.kin-motion .intro{left:80px;top:710px;width:590px;display:grid;gap:11px}
+.reveal .kin-motion .intro p{font-size:26px;line-height:1.45}
+.reveal .kin-motion .intro b{display:inline;font-size:24px;margin-right:12px}
+.kin-motion .lesson{left:735px;right:80px;top:710px;height:170px}
+.kin-motion .lesson>div{grid-template-columns:150px 1fr;align-items:start;gap:20px}
+.reveal .kin-motion .answer-state h3{font-size:58px}
+.reveal .kin-motion .question-state .ask{font-size:29px;line-height:1.45}
+.reveal .kin-motion .answer-state .model-def{font-size:28px;line-height:1.45}
+.reveal .kin-motion .answer-state .thought{font-size:22px;line-height:1.45;margin-top:8px}
 /* Keep semantic phrases together, rather than allowing isolated Chinese characters. */
-.kin-motion[data-layout="c"] h2 .title-part{display:block}
 .kin-motion .model-def .def-part{display:block}
 .kin-motion .ask .ask-part,.kin-motion .thought .thought-part{display:inline-block;white-space:nowrap}
-.reveal .kin-motion[data-layout="a"] .answer-state h3{font-size:72px}
-.reveal .kin-motion[data-layout="b"] .question-state .ask{font-size:27px}
-/* P03 — Scale and model. Three reviewable editorial treatments. */
+.reveal .kin-motion .question-state .ask{font-size:27px}
+/* P03 — accepted scale and model study. */
 .reveal .slides>section.kin-model{--m-paper:#182322;--m-ink:#f7f3e7;--m-muted:#c5cec2;--m-accent:#efc88d;--m-teal:#8fcbc3;--m-rule:#607a73;background:var(--m-paper);color:var(--m-ink)}
 .kin-model .meta{color:var(--m-muted);top:52px}
 .reveal .kin-model h2{position:absolute;left:80px;top:105px;font:700 58px/1.2 'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);letter-spacing:1.5px;color:var(--m-ink)}
@@ -112,30 +88,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .reveal .kin-model .model-thought{font:600 35px/1.35 var(--kin-serif);color:var(--m-ink)}
 .kin-model .model-thought span{color:var(--m-accent)}
 .reveal .kin-model .model-extension{font:400 25px/1.5 var(--kin-sans);color:var(--m-muted);margin-top:7px}
-/* B: atlas on warm paper, typography-led bands. */
-.reveal .slides>section.kin-model[data-layout="b"]{--m-paper:#f7f4ed;--m-ink:#203637;--m-muted:#52645d;--m-accent:#8a572c;--m-teal:#286b65;--m-rule:#b7c1b4}
-.reveal .kin-model[data-layout="b"] h2{top:95px;font-size:56px}
-.reveal .kin-model[data-layout="b"] .model-lead{top:173px}
-.kin-model[data-layout="b"] .model-columns{top:231px;gap:22px;grid-template-columns:1fr}
-.kin-model[data-layout="b"] .model-panel{display:grid;grid-template-columns:520px 1fr;grid-template-rows:44px 1fr;column-gap:54px;align-items:center}
-.kin-model[data-layout="b"] h3{grid-column:2;grid-row:1;align-self:end}
-.kin-model[data-layout="b"] .model-panel svg{grid-column:1;grid-row:1/span 2;width:520px;height:auto;margin:0}
-.kin-model[data-layout="b"] .model-result{grid-column:2;grid-row:2;margin:0;align-self:start;padding-top:12px}
-.kin-model[data-layout="b"] .model-footer{top:762px}
-/* C: asymmetric split, a wide orbital scale view and compact rotation instrument. */
-.reveal .slides>section.kin-model[data-layout="c"]{--m-paper:#10212b;--m-ink:#edf3ee;--m-muted:#b8cbd0;--m-accent:#e6bd7f;--m-teal:#94d3c8;--m-rule:#43636b}
-.reveal .kin-model[data-layout="c"] h2{top:106px;font-size:60px}
-.kin-model[data-layout="c"] .model-lead{top:190px}
-.kin-model[data-layout="c"] .model-columns{top:239px;grid-template-columns:800px 592px;gap:48px}
-.kin-model[data-layout="c"] .model-panel svg{height:286px;width:100%}
-.kin-model[data-layout="c"] .spin-panel svg{height:286px;margin-top:7px}
-.kin-model[data-layout="c"] .model-result{margin-top:8px}
-.reveal .kin-model[data-layout="c"] .model-math{font-size:39px}
-.reveal .kin-model[data-layout="c"] .model-verdict{font-size:23px}
-.kin-model[data-layout="c"] .latitude-control{font-size:20px;gap:9px}
-.kin-model[data-layout="c"] .latitude-control input{width:128px}
-.kin-model[data-layout="c"] .model-footer{top:762px}
-/* P04 — Motion study, three editorial layouts; only this slide. */
+/* P04 — accepted motion study. */
 .reveal .slides>section.kin-car{--c-bg:#182322;--c-ink:#f7f3e7;--c-muted:#c3cec3;--c-gold:#efc88d;--c-teal:#91cfc5;--c-line:#607a73;--c-road:#344847;--c-car:#527b78;--c-glass:#203938;background:var(--c-bg);color:var(--c-ink)}
 .kin-car .meta{top:52px;color:var(--c-muted)}
 .reveal .kin-car h2{position:absolute;left:80px;top:105px;font:700 58px/1.2 'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);letter-spacing:1.5px;color:var(--c-ink)}
@@ -161,43 +114,70 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .reveal .kin-car .car-thought{font:600 34px/1.4 var(--kin-serif);color:var(--c-ink)}
 .kin-car .car-thought strong{color:var(--c-gold);font-weight:600}
 .reveal .kin-car .car-extension{font:400 25px/1.5 var(--kin-sans);color:var(--c-muted);margin-top:6px}
-/* A — cinematic motion triptych, teacher-selected. Refine type rhythm and vertical spacing without changing the alternatives. */
-.kin-car[data-layout="a"]{--c-editorial-serif:'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif)}
-.reveal .kin-car[data-layout="a"] h2{top:103px}
-.reveal .kin-car[data-layout="a"] .car-lead{top:187px;letter-spacing:.5px}
-.kin-car[data-layout="a"] .car-panels{top:270px}
-.reveal .kin-car[data-layout="a"] h3{font:600 35px/1.3 var(--c-editorial-serif);letter-spacing:1.2px;gap:15px}
-.kin-car[data-layout="a"] h3 span{font:italic 400 34px/1 var(--kin-math);letter-spacing:0;font-variant-numeric:lining-nums tabular-nums}
-.kin-car[data-layout="a"] .car-art{margin:8px 0 13px}
-.reveal .kin-car[data-layout="a"] .car-copy{font:400 27px/1.55 var(--kin-sans);letter-spacing:.15px}
-.reveal .kin-car[data-layout="a"] .car-copy strong,.reveal .kin-car[data-layout="a"] .car-detail strong{font-family:var(--c-editorial-serif);font-weight:600}
-.reveal .kin-car[data-layout="a"] .car-detail{margin-top:8px;line-height:1.45}
-.kin-car[data-layout="a"] .car-controls{top:694px}
-.kin-car[data-layout="a"] .car-controls output{font:400 25px/1.3 var(--kin-math);width:72px}
-.kin-car[data-layout="a"] .car-footer{top:765px}
-.kin-car[data-layout="a"] .car-footer>p,.kin-car[data-layout="a"] .car-footer>div{top:20px}
-.reveal .kin-car[data-layout="a"] .car-footer>p{font:500 31px/1.5 var(--c-editorial-serif);letter-spacing:.4px}
-.reveal .kin-car[data-layout="a"] .car-thought{font:600 36px/1.4 var(--c-editorial-serif);letter-spacing:.8px}
-.reveal .kin-car[data-layout="a"] .car-extension{margin-top:8px;letter-spacing:.2px}
-/* B — a large straight study and two small exceptions, editorial paper. */
-.reveal .slides>section.kin-car[data-layout="b"]{--c-bg:#f7f4ed;--c-ink:#233b39;--c-muted:#536761;--c-gold:#89592f;--c-teal:#236c63;--c-line:#a6b7ad;--c-road:#d8e0d9;--c-car:#729b92;--c-glass:#d8e7df}
-.kin-car[data-layout="b"] .car-panels{top:242px;grid-template-columns:650px 1fr;grid-template-rows:192px 192px;gap:14px 46px}
-.kin-car[data-layout="b"] .car-panel:first-child{grid-row:1/span 2}
-.kin-car[data-layout="b"] .car-panel:first-child .car-art{width:610px;height:240px;margin:5px 0}
-.kin-car[data-layout="b"] .car-panel:not(:first-child){display:grid;grid-template-columns:350px 1fr;grid-template-rows:42px 1fr;gap:3px 20px;align-items:start}
-.kin-car[data-layout="b"] .car-panel:not(:first-child) h3{grid-column:1/span 2}
-.kin-car[data-layout="b"] .car-panel:not(:first-child) .car-art{grid-column:1;grid-row:2;width:350px;height:148px;margin:0}
-.kin-car[data-layout="b"] .car-panel:not(:first-child) .car-text{grid-column:2;grid-row:2}
-.reveal .kin-car[data-layout="b"] .car-panel:not(:first-child) .car-copy{font-size:24px;line-height:1.38}
-.reveal .kin-car[data-layout="b"] .car-panel:not(:first-child) .car-detail{font-size:20px;line-height:1.4;margin-top:5px}
-/* C — three horizontal motion studies, a blueprint-like sequence. */
-.reveal .slides>section.kin-car[data-layout="c"]{--c-bg:#10212b;--c-ink:#eef3ed;--c-muted:#bdd0d3;--c-gold:#e7c18a;--c-teal:#8ad5c8;--c-line:#43636b;--c-road:#263e48;--c-car:#446c80;--c-glass:#172f3b}
-.kin-car[data-layout="c"] .car-panels{top:235px;grid-template-columns:1fr;gap:6px}
-.kin-car[data-layout="c"] .car-panel{display:grid;grid-template-columns:222px 520px minmax(0,1fr);align-items:center;gap:25px;height:139px}
-.kin-car[data-layout="c"] .car-art{width:520px;height:139px;margin:0}
-.reveal .kin-car[data-layout="c"] h3{font-size:29px}
-.reveal .kin-car[data-layout="c"] .car-copy{font-size:26px}
-.reveal .kin-car[data-layout="c"] .car-detail{font-size:22px;margin-top:4px}
+/* Cinematic motion triptych — teacher-selected typographic refinements. */
+.kin-car{--c-editorial-serif:'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif)}
+.reveal .kin-car h2{top:103px}
+.reveal .kin-car .car-lead{top:187px;letter-spacing:.5px}
+.kin-car .car-panels{top:270px}
+.reveal .kin-car h3{font:600 35px/1.3 var(--c-editorial-serif);letter-spacing:1.2px;gap:15px}
+.kin-car h3 span{font:400 34px/1 var(--kin-math);letter-spacing:0;font-variant-numeric:lining-nums tabular-nums}
+.kin-car .car-art{margin:8px 0 13px}
+.reveal .kin-car .car-copy{font:400 27px/1.55 var(--kin-sans);letter-spacing:.15px}
+.reveal .kin-car .car-copy strong,.reveal .kin-car .car-detail strong{font-family:var(--c-editorial-serif);font-weight:600}
+.reveal .kin-car .car-detail{margin-top:8px;line-height:1.45}
+.kin-car .car-controls{top:694px}
+.kin-car .car-controls output{font:400 25px/1.3 var(--kin-math);width:72px}
+.kin-car .car-footer{top:765px}
+.kin-car .car-footer>p,.kin-car .car-footer>div{top:20px}
+.reveal .kin-car .car-footer>p{font:500 31px/1.5 var(--c-editorial-serif);letter-spacing:.4px}
+.reveal .kin-car .car-thought{font:600 36px/1.4 var(--c-editorial-serif);letter-spacing:.8px}
+.reveal .kin-car .car-extension{margin-top:8px;letter-spacing:.2px}
+/* P05 — paired viewpoints; alternatives kept only until teacher selection. */
+.reveal .slides>section.kin-reference{--r-bg:#182322;--r-ink:#f7f3e7;--r-muted:#c5cec2;--r-gold:#efc88d;--r-teal:#8fcbc3;--r-line:#607a73;--r-sky:#253735;--r-land:#304744;--r-train:#4f7974;--r-window:#172b2c;--r-serif:'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);background:var(--r-bg);color:var(--r-ink)}
+.kin-reference .meta{color:var(--r-muted)}
+.reveal .kin-reference h2{position:absolute;left:80px;top:103px;font:700 58px/1.2 var(--r-serif);letter-spacing:1.5px;color:var(--r-ink)}
+.reveal .kin-reference .ref-lead{position:absolute;left:82px;top:187px;font:400 28px/1.45 var(--kin-sans);color:var(--r-muted)}
+.kin-reference .ref-scenes{position:absolute;left:80px;right:80px;top:253px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.kin-reference .ref-panel{min-width:0}
+.reveal .kin-reference h3{font:600 34px/1.35 var(--r-serif);letter-spacing:.8px;display:flex;align-items:baseline;gap:15px;color:var(--r-ink)}
+.kin-reference h3 span{font:400 29px/1 var(--kin-math);color:var(--r-gold)}
+.kin-reference .ref-art{width:100%;height:auto;display:block;margin:13px 0 9px;overflow:hidden;font-family:var(--kin-sans)}
+.kin-reference .ref-result{display:flex;align-items:baseline;justify-content:space-between;gap:12px;white-space:nowrap}
+.reveal .kin-reference .ref-result p{font:400 25px/1.4 var(--kin-sans);color:var(--r-teal)}
+.kin-reference .ref-result output{font:400 34px/1.2 var(--kin-math);color:var(--r-gold);font-variant-numeric:tabular-nums}
+.kin-reference .ref-controls{position:absolute;left:80px;right:80px;top:670px;display:flex;align-items:center;gap:16px;font:400 22px/1.4 var(--kin-sans);color:var(--r-muted)}
+.kin-reference .ref-controls button{min-height:42px;min-width:110px;border:1px solid var(--r-line);border-radius:5px;background:var(--r-ink);color:var(--r-bg);padding:5px 14px;font:500 21px/1.4 var(--kin-sans);cursor:pointer}
+.kin-reference .ref-controls input{width:320px;accent-color:var(--r-gold);margin:0;cursor:pointer}
+.kin-reference .ref-controls output{min-width:85px;font:400 29px/1.3 var(--kin-math);color:var(--r-gold);font-variant-numeric:tabular-nums}
+.kin-reference .ref-controls button:focus-visible,.kin-reference .ref-controls input:focus-visible{outline:2px solid var(--r-gold);outline-offset:4px}
+.kin-reference .ref-controls .ref-key{margin-left:auto;font-size:20px;text-align:right}
+.kin-reference .ref-footer{position:absolute;left:80px;right:80px;top:735px;border-top:1px solid var(--r-line)}
+.kin-reference .ref-footer>p,.kin-reference .ref-footer>div{position:absolute;left:0;right:0;top:18px}
+.reveal .kin-reference .ref-footer>p{font:500 31px/1.5 var(--r-serif);color:var(--r-muted)}
+.kin-reference .ref-definitions{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.reveal .kin-reference .ref-definitions p{font:400 25px/1.45 var(--kin-sans);color:var(--r-ink)}
+.reveal .kin-reference .ref-definitions b{font:600 32px/1.25 var(--r-serif);color:var(--r-gold);margin-right:14px}
+.reveal .kin-reference .ref-cosmos{font:400 23px/1.45 var(--kin-sans);color:var(--r-muted);margin-top:9px}
+.kin-reference .ref-cosmos a{color:var(--r-teal)}
+/* B — paper-based storyboard: vertical order and adjacent results. */
+.reveal .slides>section.kin-reference[data-layout="b"]{--r-bg:#f7f4ed;--r-ink:#233b39;--r-muted:#536761;--r-gold:#89592f;--r-teal:#236c63;--r-line:#a6b7ad;--r-sky:#e1e7dc;--r-land:#b4c9bb;--r-train:#719a90;--r-window:#f5f2e9}
+.kin-reference[data-layout="b"] .ref-scenes{top:235px;grid-template-columns:1fr;gap:12px}
+.kin-reference[data-layout="b"] .ref-panel{height:194px;display:grid;grid-template-columns:270px 610px 1fr;gap:25px;align-items:center}
+.kin-reference[data-layout="b"] .ref-art{width:610px;height:194px;margin:0}
+.kin-reference[data-layout="b"] .ref-result{display:grid;gap:12px;white-space:normal}
+/* C — asymmetric editorial composition with separate reading column. */
+.reveal .slides>section.kin-reference[data-layout="c"]{--r-bg:#10212b;--r-ink:#eef3ed;--r-muted:#bdd0d3;--r-gold:#e7c18a;--r-teal:#8ad5c8;--r-line:#43636b;--r-sky:#243e49;--r-land:#34515b;--r-train:#50798a;--r-window:#102633}
+.kin-reference[data-layout="c"] .ref-scenes{top:235px;right:480px;grid-template-columns:1fr;gap:12px}
+.kin-reference[data-layout="c"] .ref-panel{height:202px;display:grid;grid-template-columns:260px 1fr;grid-template-rows:55px 1fr;align-items:center;column-gap:20px}
+.kin-reference[data-layout="c"] .ref-art{grid-column:2;grid-row:1/span 2;width:100%;height:202px;margin:0}
+.kin-reference[data-layout="c"] .ref-result{display:grid;gap:7px;align-self:start;white-space:normal}
+.kin-reference[data-layout="c"] .ref-footer{left:1160px;right:80px;top:250px;border-top:0;border-left:1px solid var(--r-line);padding-left:26px;bottom:220px}
+.kin-reference[data-layout="c"] .ref-footer>p,.kin-reference[data-layout="c"] .ref-footer>div{left:26px;top:0}
+.kin-reference[data-layout="c"] .ref-definitions{grid-template-columns:1fr;gap:18px}
+.reveal .kin-reference[data-layout="c"] .ref-definitions p{font-size:25px;line-height:1.45}
+.reveal .kin-reference[data-layout="c"] .ref-definitions b{display:block;margin:0 0 6px}
+.reveal .kin-reference[data-layout="c"] .ref-cosmos{font-size:21px;margin-top:18px}
+.kin-reference[data-layout="c"] .ref-controls{top:746px}
 </style>
 <script>(()=>{const r=document.documentElement;const resize=()=>{if(!r.hasAttribute('data-wuli-startup')){removeEventListener('resize',resize);return}r.style.setProperty('--kin-preview',String(Math.min(innerWidth/1600,innerHeight/900)))};resize();addEventListener('resize',resize)})();</script>
 </head>
@@ -211,7 +191,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <div class="section-name">§ 1.1　确定质点位置的方法</div><div class="photo-credit"><a href="https://science.nasa.gov/earth/earth-observatory/stars-in-motion-147990/" target="_blank" rel="noopener">星光与地面灯光的运动痕迹 · NASA / Don Pettit</a><br>国际空间站 · 多张长曝光叠加</div>
 <aside class="notes">本章研究机械运动：物体相对参考物的位置随时间变化。运动学描述运动，不研究运动原因；动力学研究运动及其原因。封面取自 NASA Earth Observatory《Stars in Motion》，Don Pettit 摄于国际空间站，2012年4月23日，ISS030-E-271644 至 ISS030-E-271714。多张长曝光照片叠加，星轨反映摄影参考系相对恒星的运动，城市灯光形成条纹并非城市自行快速移动；不能从画面直接推断星体真实轨道。将图像用于引出运动的相对性与定量描述，非轨迹测量图。图片为 NASA/JSC 公开影像，来源见 README，转换为 WebP，展示裁切及局部遮罩。</aside>
 </section>
-<section id="mk-1-1-02" class="kin kin-motion" data-layout="b" data-background-color="#182322">
+<section id="mk-1-1-02" class="kin kin-motion" data-background-color="#182322">
 <div class="meta"><span>悟理　/　质点运动学</span><span>01　·　OBSERVATION &amp; MODEL</span></div>
 <h2><span class="title-part">从看见运动，</span><span class="title-part">到描述运动。</span></h2>
 <div class="intro"><p><b>机械运动</b><span>物体相对参考物的位置随时间变化。</span></p><p><b>运动学</b><span>描述运动，不研究运动的原因。</span></p></div>
@@ -226,7 +206,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <div class="answer-state fragment fade-in" data-fragment-index="0"><h3>质点</h3><div><p class="model-def"><span class="def-part">忽略物体大小和内部结构，</span><span class="def-part">将其视为一个具有质量的几何点。</span></p><p class="thought"><span class="thought-part">前提：各部分运动状态的差异</span><span class="thought-part">对所研究问题只起次要作用。</span></p></div></div></div>
 <aside class="notes">依据吴百诗《大学物理》上册2019版印刷第2页章导言、§1.1.1及参考课件第2页。先逐帧观察不同部分运动状态，再引出整体位置的理想化。运动学从几何观点研究运动，不考虑质量及所受的力，但质点仍具有质量。马能否看作质点取决于具体问题。影像帧已对齐，编号仅表示顺序，播放速度为教学设置，不是原始时间标定。来源：Wikimedia Commons The Horse in Motion-anim.gif，Muybridge 1878，动画整理 Nevit Dilmen，公共领域标记；转换为静态 WebP 帧图，保持顺序。互动借鉴 Tracker 逐帧观察，代码独立实现。下一页讨论模型适用条件。</aside>
 </section>
-<section id="mk-1-1-03" class="kin kin-model" data-layout="a" data-background-color="#182322">
+<section id="mk-1-1-03" class="kin kin-model" data-background-color="#182322">
 <div class="meta"><span>悟理　/　质点运动学</span><span>02　·　SCALE &amp; MODEL</span></div>
 <h2>同一个地球，两种物理模型。</h2>
 <p class="model-lead">描述整体位置，还是研究各部分的运动？</p>
@@ -254,7 +234,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <div class="model-footer"><p class="fragment fade-out" data-fragment-index="1">想一想：如果研究地球自转，一个点还能告诉我们什么？</p><div class="fragment fade-in" data-fragment-index="1"><p class="model-thought">能否视为质点，主要取决于<span>所研究问题的性质。</span></p><p class="model-extension">即使是约 \(10^{-10}\,\mathrm m\) 的原子，研究其内部结构时也不能视为质点。</p></div></div>
 <aside class="notes">吴百诗《大学物理》上册（2019）印刷第2页 §1.1.1；参考课件PDF第3–4页。第0步观察不同研究问题；第1步揭示日地尺度，借鉴 NASA JPL 比例模型教学，以1 m日地距离对应约0.043 mm地球半径；第2步揭示极点与赤道速率差异，拖动纬度φ，以球形近似ρ=R_E cosφ，v=ωρ（仅自转速度），并引出结论。L用轨道半长轴149.6×10⁶ km近似日地平均距离，R_E取平均半径6371 km；比值4.26×10⁻⁵。天体标记放大，正视图为沿赤道面方向观察的示意。原子反例出自主教材。下一页补充平动、转动及汽车案例。图形与交互独立实现。教学资源：NASA Earth Fact Sheet https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html；NASA JPL 比例模型 https://www.jpl.nasa.gov/edu/resources/project/make-a-scale-solar-system/；比例视频 https://www.jpl.nasa.gov/edu/resources/video/solar-system-size-and-distance/；NASA Blue Marble 自转动画 https://science.nasa.gov/svs/rotating-blue-marble/；Bartosz Ciechanowski Earth and Sun https://ciechanow.ski/earth-and-sun/；PhET 氢原子模型 https://phet.colorado.edu/en/simulations/models-of-the-hydrogen-atom 。设计参考：Eames《十的幂》 https://www.eamesoffice.com/the-work/powers-of-ten/；Kandinsky《几个圆》 https://www.guggenheim.org/artwork/1992；Scientific American 编辑网格 https://www.pentagram.com/work/scientific-american/story；National Geographic 太阳系图解 https://education.nationalgeographic.org/resource/designing-solar-system/ 。未复制原作品或加载外部运行资源。</aside>
 </section>
-<section id="mk-1-1-04" class="kin kin-car" data-layout="a" data-background-color="#182322">
+<section id="mk-1-1-04" class="kin kin-car" data-background-color="#182322">
 <div class="meta"><span>悟理　/　质点运动学</span><span>03　·　MOTION &amp; ABSTRACTION</span></div>
 <h2>运动的细节，何时可以忽略？</h2>
 <p class="car-lead">同一辆汽车，研究整体位置，还是研究车身姿态与车轮受力？</p>
@@ -267,6 +247,18 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <div class="car-footer"><p class="fragment fade-out" data-fragment-index="1">思考：只追踪汽车的路线时，转弯中的汽车还可以作为质点吗？</p><div class="fragment fade-in" data-fragment-index="1"><p class="car-thought">平动时任一点可代表整体运动；<strong>理想化是为了抓住主要规律。</strong></p><p class="car-extension">只研究路线且尺寸影响可忽略，转弯也可用质点；研究姿态或各轮受力，则必须保留结构。</p></div></div>
 <aside class="notes">依据吴百诗《大学物理》上册2019印刷第2页 §1.1.1 和参考课件第5–7页。第0步观察三种运动，播放或拖动对比直路车身A、B两点；轮子仍转动，关注整体位置时可忽略。第1步揭示制动前倾与转弯对照结论。前倾为悬架俯仰的示意（角度夸张、轮荷未定量模拟）；转弯为俯视示意，汽车沿圆弧切向改变朝向；三个过程同一进度但不是同一实测时间。第2步课堂预测：只研究路线时转弯能否视为质点？可以，前提是尺寸、姿态和内部运动对所求量影响可忽略。纯平动时任一点的位移相同；物体大小仍可能影响其他问题。主教材进一步说明，不能简化为一个质点的刚体、流体或弹性体可视为大量质点组成；理想模型有适用条件并须经实践检验。教学资源：OpenStax rolling motion https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion；MIT OCW 35.1 Translation and Rotation of a Wheel https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/35/；PhET 中英双语运动学探究 https://phet.colorado.edu/as/activities/5907；Purdue 演示目录 https://www-veritas.physics.purdue.edu/demos/categories.php；Algodoo 物理沙盒 https://www.algodoo.com/what-is-it/；Physics Playground 教育游戏 https://myweb.fsu.edu/ralmond/PhysicsDataPlayground/Overview.html；Exploratorium 运动几何摄影 https://annex.exploratorium.edu/geometry-playground/moving.html。动画过程示意非实测。艺术参考：杜尚《下楼梯的裸女2号》 https://www.philamuseum.org/objects/51449；巴拉《牵着链子的狗的动态》 https://buffaloakg.org/artworks/196416-dinamismo-di-un-cane-al-guinzaglio-dynamism-dog-leash；博乔尼《空间中连续性的独特形式》 https://www.moma.org/collection/works/81179；MoMA Magazine https://www.moma.org/magazine/articles/669；Pentagram IEEE Spectrum https://www.pentagram.com/work/ieee-spectrum/story 。借鉴运动残影、连续形体和分步观察方法，不复制作品。原创SVG与时间轴，无外部运行依赖。</aside>
 </section>
+<section id="mk-1-1-05" class="kin kin-reference" data-layout="a" data-background-color="#182322">
+<div class="meta"><span>悟理　/　质点运动学</span><span>04　·　FRAME OF REFERENCE</span></div>
+<h2>运动与静止，取决于参照。</h2>
+<p class="ref-lead">同一位坐在匀速列车中的乘客，究竟是静止还是运动？</p>
+<div class="ref-scenes">
+<div class="ref-panel"><h3><span>01</span> 地面视角</h3><svg class="ref-art" id="p5-ground" viewBox="0 0 680 285" role="img" aria-label="地面参考系中，站台静止，列车和乘客向右运动"></svg><div class="ref-result fragment fade-in" data-fragment-index="0"><p>乘客相对地面运动</p><output id="p5-xg">x = 40 m</output></div></div>
+<div class="ref-panel"><h3><span>02</span> 列车视角</h3><svg class="ref-art" id="p5-train" viewBox="0 0 680 285" role="img" aria-label="列车参考系中，乘客静止，站台向左运动"></svg><div class="ref-result fragment fade-in" data-fragment-index="0"><p>乘客相对列车静止</p><output id="p5-xt">x′ = 0 m</output></div></div>
+</div>
+<div class="ref-controls" data-no-advance><button id="p5-play" type="button" aria-pressed="false">▶ 播放</button><label for="p5-time">同一时刻</label><input id="p5-time" type="range" min="0" max="6" step="0.1" value="4" aria-label="同步时间"><output id="p5-clock">4.0 s</output><span class="ref-key">金色圆点：乘客　列车匀速 10 m/s</span></div>
+<div class="ref-footer"><p class="fragment fade-out" data-fragment-index="1">如果不先选择参照物，谈论运动或静止有意义吗？</p><div class="fragment fade-in" data-fragment-index="1"><div class="ref-definitions"><p><b>参考系</b>描述运动时选作参照的物体，或彼此相对静止的一组物体。</p><p><b>坐标系</b>固连在参考系上的数学工具，用于定量描述质点的位置。</p></div><p class="ref-cosmos">没有绝对静止的物体。即使太阳，相对银河系中心也在运动。　<a href="https://science.nasa.gov/solar-system/solar-system-facts/" target="_blank" rel="noopener">NASA 太阳系资料</a></p></div></div>
+<aside class="notes">主教材印刷第2页 §1.1.2、参考课件第8–10页。第0步播放同步场景、先预测；第1步揭示读数与参考系依赖；第2步给出参考系与坐标系的区别。两视角时钟一致，车速10 m/s，乘客固定在车内；两原点在t=0重合，正方向均向右，示意图5px/m，车身与人物造型示意，未计算透视。地心说向日心说的历史可作口头拓展，不意味着地心坐标系不能使用。太阳绕银河系中心运动，NASA估计周期约2.3亿年。原参考课件第9页仅保留视频提示，未含原视频；使用 NASA 资料及概念动画拓展 https://science.nasa.gov/svs/the-heliosphere-within-the-milky-way-galaxy/ 。坐标法、直角/极/球/柱坐标及位矢在后续独立展开。教学参考：PSSC 1960 Frames of Reference https://instructional-resources.physics.uiowa.edu/1e1020-frames-reference；UCSD相对运动模拟 https://ptsai.physics.ucsd.edu/Phys1_Sim_1A_RelativeMotion_1D.html；Newton's Playground 相对运动与挑战模式 https://www.newtonsplayground.com/relative-motion；OpenStax https://openstax.org/books/university-physics-volume-1/pages/4-5-relative-motion-in-one-and-two-dimensions 。美学参考：Cassandre Nord Express https://collections.artsmia.org/art/7158/nord-express-adolphe-mouron-cassandre；卢米埃尔火车进站 https://www.moma.org/collection/works/307080；David Macaulay 图解与互动绘本 https://royalsociety.org/medals-and-prizes/young-peoples-book-prize/ypbp-books/2016/how-machines-work/ 。借鉴固定机位、几何形体、同步对照与先预测的教学方法，未复制外部作品；原创 SVG，离线运行。</aside>
+</section>
 </div></div>
-<script type="module">const root=document.documentElement;try{const params=new URLSearchParams(location.search);const variant=params.get("p02"),modelVariant=params.get("p03"),carVariant=params.get("p04");const layouts={a:"#f8f5ee",b:"#182322",c:"#eeeee6"},modelLayouts={a:"#182322",b:"#f7f4ed",c:"#10212b"};const motion=document.getElementById("mk-1-1-02"),model=document.getElementById("mk-1-1-03"),car=document.getElementById("mk-1-1-04");const review=["a","b","c"].includes(variant),modelReview=["a","b","c"].includes(modelVariant),carReview=["a","b","c"].includes(carVariant);if(review){motion.dataset.layout=variant;motion.dataset.backgroundColor=layouts[variant]}if(modelReview){model.dataset.layout=modelVariant;model.dataset.backgroundColor=modelLayouts[modelVariant]}if(carReview){car.dataset.layout=carVariant;car.dataset.backgroundColor=modelLayouts[carVariant]}const hasHash=!!location.hash;const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);const{bindModelScale}=await import("./model.js");bindModelScale(deck);const{bindCarStudy}=await import("./car.js");bindCarStudy(deck);if(!hasHash){if(carReview)deck.slide(3,0,-1);else if(modelReview)deck.slide(2,0,-1);else if(review)deck.slide(1,0,-1)}requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
+<script type="module">const root=document.documentElement;try{const variant=new URLSearchParams(location.search).get("p05");const layouts={a:"#182322",b:"#f7f4ed",c:"#10212b"};const slide=document.getElementById("mk-1-1-05");const review=["a","b","c"].includes(variant);if(review){slide.dataset.layout=variant;slide.dataset.backgroundColor=layouts[variant]}const hasHash=!!location.hash;const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);const{bindModelScale}=await import("./model.js");bindModelScale(deck);const{bindCarStudy}=await import("./car.js");bindCarStudy(deck);const{bindReferenceStudy}=await import("./reference.js");bindReferenceStudy(deck);if(review&&!hasHash)deck.slide(4,0,-1);requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
 </body></html>
