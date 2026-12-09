@@ -17,9 +17,7 @@ jobs:
           node-version: '22'
       - run: |
           mkdir -p /tmp/wuli-motion
-          curl -fLsS --retry 2 --connect-timeout 10 --max-time 45 'https://upload.wikimedia.org/wikipedia/commons/0/07/The_Horse_in_Motion-anim.gif' -o /tmp/wuli-motion/original.gif
-          python3 -m pip install --quiet Pillow
-          python3 tools/motion-frames.py
+          sha256sum courses/mechanics/kinematics-1-1/assets/motion-frames.webp
           npm ci
           npm run build > /tmp/wuli-motion/build.log 2>&1
           sudo apt-get update -qq
@@ -32,6 +30,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wuli-motion-review
+          name: wuli-motion-final
           path: /tmp/wuli-motion/
           retention-days: 1

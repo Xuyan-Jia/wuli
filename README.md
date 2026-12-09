@@ -76,7 +76,7 @@
 
 - 首页：响应式深墨色主题，保留双点源干涉首屏、最新发布、学习与探索；最新发布复用课程封面，不重复保存素材。课程中心、虚拟实验、游戏按实际开放状态标记。
 - 薄膜干涉：测试阶段结束，当前保留新版 P01–P18，尚非完整课程。P01–P03 科学序章；P04–P06 分振幅及介质波；P07–P08 光程与叠加；P09–P10 反射及半波损失；P11–P13 几何光程差；P14–P16 总相位及明暗条件；P17–P18 综合实验与等倾/等厚统一。后续等倾成像、劈尖、牛顿环等尚未重构。教师授权删除旧 36 页及本轮确认无引用的旧版 CSS、JS 和图片，保留当前 18 页及其活动模块。光学暂缓。
-- 正式备课：力学第一章六节的教学内容和总体设计已获教师认可。当前 [§1.1 确定质点位置的方法](courses/mechanics/kinematics-1-1/index.html) **仅保留已验收的 P01 封面**（NASA 星轨摄影、朱雀仿宋）。教师明确否决并要求删除 P02、P03，连同专用样式、图片和旧试排记录清理。不得把旧稿视为通过或继续修补。下一批从 P02 重新设计机械运动、运动学、质点及模型适用条件，然后进入参考系、坐标系、位置表示、运动方程和轨迹方程。
+- 正式备课：力学第一章六节的教学内容与总体设计已获教师认可。当前 [§1.1 确定质点位置的方法](courses/mechanics/kinematics-1-1/index.html) 保留已验收的 P01 封面；P02 采用 Muybridge 1878 年运动摄影，以可控逐帧观察和前后两步放映引出机械运动、运动学及质点的概念。旧 P02、P03 已删除，不复用旧稿。下一页从模型的适用条件入手，按教材讨论地球公转、原子内部结构及参考课件的自转、平动与转动等案例，随后进入参考系和位置描述。P02 待教师最终艺术验收。后续每次一页，广泛考察真实摄影、视频、动画、数据、开放实验及教学交互资源；仅将符合教学目标、科学性、艺术效果与授权要求的正式资源入库。先真实渲染各状态并主动迭代，兼顾教学节奏、艺术感染力与可读性；不以零运行错误等同 L4。
 - 学校习题册第一章全部8题按知识归属安排：§1.3 第1、2、5、6、7题，§1.4 第3题，§1.5 第4题，§1.6 第8题；§1.1 采用教材例1.1、1.2及复习思考题。学校习题册题号不与教材章末题号混用。
 - 本轮清理删除两个力学内页、六张不再使用的图片、三份旧光学样式和四份旧实验脚本；保留共用库、依赖、素材获取工作流、首页及有效课程。Git 历史可追溯，不重写历史。新设计必须从当前接续点开始。
 
@@ -105,8 +105,8 @@
 
 | 教材（印刷页） | 参考课件 PDF 页码 | 内容 | 新版页码 |
 | --- | --- | --- | --- |
-| 第2页章导言 | 第1–2页 | 机械运动、运动学、研究对象 | P01 备注；教学页待重做 |
-| §1.1.1，第2页 | 第2–7页 | 质点定义、理想化、尺度与研究目的 | 待重做 |
+| 第2页章导言 | 第1–2页 | 机械运动、运动学、研究对象 | P01 备注、P02 |
+| §1.1.1，第2页 | 第2–7页 | 质点定义、理想化、尺度与研究目的 | P02 定义及理想化；尺度与适用条件待制作 |
 | §1.1.1，第2页 | 第5–7页 | 平动、转动与汽车案例 | 待重做 |
 | §1.1.2，第2–3页 | 第8–15页 | 参考系、坐标法、位矢法、自然法 | 待制作 |
 | §1.1.3，第3–4页 | 第16–20页 | 运动方程、轨迹方程、例1.1和例1.2 | 待制作 |
@@ -294,7 +294,7 @@ wuli/                               # 用户本地工作目录可名为 website/
 ├── vite.config.js
 ├── courses/
 │   ├── mechanics/
-│   │   └── kinematics-1-1/           # index.html、typography.css、assets/stars.webp
+│   │   └── kinematics-1-1/           # index.html、typography.css、motion.js、assets/
 │   └── optics/
 │       └── thin-film/
 │           ├── index.html            # 当前18页、讲者备注、启动入口
@@ -461,6 +461,7 @@ python3 tools/fetch_assets.py /path/to/manifest.json --output ".cache/visual-ass
 
 
 - **Stars in Motion** — NASA/JSC Earth Observatory，Don Pettit 摄于国际空间站，2012-04-23；ISS030-E-271644 至 ISS030-E-271714，多张长曝光叠加。NASA 公共领域影像，[原图及说明](https://science.nasa.gov/earth/earth-observatory/stars-in-motion-147990/)。文件 `courses/mechanics/kinematics-1-1/assets/stars.webp`；缩放、WebP 转码，页面展示裁切和局部渐变遮罩。不作为实际星体轨道测量图。
+- **The Horse in Motion** — Eadweard Muybridge，1878；动画整理 Nevit Dilmen，来源 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion-anim.gif)，公共领域标记；原 GIF 的 SHA-1 为 `03e660b291c81a122f9b84e07e79d4346805558d`。文件 `courses/mechanics/kinematics-1-1/assets/motion-frames.webp`：11 帧保持原始顺序和比例，转换为一张 WebP 精灵图，播放器独立实现；帧已对齐，不用于测量真实位移、速度或原始时间。教学参考 [Tracker](https://opensourcephysics.github.io/tracker-website/help/intro.html) 的逐帧观察和视频建模方法，以及 [PhET Moving Man](https://phet.colorado.edu/en/simulations/moving-man) 的可控运动展示；未引入外部运行依赖。
 
 ## 9. 质量审核与交付标准
 

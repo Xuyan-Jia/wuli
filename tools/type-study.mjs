@@ -13,5 +13,6 @@ await page.locator('#motion-seek').fill('4');await page.locator('[data-action=ne
 const geometry=await page.evaluate(()=>[...document.querySelectorAll('section.present .headline,section.present .intro,section.present .archive,section.present .credit,section.present .caveat,section.present .lesson,section.present .answer-state')].map(e=>({className:e.className,rect:e.getBoundingClientRect().toJSON()})));
 await page.locator('#motion-play').click();await page.locator('[data-action=prev]').click();await page.locator('[data-action=prev]').click();await page.waitForTimeout(300);
 if(await page.locator('#motion-play').getAttribute('aria-pressed')!=='false')throw Error('leave stop');
+await page.setViewportSize({width:1280,height:800});await page.locator('[data-action=next]').click();await page.locator('[data-action=next]').click();await page.waitForTimeout(400);await page.screenshot({path:out+'/scaled.png'});
 const count=await page.locator('.reveal .slides>section').count();if(count!==2||errors.length)throw Error(JSON.stringify({count,errors}));
 fs.writeFileSync(out+'/result.json',JSON.stringify({geometry,errors,count},null,2));await browser.close();

@@ -22,9 +22,10 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .reveal .slides>section.kin-motion{background:#f5f0e5;color:#203535}
 .reveal .kin-motion h2{position:absolute;top:108px;left:80px;font:var(--kin-type-headline);letter-spacing:1.5px}
 .reveal .kin-motion .intro{position:absolute;left:82px;top:190px;font:400 26px/1.5 var(--kin-sans);color:#526b64}
-.kin-motion .archive{position:absolute;left:80px;right:80px;top:253px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.reveal .kin-motion .intro b{font-weight:500;color:#203535}
+.kin-motion .archive{position:absolute;left:80px;right:80px;top:246px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .kin-motion .shot{min-width:0}
-.kin-motion .frame{height:300px;background:url('./assets/motion-frames.webp') no-repeat;background-size:1100% 100%;background-color:#d2c5ad}
+.kin-motion .frame{aspect-ratio:340/230;background:url('./assets/motion-frames.webp') no-repeat;background-size:1100% 100%;background-color:#d2c5ad}
 .kin-motion .frame-a{background-position:0 0}.kin-motion .frame-b{background-position:40% 0}.kin-motion .frame-c{background-position:80% 0}
 .kin-motion .shot-label{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#526b64;font:var(--kin-type-caption)}
 .kin-motion .shot-label strong{font:500 21px/1.4 var(--kin-sans);color:#906233}
@@ -32,12 +33,12 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .kin-motion .play-controls button{font:400 20px/1.4 var(--kin-sans);color:#264a46;background:transparent;border:1px solid #83988b;border-radius:4px;padding:5px 12px;cursor:pointer;white-space:nowrap}
 .kin-motion .play-controls button:hover,.kin-motion .play-controls button:focus-visible{background:#e2e7d9;outline:2px solid #577e74;outline-offset:2px}
 .kin-motion .play-controls input{width:100%;min-width:60px;accent-color:#95663a}
-.kin-motion .credit{position:absolute;left:80px;top:608px;font:400 20px/1.5 var(--kin-sans);color:#66766b}
-.kin-motion .caveat{position:absolute;right:80px;top:608px;font:400 19px/1.5 var(--kin-sans);color:#66766b}
+.kin-motion .credit{position:absolute;left:80px;top:617px;font:400 20px/1.5 var(--kin-sans);color:#66766b}
+.kin-motion .caveat{position:absolute;right:80px;top:617px;font:400 19px/1.5 var(--kin-sans);color:#66766b}
 .kin-motion .lesson{position:absolute;left:80px;right:80px;top:688px;bottom:53px;border-top:1px solid #b9c1b2}
 .kin-motion .lesson>div{position:absolute;top:25px;left:0;right:0;display:grid;grid-template-columns:190px 1fr;gap:36px;align-items:center}
 .reveal .kin-motion .question-state .label{font:400 22px/1.5 var(--kin-sans);letter-spacing:2px;color:#936333}
-.reveal .kin-motion .question-state .ask{font:600 37px/1.45 var(--kin-serif);color:#203535}
+.reveal .kin-motion .question-state .ask{font:500 36px/1.45 var(--kin-serif);color:#203535}
 .reveal .kin-motion .answer-state h3{font:500 74px/1.2 var(--kin-serif);letter-spacing:4px;color:#956633}
 .reveal .kin-motion .answer-state .model-def{font:400 31px/1.5 var(--kin-sans);color:#203535}
 .reveal .kin-motion .answer-state .thought{font:400 25px/1.5 var(--kin-sans);color:#526b64;margin-top:10px}
@@ -57,7 +58,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <section id="mk-1-1-02" class="kin kin-motion" data-background-color="#f5f0e5">
 <div class="meta"><span>悟理　/　质点运动学</span><span>01　·　OBSERVATION &amp; MODEL</span></div>
 <h2>从看见运动，到描述运动。</h2>
-<p class="intro">机械运动：物体相对参考物的位置随时间变化。　运动学描述运动，不研究运动的原因。</p>
+<p class="intro"><b>机械运动</b>：物体相对参考物的位置随时间变化。　<b>运动学</b>：描述运动，不研究运动的原因。</p>
 <div class="archive" data-no-advance>
 <div class="shot"><div class="frame frame-a" role="img" aria-label="历史运动摄影第1帧"></div><div class="shot-label"><strong>01</strong><span>姿态样本</span></div></div>
 <div class="shot"><div class="frame frame-b" id="motion-current" role="img" aria-label="历史运动摄影当前第5帧"></div><div class="shot-label"><strong id="motion-number">05 / 11</strong><span>逐帧观察</span></div><div class="play-controls"><button type="button" id="motion-play">▶ 播放</button><button type="button" id="motion-prev" aria-label="上一帧">‹</button><button type="button" id="motion-next" aria-label="下一帧">›</button><input id="motion-seek" type="range" min="0" max="10" value="4" aria-label="选择摄影帧"></div></div>
@@ -65,7 +66,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 </div>
 <p class="credit"><a href="https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion-anim.gif" target="_blank" rel="noopener">《奔跑的马》 · Muybridge，1878</a></p>
 <p class="caveat">影像已对齐展示 · 非真实位移测量</p>
-<div class="lesson"><div class="question-state fragment fade-out" data-fragment-index="0"><p class="label">观察与思考</p><p class="ask">马腿与躯干的运动并不相同。<br>描述整匹马的整体运动，需要记录所有细节吗？</p></div>
+<div class="lesson"><div class="question-state fragment fade-out" data-fragment-index="0"><p class="label">观察与思考</p><p class="ask">马腿与躯干的运动并不相同。<br>若只关心马的整体位置，需要记录所有细节吗？</p></div>
 <div class="answer-state fragment fade-in" data-fragment-index="0"><h3>质点</h3><div><p class="model-def">忽略物体大小和内部结构，将其视为一个具有质量的几何点。</p><p class="thought">前提：各部分运动状态的差异对所研究问题只起次要作用。</p></div></div></div>
 <aside class="notes">依据吴百诗《大学物理》上册2019版印刷第2页章导言、§1.1.1及参考课件第2页。先逐帧观察不同部分运动状态，再引出整体位置的理想化。运动学从几何观点研究运动，不考虑质量及所受的力，但质点仍具有质量。马能否看作质点取决于具体问题。影像帧已对齐，编号仅表示顺序，播放速度为教学设置，不是原始时间标定。来源：Wikimedia Commons The Horse in Motion-anim.gif，Muybridge 1878，动画整理 Nevit Dilmen，公共领域标记；转换为静态 WebP 帧图，保持顺序。互动借鉴 Tracker 逐帧观察，代码独立实现。下一页讨论模型适用条件。</aside>
 </section>
