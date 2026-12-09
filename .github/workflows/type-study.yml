@@ -1,4 +1,4 @@
-name: P02 design comparison
+name: P02 refined visual verification
 on:
   push:
     branches: ['review/kinematics-type-lab']
@@ -17,16 +17,18 @@ jobs:
           node-version: '22'
       - run: |
           npm ci
+          mkdir -p /tmp/wuli-p02-final
+          npm run build > /tmp/wuli-p02-final/build.log 2>&1
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk
           npm install --no-save playwright
           npx playwright install chromium
       - run: |
-          npm run dev -- --host 127.0.0.1 > /tmp/wuli-p02-vite.log 2>&1 &
+          npm run preview -- --host 127.0.0.1 > /tmp/wuli-p02-vite.log 2>&1 &
           node tools/type-study.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wuli-p02-designs
-          path: /tmp/wuli-p02-designs/
+          name: wuli-p02-final
+          path: /tmp/wuli-p02-final/
           retention-days: 1
