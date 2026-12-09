@@ -48,6 +48,3 @@
 
 /* Preserve the accepted G cover exactly; teaching-page roles follow optics. */
 .reveal .kin-cover{--kin-type-meta:400 20px/1.45 var(--kin-sans);--kin-type-credit:400 19px/1.45 var(--kin-sans);--kin-type-footnote:400 24px/1.5 var(--kin-sans)}
-.reveal .kin-model .selection b,.reveal .kin-earth .decision strong{font-weight:500}
-.reveal .kin-model .micro{letter-spacing:2px}
-.reveal .kin-earth .closing{letter-spacing:.5px}
