@@ -1,12 +1,18 @@
 import {chromium} from 'playwright';import fs from 'node:fs';
-const out='/tmp/wuli-p02-final';const browser=await chromium.launch({headless:true,args:['--no-sandbox']});const page=await browser.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1});
-const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('requestfailed',r=>errors.push(r.url()+': '+r.failure()?.errorText));const url='http://127.0.0.1:4173/courses/mechanics/kinematics-1-1/index.html';
-for(let i=0;i<30;i++){try{await page.goto(url);break}catch(e){if(i===29)throw e;await new Promise(r=>setTimeout(r,1000))}}
-await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'),{timeout:30000});
-const states=[];for(let i=0;i<8;i++){
-await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(450);const s=await page.evaluate(()=>{const a=document.querySelector('section.present');const visible=e=>getComputedStyle(e).visibility!=='hidden'&&Number(getComputedStyle(e).opacity)>0.99;const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom}};return {id:a.id,images:[...a.querySelectorAll('img')].every(x=>x.complete&&x.naturalWidth>0),katex:a.querySelectorAll('.katex').length,katexErrors:a.querySelectorAll('.katex-error').length,items:[...a.querySelectorAll('.headline,.gallery-lesson,.gallery-choice,.photolabel,.gallery-basics,.gallery-question,.gallery-answer,.gallery-definition,.gallery-symbol,.photo')].filter(visible).map(e=>({className:e.className,...rect(e)}))}});states.push(s);await page.screenshot({path:out+'/state-'+i+'.png'});if(i<7)await page.locator('[data-action=next]').click();
+const out='/tmp/wuli-cleanup';fs.mkdirSync(out,{recursive:true});
+const browser=await chromium.launch({headless:true,args:['--no-sandbox']});const page=await browser.newPage({viewport:{width:1600,height:900}});
+const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('requestfailed',r=>errors.push(r.url()+': '+r.failure()?.errorText));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+const root='http://127.0.0.1:4173/';for(let i=0;i<30;i++){try{await page.goto(root);break}catch(e){if(i===29)throw e;await new Promise(r=>setTimeout(r,1000))}}
+await page.evaluate(()=>document.fonts.ready);const home=await page.evaluate(()=>[...document.images].every(x=>x.complete&&x.naturalWidth>0));await page.screenshot({path:out+'/home.png'});
+const results=[];
+for(const [name,path,expected] of [['mechanics','courses/mechanics/kinematics-1-1/index.html',1],['optics','courses/optics/thin-film/index.html',18]]){
+ await page.goto(root+path);await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'),{timeout:30000});await page.evaluate(()=>document.fonts.ready);
+ const ids=await page.locator('.reveal .slides > section').evaluateAll(es=>es.map(e=>e.id));
+ if(ids.length!==expected)throw Error(name+' slide count '+ids.length);
+ let visited=new Set();for(let i=0;i<180;i++){
+ const id=await page.locator('section.present').getAttribute('id');if(!visited.has(id)){visited.add(id);await page.waitForTimeout(180);await page.screenshot({path:out+'/'+name+'-'+visited.size+'.png'})}
+ if(visited.size===expected)break;await page.locator('[data-action=next]').click();await page.waitForTimeout(80);
+ }
+ const katexErrors=await page.locator('.katex-error').count();results.push({name,ids,visited:[...visited],katexErrors});if(visited.size!==expected||katexErrors)throw Error(name+' navigation/math failed');
 }
-for(let i=0;i<7;i++){await page.locator('[data-action=prev]').click();await page.waitForTimeout(100)}const reverse=await page.locator('section.present').getAttribute('id');
-await page.setViewportSize({width:1280,height:800});await page.locator('[data-action=next]').click();await page.locator('[data-action=next]').click();await page.locator('[data-action=next]').click();await page.waitForTimeout(450);await page.screenshot({path:out+'/p02-1280.png'});
-fs.writeFileSync(out+'/result.json',JSON.stringify({states,errors,reverse},null,2));await browser.close();
-if(errors.length||states.some(r=>!r.images||r.katexErrors)||states.map(s=>s.id).join(',')!=='mk-1-1-01,mk-1-1-02,mk-1-1-02,mk-1-1-02,mk-1-1-03,mk-1-1-03,mk-1-1-03,mk-1-1-03'||reverse!=='mk-1-1-01')throw Error('render failure');
+fs.writeFileSync(out+'/result.json',JSON.stringify({home,results,errors},null,2));await browser.close();if(errors.length||!home)throw Error('Regression failed: '+JSON.stringify(errors));
