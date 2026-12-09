@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN" data-wuli-startup="loading">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.1 确定质点位置的方法 · 悟理</title>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./typography.css">
+<style>
+:root{--kin-paper:#f7f4eb;--kin-ink:#213637;--kin-muted:#536764;--kin-gold:#98692f;--kin-night:#070c13;--kin-cream:#f8f3e8}
+.reveal .slides>section.kin{position:absolute;width:1600px;height:900px;padding:0;overflow:hidden;text-align:left;box-sizing:border-box;background:var(--kin-paper);color:var(--kin-ink);font:var(--kin-type-body)}
+.kin *{box-sizing:border-box}.kin svg,.kin img{display:block}.reveal .kin p,.reveal .kin h1,.reveal .kin h2,.reveal .kin h3{margin:0}.kin a{color:inherit;text-decoration:none}.kin a:hover,.kin a:focus-visible{text-decoration:underline;text-underline-offset:4px}.kin .meta{position:absolute;left:80px;right:80px;top:52px;display:flex;justify-content:space-between;font:var(--kin-type-meta);letter-spacing:var(--kin-track-meta);color:var(--kin-muted)}.reveal .kin .headline{position:absolute;left:80px;right:80px;top:110px;font:var(--kin-type-headline);letter-spacing:var(--kin-track-headline)}.kin .caption{font:var(--kin-type-caption);color:var(--kin-muted)}.reveal .kin .katex{font-size:1em}.kin svg text{font-family:var(--kin-sans)}.kin svg text[font-style="italic"]{font-family:var(--kin-math-italic)}.kin .accent{color:var(--kin-gold)}
+/* An astronomical photograph, not a decorative approximation of motion. */
+.reveal .slides>section.kin-cover{background:#080c14;color:var(--kin-cream)}
+.kin-cover .cover-image{position:absolute;inset:0;width:1600px;height:900px;object-fit:cover;object-position:center 48%;max-width:none;max-height:none;margin:0}
+.kin-cover .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,18,.96) 0%,rgba(5,10,18,.88) 21%,rgba(5,10,18,.60) 39%,rgba(5,10,18,.14) 57%,transparent 73%),linear-gradient(0deg,rgba(5,10,18,.68),transparent 25%)}
+.kin-cover .meta{color:#e4e6e2}.kin-cover .cover-copy{position:absolute;top:241px;left:80px;width:720px}.reveal .kin-cover .eyebrow{font:var(--kin-type-credit);letter-spacing:3px;color:#edc48a;margin-bottom:26px}.reveal .kin-cover h1{font:var(--kin-type-cover);letter-spacing:var(--kin-track-cover);color:#fff6e7;white-space:nowrap}.reveal .kin-cover .tagline{font:var(--kin-type-subtitle);color:#e5e8e3;margin-top:24px;letter-spacing:1.4px}.kin-cover .section-name{position:absolute;left:82px;bottom:73px;font:var(--kin-type-footnote);color:#eee3d1}.kin-cover .photo-credit{position:absolute;right:82px;bottom:73px;color:#e7e2d9;font:var(--kin-type-credit);text-align:right}
+/* A real object remains visible throughout the conceptual reduction. */
+.kin-model .motion-intro{position:absolute;left:82px;right:82px;top:194px;color:var(--kin-muted);font:var(--kin-type-explanation)}
+.kin-model .photo{position:absolute;left:80px;top:264px;width:850px;height:526px;margin:0;overflow:hidden;background:var(--kin-paper)}.kin-model .photo img{width:100%;height:100%;max-width:none;max-height:none;margin:0;object-fit:cover;object-position:50% 52%}/* Feather only the photographic perimeter. The original image and point annotation remain sharp. */
+.kin-model .photo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--kin-paper),transparent 25px,transparent calc(100% - 66px),var(--kin-paper)),linear-gradient(180deg,var(--kin-paper),transparent 24px,transparent calc(100% - 32px),var(--kin-paper))}.kin-model .photolabel{position:absolute;left:100px;top:800px}.kin-model .point-overlay{position:absolute;inset:0;z-index:2;pointer-events:none}.kin-model .point-overlay svg{position:absolute;inset:0;width:100%;height:100%}
+.kin-model .concept{position:absolute;left:997px;right:80px;top:276px;height:505px}.kin-model .concept::before{content:"";display:block;width:60px;height:2px;background:#a77a40}.kin-model .concept-stage{position:absolute;inset:24px 0 0}.reveal .kin-model .micro{font:var(--kin-type-label);color:var(--kin-gold);letter-spacing:1.5px;margin:0 0 20px}.reveal .kin-model .kin-question{font:var(--kin-type-question);letter-spacing:.7px;color:var(--kin-ink);margin:0 0 23px}.reveal .kin-model .prompt{font:var(--kin-type-body);color:var(--kin-muted);margin:0 0 26px}.kin-model .attributes{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;font:var(--kin-type-explanation);color:var(--kin-ink);margin-top:22px}.kin-model .attributes span{border-bottom:1px solid #d4d4c8;padding-bottom:10px}.reveal .kin-model .term{font:var(--kin-type-term);color:var(--kin-gold);margin:0 0 14px}.reveal .kin-model .def{font:var(--kin-type-definition);color:var(--kin-ink);margin:0}.kin-model .model-line{width:100%;height:112px;margin:18px 0 9px}.kin-model .selection{border-top:1px solid #c7c9bc;padding-top:17px;font:var(--kin-type-explanation);display:grid;grid-template-columns:90px 1fr;gap:7px 16px}.kin-model .selection b{font-weight:600;color:var(--kin-gold)}.kin-model .selection span{color:var(--kin-ink)}
+/* A photographed globe is separated from the idealized cross-section: no false registration. */
+.reveal .slides>section.kin-earth{background:#05090c;color:var(--kin-cream);--kin-muted:#b5c3c2;--kin-gold:#e5c185}.kin-earth .meta{color:#b7c7c7}.kin-earth .headline{color:#f5f1e7}.kin-earth .earth-image{position:absolute;left:862px;top:205px;width:650px;height:625px;object-fit:contain;max-width:none;max-height:none;margin:0;mix-blend-mode:screen}.kin-earth .earth-credit{position:absolute;left:862px;right:88px;top:824px;text-align:center;font:var(--kin-type-credit);color:#aebdbd}.kin-earth .studies{position:absolute;left:80px;width:730px;top:230px;height:510px}.kin-earth .study{position:absolute;left:0;right:0}.kin-earth .orbit-study{top:0;height:225px}.kin-earth .rotation-study{top:244px;height:258px;border-top:1px solid #35494c;padding-top:24px}.reveal .kin-earth .study h3{font:var(--kin-type-subheading);color:#f5f1e7;margin:0;letter-spacing:.6px}.kin-earth .index{font:var(--kin-type-label);color:var(--kin-gold);margin-right:18px;font-variant-numeric:tabular-nums;letter-spacing:.6px}.kin-earth .response{position:absolute;left:0;right:0;top:62px}.kin-earth .rotation-study .response{top:76px;right:270px}.reveal .kin-earth .kin-question{font:var(--kin-type-body);color:#bac9c7;margin:0}.kin-earth .value{font-size:var(--kin-size-formula);color:var(--kin-gold);line-height:1.3;white-space:nowrap}.kin-earth .rotation-study .value{font-size:var(--kin-size-formula-compact)}.reveal .kin-earth .decision{font:var(--kin-type-explanation);color:#dee6e0;margin-top:12px}.kin-earth .decision strong{color:var(--kin-gold);font-weight:600}.kin-earth .cross-section{position:absolute;right:0;top:75px;width:244px;height:196px}.kin-earth .closing{position:absolute;left:80px;width:730px;bottom:68px;padding-top:22px;border-top:1px solid #35494c;font:var(--kin-type-closing);letter-spacing:.6px;color:#f4e7cf}.kin-earth .closing em{font-style:normal;color:var(--kin-gold)}
+html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:hidden!important;opacity:0!important;pointer-events:none!important}html[data-wuli-startup] .reveal>.slides{position:absolute!important;inset:auto!important;left:50%!important;top:50%!important;width:1600px!important;height:900px!important;margin:0!important;transform:translate(-50%,-50%) scale(var(--kin-preview,1))!important;transform-origin:center!important}html[data-wuli-startup] .reveal>.slides>section:first-of-type{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0 auto auto 0!important;transform:none!important;transition:none!important;width:1600px!important;height:900px!important}html[data-wuli-startup] .reveal .backgrounds,html[data-wuli-startup] .presentation-toolbar{visibility:hidden!important}html[data-wuli-startup] aside.notes{display:none!important}#kin-error{display:none}html[data-wuli-startup="error"] #kin-error{display:grid;place-content:center;position:fixed;inset:0;background:#14282d;color:#f4edda;z-index:10000;font:24px var(--kin-sans)}
+
+/* P02 independent art direction; no style leaks into P01 or P03. */
+.reveal .kin-model-gallery{--model-ink:#203c3d;--model-muted:#506a65;--model-accent:#97622c;color:var(--model-ink)}
+.reveal .kin-model-gallery .headline{font:600 55px/1.35 var(--kin-serif);letter-spacing:1.5px}
+.kin-model-gallery .photo{margin:0;background:var(--kin-paper);overflow:hidden}
+.kin-model-gallery .photo img{object-position:center;object-fit:cover}
+.kin-model-gallery .photo::after{background:linear-gradient(90deg,var(--kin-paper),transparent 28px,transparent calc(100% - 52px),var(--kin-paper)),linear-gradient(180deg,var(--kin-paper),transparent 22px,transparent calc(100% - 26px),var(--kin-paper))}
+.kin-model-gallery .photolabel{font:400 19px/1.5 var(--kin-sans);letter-spacing:.4px;color:var(--model-muted)}
+.kin-model-gallery .gallery-lesson{position:absolute}
+.kin-model-gallery .gallery-stage{position:absolute;inset:0}
+.reveal .kin-model-gallery .micro{font:400 21px/1.5 var(--kin-sans);letter-spacing:2px;color:var(--model-accent);margin:0 0 13px}
+.reveal .kin-model-gallery .kin-question{font:600 42px/1.43 var(--kin-serif);letter-spacing:.7px;margin:0 0 22px;color:var(--model-ink)}
+.reveal .kin-model-gallery .prompt{font:400 26px/1.65 var(--kin-sans);letter-spacing:.3px;margin:0;color:var(--model-muted)}
+.reveal .kin-model-gallery .term{font:500 76px/1.18 var(--kin-serif);letter-spacing:4px;color:var(--model-accent);margin:0 0 16px}
+.reveal .kin-model-gallery .def{font:400 28px/1.55 var(--kin-sans);letter-spacing:.3px;color:var(--model-ink)}
+.kin-model-gallery .gallery-symbol svg{display:block;width:100%;height:auto}
+.kin-model-gallery .gallery-choice{display:grid;grid-template-columns:1fr 1fr;gap:28px;border-top:1px solid #c4c8ba;padding-top:17px}
+.kin-model-gallery .gallery-choice div{display:grid;gap:6px;min-width:0}
+.kin-model-gallery .gallery-choice span{font:400 20px/1.45 var(--kin-sans);letter-spacing:1.8px;color:var(--model-accent)}
+.kin-model-gallery .gallery-choice strong{font:500 25px/1.45 var(--kin-sans);color:var(--model-ink);white-space:nowrap}
+.kin-model-gallery .gallery-basics{position:absolute;left:80px;right:80px;bottom:61px;display:flex;gap:45px;align-items:baseline;border-top:1px solid #c7cbbf;padding-top:19px}
+.reveal .kin-model-gallery .gallery-basics p{font:400 23px/1.5 var(--kin-sans);color:var(--model-muted);white-space:nowrap}
+.kin-model-gallery .gallery-basics b{font-weight:500;color:var(--model-ink)}
+.reveal .kin-model-gallery .headline{left:1000px;right:80px;top:132px;font-size:53px;line-height:1.35;max-width:520px}
+.kin-model-gallery .photo{left:0;top:132px;width:950px;height:615px}
+.kin-model-gallery .photo::after{background:linear-gradient(90deg,transparent 82%,var(--kin-paper) 100%),linear-gradient(180deg,var(--kin-paper),transparent 34px,transparent calc(100% - 36px),var(--kin-paper))}
+.kin-model-gallery .photolabel{left:80px;top:761px}
+.kin-model-gallery .gallery-lesson{left:1000px;right:80px;top:303px;height:460px}
+.kin-model-gallery .gallery-question{padding-top:47px}
+.kin-model-gallery .gallery-symbol{margin:20px 0 13px;width:100%}
+.kin-model-gallery .gallery-choice{margin-top:10px}
+
+</style>
+<script>(()=>{const r=document.documentElement;const resize=()=>{if(!r.hasAttribute('data-wuli-startup')){removeEventListener('resize',resize);return}r.style.setProperty('--kin-preview',String(Math.min(innerWidth/1600,innerHeight/900)))};resize();addEventListener('resize',resize)})();</script>
+</head>
+<body>
+<div id="kin-error" role="status">课件加载失败，请刷新页面。<a href="../../../index.html">返回悟理</a></div><a class="back-home" href="../../../index.html">← 返回悟理</a>
+<div class="reveal"><div class="slides">
+<section id="mk-1-1-01" class="kin kin-cover cover" data-background-color="#080c14">
+<img class="cover-image" src="assets/stars.webp" alt="国际空间站多张长曝光摄影叠加的图像：星光成为圆弧，地面灯光成为横向光迹，空间站部件仍在画面中。" fetchpriority="high"><div class="veil"></div>
+<div class="meta"><span>悟理　/　大学物理</span></div>
+<div class="cover-copy"><p class="eyebrow">第一章　/　PARTICLE KINEMATICS</p><h1>质点运动学</h1><p class="tagline">从运动的世界，<br>到时空的数学语言。</p></div>
+<div class="section-name">§ 1.1　确定质点位置的方法</div><div class="photo-credit"><a href="https://science.nasa.gov/earth/earth-observatory/stars-in-motion-147990/" target="_blank" rel="noopener">星光与地面灯光的运动痕迹 · NASA / Don Pettit</a><br>国际空间站 · 多张长曝光叠加</div>
+<aside class="notes">本章研究机械运动：物体相对参考物的位置随时间变化。运动学描述运动，不研究运动原因；动力学研究运动及其原因。封面取自 NASA Earth Observatory《Stars in Motion》，Don Pettit 摄于国际空间站，2012年4月23日，ISS030-E-271644 至 ISS030-E-271714。多张长曝光照片叠加，星轨反映摄影参考系相对恒星的运动，城市灯光形成条纹并非城市自行快速移动；不能从画面直接推断星体真实轨道。将图像用于引出运动的相对性与定量描述，非轨迹测量图。图片为 NASA/JSC 公开影像，来源见 README，转换为 WebP，展示裁切及局部遮罩。</aside>
+</section>
+<section id="mk-1-1-02" class="kin kin-model kin-model-gallery" data-background-color="#f7f4eb">
+<div class="meta"><span>悟理　/　理想模型</span><span>01　·　IDEALIZATION</span></div>
+<h2 class="headline">从一个物体，到一个点。</h2>
+<figure class="photo"><img src="assets/train.webp" alt="追随摄影中的青绿色列车，背景与铁轨出现运动模糊。"><div class="point-overlay fragment fade-in" data-fragment-index="0"><svg viewBox="0 0 1100 733" preserveAspectRatio="xMidYMid slice" role="img" aria-label="在车头选定代表位置的点 P；示意而非实测质心"><circle cx="665" cy="451" r="25" fill="#102c32" fill-opacity=".16" stroke="#fff1c5" stroke-width="2.5"/><circle cx="665" cy="451" r="7" fill="#fff1c5"/><path d="M682 433L733 370H792" stroke="#fff1c5" stroke-width="2.5" fill="none"/><text x="803" y="378" font-style="italic" font-size="40" fill="#fff1c5" stroke="#18383a" stroke-width=".65" paint-order="stroke">P</text></svg></div></figure>
+<p class="caption photolabel"><a href="https://commons.wikimedia.org/wiki/File:202412_Taiwan_Railway_Haifeng_EMU500_Tourist_Train_(panning_photo_A).jpg" target="_blank" rel="noopener">列车追随摄影 · Junyu-K</a></p>
+<div class="gallery-lesson">
+<div class="gallery-stage gallery-question fragment fade-out" data-fragment-index="0">
+<p class="micro">观察真实物体</p><p class="kin-question">描述列车的运动，<br>必须保留什么？</p><p class="prompt">大小、形状、质量、位置。<br>哪些信息与整体运动有关？</p>
+</div>
+<div class="gallery-stage gallery-answer fragment fade-in" data-fragment-index="0">
+<div class="gallery-definition"><p class="micro">整体平动 · 理想化</p><h3 class="term">质点</h3><p class="def">具有一定质量，<br>但没有大小和形状的理想物体。</p></div>
+<div class="gallery-symbol"><svg viewBox="0 0 430 76" role="img" aria-label="抽象出的代表点 P，保留质量 m 和整体位置"><path d="M8 38H420" stroke="#a8b5a9" stroke-width="1.3" stroke-dasharray="3 7"/><circle cx="215" cy="38" r="8" fill="#9a692f"/><text x="215" y="20" text-anchor="middle" font-size="23" fill="#98692f" font-style="italic">P</text><text x="215" y="69" text-anchor="middle" font-size="20" fill="#536764">质量 m　·　位置 P</text></svg></div>
+<div class="gallery-choice fragment fade-in" data-fragment-index="1"><div><span>保留</span><strong>质量、整体位置</strong></div><div><span>忽略</span><strong>大小、形状</strong></div></div>
+</div>
+</div>
+<div class="gallery-basics"><p><b>机械运动</b>　物体相对参考物的位置随时间变化。</p><p><b>运动学</b>　描述运动，不研究其原因。</p></div>
+<aside class="notes">依据吴百诗§1.1.1（印刷第2页）及参考课件第2–7页。若只研究列车整体平动，可在忽略尺寸与形状相关效应的条件下用一个代表位置的点P描述运动，并保留质量。照片上的标记是选定的代表点示意，并非测量所得的质心。若研究车轮转动、车身变形、制动时乘客前倾，则不能直接使用这个质点模型。运动学描述运动，动力学研究运动与相互作用。可补充汽车平动与转动案例。摄影：Junyu-K，202412 Taiwan Railway Haifeng EMU500 Tourist Train (panning photo A).jpg，CC BY-SA 4.0；本项目仅缩放、WebP转码、页面展示裁切及 CSS 边缘淡化（原图片像素不改变），衍生图片沿用 CC BY-SA 4.0。链接及完整署名见 README。</aside>
+</section>
+<section id="mk-1-1-03" class="kin kin-earth" data-background-color="#05090c">
+<div class="meta"><span>悟理　/　模型的边界</span><span>02　·　SCALE &amp; PURPOSE</span></div><h2 class="headline">同一个地球，两种研究问题。</h2>
+<img class="earth-image" src="assets/earth.webp" alt="阿波罗17号飞船拍摄的真实地球全圆面照片。"><p class="earth-credit"><a href="https://commons.wikimedia.org/wiki/File:The_Blue_Marble.jpg" target="_blank" rel="noopener">The Blue Marble · Apollo 17 / NASA，1972</a></p>
+<div class="studies">
+<article class="study orbit-study"><h3><span class="index">01</span>研究地球公转</h3><div class="response fragment fade-out" data-fragment-index="0"><p class="kin-question">我们关心的是地球各地的细节，<br>还是地球整体的位置变化？</p></div><div class="response fragment fade-in" data-fragment-index="0"><div class="value">\(\frac{R_{\oplus}}{D}\approx4.3\times10^{-5}\)</div><p class="decision"><strong>可视为质点。</strong> 地球半径远小于日地距离。<br>只研究整体公转时，可忽略自身转动。</p></div></article>
+<article class="study rotation-study"><h3><span class="index">02</span>研究地球自转</h3><div class="response fragment fade-out" data-fragment-index="1"><p class="kin-question">赤道与较高纬度的地面，<br>运动速率相同吗？</p></div><div class="response fragment fade-in" data-fragment-index="1"><div class="value">\(v=\omega r_{\perp}\)</div><p class="decision"><strong>不能视为质点。</strong><br>不同纬度到转轴的距离不同，<br>因而速率不同。</p></div><svg class="cross-section" viewBox="0 0 249 200" role="img" aria-label="地球过轴截面示意，赤道到轴的距离大于较高纬度到轴的距离"><circle cx="104" cy="96" r="78" fill="#10252b" stroke="#819b9c" stroke-width="1.5"/><path d="M104 9V184" stroke="#aabdbb" stroke-width="1.3" stroke-dasharray="4 5"/><path d="M104 96H182M104 48H165.5" stroke="#e5c185" stroke-width="2.3"/><g fill="#e5c185"><circle cx="182" cy="96" r="4"/><circle cx="165.5" cy="48" r="4"/></g><g font-size="19" fill="#e1e4dc"><text x="179" y="43">高纬</text><text x="191" y="101">赤道</text><text x="115" y="17">转轴</text></g><text x="104" y="198" text-anchor="middle" font-size="18" fill="#9fb2b3">过轴截面示意</text></svg></article>
+</div>
+<p class="closing fragment fade-in" data-fragment-index="2">质点模型的选择，<em>取决于研究目的与尺度。</em></p>
+<aside class="notes">依据吴百诗§1.1.1及参考课件第3–7页。地球半径 R⊕约6.4×10³ km，平均日地距离D约1.5×10⁸ km，二者比值约4.27×10⁻⁵。尺寸相对小并不是所有物理问题中采用质点近似的充分条件；模型适用性取决于研究目标与误差要求。自转图为独立的过轴截面示意，并不与实拍地球上的经纬位置配准。r⊥是到转轴的垂直距离；同一角速度下不同纬度的速率不同，因而不能用单点描述自转。汽车只研究平动或质心轨迹时可近似为质点，研究自身转动时则不可以。照片由 Apollo 17 乘员拍摄，NASA AS17-148-22727，1972年12月7日；来源 Wikimedia Commons The Blue Marble.jpg，公共领域，缩放及WebP转码，完整署名见README。</aside>
+</section>
+</div></div>
+<script type="module">const root=document.documentElement;try{const{createSlides}=await import('../../../shared/components/slides.js');await createSlides();requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
+</body></html>
