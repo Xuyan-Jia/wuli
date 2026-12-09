@@ -162,6 +162,55 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 
 .kin-reference .ref-definitions .ref-def-text{display:block;min-width:0}
 .kin-reference .ref-definitions .ref-def-text span{display:block;white-space:nowrap}
+/* P06 — spatial composition, drafting table, mathematical poster. */
+.reveal .slides>section.kin-position{--p-bg:#f6f2e8;--p-ink:#283d3a;--p-muted:#586b65;--p-grid:#bcc7b9;--p-x:#a2493c;--p-y:#26786d;--p-z:#9a6b21;--p-vector:#273e59;--p-serif:'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);background:var(--p-bg);color:var(--p-ink)}
+.kin-position .meta{color:var(--p-muted)}
+.reveal .kin-position h2{position:absolute;left:80px;top:101px;font:700 58px/1.2 var(--p-serif);letter-spacing:1.5px;color:var(--p-ink)}
+.reveal .kin-position .pos-lead{position:absolute;left:82px;top:184px;font:400 28px/1.45 var(--kin-sans);color:var(--p-muted)}
+.kin-position .pos-figure{position:absolute;left:290px;top:222px;width:1010px;height:488px;display:block}
+.kin-position .pos-figure svg{display:block;width:100%;height:100%;font-family:var(--kin-math);overflow:visible}
+.kin-position .pos-coord{position:absolute;left:80px;top:300px;width:270px;color:var(--p-ink)}
+.reveal .kin-position .pos-kicker{font:600 30px/1.4 var(--p-serif);letter-spacing:1px;color:var(--p-ink)}
+.kin-position .pos-coord output{display:block;margin:16px 0 10px;font:400 38px/1.2 var(--kin-math);color:var(--p-vector);white-space:nowrap}
+.reveal .kin-position .pos-explain{font:400 24px/1.5 var(--kin-sans);color:var(--p-muted)}
+.kin-position .pos-inputs{position:absolute;left:1252px;top:283px;width:268px}
+.kin-position .pos-control{display:grid;grid-template-columns:28px minmax(0,1fr) 38px;gap:10px;align-items:center;margin-top:15px;font:400 27px/1.3 var(--kin-math)}
+.kin-position .pos-control.x{color:var(--p-x)}.kin-position .pos-control.y{color:var(--p-y)}.kin-position .pos-control.z{color:var(--p-z)}
+.kin-position .pos-control input{width:100%;min-width:0;accent-color:var(--p-y);cursor:pointer;margin:0}
+.kin-position .pos-control.x input{accent-color:var(--p-x)}.kin-position .pos-control.z input{accent-color:var(--p-z)}
+.kin-position .pos-control output{text-align:right;font-variant-numeric:tabular-nums}
+.kin-position .pos-control input:focus-visible,.kin-position .pos-reset:focus-visible{outline:2px solid var(--p-y);outline-offset:4px}
+.kin-position .pos-task{margin-top:23px;color:var(--p-muted);font:400 22px/1.45 var(--kin-sans)}
+.kin-position .pos-task b{font:400 25px/1.3 var(--kin-math);color:var(--p-vector);white-space:nowrap}
+.kin-position .pos-status{display:block;margin-top:5px;font:500 21px/1.4 var(--kin-sans);color:var(--p-y)}
+.kin-position .pos-reset{margin-top:12px;background:transparent;color:var(--p-ink);border:1px solid var(--p-grid);padding:5px 12px;border-radius:3px;font:400 20px/1.4 var(--kin-sans);cursor:pointer}
+.kin-position .pos-views{display:none}
+.kin-position .pos-end{position:absolute;left:80px;right:80px;top:727px;border-top:1px solid var(--p-grid)}
+.kin-position .pos-question,.kin-position .pos-equation{position:absolute;left:0;right:0;top:15px}
+.reveal .kin-position .pos-question{font:500 34px/1.45 var(--p-serif);color:var(--p-muted)}
+.kin-position .pos-equation{display:grid;grid-template-columns:700px 1fr;gap:40px;align-items:start}
+.reveal .kin-position .pos-formula{font-size:49px;line-height:1.3;color:var(--p-vector)}
+.reveal .kin-position .pos-definition{font:400 26px/1.45 var(--kin-sans);color:var(--p-ink)}
+.kin-position .pos-example{display:block;font:400 29px/1.4 var(--kin-math);color:var(--p-vector);margin-top:6px;white-space:nowrap}
+.reveal .kin-position .pos-dimensions{position:absolute;left:80px;bottom:38px;font:400 22px/1.4 var(--kin-sans);color:var(--p-muted)}
+/* B — coordinate drafting table: orthographic views share the axis scales. */
+.reveal .slides>section.kin-position[data-layout="b"]{--p-bg:#e9edf0;--p-ink:#253849;--p-muted:#526674;--p-grid:#a9bbc5;--p-x:#a2493c;--p-y:#26786d;--p-z:#8e621e;--p-vector:#203f68}
+.kin-position[data-layout="b"] .pos-figure{left:80px;top:237px;width:730px;height:395px}
+.kin-position[data-layout="b"] .pos-views{position:absolute;left:810px;right:80px;top:269px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kin-position[data-layout="b"] .pos-views svg{width:100%;height:auto;overflow:visible;font-family:var(--kin-math)}
+.kin-position[data-layout="b"] .pos-coord{left:80px;top:637px;width:520px;display:flex;align-items:baseline;gap:20px}
+.kin-position[data-layout="b"] .pos-coord output{margin:0;font-size:34px}.kin-position[data-layout="b"] .pos-coord .pos-explain{display:none}
+.kin-position[data-layout="b"] .pos-inputs{left:665px;right:80px;top:548px;width:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:13px 25px;align-items:center}
+.kin-position[data-layout="b"] .pos-inputs .pos-kicker{grid-column:1/-1}.kin-position[data-layout="b"] .pos-control{margin:0;font-size:25px}
+.kin-position[data-layout="b"] .pos-task{grid-column:1/span 2;margin:0;white-space:nowrap}.kin-position[data-layout="b"] .pos-task br{display:none}.kin-position[data-layout="b"] .pos-status{display:inline;margin-left:10px}.kin-position[data-layout="b"] .pos-reset{justify-self:end;margin:0}
+/* C — mathematical poster: formula is the central typographic event. */
+.reveal .slides>section.kin-position[data-layout="c"]{--p-bg:#efe7db;--p-ink:#3b342e;--p-muted:#625d55;--p-grid:#b9b1a1;--p-x:#a13f32;--p-y:#286b66;--p-z:#936b24;--p-vector:#343c51}
+.kin-position[data-layout="c"] .pos-end{left:80px;right:80px;top:230px;border:0;text-align:center}
+.kin-position[data-layout="c"] .pos-equation{display:block;top:0}.kin-position[data-layout="c"] .pos-question{top:30px}
+.reveal .kin-position[data-layout="c"] .pos-formula{font-size:82px;line-height:1.15}
+.reveal .kin-position[data-layout="c"] .pos-definition{font-size:25px;margin-top:12px}.kin-position[data-layout="c"] .pos-example{margin-top:3px;font-size:28px}
+.kin-position[data-layout="c"] .pos-figure{left:300px;top:425px;width:940px;height:400px}
+.kin-position[data-layout="c"] .pos-coord{top:515px;left:80px}.kin-position[data-layout="c"] .pos-inputs{top:443px;left:1252px}
 </style>
 <script>(()=>{const r=document.documentElement;const resize=()=>{if(!r.hasAttribute('data-wuli-startup')){removeEventListener('resize',resize);return}r.style.setProperty('--kin-preview',String(Math.min(innerWidth/1600,innerHeight/900)))};resize();addEventListener('resize',resize)})();</script>
 </head>
@@ -243,6 +292,18 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <div class="ref-footer"><p class="fragment fade-out" data-fragment-index="1">如果不先选择参照物，谈论运动或静止有意义吗？</p><div class="fragment fade-in" data-fragment-index="1"><div class="ref-definitions"><p><b>参考系</b><span class="ref-def-text"><span>描述运动时选作参照的物体，</span><span>或彼此相对静止的一组物体。</span></span></p><p><b>坐标系</b><span class="ref-def-text"><span>固连在参考系上的数学工具，</span><span>用于定量描述质点的位置。</span></span></p></div><p class="ref-cosmos">没有绝对静止的物体。即使太阳，相对银河系中心也在运动。　<a href="https://science.nasa.gov/solar-system/solar-system-facts/" target="_blank" rel="noopener">NASA 太阳系资料</a></p></div></div>
 <aside class="notes">主教材印刷第2页 §1.1.2、参考课件第8–10页。第0步播放同步场景、先预测；第1步揭示读数与参考系依赖；第2步给出参考系与坐标系的区别。两视角时钟一致，车速10 m/s，乘客固定在车内；两原点在t=0重合，正方向均向右，示意图5px/m，车身与人物造型示意，未计算透视。地心说向日心说的历史可作口头拓展，不意味着地心坐标系不能使用。太阳绕银河系中心运动，NASA估计周期约2.3亿年。原参考课件第9页仅保留视频提示，未含原视频；使用 NASA 资料及概念动画拓展 https://science.nasa.gov/svs/the-heliosphere-within-the-milky-way-galaxy/ 。坐标法、直角/极/球/柱坐标及位矢在后续独立展开。教学参考：PSSC 1960 Frames of Reference https://instructional-resources.physics.uiowa.edu/1e1020-frames-reference；UCSD相对运动模拟 https://ptsai.physics.ucsd.edu/Phys1_Sim_1A_RelativeMotion_1D.html；Newton's Playground 相对运动与挑战模式 https://www.newtonsplayground.com/relative-motion；OpenStax https://openstax.org/books/university-physics-volume-1/pages/4-5-relative-motion-in-one-and-two-dimensions 。美学参考：Cassandre Nord Express https://collections.artsmia.org/art/7158/nord-express-adolphe-mouron-cassandre；卢米埃尔火车进站 https://www.moma.org/collection/works/307080；David Macaulay 图解与互动绘本 https://royalsociety.org/medals-and-prizes/young-peoples-book-prize/ypbp-books/2016/how-machines-work/ 。借鉴固定机位、几何形体、同步对照与先预测的教学方法，未复制外部作品；原创 SVG，离线运行。</aside>
 </section>
+<section id="mk-1-1-06" class="kin kin-position" data-layout="a" data-background-color="#f6f2e8">
+<div class="meta"><span>悟理　/　质点运动学</span><span>05　·　POSITION &amp; VECTOR</span></div>
+<h2>从空间中的一点，到一个矢量。</h2>
+<p class="pos-lead">在选定的参考系中，怎样用数学语言确定质点的位置？</p>
+<div class="pos-figure"><svg id="p6-space" viewBox="100 0 700 500" role="img" aria-label="三维直角坐标系中的质点、坐标分量及从原点指向质点的位矢"></svg></div>
+<div class="pos-coord fragment fade-in" data-fragment-index="0"><p class="pos-kicker">坐标法</p><output id="p6-tuple">(−3, 2, 5) cm</output><p class="pos-explain">三个有正负的坐标，<br>唯一确定空间中的一点。<br>坐标单位：cm</p></div>
+<div class="pos-inputs fragment fade-in" data-fragment-index="0" data-no-advance><p class="pos-kicker">移动质点</p><div class="pos-control x"><label for="p6-x">x</label><input id="p6-x" type="range" min="-3" max="3" step="1" value="-3"><output id="p6-xout">−3</output></div><div class="pos-control y"><label for="p6-y">y</label><input id="p6-y" type="range" min="-3" max="3" step="1" value="2"><output id="p6-yout">2</output></div><div class="pos-control z"><label for="p6-z">z</label><input id="p6-z" type="range" min="0" max="5" step="1" value="5"><output id="p6-zout">5</output></div><div class="pos-task">定位挑战<br><b>P = (2, −1, 4) cm</b><output class="pos-status" id="p6-status" aria-live="polite">尚未到达</output></div><button class="pos-reset" id="p6-reset" type="button">恢复教材示例</button></div>
+<div class="pos-views fragment fade-in" data-fragment-index="0"><svg id="p6-xy" viewBox="0 0 220 250" role="img" aria-label="xy 平面正投影"></svg><svg id="p6-xz" viewBox="0 0 220 250" role="img" aria-label="xz 平面正投影"></svg><svg id="p6-yz" viewBox="0 0 220 250" role="img" aria-label="yz 平面正投影"></svg></div>
+<div class="pos-end"><p class="pos-question fragment fade-out" data-fragment-index="1">如果从原点 O 指向质点 P，能否用一个矢量描述同一个位置？</p><div class="pos-equation fragment fade-in" data-fragment-index="1"><p class="pos-formula">\(\mathbf r=x\mathbf i+y\mathbf j+z\mathbf k\)</p><p class="pos-definition">位矢：由原点指向质点的矢量。<br>i、j、k 为三个坐标轴正方向的单位矢量。<output id="p6-example" class="pos-example">r = (−3i + 2j + 5k) cm</output></p></div></div>
+<p class="pos-dimensions">直线运动：一个坐标　　平面运动：两个坐标　　空间运动：三个坐标</p>
+<aside class="notes">主教材吴百诗《大学物理》上册印刷第2页 §1.1.2 坐标法、位矢法及公式(1.1)，参考课件第10页。初始先观察空间中的 P，第一步揭示坐标分量并操作滑块；教材示例(-3,2,5)cm，另设定位挑战(2,-1,4)cm，第二步显示位矢及三个正方向单位矢量。坐标有符号，位矢分解为沿三个轴的有向分量。图为轴测示意，以坐标值为准；z滑块只演示0至5 cm，完整三维坐标允许负值。直线运动一个坐标、平面运动两个坐标、一般空间运动三个坐标。其他坐标系、位矢大小与方向余弦随后展开。资源：PhET Vector Addition https://phet.colorado.edu/en/simulations/vector-addition；MIT OCW 3.1 Coordinate System and Position Vector in 2D https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/lecture-videos/；Desmos 三维点 https://help.desmos.com/hc/en-us/articles/4405411436173-Graph-and-Connect-Coordinate-Points；Coordinate Hunt https://fieldbooklearning.com/tools/coordinate-hunt/。借鉴颜色对应、实时数值、目标定位挑战；原创SVG、离线交互。艺术参考：Sol LeWitt 空间结构 https://www.nga.gov/educational-resources/new-angles-art/sol-lewitts-concepts-and-structures；Oliver Byrne 1847 Euclid https://www.si.edu/object/siris_sil_317414；Otl Aicher 1972几何网格 https://www.sfmoma.org/exhibition/otl-aicher/；Albers Interaction of Color https://yalebooks.yale.edu/book/9780300179354/interaction-of-color/。用色不作为唯一辨别方式；各轴有文字、分量方向和读数。</aside>
+</section>
 </div></div>
-<script type="module">const root=document.documentElement;try{const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);const{bindModelScale}=await import("./model.js");bindModelScale(deck);const{bindCarStudy}=await import("./car.js");bindCarStudy(deck);const{bindReferenceStudy}=await import("./reference.js");bindReferenceStudy(deck);requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
+<script type="module">const root=document.documentElement;try{const variant=new URLSearchParams(location.search).get("p06");const layouts={a:"#f6f2e8",b:"#e9edf0",c:"#efe7db"};const position=document.getElementById("mk-1-1-06"),review=["a","b","c"].includes(variant),hasHash=!!location.hash;if(review){position.dataset.layout=variant;position.dataset.backgroundColor=layouts[variant]}const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);const{bindModelScale}=await import("./model.js");bindModelScale(deck);const{bindCarStudy}=await import("./car.js");bindCarStudy(deck);const{bindReferenceStudy}=await import("./reference.js");bindReferenceStudy(deck);const{bindPositionStudy}=await import("./position.js");bindPositionStudy(deck);if(review&&!hasHash)deck.slide(5,0,-1);requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
 </body></html>
