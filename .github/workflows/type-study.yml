@@ -1,4 +1,4 @@
-name: Cleanup regression
+name: P02 motion archive verification
 on:
   push:
     branches: ['review/kinematics-type-lab']
@@ -16,18 +16,22 @@ jobs:
         with:
           node-version: '22'
       - run: |
+          mkdir -p /tmp/wuli-motion
+          curl -fLsS --retry 2 --connect-timeout 10 --max-time 45 'https://upload.wikimedia.org/wikipedia/commons/0/07/The_Horse_in_Motion-anim.gif' -o /tmp/wuli-motion/original.gif
+          python3 -m pip install --quiet Pillow
+          python3 tools/motion-frames.py
           npm ci
-          npm run build
+          npm run build > /tmp/wuli-motion/build.log 2>&1
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk
           npm install --no-save playwright
           npx playwright install chromium
       - run: |
-          npm run preview -- --host 127.0.0.1 >/tmp/wuli-cleanup-vite.log 2>&1 &
+          npm run preview -- --host 127.0.0.1 > /tmp/wuli-motion-vite.log 2>&1 &
           node tools/type-study.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wuli-cleanup-regression
-          path: /tmp/wuli-cleanup/
+          name: wuli-motion-review
+          path: /tmp/wuli-motion/
           retention-days: 1
