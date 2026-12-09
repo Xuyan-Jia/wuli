@@ -18,33 +18,74 @@
 .kin-cover .meta{color:#e4e6e2}.kin-cover .cover-copy{position:absolute;top:241px;left:80px;width:720px}.reveal .kin-cover .eyebrow{font:var(--kin-type-credit);letter-spacing:3px;color:#edc48a;margin-bottom:26px}.reveal .kin-cover h1{font:var(--kin-type-cover);letter-spacing:var(--kin-track-cover);color:#fff6e7;white-space:nowrap}.reveal .kin-cover .tagline{font:var(--kin-type-subtitle);color:#e5e8e3;margin-top:24px;letter-spacing:1.4px}.kin-cover .section-name{position:absolute;left:82px;bottom:73px;font:var(--kin-type-footnote);color:#eee3d1}.kin-cover .photo-credit{position:absolute;right:82px;bottom:73px;color:#e7e2d9;font:var(--kin-type-credit);text-align:right}
 html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:hidden!important;opacity:0!important;pointer-events:none!important}html[data-wuli-startup] .reveal>.slides{position:absolute!important;inset:auto!important;left:50%!important;top:50%!important;width:1600px!important;height:900px!important;margin:0!important;transform:translate(-50%,-50%) scale(var(--kin-preview,1))!important;transform-origin:center!important}html[data-wuli-startup] .reveal>.slides>section:first-of-type{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0 auto auto 0!important;transform:none!important;transition:none!important;width:1600px!important;height:900px!important}html[data-wuli-startup] .reveal .backgrounds,html[data-wuli-startup] .presentation-toolbar{visibility:hidden!important}html[data-wuli-startup] aside.notes{display:none!important}#kin-error{display:none}html[data-wuli-startup="error"] #kin-error{display:grid;place-content:center;position:fixed;inset:0;background:#14282d;color:#f4edda;z-index:10000;font:24px var(--kin-sans)}
 
-/* P02 — editorial plate: observation above, abstraction below. */
-.reveal .slides>section.kin-motion{background:#f7f4ed;color:#203738}
-.kin-motion .meta{left:86px;right:86px;top:40px;color:#536763;font-size:19px;letter-spacing:1.8px}
-.reveal .kin-motion h2{position:absolute;top:96px;left:86px;font:500 64px/1.12 var(--kin-sans);letter-spacing:1px;color:#203738}
-.kin-motion .intro{position:absolute;left:690px;right:86px;top:116px;display:grid;gap:17px}
-.reveal .kin-motion .intro p{display:grid;grid-template-columns:136px minmax(0,1fr);gap:15px;align-items:baseline;font:400 30px/1.45 var(--kin-sans);color:#344b49}
-.reveal .kin-motion .intro b{font:600 25px/1.45 var(--kin-sans);color:#92602f;white-space:nowrap}
-.kin-motion .archive{position:absolute;left:86px;right:86px;top:259px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+/* P02: shared photographic and typographic vocabulary. Three art directions. */
+.reveal .slides>section.kin-motion{--m-paper:#f8f5ee;--m-ink:#26352f;--m-muted:#52635b;--m-accent:#8a592f;--m-line:#b9c1b5;background:var(--m-paper);color:var(--m-ink)}
+.kin-motion .meta{left:80px;right:80px;top:48px;color:var(--m-muted);font:400 19px/1.4 var(--kin-sans);letter-spacing:1.6px}
+.reveal .kin-motion h2{position:absolute;left:80px;top:96px;font:500 58px/1.25 var(--kin-serif);letter-spacing:1px;color:var(--m-ink)}
+.kin-motion .intro,.kin-motion .archive,.kin-motion .credit,.kin-motion .caveat,.kin-motion .lesson{position:absolute}
+.reveal .kin-motion .intro p{font:400 28px/1.55 var(--kin-sans);color:var(--m-ink)}
+.reveal .kin-motion .intro b{font:600 24px/1.4 var(--kin-sans);color:var(--m-accent);display:block;margin-bottom:3px}
 .kin-motion .shot{min-width:0}
 .kin-motion .frame{aspect-ratio:340/230;background:url('./assets/motion-frames.webp') no-repeat;background-size:1100% 100%;background-color:#d2c5ad}
 .kin-motion .frame-a{background-position:0 0}.kin-motion .frame-b{background-position:40% 0}.kin-motion .frame-c{background-position:80% 0}
-.kin-motion .shot-label{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#52635e;font:400 22px/1.4 var(--kin-sans)}
-.kin-motion .shot-label strong{font:500 25px/1.2 var(--kin-math);font-variant-numeric:tabular-nums;color:#92602f}
-.kin-motion .play-controls{display:flex;align-items:center;gap:8px;margin-top:11px}
-.kin-motion .play-controls button{display:inline-flex;align-items:center;justify-content:center;min-height:39px;min-width:39px;font:500 20px/1.3 var(--kin-sans);color:#294947;background:transparent;border:1px solid #b3beb3;border-radius:4px;padding:4px 10px;cursor:pointer;white-space:nowrap}
-.kin-motion .play-controls #motion-play{background:#294947;border-color:#294947;color:#fff9ed;min-width:102px}
-.kin-motion .play-controls button:hover,.kin-motion .play-controls button:focus-visible{outline:2px solid #577e74;outline-offset:2px}
-.kin-motion .play-controls input{width:100%;min-width:60px;margin:0 0 0 4px;accent-color:#92602f;cursor:pointer}
-.reveal .kin-motion .credit,.reveal .kin-motion .caveat{position:absolute;top:634px;font:400 19px/1.45 var(--kin-sans);color:#596962}
-.kin-motion .credit{left:86px}.kin-motion .credit a{color:inherit;text-decoration:none}.kin-motion .credit a:hover,.kin-motion .credit a:focus-visible{text-decoration:underline}.kin-motion .caveat{right:86px;text-align:right}
-.kin-motion .lesson{position:absolute;inset:700px 0 0;background:#203b3a;color:#f7f4ed}
-.kin-motion .lesson>div{position:absolute;inset:26px 86px;display:grid;grid-template-columns:234px minmax(0,1fr);gap:38px;align-items:center}
-.reveal .kin-motion .question-state .label{font:500 23px/1.5 var(--kin-sans);letter-spacing:2px;color:#e6c28a}
-.reveal .kin-motion .question-state .ask{font:400 35px/1.45 var(--kin-sans);letter-spacing:.4px;color:#f7f4ed}
-.reveal .kin-motion .answer-state h3{font:500 80px/1.2 var(--kin-serif);letter-spacing:5px;color:#e6c28a}
-.reveal .kin-motion .answer-state .model-def{font:500 31px/1.45 var(--kin-sans);color:#fffaf0}
-.reveal .kin-motion .answer-state .thought{font:400 25px/1.5 var(--kin-sans);color:#cfdbd3;margin-top:10px}
+.kin-motion .shot-label{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font:400 20px/1.4 var(--kin-sans);color:var(--m-muted)}
+.kin-motion .shot-label strong{font:400 24px/1.25 var(--kin-math);color:var(--m-accent);font-variant-numeric:tabular-nums}
+.kin-motion .play-controls{display:flex;align-items:center;gap:9px;margin-top:14px}
+.kin-motion .play-controls button{display:inline-flex;justify-content:center;align-items:center;min-height:42px;min-width:42px;font:500 20px/1.3 var(--kin-sans);color:var(--m-ink);border:1px solid var(--m-line);background:transparent;border-radius:5px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.kin-motion .play-controls #motion-play{background:var(--m-ink);border-color:var(--m-ink);color:var(--m-paper);min-width:110px}
+.kin-motion .play-controls button:hover,.kin-motion .play-controls button:focus-visible{outline:2px solid var(--m-accent);outline-offset:2px}
+.kin-motion .play-controls input{width:100%;min-width:60px;margin:0 0 0 4px;accent-color:var(--m-accent);cursor:pointer}
+.reveal .kin-motion .credit,.reveal .kin-motion .caveat{font:400 19px/1.45 var(--kin-sans);color:var(--m-muted)}
+.kin-motion .credit a{color:inherit;text-decoration:none}.kin-motion .credit a:hover,.kin-motion .credit a:focus-visible{text-decoration:underline}
+.kin-motion .lesson>div{position:absolute;inset:0;display:grid;align-content:start;gap:14px}
+.reveal .kin-motion .question-state .label{font:600 23px/1.4 var(--kin-sans);letter-spacing:1px;color:var(--m-accent)}
+.reveal .kin-motion .question-state .ask{font:400 31px/1.55 var(--kin-sans);color:var(--m-ink)}
+.reveal .kin-motion .answer-state h3{font:500 66px/1.14 var(--kin-serif);letter-spacing:3px;color:var(--m-accent)}
+.reveal .kin-motion .answer-state .model-def{font:500 29px/1.5 var(--kin-sans);color:var(--m-ink)}
+.reveal .kin-motion .answer-state .thought{font:400 24px/1.55 var(--kin-sans);color:var(--m-muted);margin-top:12px}
+/* A / Gallery: dominant moving frame, subordinate comparison, single reading column. */
+.kin-motion[data-layout="a"] .archive{left:80px;top:213px;width:878px;display:grid;grid-template-columns:590px 264px;grid-template-rows:206px auto;gap:20px 24px;align-items:start}
+.kin-motion[data-layout="a"] .shot:nth-child(2){grid-column:1;grid-row:1/span 2}
+.kin-motion[data-layout="a"] .shot:nth-child(1){grid-column:2;grid-row:1}
+.kin-motion[data-layout="a"] .shot:nth-child(3){grid-column:2;grid-row:2}
+.kin-motion[data-layout="a"] .intro{left:1010px;top:209px;width:510px;display:grid;gap:24px}
+.kin-motion[data-layout="a"] .lesson{left:1010px;top:465px;width:510px;height:320px;border-top:1px solid var(--m-line);padding-top:24px}
+.kin-motion[data-layout="a"] .lesson>div{top:24px}
+.kin-motion[data-layout="a"] .credit{left:80px;top:744px}
+.kin-motion[data-layout="a"] .caveat{left:664px;top:744px;text-align:right}
+/* B / Cinema: monochrome dark stage, equal temporal samples. */
+.reveal .slides>section.kin-motion[data-layout="b"]{--m-paper:#182322;--m-ink:#f7f3e7;--m-muted:#c5cec2;--m-accent:#efc88d;--m-line:#60726c}
+.reveal .kin-motion[data-layout="b"] h2{font:500 60px/1.2 var(--kin-sans);letter-spacing:1.5px;top:94px}
+.kin-motion[data-layout="b"] .archive{left:80px;right:80px;top:195px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.kin-motion[data-layout="b"] .credit{left:80px;top:581px}
+.kin-motion[data-layout="b"] .caveat{right:80px;top:581px;text-align:right}
+.kin-motion[data-layout="b"] .intro{left:80px;top:680px;width:590px;display:grid;gap:11px}
+.reveal .kin-motion[data-layout="b"] .intro p{font-size:26px;line-height:1.45}
+.reveal .kin-motion[data-layout="b"] .intro b{display:inline;font-size:24px;margin-right:12px}
+.kin-motion[data-layout="b"] .lesson{left:735px;right:80px;top:680px;height:180px}
+.kin-motion[data-layout="b"] .lesson>div{grid-template-columns:150px 1fr;align-items:start;gap:20px}
+.reveal .kin-motion[data-layout="b"] .answer-state h3{font-size:58px}
+.reveal .kin-motion[data-layout="b"] .question-state .ask{font-size:29px;line-height:1.45}
+.reveal .kin-motion[data-layout="b"] .answer-state .model-def{font-size:28px;line-height:1.45}
+.reveal .kin-motion[data-layout="b"] .answer-state .thought{font-size:22px;line-height:1.45;margin-top:8px}
+/* C / Reading spread: restrained column of text and a compact visual study. */
+.reveal .slides>section.kin-motion[data-layout="c"]{--m-paper:#eeeee6;--m-ink:#26383d;--m-muted:#53656a;--m-accent:#805c3a;--m-line:#aeb9b8}
+.reveal .kin-motion[data-layout="c"] h2{left:80px;top:105px;width:620px;font:500 58px/1.25 var(--kin-serif);letter-spacing:1px}
+.kin-motion[data-layout="c"] .intro{left:80px;top:270px;width:570px;display:grid;gap:22px}
+.kin-motion[data-layout="c"] .lesson{left:80px;top:535px;width:570px;height:290px;border-top:1px solid var(--m-line)}
+.kin-motion[data-layout="c"] .lesson>div{top:21px}
+.kin-motion[data-layout="c"] .archive{left:730px;right:80px;top:112px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.kin-motion[data-layout="c"] .shot:nth-child(2){grid-column:1/span 2;grid-row:1;width:520px;justify-self:center}
+.kin-motion[data-layout="c"] .shot:nth-child(1){grid-column:1;grid-row:2;width:250px;justify-self:end}
+.kin-motion[data-layout="c"] .shot:nth-child(3){grid-column:2;grid-row:2;width:250px;justify-self:start}
+.kin-motion[data-layout="c"] .credit{left:730px;right:80px;top:803px;text-align:center}
+.kin-motion[data-layout="c"] .caveat{left:730px;right:80px;top:834px;text-align:center}
+/* Keep semantic phrases together, rather than allowing isolated Chinese characters. */
+.kin-motion[data-layout="c"] h2 .title-part{display:block}
+.kin-motion .model-def .def-part{display:block}
+.kin-motion .ask .ask-part,.kin-motion .thought .thought-part{display:inline-block;white-space:nowrap}
+.reveal .kin-motion[data-layout="a"] .answer-state h3{font-size:72px}
+.reveal .kin-motion[data-layout="b"] .question-state .ask{font-size:27px}
 /* P03 — one Earth, two questions. */
 .reveal .slides>section.kin-model{background:#f5f0e5;color:#213637}
 .reveal .kin-model h2{position:absolute;left:80px;top:108px;font:var(--kin-type-headline);letter-spacing:var(--kin-track-headline)}
@@ -74,9 +115,9 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <div class="section-name">§ 1.1　确定质点位置的方法</div><div class="photo-credit"><a href="https://science.nasa.gov/earth/earth-observatory/stars-in-motion-147990/" target="_blank" rel="noopener">星光与地面灯光的运动痕迹 · NASA / Don Pettit</a><br>国际空间站 · 多张长曝光叠加</div>
 <aside class="notes">本章研究机械运动：物体相对参考物的位置随时间变化。运动学描述运动，不研究运动原因；动力学研究运动及其原因。封面取自 NASA Earth Observatory《Stars in Motion》，Don Pettit 摄于国际空间站，2012年4月23日，ISS030-E-271644 至 ISS030-E-271714。多张长曝光照片叠加，星轨反映摄影参考系相对恒星的运动，城市灯光形成条纹并非城市自行快速移动；不能从画面直接推断星体真实轨道。将图像用于引出运动的相对性与定量描述，非轨迹测量图。图片为 NASA/JSC 公开影像，来源见 README，转换为 WebP，展示裁切及局部遮罩。</aside>
 </section>
-<section id="mk-1-1-02" class="kin kin-motion" data-background-color="#f7f4ed">
+<section id="mk-1-1-02" class="kin kin-motion" data-layout="a" data-background-color="#f8f5ee">
 <div class="meta"><span>悟理　/　质点运动学</span><span>01　·　OBSERVATION &amp; MODEL</span></div>
-<h2>从看见运动，<br>到描述运动。</h2>
+<h2><span class="title-part">从看见运动，</span><span class="title-part">到描述运动。</span></h2>
 <div class="intro"><p><b>机械运动</b><span>物体相对参考物的位置随时间变化。</span></p><p><b>运动学</b><span>描述运动，不研究运动的原因。</span></p></div>
 <div class="archive" data-no-advance>
 <div class="shot"><div class="frame frame-a" role="img" aria-label="历史运动摄影第1帧"></div><div class="shot-label"><strong>01</strong><span>姿态样本</span></div></div>
@@ -85,8 +126,8 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 </div>
 <p class="credit"><a href="https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion-anim.gif" target="_blank" rel="noopener">《奔跑的马》 · Muybridge，1878</a></p>
 <p class="caveat">影像已对齐展示 · 非真实位移测量</p>
-<div class="lesson"><div class="question-state fragment fade-out" data-fragment-index="0"><p class="label">观察与思考</p><p class="ask">马腿与躯干的运动并不相同。<br>若只关心马的整体位置，需要记录所有细节吗？</p></div>
-<div class="answer-state fragment fade-in" data-fragment-index="0"><h3>质点</h3><div><p class="model-def">忽略物体大小和内部结构，将其视为一个具有质量的几何点。</p><p class="thought">前提：各部分运动状态的差异对所研究问题只起次要作用。</p></div></div></div>
+<div class="lesson"><div class="question-state fragment fade-out" data-fragment-index="0"><p class="label">观察与思考</p><p class="ask">马腿与躯干的运动并不相同。<br><span class="ask-part">若只关心马的整体位置，</span><span class="ask-part">需要记录所有细节吗？</span></p></div>
+<div class="answer-state fragment fade-in" data-fragment-index="0"><h3>质点</h3><div><p class="model-def"><span class="def-part">忽略物体大小和内部结构，</span><span class="def-part">将其视为一个具有质量的几何点。</span></p><p class="thought"><span class="thought-part">前提：各部分运动状态的差异</span><span class="thought-part">对所研究问题只起次要作用。</span></p></div></div></div>
 <aside class="notes">依据吴百诗《大学物理》上册2019版印刷第2页章导言、§1.1.1及参考课件第2页。先逐帧观察不同部分运动状态，再引出整体位置的理想化。运动学从几何观点研究运动，不考虑质量及所受的力，但质点仍具有质量。马能否看作质点取决于具体问题。影像帧已对齐，编号仅表示顺序，播放速度为教学设置，不是原始时间标定。来源：Wikimedia Commons The Horse in Motion-anim.gif，Muybridge 1878，动画整理 Nevit Dilmen，公共领域标记；转换为静态 WebP 帧图，保持顺序。互动借鉴 Tracker 逐帧观察，代码独立实现。下一页讨论模型适用条件。</aside>
 </section>
 <section id="mk-1-1-03" class="kin kin-model" data-background-color="#f5f0e5">
@@ -121,5 +162,5 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <aside class="notes">吴百诗《大学物理》上册（2019）印刷第2页 §1.1.1；参考课件PDF第3–4页。第一步揭示日地尺度，第二步揭示极点与赤道速率差异及结论。L用轨道半长轴149.6×10⁶ km近似平均距离，R_E取平均半径6371 km；比值4.26×10⁻⁵。左图圆轨道近似，天体标记放大；右图为球形近似的轴向示意投影，ρ是到转轴的垂直距离，速率v=ωρ仅描述自转。尺度小不是充分条件，还需判断忽略的因素是否影响所求量。原子反例出自主教材。下一页补充平动、转动及汽车案例。图形原创。数据来源 NASA Earth Fact Sheet https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html；尺度教学参考 https://science.nasa.gov/learning-resources/how-big-is-the-solar-system/；科学可视化参考 https://ciechanow.ski/earth-and-sun/；课堂拓展真实地球自转视频 https://svs.gsfc.nasa.gov/3639/；原子模型互动 https://phet.colorado.edu/en/simulations/models-of-the-hydrogen-atom 。不加载第三方运行资源。</aside>
 </section>
 </div></div>
-<script type="module">const root=document.documentElement;try{const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
+<script type="module">const root=document.documentElement;try{const variant=new URLSearchParams(location.search).get("p02");const layouts={a:"#f8f5ee",b:"#182322",c:"#eeeee6"};const motion=document.getElementById("mk-1-1-02");const review=["a","b","c"].includes(variant);if(review){motion.dataset.layout=variant;motion.dataset.backgroundColor=layouts[variant]}const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);if(review&&!location.hash)deck.slide(1,0,-1);requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
 </body></html>
