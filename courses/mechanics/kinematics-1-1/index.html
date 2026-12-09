@@ -42,6 +42,22 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .reveal .kin-motion .answer-state h3{font:500 74px/1.2 var(--kin-serif);letter-spacing:4px;color:#956633}
 .reveal .kin-motion .answer-state .model-def{font:400 31px/1.5 var(--kin-sans);color:#203535}
 .reveal .kin-motion .answer-state .thought{font:400 25px/1.5 var(--kin-sans);color:#526b64;margin-top:10px}
+/* P03 — one Earth, two questions. */
+.reveal .slides>section.kin-model{background:#f5f0e5;color:#213637}
+.reveal .kin-model h2{position:absolute;left:80px;top:108px;font:var(--kin-type-headline);letter-spacing:var(--kin-track-headline)}
+.reveal .kin-model .model-lead{position:absolute;left:82px;top:190px;font:var(--kin-type-body);color:#536764}
+.kin-model .model-columns{position:absolute;left:80px;right:80px;top:245px;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.kin-model .model-panel{min-width:0}
+.reveal .kin-model h3{font:var(--kin-type-subheading);color:#213637}
+.kin-model h3 span{font:var(--kin-type-caption);color:#536764}
+.kin-model .model-panel svg{width:100%;height:auto;max-width:none;max-height:none;margin:5px 0 0;overflow:visible;font-family:var(--kin-sans)}
+.kin-model .model-result{margin-top:7px;color:#213637;font:var(--kin-type-explanation)}
+.reveal .kin-model .model-math{font-size:var(--kin-size-formula-compact);color:#98692f;line-height:1.38;margin-bottom:3px}
+.kin-model .model-footer{position:absolute;left:80px;right:80px;top:770px;border-top:1px solid #b9c1b2;padding-top:19px}
+.kin-model .model-footer>p,.kin-model .model-footer>div{position:absolute;left:0;right:0;top:19px}
+.reveal .kin-model .model-footer>p{font:var(--kin-type-closing);color:#536764}
+.reveal .kin-model .model-thought{font:var(--kin-type-closing);color:#213637}
+.reveal .kin-model .model-extension{font:var(--kin-type-explanation);color:#536764;margin-top:5px}
 </style>
 <script>(()=>{const r=document.documentElement;const resize=()=>{if(!r.hasAttribute('data-wuli-startup')){removeEventListener('resize',resize);return}r.style.setProperty('--kin-preview',String(Math.min(innerWidth/1600,innerHeight/900)))};resize();addEventListener('resize',resize)})();</script>
 </head>
@@ -69,6 +85,37 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <div class="lesson"><div class="question-state fragment fade-out" data-fragment-index="0"><p class="label">观察与思考</p><p class="ask">马腿与躯干的运动并不相同。<br>若只关心马的整体位置，需要记录所有细节吗？</p></div>
 <div class="answer-state fragment fade-in" data-fragment-index="0"><h3>质点</h3><div><p class="model-def">忽略物体大小和内部结构，将其视为一个具有质量的几何点。</p><p class="thought">前提：各部分运动状态的差异对所研究问题只起次要作用。</p></div></div></div>
 <aside class="notes">依据吴百诗《大学物理》上册2019版印刷第2页章导言、§1.1.1及参考课件第2页。先逐帧观察不同部分运动状态，再引出整体位置的理想化。运动学从几何观点研究运动，不考虑质量及所受的力，但质点仍具有质量。马能否看作质点取决于具体问题。影像帧已对齐，编号仅表示顺序，播放速度为教学设置，不是原始时间标定。来源：Wikimedia Commons The Horse in Motion-anim.gif，Muybridge 1878，动画整理 Nevit Dilmen，公共领域标记；转换为静态 WebP 帧图，保持顺序。互动借鉴 Tracker 逐帧观察，代码独立实现。下一页讨论模型适用条件。</aside>
+</section>
+<section id="mk-1-1-03" class="kin kin-model" data-background-color="#f5f0e5">
+<div class="meta"><span>悟理　/　质点运动学</span><span>02　·　SCALE &amp; MODEL</span></div>
+<h2>同一个地球，两种物理模型。</h2>
+<p class="model-lead">描述整体位置，还是研究各部分的运动？</p>
+<div class="model-columns">
+<div class="model-panel"><h3>研究公转 <span>· 整体位置</span></h3>
+<svg viewBox="0 0 690 342" role="img" aria-label="圆轨道近似，太阳和地球位置标记放大，日地距离远大于地球半径">
+<defs><radialGradient id="model-sun"><stop stop-color="#f7df9c"/><stop offset="1" stop-color="#ba7e40"/></radialGradient><marker id="model-orbit-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#547d77"/></marker></defs>
+<circle cx="203" cy="171" r="137" fill="none" stroke="#a6b6ab" stroke-width="1.7"/><circle cx="203" cy="171" r="24" fill="#d6a45d" opacity=".12"/><circle cx="203" cy="171" r="15" fill="url(#model-sun)"/>
+<path d="M93 89A137 137 0 0 1 172 38" fill="none" stroke="#547d77" stroke-width="2.5" marker-end="url(#model-orbit-arrow)"/>
+<path d="M221 171H328" stroke="#98692f" stroke-dasharray="5 5" stroke-width="1.8"/><circle cx="340" cy="171" r="11" fill="#547d77" opacity=".15"/><circle cx="340" cy="171" r="5" fill="#326760"/>
+<g fill="#536764" font-size="21"><text x="203" y="218" text-anchor="middle">太阳</text><text x="283" y="155" text-anchor="middle">L</text><text x="365" y="176">地球位置</text><text x="203" y="334" text-anchor="middle">圆轨道近似 · 天体标记放大</text></g>
+<g class="fragment fade-in" data-fragment-index="0" fill="#213637"><text x="403" y="82" font-size="23">日地平均距离</text><text x="403" y="125" font-size="31" font-family="KaTeX_Main,serif">1.496 × 10⁸ km</text><text x="403" y="239" font-size="23">地球平均半径</text><text x="403" y="282" font-size="31" font-family="KaTeX_Main,serif">6.371 × 10³ km</text></g>
+</svg>
+<div class="model-result fragment fade-in" data-fragment-index="0"><p class="model-math">\(R_{\mathrm E}/L\approx 4.3\times10^{-5}\)</p><p>公转尺度远大于地球半径，可视为质点。</p></div></div>
+<div class="model-panel"><h3>研究自转 <span>· 各点运动</span></h3>
+<svg viewBox="0 0 690 342" role="img" aria-label="球形地球自转示意，北极在转轴上，赤道点到转轴的距离为地球半径">
+<defs><radialGradient id="model-globe" cx="33%" cy="25%" r="80%"><stop stop-color="#c5ded3"/><stop offset=".55" stop-color="#719c92"/><stop offset="1" stop-color="#315e5d"/></radialGradient><marker id="model-spin-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f8e5b4"/></marker></defs>
+<circle cx="242" cy="171" r="129" fill="url(#model-globe)" stroke="#426d67" stroke-width="1.5"/>
+<g fill="none" stroke="#d9e8da" stroke-width="1.2" opacity=".7"><ellipse cx="242" cy="171" rx="58" ry="129"/><path d="M130 107Q242 150 354 107M130 235Q242 278 354 235"/><path d="M113 171A129 33 0 0 1 371 171" stroke-dasharray="4 5"/></g>
+<path d="M113 171A129 33 0 0 0 371 171" fill="none" stroke="#f8e5b4" stroke-width="3"/><path d="M191 201Q250 211 306 199" fill="none" stroke="#f8e5b4" stroke-width="3" marker-end="url(#model-spin-arrow)"/>
+<path d="M242 318V18" stroke="#49635c" stroke-width="1.7" stroke-dasharray="6 5"/><path d="M242 171H371" stroke="#f8e5b4" stroke-width="2" stroke-dasharray="5 4"/><circle cx="242" cy="42" r="5" fill="#f8e5b4" stroke="#315e5d" stroke-width="1.5"/><circle cx="371" cy="171" r="5" fill="#f8e5b4" stroke="#315e5d" stroke-width="1.5"/>
+<g fill="#536764" font-size="21"><text x="257" y="22">自转轴</text><text x="302" y="161" fill="#f8e5b4">R<tspan baseline-shift="sub" font-size="15">E</tspan></text><text x="242" y="334" text-anchor="middle">球形近似 · 赤道与极点对照</text></g>
+<path d="M248 42H411M377 171H411" stroke="#a6b6ab" stroke-width="1.5" fill="none"/><g fill="#213637" font-size="23"><text x="423" y="49">北极</text><text x="423" y="178">赤道</text></g>
+<g class="fragment fade-in" data-fragment-index="1" fill="#98692f" font-size="29" font-family="KaTeX_Main,serif"><text x="423" y="89">v = 0</text><text x="423" y="219">v = ωR<tspan baseline-shift="sub" font-size="19">E</tspan></text></g>
+</svg>
+<div class="model-result fragment fade-in" data-fragment-index="1"><p class="model-math">\(v=\omega\rho\)</p><p>ρ 为到转轴的距离；研究自转不能视为质点。</p></div></div>
+</div>
+<div class="model-footer"><p class="fragment fade-out" data-fragment-index="1">想一想：如果研究的是地球自转，一个点还能告诉我们什么？</p><div class="fragment fade-in" data-fragment-index="1"><p class="model-thought">能否视为质点，主要取决于所研究问题的性质。</p><p class="model-extension">即使是约 \(10^{-10}\,\mathrm m\) 的原子，研究其内部结构时也不能视为质点。</p></div></div>
+<aside class="notes">吴百诗《大学物理》上册（2019）印刷第2页 §1.1.1；参考课件PDF第3–4页。第一步揭示日地尺度，第二步揭示极点与赤道速率差异及结论。L用轨道半长轴149.6×10⁶ km近似平均距离，R_E取平均半径6371 km；比值4.26×10⁻⁵。左图圆轨道近似，天体标记放大；右图为球形近似的轴向示意投影，ρ是到转轴的垂直距离，速率v=ωρ仅描述自转。尺度小不是充分条件，还需判断忽略的因素是否影响所求量。原子反例出自主教材。下一页补充平动、转动及汽车案例。图形原创。数据来源 NASA Earth Fact Sheet https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html；尺度教学参考 https://science.nasa.gov/learning-resources/how-big-is-the-solar-system/；科学可视化参考 https://ciechanow.ski/earth-and-sun/；课堂拓展真实地球自转视频 https://svs.gsfc.nasa.gov/3639/；原子模型互动 https://phet.colorado.edu/en/simulations/models-of-the-hydrogen-atom 。不加载第三方运行资源。</aside>
 </section>
 </div></div>
 <script type="module">const root=document.documentElement;try{const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
