@@ -17,6 +17,31 @@
 .kin-cover .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,10,18,.96) 0%,rgba(5,10,18,.88) 21%,rgba(5,10,18,.60) 39%,rgba(5,10,18,.14) 57%,transparent 73%),linear-gradient(0deg,rgba(5,10,18,.68),transparent 25%)}
 .kin-cover .meta{color:#e4e6e2}.kin-cover .cover-copy{position:absolute;top:241px;left:80px;width:720px}.reveal .kin-cover .eyebrow{font:var(--kin-type-credit);letter-spacing:3px;color:#edc48a;margin-bottom:26px}.reveal .kin-cover h1{font:var(--kin-type-cover);letter-spacing:var(--kin-track-cover);color:#fff6e7;white-space:nowrap}.reveal .kin-cover .tagline{font:var(--kin-type-subtitle);color:#e5e8e3;margin-top:24px;letter-spacing:1.4px}.kin-cover .section-name{position:absolute;left:82px;bottom:73px;font:var(--kin-type-footnote);color:#eee3d1}.kin-cover .photo-credit{position:absolute;right:82px;bottom:73px;color:#e7e2d9;font:var(--kin-type-credit);text-align:right}
 html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:hidden!important;opacity:0!important;pointer-events:none!important}html[data-wuli-startup] .reveal>.slides{position:absolute!important;inset:auto!important;left:50%!important;top:50%!important;width:1600px!important;height:900px!important;margin:0!important;transform:translate(-50%,-50%) scale(var(--kin-preview,1))!important;transform-origin:center!important}html[data-wuli-startup] .reveal>.slides>section:first-of-type{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0 auto auto 0!important;transform:none!important;transition:none!important;width:1600px!important;height:900px!important}html[data-wuli-startup] .reveal .backgrounds,html[data-wuli-startup] .presentation-toolbar{visibility:hidden!important}html[data-wuli-startup] aside.notes{display:none!important}#kin-error{display:none}html[data-wuli-startup="error"] #kin-error{display:grid;place-content:center;position:fixed;inset:0;background:#14282d;color:#f4edda;z-index:10000;font:24px var(--kin-sans)}
+
+/* Motion archive, P02. */
+.reveal .slides>section.kin-motion{background:#f5f0e5;color:#203535}
+.reveal .kin-motion h2{position:absolute;top:108px;left:80px;font:var(--kin-type-headline);letter-spacing:1.5px}
+.reveal .kin-motion .intro{position:absolute;left:82px;top:190px;font:400 26px/1.5 var(--kin-sans);color:#526b64}
+.reveal .kin-motion .intro b{font-weight:500;color:#203535}
+.kin-motion .archive{position:absolute;left:80px;right:80px;top:246px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.kin-motion .shot{min-width:0}
+.kin-motion .frame{aspect-ratio:340/230;background:url('./assets/motion-frames.webp') no-repeat;background-size:1100% 100%;background-color:#d2c5ad}
+.kin-motion .frame-a{background-position:0 0}.kin-motion .frame-b{background-position:40% 0}.kin-motion .frame-c{background-position:80% 0}
+.kin-motion .shot-label{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#526b64;font:var(--kin-type-caption)}
+.kin-motion .shot-label strong{font:500 21px/1.4 var(--kin-sans);color:#906233}
+.kin-motion .play-controls{display:flex;align-items:center;gap:12px;margin-top:12px}
+.kin-motion .play-controls button{font:400 20px/1.4 var(--kin-sans);color:#264a46;background:transparent;border:1px solid #83988b;border-radius:4px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.kin-motion .play-controls button:hover,.kin-motion .play-controls button:focus-visible{background:#e2e7d9;outline:2px solid #577e74;outline-offset:2px}
+.kin-motion .play-controls input{width:100%;min-width:60px;accent-color:#95663a}
+.kin-motion .credit{position:absolute;left:80px;top:617px;font:400 20px/1.5 var(--kin-sans);color:#66766b}
+.kin-motion .caveat{position:absolute;right:80px;top:617px;font:400 19px/1.5 var(--kin-sans);color:#66766b}
+.kin-motion .lesson{position:absolute;left:80px;right:80px;top:688px;bottom:53px;border-top:1px solid #b9c1b2}
+.kin-motion .lesson>div{position:absolute;top:25px;left:0;right:0;display:grid;grid-template-columns:190px 1fr;gap:36px;align-items:center}
+.reveal .kin-motion .question-state .label{font:400 22px/1.5 var(--kin-sans);letter-spacing:2px;color:#936333}
+.reveal .kin-motion .question-state .ask{font:500 36px/1.45 var(--kin-serif);color:#203535}
+.reveal .kin-motion .answer-state h3{font:500 74px/1.2 var(--kin-serif);letter-spacing:4px;color:#956633}
+.reveal .kin-motion .answer-state .model-def{font:400 31px/1.5 var(--kin-sans);color:#203535}
+.reveal .kin-motion .answer-state .thought{font:400 25px/1.5 var(--kin-sans);color:#526b64;margin-top:10px}
 </style>
 <script>(()=>{const r=document.documentElement;const resize=()=>{if(!r.hasAttribute('data-wuli-startup')){removeEventListener('resize',resize);return}r.style.setProperty('--kin-preview',String(Math.min(innerWidth/1600,innerHeight/900)))};resize();addEventListener('resize',resize)})();</script>
 </head>
@@ -30,6 +55,21 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <div class="section-name">§ 1.1　确定质点位置的方法</div><div class="photo-credit"><a href="https://science.nasa.gov/earth/earth-observatory/stars-in-motion-147990/" target="_blank" rel="noopener">星光与地面灯光的运动痕迹 · NASA / Don Pettit</a><br>国际空间站 · 多张长曝光叠加</div>
 <aside class="notes">本章研究机械运动：物体相对参考物的位置随时间变化。运动学描述运动，不研究运动原因；动力学研究运动及其原因。封面取自 NASA Earth Observatory《Stars in Motion》，Don Pettit 摄于国际空间站，2012年4月23日，ISS030-E-271644 至 ISS030-E-271714。多张长曝光照片叠加，星轨反映摄影参考系相对恒星的运动，城市灯光形成条纹并非城市自行快速移动；不能从画面直接推断星体真实轨道。将图像用于引出运动的相对性与定量描述，非轨迹测量图。图片为 NASA/JSC 公开影像，来源见 README，转换为 WebP，展示裁切及局部遮罩。</aside>
 </section>
+<section id="mk-1-1-02" class="kin kin-motion" data-background-color="#f5f0e5">
+<div class="meta"><span>悟理　/　质点运动学</span><span>01　·　OBSERVATION &amp; MODEL</span></div>
+<h2>从看见运动，到描述运动。</h2>
+<p class="intro"><b>机械运动</b>：物体相对参考物的位置随时间变化。　<b>运动学</b>：描述运动，不研究运动的原因。</p>
+<div class="archive" data-no-advance>
+<div class="shot"><div class="frame frame-a" role="img" aria-label="历史运动摄影第1帧"></div><div class="shot-label"><strong>01</strong><span>姿态样本</span></div></div>
+<div class="shot"><div class="frame frame-b" id="motion-current" role="img" aria-label="历史运动摄影当前第5帧"></div><div class="shot-label"><strong id="motion-number">05 / 11</strong><span>逐帧观察</span></div><div class="play-controls"><button type="button" id="motion-play">▶ 播放</button><button type="button" id="motion-prev" aria-label="上一帧">‹</button><button type="button" id="motion-next" aria-label="下一帧">›</button><input id="motion-seek" type="range" min="0" max="10" value="4" aria-label="选择摄影帧"></div></div>
+<div class="shot"><div class="frame frame-c" role="img" aria-label="历史运动摄影第9帧"></div><div class="shot-label"><strong>09</strong><span>姿态样本</span></div></div>
+</div>
+<p class="credit"><a href="https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion-anim.gif" target="_blank" rel="noopener">《奔跑的马》 · Muybridge，1878</a></p>
+<p class="caveat">影像已对齐展示 · 非真实位移测量</p>
+<div class="lesson"><div class="question-state fragment fade-out" data-fragment-index="0"><p class="label">观察与思考</p><p class="ask">马腿与躯干的运动并不相同。<br>若只关心马的整体位置，需要记录所有细节吗？</p></div>
+<div class="answer-state fragment fade-in" data-fragment-index="0"><h3>质点</h3><div><p class="model-def">忽略物体大小和内部结构，将其视为一个具有质量的几何点。</p><p class="thought">前提：各部分运动状态的差异对所研究问题只起次要作用。</p></div></div></div>
+<aside class="notes">依据吴百诗《大学物理》上册2019版印刷第2页章导言、§1.1.1及参考课件第2页。先逐帧观察不同部分运动状态，再引出整体位置的理想化。运动学从几何观点研究运动，不考虑质量及所受的力，但质点仍具有质量。马能否看作质点取决于具体问题。影像帧已对齐，编号仅表示顺序，播放速度为教学设置，不是原始时间标定。来源：Wikimedia Commons The Horse in Motion-anim.gif，Muybridge 1878，动画整理 Nevit Dilmen，公共领域标记；转换为静态 WebP 帧图，保持顺序。互动借鉴 Tracker 逐帧观察，代码独立实现。下一页讨论模型适用条件。</aside>
+</section>
 </div></div>
-<script type="module">const root=document.documentElement;try{const{createSlides}=await import('../../../shared/components/slides.js');await createSlides();requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
+<script type="module">const root=document.documentElement;try{const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
 </body></html>
