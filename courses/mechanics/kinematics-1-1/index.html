@@ -87,22 +87,54 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .kin-motion .ask .ask-part,.kin-motion .thought .thought-part{display:inline-block;white-space:nowrap}
 .reveal .kin-motion[data-layout="a"] .answer-state h3{font-size:72px}
 .reveal .kin-motion[data-layout="b"] .question-state .ask{font-size:27px}
-/* P03 — one Earth, two questions. */
-.reveal .slides>section.kin-model{background:#f5f0e5;color:#213637}
-.reveal .kin-model h2{position:absolute;left:80px;top:108px;font:var(--kin-type-headline);letter-spacing:var(--kin-track-headline)}
-.reveal .kin-model .model-lead{position:absolute;left:82px;top:190px;font:var(--kin-type-body);color:#536764}
-.kin-model .model-columns{position:absolute;left:80px;right:80px;top:245px;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+/* P03 — Scale and model. Three reviewable editorial treatments. */
+.reveal .slides>section.kin-model{--m-paper:#182322;--m-ink:#f7f3e7;--m-muted:#c5cec2;--m-accent:#efc88d;--m-teal:#8fcbc3;--m-rule:#607a73;background:var(--m-paper);color:var(--m-ink)}
+.kin-model .meta{color:var(--m-muted);top:52px}
+.reveal .kin-model h2{position:absolute;left:80px;top:105px;font:700 58px/1.2 'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);letter-spacing:1.5px;color:var(--m-ink)}
+.reveal .kin-model .model-lead{position:absolute;left:82px;top:186px;font:400 28px/1.45 var(--kin-sans);color:var(--m-muted)}
+.kin-model .model-columns{position:absolute;left:80px;right:80px;top:239px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .kin-model .model-panel{min-width:0}
-.reveal .kin-model h3{font:var(--kin-type-subheading);color:#213637}
-.kin-model h3 span{font:var(--kin-type-caption);color:#536764}
-.kin-model .model-panel svg{width:100%;height:auto;max-width:none;max-height:none;margin:5px 0 0;overflow:visible;font-family:var(--kin-sans)}
-.kin-model .model-result{margin-top:7px;color:#213637;font:var(--kin-type-explanation)}
-.reveal .kin-model .model-math{font-size:var(--kin-size-formula-compact);color:#98692f;line-height:1.38;margin-bottom:3px}
-.kin-model .model-footer{position:absolute;left:80px;right:80px;top:770px;border-top:1px solid #b9c1b2;padding-top:19px}
+.reveal .kin-model h3{font:600 32px/1.35 var(--kin-sans);color:var(--m-ink);display:flex;align-items:baseline;gap:14px}
+.kin-model h3 .ordinal{font:400 26px/1 var(--kin-math);color:var(--m-accent);font-variant-numeric:tabular-nums}
+.kin-model h3 .panel-sub{font:400 23px/1.35 var(--kin-sans);color:var(--m-muted);margin-left:4px}
+.kin-model .model-panel svg{display:block;width:100%;height:286px;max-width:none;max-height:none;margin:7px 0 0;overflow:visible;font-family:var(--kin-sans)}
+.kin-model .model-result{margin-top:12px;color:var(--m-ink);font:400 25px/1.45 var(--kin-sans)}
+.reveal .kin-model .model-math{font-size:42px;color:var(--m-accent);line-height:1.4;margin-bottom:9px}
+.reveal .kin-model .model-verdict{font:400 25px/1.5 var(--kin-sans);color:var(--m-ink)}
+.kin-model .model-verdict strong{color:var(--m-teal);font-weight:600}
+.kin-model .latitude-control{display:flex;align-items:center;gap:13px;margin-top:11px;font:400 21px/1.4 var(--kin-sans);color:var(--m-muted)}
+.kin-model .latitude-control label,.kin-model .latitude-control output{white-space:nowrap;font-variant-numeric:tabular-nums}
+.kin-model .latitude-control input{width:155px;min-width:80px;accent-color:var(--m-accent);margin:0;cursor:pointer}
+.kin-model .latitude-control input:focus-visible{outline:2px solid var(--m-accent);outline-offset:5px}
+.kin-model .model-footer{position:absolute;left:80px;right:80px;top:762px;border-top:1px solid var(--m-rule)}
 .kin-model .model-footer>p,.kin-model .model-footer>div{position:absolute;left:0;right:0;top:19px}
-.reveal .kin-model .model-footer>p{font:var(--kin-type-closing);color:#536764}
-.reveal .kin-model .model-thought{font:var(--kin-type-closing);color:#213637}
-.reveal .kin-model .model-extension{font:var(--kin-type-explanation);color:#536764;margin-top:5px}
+.reveal .kin-model .model-footer>p{font:400 30px/1.45 var(--kin-sans);color:var(--m-muted)}
+.reveal .kin-model .model-thought{font:600 35px/1.35 var(--kin-serif);color:var(--m-ink)}
+.kin-model .model-thought span{color:var(--m-accent)}
+.reveal .kin-model .model-extension{font:400 25px/1.5 var(--kin-sans);color:var(--m-muted);margin-top:7px}
+/* B: atlas on warm paper, typography-led bands. */
+.reveal .slides>section.kin-model[data-layout="b"]{--m-paper:#f7f4ed;--m-ink:#203637;--m-muted:#52645d;--m-accent:#8a572c;--m-teal:#286b65;--m-rule:#b7c1b4}
+.reveal .kin-model[data-layout="b"] h2{top:95px;font-size:56px}
+.reveal .kin-model[data-layout="b"] .model-lead{top:173px}
+.kin-model[data-layout="b"] .model-columns{top:231px;gap:22px;grid-template-columns:1fr}
+.kin-model[data-layout="b"] .model-panel{display:grid;grid-template-columns:520px 1fr;grid-template-rows:44px 1fr;column-gap:54px;align-items:center}
+.kin-model[data-layout="b"] h3{grid-column:2;grid-row:1;align-self:end}
+.kin-model[data-layout="b"] .model-panel svg{grid-column:1;grid-row:1/span 2;width:520px;height:auto;margin:0}
+.kin-model[data-layout="b"] .model-result{grid-column:2;grid-row:2;margin:0;align-self:start;padding-top:12px}
+.kin-model[data-layout="b"] .model-footer{top:762px}
+/* C: asymmetric split, a wide orbital scale view and compact rotation instrument. */
+.reveal .slides>section.kin-model[data-layout="c"]{--m-paper:#10212b;--m-ink:#edf3ee;--m-muted:#b8cbd0;--m-accent:#e6bd7f;--m-teal:#94d3c8;--m-rule:#43636b}
+.reveal .kin-model[data-layout="c"] h2{top:106px;font-size:60px}
+.kin-model[data-layout="c"] .model-lead{top:190px}
+.kin-model[data-layout="c"] .model-columns{top:239px;grid-template-columns:800px 592px;gap:48px}
+.kin-model[data-layout="c"] .model-panel svg{height:286px;width:100%}
+.kin-model[data-layout="c"] .spin-panel svg{height:286px;margin-top:7px}
+.kin-model[data-layout="c"] .model-result{margin-top:8px}
+.reveal .kin-model[data-layout="c"] .model-math{font-size:39px}
+.reveal .kin-model[data-layout="c"] .model-verdict{font-size:23px}
+.kin-model[data-layout="c"] .latitude-control{font-size:20px;gap:9px}
+.kin-model[data-layout="c"] .latitude-control input{width:128px}
+.kin-model[data-layout="c"] .model-footer{top:762px}
 </style>
 <script>(()=>{const r=document.documentElement;const resize=()=>{if(!r.hasAttribute('data-wuli-startup')){removeEventListener('resize',resize);return}r.style.setProperty('--kin-preview',String(Math.min(innerWidth/1600,innerHeight/900)))};resize();addEventListener('resize',resize)})();</script>
 </head>
@@ -131,37 +163,34 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <div class="answer-state fragment fade-in" data-fragment-index="0"><h3>质点</h3><div><p class="model-def"><span class="def-part">忽略物体大小和内部结构，</span><span class="def-part">将其视为一个具有质量的几何点。</span></p><p class="thought"><span class="thought-part">前提：各部分运动状态的差异</span><span class="thought-part">对所研究问题只起次要作用。</span></p></div></div></div>
 <aside class="notes">依据吴百诗《大学物理》上册2019版印刷第2页章导言、§1.1.1及参考课件第2页。先逐帧观察不同部分运动状态，再引出整体位置的理想化。运动学从几何观点研究运动，不考虑质量及所受的力，但质点仍具有质量。马能否看作质点取决于具体问题。影像帧已对齐，编号仅表示顺序，播放速度为教学设置，不是原始时间标定。来源：Wikimedia Commons The Horse in Motion-anim.gif，Muybridge 1878，动画整理 Nevit Dilmen，公共领域标记；转换为静态 WebP 帧图，保持顺序。互动借鉴 Tracker 逐帧观察，代码独立实现。下一页讨论模型适用条件。</aside>
 </section>
-<section id="mk-1-1-03" class="kin kin-model" data-background-color="#f5f0e5">
+<section id="mk-1-1-03" class="kin kin-model" data-layout="a" data-background-color="#182322">
 <div class="meta"><span>悟理　/　质点运动学</span><span>02　·　SCALE &amp; MODEL</span></div>
 <h2>同一个地球，两种物理模型。</h2>
 <p class="model-lead">描述整体位置，还是研究各部分的运动？</p>
 <div class="model-columns">
-<div class="model-panel"><h3>研究公转 <span>· 整体位置</span></h3>
-<svg viewBox="0 0 690 342" role="img" aria-label="圆轨道近似，太阳和地球位置标记放大，日地距离远大于地球半径">
-<defs><radialGradient id="model-sun"><stop stop-color="#f7df9c"/><stop offset="1" stop-color="#ba7e40"/></radialGradient><marker id="model-orbit-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#547d77"/></marker></defs>
-<circle cx="203" cy="171" r="137" fill="none" stroke="#a6b6ab" stroke-width="1.7"/><circle cx="203" cy="171" r="24" fill="#d6a45d" opacity=".12"/><circle cx="203" cy="171" r="15" fill="url(#model-sun)"/>
-<path d="M93 89A137 137 0 0 1 172 38" fill="none" stroke="#547d77" stroke-width="2.5" marker-end="url(#model-orbit-arrow)"/>
-<path d="M221 171H328" stroke="#98692f" stroke-dasharray="5 5" stroke-width="1.8"/><circle cx="340" cy="171" r="11" fill="#547d77" opacity=".15"/><circle cx="340" cy="171" r="5" fill="#326760"/>
-<g fill="#536764" font-size="21"><text x="203" y="218" text-anchor="middle">太阳</text><text x="283" y="155" text-anchor="middle">L</text><text x="365" y="176">地球位置</text><text x="203" y="334" text-anchor="middle">圆轨道近似 · 天体标记放大</text></g>
-<g class="fragment fade-in" data-fragment-index="0" fill="#213637"><text x="403" y="82" font-size="23">日地平均距离</text><text x="403" y="125" font-size="31" font-family="KaTeX_Main,serif">1.496 × 10⁸ km</text><text x="403" y="239" font-size="23">地球平均半径</text><text x="403" y="282" font-size="31" font-family="KaTeX_Main,serif">6.371 × 10³ km</text></g>
+<div class="model-panel orbit-panel"><h3><span class="ordinal">01</span> 研究公转 <span class="panel-sub">整体位置</span></h3>
+<svg viewBox="0 0 680 304" role="img" aria-label="圆轨道近似，天体标记放大，日地距离远大于地球半径">
+<defs><radialGradient id="p3sun"><stop stop-color="#fff0ba"/><stop offset=".66" stop-color="#e9b86d"/><stop offset="1" stop-color="#ab6533"/></radialGradient><marker id="p3orbitarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs>
+<circle cx="178" cy="143" r="118" fill="none" stroke="var(--m-rule)" stroke-width="1.5"/><circle cx="178" cy="143" r="26" fill="#e9b86d" opacity=".10"/><circle cx="178" cy="143" r="15" fill="url(#p3sun)"/>
+<path d="M73 89A118 118 0 0 1 152 28" fill="none" stroke="var(--m-accent)" stroke-width="2.4" marker-end="url(#p3orbitarr)" color="var(--m-accent)"/>
+<path d="M197 143H286" fill="none" stroke="var(--m-accent)" stroke-width="1.5" stroke-dasharray="5 5"/><circle cx="296" cy="143" r="12" fill="var(--m-teal)" opacity=".15"/><circle cx="296" cy="143" r="5" fill="var(--m-teal)"/>
+<g fill="var(--m-muted)" font-size="21"><text x="178" y="187" text-anchor="middle">太阳</text><text x="240" y="131" text-anchor="middle" font-style="italic">L</text><text x="316" y="150">地球</text><text x="178" y="288" text-anchor="middle" font-size="19">圆轨道近似 · 天体标记放大</text></g>
+<g class="fragment fade-in" data-fragment-index="0"><path d="M388 40V250" stroke="var(--m-rule)" stroke-width="1"/><g fill="var(--m-muted)" font-size="21"><text x="416" y="65">日地平均距离 L</text><text x="416" y="164">地球平均半径 R<tspan baseline-shift="sub" font-size="15">E</tspan></text></g><g fill="var(--m-ink)" font-family="KaTeX_Main,serif" font-size="31"><text x="416" y="109">1.496 × 10⁸ km</text><text x="416" y="208">6.371 × 10³ km</text></g><text x="416" y="251" fill="var(--m-muted)" font-size="19">若 L = 1 m，半径约 0.043 mm</text></g>
 </svg>
-<div class="model-result fragment fade-in" data-fragment-index="0"><p class="model-math">\(R_{\mathrm E}/L\approx 4.3\times10^{-5}\)</p><p>公转尺度远大于地球半径，可视为质点。</p></div></div>
-<div class="model-panel"><h3>研究自转 <span>· 各点运动</span></h3>
-<svg viewBox="0 0 690 342" role="img" aria-label="球形地球自转示意，北极在转轴上，赤道点到转轴的距离为地球半径">
-<defs><radialGradient id="model-globe" cx="33%" cy="25%" r="80%"><stop stop-color="#c5ded3"/><stop offset=".55" stop-color="#719c92"/><stop offset="1" stop-color="#315e5d"/></radialGradient><marker id="model-spin-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f8e5b4"/></marker></defs>
-<circle cx="242" cy="171" r="129" fill="url(#model-globe)" stroke="#426d67" stroke-width="1.5"/>
-<g fill="none" stroke="#d9e8da" stroke-width="1.2" opacity=".7"><ellipse cx="242" cy="171" rx="58" ry="129"/><path d="M130 107Q242 150 354 107M130 235Q242 278 354 235"/><path d="M113 171A129 33 0 0 1 371 171" stroke-dasharray="4 5"/></g>
-<path d="M113 171A129 33 0 0 0 371 171" fill="none" stroke="#f8e5b4" stroke-width="3"/><path d="M191 201Q250 211 306 199" fill="none" stroke="#f8e5b4" stroke-width="3" marker-end="url(#model-spin-arrow)"/>
-<path d="M242 318V18" stroke="#49635c" stroke-width="1.7" stroke-dasharray="6 5"/><path d="M242 171H371" stroke="#f8e5b4" stroke-width="2" stroke-dasharray="5 4"/><circle cx="242" cy="42" r="5" fill="#f8e5b4" stroke="#315e5d" stroke-width="1.5"/><circle cx="371" cy="171" r="5" fill="#f8e5b4" stroke="#315e5d" stroke-width="1.5"/>
-<g fill="#536764" font-size="21"><text x="257" y="22">自转轴</text><text x="302" y="161" fill="#f8e5b4">R<tspan baseline-shift="sub" font-size="15">E</tspan></text><text x="242" y="334" text-anchor="middle">球形近似 · 赤道与极点对照</text></g>
-<path d="M248 42H411M377 171H411" stroke="#a6b6ab" stroke-width="1.5" fill="none"/><g fill="#213637" font-size="23"><text x="423" y="49">北极</text><text x="423" y="178">赤道</text></g>
-<g class="fragment fade-in" data-fragment-index="1" fill="#98692f" font-size="29" font-family="KaTeX_Main,serif"><text x="423" y="89">v = 0</text><text x="423" y="219">v = ωR<tspan baseline-shift="sub" font-size="19">E</tspan></text></g>
+<div class="model-result fragment fade-in" data-fragment-index="0"><p class="model-math">\(\dfrac{R_{\mathrm E}}{L}\approx4.3\times10^{-5}\)</p><p class="model-verdict">公转尺度远大于地球半径，<strong>可视为质点。</strong></p></div></div>
+<div class="model-panel spin-panel"><h3><span class="ordinal">02</span> 研究自转 <span class="panel-sub">各点运动</span></h3>
+<svg viewBox="0 0 680 304" role="img" aria-label="球形地球正视示意，纬度改变时，到自转轴的距离和线速度随之改变">
+<defs><radialGradient id="p3globe" cx="30%" cy="26%" r="85%"><stop stop-color="#7daea9"/><stop offset=".62" stop-color="#386a6d"/><stop offset="1" stop-color="#17383e"/></radialGradient><clipPath id="p3sphere"><circle cx="184" cy="144" r="113"/></clipPath></defs>
+<circle cx="184" cy="144" r="113" fill="url(#p3globe)" stroke="#7fa6a0" stroke-width="1.4"/><g clip-path="url(#p3sphere)" fill="none" stroke="#c2ddd2" stroke-width="1.15" opacity=".55"><ellipse cx="184" cy="144" rx="54" ry="113"/><path d="M71 144H297M86 87.5H282M86 200.5H282"/><ellipse cx="184" cy="144" rx="91" ry="113"/></g>
+<path d="M184 12V278" stroke="var(--m-muted)" stroke-width="1.6" stroke-dasharray="5 5"/><text x="198" y="20" font-size="19" fill="var(--m-muted)">自转轴</text><circle cx="184" cy="31" r="4.5" fill="#f7e3b7"/><circle cx="297" cy="144" r="4.5" fill="#f7e3b7"/>
+<path d="M192 31H355M304 144H355" stroke="var(--m-rule)" stroke-width="1.4"/><g fill="var(--m-muted)" font-size="22"><text x="366" y="38">北极</text><text x="366" y="151">赤道</text><text x="184" y="295" text-anchor="middle" font-size="19">球形近似 · 沿赤道面方向观察</text></g>
+<g class="fragment fade-in" data-fragment-index="1"><g fill="var(--m-accent)" font-size="30" font-family="KaTeX_Main,serif"><text x="366" y="78">v = 0</text><text x="366" y="191">v = ωR<tspan baseline-shift="sub" font-size="20">E</tspan></text></g><line id="p3-rho" x1="184" y1="87.5" x2="281.9" y2="87.5" stroke="#ffe0a3" stroke-width="2.8"/><circle id="p3-point" cx="281.9" cy="87.5" r="6" fill="#ffe0a3" stroke="#183e40" stroke-width="2"/><text id="p3-rholabel" x="232.95" y="77.5" text-anchor="middle" font-family="KaTeX_Main,serif" font-size="23" fill="#ffe0a3">ρ</text><text x="366" y="249" font-size="21" fill="var(--m-muted)">不同纬度，到轴距离不同</text></g>
 </svg>
-<div class="model-result fragment fade-in" data-fragment-index="1"><p class="model-math">\(v=\omega\rho\)</p><p>ρ 为到转轴的距离；研究自转不能视为质点。</p></div></div>
+<div class="model-result fragment fade-in" data-fragment-index="1"><p class="model-math">\(v=\omega\rho\)</p><p class="model-verdict">ρ 为到转轴的距离，<strong>研究自转不能视为质点。</strong></p><div class="latitude-control" data-no-advance><label for="p3-lat">纬度 <output id="p3-lat-out">30°</output></label><input id="p3-lat" type="range" min="0" max="90" step="1" value="30" aria-label="北纬角度"><output id="p3-speed">v / (ωRₑ) = 0.87</output></div></div></div>
 </div>
-<div class="model-footer"><p class="fragment fade-out" data-fragment-index="1">想一想：如果研究的是地球自转，一个点还能告诉我们什么？</p><div class="fragment fade-in" data-fragment-index="1"><p class="model-thought">能否视为质点，主要取决于所研究问题的性质。</p><p class="model-extension">即使是约 \(10^{-10}\,\mathrm m\) 的原子，研究其内部结构时也不能视为质点。</p></div></div>
-<aside class="notes">吴百诗《大学物理》上册（2019）印刷第2页 §1.1.1；参考课件PDF第3–4页。第一步揭示日地尺度，第二步揭示极点与赤道速率差异及结论。L用轨道半长轴149.6×10⁶ km近似平均距离，R_E取平均半径6371 km；比值4.26×10⁻⁵。左图圆轨道近似，天体标记放大；右图为球形近似的轴向示意投影，ρ是到转轴的垂直距离，速率v=ωρ仅描述自转。尺度小不是充分条件，还需判断忽略的因素是否影响所求量。原子反例出自主教材。下一页补充平动、转动及汽车案例。图形原创。数据来源 NASA Earth Fact Sheet https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html；尺度教学参考 https://science.nasa.gov/learning-resources/how-big-is-the-solar-system/；科学可视化参考 https://ciechanow.ski/earth-and-sun/；课堂拓展真实地球自转视频 https://svs.gsfc.nasa.gov/3639/；原子模型互动 https://phet.colorado.edu/en/simulations/models-of-the-hydrogen-atom 。不加载第三方运行资源。</aside>
+<div class="model-footer"><p class="fragment fade-out" data-fragment-index="1">想一想：如果研究地球自转，一个点还能告诉我们什么？</p><div class="fragment fade-in" data-fragment-index="1"><p class="model-thought">能否视为质点，主要取决于<span>所研究问题的性质。</span></p><p class="model-extension">即使是约 \(10^{-10}\,\mathrm m\) 的原子，研究其内部结构时也不能视为质点。</p></div></div>
+<aside class="notes">吴百诗《大学物理》上册（2019）印刷第2页 §1.1.1；参考课件PDF第3–4页。第0步观察不同研究问题；第1步揭示日地尺度，借鉴 NASA JPL 比例模型教学，以1 m日地距离对应约0.043 mm地球半径；第2步揭示极点与赤道速率差异，拖动纬度φ，以球形近似ρ=R_E cosφ，v=ωρ（仅自转速度），并引出结论。L用轨道半长轴149.6×10⁶ km近似日地平均距离，R_E取平均半径6371 km；比值4.26×10⁻⁵。天体标记放大，正视图为沿赤道面方向观察的示意。原子反例出自主教材。下一页补充平动、转动及汽车案例。图形与交互独立实现。教学资源：NASA Earth Fact Sheet https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html；NASA JPL 比例模型 https://www.jpl.nasa.gov/edu/resources/project/make-a-scale-solar-system/；比例视频 https://www.jpl.nasa.gov/edu/resources/video/solar-system-size-and-distance/；NASA Blue Marble 自转动画 https://science.nasa.gov/svs/rotating-blue-marble/；Bartosz Ciechanowski Earth and Sun https://ciechanow.ski/earth-and-sun/；PhET 氢原子模型 https://phet.colorado.edu/en/simulations/models-of-the-hydrogen-atom 。设计参考：Eames《十的幂》 https://www.eamesoffice.com/the-work/powers-of-ten/；Kandinsky《几个圆》 https://www.guggenheim.org/artwork/1992；Scientific American 编辑网格 https://www.pentagram.com/work/scientific-american/story；National Geographic 太阳系图解 https://education.nationalgeographic.org/resource/designing-solar-system/ 。未复制原作品或加载外部运行资源。</aside>
 </section>
 </div></div>
-<script type="module">const root=document.documentElement;try{const variant=new URLSearchParams(location.search).get("p02");const layouts={a:"#f8f5ee",b:"#182322",c:"#eeeee6"};const motion=document.getElementById("mk-1-1-02");const review=["a","b","c"].includes(variant);if(review){motion.dataset.layout=variant;motion.dataset.backgroundColor=layouts[variant]}const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);if(review&&!location.hash)deck.slide(1,0,-1);requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
+<script type="module">const root=document.documentElement;try{const params=new URLSearchParams(location.search);const variant=params.get("p02"),modelVariant=params.get("p03");const layouts={a:"#f8f5ee",b:"#182322",c:"#eeeee6"},modelLayouts={a:"#182322",b:"#f7f4ed",c:"#10212b"};const motion=document.getElementById("mk-1-1-02"),model=document.getElementById("mk-1-1-03");const review=["a","b","c"].includes(variant),modelReview=["a","b","c"].includes(modelVariant);if(review){motion.dataset.layout=variant;motion.dataset.backgroundColor=layouts[variant]}if(modelReview){model.dataset.layout=modelVariant;model.dataset.backgroundColor=modelLayouts[modelVariant]}const hasHash=!!location.hash;const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);const{bindModelScale}=await import("./model.js");bindModelScale(deck);if(!hasHash){if(modelReview)deck.slide(2,0,-1);else if(review)deck.slide(1,0,-1)}requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
 </body></html>
