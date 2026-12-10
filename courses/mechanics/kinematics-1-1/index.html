@@ -162,8 +162,8 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 
 .kin-reference .ref-definitions .ref-def-text{display:block;min-width:0}
 .kin-reference .ref-definitions .ref-def-text span{display:block;white-space:nowrap}
-/* P06 — one trajectory, three motion equations. Candidate layouts until approval. */
-.reveal .slides>section.kin-equations{--e-bg:#f5f0e5;--e-ink:#263c3a;--e-muted:#5a6c65;--e-rule:#b6bfb1;--e-x:#9b4939;--e-y:#26756d;--e-gold:#93652d;--e-vector:#294765;--e-serif:'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);background:var(--e-bg);color:var(--e-ink)}
+/* P06 — accepted scientific instrument study. */
+.reveal .slides>section.kin-equations{--e-bg:#f5f0e5;--e-ink:#263c3a;--e-muted:#5a6c65;--e-rule:#b6bfb1;--e-x:#a23e32;--e-y:#146e66;--e-gold:#8b5a1c;--e-vector:#203e60;--e-axis:#52665f;--e-track:#778a81;--e-tick:#a7b2a4;--e-serif:'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);background:var(--e-bg);color:var(--e-ink)}
 .kin-equations .meta{color:var(--e-muted)}
 .reveal .kin-equations h2{position:absolute;left:80px;top:97px;font:700 58px/1.2 var(--e-serif);letter-spacing:1.4px;color:var(--e-ink)}
 .reveal .kin-equations .eq-lead{position:absolute;left:82px;top:178px;font:400 27px/1.45 var(--kin-sans);color:var(--e-muted)}
@@ -172,8 +172,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .kin-equations .eq-review b{font:500 20px/1.4 var(--kin-sans);color:var(--e-muted)}
 .kin-equations .eq-review .eq-math{font-size:27px;color:var(--e-vector)}
 .kin-equations .eq-figure{position:absolute;left:80px;top:316px;width:640px;height:372px}
-.kin-equations .eq-figure svg,.kin-equations .eq-chart svg{width:100%;height:100%;display:block;max-width:none;max-height:none;overflow:visible;font-family:var(--kin-math)}
-.kin-equations .eq-chart{display:none}
+.kin-equations .eq-figure svg{width:100%;height:100%;display:block;max-width:none;max-height:none;overflow:visible;font-family:var(--kin-math)}
 .kin-equations .eq-methods{position:absolute;left:750px;right:80px;top:323px;display:grid;gap:8px}
 .kin-equations .eq-method{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;align-items:start;padding-bottom:5px;border-bottom:1px solid var(--e-rule)}
 .kin-equations .eq-method:last-child{border-bottom:0;padding-bottom:0}
@@ -197,27 +196,6 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .reveal .kin-equations .eq-takeaway{font:600 33px/1.35 var(--e-serif);color:var(--e-ink)}
 .kin-equations .eq-takeaway strong{color:var(--e-gold)}
 .reveal .kin-equations .eq-qualifier{font:400 22px/1.4 var(--kin-sans);color:var(--e-muted);margin-top:6px}
-/* B — time score: the same motion becomes two synchronized traces. */
-.reveal .slides>section.kin-equations[data-layout="b"]{--e-bg:#182b31;--e-ink:#f4efe2;--e-muted:#c2d0cf;--e-rule:#4d666d;--e-x:#f1aa92;--e-y:#9cd8c9;--e-gold:#edc58b;--e-vector:#e3eee9}
-.kin-equations[data-layout="b"] .eq-figure{left:80px;top:305px;width:540px;height:286px}
-.kin-equations[data-layout="b"] .eq-chart{display:block;position:absolute;left:660px;right:80px;top:307px;height:278px}
-.kin-equations[data-layout="b"] .eq-methods{left:80px;right:80px;top:603px;grid-template-columns:1fr 1.15fr .9fr;gap:24px}
-.kin-equations[data-layout="b"] .eq-method{padding:0;border:0;grid-template-columns:30px 1fr;gap:8px}
-.kin-equations[data-layout="b"] .eq-formula{font-size:28px;gap:2px 8px}
-.reveal .kin-equations[data-layout="b"] .eq-name{font-size:25px}.reveal .kin-equations[data-layout="b"] .eq-desc{font-size:20px;line-height:1.3}
-.kin-equations[data-layout="b"] .eq-index{font-size:25px}
-.kin-equations[data-layout="b"] .eq-controls{top:722px}.kin-equations[data-layout="b"] .eq-footer{top:774px}
-/* C — radial theorem plate, equations distributed around a central orbit. */
-.reveal .slides>section.kin-equations[data-layout="c"]{--e-bg:#eae8df;--e-ink:#303b48;--e-muted:#59636c;--e-rule:#adb5b9;--e-x:#98483e;--e-y:#276f70;--e-gold:#966528;--e-vector:#344d72}
-.kin-equations[data-layout="c"] .eq-figure{left:470px;top:307px;width:660px;height:355px}
-.kin-equations[data-layout="c"] .eq-methods{left:80px;right:80px;top:335px;height:345px;display:block}
-.kin-equations[data-layout="c"] .eq-method{position:absolute;width:370px;display:block;border:0;padding:0}
-.kin-equations[data-layout="c"] .eq-method:nth-child(1){left:0;top:0}
-.kin-equations[data-layout="c"] .eq-method:nth-child(2){right:0;top:0}
-.kin-equations[data-layout="c"] .eq-method:nth-child(3){left:0;top:192px}
-.kin-equations[data-layout="c"] .eq-index{display:inline-block;margin-right:11px}.kin-equations[data-layout="c"] .eq-method>div{display:contents}.kin-equations[data-layout="c"] .eq-name{display:inline}
-.kin-equations[data-layout="c"] .eq-formula{display:grid;font-size:32px;margin-top:10px;gap:4px}
-.reveal .kin-equations[data-layout="c"] .eq-desc{font-size:21px;margin-top:6px}
 </style>
 <script>(()=>{const r=document.documentElement;const resize=()=>{if(!r.hasAttribute('data-wuli-startup')){removeEventListener('resize',resize);return}r.style.setProperty('--kin-preview',String(Math.min(innerWidth/1600,innerHeight/900)))};resize();addEventListener('resize',resize)})();</script>
 </head>
@@ -299,13 +277,12 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <div class="ref-footer"><p class="fragment fade-out" data-fragment-index="1">如果不先选择参照物，谈论运动或静止有意义吗？</p><div class="fragment fade-in" data-fragment-index="1"><div class="ref-definitions"><p><b>参考系</b><span class="ref-def-text"><span>描述运动时选作参照的物体，</span><span>或彼此相对静止的一组物体。</span></span></p><p><b>坐标系</b><span class="ref-def-text"><span>固连在参考系上的数学工具，</span><span>用于定量描述质点的位置。</span></span></p></div><p class="ref-cosmos">没有绝对静止的物体。即使太阳，相对银河系中心也在运动。　<a href="https://science.nasa.gov/solar-system/solar-system-facts/" target="_blank" rel="noopener">NASA 太阳系资料</a></p></div></div>
 <aside class="notes">主教材印刷第2页 §1.1.2、参考课件第8–10页。第0步播放同步场景、先预测；第1步揭示读数与参考系依赖；第2步给出参考系与坐标系的区别。两视角时钟一致，车速10 m/s，乘客固定在车内；两原点在t=0重合，正方向均向右，示意图5px/m，车身与人物造型示意，未计算透视。地心说向日心说的历史可作口头拓展，不意味着地心坐标系不能使用。太阳绕银河系中心运动，NASA估计周期约2.3亿年。原参考课件第9页仅保留视频提示，未含原视频；使用 NASA 资料及概念动画拓展 https://science.nasa.gov/svs/the-heliosphere-within-the-milky-way-galaxy/ 。坐标法、直角/极/球/柱坐标及位矢在后续独立展开。教学参考：PSSC 1960 Frames of Reference https://instructional-resources.physics.uiowa.edu/1e1020-frames-reference；UCSD相对运动模拟 https://ptsai.physics.ucsd.edu/Phys1_Sim_1A_RelativeMotion_1D.html；Newton's Playground 相对运动与挑战模式 https://www.newtonsplayground.com/relative-motion；OpenStax https://openstax.org/books/university-physics-volume-1/pages/4-5-relative-motion-in-one-and-two-dimensions 。美学参考：Cassandre Nord Express https://collections.artsmia.org/art/7158/nord-express-adolphe-mouron-cassandre；卢米埃尔火车进站 https://www.moma.org/collection/works/307080；David Macaulay 图解与互动绘本 https://royalsociety.org/medals-and-prizes/young-peoples-book-prize/ypbp-books/2016/how-machines-work/ 。借鉴固定机位、几何形体、同步对照与先预测的教学方法，未复制外部作品；原创 SVG，离线运行。</aside>
 </section>
-<section id="mk-1-1-06" class="kin kin-equations" data-layout="b" data-background-color="#182b31">
+<section id="mk-1-1-06" class="kin kin-equations" data-background-color="#f5f0e5">
 <div class="meta"><span>悟理　/　质点运动学</span><span>05　·　EQUATIONS OF MOTION</span></div>
 <h2>一条轨迹，三种运动方程。</h2>
 <p class="eq-lead">例 1.1　匀速圆周运动：半径 R，t = 0 从 x 轴正向出发，逆时针为正。</p>
 <div class="eq-review"><div><b>位矢</b><span class="eq-math">\(\mathbf r(t)=x(t)\mathbf i+y(t)\mathbf j+z(t)\mathbf k\)</span></div><div><b>大小</b><span class="eq-math">\(|\mathbf r|=\sqrt{x^2+y^2+z^2}\)</span></div><div><b>方向余弦</b><span class="eq-math">\((\cos\alpha,\cos\beta,\cos\gamma)=\frac{(x,y,z)}{|\mathbf r|}\)</span></div></div>
 <div class="eq-figure"><svg id="p6-orbit" viewBox="0 0 640 390" role="img" aria-label="圆周运动，坐标投影、位矢及沿轨迹的有向弧长"></svg></div>
-<div class="eq-chart"><svg id="p6-chart" viewBox="0 0 850 280" role="img" aria-label="x 与 y 随时间变化的同步曲线"></svg></div>
 <div class="eq-methods">
 <div class="eq-method fragment fade-in" data-fragment-index="0"><span class="eq-index">01</span><div><h3 class="eq-name">直角坐标法</h3><div class="eq-formula"><span class="x">\(x=R\cos\omega t\)</span><span class="y">\(y=R\sin\omega t\)</span></div><p class="eq-desc">各坐标是时间的函数。</p></div></div>
 <div class="eq-method fragment fade-in" data-fragment-index="0"><span class="eq-index">02</span><div><h3 class="eq-name">位矢法</h3><div class="eq-formula"><span>\(\mathbf r(t)=\)</span><span>\(R\cos\omega t\,\mathbf i+R\sin\omega t\,\mathbf j\)</span></div><p class="eq-desc">从 O 指向 P，方向随时间变化。</p></div></div>
@@ -316,5 +293,5 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <aside class="notes">吴百诗《大学物理》上册2019印刷第2–3页 §1.1.2、§1.1.3，公式(1.1)–(1.6)及例1.1。压缩坐标定位复习，将三种位置描述统一到运动方程：直角坐标(x(t),y(t),z(t))、位矢r(t)、已知轨迹时的自然坐标s(t)。方向余弦仅在非零位矢时定义，α、β、γ为与三正轴的夹角。一般直线、平面、空间运动可用一、二、三个直角坐标；其他坐标系（极、柱、球）按问题对称性选取，不在此逐一展开。例1.1 取圆心O为直角坐标原点，+x轴与轨迹交点O′为自然坐标原点，逆时针为正，t=0时P=O′，R=2 m；两个角速度π/3与2π/3 rad/s对应周期6与3 s。t=3 s时一个在-x端，一个在+x端；t=6 s虽位置相同，但累计弧长分别4π与8π m。s为有向曲线长度，不等于位矢大小或位移大小；多圈累计不取模。第0步先改变ω并预测；第1步揭示坐标与位矢；第2步揭示自然法与轨迹/运动方程的区别。下一页进入运动方程的应用，随后引出位移与速度。资源：MIT OCW 8.2 https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/8-2-circular-motion-position-and-velocity-vectors/；GeoGebra 圆周投影与正弦余弦 https://www.geogebra.org/m/dNQUh37B；PhET Trig Tour https://phet.colorado.edu/en/simulations/trig-tour；Mathigon 弧度互动 https://uk.mathigon.org/course/circles/radians；Unit Circle Game https://pierogigon.itch.io/the-unit-circle-game；Physics Aviary Circular Motion Learning Lab https://www.thephysicsaviary.com/Physics/Curriculum/singlepage.php?ID=21。艺术参考：Met 平面星盘 https://www.metmuseum.org/art/collection/search/451699；MoMA Vignelli 地铁图 https://www.moma.org/collection/works/89300；Albers Homage to the Square https://www.metmuseum.org/art/collection/search/481031。借鉴圆形仪器刻度、线条语义和节制色彩；原创SVG与交互，未复制外部作品，离线运行。</aside>
 </section>
 </div></div>
-<script type="module">const root=document.documentElement;try{const variant=new URLSearchParams(location.search).get("p06");const layouts={a:"#f5f0e5",b:"#182b31",c:"#eae8df"};const position=document.getElementById("mk-1-1-06"),review=["a","b","c"].includes(variant),hasHash=!!location.hash;if(review){position.dataset.layout=variant;position.dataset.backgroundColor=layouts[variant]}const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);const{bindModelScale}=await import("./model.js");bindModelScale(deck);const{bindCarStudy}=await import("./car.js");bindCarStudy(deck);const{bindReferenceStudy}=await import("./reference.js");bindReferenceStudy(deck);const{bindPositionStudy}=await import("./position.js");bindPositionStudy(deck);if(review&&!hasHash)deck.slide(5,0,-1);requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
+<script type="module">const root=document.documentElement;try{const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);const{bindModelScale}=await import("./model.js");bindModelScale(deck);const{bindCarStudy}=await import("./car.js");bindCarStudy(deck);const{bindReferenceStudy}=await import("./reference.js");bindReferenceStudy(deck);const{bindPositionStudy}=await import("./position.js");bindPositionStudy(deck);requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
 </body></html>
