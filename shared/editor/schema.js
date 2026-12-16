@@ -1,6 +1,7 @@
 // The saved format contains only well-defined layout values, never CSS/JS or file paths.
+export const songFallback = "'Noto Serif CJK SC', 'Songti SC', serif";
 export const fonts = Object.freeze({
-  song: ["宋体 / 思源宋体", "var(--kin-serif, 'Noto Serif CJK SC', 'Songti SC', serif)"],
+  song: ["宋体", "var(--kin-serif, " + songFallback + ")"],
   sans: ["黑体 / 苹方", "var(--kin-sans, 'PingFang SC', 'Noto Sans CJK SC', sans-serif)"],
   fang: ["朱雀仿宋", "'Zhuque Fangsong', 'FangSong', serif"],
   kai: ["楷体", "'Kaiti SC', 'STKaiti', 'KaiTi', serif"],

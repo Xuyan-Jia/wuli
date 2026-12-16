@@ -1,12 +1,14 @@
 import './editor.css';
 import { elementKey, isSVGPart } from './overrides.js';
-import { endpoint, fonts, isLayout, layoutFiles, round } from './schema.js';
+import { endpoint, fonts, isLayout, layoutFiles, round, songFallback } from './schema.js';
 import { bounds, contained, fontLabel, hitBounds, outermost } from './selection.js';
 
 const blocked = 'section,aside.notes,script,style,defs,clipPath,mask,linearGradient,radialGradient,pattern,marker,title,desc,.p4-cues,.katex-mathml';
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 const own=(o,k)=>Object.hasOwn(o,k)?o[k]:undefined;
 const blankValues={x:0,y:0,sx:1,sy:1};
+const isAdditive=event=>event.metaKey||event.shiftKey;
+const songFamily=/宋体|Songti SC|SimSun|STSong|Source Han Serif|Noto Serif CJK/i;
 const controls='input, button, select, textarea, [contenteditable]';
 
 function visible(el) {
@@ -112,6 +114,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
 
   const ui=key=>panel.querySelector(`[data-we="${key}"]`);
   for(const [key,[label]] of Object.entries(fonts)) ui('font').append(new Option(label,key));
+  const songOption=ui('font').querySelector('option[value=song]');
   let layout=structuredClone(saved.layout),revision=saved.revision;
   let savedJSON=JSON.stringify(layout),active=false,saving=false,selected=[],armed=false,drag=null,frame=0;
   const undo=[],redo=[];
@@ -164,7 +167,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     ui('items').value=item?.key||'';
     panel.querySelector('.we-font').hidden=multi;
     if(!rect){
-      ui('selection').textContent='从空白处拖框可多选；按 Shift 点击可增减。选中后可一起移动或缩放。';
+      ui('selection').textContent='从空白处拖框可多选；按 ⌘ 或 Shift 点击可增减。选中后可一起移动或缩放。';
       return;
     }
     ui('selection').textContent=multi?'已选中 '+selected.length+' 个元素 · 可一起移动或缩放':nameOf(item.el);
@@ -178,9 +181,18 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     const cs=getComputedStyle(item.el);
     const original=applier.originalFontFamily(item.el);
     const option=ui('font').options[0];
-    option.textContent=fontLabel(original,cs.fontWeight,/\p{Script=Han}/u.test(item.el.textContent));
-    option.title=original;
-    ui('font').value=v.font||'';
+    const isHan=/\p{Script=Han}/u.test(item.el.textContent);
+    const originalLabel=fontLabel(original,cs.fontWeight,isHan);
+    const songStack=cs.getPropertyValue('--kin-serif').trim()||songFallback;
+    const songLabel=fontLabel(songStack,cs.fontWeight,isHan);
+    // Keep the persisted "song" preset; hide only a redundant menu choice.
+    const duplicateSong=originalLabel===songLabel||songFamily.test(originalLabel);
+    if(duplicateSong) songOption.remove();
+    else if(!songOption.parentElement) option.after(songOption);
+    const useDefaultOption=duplicateSong&&v.font==='song';
+    option.textContent=useDefaultOption?songLabel:originalLabel;
+    option.title=useDefaultOption?songStack:original;
+    ui('font').value=useDefaultOption?'':v.font||'';
     ui('size').value=v.size??(Number.parseFloat(cs.fontSize)||'');
     ui('color').value=v.color||originalHex(isSVGPart(item.el)?cs.fill:cs.color);
   }
@@ -255,7 +267,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     event.currentTarget.setPointerCapture?.(event.pointerId);
     drag={pointer:event.pointerId,kind,screenX:event.clientX,screenY:event.clientY,area,
       poses:poses(),before:snapshot(),started:false,hit,
-      previous:selected.map(item=>item.el),add:event.shiftKey};
+      previous:selected.map(item=>item.el),add:isAdditive(event)};
   }
   function move(pos, dx,dy){
     const delta=pos.xy(dx,dy);
@@ -396,7 +408,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     if(armed||!el||(isBackground&&!member&&!event.altKey)){
       startDrag(event,'marquee',armed?null:el);return;
     }
-    if(event.shiftKey){toggleElement(el);return;}
+    if(isAdditive(event)){toggleElement(el);return;}
     if(!member)choose([el]);
     startDrag(event,'move');
   },true);
