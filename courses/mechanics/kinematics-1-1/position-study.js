@@ -11,6 +11,7 @@ export function bindPositionLesson(deck) {
   bindNaturalPosition(document.getElementById("mk-1-1-08"));
   bindMotionLaw(document.getElementById("mk-1-1-09"));
   bindCircle(document.getElementById("mk-1-1-10"));
+  bindVole(document.getElementById("mk-1-1-11"));
   const rail=document.getElementById('mk-1-1-05');
   if(!rail)return;
   const slider=rail.querySelector('#st-rail-time'),output=rail.querySelector('#st-rail-time-value');
@@ -88,4 +89,34 @@ function bindCircle(slide) {
   const sync=()=>render();
   new MutationObserver(sync).observe(slide,{attributes:true,attributeFilter:['data-step']});
   render();
+}
+
+function bindVole(slide) {
+  if(!slide)return;
+  const get=id=>slide.querySelector('#st-vole-'+id),range=get('time');
+  const point=t=>[272+4.3*(-.31*t*t+7.2*t+28),202-4.3*(.22*t*t-9.1*t+30)];
+  const route=Array.from({length:91},(_,i)=>point(i/5));
+  get('route').setAttribute('d',route.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(''));
+  for(let i=0;i<29;i++){
+    const t=i*18/28,[x,y]=point(t),[u,v]=point(t+.05);
+    const angle=Math.atan2(v-y,u-x)*180/Math.PI;
+    const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+    for(const [k,value] of Object.entries({cx:0,cy:i%2?6:-6,rx:3.8,ry:2.5,transform:`translate(${x} ${y}) rotate(${angle})`}))e.setAttribute(k,value);
+    get('tracks').append(e);
+  }
+  function render(){
+    const t=Number(range.value),[x,y]=point(t);
+    get('marker').setAttribute('transform',`translate(${x} ${y})`);
+    const d=Math.hypot(x-272,y-202);
+    get('arrow-line').setAttribute('d',`M272 202L${x-13*(x-272)/d} ${y-13*(y-202)/d}`);
+    get('guides').setAttribute('d',`M272 ${y}H${x}V202`);
+    get('label').setAttribute('x',x+20);get('label').setAttribute('y',y-12);
+    get('reading').value=t.toFixed(1)+' s';
+  }
+  let last=slide.dataset.step;
+  new MutationObserver(()=>{
+    const n=slide.dataset.step;
+    if(n!==last){if(n==='1')range.value='15';if(n==='3')range.value='5';last=n;render();}
+  }).observe(slide,{attributes:true,attributeFilter:['data-step']});
+  range.addEventListener('input',render);render();
 }

@@ -73,3 +73,10 @@
 .kin-study:is([data-step="1"],[data-step="4"]) .st-circle-proj {display:inline}
 .kin-study[data-step="3"] .st-circle-arc,.kin-study[data-step="4"] .st-circle-shift {display:inline}
 .kin-study .st-circle-plate .st-math {font-size:44px}
+.reveal .slides>section.kin-study.study-snow {--st-paper:#eaf0ef;--st-ink:#203338;--st-muted:#4c646b;--st-proof:#1b6269;--st-accent:#95593f;--st-line:#9aadb0}
+.kin-study .st-vole-plate {grid-template-columns:660px 1fr;gap:34px;top:222px;bottom:168px}
+.kin-study .st-vole-control {position:absolute;top:671px;left:798px;right:110px}
+.kin-study .st-vole-plate .st-math {font-size:43px}
+.kin-study .st-vole-vector {display:none}
+.kin-study:is([data-step="1"],[data-step="3"]) .st-vole-vector {display:inline}
+.kin-study .st-vole-plate #st-vole-figure {align-self:start;margin-top:12px}
