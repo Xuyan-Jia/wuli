@@ -8,7 +8,7 @@
 
 | 课件 | 内容与状态 |
 | --- | --- |
-| [力学 · §1.1 确定质点位置的方法](courses/mechanics/kinematics-1-1/index.html) | 12 页。已更新至 P12「合上书，重新描述一次运动。」。 |
+| [力学 · §1.1 确定质点位置的方法](courses/mechanics/kinematics-1-1/index.html) | 13 页，§1.1 已完成。P13 向学生布置本节复习题，并保留参考课件的第一章指定作业编号。 |
 | [光学 · 薄膜干涉](courses/optics/thin-film/index.html) | 18 页教学内容，保留为前期试作，尚不是完整一节；暂不继续扩页。临时字号标定已退出正式放映，可在 [Git 历史](https://github.com/Xuyan-Jia/wuli/blob/3284b7afa49a8d00e41b21d020a4373c6236fc6c/courses/optics/thin-film/index.html#L287) 恢复。 |
 
 ### 力学接续点
@@ -25,8 +25,9 @@
 | P10 | 同一个圆，三种写法。 |
 | P11 | 雪地里的脚印，藏着时刻。 |
 | P12 | 合上书，重新描述一次运动。 |
+| P13 | 课后动笔。 |
 
-教材、参考课件和习题编号已对照到现有放映画面，详见 [§1.1 覆盖与接续清单](docs/kinematics-1-1-coverage.md)。P04 用同图叠影讲汽车平动、制动前倾与转弯。接下来从参考系、坐标系着手，完成本节知识与题目闭环。P03 旧方案已退出当前课件，[仍可从 Git 历史查阅](https://github.com/Xuyan-Jia/wuli/commit/f46d807702802a91b558ef9ff52dda81efa000a3)。
+教材、参考课件和习题编号已对照到现有放映画面，详见 [§1.1 覆盖与接续清单](docs/kinematics-1-1-coverage.md)。P04 用同图叠影讲汽车平动、制动前倾与转弯。本节已完成参考系、坐标法、位矢法、自然法、运动学方程以及教材两道例题；节末复习和后续指定作业见 P12–P13。P03 旧方案已退出当前课件，[仍可从 Git 历史查阅](https://github.com/Xuyan-Jia/wuli/commit/f46d807702802a91b558ef9ff52dda81efa000a3)。
 
 薄膜干涉当前覆盖：P01–P03 自然干涉色与精密测量；P04–P08 分振幅、介质波与光程；P09–P13 反射相变与光程差几何；P14–P18 总相位、明暗条件及等厚/等倾对照。劈尖、牛顿环等正式教学内容留待光学备课阶段。
 

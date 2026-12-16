@@ -347,6 +347,9 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
   window.addEventListener('beforeunload',event=>{
     if(dirty()){event.preventDefault();event.returnValue='';}
   });
-  for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,syncLayers);
+  // Course listeners update custom phase visibility during the same Reveal event.
+  for(const event of ['slidechanged','fragmentshown','fragmenthidden']){
+    deck.on(event,()=>requestAnimationFrame(syncLayers));
+  }
   window.addEventListener('resize',()=>{if(active)requestAnimationFrame(syncFields);});
 }
