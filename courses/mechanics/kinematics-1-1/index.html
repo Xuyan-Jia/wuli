@@ -785,34 +785,53 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
   <div class="st-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材例 1.1，印刷第 3 页；参考课件 PDF 第 17、19、20 页。教材用 r 表半径，此处用 R 与位矢区分。例题取 t=0 自 x 轴正向出发，ω&gt;0 表逆时针；本页滑块示一圈。自然坐标取圆上 O′ 为原点，周期轨迹重复位置需声明连续计圈或限定 s 的取值范围。参考第 17 页还给出了 x=3 sin(50t)+2、y=3 cos(50t)+5，消元同样得到 (x−2)²+(y−5)²=9，但初相与转向不同，讲授时可在最后一步作为口头迁移。圆形仪器的直接交互参考 Eames Mathematica 展项（https://www.thehenryford.org/collections/explore/artifact/406979），不是复制其装置。</aside>
 </section>
-<section id="mk-1-1-11" class="kin kin-study study-snow" data-background-color="#eaf0ef">
+<section id="mk-1-1-11" class="kin kin-study study-snow kin-vole" data-background-color="#eaf0ef">
   <div class="meta st-meta"><span>悟理　/　质点运动学</span><span>11　/　教材例 1.2</span></div>
   <h2 class="st-title">雪地里的脚印，藏着时刻。</h2>
   <div class="st-plate st-vole-plate">
     <div class="st-plate-copy" id="st-vole-copy">
-      <div class="st-beat" data-beat="0"><h3 class="st-heading">从时刻找位置</h3><p class="st-copy">把小田鼠看成质点。<br>时间用秒，坐标用米。</p><div class="st-math">\(x=-0.31t^2+7.2t+28\)<br>\(y=0.22t^2-9.1t+30\)</div><p class="st-proof">\(t=15\,\mathrm s\) 时的位矢是什么？</p></div>
-      <div class="st-beat" data-beat="1"><h3 class="st-heading">代入 \(t=15\,\mathrm s\)</h3><div class="st-math">\(x=66.25\,\mathrm m,\quad y=-57\,\mathrm m\)<br>\(\boldsymbol r=(66.25\mathbf i-57\mathbf j)\,\mathrm m\)<br>\(|\boldsymbol r|\approx87.4\,\mathrm m,\quad\theta\approx-40.7^\circ\)</div><p class="st-copy">箭头指向第四象限。</p></div>
-      <div class="st-beat" data-beat="2"><h3 class="st-heading">从位置找时刻</h3><p class="st-copy">反过来：已知某时刻的位矢为</p><div class="st-math">\(\boldsymbol r_1=(56.25\mathbf i-10\mathbf j)\,\mathrm m\)</div><p class="st-copy">哪个时刻同时满足两个分量？<br>在右图标出这个位置。</p></div>
-      <div class="st-beat" data-beat="3"><h3 class="st-heading">相同的 \(t\)，两式都成立</h3><p class="st-copy">将 \(t=5\,\mathrm s\) 代入：</p><div class="st-math">\(x(5)=56.25\,\mathrm m\)<br>\(y(5)=-10\,\mathrm m\)</div><p class="st-copy">只满足其中一个分量，不够。</p></div>
+      <div class="st-beat" data-beat="0">
+        <h3 class="st-heading">从时刻找位置</h3><p class="st-copy">把小田鼠看作质点。<br>\(t\) 用秒，\(x,y\) 用米。</p>
+        <div class="st-math"><div>\(x=-0.31t^2+7.2t+28\)</div><div>\(y=0.22t^2-9.1t+30\)</div></div>
+        <p class="st-proof">\(t=15\,\mathrm s\) 时，位矢是什么？</p>
+      </div>
+      <div class="st-beat" data-beat="1">
+        <h3 class="st-heading">代入 \(t=15\,\mathrm s\)</h3>
+        <div class="st-math"><div>\(x=66.25\,\mathrm m,\quad y=-57\,\mathrm m\)</div><div>\(\boldsymbol r=(66.25\mathbf i-57\mathbf j)\,\mathrm m\)</div></div>
+        <div class="st-math p11-result"><div>\(|\boldsymbol r|=\sqrt{x^2+y^2}\approx87.4\,\mathrm m\)</div><div>\(\theta=\arctan(y/x)\approx-40.7^\circ\)</div></div>
+      </div>
+      <div class="st-beat" data-beat="2">
+        <h3 class="st-heading">反过来，从位置找时刻</h3>
+        <p class="st-copy">空心圈标出了这个位置：</p>
+        <div class="st-math">\(\boldsymbol r_1=(56.25\mathbf i-10\mathbf j)\,\mathrm m\)</div>
+        <p class="st-proof">哪个时刻到达这里？</p>
+      </div>
+      <div class="st-beat" data-beat="3">
+        <h3 class="st-heading">同一个时刻，两式都成立</h3><p class="st-copy">先令 \(y=-10\)，解得图示<br>时间范围内的根 \(t=5\,\mathrm s\)。</p>
+        <div class="st-math"><div>\(y(5)=-10\,\mathrm m\)</div><div>\(x(5)=56.25\,\mathrm m\)</div></div>
+        <p class="st-proof">再代回 \(x\)，两式吻合。</p>
+      </div>
     </div>
     <figure class="st-figure" id="st-vole-figure">
-      <svg viewBox="170 0 580 490" width="100%" height="430" role="img" aria-label="以米标尺绘制的小田鼠路线和脚印。滑块由运动方程控制位置，显示由坐标原点指向小田鼠的位矢。">
-        <defs><marker id="st-vole-arrow" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5 0 9Z" fill="#1b6269"/></marker></defs>
-        <path d="M272 23V474M358 23V474M444 23V474M530 23V474M616 23V474M223 30H651M223 116H651M223 288H651M223 374H651M223 460H651" class="st-mesh"/>
-        <path d="M272 202H702l-14-7m14 7-14 7M272 474V28l-7 14m7-14 7 14" class="st-axis"/>
-        <path id="st-vole-route" fill="none" stroke="#9a876e" stroke-width="2.6" stroke-dasharray="3 8"/>
-        <g id="st-vole-tracks" fill="#a8876e" opacity=".8"/>
-        <path id="st-vole-arrow-line" class="st-vole-vector st-svg-proof" marker-end="url(#st-vole-arrow)"/>
-        <path id="st-vole-guides" class="st-vole-vector st-guide"/>
-        <g id="st-vole-marker"><circle r="14" fill="#95593f" stroke="#eaf0ef" stroke-width="4"/><circle r="3" fill="#f2e7d7"/></g>
-        <text id="st-vole-label" class="st-vole-vector st-symbol">P</text>
-        <text x="244" y="235" class="st-symbol">O</text><text x="678" y="243" class="st-symbol">x/m</text><text x="219" y="34" class="st-symbol">y/m</text>
-        <g class="st-arc-chord-label"><text x="344" y="238">20</text><text x="430" y="238">40</text><text x="516" y="238">60</text><text x="602" y="238">80</text><text x="228" y="123">20</text><text x="211" y="296">−20</text><text x="211" y="382">−40</text></g>
+      <svg viewBox="152 0 570 485" width="100%" height="460" role="img" aria-label="以相同米标尺绘制的 x 和 y 轴。由教材运动方程计算小田鼠路线。">
+        <defs><marker id="st-vole-arrow" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="16" refX="15" refY="8" orient="auto"><path d="M0 0L17 8 0 16Z" fill="#195761"/></marker></defs>
+        <path d="M358 41V469M444 41V469M530 41V469M616 41V469M272 116H616M272 288H616M272 374H616M272 460H616" class="p11-grid"/>
+        <path d="M272 202H687l-14-8m14 8-14 8M272 474V30l-8 14m8-14 8 14" class="p11-axis"/>
+        <path id="st-vole-route" fill="none" stroke="#9b795d" stroke-width="3" stroke-dasharray="4 8"/>
+        <g id="st-vole-tracks" fill="#916448"/>
+        <path id="st-vole-guides" class="st-vole-vector p11-guide"/>
+        <path id="st-vole-arrow-line" class="st-vole-vector p11-arrow" marker-end="url(#st-vole-arrow)"/>
+        <path id="st-vole-angle" class="p11-angle"/><text id="st-vole-angle-name" class="p11-var p11-angle">θ</text>
+        <circle id="st-vole-target" class="p11-target" cx="513.875" cy="245" r="19"/>
+        <g id="st-vole-marker"><circle r="13" fill="#a4502c" stroke="#eaf0ef" stroke-width="3"/><circle r="3" fill="#f2e7d7"/></g>
+        <text id="st-vole-label" class="p11-var">P</text>
+        <text x="228" y="241" class="p11-var">O</text><text x="643" y="156" class="p11-var">x/m</text><text x="173" y="46" class="p11-var">y/m</text>
+        <g class="p11-ticks"><text x="444" y="179" text-anchor="middle">40</text><text x="616" y="179" text-anchor="middle">80</text><text x="247" y="129" text-anchor="end">20</text><text x="247" y="301" text-anchor="end">−20</text><text x="247" y="473" text-anchor="end">−60</text></g>
       </svg>
     </figure>
   </div>
   <div class="st-control st-vole-control" data-no-advance><label for="st-vole-time">时刻</label><input id="st-vole-time" type="range" min="0" max="18" step=".1" value="0"><output id="st-vole-reading" for="st-vole-time">0.0 s</output></div>
-  <div class="st-foot"><div class="st-beat" data-beat="0"><p class="st-copy">脚印告诉我们走过哪儿；运动方程还告诉我们何时在那里。</p></div><div class="st-beat" data-beat="1"><p class="st-copy">保留代入精度再求模和角；按教材取整，约为 \(87\,\mathrm m\)、\(-41^\circ\)。</p></div><div class="st-beat" data-beat="2"><p class="st-copy">先用方程推，再拖时间验证，别把脚印间距当成时标。</p></div><div class="st-beat" data-beat="3"><p class="st-copy">给定时刻能唯一定位；反过来，有些运动会在不同时刻重访同一点。</p></div></div>
+  <div class="st-foot"><div class="st-beat" data-beat="0"><p class="st-copy">脚印告诉我们走过哪儿；运动方程还告诉我们何时在那里。</p></div><div class="st-beat" data-beat="1"><p class="st-copy">按教材精度取整：\(87\,\mathrm m\)、\(-41^\circ\)。</p></div><div class="st-beat" data-beat="2"><p class="st-copy">先用方程推，再拖时间验证。</p></div><div class="st-beat" data-beat="3"><p class="st-copy">位置确定时，时刻未必唯一：有些运动会回到同一点。</p></div></div>
   <div class="st-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷第 3–4 页例 1.2 与“想想看”1.3。这里保留 x(15)=66.25，而教材先取整为 66，结论到教材精度相容；角用 atan2(-57,66.25)。反查将 t=5 s 同时代入 x,y 两式，在展示区间内是共用解；只用 x 方程还会得到另一个候选根，不能省略 y 的核对。本图只画 0–18 s 段，脚印为原创建模可视化，不是实测步长；参考 NPS《Patterns in the Snow》展项“从脚印读行迹”的叙事（https://www.nps.gov/places/patterns-in-the-snow-exhibit.htm）。</aside>
 </section>

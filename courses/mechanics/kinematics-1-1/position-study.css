@@ -216,6 +216,35 @@
 .kin-study .st-vole-vector {display:none}
 .kin-study:is([data-step="1"],[data-step="3"]) .st-vole-vector {display:inline}
 .kin-study .st-vole-plate #st-vole-figure {align-self:start;margin-top:12px}
+/* P11: maintain a common metric scale and keep the reading outside the plot. */
+.reveal .kin-vole .st-title {top:95px;font-size:73px}
+.kin-vole .st-vole-plate {grid-template-columns:712px 1fr;gap:28px;top:218px;bottom:203px}
+.kin-vole .st-vole-plate .st-heading {font-size:49px;color:#783f27;margin-bottom:20px}
+.kin-vole .st-vole-plate .st-copy {font-size:45px;font-weight:600;line-height:1.43;color:#1a3138}
+.kin-vole .st-vole-plate .st-proof {font-size:46px;color:#14505a;margin-top:22px}
+.kin-vole .st-vole-plate .st-math {font-size:50px;color:#14505a;line-height:1.46;margin-top:12px}
+.reveal .kin-vole .st-vole-plate .p11-result {margin-top:20px}
+.kin-vole .p11-grid,.kin-vole .p11-axis,.kin-vole .p11-guide,.kin-vole .p11-arrow {fill:none}
+.kin-vole .p11-grid {stroke:#a7bebc;stroke-width:1.5}
+.kin-vole .p11-axis {stroke:#436769;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.kin-vole .p11-guide {stroke:#658987;stroke-width:3;stroke-dasharray:8 7}
+.kin-vole .p11-arrow {stroke:#195761;stroke-width:6;stroke-linecap:round}
+.kin-vole .p11-var {font:italic 42px/1 var(--kin-math);fill:#1a3138;paint-order:stroke fill;stroke:#eaf0ef;stroke-width:6}
+.kin-vole .p11-ticks {font:400 41px/1 var(--kin-math);fill:#385a5c;paint-order:stroke fill;stroke:#eaf0ef;stroke-width:6}
+.kin-vole .p11-angle,.kin-vole .p11-target {display:none}
+.kin-vole[data-step="1"] .p11-angle,.kin-vole[data-step="2"] .p11-target {display:inline}
+.kin-vole path.p11-angle {stroke:#a4502c;stroke-width:4;fill:none}
+.kin-vole text.p11-angle {fill:#81411f}
+.kin-vole .p11-target {stroke:#a4502c;stroke-width:5;fill:none}
+.kin-vole .st-vole-control {top:679px;left:869px;right:115px;color:#182e32;font:700 42px/1 var(--kin-serif);gap:20px}
+.kin-vole .st-vole-control output {font-size:44px;color:#14505a;text-align:right;min-width:132px;white-space:nowrap}
+.kin-vole .st-vole-control input {margin:0;appearance:none;background:transparent}
+.kin-vole .st-vole-control input::-webkit-slider-runnable-track {height:8px;background:#718b83;border-radius:12px}
+.kin-vole .st-vole-control input::-webkit-slider-thumb {appearance:none;width:28px;height:28px;margin-top:-10px;border:3px solid #eaf0ef;border-radius:50%;background:#1d5355;box-shadow:0 0 0 2px #1d5355}
+.kin-vole .st-vole-control input::-moz-range-track {height:8px;background:#718b83;border-radius:12px}
+.kin-vole .st-vole-control input::-moz-range-thumb {width:24px;height:24px;border:3px solid #eaf0ef;border-radius:50%;background:#1d5355}
+.kin-vole .st-foot {top:765px;bottom:auto;border-top:2px solid #b1c5bf}
+.reveal .kin-vole .st-foot .st-copy {font:600 45px/1.26 var(--kin-serif);color:#1a3138;text-align:center}
 .kin-study .st-recall {position:absolute;left:80px;right:80px;top:244px;bottom:139px;display:grid;grid-template-columns:825px 1fr;gap:65px;align-items:center}
 .kin-study .st-recall .st-math {font-size:45px}
 .reveal .kin-study .st-recall .st-copy {line-height:1.52}

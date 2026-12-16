@@ -122,16 +122,24 @@ function bindVole(slide) {
     const t=i*18/28,[x,y]=point(t),[u,v]=point(t+.05);
     const angle=Math.atan2(v-y,u-x)*180/Math.PI;
     const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
-    for(const [k,value] of Object.entries({cx:0,cy:i%2?6:-6,rx:3.8,ry:2.5,transform:`translate(${x} ${y}) rotate(${angle})`}))e.setAttribute(k,value);
+    for(const [k,value] of Object.entries({cx:0,cy:i%2?6:-6,rx:5,ry:3.3,transform:`translate(${x} ${y}) rotate(${angle})`}))e.setAttribute(k,value);
     get('tracks').append(e);
   }
   function render(){
     const t=Number(range.value),[x,y]=point(t);
     get('marker').setAttribute('transform',`translate(${x} ${y})`);
     const d=Math.hypot(x-272,y-202);
+    const angle=Math.atan2(y-202,x-272),r=55;
+    const ax=272+r*Math.cos(angle),ay=202+r*Math.sin(angle);
+    get('angle').setAttribute('d','M327 202A55 55 0 0 '+(angle>=0?'1':'0')+' '+ax+' '+ay);
+    const vis=Math.abs(angle)<.28?'hidden':'visible';
+    get('angle').setAttribute('visibility',vis);
+    get('angle-name').setAttribute('visibility',vis);
+    get('angle-name').setAttribute('x',272+88*Math.cos(angle*.5));
+    get('angle-name').setAttribute('y',202+91*Math.sin(angle*.5)+(angle>=0?22:-10));
     get('arrow-line').setAttribute('d',`M272 202L${x-13*(x-272)/d} ${y-13*(y-202)/d}`);
     get('guides').setAttribute('d',`M272 ${y}H${x}V202`);
-    get('label').setAttribute('x',x+20);get('label').setAttribute('y',y-12);
+    get('label').setAttribute('x',x+22);get('label').setAttribute('y',y<113||(y>190&&y<270)?y+41:y-15);
     get('reading').value=t.toFixed(1)+' s';
   }
   let last=slide.dataset.step;
