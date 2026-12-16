@@ -116,12 +116,15 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .kin-car .meta {top:46px;color:var(--p4-muted);font:400 24px/1.4 var(--kin-sans);letter-spacing:1.15px}
 .reveal .kin-car h2 {position:absolute;top:99px;left:80px;font:700 65px/1.24 var(--p4-serif);letter-spacing:.015em;color:var(--p4-ink)}
 .kin-car .p4-story {position:absolute;left:80px;top:252px;width:486px;height:422px;z-index:2}
-.kin-car .p4-beat {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:20px;visibility:hidden;opacity:0;pointer-events:none}
+.kin-car .p4-beat {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:23px;visibility:hidden;opacity:0;pointer-events:none}
 .kin-car:not([data-phase]) .p4-predict,.kin-car[data-phase="0"] .p4-predict,
 .kin-car[data-phase="1"] .p4-translate,.kin-car[data-phase="2"] .p4-pitch,.kin-car[data-phase="3"] .p4-turn {visibility:visible;opacity:1}
-.reveal .kin-car h3 {color:var(--p4-a);font:700 40px/1.26 var(--p4-serif);letter-spacing:.015em}
-.reveal .kin-car .p4-beat p {font:400 42px/1.55 var(--p4-serif);color:var(--p4-ink)}
-.reveal .kin-car p.p4-key {font-weight:700;line-height:1.37;color:var(--p4-b);margin-top:4px}
+.reveal .kin-car h3 {color:var(--p4-a);font:500 40px/1.26 var(--kin-sans);letter-spacing:.015em}
+.reveal .kin-car .p4-beat p {font:400 42px/1.40 var(--p4-serif);color:var(--p4-ink)}
+.reveal .kin-car p.p4-key {font-weight:600;line-height:1.35;color:var(--p4-b);margin-top:9px}
+.reveal .kin-car .p4-ask {font-weight:600;font-size:48px;display:inline-block;margin-top:7px}
+.kin-car .p4-ink-a {color:var(--p4-a)}
+.kin-car .p4-ink-b {color:var(--p4-b)}
 .kin-car .p4-figure {position:absolute;left:576px;top:185px;width:944px;height:493px}
 .kin-car #p4-art {display:block;width:944px;height:442px;max-width:none;max-height:none;margin:0;overflow:hidden}
 .kin-car .p4-turn-graphic,.kin-car[data-phase="3"] .p4-side-graphic {display:none}
@@ -156,10 +159,11 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .kin-car .p4-modes {display:none;gap:6px;margin-left:auto}
 .kin-car[data-phase="3"] .p4-modes {display:flex}
 .kin-car .p4-modes button[aria-pressed="true"] {color:var(--p4-bg);background:var(--p4-b);border-color:var(--p4-b)}
-.kin-car .p4-takeaway {position:absolute;left:80px;right:80px;top:747px;padding-top:23px;border-top:1px solid var(--p4-rule)}
+.kin-car .p4-takeaway {position:absolute;left:80px;right:80px;top:730px;padding-top:28px}
+.kin-car .p4-takeaway::before {content:"";position:absolute;top:0;left:0;width:72px;height:2px;background:var(--p4-rule)}
 .reveal .kin-car .p4-takeaway p {font:500 40px/1.35 var(--p4-serif);color:var(--p4-ink)}
 .reveal .kin-car p.p4-end-answer,.reveal .kin-car .p4-end-question {display:none}
-.reveal .kin-car p.p4-end-answer {color:var(--p4-b)}
+.reveal .kin-car p.p4-end-answer {color:var(--p4-b);font-weight:600}
 .reveal .kin-car:not([data-phase]) .p4-end-0,.reveal .kin-car[data-phase="0"] .p4-end-0,
 .reveal .kin-car[data-phase="1"] .p4-end-1,.reveal .kin-car[data-phase="2"] .p4-end-2 {display:block}
 .reveal .kin-car[data-phase="3"] p.p4-end-answer {display:block}
@@ -377,20 +381,20 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
   <div class="p4-story">
     <div class="p4-beat p4-predict">
       <h3>先看车身上的两点</h3>
-      <p>车往前开。<br>车尾的 A 和车头的 B，<br>走得一样吗？</p>
+      <p>车往前开时，<br>车尾的 <span class="p4-ink-a">A</span> 和车头的 <span class="p4-ink-b">B</span><br><span class="p4-ask">走得一样吗？</span></p>
     </div>
     <div class="p4-beat p4-translate">
       <h3>平动</h3>
-      <p>车身朝向不变。<br>同一段时间内，<br>A、B 的位移同向等长。</p>
-      <p class="p4-key">任一点都能代表<br>车身的平动。</p>
+      <p>车身朝向不变。<br>同一段时间内，<br><span class="p4-ink-a">A</span>、<span class="p4-ink-b">B</span> 的位移同向等长。</p>
+      <p class="p4-key">任一点都能代表平动。</p>
     </div>
     <div class="p4-beat p4-pitch">
       <h3>制动时，车身前倾</h3>
-      <p>车尾的 A 抬起，<br>车头的 B 下沉。<br>两点的位移不再相同。</p>
+      <p>车尾的 <span class="p4-ink-a">A</span> 抬起，<br>车头的 <span class="p4-ink-b">B</span> 下沉。<br>两点的位移不再相同。</p>
       <p class="p4-key">一个点不够描述前倾。</p>
     </div>
     <div class="p4-beat p4-turn">
-      <h3>换个问题：车怎样过弯？</h3>
+      <h3>车怎样过弯？</h3>
       <p>只追踪路线，<br>留下一个点就够了。<br>要知道车头朝哪儿呢？</p>
     </div>
   </div>
@@ -485,7 +489,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
     <p class="p4-end-question p4-end-0">从灰色轮廓出发，比较 A、B 在同一段时间内的变化。</p>
     <p class="p4-end-question p4-end-1">如果车头下沉，两点的位移还会一样吗？</p>
     <p class="p4-end-question p4-end-2">车要是转弯，只问路线和追问朝向，答案会一样吗？</p>
-    <p class="p4-end-answer"><strong>只问路线，可以用质点；要描述车身朝向，就不能只留一个点。</strong></p>
+    <p class="p4-end-answer">只问路线，可以用质点；要描述车身朝向，就不能只留一个点。</p>
   </div>
   <div class="p4-cues" aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span></div>
   <aside class="notes">
