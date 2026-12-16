@@ -38,3 +38,16 @@
 .kin-study .st-rail-axis {display:none}
 .kin-study[data-step="2"] .st-rail-axis {display:inline}
 .kin-study .st-rail-mark {fill:var(--st-accent);stroke:var(--st-paper);stroke-width:3}
+/* P06: a point acquires just as many coordinates as the model needs. */
+.kin-study .st-plate {position:absolute;left:80px;right:80px;top:246px;bottom:140px;display:grid;grid-template-columns:490px 1fr;gap:62px;align-items:center}
+.kin-study .st-plate-copy {align-self:center;min-width:0}
+.kin-study .st-plate art,.kin-study .st-plate svg {max-width:none;max-height:none}
+.kin-study .st-math {font:400 48px/1.35 var(--kin-math);color:var(--st-proof);margin:16px 0 0;letter-spacing:0}
+.kin-study .st-math .katex-display {margin:.24em 0;text-align:left}
+.kin-study .st-math .katex-display>.katex {text-align:left}
+.kin-study .st-art-stage {position:relative;width:100%;height:488px}
+.kin-study .st-art-stage>.st-beat {position:absolute;inset:0}
+.kin-study .st-mesh {stroke:var(--st-line);stroke-width:1.3;fill:none;opacity:.7}
+.kin-study .st-point {fill:var(--st-accent);stroke:var(--st-paper);stroke-width:3}
+.kin-study .st-big-number {font:400 180px/1 var(--kin-math);fill:var(--st-proof);opacity:.11}
+.kin-study .st-svg-proof {stroke:var(--st-proof);stroke-width:4;fill:none}

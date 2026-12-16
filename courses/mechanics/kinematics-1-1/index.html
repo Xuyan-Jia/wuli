@@ -449,6 +449,51 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
   <div class="st-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">依据教材印刷第 2 页 §1.1.2，参考课件 PDF 第 8–10 页。可用一个物体或多个彼此无相对运动的物体作为参考系；静止、位置和运动都相对所选参考系。画面中同一时刻共享滑块；在经典力学处理下使用同一个时间参数，不讨论相对论同时性。站台系轴固定于站牌，车厢系轴固定于标出的车窗。参考 Einstein《Relativity》关于铁路路堤与车厢的对照（https://www.gutenberg.org/cache/epub/5001/pg5001-images.html）；Tracker 的原点、坐标角度与物理尺度标定启发最后一步的坐标叠层（https://opensourcephysics.github.io/tracker-website/download/tracker_help.pdf）。全部图形原创。可补问：即使以太阳作行星运动的方便参考，太阳相对银河系也在运动。</aside>
 </section>
+<section id="mk-1-1-06" class="kin kin-study study-night" data-background-color="#142628">
+  <div class="meta st-meta"><span>悟理　/　质点运动学</span><span>06　/　坐标法</span></div>
+  <h2 class="st-title">找到一个点，需要几个数？</h2>
+  <div class="st-plate" id="st-coord-plate">
+    <div class="st-plate-copy" id="st-coord-copy">
+      <div class="st-beat" data-beat="0"><h3 class="st-heading">沿一条直线</h3><p class="st-copy">把轴放在直线上。<br>原点和正向一经选定，<br>一个带符号的数就够。</p><div class="st-math">\(P(x)\)</div></div>
+      <div class="st-beat" data-beat="1"><h3 class="st-heading">在一个平面</h3><p class="st-copy">按两条垂直的轴读数。<br>只给一个坐标，仍有<br>整条直线可供选择。</p><div class="st-math">\(P(x,y)\)</div></div>
+      <div class="st-beat" data-beat="2"><h3 class="st-heading">在三维空间</h3><p class="st-copy">平面上的两个数<br>确定落点，再用一个数<br>说明离平面有多高。</p><div class="st-math">\(P(x,y,z)\)</div></div>
+      <div class="st-beat" data-beat="3"><h3 class="st-heading">坐标可以换</h3><p class="st-copy">同一个点可以有<br>不同的坐标表示。<br>用哪一种，看问题的<br>几何条件。</p></div>
+    </div>
+    <div class="st-art-stage" id="st-coord-diagrams">
+      <div class="st-beat" data-beat="0"><svg viewBox="0 0 880 488" width="100%" height="488" role="img" aria-label="在固定直线上用一个端点坐标识别质点位置">
+        <text x="650" y="238" class="st-big-number">1</text>
+        <path d="M80 267H798l-18-9m18 9-18 9M209 250v34m112-28v23m112-23v23m112-23v23m112-23v23" class="st-axis"/>
+        <path d="M209 267H545" class="st-svg-proof"/><circle cx="545" cy="267" r="12" class="st-point"/>
+        <text x="199" y="323" class="st-symbol">O</text><text x="534" y="221" class="st-symbol">P</text><text x="539" y="323" class="st-symbol">x</text><text x="740" y="317" class="st-label">正向</text>
+      </svg></div>
+      <div class="st-beat" data-beat="1"><svg viewBox="0 0 880 488" width="100%" height="488" role="img" aria-label="在平面直角坐标系中读点 P 的两个正交投影">
+        <text x="650" y="236" class="st-big-number">2</text>
+        <path d="M236 95V385M318 95V385M400 95V385M482 95V385M564 95V385M646 95V385M154 127H702M154 192H702M154 257H702M154 322H702" class="st-mesh"/>
+        <path d="M154 385H766l-17-8m17 8-17 8M154 385V59l-8 17m8-17 8 17" class="st-axis"/>
+        <path d="M154 192H482V385" class="st-guide"/><path d="M154 385H482M154 385V192" class="st-svg-proof"/>
+        <circle cx="482" cy="192" r="12" class="st-point"/>
+        <text x="122" y="425" class="st-symbol">O</text><text x="500" y="171" class="st-symbol">P</text><text x="478" y="427" class="st-symbol">x</text><text x="114" y="198" class="st-symbol">y</text>
+      </svg></div>
+      <div class="st-beat" data-beat="2"><svg viewBox="0 0 880 488" width="100%" height="488" role="img" aria-label="三维坐标系和点 P 的三个分量，通过投影和空间线框连接">
+        <text x="650" y="220" class="st-big-number">3</text>
+        <path d="M269 323L522 323 661 404 408 404ZM338 363H593M394 323l139 81m-8-81 137 81" class="st-mesh"/>
+        <path d="M269 323H747l-16-8m16 8-16 8M269 323V56l-8 16m8-16 8 16M269 323L495 454l-19-1m19 1-9-16" class="st-axis"/>
+        <path d="M269 157H496L607 221V387H380L269 323M496 157V323M380 221V387M269 157L380 221H607M607 387L496 323" class="st-guide"/>
+        <path d="M269 323H496M269 323L380 387M269 323V157" class="st-svg-proof"/>
+        <circle cx="607" cy="221" r="13" class="st-point"/>
+        <text x="235" y="351" class="st-symbol">O</text><text x="630" y="218" class="st-symbol">P</text><text x="503" y="460" class="st-symbol">x</text><text x="759" y="336" class="st-symbol">y</text><text x="281" y="65" class="st-symbol">z</text>
+      </svg></div>
+      <div class="st-beat" data-beat="3"><svg viewBox="0 0 880 488" width="100%" height="488" role="img" aria-label="极坐标采用距离角度，球坐标采用距离和两个角度，柱坐标采用平面投影和高度">
+        <g transform="translate(12 50)"><circle cx="133" cy="131" r="85" class="st-mesh"/><path d="M36 148H253M133 242V37" class="st-axis"/><path d="M133 148l65-60m-20 60a45 45 0 0 0-11-30" class="st-svg-proof"/><circle cx="198" cy="88" r="9" class="st-point"/><text x="133" y="320" class="st-label" text-anchor="middle">平面极坐标</text><text x="133" y="371" class="st-symbol" text-anchor="middle">(ρ, φ)</text></g>
+        <g transform="translate(301 50)"><circle cx="133" cy="138" r="97" class="st-axis"/><ellipse cx="133" cy="138" rx="97" ry="34" class="st-guide"/><path d="M133 240V34m-97 104h194" class="st-axis"/><path d="M133 138l62-64m-62-30a47 47 0 0 1 32 13" class="st-svg-proof"/><circle cx="195" cy="74" r="9" class="st-point"/><text x="133" y="320" class="st-label" text-anchor="middle">球坐标</text><text x="133" y="371" class="st-symbol" text-anchor="middle">(R, θ, φ)</text></g>
+        <g transform="translate(588 50)"><path d="M49 82V204c0 42 168 42 168 0V82" class="st-axis"/><ellipse cx="133" cy="82" rx="84" ry="28" class="st-axis"/><path d="M133 237V30M133 204l58-18V65" class="st-guide"/><path d="M133 204l58-18" class="st-svg-proof"/><circle cx="191" cy="65" r="9" class="st-point"/><text x="133" y="320" class="st-label" text-anchor="middle">柱坐标</text><text x="133" y="371" class="st-symbol" text-anchor="middle">(ρ, φ, z)</text></g>
+      </svg></div>
+    </div>
+  </div>
+  <div class="st-foot"><div class="st-beat" data-beat="0"><p class="st-copy">位置的正负，来自所选坐标轴的方向。</p></div><div class="st-beat" data-beat="1"><p class="st-copy">坐标不是估出来的：把点向两条轴作正交投影。</p></div><div class="st-beat" data-beat="2"><p class="st-copy">先确定质点活动的空间，再决定需要几个坐标。</p></div><div class="st-beat" data-beat="3"><p class="st-copy">直角坐标并非唯一。下一步：让一支箭头记住这个点。</p></div></div>
+  <div class="st-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷第 2 页“坐标法”、图 1.1，参考课件 PDF 第 10–12 页。第三步下斜轴为 x、横轴为 y、竖轴为 z，图为示意投影。可补充：这里是在已知直线、指定平面、一般三维空间中的直角坐标数目，已知曲线也可另选自然坐标。第四步只介绍坐标类型，不要求坐标变换；球坐标的两个角约定因教材领域而异。读图手法参考 Tracker 对轴向与尺度的显式选择（https://opensourcephysics.github.io/tracker-website/download/tracker_help.pdf）。</aside>
+</section>
 </div></div>
 <script type="module">const root=document.documentElement;try{const params=new URLSearchParams(location.search),modelReview=params.get("p03")==="preview";const hasHash=!!location.hash;const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);const{bindModelScale}=await import("./model.js");bindModelScale(deck);const{bindCarStudy}=await import("./car.js");bindCarStudy(deck);const{bindPositionLesson}=await import("./position-study.js");bindPositionLesson(deck);if(!hasHash&&modelReview)deck.slide(2,0,-1);requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
 </body></html>
