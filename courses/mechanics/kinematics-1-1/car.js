@@ -1,21 +1,106 @@
-export function bindCarStudy(deck){
- const slide=document.getElementById('mk-1-1-04');if(!slide)return;
- const input=slide.querySelector('#p4-time'),out=slide.querySelector('#p4-progress'),play=slide.querySelector('#p4-play');
- const straight=slide.querySelector('#p4-straight'),brake=slide.querySelector('#p4-brake'),turn=slide.querySelector('#p4-turn');
- const side=`<path d="M-73 4Q-76-10-66-18L-39-23L-21-43Q-16-49-6-49H27Q36-49 44-40L61-22L75-17Q80-14 80 6V12H-73Z" fill="var(--c-car)" stroke="var(--c-teal)" stroke-width="1.5"/><path d="M-31-25L-17-41H4V-25ZM10-41H26L44-25H10Z" fill="var(--c-glass)" stroke="var(--c-teal)" stroke-width="1"/><path d="M-63-12H68" stroke="var(--c-teal)" stroke-opacity=".55"/><circle cx="-15" cy="-36" r="4" fill="var(--c-gold)"/><circle cx="48" cy="-8" r="4" fill="var(--c-gold)"/><g fill="var(--c-gold)" font-size="15" text-anchor="middle"><text x="-15" y="-45">A</text><text x="48" y="-17">B</text></g>`;
- const wheel=`<circle r="15" fill="var(--c-bg)" stroke="var(--c-muted)" stroke-width="2"/><circle r="8" fill="none" stroke="var(--c-muted)"/><path d="M-8 0H8M0-8V8" stroke="var(--c-muted)" stroke-width="1.5"/>`;
- const top=`<rect x="-60" y="-27" width="120" height="54" rx="13" fill="var(--c-car)" stroke="var(--c-teal)" stroke-width="1.5"/><path d="M-26-20H24L34-12V12L24 20H-26L-35 12V-12Z" fill="var(--c-glass)" stroke="var(--c-teal)"/><path d="M-21-20V20M24-20V20" stroke="var(--c-teal)"/><g fill="var(--c-bg)"><rect x="-43" y="-31" width="20" height="8" rx="2"/><rect x="23" y="-31" width="20" height="8" rx="2"/><rect x="-43" y="23" width="20" height="8" rx="2"/><rect x="23" y="23" width="20" height="8" rx="2"/></g><g fill="var(--c-gold)"><circle cx="-43" cy="0" r="4"/><circle cx="43" cy="0" r="4"/><g font-size="15" text-anchor="middle"><text x="-43" y="-8">A</text><text x="43" y="-8">B</text></g></g>`;
- const road=`<path d="M12 154H428" stroke="var(--c-road)" stroke-width="16"/><path d="M12 154H428" stroke="var(--c-line)" stroke-width="1" stroke-dasharray="16 12"/>`;
- const ghost=(markup,x,y,angle=0)=>`<g opacity=".27" transform="translate(${x} ${y}) rotate(${angle})">${markup}</g>`;
- const pos=(x,y,a,dx,dy)=>{const r=a*Math.PI/180;return [x+dx*Math.cos(r)-dy*Math.sin(r),y+dx*Math.sin(r)+dy*Math.cos(r)]};
- const trace=(start,end)=>`<path d="M${start.join(' ')}L${end.join(' ')}" fill="none" stroke="var(--c-gold)" stroke-width="1.7" stroke-dasharray="4 4" opacity=".8"/>`;
- function sideCar(svg,u,isBrake){const x=104+(isBrake?212*(2*u-u*u):212*u),y=112,a=isBrake?8*Math.sin(u*Math.PI/2):0,angle=(x-104)/15*180/Math.PI;const startA=pos(104,y,0,-15,-36),startB=pos(104,y,0,48,-8),endA=pos(x,y,a,-15,-36),endB=pos(x,y,a,48,-8);svg.innerHTML=road+ghost(side,104,y)+ghost(wheel,56,139)+ghost(wheel,152,139)+trace(startA,endA)+trace(startB,endB)+`<g transform="translate(${x} ${y}) rotate(${a})">${side}</g><g transform="translate(${x-48} 139) rotate(${angle})">${wheel}</g><g transform="translate(${x+48} 139) rotate(${angle})">${wheel}</g><g fill="var(--c-muted)" font-size="17" text-anchor="middle"><text x="220" y="193">${isBrake?'侧视 · 俯仰角夸张':'侧视 · 车身方向不变'}</text></g>`;}
- const pathPos=u=>{const a=(-90+45*u)*Math.PI/180;return [95+195*Math.cos(a),240+195*Math.sin(a),45*u]};
- function turnCar(u){const [x,y,a]=pathPos(u),[sx,sy,sa]=pathPos(0);const paths=[-43,43].map(dx=>{let d='';for(let i=0;i<=25;i++){const [px,py,pa]=pathPos(u*i/25),p=pos(px,py,pa,dx,0);d+=(i?'L':'M')+p.join(' ')}return `<path d="${d}" fill="none" stroke="var(--c-gold)" stroke-width="1.7" stroke-dasharray="4 4" opacity=".8"/>`}).join('');turn.innerHTML=`<path d="M44.53 51.64A195 195 0 0 1 263.875 142.5" fill="none" stroke="var(--c-road)" stroke-width="76" stroke-linecap="round"/><path d="M44.53 51.64A195 195 0 0 1 263.875 142.5" fill="none" stroke="var(--c-line)" stroke-width="1.3" stroke-dasharray="12 10"/>`+ghost(top,sx,sy,sa)+paths+`<g transform="translate(${x} ${y}) rotate(${a})">${top}</g><text x="220" y="193" fill="var(--c-muted)" font-size="17" text-anchor="middle">俯视 · 车身方向改变</text>`;}
- let raf=0,start=0,base=0;
- function render(){const u=Number(input.value)/100;sideCar(straight,u,false);sideCar(brake,u,true);turnCar(u);out.value=input.value+'%';}
- function stop(){if(raf)cancelAnimationFrame(raf);raf=0;play.textContent='▶ 播放';play.setAttribute('aria-pressed','false');}
- function tick(t){if(!start)start=t;input.value=String(Math.min(100,Math.round(base+(t-start)/45)));render();if(Number(input.value)>=100)stop();else raf=requestAnimationFrame(tick);}
- play.addEventListener('click',()=>{if(raf){stop();return;}if(Number(input.value)===100)input.value='0';base=Number(input.value);start=0;render();play.textContent='Ⅱ 暂停';play.setAttribute('aria-pressed','true');raf=requestAnimationFrame(tick);});
- input.addEventListener('input',()=>{stop();render()});for(const el of [play,input])el.addEventListener('keydown',e=>e.stopPropagation());deck.on('slidechanged',e=>{if(e.currentSlide!==slide)stop()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});render();
+// All coordinates are illustrative SVG units, not measurements from a real car.
+const DEG = Math.PI / 180;
+const sidePoints = [{x:-151,y:-27}, {x:152,y:-28}];
+const turn = {x:463,y:426,r:281,from:-151,to:-33};
+const phases = ['观察','平动','制动前倾','转弯'];
+const transformPoint = ({x,y}, pose) => {
+  const cos=Math.cos(pose.angle*DEG), sin=Math.sin(pose.angle*DEG);
+  return {x:pose.x+x*cos-y*sin, y:pose.y+x*sin+y*cos};
+};
+const sidePose = (phase,t) => phase === 2
+  ? {x:301+172*(2*t-t*t),y:278,angle:11.5*t*t*(3-2*t)}
+  : {x:270+360*t,y:278,angle:0};
+const turnPose = t => {
+  const angle=turn.from+(turn.to-turn.from)*t, rad=angle*DEG;
+  return {x:turn.x+turn.r*Math.cos(rad),y:turn.y+turn.r*Math.sin(rad),angle:angle+90};
+};
+const poseString = ({x,y,angle}) => `translate(${x} ${y}) rotate(${angle})`;
+const attributes = (el, values) => Object.entries(values).forEach(([k,v])=>el.setAttribute(k,v));
+
+export function bindCarStudy(deck) {
+  const slide=document.getElementById('mk-1-1-04');
+  if(!slide)return;
+  const get=id=>slide.querySelector('#p4-'+id);
+  const input=get('time'), play=get('play'), progress=get('progress');
+  const pointMode=get('point-mode'), bodyMode=get('body-mode'), svg=get('art');
+  const cues=[...slide.querySelectorAll('.p4-cues .fragment')];
+  let phase=0,t=.7,mode='body',running=false,frame=0,lastTime=null,atPreview=true;
+  const t0=turnPose(0), t1=turnPose(1);
+  const path=`M${t0.x} ${t0.y}A${turn.r} ${turn.r} 0 0 1 ${t1.x} ${t1.y}`;
+  for(const id of ['road-outer','road-inner','route'])attributes(get(id),{d:path});
+  const dot=(id,p)=>attributes(get(id),{cx:p.x,cy:p.y});
+  const line=(id,a,b)=>attributes(get(id),{x1:a.x,y1:a.y,x2:b.x,y2:b.y});
+
+  function renderSide(){
+    const from=sidePose(phase,0),now=sidePose(phase,t);
+    attributes(get('start-car'),{transform:poseString(from)});
+    get('start-car').style.visibility=t<.04?'hidden':'';
+    attributes(get('wheels'),{transform:`translate(${now.x} ${now.y})`});
+    attributes(get('body'),{transform:poseString(now)});
+    for(const [i,k] of ['a','b'].entries()){
+      const start=transformPoint(sidePoints[i],from),end=transformPoint(sidePoints[i],now);
+      dot(k,end); dot(k+'0',start); line('v'+k,start,end); line('v'+k+'-halo',start,end);
+      const short=Math.hypot(end.x-start.x,end.y-start.y)<15;
+      get('v'+k).style.visibility=short?'hidden':'';
+      get('v'+k+'-halo').style.visibility=short?'hidden':'';
+      get(k+'0').style.visibility=short?'hidden':'';
+      const y=end.y-76;
+      line('guide-'+k,{x:end.x,y:end.y-9},{x:end.x,y:y+8});
+      attributes(get('label-'+k),{x:end.x,y});
+    }
+  }
+  function render(){
+    const percent=Math.round(t*100);
+    input.value=String(percent);progress.value=percent+'%';
+    input.setAttribute('aria-valuetext',phases[phase]+'，'+percent+'%');
+    if(phase===3){
+      const pose=turnPose(t);
+      attributes(get('top-body'),{transform:poseString(pose)});dot('center',pose);
+      svg.setAttribute('aria-label',mode==='point'?'俯视弯道，以车身中心一点表示行驶路线':'俯视弯道，车身中心沿路线移动，箭头表示车头朝向');
+    }else{
+      renderSide();
+      svg.setAttribute('aria-label',phase===0?'侧视汽车：在灰色起始轮廓和当前车身上比较 A、B 两点':'侧视汽车：两根箭头从 A、B 的起始位置指到当前位置');
+    }
+  }
+  function showPlay(){
+    play.setAttribute('aria-pressed',String(running));
+    play.innerHTML=running?'<span aria-hidden="true">Ⅱ</span> 暂停':'<span aria-hidden="true">▶</span> '+(t>.995?'重播':'播放');
+  }
+  function stop(){running=false;cancelAnimationFrame(frame);lastTime=null;showPlay();}
+  function tick(time){
+    if(!running)return;
+    if(lastTime!==null)t=Math.min(1,t+Math.min(time-lastTime,64)/3150);
+    lastTime=time;render();
+    if(t>=1){stop();return;}
+    frame=requestAnimationFrame(tick);
+  }
+  function selectMode(next){
+    mode=next; slide.dataset.mode=mode;
+    pointMode.setAttribute('aria-pressed',String(mode==='point'));
+    bodyMode.setAttribute('aria-pressed',String(mode==='body'));
+    render();
+  }
+  function sync(){
+    const next=cues.reduce((n,cue)=>n+Number(cue.classList.contains('visible')),0);
+    if(next!==phase){stop();phase=next;t=phase===2?.85:phase===3?.63:.7;atPreview=true;if(phase!==3)mode='body';}
+    slide.dataset.phase=String(phase);
+    const live=deck.getCurrentSlide()===slide;
+    if(!live)stop();
+    input.disabled=!live;play.disabled=!live;
+    pointMode.disabled=bodyMode.disabled=!live||phase!==3;
+    selectMode(mode);showPlay();
+  }
+  input.addEventListener('input',()=>{stop();atPreview=false;t=Number(input.value)/100;render();showPlay();});
+  play.addEventListener('click',()=>{
+    if(running){stop();return;}
+    // The first play starts at the ghost; subsequent plays resume from the chosen position.
+    if(t>=.995||atPreview)t=0;
+    atPreview=false;
+    running=true;lastTime=null;render();showPlay();frame=requestAnimationFrame(tick);
+  });
+  pointMode.addEventListener('click',()=>selectMode('point'));
+  bodyMode.addEventListener('click',()=>selectMode('body'));
+  for(const event of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(event,sync);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  sync();
 }

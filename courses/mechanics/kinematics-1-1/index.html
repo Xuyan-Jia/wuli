@@ -104,50 +104,68 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
  .kin-model img.p3-earth,.kin-model .p3-orbit-draw,.kin-model .p3-spin-draw {transition:none}
 }
 
-/* P04 — accepted motion study. */
-.reveal .slides>section.kin-car{--c-bg:#182322;--c-ink:#f7f3e7;--c-muted:#c3cec3;--c-gold:#efc88d;--c-teal:#91cfc5;--c-line:#607a73;--c-road:#344847;--c-car:#527b78;--c-glass:#203938;background:var(--c-bg);color:var(--c-ink)}
-.kin-car .meta{top:52px;color:var(--c-muted)}
-.reveal .kin-car h2{position:absolute;left:80px;top:105px;font:700 58px/1.2 'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);letter-spacing:1.5px;color:var(--c-ink)}
-.reveal .kin-car .car-lead{position:absolute;left:82px;top:188px;font:400 28px/1.45 var(--kin-sans);color:var(--c-muted)}
-.kin-car .car-panels{position:absolute;left:80px;right:80px;top:253px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-.kin-car .car-panel{min-width:0}
-.reveal .kin-car h3{font:600 31px/1.35 var(--kin-sans);color:var(--c-ink);display:flex;align-items:baseline;gap:12px}
-.kin-car h3 span{font:400 25px/1 var(--kin-math);color:var(--c-gold)}
-.kin-car .car-art{display:block;width:100%;height:auto;max-width:none;max-height:none;margin:12px 0 8px;overflow:visible;font-family:var(--kin-sans)}
-.reveal .kin-car .car-copy{font:400 27px/1.5 var(--kin-sans);color:var(--c-ink)}
-.reveal .kin-car .car-copy strong{color:var(--c-teal);font-weight:600}
-.reveal .kin-car .car-detail .no{color:var(--c-gold)}
-.reveal .kin-car .car-detail{font:400 22px/1.45 var(--kin-sans);color:var(--c-muted);margin-top:6px}
-.kin-car .car-controls{position:absolute;left:80px;right:80px;top:673px;display:flex;align-items:center;gap:16px;color:var(--c-muted);font:400 21px/1.4 var(--kin-sans)}
-.kin-car .car-controls button{min-height:42px;min-width:112px;padding:5px 14px;border:1px solid var(--c-line);border-radius:5px;background:var(--c-ink);color:var(--c-bg);font:500 21px/1.4 var(--kin-sans);cursor:pointer}
-.kin-car .car-controls button:focus-visible,.kin-car .car-controls input:focus-visible{outline:2px solid var(--c-gold);outline-offset:4px}
-.kin-car .car-controls input{width:360px;accent-color:var(--c-gold);cursor:pointer;margin:0}
-.kin-car .car-controls output{width:56px;font-variant-numeric:tabular-nums}
-.kin-car .car-controls .legend{margin-left:auto;text-align:right;font-size:19px}
-.kin-car .car-footer{position:absolute;left:80px;right:80px;top:755px;border-top:1px solid var(--c-line)}
-.kin-car .car-footer>p,.kin-car .car-footer>div{position:absolute;left:0;right:0;top:19px}
-.reveal .kin-car .car-footer>p{font:400 30px/1.5 var(--kin-sans);color:var(--c-muted)}
-.reveal .kin-car .car-thought{font:600 34px/1.4 var(--kin-serif);color:var(--c-ink)}
-.kin-car .car-thought strong{color:var(--c-gold);font-weight:600}
-.reveal .kin-car .car-extension{font:400 25px/1.5 var(--kin-sans);color:var(--c-muted);margin-top:6px}
-/* Cinematic motion triptych — teacher-selected typographic refinements. */
-.kin-car{--c-editorial-serif:'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif)}
-.reveal .kin-car h2{top:103px}
-.reveal .kin-car .car-lead{top:187px;letter-spacing:.5px}
-.kin-car .car-panels{top:270px}
-.reveal .kin-car h3{font:600 35px/1.3 var(--c-editorial-serif);letter-spacing:1.2px;gap:15px}
-.kin-car h3 span{font:400 34px/1 var(--kin-math);letter-spacing:0;font-variant-numeric:lining-nums tabular-nums}
-.kin-car .car-art{margin:8px 0 13px}
-.reveal .kin-car .car-copy{font:400 27px/1.55 var(--kin-sans);letter-spacing:.15px}
-.reveal .kin-car .car-copy strong,.reveal .kin-car .car-detail strong{font-family:var(--c-editorial-serif);font-weight:600}
-.reveal .kin-car .car-detail{margin-top:8px;line-height:1.45}
-.kin-car .car-controls{top:694px}
-.kin-car .car-controls output{font:400 25px/1.3 var(--kin-math);width:72px}
-.kin-car .car-footer{top:765px}
-.kin-car .car-footer>p,.kin-car .car-footer>div{top:20px}
-.reveal .kin-car .car-footer>p{font:500 31px/1.5 var(--c-editorial-serif);letter-spacing:.4px}
-.reveal .kin-car .car-thought{font:600 36px/1.4 var(--c-editorial-serif);letter-spacing:.8px}
-.reveal .kin-car .car-extension{margin-top:8px;letter-spacing:.2px}
+/* P04 — a time plate: two marked points carry the comparison across all beats. */
+.reveal .slides>section.kin-car {
+  --p4-bg:#f3ede0;--p4-ink:#182d32;--p4-muted:#43565a;--p4-rule:#9eaaa4;
+  --p4-a:#8d372b;--p4-b:#07555f;--p4-ghost:#6d807b;--p4-road:#b7c1b6;
+  --p4-paint-light:#749893;--p4-paint:#3c7774;--p4-paint-deep:#173a40;
+  --p4-glass-light:#bed4cc;--p4-glass:#5e888a;--p4-tire:#203338;--p4-rim:#aebbb2;--p4-sheen:#e1e3cc;
+  --p4-serif:'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);
+  background:radial-gradient(ellipse at 70% 37%,#faf5ea 0%,var(--p4-bg) 72%);color:var(--p4-ink);
+}
+.kin-car .meta {top:46px;color:var(--p4-muted);font:400 24px/1.4 var(--kin-sans);letter-spacing:1.15px}
+.reveal .kin-car h2 {position:absolute;top:96px;left:80px;font:700 68px/1.24 var(--p4-serif);letter-spacing:.024em;color:var(--p4-ink)}
+.kin-car .p4-story {position:absolute;left:80px;top:228px;width:555px;height:472px;z-index:2}
+.kin-car .p4-beat {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;visibility:hidden;opacity:0;pointer-events:none}
+.kin-car:not([data-phase]) .p4-predict,.kin-car[data-phase="0"] .p4-predict,
+.kin-car[data-phase="1"] .p4-translate,.kin-car[data-phase="2"] .p4-pitch,.kin-car[data-phase="3"] .p4-turn {visibility:visible;opacity:1}
+.reveal .kin-car h3 {color:var(--p4-a);font:700 44px/1.26 var(--p4-serif);letter-spacing:.035em}
+.reveal .kin-car .p4-beat p {font:400 40px/1.48 var(--p4-serif);color:var(--p4-ink)}
+.reveal .kin-car .p4-predict p,.reveal .kin-car .p4-turn p {font-size:45px;line-height:1.47}
+.reveal .kin-car p.p4-key {font-weight:700;line-height:1.35;color:var(--p4-b);margin-top:7px}
+.kin-car .p4-figure {position:absolute;left:600px;top:194px;width:920px;height:553px}
+.kin-car #p4-art {display:block;width:920px;height:475px;max-width:none;max-height:none;margin:0;overflow:hidden}
+.kin-car .p4-turn-graphic,.kin-car[data-phase="3"] .p4-side-graphic {display:none}
+.kin-car[data-phase="3"] .p4-turn-graphic {display:inline}
+.kin-car .p4-a {--p4-mark:var(--p4-a)}.kin-car .p4-b {--p4-mark:var(--p4-b)}
+.kin-car .p4-ground,.kin-car .p4-ground-echo,.kin-car .p4-floor-hatch {fill:none;stroke:var(--p4-rule);stroke-width:1.6}
+.kin-car .p4-ground {stroke:var(--p4-muted);stroke-width:2.3}
+.kin-car .p4-ghost {fill:none;stroke:var(--p4-ghost);stroke-width:2;stroke-dasharray:5 5;opacity:.82}
+.kin-car .p4-leader {stroke:var(--p4-mark);stroke-width:1.8;opacity:.84}
+.kin-car .p4-track-dot {fill:var(--p4-mark);stroke:var(--p4-bg);stroke-width:2}
+.kin-car .p4-from {fill:var(--p4-bg);stroke:var(--p4-mark);stroke-width:2}
+.kin-car .p4-vector {stroke:var(--p4-mark);stroke-width:4.3;stroke-linecap:round}
+.kin-car .p4-vector-halo {stroke:var(--p4-bg);stroke-width:7.6;stroke-linecap:round;opacity:.79}
+.kin-car .p4-letter {font:600 37px/1 var(--kin-math);fill:var(--p4-mark)}
+.kin-car .p4-legend {font:400 25px/1 var(--kin-sans);fill:var(--p4-muted)}
+.kin-car:not([data-phase]) .p4-evidence,.kin-car[data-phase="0"] .p4-evidence {visibility:hidden}
+.kin-car .p4-pitch-note {display:none}
+.kin-car[data-phase="2"] .p4-pitch-note {display:inline}
+.kin-car .p4-turn-road {stroke:var(--p4-road);stroke-width:153;opacity:.68}
+.kin-car .p4-turn-edge {stroke:var(--p4-bg);stroke-width:149}
+.kin-car .p4-route {stroke:var(--p4-a);stroke-width:3.2;stroke-dasharray:6 7;stroke-linecap:round}
+.kin-car .p4-heading {stroke:var(--p4-b);stroke-width:4;stroke-linecap:round}
+.kin-car .p4-center {fill:var(--p4-a);stroke:var(--p4-bg);stroke-width:3}
+.kin-car[data-mode="point"] #p4-top-body,.kin-car[data-mode="point"] .p4-heading-key {visibility:hidden}
+.kin-car .p4-toolbar {position:absolute;inset:474px 20px auto 66px;display:flex;align-items:center;gap:13px;min-height:57px;padding-top:8px;border-top:1px solid var(--p4-rule)}
+.kin-car .p4-toolbar button {min-height:48px;border:1.5px solid var(--p4-rule);padding:5px 12px;background:transparent;border-radius:3px;color:var(--p4-ink);font:500 25px/1.25 var(--kin-sans);cursor:pointer;white-space:nowrap}
+.kin-car .p4-toolbar #p4-play {background:var(--p4-ink);color:var(--p4-bg);min-width:118px;border-color:var(--p4-ink)}
+.kin-car .p4-toolbar label {font:400 26px/1.2 var(--kin-sans);color:var(--p4-muted);white-space:nowrap;margin-left:4px}
+.kin-car .p4-toolbar input {margin:0;width:clamp(115px,100%,355px);min-width:100px;height:42px;accent-color:var(--p4-b);cursor:pointer}
+.kin-car .p4-toolbar output {color:var(--p4-b);font:400 28px/1.2 var(--kin-math);min-width:67px;text-align:right;font-variant-numeric:tabular-nums}
+.kin-car .p4-toolbar :is(button,input):focus-visible {outline:3px solid var(--p4-b);outline-offset:3px}
+.kin-car .p4-modes {display:none;gap:6px;margin-left:auto}
+.kin-car[data-phase="3"] .p4-modes {display:flex}
+.kin-car .p4-modes button[aria-pressed="true"] {color:var(--p4-bg);background:var(--p4-b);border-color:var(--p4-b)}
+.kin-car .p4-takeaway {position:absolute;left:80px;right:80px;top:767px;padding-top:16px;border-top:1.5px solid var(--p4-rule)}
+.reveal .kin-car .p4-takeaway p {font:500 40px/1.35 var(--p4-serif);color:var(--p4-ink)}
+.reveal .kin-car p.p4-end-answer,.reveal .kin-car .p4-end-question {display:none}
+.reveal .kin-car p.p4-end-answer {color:var(--p4-b)}
+.reveal .kin-car:not([data-phase]) .p4-end-0,.reveal .kin-car[data-phase="0"] .p4-end-0,
+.reveal .kin-car[data-phase="1"] .p4-end-1,.reveal .kin-car[data-phase="2"] .p4-end-2 {display:block}
+.reveal .kin-car[data-phase="3"] p.p4-end-answer {display:block}
+.kin-car .p4-cues {position:absolute;width:0;height:0;pointer-events:none}
+
 /* P05 — accepted warm-paper paired viewpoints. */
 .reveal .slides>section.kin-reference{--r-bg:#f7f4ed;--r-ink:#233b39;--r-muted:#536761;--r-gold:#89592f;--r-teal:#236c63;--r-line:#a6b7ad;--r-sky:#e1e7dc;--r-land:#b4c9bb;--r-train:#719a90;--r-window:#f5f2e9;--r-serif:'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);background:var(--r-bg);color:var(--r-ink)}
 .kin-reference .meta{color:var(--r-muted)}
@@ -354,18 +372,127 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
     设计与教学参考：Eames Office《Powers of Ten》的尺度切换（https://www.eamesoffice.com/the-work/powers-of-ten/）；Bartosz Ciechanowski《Earth and Sun》的局部几何交互（https://ciechanow.ski/earth-and-sun/）；ETH Zurich Imhof 晕渲档案（https://ikgrelief.ethz.ch/cartographers/imhof/）。图形、动效和纬度交互原创，无外部运行依赖。
   </aside>
 </section>
-<section id="mk-1-1-04" class="kin kin-car" data-background-color="#182322">
-<div class="meta"><span>悟理　/　质点运动学</span><span>03　·　MOTION &amp; ABSTRACTION</span></div>
-<h2>运动的细节，何时可以忽略？</h2>
-<p class="car-lead">同一辆汽车，研究整体位置，还是研究车身姿态与车轮受力？</p>
-<div class="car-panels">
-<div class="car-panel"><h3><span>01</span> 平直道路</h3><svg class="car-art" id="p4-straight" viewBox="0 0 440 210" role="img" aria-label="汽车平直行驶，车身上两点位移相同"></svg><div class="car-text"><p class="car-copy">车身各点运动相同，<br>车轮转动可忽略时，<strong>可视为质点。</strong></p><p class="car-detail">观察 A、B：两点位移相同。</p></div></div>
-<div class="car-panel"><h3><span>02</span> 突然制动</h3><svg class="car-art" id="p4-brake" viewBox="0 0 440 210" role="img" aria-label="制动时车身前倾，车身两点位移不同，示意夸张"></svg><div class="car-text fragment fade-in" data-fragment-index="0"><p class="car-copy">若研究制动前倾，<br>车身姿态与轮荷差异不可忽略。</p><p class="car-detail">研究这些细节时，<strong class="no">不能视为质点。</strong></p></div></div>
-<div class="car-panel"><h3><span>03</span> 转弯</h3><svg class="car-art" id="p4-turn" viewBox="0 0 440 210" role="img" aria-label="转弯俯视图，车身方向改变，车身两点路径不同"></svg><div class="car-text fragment fade-in" data-fragment-index="0"><p class="car-copy">若研究转弯姿态或轮荷，<br>各点运动与受力差异不可忽略。</p><p class="car-detail">研究这些细节时，<strong class="no">不能视为质点。</strong></p></div></div>
-</div>
-<div class="car-controls" data-no-advance><button id="p4-play" type="button" aria-pressed="false">▶ 播放</button><label for="p4-time">过程进度</label><input id="p4-time" type="range" min="0" max="100" value="100" aria-label="同步观察运动过程"><output id="p4-progress">100%</output><span class="legend">虚影：起始　实影：当前　虚线：点的位移或路径</span></div>
-<div class="car-footer"><p class="fragment fade-out" data-fragment-index="1">思考：只追踪汽车的路线时，转弯中的汽车还可以作为质点吗？</p><div class="fragment fade-in" data-fragment-index="1"><p class="car-thought">平动时任一点可代表整体运动；<strong>理想化是为了抓住主要规律。</strong></p><p class="car-extension">只研究路线且尺寸影响可忽略，转弯也可用质点；研究姿态或各轮受力，则必须保留结构。</p></div></div>
-<aside class="notes">依据吴百诗《大学物理》上册2019印刷第2页 §1.1.1 和参考课件第5–7页。第0步观察三种运动，播放或拖动对比直路车身A、B两点；轮子仍转动，关注整体位置时可忽略。第1步揭示制动前倾与转弯对照结论。前倾为悬架俯仰的示意（角度夸张、轮荷未定量模拟）；转弯为俯视示意，汽车沿圆弧切向改变朝向；三个过程同一进度但不是同一实测时间。第2步课堂预测：只研究路线时转弯能否视为质点？可以，前提是尺寸、姿态和内部运动对所求量影响可忽略。纯平动时任一点的位移相同；物体大小仍可能影响其他问题。主教材进一步说明，不能简化为一个质点的刚体、流体或弹性体可视为大量质点组成；理想模型有适用条件并须经实践检验。教学资源：OpenStax rolling motion https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion；MIT OCW 35.1 Translation and Rotation of a Wheel https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/35/；PhET 中英双语运动学探究 https://phet.colorado.edu/as/activities/5907；Purdue 演示目录 https://www-veritas.physics.purdue.edu/demos/categories.php；Algodoo 物理沙盒 https://www.algodoo.com/what-is-it/；Physics Playground 教育游戏 https://myweb.fsu.edu/ralmond/PhysicsDataPlayground/Overview.html；Exploratorium 运动几何摄影 https://annex.exploratorium.edu/geometry-playground/moving.html。动画过程示意非实测。艺术参考：杜尚《下楼梯的裸女2号》 https://www.philamuseum.org/objects/51449；巴拉《牵着链子的狗的动态》 https://buffaloakg.org/artworks/196416-dinamismo-di-un-cane-al-guinzaglio-dynamism-dog-leash；博乔尼《空间中连续性的独特形式》 https://www.moma.org/collection/works/81179；MoMA Magazine https://www.moma.org/magazine/articles/669；Pentagram IEEE Spectrum https://www.pentagram.com/work/ieee-spectrum/story 。借鉴运动残影、连续形体和分步观察方法，不复制作品。原创SVG与时间轴，无外部运行依赖。</aside>
+<section id="mk-1-1-04" class="kin kin-car" data-background-color="#f3ede0">
+  <div class="meta"><span>悟理　/　质点运动学</span><span>04　/　平动与转动</span></div>
+  <h2>同一辆车，什么可以略去？</h2>
+  <div class="p4-story">
+    <div class="p4-beat p4-predict">
+      <h3>先看车身上的两点</h3>
+      <p>车往前开。<br>车尾的 A 和车头的 B，<br>走得一样吗？</p>
+    </div>
+    <div class="p4-beat p4-translate">
+      <h3>平动</h3>
+      <p>车身朝向不变。<br>同一段时间内，<br>A、B 的位移同向等长。</p>
+      <p class="p4-key">任一点都能代表车身的平动。</p>
+    </div>
+    <div class="p4-beat p4-pitch">
+      <h3>制动时，车身前倾</h3>
+      <p>车尾的 A 抬起，<br>车头的 B 下沉。<br>两点的位移不再相同。</p>
+      <p class="p4-key">一个点不够描述前倾。</p>
+    </div>
+    <div class="p4-beat p4-turn">
+      <h3>换个问题：车怎样过弯？</h3>
+      <p>只追踪路线，<br>留下一个点就够了。<br>要知道车头朝哪儿呢？</p>
+    </div>
+  </div>
+  <div class="p4-figure">
+    <svg id="p4-art" viewBox="0 0 920 475" role="img" aria-label="侧视汽车和车身上的 A、B 两点，灰色轮廓为起始位置">
+      <defs>
+        <linearGradient id="p4-metal" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+          <stop stop-color="var(--p4-paint-light)"/><stop offset=".53" stop-color="var(--p4-paint)"/><stop offset="1" stop-color="var(--p4-paint-deep)"/>
+        </linearGradient>
+        <linearGradient id="p4-glass" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="var(--p4-glass-light)"/><stop offset="1" stop-color="var(--p4-glass)"/>
+        </linearGradient>
+        <marker id="p4-arrow-a" viewBox="0 0 12 12" refX="17.2" refY="6" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto" overflow="visible"><path d="M0 0L12 6L0 12L2 6Z" fill="var(--p4-a)" stroke="var(--p4-bg)" stroke-width=".7" stroke-linejoin="round"/></marker>
+        <marker id="p4-arrow-b" viewBox="0 0 12 12" refX="17.2" refY="6" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto" overflow="visible"><path d="M0 0L12 6L0 12L2 6Z" fill="var(--p4-b)" stroke="var(--p4-bg)" stroke-width=".7" stroke-linejoin="round"/></marker>
+        <marker id="p4-arrow-heading" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="var(--p4-b)"/></marker>
+        <g id="p4-side-tire">
+          <circle r="33" fill="var(--p4-tire)"/><circle r="23" fill="var(--p4-rim)" stroke="var(--p4-paint-deep)" stroke-width="2"/><circle r="16" fill="var(--p4-paint-deep)"/>
+          <path d="M0-16V16M-16 0H16M-11-11L11 11M11-11L-11 11" stroke="var(--p4-rim)" stroke-width="2.5" opacity=".8"/><circle r="5" fill="var(--p4-rim)"/>
+        </g>
+        <path id="p4-side-hull" d="M-211 10L-211-8Q-211-23-190-26L-129-38L-100-65Q-72-92-38-92H34Q65-92 85-76L134-43L186-36Q211-31 222-15L228 1L228 19Q228 29 217 31L177 34C177 8 159-9 137-9C115-9 97 8 97 35H-108C-108 10-124-9-148-9C-170-9-188 8-188 34L-209 28Q-218 26-215 17Z"/>
+        <g id="p4-side-car">
+          <use href="#p4-side-hull" fill="url(#p4-metal)" stroke="var(--p4-paint-deep)" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M-112-42L-89-62Q-65-83-39-83H30Q57-83 75-70L115-42Z" fill="url(#p4-glass)" stroke="var(--p4-paint-deep)" stroke-width="2"/>
+          <path d="M-20-83L-24-42M67-76L76-42M-114-40H117M-101 18H89M-27-33V16M98-37L86 14" fill="none" stroke="var(--p4-paint-deep)" stroke-width="1.5" opacity=".78"/>
+          <path d="M-204-9H-186M190-21L212-17M-53-29H-39M42-29H55" fill="none" stroke="var(--p4-sheen)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M-193-22L-146-31M-6-85H29M122-43L181-35" fill="none" stroke="var(--p4-sheen)" stroke-width="1.5" opacity=".6"/>
+        </g>
+        <g id="p4-top-car">
+          <rect x="-30" y="-72" width="26" height="144" rx="7" fill="var(--p4-tire)"/>
+          <rect x="47" y="-72" width="26" height="144" rx="7" fill="var(--p4-tire)"/>
+          <path d="M-83-41Q-82-61-58-66L67-66Q91-63 100-42V42Q91 63 67 66H-58Q-82 61-83 41Z" fill="url(#p4-metal)" stroke="var(--p4-paint-deep)" stroke-width="2.5"/>
+          <path d="M-50-40Q-12-49 37-37L53-28V28L37 37Q-12 49-50 40Z" fill="url(#p4-glass)" stroke="var(--p4-paint-deep)" stroke-width="2"/>
+          <path d="M-30-29L24-26L28 26L-30 29Z" fill="var(--p4-paint)" stroke="var(--p4-sheen)" stroke-opacity=".6" stroke-width="1.2"/>
+          <path d="M82-50L90-37M82 50L90 37" stroke="var(--p4-sheen)" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </defs>
+      <g class="p4-side-graphic">
+        <path d="M40 343H880" class="p4-ground"/>
+        <path d="M44 365H880" class="p4-ground-echo"/>
+        <g opacity=".52"><path d="M114 365l14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13" class="p4-floor-hatch"/></g>
+        <g id="p4-start-car" class="p4-ghost"><use href="#p4-side-hull"/><circle cx="-148" cy="32" r="33"/><circle cx="137" cy="32" r="33"/><path d="M-112-42L-89-62Q-65-83-39-83H30Q57-83 75-70L115-42Z" fill="none"/></g>
+        <g id="p4-wheels"><use href="#p4-side-tire" x="-148" y="32"/><use href="#p4-side-tire" x="137" y="32"/></g>
+        <use id="p4-body" href="#p4-side-car"/>
+        <g class="p4-evidence">
+          <line id="p4-va-halo" class="p4-vector-halo"/>
+          <line id="p4-vb-halo" class="p4-vector-halo"/>
+          <line id="p4-va" class="p4-vector p4-a" marker-end="url(#p4-arrow-a)"/>
+          <line id="p4-vb" class="p4-vector p4-b" marker-end="url(#p4-arrow-b)"/>
+          <circle id="p4-a0" class="p4-from p4-a" r="6"/><circle id="p4-b0" class="p4-from p4-b" r="6"/>
+        </g>
+        <circle id="p4-a" class="p4-track-dot p4-a" r="8"/><circle id="p4-b" class="p4-track-dot p4-b" r="8"/>
+        <line id="p4-guide-a" class="p4-leader p4-a"/><line id="p4-guide-b" class="p4-leader p4-b"/>
+        <text id="p4-label-a" class="p4-letter p4-a" text-anchor="middle">A</text>
+        <text id="p4-label-b" class="p4-letter p4-b" text-anchor="middle">B</text>
+        <g class="p4-legend" transform="translate(66 426)">
+          <path d="M0 0h31" class="p4-ghost"/>
+          <text x="44" y="7">起始轮廓</text>
+          <circle cx="188" cy="0" r="6" class="p4-track-dot p4-a"/>
+          <circle cx="207" cy="0" r="6" class="p4-track-dot p4-b"/>
+          <text x="222" y="7">当前标记</text>
+          <g class="p4-evidence"><path d="M370 0h39" class="p4-vector p4-b" marker-end="url(#p4-arrow-b)"/><text x="421" y="7">同一时段的位移</text></g>
+          <text class="p4-pitch-note" x="830" y="7" text-anchor="end">前倾幅度夸张示意</text>
+        </g>
+      </g>
+      <g class="p4-turn-graphic">
+        <path id="p4-road-outer" fill="none" class="p4-turn-road"/>
+        <path id="p4-road-inner" fill="none" class="p4-turn-edge"/>
+        <path id="p4-route" fill="none" class="p4-route"/>
+        <g id="p4-top-body"><use href="#p4-top-car"/><path d="M104 0H162" class="p4-heading" marker-end="url(#p4-arrow-heading)"/></g>
+        <circle id="p4-center" class="p4-center" r="11"/>
+        <g class="p4-legend" transform="translate(66 426)">
+          <path d="M0 0h34" class="p4-route"/><text x="47" y="7">车身中心的路线</text>
+          <g class="p4-heading-key"><path d="M257 0h34" class="p4-heading" marker-end="url(#p4-arrow-heading)"/><text x="305" y="7">车头朝向</text></g>
+          <text x="830" y="7" text-anchor="end">俯视示意</text>
+        </g>
+      </g>
+    </svg>
+    <div class="p4-toolbar" data-no-advance>
+      <button id="p4-play" type="button" aria-pressed="false"><span aria-hidden="true">▶</span> 播放</button>
+      <label for="p4-time">进度</label>
+      <input id="p4-time" type="range" min="0" max="100" step="1" value="70" aria-label="观察进度（百分比）">
+      <output id="p4-progress" for="p4-time">70%</output>
+      <div class="p4-modes" role="group" aria-label="转弯时保留的运动信息">
+        <button id="p4-point-mode" type="button" aria-pressed="false">路线</button>
+        <button id="p4-body-mode" type="button" aria-pressed="true">连同朝向</button>
+      </div>
+    </div>
+  </div>
+  <div class="p4-takeaway">
+    <p class="p4-end-question p4-end-0">从灰色轮廓出发，比较 A、B 在同一段时间内的变化。</p>
+    <p class="p4-end-question p4-end-1">如果车头下沉，两点的位移还会一样吗？</p>
+    <p class="p4-end-question p4-end-2">车要是转弯，只问路线和追问朝向，答案会一样吗？</p>
+    <p class="p4-end-answer"><strong>只问路线，可以用质点；要描述车身朝向，就不能只留一个点。</strong></p>
+  </div>
+  <div class="p4-cues" aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span></div>
+  <aside class="notes">
+    依据：参考课件 PDF 第 5–7 页的直行、制动前倾和转弯；吴百诗上册印刷第 2 页 §1.1.1。先让学生选定车尾 A、车头 B，预测两点的位移是否相同；第一次前进才揭示箭头，箭头从同一初始时刻画到同一当前时刻。这里不提前要求学生掌握 §1.2 的位移公式，可口述为“从起点指到当前点的箭头”。在纯平动中车身朝向不变，任一点的位移都可代表车身整体的平动。
+    第二次前进是一个单独的侧视观察窗口；车身按理想刚体作平移，并叠加向前低头的转角。A 与 B 固连于车身、间距不变；车轮仅用于示意，前倾角和距离无物理标定，不计算轮荷或制动距离。A 抬升、B 下沉是画面选定两点的结果，不是对任意刹车及任意取点的断言。
+    第三次前进切换为俯视；路线是所选车身代表点的轨迹（图中为几何中心，不假定这是质量中心）。示意路径中车头朝切向；只追踪路线可用质点，但质点本身没有朝向，不能解释侧滑或扫过的车身宽度。进度仅为各场景归一化的观察进度，不可拿同一百分比跨场景比较物理时间。
+    借鉴：MIT OCW《Motion》把平动和转动分开观察 https://ocw.mit.edu/courses/res-tll-004-stem-concept-videos-fall-2013/resources/motion/ ；Tracker 的标记点与视频帧 https://opensourcephysics.github.io/tracker-website/ ；PhET《Ladybug Revolution》在同一物体上比较不同位置的运动 https://phet.colorado.edu/en/simulations/rotation ；PhET《Maze Game》的路线任务 https://phet.colorado.edu/en/simulations/maze-game （借鉴只跟踪一个点的玩法，并与保留朝向对照）；Marey 的同版多次曝光 https://www.metmuseum.org/art/collection/search/265094 ；Balla 以局部叠影保存运动方向 https://buffaloakg.org/artworks/196416-dinamismo-di-un-cane-al-guinzaglio-dynamism-dog-leash ；Moholy-Nagy《绘画、摄影、电影》的图文节奏用于比较暗幕构图 https://exhibitions.letterformarchive.org/bauhaus/walkthroughs/typophoto-in-moholy-nagy-s-painting-photography-film 。保留起始轮廓与当前姿态以复现多次曝光的阅读逻辑；图形、数据和交互均原创，放映无需外部资源。
+  </aside>
 </section>
 <section id="mk-1-1-05" class="kin kin-reference" data-background-color="#f7f4ed">
 <div class="meta"><span>悟理　/　质点运动学</span><span>04　·　FRAME OF REFERENCE</span></div>
