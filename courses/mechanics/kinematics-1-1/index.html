@@ -111,20 +111,19 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
   --p4-paint-light:#749893;--p4-paint:#3c7774;--p4-paint-deep:#173a40;
   --p4-glass-light:#bed4cc;--p4-glass:#5e888a;--p4-tire:#203338;--p4-rim:#aebbb2;--p4-sheen:#e1e3cc;
   --p4-serif:'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);
-  background:radial-gradient(ellipse at 70% 37%,#faf5ea 0%,var(--p4-bg) 72%);color:var(--p4-ink);
+  background:var(--p4-bg);color:var(--p4-ink);
 }
 .kin-car .meta {top:46px;color:var(--p4-muted);font:400 24px/1.4 var(--kin-sans);letter-spacing:1.15px}
-.reveal .kin-car h2 {position:absolute;top:96px;left:80px;font:700 68px/1.24 var(--p4-serif);letter-spacing:.024em;color:var(--p4-ink)}
-.kin-car .p4-story {position:absolute;left:80px;top:228px;width:555px;height:472px;z-index:2}
-.kin-car .p4-beat {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;visibility:hidden;opacity:0;pointer-events:none}
+.reveal .kin-car h2 {position:absolute;top:99px;left:80px;font:700 65px/1.24 var(--p4-serif);letter-spacing:.015em;color:var(--p4-ink)}
+.kin-car .p4-story {position:absolute;left:80px;top:278px;width:486px;height:422px;z-index:2}
+.kin-car .p4-beat {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:24px;visibility:hidden;opacity:0;pointer-events:none}
 .kin-car:not([data-phase]) .p4-predict,.kin-car[data-phase="0"] .p4-predict,
 .kin-car[data-phase="1"] .p4-translate,.kin-car[data-phase="2"] .p4-pitch,.kin-car[data-phase="3"] .p4-turn {visibility:visible;opacity:1}
-.reveal .kin-car h3 {color:var(--p4-a);font:700 44px/1.26 var(--p4-serif);letter-spacing:.035em}
-.reveal .kin-car .p4-beat p {font:400 40px/1.48 var(--p4-serif);color:var(--p4-ink)}
-.reveal .kin-car .p4-predict p,.reveal .kin-car .p4-turn p {font-size:45px;line-height:1.47}
-.reveal .kin-car p.p4-key {font-weight:700;line-height:1.35;color:var(--p4-b);margin-top:7px}
-.kin-car .p4-figure {position:absolute;left:600px;top:194px;width:920px;height:553px}
-.kin-car #p4-art {display:block;width:920px;height:475px;max-width:none;max-height:none;margin:0;overflow:hidden}
+.reveal .kin-car h3 {color:var(--p4-a);font:700 40px/1.26 var(--p4-serif);letter-spacing:.015em}
+.reveal .kin-car .p4-beat p {font:400 42px/1.55 var(--p4-serif);color:var(--p4-ink)}
+.reveal .kin-car p.p4-key {font-weight:700;line-height:1.37;color:var(--p4-b);margin-top:4px}
+.kin-car .p4-figure {position:absolute;left:576px;top:211px;width:944px;height:516px;background:#f8f3e9;border-radius:4px}
+.kin-car #p4-art {display:block;width:944px;height:442px;max-width:none;max-height:none;margin:0;overflow:hidden}
 .kin-car .p4-turn-graphic,.kin-car[data-phase="3"] .p4-side-graphic {display:none}
 .kin-car[data-phase="3"] .p4-turn-graphic {display:inline}
 .kin-car .p4-a {--p4-mark:var(--p4-a)}.kin-car .p4-b {--p4-mark:var(--p4-b)}
@@ -147,17 +146,17 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .kin-car .p4-heading {stroke:var(--p4-b);stroke-width:4;stroke-linecap:round}
 .kin-car .p4-center {fill:var(--p4-a);stroke:var(--p4-bg);stroke-width:3}
 .kin-car[data-mode="point"] #p4-top-body,.kin-car[data-mode="point"] .p4-heading-key {visibility:hidden}
-.kin-car .p4-toolbar {position:absolute;inset:474px 20px auto 66px;display:flex;align-items:center;gap:13px;min-height:57px;padding-top:8px;border-top:1px solid var(--p4-rule)}
+.kin-car .p4-toolbar {position:absolute;inset:438px 35px auto;display:flex;align-items:center;gap:13px;min-height:58px;padding-top:9px;border-top:1px solid #c3c9bf}
 .kin-car .p4-toolbar button {min-height:48px;border:1.5px solid var(--p4-rule);padding:5px 12px;background:transparent;border-radius:3px;color:var(--p4-ink);font:500 25px/1.25 var(--kin-sans);cursor:pointer;white-space:nowrap}
 .kin-car .p4-toolbar #p4-play {background:var(--p4-ink);color:var(--p4-bg);min-width:118px;border-color:var(--p4-ink)}
 .kin-car .p4-toolbar label {font:400 26px/1.2 var(--kin-sans);color:var(--p4-muted);white-space:nowrap;margin-left:4px}
-.kin-car .p4-toolbar input {margin:0;width:clamp(115px,100%,355px);min-width:100px;height:42px;accent-color:var(--p4-b);cursor:pointer}
+.kin-car .p4-toolbar input {margin:0;flex:1;min-width:118px;max-width:380px;height:42px;accent-color:var(--p4-b);cursor:pointer}
 .kin-car .p4-toolbar output {color:var(--p4-b);font:400 28px/1.2 var(--kin-math);min-width:67px;text-align:right;font-variant-numeric:tabular-nums}
 .kin-car .p4-toolbar :is(button,input):focus-visible {outline:3px solid var(--p4-b);outline-offset:3px}
 .kin-car .p4-modes {display:none;gap:6px;margin-left:auto}
 .kin-car[data-phase="3"] .p4-modes {display:flex}
 .kin-car .p4-modes button[aria-pressed="true"] {color:var(--p4-bg);background:var(--p4-b);border-color:var(--p4-b)}
-.kin-car .p4-takeaway {position:absolute;left:80px;right:80px;top:767px;padding-top:16px;border-top:1.5px solid var(--p4-rule)}
+.kin-car .p4-takeaway {position:absolute;left:80px;right:80px;top:771px;padding-top:22px;border-top:1px solid var(--p4-rule)}
 .reveal .kin-car .p4-takeaway p {font:500 40px/1.35 var(--p4-serif);color:var(--p4-ink)}
 .reveal .kin-car p.p4-end-answer,.reveal .kin-car .p4-end-question {display:none}
 .reveal .kin-car p.p4-end-answer {color:var(--p4-b)}
@@ -383,7 +382,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
     <div class="p4-beat p4-translate">
       <h3>平动</h3>
       <p>车身朝向不变。<br>同一段时间内，<br>A、B 的位移同向等长。</p>
-      <p class="p4-key">任一点都能代表车身的平动。</p>
+      <p class="p4-key">任一点都能代表<br>车身的平动。</p>
     </div>
     <div class="p4-beat p4-pitch">
       <h3>制动时，车身前倾</h3>
@@ -396,7 +395,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
     </div>
   </div>
   <div class="p4-figure">
-    <svg id="p4-art" viewBox="0 0 920 475" role="img" aria-label="侧视汽车和车身上的 A、B 两点，灰色轮廓为起始位置">
+    <svg id="p4-art" viewBox="32 60 856 400" role="img" aria-label="侧视汽车和车身上的 A、B 两点，灰色轮廓为起始位置">
       <defs>
         <linearGradient id="p4-metal" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
           <stop stop-color="var(--p4-paint-light)"/><stop offset=".53" stop-color="var(--p4-paint)"/><stop offset="1" stop-color="var(--p4-paint-deep)"/>
@@ -429,8 +428,8 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
         </g>
       </defs>
       <g class="p4-side-graphic">
-        <path d="M40 343H880" class="p4-ground"/>
-        <path d="M44 365H880" class="p4-ground-echo"/>
+        <path d="M66 343H856" class="p4-ground"/>
+        <path d="M66 365H856" class="p4-ground-echo"/>
         <g opacity=".52"><path d="M114 365l14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13m28-13 14 13" class="p4-floor-hatch"/></g>
         <g id="p4-start-car" class="p4-ghost"><use href="#p4-side-hull"/><circle cx="-148" cy="32" r="33"/><circle cx="137" cy="32" r="33"/><path d="M-112-42L-89-62Q-65-83-39-83H30Q57-83 75-70L115-42Z" fill="none"/></g>
         <g id="p4-wheels"><use href="#p4-side-tire" x="-148" y="32"/><use href="#p4-side-tire" x="137" y="32"/></g>
@@ -453,19 +452,21 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
           <circle cx="207" cy="0" r="6" class="p4-track-dot p4-b"/>
           <text x="222" y="7">当前标记</text>
           <g class="p4-evidence"><path d="M370 0h39" class="p4-vector p4-b" marker-end="url(#p4-arrow-b)"/><text x="421" y="7">同一时段的位移</text></g>
-          <text class="p4-pitch-note" x="830" y="7" text-anchor="end">前倾幅度夸张示意</text>
+          <text class="p4-pitch-note" x="790" y="7" text-anchor="end">前倾幅度夸张示意</text>
         </g>
       </g>
       <g class="p4-turn-graphic">
-        <path id="p4-road-outer" fill="none" class="p4-turn-road"/>
-        <path id="p4-road-inner" fill="none" class="p4-turn-edge"/>
-        <path id="p4-route" fill="none" class="p4-route"/>
-        <g id="p4-top-body"><use href="#p4-top-car"/><path d="M104 0H162" class="p4-heading" marker-end="url(#p4-arrow-heading)"/></g>
-        <circle id="p4-center" class="p4-center" r="11"/>
+        <g transform="translate(0 26)">
+          <path id="p4-road-outer" fill="none" class="p4-turn-road"/>
+          <path id="p4-road-inner" fill="none" class="p4-turn-edge"/>
+          <path id="p4-route" fill="none" class="p4-route"/>
+          <g id="p4-top-body"><use href="#p4-top-car"/><path d="M104 0H162" class="p4-heading" marker-end="url(#p4-arrow-heading)"/></g>
+          <circle id="p4-center" class="p4-center" r="11"/>
+        </g>
         <g class="p4-legend" transform="translate(66 426)">
           <path d="M0 0h34" class="p4-route"/><text x="47" y="7">车身中心的路线</text>
           <g class="p4-heading-key"><path d="M257 0h34" class="p4-heading" marker-end="url(#p4-arrow-heading)"/><text x="305" y="7">车头朝向</text></g>
-          <text x="830" y="7" text-anchor="end">俯视示意</text>
+          <text x="790" y="7" text-anchor="end">俯视示意</text>
         </g>
       </g>
     </svg>
