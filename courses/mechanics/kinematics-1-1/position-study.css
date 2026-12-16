@@ -51,3 +51,9 @@
 .kin-study .st-point {fill:var(--st-accent);stroke:var(--st-paper);stroke-width:3}
 .kin-study .st-big-number {font:400 180px/1 var(--kin-math);fill:var(--st-proof);opacity:.11}
 .kin-study .st-svg-proof {stroke:var(--st-proof);stroke-width:4;fill:none}
+.kin-study .st-vec-plate {grid-template-columns:670px 1fr;gap:28px}
+.kin-study .st-vec-shared {position:absolute;inset:0}
+.kin-study .st-vec-project,.kin-study .st-vec-angle {display:none}
+.kin-study:is([data-step="1"],[data-step="2"],[data-step="3"]) .st-vec-project {display:inline}
+.kin-study[data-step="3"] .st-vec-angle {display:inline}
+.kin-study .st-vec-plate .st-math {font-size:45px}

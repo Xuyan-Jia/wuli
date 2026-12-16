@@ -494,6 +494,40 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
   <div class="st-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷第 2 页“坐标法”、图 1.1，参考课件 PDF 第 10–12 页。第三步下斜轴为 x、横轴为 y、竖轴为 z，图为示意投影。可补充：这里是在已知直线、指定平面、一般三维空间中的直角坐标数目，已知曲线也可另选自然坐标。第四步只介绍坐标类型，不要求坐标变换；球坐标的两个角约定因教材领域而异。读图手法参考 Tracker 对轴向与尺度的显式选择（https://opensourcephysics.github.io/tracker-website/download/tracker_help.pdf）。</aside>
 </section>
+<section id="mk-1-1-07" class="kin kin-study" data-background-color="#f4f0e4">
+  <div class="meta st-meta"><span>悟理　/　质点运动学</span><span>07　/　位矢法</span></div>
+  <h2 class="st-title">一支箭头，记下一个位置。</h2>
+  <div class="st-plate st-vec-plate">
+    <div class="st-plate-copy" id="st-vector-copy">
+      <div class="st-beat" data-beat="0"><h3 class="st-heading">先定起点</h3><p class="st-copy">在参考系上取固定的原点。<br>由原点指向质点的矢量，<br>叫位置矢量，简称位矢。</p><div class="st-math">\(\boldsymbol r=\overrightarrow{OP}\)</div></div>
+      <div class="st-beat" data-beat="1"><h3 class="st-heading">把箭头拆成三份</h3><p class="st-copy">三个直角坐标是位矢沿轴的<br>带符号分量。\(\mathbf i,\mathbf j,\mathbf k\)<br>分别是三条轴正向的单位矢量。</p><div class="st-math">\(\boldsymbol r=x\mathbf i+y\mathbf j+z\mathbf k\)</div></div>
+      <div class="st-beat" data-beat="2"><h3 class="st-heading">读分量，再求长度</h3><div class="st-math">\(P=(-3,2,5)\,\mathrm{cm}\)<br>\(\boldsymbol r=(-3\mathbf i+2\mathbf j+5\mathbf k)\,\mathrm{cm}\)<br>\(|\boldsymbol r|=\sqrt{x^2+y^2+z^2}=\sqrt{38}\,\mathrm{cm}\)</div></div>
+      <div class="st-beat" data-beat="3"><h3 class="st-heading">它向着哪里？</h3><p class="st-copy">与三条正轴的夹角为 \(\alpha,\beta,\gamma\)。<br>位矢非零时，方向余弦为</p><div class="st-math">\(\cos\alpha=\frac{x}{|\boldsymbol r|},\quad\cos\beta=\frac{y}{|\boldsymbol r|}\)<br>\(\cos\gamma=\frac{z}{|\boldsymbol r|}\)</div></div>
+    </div>
+    <div class="st-art-stage" id="st-vector-figure">
+      <svg viewBox="0 0 740 488" width="100%" height="488" role="img" aria-label="从 O 到 P 的空间位矢，x 分量沿 x 轴负向，y 与 z 为正。虚线构成投影线框">
+        <defs><marker id="st-vec-arrow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L11 5 0 10Z" fill="#13585b"/></marker></defs>
+        <path d="M268 351H695l-17-8m17 8-17 8M268 351V30l-8 17m8-17 8 17M268 351L75 456l19-2m-19 2 12-15" class="st-axis"/>
+        <path d="M268 351L412 273" class="st-guide"/>
+        <g class="st-vec-project">
+          <path d="M268 161H408L552 83V273H412L268 351H408L552 273M408 351V161m4 112V83h140M268 161L412 83" class="st-guide"/>
+          <path d="M268 351L412 273M268 351H408M268 351V161" stroke="#a96947" stroke-width="5" fill="none" opacity=".74"/>
+          <circle cx="412" cy="273" r="7" class="st-point"/><circle cx="408" cy="351" r="7" class="st-point"/><circle cx="268" cy="161" r="7" class="st-point"/>
+          <text x="412" y="307" class="st-symbol">x &lt; 0</text><text x="394" y="389" class="st-symbol">y</text><text x="234" y="166" class="st-symbol">z</text>
+        </g>
+        <path d="M268 351L541 93" class="st-svg-proof" marker-end="url(#st-vec-arrow)"/>
+        <circle cx="552" cy="83" r="12" class="st-point"/>
+        <text x="582" y="85" class="st-symbol">P</text><text x="237" y="374" class="st-symbol">O</text><text x="706" y="366" class="st-symbol">y</text><text x="40" y="470" class="st-symbol">x</text><text x="290" y="39" class="st-symbol">z</text>
+        <text x="418" y="185" class="st-symbol" style="fill:var(--st-proof);font-size:39px">r</text>
+        <g class="st-vec-angle" fill="none" stroke="#9f5136" stroke-width="2.4"><path d="M197 390Q162 250 324 298"/><path d="M389 351Q373 310 345 278"/><path d="M268 230Q325 226 351 273"/></g>
+        <g class="st-vec-angle st-symbol"><text x="160" y="294">α</text><text x="387" y="329">β</text><text x="297" y="222">γ</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="st-foot"><div class="st-beat" data-beat="0"><p class="st-copy">方向从原点到质点；模长是这两点的直线距离。</p></div><div class="st-beat" data-beat="1"><p class="st-copy">负的 \(x\) 表示投影在 \(x\) 轴的负向，不是「长度为负」。</p></div><div class="st-beat" data-beat="2"><p class="st-copy">三个带符号的分量，确定了箭头的长度与朝向。</p></div><div class="st-beat" data-beat="3"><p class="st-copy">平方和为一：\(\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1\)。零位矢无方向。</p></div></div>
+  <div class="st-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷第 2–3 页，式（1.1）–（1.3），参考课件 PDF 第 13–14 页。负 x 分量示例沿用教材数值；深色箭头方向为 O 至 P。空间线框的射影不保持真实角度，三条曲线只提示应在什么正轴与位矢之间取角，不能量角；负 x 对应钝角 α。由归一化分量平方和得到方向余弦恒等式。</aside>
+</section>
 </div></div>
 <script type="module">const root=document.documentElement;try{const params=new URLSearchParams(location.search),modelReview=params.get("p03")==="preview";const hasHash=!!location.hash;const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);const{bindModelScale}=await import("./model.js");bindModelScale(deck);const{bindCarStudy}=await import("./car.js");bindCarStudy(deck);const{bindPositionLesson}=await import("./position-study.js");bindPositionLesson(deck);if(!hasHash&&modelReview)deck.slide(2,0,-1);requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
 </body></html>
