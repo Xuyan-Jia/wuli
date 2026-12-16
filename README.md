@@ -8,7 +8,7 @@
 
 | 课件 | 内容与状态 |
 | --- | --- |
-| [力学 · §1.1 确定质点位置的方法](courses/mechanics/kinematics-1-1/index.html) | 4 个放映画面，当前主线。P01–P04 保留，下一张从 P05 重新制作。 |
+| [力学 · §1.1 确定质点位置的方法](courses/mechanics/kinematics-1-1/index.html) | 5 页。已更新至 P05「谁在动？先说相对谁。」。 |
 | [光学 · 薄膜干涉](courses/optics/thin-film/index.html) | 18 页教学内容，保留为前期试作，尚不是完整一节；暂不继续扩页。临时字号标定已退出正式放映，可在 [Git 历史](https://github.com/Xuyan-Jia/wuli/blob/3284b7afa49a8d00e41b21d020a4373c6236fc6c/courses/optics/thin-film/index.html#L287) 恢复。 |
 
 ### 力学接续点
@@ -17,6 +17,7 @@
 | --- | --- |
 | P01–P02 | 章节封面；Muybridge 马匹摄影、机械运动、运动学、质点与近似条件。 |
 | P03–P04 | 模型取决于研究问题：同一地球的公转与自转；同一汽车的整体位置与车身姿态。 |
+| P05 | 谁在动？先说相对谁。 |
 
 教材、参考课件和习题编号已对照到现有放映画面，详见 [§1.1 覆盖与接续清单](docs/kinematics-1-1-coverage.md)。P04 用同图叠影讲汽车平动、制动前倾与转弯。接下来从参考系、坐标系着手，完成本节知识与题目闭环。P03 旧方案已退出当前课件，[仍可从 Git 历史查阅](https://github.com/Xuyan-Jia/wuli/commit/f46d807702802a91b558ef9ff52dda81efa000a3)。
 
