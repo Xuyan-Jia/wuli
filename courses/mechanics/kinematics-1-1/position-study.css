@@ -54,7 +54,37 @@
 .reveal .kin-rail .st-foot .st-copy {font:600 50px/1.25 var(--kin-serif);text-align:center}
 .reveal .kin-rail #st-rail-caption [data-beat="1"] .st-copy {font-size:46px}
 .kin-rail .st-rail-em {color:var(--st-accent);font-weight:700}
-/* P06: a point acquires just as many coordinates as the model needs. */
+/* P06: classroom-scale projections and a full-width coordinate atlas. */
+.reveal .kin-coord .st-title {top:96px;font-size:74px}
+.kin-coord .p6-layout {position:absolute;left:80px;top:232px;right:80px;height:494px;display:grid;grid-template-columns:510px 900px;gap:30px;align-items:center}
+.kin-coord[data-step="3"] .p6-layout {display:none}
+.kin-coord .p6-lesson {padding-left:12px}
+.reveal .kin-coord .p6-lesson h3 {font:700 61px/1 var(--kin-serif);color:#ffc792;white-space:nowrap}
+.kin-coord .p6-lesson h3 span {display:inline-block;font:400 174px/.9 var(--kin-math);margin-right:8px;font-variant-numeric:lining-nums}
+.reveal .kin-coord .p6-lesson p {font:700 52px/1.25 var(--kin-serif);color:#fff4df;margin-top:23px}
+.kin-coord .p6-math {font:400 65px/1.2 var(--kin-math);color:#c3f0dc;margin-top:22px}
+.kin-coord svg {max-width:none;max-height:none;margin:0}
+.kin-coord .p6-axis,.kin-coord .p6-tick {stroke:#bacec5;stroke-width:4;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.kin-coord .p6-project {stroke:#abc8bb;stroke-width:3.5;stroke-dasharray:8 8;fill:none}
+.kin-coord .p6-component {stroke:#aee4cb;stroke-width:7;stroke-linecap:round;fill:none}
+.kin-coord .p6-height {stroke:#ffcb96;stroke-width:5;stroke-dasharray:8 8;fill:none}
+.kin-coord .p6-plane {fill:#284541}
+.kin-coord .p6-point {fill:#ffcb96;stroke:#142628;stroke-width:3}
+.kin-coord .p6-origin {fill:#e0ece4;stroke:#142628;stroke-width:3}
+.kin-coord .p6-var {font:italic 52px/1 var(--kin-math);fill:#f9f1df;text-anchor:middle}
+.kin-coord .p6-var.p6-gold {fill:#ffcb96}
+.kin-coord .p6-label {font:600 42px/1 var(--kin-serif);fill:#f9f1df}
+.kin-coord .p6-alt {position:absolute;left:80px;right:80px;top:210px}
+.kin-coord .p6-alt-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:60px;text-align:center}
+.kin-coord .p6-alt-grid figure {min-width:0;margin:0}
+.kin-coord .p6-alt-grid figure:not(:last-child) {position:relative}
+.kin-coord .p6-alt-grid figure:not(:last-child)::after {content:"";position:absolute;top:55px;right:-30px;bottom:5px;border-right:1px solid #57736d}
+.reveal .kin-coord .p6-alt-grid h3 {font:700 50px/1.2 var(--kin-serif);color:#fff4df;margin-top:10px}
+.reveal .kin-coord .p6-alt-grid p {font:600 42px/1.3 var(--kin-serif);color:#bce9d6;margin-top:13px;white-space:nowrap}
+.kin-coord .p6-tuple {font:400 45px/1.14 var(--kin-math);color:#f9f1df;margin-top:3px}
+.kin-coord .st-foot {top:765px;bottom:auto;border-top:2px solid #56766a}
+.reveal .kin-coord .st-foot p {font:600 48px/1.25 var(--kin-serif);color:#fff4df;text-align:center}
+/* Shared position-study figures after P06. */
 .kin-study .st-plate {position:absolute;left:80px;right:80px;top:246px;bottom:140px;display:grid;grid-template-columns:490px 1fr;gap:62px;align-items:center}
 .kin-study .st-plate-copy {align-self:center;min-width:0}
 .kin-study .st-plate art,.kin-study .st-plate svg {max-width:none;max-height:none}
