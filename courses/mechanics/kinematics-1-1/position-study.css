@@ -185,6 +185,30 @@
 .kin-study:is([data-step="1"],[data-step="4"]) .st-circle-proj {display:inline}
 .kin-study[data-step="3"] .st-circle-arc,.kin-study[data-step="4"] .st-circle-shift {display:inline}
 .kin-study .st-circle-plate .st-math {font-size:44px}
+/* P10: a single circle carries the description through all five beats. */
+.reveal .kin-circle .st-title {top:96px;font-size:74px}
+.kin-circle .st-circle-plate {grid-template-columns:638px 1fr;gap:26px;top:222px;bottom:202px}
+.kin-circle .st-circle-plate .st-heading {font-size:52px;color:#ffc994;margin-bottom:20px}
+.kin-circle .st-circle-plate .st-copy {font-size:46px;font-weight:600;color:#fff3e1;line-height:1.44}
+.kin-circle .st-circle-plate .st-math {font-size:52px;color:#bfead7;line-height:1.53;margin-top:22px}
+.kin-circle .st-circle-plate [data-beat="4"] .st-math {font-size:47px}
+.kin-circle .p10-axis {fill:none;stroke:#b6c9c1;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.kin-circle .p10-guide {fill:none;stroke:#abe5cc;stroke-width:4;stroke-dasharray:9 7}
+.kin-circle .p10-var {font:italic 49px/1 var(--kin-math);fill:#fff3e1;paint-order:stroke fill;stroke:#142628;stroke-width:7;stroke-linejoin:round}
+.kin-circle .p10-radius {fill:none;stroke:#afe3cb;stroke-width:6;stroke-linecap:round}
+.kin-circle .p10-start,.kin-circle .p10-angle {display:none}
+.kin-circle:is([data-step="0"],[data-step="3"]) .p10-start,.kin-circle:is([data-step="0"],[data-step="1"],[data-step="3"]) .p10-angle {display:inline}
+.kin-circle:is([data-step="3"],[data-step="4"]) .p10-radius {stroke:#8eb2a5;stroke-width:4}
+.kin-circle #st-circle-point {fill:#ffd19b}
+.kin-circle .st-circle-control {top:680px;left:819px;right:124px;color:#fff3e1;font:700 42px/1 var(--kin-serif);gap:20px}
+.kin-circle .st-circle-control output {font-size:46px;color:#ffc994;text-align:right}
+.kin-circle .st-circle-control input {margin:0;appearance:none;background:transparent}
+.kin-circle .st-circle-control input::-webkit-slider-runnable-track {height:8px;background:#abbfb3;border-radius:10px}
+.kin-circle .st-circle-control input::-webkit-slider-thumb {appearance:none;width:28px;height:28px;margin-top:-10px;border:3px solid #142628;border-radius:50%;background:#ffce95;box-shadow:0 0 0 2px #ffce95}
+.kin-circle .st-circle-control input::-moz-range-track {height:8px;background:#abbfb3;border-radius:10px}
+.kin-circle .st-circle-control input::-moz-range-thumb {width:24px;height:24px;border:3px solid #142628;border-radius:50%;background:#ffce95}
+.kin-circle .st-foot {top:765px;bottom:auto;border-top:2px solid #58766d}
+.reveal .kin-circle .st-foot .st-copy {font:600 46px/1.26 var(--kin-serif);color:#fff2df;text-align:center}
 .reveal .slides>section.kin-study.study-snow {--st-paper:#eaf0ef;--st-ink:#203338;--st-muted:#4c646b;--st-proof:#1b6269;--st-accent:#95593f;--st-line:#9aadb0}
 .kin-study .st-vole-plate {grid-template-columns:660px 1fr;gap:34px;top:222px;bottom:168px}
 .kin-study .st-vole-control {position:absolute;top:671px;left:798px;right:110px}
