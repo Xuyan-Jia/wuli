@@ -430,7 +430,6 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
         <g id="st-rail-post">
           <path d="M0 79V127" stroke="#f4f2df" stroke-width="5"/>
           <rect x="-62" y="24" width="124" height="58" rx="5" fill="#f4f2df"/>
-          <text x="0" y="68" text-anchor="middle" style="fill:#183539;font:700 42px/1 var(--kin-sans)">站牌</text>
         </g>
         <g id="st-rail-landscape">
           <rect width="704" height="280" fill="url(#st-rail-sky)"/>
@@ -443,6 +442,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
           <use href="#st-rail-land"/>
           <g id="st-rail-station-train"><use href="#st-rail-stock"/></g>
           <use href="#st-rail-post" x="285"/>
+          <text id="st-rail-station-post-label" x="285" y="68" text-anchor="middle" class="st-rail-post-label">站牌</text>
         </g>
         <g class="st-rail-axis">
           <path class="st-rail-axis-line" d="M23 317H658l-16-9m16 9-16 9"/>
@@ -460,7 +460,10 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
           <use href="#st-rail-landscape"/>
           <g id="st-rail-car-world"><use href="#st-rail-land"/></g>
           <use href="#st-rail-stock"/>
-          <g id="st-rail-car-sign"><use href="#st-rail-post" x="285"/></g>
+          <g id="st-rail-car-sign">
+            <use href="#st-rail-post" x="285"/>
+            <text id="st-rail-car-post-label" x="285" y="68" text-anchor="middle" class="st-rail-post-label">站牌</text>
+          </g>
         </g>
         <g class="st-rail-axis">
           <path class="st-rail-axis-line" d="M23 317H658l-16-9m16 9-16 9"/>
@@ -476,12 +479,13 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
     </svg>
   </figure>
   <div class="st-control st-rail-control" id="st-rail-control" data-no-advance>
+    <button type="button" id="st-rail-play">播放</button>
     <label for="st-rail-time">同一时刻</label>
     <input id="st-rail-time" type="range" min="0" max="3" step=".1" value="0">
     <output id="st-rail-time-value" for="st-rail-time">0.0 s</output>
   </div>
   <div class="st-foot" id="st-rail-caption">
-    <div class="st-beat" data-beat="0"><p class="st-copy">拖一拖时间：<span class="st-rail-em">站牌</span>和<span class="st-rail-em">亮窗</span>，谁在动？</p></div>
+    <div class="st-beat" data-beat="0"><p class="st-copy">播放或拖动：<span class="st-rail-em">站牌</span>和<span class="st-rail-em">亮窗</span>，谁在动？</p></div>
     <div class="st-beat" data-beat="1"><p class="st-copy">选作参照的一个物体，或一组彼此静止的物体，叫作<span class="st-rail-em">参考系</span>。</p></div>
     <div class="st-beat" data-beat="2"><p class="st-copy">要给位置标上数值，就把<span class="st-rail-em">坐标轴</span>固定在参考系上。</p></div>
   </div>

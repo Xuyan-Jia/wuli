@@ -15,16 +15,46 @@ export function bindPositionLesson(deck) {
   const rail=document.getElementById('mk-1-1-05');
   if(!rail)return;
   const slider=rail.querySelector('#st-rail-time'),output=rail.querySelector('#st-rail-time-value');
-  const station=rail.querySelector('#st-rail-station-train');
+  const play=rail.querySelector('#st-rail-play'),station=rail.querySelector('#st-rail-station-train');
   const carLayers=rail.querySelectorAll('#st-rail-car-world, #st-rail-car-sign');
-  function render(){
-    const t=Number(slider.value),d=52*t;
-    station.setAttribute('transform',`translate(${d} 0)`);
-    carLayers.forEach(layer=>layer.setAttribute('transform',`translate(${-d} 0)`));
-    output.value=`${t.toFixed(1)} s`;
+  const end=Number(slider.max);
+  let time=Number(slider.value),started=0,from=0,frame=null;
+  function render(t){
+    time=t;
+    slider.value=String(t);
+    const d=52*t;
+    station.setAttribute('transform','translate('+d+' 0)');
+    carLayers.forEach(layer=>layer.setAttribute('transform','translate('+(-d)+' 0)'));
+    output.value=t.toFixed(1)+' s';
+    slider.setAttribute('aria-valuetext',output.value);
   }
-  slider.addEventListener('input',render);
-  render();
+  function syncButton(){
+    play.textContent=frame!==null?'暂停':time>=end?'重播':'播放';
+  }
+  function pause(){
+    if(frame!==null) cancelAnimationFrame(frame);
+    frame=null;syncButton();
+  }
+  function tick(now){
+    render(Math.min(end,from+(now-started)/1000));
+    if(time>=end)pause();
+    else frame=requestAnimationFrame(tick);
+  }
+  play.addEventListener('click',()=>{
+    if(frame!==null){pause();return;}
+    from=time>=end?0:time;
+    render(from);
+    started=performance.now();
+    frame=requestAnimationFrame(tick);
+    syncButton();
+  });
+  slider.addEventListener('input',()=>{const t=Number(slider.value);pause();render(t);syncButton();});
+  deck.on('slidechanged',pause);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+  new MutationObserver(()=>{
+    if(document.body.classList.contains('we-active'))pause();
+  }).observe(document.body,{attributes:true,attributeFilter:['class']});
+  render(time);syncButton();
 }
 
 // Reuse measured arc length, not the Bézier's parameter, to locate P.

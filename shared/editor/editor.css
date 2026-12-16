@@ -68,3 +68,10 @@ body.we-active .presentation-toolbar {display:none !important;}
   body.we-active{--we-w:100vw;--we-h:47vh;--we-stage-w:100vw;--we-stage-h:53vh;}
   .we-panel{top:auto;bottom:0;border-left:0;border-top:1px solid #c6cbc0;}
 }
+.we-select-tools {display:flex;flex:0 0 auto;gap:4px;}
+.we-panel button[aria-pressed=true] {background:#dcece8;border-color:#34736b;}
+.we-panel .we-font[hidden],.we-marquee[hidden] {display:none!important;}
+.we-actions {flex-wrap:wrap;justify-content:flex-start;}
+.we-marquee {position:fixed;z-index:2700;box-sizing:border-box;pointer-events:none;
+  border:1.5px solid #2288f3;background:#2288f31f;}
+body.we-active.we-armed .reveal {cursor:crosshair;}

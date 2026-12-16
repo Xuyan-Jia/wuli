@@ -1,6 +1,7 @@
 import './editor.css';
 import { elementKey, isSVGPart } from './overrides.js';
 import { endpoint, fonts, isLayout, layoutFiles, round } from './schema.js';
+import { bounds, contained, fontLabel, hitBounds, outermost } from './selection.js';
 
 const blocked = 'section,aside.notes,script,style,defs,clipPath,mask,linearGradient,radialGradient,pattern,marker,title,desc,.p4-cues,.katex-mathml';
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
@@ -79,7 +80,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     <header class="we-head"><div><span>悟理 · 课件编辑</span><h2>排版工作台</h2></div><button type="button" data-we="exit">返回放映</button></header>
     <div class="we-nav"><button type="button" data-we="prev">‹ 上一步</button><output data-we="page"></output><button type="button" data-we="next">下一步 ›</button></div>
     <label class="we-layers">当前画面的元素<select data-we="items"><option value="">点击画面选择元素</option></select></label>
-    <div class="we-selection"><p class="we-hint" data-we="selection">点击选中，拖动移动；拖动蓝框右下角缩放。也可从列表选择组合。</p><button type="button" data-we="parent" disabled>选上一级</button></div>
+    <div class="we-selection"><p class="we-hint" data-we="selection">点击选中，拖动移动；拖动蓝框右下角缩放。也可从列表选择组合。</p><div class="we-select-tools"><button type="button" data-we="marquee" aria-pressed="false">框选</button><button type="button" data-we="parent" disabled>选上一级</button></div></div>
     <fieldset data-we="fields" disabled>
       <legend>位置与大小</legend>
       <div class="we-grid">
@@ -90,7 +91,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
       </div>
       <label class="we-check"><input type="checkbox" data-we="ratio" checked> 缩放时锁定比例</label>
       <hr>
-      <div class="we-font"><label>字体<select data-we="font"><option value="">沿用课件字体</option></select></label>
+      <div class="we-font"><label>字体<select data-we="font"><option value=""></option></select></label>
       <div class="we-grid">
         <label>字号（px）<input type="number" step="any" min="6" max="300" data-we="size" placeholder="原字号"></label>
         <label>文字颜色<input type="color" data-we="color"></label>
@@ -99,35 +100,44 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
       <button type="button" class="we-reset" data-we="reset">重置所选元素</button>
     </fieldset>
     <footer class="we-foot">
-      <div class="we-actions"><button type="button" data-we="undo">撤销</button><button type="button" data-we="redo">重做</button><button type="button" class="we-save" data-we="save">保存到项目</button></div>
+      <div class="we-actions"><button type="button" data-we="undo">撤销</button><button type="button" data-we="redo">重做</button><button type="button" data-we="undo-all" title="撤回本课件所有未保存改动；保留上次保存的排版">一次撤销全部</button><button type="button" class="we-save" data-we="save">保存到项目</button></div>
       <output class="we-status" data-we="status" role="status" aria-live="polite"></output>
     </footer>`;
   const box=document.createElement('div');
   box.className='we-outline';box.hidden=true;
   box.innerHTML='<button type="button" title="拖动缩放所选元素" aria-label="拖动缩放所选元素" class="we-resize"></button>';
-  document.body.append(panel,box);
+  const band=document.createElement('div');
+  band.className='we-marquee';band.hidden=true;band.setAttribute('aria-hidden','true');
+  document.body.append(panel,box,band);
 
   const ui=key=>panel.querySelector(`[data-we="${key}"]`);
   for(const [key,[label]] of Object.entries(fonts)) ui('font').append(new Option(label,key));
   let layout=structuredClone(saved.layout),revision=saved.revision;
-  let savedJSON=JSON.stringify(layout),active=false,saving=false,focus=null,drag=null,frame=0;
+  let savedJSON=JSON.stringify(layout),active=false,saving=false,selected=[],armed=false,drag=null,frame=0;
   const undo=[],redo=[];
   const dirty=()=>JSON.stringify(layout)!==savedJSON;
   const current=()=>deck.getCurrentSlide();
-  const values=()=>focus?(own(own(layout.slides,focus.slide.id)||{},focus.key)||{}):{};
+  const values=item=>own(own(layout.slides,item.slide.id)||{},item.key)||{};
+  const single=()=>selected.length===1?selected[0]:null;
+  const measured=()=>bounds(selected.map(item=>item.el));
+  const items=slide=>slide?[...slide.querySelectorAll('*')].filter(el=>selectable(el,slide)):[];
+  const canvasScale=()=>deck.getScale()||1;
+  function setArmed(value){
+    armed=value;ui('marquee').setAttribute('aria-pressed',String(armed));
+    document.body.classList.toggle('we-armed',armed);
+  }
   const snapshot=()=>structuredClone(layout);
   function history(before){
     if(JSON.stringify(before)===JSON.stringify(layout)) return;
     undo.push(before);if(undo.length>60)undo.shift();
     redo.length=0;updateActions();
   }
-  function change(patch){
-    if(!focus)return;
-    const result={...values(),...patch};
+  function change(item,patch){
+    const result={...values(item),...patch};
     for(const [key,value] of Object.entries(result)){
       if(value===null||value===''||value===blankValues[key])delete result[key];
     }
-    const id=focus.slide.id,key=focus.key;
+    const id=item.slide.id,key=item.key;
     const items=own(layout.slides,id)||{};
     if(Object.keys(result).length){items[key]=result;layout.slides[id]=items;}
     else {
@@ -138,46 +148,59 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
   }
   function doChange(patch) {
     const before=snapshot();
-    change(patch);history(before);syncFields();paint();
+    for(const item of selected)change(item,patch);
+    history(before);syncFields();paint();
   }
   function updateActions(){
     ui('undo').disabled=!undo.length||saving;ui('redo').disabled=!redo.length||saving;
     ui('save').disabled=!dirty()||saving;
+    ui('undo-all').disabled=!dirty()||saving;
     if(!saving) ui('status').textContent=dirty()?'有未保存的改动':'已与项目文件同步';
   }
-  function sizeOnCanvas(el){
-    const r=el.getBoundingClientRect(),scale=deck.getScale()||1;
-    return {width:r.width/scale,height:r.height/scale};
-  }
   function syncFields() {
-    ui('fields').disabled=!focus;
-    ui('parent').disabled=!focus||!selectable(focus.el.parentElement,focus.slide);
-    if(!focus){
-      ui('selection').textContent='点击选中，拖动移动；拖动蓝框右下角缩放。也可从列表选择组合。';
+    const item=single(),rect=measured(),multi=selected.length>1;
+    ui('fields').disabled=!rect;
+    ui('parent').disabled=!item||!selectable(item.el.parentElement,item.slide);
+    ui('items').value=item?.key||'';
+    panel.querySelector('.we-font').hidden=multi;
+    if(!rect){
+      ui('selection').textContent='从空白处拖框可多选；按 Shift 点击可增减。选中后可一起移动或缩放。';
       return;
     }
-    ui('selection').textContent=nameOf(focus.el);
-    const v=values(),size=sizeOnCanvas(focus.el),cs=getComputedStyle(focus.el);
-    ui('items').value=focus.key;
+    ui('selection').textContent=multi?'已选中 '+selected.length+' 个元素 · 可一起移动或缩放':nameOf(item.el);
+    const v=item?values(item):{};
+    const scale=canvasScale(),width=rect.width/scale,height=rect.height/scale;
     ui('x').value=v.x||0;ui('y').value=v.y||0;
-    ui('width').value=round(size.width);ui('height').value=round(size.height);
-    ui('width').disabled=size.width<.5;ui('height').disabled=size.height<.5;
+    ui('width').value=round(width);ui('height').value=round(height);
+    ui('width').disabled=width<.5;ui('height').disabled=height<.5;
+    ui('x').title=ui('y').title=multi?'输入本次移动的偏移量；多选框内的元素一起移动':'';
+    if(multi)return;
+    const cs=getComputedStyle(item.el);
+    const original=applier.originalFontFamily(item.el);
+    const option=ui('font').options[0];
+    option.textContent=fontLabel(original,cs.fontWeight,/\p{Script=Han}/u.test(item.el.textContent));
+    option.title=original;
     ui('font').value=v.font||'';
     ui('size').value=v.size??(Number.parseFloat(cs.fontSize)||'');
-    ui('color').value=v.color||originalHex(isSVGPart(focus.el)?cs.fill:cs.color);
+    ui('color').value=v.color||originalHex(isSVGPart(item.el)?cs.fill:cs.color);
   }
-  function choose(el){
+  function choose(elements) {
     const slide=current();
-    focus=el&&selectable(el,slide)?{el,slide,key:elementKey(el,slide)}:null;
-    if(!focus) ui('items').value='';
+    selected=outermost(elements.filter(el=>el&&selectable(el,slide)))
+      .map(el=>({el,slide,key:elementKey(el,slide)})).filter(item=>item.key);
     syncFields();paint();
+  }
+  function toggleElement(el){
+    const previous=selected.map(item=>item.el);
+    if(previous.includes(el))return choose(previous.filter(node=>node!==el));
+    choose([...previous.filter(node=>!node.contains(el)),el]);
   }
   function syncLayers(){
     if(!active)return;
     const slide=current();
-    if(focus&&(focus.slide!==slide||!selectable(focus.el,slide))) focus=null;
+    selected=selected.filter(item=>item.slide===slide&&selectable(item.el,slide));
     const keys=new Map();
-    const list=slide?[...slide.querySelectorAll('*')].filter(el=>selectable(el,slide)):[];
+    const list=items(slide);
     const options=[new Option('点击画面选择元素','')];
     for(const el of list){
       const key=elementKey(el,slide);
@@ -187,7 +210,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
       options.push(new Option('　'.repeat(depth)+nameOf(el),key));
     }
     ui('items').replaceChildren(...options);
-    ui('items').onchange=()=>choose(keys.get(ui('items').value));
+    ui('items').onchange=()=>choose([keys.get(ui('items').value)]);
     const slides=deck.getSlides(),index=slides.indexOf(slide),steps=deck.availableFragments();
     // Reveal reports -1 for the beginning of a slide, then zero-based fragments.
     const fragment=deck.getIndices().f??-1;
@@ -196,11 +219,12 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     syncFields();paint();
   }
   function paint(){
-    if(!active||!focus){box.hidden=true;return;}
-    const r=focus.el.getBoundingClientRect();
-    if(!r.width&&!r.height){box.hidden=true;return;}
-    box.hidden=false;
-    Object.assign(box.style,{left:r.left+'px',top:r.top+'px',width:Math.max(2,r.width)+'px',height:Math.max(2,r.height)+'px'});
+    const r=active&&measured();
+    box.hidden=!r||(!r.width&&!r.height);
+    if(!box.hidden)drawRect(box,r);
+  }
+  function drawRect(el,r){
+    Object.assign(el.style,{left:r.left+'px',top:r.top+'px',width:Math.max(2,r.width)+'px',height:Math.max(2,r.height)+'px'});
   }
   function loop(){if(active){paint();frame=requestAnimationFrame(loop);}}
   function open(value){
@@ -210,49 +234,88 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     toggle.textContent=active?'返回放映':'编辑模式';
     document.body.classList.toggle('we-active',active);
     deck.configure({keyboard:!active});
-    if(!active){cancelAnimationFrame(frame);focus=null;drag=null;paint();}
+    if(!active){
+      cancelAnimationFrame(frame);selected=[];drag=null;band.hidden=true;setArmed(false);paint();
+    }
     requestAnimationFrame(()=>{deck.layout();if(active){syncLayers();ui('items').focus();}});
     if(active){updateActions();loop();}
     else toggle.focus();
   }
-  function startDrag(event,kind) {
-    if(!focus||event.button!==0||saving)return;
-    const r=focus.el.getBoundingClientRect(),v=values();
-    drag={pointer:event.pointerId,kind,screenX:event.clientX,screenY:event.clientY,
-      width:Math.max(1,r.width),height:Math.max(1,r.height),before:snapshot(),
-      xy:vectorToParent(focus.el,focus.slide,deck.getScale()||1),
-      x:v.x||0,y:v.y||0,sx:v.sx??1,sy:v.sy??1,started:false
-    };
+  function poses(){
+    return selected.map(item=>{
+      const v=values(item),r=item.el.getBoundingClientRect();
+      return {item,r,xy:vectorToParent(item.el,item.slide,canvasScale()),
+        x:v.x||0,y:v.y||0,sx:v.sx??1,sy:v.sy??1};
+    });
   }
-  function resize(sx,sy,rx,ry,axis,lock) {
+  function startDrag(event,kind,hit=null) {
+    if(event.button!==0||saving||drag)return;
+    const area=measured();
+    if(kind!=='marquee'&&!area)return;
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    drag={pointer:event.pointerId,kind,screenX:event.clientX,screenY:event.clientY,area,
+      poses:poses(),before:snapshot(),started:false,hit,
+      previous:selected.map(item=>item.el),add:event.shiftKey};
+  }
+  function move(pos, dx,dy){
+    const delta=pos.xy(dx,dy);
+    return {x:round(clamp(pos.x+delta.x,-4000,4000)),y:round(clamp(pos.y+delta.y,-4000,4000))};
+  }
+  function adjustGroup(positions,area,rx,ry,axis,lock){
+    const limit=(r,axes)=>{
+      const scales=positions.flatMap(pos=>axes.map(a=>pos[a]));
+      return clamp(r,Math.max(...scales.map(n=>.08/n)),Math.min(...scales.map(n=>12/n)));
+    };
     if(lock){
-      const ratio=axis==='x'?rx:axis==='y'?ry:(Math.abs(rx-1)>Math.abs(ry-1)?rx:ry);
-      const fit=clamp(ratio,Math.max(.08/sx,.08/sy),Math.min(12/sx,12/sy));
-      return {sx:round(sx*fit),sy:round(sy*fit)};
+      rx=ry=limit(axis==='x'?rx:axis==='y'?ry:Math.abs(rx-1)>Math.abs(ry-1)?rx:ry,['sx','sy']);
+    }else{
+      rx=limit(rx,['sx']);ry=limit(ry,['sy']);
     }
-    return {sx:round(clamp(sx*rx,.08,12)),sy:round(clamp(sy*ry,.08,12))};
+    for(const p of positions){
+      const patch=positions.length>1?move(p,(p.r.left-area.left)*(rx-1),(p.r.top-area.top)*(ry-1)):{};
+      change(p.item,{...patch,sx:round(clamp(p.sx*rx,.08,12)),sy:round(clamp(p.sy*ry,.08,12))});
+    }
+  }
+  function bandRect(x,y){
+    const left=Math.min(drag.screenX,x),top=Math.min(drag.screenY,y);
+    return {left,top,right:Math.max(drag.screenX,x),bottom:Math.max(drag.screenY,y),
+      width:Math.abs(drag.screenX-x),height:Math.abs(drag.screenY-y)};
   }
   function track(event){
-    if(!drag||event.pointerId!==drag.pointer||!focus)return;
+    if(!drag||event.pointerId!==drag.pointer)return;
     const dx=event.clientX-drag.screenX,dy=event.clientY-drag.screenY;
-    if(!drag.started&&Math.hypot(dx,dy)<3)return;
+    if(!drag.started&&Math.hypot(dx,dy)<4)return;
     drag.started=true;event.preventDefault();
-    if(drag.kind==='move'){
-      const delta=drag.xy(dx,dy);
-      change({x:round(clamp(drag.x+delta.x,-4000,4000)),y:round(clamp(drag.y+delta.y,-4000,4000))});
-    }else change(resize(drag.sx,drag.sy,1+dx/drag.width,1+dy/drag.height,null,ui('ratio').checked!==event.shiftKey));
+    if(drag.kind==='marquee'){
+      band.hidden=false;drawRect(band,bandRect(event.clientX,event.clientY));return;
+    }
+    if(drag.kind==='move')for(const pos of drag.poses)change(pos.item,move(pos,dx,dy));
+    else adjustGroup(drag.poses,drag.area,1+dx/Math.max(2,drag.area.width),
+      1+dy/Math.max(2,drag.area.height),null,ui('ratio').checked!==event.shiftKey);
     syncFields();paint();
   }
   function finish(event){
     if(!drag||event.pointerId!==drag.pointer)return;
-    const before=drag.before;
-    if(event.type==='pointercancel'){layout=before;applier.apply(layout);syncFields();paint();}
-    else history(before);
+    const completed=drag;
+    if(completed.kind==='marquee'){
+      band.hidden=true;
+      if(event.type!=='pointercancel'){
+        if(completed.started){
+          const rect=bandRect(event.clientX,event.clientY);
+          const inside=items(current()).filter(el=>contained(hitBounds(el),rect));
+          choose(completed.add?[...completed.previous,...inside]:inside);
+        }else if(completed.add&&completed.hit)toggleElement(completed.hit);
+        else if(!completed.add)choose(completed.hit?[completed.hit]:[]);
+      }
+      setArmed(false);
+    }else if(event.type==='pointercancel'){
+      layout=completed.before;applier.apply(layout);syncFields();paint();
+    }else history(completed.before);
     drag=null;
   }
 
   async function save(){
-    if(saving||!dirty())return;
+    if(saving||drag||!dirty())return;
     const data=snapshot(),serialized=JSON.stringify(data);
     if(!isLayout(data)){ui('status').textContent='这次改动超出可保存范围。请撤销最后一次操作。';return;}
     saving=true;updateActions();ui('status').textContent='正在写入项目文件…';
@@ -269,7 +332,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     ui('status').textContent=dirty()?'已保存先前版本；仍有新的未保存改动。':`已保存：${layoutFiles[course]}`;
   }
   function restore(src,dst){
-    if(!src.length||saving)return;
+    if(!src.length||saving||drag)return;
     dst.push(snapshot());
     layout=src.pop();applier.apply(layout);syncFields();updateActions();paint();
   }
@@ -280,7 +343,16 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
   ui('next').onclick=()=>{if(!drag)deck.next();};
   ui('undo').onclick=()=>restore(undo,redo);ui('redo').onclick=()=>restore(redo,undo);
   ui('save').onclick=save;
-  ui('parent').onclick=()=>choose(focus?.el.parentElement);
+  ui('marquee').onclick=()=>{if(!drag)setArmed(!armed);};
+  ui('undo-all').onclick=()=>{
+    if(!dirty()||saving||drag)return;
+    const before=snapshot();
+    layout=JSON.parse(savedJSON);applier.apply(layout);
+    undo.length=0;redo.splice(0,redo.length,before);
+    syncFields();updateActions();paint();
+    ui('status').textContent='已撤回所有未保存改动；仍可用「重做」找回。';
+  };
+  ui('parent').onclick=()=>choose([single()?.el.parentElement]);
   ui('reset').onclick=()=>doChange({x:null,y:null,sx:null,sy:null,font:null,size:null,color:null});
   ui('clear-type').onclick=()=>doChange({font:null,size:null,color:null});
   ui('font').onchange=e=>doChange({font:e.target.value});
@@ -289,16 +361,21 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     const input=ui(key);
     input.addEventListener('keydown',event=>{if(event.key==='Enter')input.blur();});
     input.addEventListener('change',()=>{
-      if(!focus)return;
+      if(!selected.length)return;
       if(key==='size'&&input.value==='')return doChange({size:null});
       const n=input.valueAsNumber;
       if(!Number.isFinite(n)||!input.checkValidity()){syncFields();return;}
+      const before=snapshot(),area=measured();
       if(key==='width'||key==='height'){
-        const axis=key==='width'?'x':'y',cp=values(),measured=sizeOnCanvas(focus.el)[key];
-        if(measured<.5)return syncFields();
-        const ratio=n/measured;
-        doChange(resize(cp.sx??1,cp.sy??1,axis==='x'?ratio:1,axis==='y'?ratio:1,axis,ui('ratio').checked));
-      }else doChange({[key]:round(n)});
+        const axis=key==='width'?'x':'y',length=area[key]/canvasScale();
+        if(length<.5)return syncFields();
+        const ratio=n/length;
+        adjustGroup(poses(),area,axis==='x'?ratio:1,axis==='y'?ratio:1,axis,ui('ratio').checked);
+      }else if(selected.length>1&&(key==='x'||key==='y')){
+        const px=n*canvasScale();
+        for(const pos of poses())change(pos.item,move(pos,key==='x'?px:0,key==='y'?px:0));
+      }else return doChange({[key]:round(n)});
+      history(before);syncFields();paint();
     });
   }
   const swallow=event=>{if(active){event.preventDefault();event.stopImmediatePropagation();}};
@@ -310,8 +387,17 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     const slide=current();
     let el=event.target instanceof Element?atomic(event.target):null;
     while(el&&el!==slide&&!selectable(el,slide))el=el.parentElement;
+    if(el===slide)el=null;
     if(event.altKey&&el&&selectable(el.parentElement,slide))el=el.parentElement;
-    choose(el);
+    const member=el&&selected.some(item=>item.el===el||item.el.contains(el));
+    // Empty parts of containers and SVGs start a marquee, not a drag on the whole layout.
+    const isBackground=el?.matches('svg, div, figure, article, header, g') &&
+      ![...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+    if(armed||!el||(isBackground&&!member&&!event.altKey)){
+      startDrag(event,'marquee',armed?null:el);return;
+    }
+    if(event.shiftKey){toggleElement(el);return;}
+    if(!member)choose([el]);
     startDrag(event,'move');
   },true);
   box.querySelector('button').addEventListener('pointerdown',event=>{
@@ -329,19 +415,18 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
       void save();return;
     }
     if(event.target instanceof Element&&event.target.closest(controls))return;
-    if(event.key==='Escape'){event.preventDefault();choose(null);return;}
+    if(event.key==='Escape'){event.preventDefault();choose([]);setArmed(false);return;}
     if(mod&&['z','y'].includes(event.key.toLowerCase())){
       event.preventDefault();
       if(event.shiftKey||event.key.toLowerCase()==='y')restore(redo,undo);
       else restore(undo,redo);
     }
-    if(focus&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)){
+    if(selected.length&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)){
       event.preventDefault();
-      const dir=event.key.slice(5),n=event.shiftKey?10:1,v=values();
-      doChange({
-        x:clamp((v.x||0)+n*(dir==='Right'?1:dir==='Left'?-1:0),-4000,4000),
-        y:clamp((v.y||0)+n*(dir==='Down'?1:dir==='Up'?-1:0),-4000,4000)
-      });
+      const dir=event.key.slice(5),n=(event.shiftKey?10:1)*canvasScale(),before=snapshot();
+      for(const pos of poses())change(pos.item,move(pos,n*(dir==='Right'?1:dir==='Left'?-1:0),
+        n*(dir==='Down'?1:dir==='Up'?-1:0)));
+      history(before);syncFields();paint();
     }
   },true);
   window.addEventListener('beforeunload',event=>{

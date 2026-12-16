@@ -109,5 +109,14 @@ export function layoutApplier(slides) {
     }
     for(const el of states.keys()) if(!seen.has(el)) write(el,{});
   }
-  return {apply,set};
+  function originalFontFamily(el) {
+    const prop='font-family',original=states.get(el)?.get(prop);
+    if(!original) return getComputedStyle(el).fontFamily;
+    const current=el.style.getPropertyValue(prop),priority=el.style.getPropertyPriority(prop);
+    if(original.value)el.style.setProperty(prop,original.value,original.priority);
+    else el.style.removeProperty(prop);
+    try{return getComputedStyle(el).fontFamily;}
+    finally{el.style.setProperty(prop,current,priority);}
+  }
+  return {apply,set,originalFontFamily};
 }
