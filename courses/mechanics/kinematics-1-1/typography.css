@@ -47,4 +47,4 @@
 .reveal .kin .katex {font-size:1em;letter-spacing:normal}
 
 /* P01: classroom-tested text baseline; keep approved cover image, title and typeface. Scope changes to cover only. */
-.reveal .kin-cover{--kin-type-subtitle:400 44px/1.45 var(--kin-cover-serif);--kin-type-meta:400 26px/1.4 var(--kin-sans);--kin-type-credit:400 24px/1.45 var(--kin-sans);--kin-type-footnote:400 40px/1.4 var(--kin-sans)}
+.reveal .kin-cover{--kin-type-subtitle:400 44px/1.45 var(--kin-cover-serif);--kin-type-meta:400 26px/1.4 var(--kin-sans);--kin-type-credit:400 24px/1.45 var(--kin-sans);--kin-type-footnote:400 40px/1.4 var(--kin-cover-serif)}
