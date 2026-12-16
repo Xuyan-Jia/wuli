@@ -10,6 +10,7 @@ export function bindPositionLesson(deck) {
   }
   bindNaturalPosition(document.getElementById("mk-1-1-08"));
   bindMotionLaw(document.getElementById("mk-1-1-09"));
+  bindCircle(document.getElementById("mk-1-1-10"));
   const rail=document.getElementById('mk-1-1-05');
   if(!rail)return;
   const slider=rail.querySelector('#st-rail-time'),output=rail.querySelector('#st-rail-time-value');
@@ -61,4 +62,30 @@ function bindMotionLaw(slide) {
     get('reading').value=t.toFixed(2);
   }
   range.addEventListener('input',render);render();
+}
+
+function bindCircle(slide) {
+  if(!slide)return;
+  const get=id=>slide.querySelector('#st-circle-'+id),range=get('time');
+  const set=(name,props)=>Object.entries(props).forEach(([k,v])=>get(name).setAttribute(k,v));
+  function render(){
+    const degrees=Number(range.value),angle=degrees*Math.PI/180;
+    const cx=404,cy=222,x=cx+160*Math.cos(angle),y=cy-160*Math.sin(angle);
+    const shifted=slide.dataset.step==='4',ox=shifted?210:cx,oy=shifted?364:cy;
+    const arcEnd=Math.min(degrees,359.99)*Math.PI/180,ax=cx+59*Math.cos(arcEnd),ay=cy-59*Math.sin(arcEnd);
+    set('axes',{d:`M${ox} ${oy}H703l-14-7m14 7-14 7 M${ox} ${oy}V30l-7 14m7-14 7 14`});
+    set('X',{x:714,y:oy+13});set('Y',{x:ox+12,y:46});
+    set('radius',{d:`M${cx} ${cy}L${x-12*Math.cos(angle)} ${y+12*Math.sin(angle)}`});
+    set('projection',{d:`M${x} ${oy}V${y}H${ox}`});
+    set('theta',{d:`M${cx+59} ${cy}A59 59 0 ${degrees>180?1:0} 0 ${ax} ${ay}`});
+    set('theta-label',{x:cx+83*Math.cos(angle/2),y:cy-83*Math.sin(angle/2)-5,visibility:degrees<10?'hidden':'visible'});
+    set('travel',{'stroke-dasharray':degrees+' 360',visibility:degrees===0?'hidden':'visible'});
+    set('point',{cx:x,cy:y});set('label',{x:x+13,y:y-15});
+    get('center-label').textContent=shifted?'C':'O';
+    get('reading').value=degrees+'°';
+  }
+  range.addEventListener('input',render);
+  const sync=()=>render();
+  new MutationObserver(sync).observe(slide,{attributes:true,attributeFilter:['data-step']});
+  render();
 }

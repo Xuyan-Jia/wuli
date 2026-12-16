@@ -67,3 +67,9 @@
 .kin-study .st-law-secondary {display:none}
 .kin-study:is([data-step="1"],[data-step="2"]) .st-law-secondary {display:inline}
 .kin-study .st-law-plate .st-math {font-size:44px}
+.kin-study .st-circle-plate {grid-template-columns:650px 1fr;gap:32px;top:220px;bottom:186px}
+.kin-study .st-circle-control {position:absolute;left:790px;right:105px;top:673px}
+.kin-study .st-circle-proj,.kin-study .st-circle-arc,.kin-study .st-circle-shift {display:none}
+.kin-study:is([data-step="1"],[data-step="4"]) .st-circle-proj {display:inline}
+.kin-study[data-step="3"] .st-circle-arc,.kin-study[data-step="4"] .st-circle-shift {display:inline}
+.kin-study .st-circle-plate .st-math {font-size:44px}
