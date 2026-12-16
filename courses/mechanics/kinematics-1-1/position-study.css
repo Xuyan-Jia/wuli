@@ -148,6 +148,37 @@
 .kin-study .st-law-secondary {display:none}
 .kin-study:is([data-step="1"],[data-step="2"]) .st-law-secondary {display:inline}
 .kin-study .st-law-plate .st-math {font-size:44px}
+/* P09: keep the same plot while revealing different jobs of an equation. */
+.reveal .kin-law .st-title {top:96px;font-size:72px}
+.kin-law .st-law-plate {grid-template-columns:641px 1fr;gap:28px;top:220px;bottom:206px}
+.kin-law .st-law-plate .st-heading {font-size:49px;margin-bottom:21px;color:#773f28}
+.kin-law .st-law-plate .st-copy {font-size:46px;font-weight:600;line-height:1.43;color:#182e32}
+.kin-law .st-law-plate .st-math {font-size:47px;line-height:1.35;margin-top:20px;color:#204b4b}
+.kin-law .st-law-plate .st-math div+div {margin-top:5px}
+.kin-law .st-law-plate .st-math .p9-a-formula {color:#893c26}
+.kin-law .st-law-plate .st-math .p9-b-formula {color:#13585b}
+.kin-law .p9-result {padding-left:88px}
+.kin-law .p9-method {font:600 44px/1.74 var(--kin-serif);color:#182e32;margin:0;padding-left:67px}
+.kin-law .p9-method li::marker {color:#773f28;font-family:var(--kin-math)}
+.kin-law .p9-axis,.kin-law .p9-grid,.kin-law .p9-guide {fill:none}
+.kin-law .p9-axis {stroke:#365d5a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.kin-law .p9-grid {stroke:#a7b8ab;stroke-width:2}
+.kin-law .p9-guide {stroke:#758f84;stroke-width:3;stroke-dasharray:7 7}
+.kin-law .p9-var {font:italic 48px/1 var(--kin-math);fill:#182e32;paint-order:stroke fill;stroke:#f4f0e4;stroke-width:7;stroke-linejoin:round}
+.kin-law #st-law-a-label {fill:#893c26}
+.kin-law #st-law-b-label {fill:#13585b}
+.kin-law .st-law-control {top:679px;left:817px;right:136px;color:#182e32;font:700 42px/1 var(--kin-serif);gap:20px}
+.kin-law .st-law-control output {font-size:46px;color:#245555;text-align:right}
+.kin-law .st-law-control input {margin:0;appearance:none;background:transparent}
+.kin-law .st-law-control input::-webkit-slider-runnable-track {height:8px;background:#718b83;border-radius:12px}
+.kin-law .st-law-control input::-webkit-slider-thumb {appearance:none;width:28px;height:28px;margin-top:-10px;border:3px solid #f4f0e4;border-radius:50%;background:#1d5355;box-shadow:0 0 0 2px #1d5355}
+.kin-law .st-law-control input::-moz-range-track {height:8px;background:#718b83;border-radius:12px}
+.kin-law .st-law-control input::-moz-range-thumb {width:24px;height:24px;border:3px solid #f4f0e4;border-radius:50%;background:#1d5355}
+.kin-law .p9-domain {display:none}
+.kin-law[data-step="2"] .p9-domain {display:inline}
+.kin-law .st-foot {top:765px;bottom:auto;border-top:2px solid #b8c5b6}
+.reveal .kin-law .st-foot p {font:600 46px/1.23 var(--kin-serif);text-align:center;color:#182e32}
+.kin-law[data-step="2"] .st-law-secondary {display:none}
 .kin-study .st-circle-plate {grid-template-columns:650px 1fr;gap:32px;top:220px;bottom:186px}
 .kin-study .st-circle-control {position:absolute;left:790px;right:105px;top:673px}
 .kin-study .st-circle-proj,.kin-study .st-circle-arc,.kin-study .st-circle-shift {display:none}

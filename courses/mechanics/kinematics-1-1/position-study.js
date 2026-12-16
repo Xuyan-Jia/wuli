@@ -58,16 +58,26 @@ function bindMotionLaw(slide) {
   const get=id=>slide.querySelector('#st-law-'+id),range=get('time');
   function render(){
     const t=Number(range.value);
-    for(const [id,x] of [['a',t],['b',t*t/2.5]]){
+    const compare=slide.dataset.step==='1';
+    const xa=t,xb=t*t/2.5;
+    const close=compare&&Math.abs(xa-xb)<.14;
+    for(const [id,x] of [['a',xa],['b',xb]]){
       const px=102+250*x,py=397-120*(x-1)**2;
-      get(id).setAttribute('cx',px);get(id).setAttribute('cy',py);
-      get(id+'-label').setAttribute('x',px+(id==='a'?15:-35));
-      get(id+'-label').setAttribute('y',py+(id==='a'?-14:39));
-      get(id+'-trace').setAttribute('d',`M${px} ${py}V397`);
+      const marker=get(id),label=get(id+'-label');
+      marker.setAttribute('cx',px);marker.setAttribute('cy',py);
+      const leftSide=px>660;
+      label.setAttribute('text-anchor',leftSide?'end':'start');
+      label.setAttribute('x',px+(leftSide?-23:23));
+      label.setAttribute('y',py+(id==='b'?48:-12));
+      label.textContent=id==='b'?'B':!compare&&slide.dataset.step!=='2'?'P':'A';
+      get(id+'-trace').setAttribute('d','M'+px+' '+(py+15)+'V397');
     }
+    if(close) get('b-label').setAttribute('y',Number(get('b').getAttribute('cy'))+54);
     get('reading').value=t.toFixed(2);
   }
-  range.addEventListener('input',render);render();
+  range.addEventListener('input',render);
+  new MutationObserver(render).observe(slide,{attributes:true,attributeFilter:['data-step']});
+  render();
 }
 
 function bindCircle(slide) {

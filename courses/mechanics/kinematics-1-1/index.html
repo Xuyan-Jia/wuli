@@ -684,30 +684,56 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
   <div class="st-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷第 3 页图 1.3；参考课件 PDF 第 15 页。在一段已知的非自交轨道上，给定原点、正向并用标定过的弧长可定位；闭合轨道须区分圈数或声明取值区间。若沿 s=-4 km 到 +2 km 再回至 -1 km，末态自然坐标为 -1 km，累计路程为 6+3=9 km。图是原创路线，不是实际地形；设计借鉴 NASA Landsat 曲流叠层的“底层地形淡、主河道亮”层级（https://science.nasa.gov/earth/earth-observatory/meandering-in-the-amazon-84833/）。</aside>
 </section>
-<section id="mk-1-1-09" class="kin kin-study" data-background-color="#f4f0e4">
+<section id="mk-1-1-09" class="kin kin-study kin-law" data-background-color="#f4f0e4">
   <div class="meta st-meta"><span>悟理　/　质点运动学</span><span>09　/　运动学方程</span></div>
   <h2 class="st-title">轨迹只画形状，方程还给时间。</h2>
   <div class="st-plate st-law-plate">
     <div class="st-plate-copy" id="st-law-copy">
-      <div class="st-beat" data-beat="0"><h3 class="st-heading">给定时刻，位置唯一</h3><p class="st-copy">选定参考系和坐标后，<br>把位置写成时间的<br>单值连续函数。</p><div class="st-math">\(x=f_1(t),\;y=f_2(t),\;z=f_3(t)\)<br>\(\boldsymbol r=\boldsymbol r(t),\qquad s=f(t)\)</div></div>
-      <div class="st-beat" data-beat="1"><h3 class="st-heading">同一曲线，不同步调</h3><p class="st-copy">两点都沿 \(y=(x-1)^2\) 前进。<br>拖同一个时刻，看看两点<br>何时重合、何时分开。</p><div class="st-math">\(x_A=t,\qquad x_B=t^2/2.5\)</div></div>
-      <div class="st-beat" data-beat="2"><h3 class="st-heading">消去时间</h3><p class="st-copy">例如对 A，把 \(t=x\) 代回 \(y\)。</p><div class="st-math">\(x=t,\quad y=(t-1)^2\)<br>\(\Longrightarrow\quad y=(x-1)^2\)<br>\(0\le x\le 2.5\)</div></div>
-      <div class="st-beat" data-beat="3"><h3 class="st-heading">怎样写出运动学方程？</h3><p class="st-copy">先定参考系与坐标，<br>再定计时起点和初始条件，<br>最后用题设规律求函数。</p><div class="st-math">\(x=x_0+vt\quad\)（匀速示例）</div></div>
+      <div class="st-beat" data-beat="0">
+        <h3 class="st-heading">给定时刻，位置唯一</h3>
+        <p class="st-copy">以下三种写法，都把位置<br>表示为时间的单值连续函数。</p>
+        <div class="st-math p9-general">
+          <div>\(x=f_1(t),\ y=f_2(t),\ z=f_3(t)\)</div>
+          <div>\(\boldsymbol r=\boldsymbol r(t)\)</div>
+          <div>\(s=f(t)\)</div>
+        </div>
+      </div>
+      <div class="st-beat" data-beat="1">
+        <h3 class="st-heading">同一条轨迹，不同的走法</h3>
+        <p class="st-copy">都沿 \(y=(x-1)^2\) 前进。<br>拖动时间，看何时相遇。</p>
+        <div class="st-math">
+          <div class="p9-a-formula">\(x_A=t\)</div>
+          <div class="p9-b-formula">\(x_B=t^2/2.5\)</div>
+        </div>
+      </div>
+      <div class="st-beat" data-beat="2">
+        <h3 class="st-heading">从方程里消去时间</h3>
+        <p class="st-copy">对 \(A\)，用 \(x\) 替换 \(t\)。</p>
+        <div class="st-math">
+          <div>\(x=t,\quad y=(t-1)^2\)</div>
+          <div class="p9-result">\(\Downarrow\)</div>
+          <div>\(y=(x-1)^2,\quad 0\le x\le2.5\)</div>
+        </div>
+      </div>
+      <div class="st-beat" data-beat="3">
+        <h3 class="st-heading">拿到题，先定三件事</h3>
+        <ol class="p9-method"><li>选参考系，建立坐标系</li><li>定计时起点和初始条件</li><li>用题设条件求位置函数</li></ol>
+      </div>
     </div>
     <figure class="st-figure" id="st-law-figure">
       <svg viewBox="0 0 790 488" width="100%" height="488" role="img" aria-label="A 和 B 沿同一段抛物线移动，使用同一个时间滑块，但横坐标随时间变化的规律不同">
-        <path d="M102 133H740M102 223H740M102 313H740M227 85V396M352 85V396M477 85V396M602 85V396M727 85V396" class="st-mesh"/>
-        <path d="M102 397H762l-14-7m14 7-14 7M102 397V54l-7 14m7-14 7 14" class="st-axis"/>
-        <path d="M102 277Q414.5 577 727 127" stroke="#7f9b8c" stroke-width="4" fill="none"/>
-        <path id="st-law-a-trace" class="st-guide"/><path id="st-law-b-trace" class="st-guide st-law-secondary"/>
-        <circle id="st-law-a" r="11" class="st-point"/><text id="st-law-a-label" class="st-symbol">A</text>
-        <circle id="st-law-b" r="8" fill="#13585b" stroke="#f4f0e4" stroke-width="2" class="st-law-secondary"/><text id="st-law-b-label" class="st-symbol st-law-secondary">B</text>
-        <text x="81" y="435" class="st-symbol">O</text><text x="752" y="443" class="st-symbol">x</text><text x="120" y="70" class="st-symbol">y</text>
+        <path d="M102 157H727M102 277H727M352 85V396M602 85V396" class="p9-grid"/>
+        <path d="M102 397H762l-14-7m14 7-14 7M102 397V54l-7 14m7-14 7 14" class="p9-axis"/>
+        <path d="M102 277Q414.5 577 727 127" stroke="#487773" stroke-width="5" fill="none"/>
+        <path id="st-law-a-trace" class="p9-guide"/><path id="st-law-b-trace" class="p9-guide st-law-secondary"/>
+        <circle id="st-law-a" r="15" fill="#893c26" stroke="#f4f0e4" stroke-width="3"/><text id="st-law-a-label" class="p9-var">A</text>
+        <circle id="st-law-b" r="11" fill="#13585b" stroke="#f4f0e4" stroke-width="3" class="st-law-secondary"/><text id="st-law-b-label" class="p9-var st-law-secondary">B</text>
+        <text x="65" y="451" class="p9-var">O</text><text x="757" y="379" class="p9-var">x</text><g class="p9-domain"><path d="M727 385v24" class="p9-axis"/><text x="727" y="455" text-anchor="middle" class="p9-var">2.5</text></g><text x="126" y="67" class="p9-var">y</text>
       </svg>
     </figure>
   </div>
   <div class="st-control st-law-control" data-no-advance><label for="st-law-time">时刻</label><input id="st-law-time" type="range" min="0" max="2.5" step=".05" value="1.5"><output id="st-law-reading" for="st-law-time">1.50</output></div>
-  <div class="st-foot"><div class="st-beat" data-beat="0"><p class="st-copy">直角坐标、位矢或自然坐标，都能把每个时刻的位置记下来。</p></div><div class="st-beat" data-beat="1"><p class="st-copy">两点共用一条轨迹，不代表它们在同一时刻到达同一位置。</p></div><div class="st-beat" data-beat="2"><p class="st-copy">记得保留时间区间带来的限制；别把一段轨迹扩成整条曲线。</p></div><div class="st-beat" data-beat="3"><p class="st-copy">运动学方程给出轨迹，也给下一步求速度与加速度的依据。</p></div></div>
+  <div class="st-foot"><div class="st-beat" data-beat="0"><p class="st-copy">三种写法，回答同一个问题：这一刻，质点在哪里？</p></div><div class="st-beat" data-beat="1"><p class="st-copy">同一条曲线，不告诉我们哪一个时刻走到哪里。</p></div><div class="st-beat" data-beat="2"><p class="st-copy">消去 \(t\)，也要保留 \(t\) 给出的范围：这里只是一段曲线。</p></div><div class="st-beat" data-beat="3"><p class="st-copy">位置随时间怎样变，也是求速度和加速度的起点。</p></div></div>
   <div class="st-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷第 3 页式（1.4）–（1.6）；参考课件 PDF 第 16–17 页。图中 x,y,t 以归一化数值演示，A、B 的共同参数区间为 0 至 2.5，点 B 横坐标 t²/2.5，也恰好覆盖同一闭区间。空间曲线常需多个独立约束，例如一条空间直线可用两平面的交线表示，一般不将单个 f(x,y,z)=0 当作已完整指定曲线。参考课件的匀加速直线示例 x=x₀+v₀t+at²/2，后续速度和加速度课正式推导。</aside>
 </section>
