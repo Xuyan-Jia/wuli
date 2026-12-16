@@ -28,16 +28,32 @@
 .kin-study .st-label {font:500 30px/1 var(--kin-sans);fill:var(--st-ink)}
 .kin-study .st-symbol {font:italic 34px/1 var(--kin-math);fill:var(--st-ink)}
 .kin-study .st-guide {stroke:var(--st-line);stroke-width:2;stroke-dasharray:7 8;fill:none}
-/* P05: one event rendered from two origins, at the same instant. */
-.kin-study .st-rail-head {position:absolute;left:80px;right:80px;top:229px;display:grid;grid-template-columns:1fr 1fr;gap:72px}
-.kin-study .st-rail-head p {padding-top:15px;border-top:1px solid var(--st-line)}
-.kin-study .st-rail-head b {font:600 43px/1.2 var(--kin-serif);color:var(--st-ink)}
-.kin-study .st-rail-head span {font:400 26px/1.3 var(--kin-sans);padding-left:17px;color:var(--st-muted)}
-.kin-study .st-rail-art {position:absolute;top:324px;left:80px;width:1440px;height:305px}
-.kin-study .st-rail-control {position:absolute;top:633px;left:505px;width:590px}
-.kin-study .st-rail-axis {display:none}
-.kin-study[data-step="2"] .st-rail-axis {display:inline}
-.kin-study .st-rail-mark {fill:var(--st-accent);stroke:var(--st-paper);stroke-width:3}
+/* P05: synchronized railway views, with classroom-scale direct labels. */
+.reveal .slides>section.kin-rail {--st-paper:#f7f2e6;--st-ink:#182e32;--st-accent:#753814;background:var(--st-paper)}
+.reveal .kin-rail .st-title {top:93px;font-size:80px;letter-spacing:.015em}
+.kin-rail .st-rail-head {position:absolute;left:80px;right:80px;top:212px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.reveal .kin-rail .st-rail-head h3 {font:700 48px/1.2 var(--kin-serif);color:var(--st-ink)}
+.kin-rail .st-rail-art {position:absolute;top:284px;left:80px;width:1440px;height:374px}
+.kin-rail .st-rail-word {fill:var(--st-ink);font:700 44px/1 var(--kin-serif)}
+.kin-rail .st-rail-symbol {fill:var(--st-ink);font:italic 46px/1 var(--kin-math)}
+.kin-rail .st-rail-axis-line {fill:none;stroke:#244343;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.kin-rail .st-rail-guide {fill:none;stroke:#244343;stroke-width:4;stroke-dasharray:6 5}
+.kin-rail .st-rail-guide-inner {stroke:#f7f2e6;stroke-width:3;filter:drop-shadow(1px 0 #183539)}
+.kin-rail .st-rail-origin {fill:#753814}
+.kin-rail .st-rail-axis,.kin-rail .st-rail-answer {display:none}
+.kin-rail[data-step="1"] .st-rail-answer,.kin-rail[data-step="2"] .st-rail-axis {display:inline}
+.kin-rail .st-rail-control {position:absolute;top:680px;left:450px;width:700px;height:52px;gap:24px;color:var(--st-ink);font:600 40px/1 var(--kin-serif)}
+.kin-rail .st-rail-control :is(label,output) {white-space:nowrap}
+.kin-rail .st-rail-control output {color:var(--st-ink);font-size:42px;min-width:110px;text-align:right}
+.kin-rail .st-rail-control input {appearance:none;margin:0;background:transparent}
+.kin-rail .st-rail-control input::-webkit-slider-runnable-track {height:8px;background:#627c75;border-radius:12px}
+.kin-rail .st-rail-control input::-webkit-slider-thumb {appearance:none;width:29px;height:29px;margin-top:-10.5px;border:3px solid var(--st-paper);border-radius:50%;background:#1d5355;box-shadow:0 0 0 2px #1d5355}
+.kin-rail .st-rail-control input::-moz-range-track {height:8px;background:#627c75;border-radius:12px}
+.kin-rail .st-rail-control input::-moz-range-thumb {width:24px;height:24px;border:3px solid var(--st-paper);border-radius:50%;background:#1d5355;box-shadow:0 0 0 2px #1d5355}
+.kin-rail .st-foot {top:765px;bottom:auto;padding:20px 0 0;border-top:2px solid #bbc7b8}
+.reveal .kin-rail .st-foot .st-copy {font:600 50px/1.25 var(--kin-serif);text-align:center}
+.reveal .kin-rail #st-rail-caption [data-beat="1"] .st-copy {font-size:46px}
+.kin-rail .st-rail-em {color:var(--st-accent);font-weight:700}
 /* P06: a point acquires just as many coordinates as the model needs. */
 .kin-study .st-plate {position:absolute;left:80px;right:80px;top:246px;bottom:140px;display:grid;grid-template-columns:490px 1fr;gap:62px;align-items:center}
 .kin-study .st-plate-copy {align-self:center;min-width:0}

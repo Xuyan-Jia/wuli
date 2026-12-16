@@ -15,12 +15,13 @@ export function bindPositionLesson(deck) {
   const rail=document.getElementById('mk-1-1-05');
   if(!rail)return;
   const slider=rail.querySelector('#st-rail-time'),output=rail.querySelector('#st-rail-time-value');
-  const station=rail.querySelector('#st-rail-station-train'),car=rail.querySelector('#st-rail-car-world');
+  const station=rail.querySelector('#st-rail-station-train');
+  const carLayers=rail.querySelectorAll('#st-rail-car-world, #st-rail-car-sign');
   function render(){
-    const t=Number(slider.value),d=50*t;
+    const t=Number(slider.value),d=52*t;
     station.setAttribute('transform',`translate(${d} 0)`);
-    car.setAttribute('transform',`translate(${-d} 0)`);
-    output.value=`t = ${t.toFixed(1)} s`;
+    carLayers.forEach(layer=>layer.setAttribute('transform',`translate(${-d} 0)`));
+    output.value=`${t.toFixed(1)} s`;
   }
   slider.addEventListener('input',render);
   render();

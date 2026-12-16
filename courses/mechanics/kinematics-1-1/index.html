@@ -395,59 +395,102 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
     借鉴：MIT OCW《Motion》把平动和转动分开观察 https://ocw.mit.edu/courses/res-tll-004-stem-concept-videos-fall-2013/resources/motion/ ；Tracker 的标记点与视频帧 https://opensourcephysics.github.io/tracker-website/ ；PhET《Ladybug Revolution》在同一物体上比较不同位置的运动 https://phet.colorado.edu/en/simulations/rotation ；PhET《Maze Game》的路线任务 https://phet.colorado.edu/en/simulations/maze-game （借鉴只跟踪一个点的玩法，并与保留朝向对照）；Marey 的同版多次曝光 https://www.metmuseum.org/art/collection/search/265094 ；Balla 以局部叠影保存运动方向 https://buffaloakg.org/artworks/196416-dinamismo-di-un-cane-al-guinzaglio-dynamism-dog-leash ；Moholy-Nagy《绘画、摄影、电影》的图文节奏用于比较暗幕构图 https://exhibitions.letterformarchive.org/bauhaus/walkthroughs/typophoto-in-moholy-nagy-s-painting-photography-film 。保留起始轮廓与当前姿态以复现多次曝光的阅读逻辑；图形、数据和交互均原创，放映无需外部资源。
   </aside>
 </section>
-<section id="mk-1-1-05" class="kin kin-study" data-background-color="#f4f0e4">
+<section id="mk-1-1-05" class="kin kin-study kin-rail" data-background-color="#f7f2e6">
   <div class="meta st-meta"><span>悟理　/　质点运动学</span><span>05　/　参考系</span></div>
-  <h2 class="st-title">谁在动？先说相对谁。</h2>
+  <h2 class="st-title">这列车，在动吗？</h2>
   <div class="st-rail-head" id="st-rail-captions">
-    <p><b>站台视角</b><span>站牌固定</span></p>
-    <p><b>车厢视角</b><span>车窗固定</span></p>
+    <h3>以站台为参考</h3>
+    <h3>以车厢为参考</h3>
   </div>
   <figure class="st-figure st-rail-art" id="st-rail-figure">
-    <svg viewBox="0 0 1440 305" width="1440" height="305" role="img" aria-label="两幅同一时刻的列车图。左边站牌固定而车窗向右移动，右边车窗固定而站牌向左移动。">
+    <svg viewBox="0 0 1440 374" width="1440" height="374" role="img" aria-label="同一列车、同一时刻。左边以站台为参考，站牌不动；右边以车厢为参考，亮窗不动。">
       <defs>
-        <clipPath id="st-rail-left"><rect width="680" height="300"/></clipPath>
-        <clipPath id="st-rail-right"><rect width="680" height="300"/></clipPath>
-        <linearGradient id="st-rail-paint" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#416b69"/><stop offset="1" stop-color="#23454b"/></linearGradient>
-        <g id="st-rail-stock">
-          <path d="M0 130Q5 113 29 113H320Q355 115 382 151L408 184L406 205H0Z" fill="url(#st-rail-paint)"/>
-          <path d="M14 162H392" stroke="#b4c2ab" stroke-width="2"/>
-          <path d="M35 127H100V155H35ZM114 127H179V155H114ZM193 127H258V155H193ZM272 127H320L351 155H272Z" fill="#e5ebdb" opacity=".93"/>
-          <path d="M14 200H397M160 169H187" stroke="#72918b" stroke-width="2"/>
-          <circle cx="78" cy="204" r="15" fill="#233138"/><circle cx="330" cy="204" r="15" fill="#233138"/>
-          <circle cx="78" cy="204" r="7" fill="#929f94"/><circle cx="330" cy="204" r="7" fill="#929f94"/>
-          <circle cx="225" cy="142" r="10" fill="#dca67f" stroke="#f4f0e4" stroke-width="3"/>
-        </g>
+        <clipPath id="st-rail-field"><rect width="704" height="280"/></clipPath>
+        <linearGradient id="st-rail-sky" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#172f35"/><stop offset="1" stop-color="#49645f"/></linearGradient>
+        <linearGradient id="st-rail-metal" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#d1e3d9"/><stop offset=".58" stop-color="#8faeaa"/><stop offset="1" stop-color="#4e7475"/></linearGradient>
         <g id="st-rail-land">
-          <path d="M-800 95Q-400 74 0 95T800 95T1600 95" fill="none" stroke="#a0afa4" stroke-width="2"/>
-          <path d="M-800 134Q-550 117-150 133T600 134T1400 133" fill="none" stroke="#c5cdbd" stroke-width="2"/>
-          <path d="M-800 222H1500M-800 234H1500" stroke="#667c75" stroke-width="2"/>
-          <path d="M-680 234h1360m-1320 9h1360" stroke="#b6c2b5" stroke-dasharray="12 24" stroke-width="2"/>
-          <path d="M112 95V219" stroke="#963f2c" stroke-width="3"/>
-          <path d="M65 62H159V103H65Z" fill="#f4f0e4" stroke="#963f2c" stroke-width="2"/>
-          <text x="112" y="90" text-anchor="middle" font-size="24" font-family="var(--kin-sans)" fill="#833e2a">站牌</text>
-          <circle cx="112" cy="218" r="8" class="st-rail-mark"/>
+          <path d="M-400 167L-270 126Q-228 106-148 135L-15 178L138 109Q179 91 218 108L352 161 496 98Q531 84 590 122L771 177 916 110 1140 181V280H-400Z" fill="#789088"/>
+          <path d="M-400 197L-209 164 -74 191 189 155 360 196 560 142 809 199 1140 158V280H-400Z" fill="#5d7872"/>
+          <path d="M-400 226H1140V280H-400Z" fill="#2c494c"/>
+          <path d="M-400 231H1140M-400 254H1140" stroke="#b3c6b9" stroke-width="4"/>
+          <path d="M-400 244H1140M-398 268H1140" stroke="#90aba1" stroke-width="4" stroke-dasharray="20 29"/>
+        </g>
+        <g id="st-rail-stock">
+          <path d="M-480 121H408Q456 122 495 153L533 191Q544 203 537 220H-480Z" fill="url(#st-rail-metal)"/>
+          <path d="M-480 197H536V218H-480Z" fill="#285558"/>
+          <path d="M-480 185H524" stroke="#f8ead1" stroke-width="5"/>
+          <path d="M-470 128H433Q470 142 492 166H-470Z" fill="#1c383f"/>
+          <path d="M-430 135h62v24h-62zM-350 135h66v24h-66zM-264 135h66v24h-66zM-178 135h66v24h-66zM-92 135h66v24h-66zM-6 135h63v24h-63zM80 135h66v24H80zM166 135h66v24h-66zM252 135h69v24h-69zM423 135q36 5 55 24h-55z" fill="#85a9a6"/>
+          <rect x="346" y="130" width="56" height="35" rx="5" fill="#ffe3a5"/>
+          <path d="M374 132v31M349 149h50" stroke="#775122" stroke-width="3"/>
+          <path d="M-438 217H477" stroke="#19383d" stroke-width="8"/><g fill="#102b32"><circle cx="-34" cy="219" r="15"/><circle cx="4" cy="219" r="15"/><circle cx="139" cy="219" r="15"/><circle cx="177" cy="219" r="15"/><circle cx="382" cy="219" r="15"/><circle cx="420" cy="219" r="15"/></g>
+          <path d="M493 204h30" stroke="#ffe3a5" stroke-width="6" stroke-linecap="round"/>
+          <path d="M-468 215H491" stroke="#8eadaa" stroke-width="3"/>
+        </g>
+        <g id="st-rail-post">
+          <path d="M0 79V127" stroke="#f4f2df" stroke-width="5"/>
+          <rect x="-62" y="24" width="124" height="58" rx="5" fill="#f4f2df"/>
+          <text x="0" y="68" text-anchor="middle" style="fill:#183539;font:700 42px/1 var(--kin-sans)">站牌</text>
+        </g>
+        <g id="st-rail-landscape">
+          <rect width="704" height="280" fill="url(#st-rail-sky)"/>
+          <circle cx="617" cy="67" r="43" fill="#e4bc81"/>
         </g>
       </defs>
-      <g clip-path="url(#st-rail-left)">
-        <use href="#st-rail-land"/>
-        <g id="st-rail-station-train"><use href="#st-rail-stock" x="103"/></g>
-        <g class="st-rail-axis"><path d="M112 258H579l-14-7m14 7-14 7" class="st-axis"/><text x="103" y="294" class="st-symbol">O</text><text x="594" y="271" class="st-symbol">x</text></g>
+      <g>
+        <g clip-path="url(#st-rail-field)">
+          <use href="#st-rail-landscape"/>
+          <use href="#st-rail-land"/>
+          <g id="st-rail-station-train"><use href="#st-rail-stock"/></g>
+          <use href="#st-rail-post" x="285"/>
+        </g>
+        <g class="st-rail-axis">
+          <path class="st-rail-axis-line" d="M23 317H658l-16-9m16 9-16 9"/>
+          <path class="st-rail-guide st-rail-guide-inner" d="M285 124V280"/><path class="st-rail-guide" d="M285 280v34"/>
+          <circle class="st-rail-origin" cx="285" cy="317" r="8"/>
+          <text class="st-rail-symbol" x="285" y="365" text-anchor="middle">O</text>
+          <text class="st-rail-symbol" x="669" y="331">x</text>
+        </g>
+        <g class="st-rail-answer">
+          <text class="st-rail-word" x="352" y="349" text-anchor="middle">车窗向右，站牌不动</text>
+        </g>
       </g>
-      <g transform="translate(757 0)" clip-path="url(#st-rail-right)">
-        <g id="st-rail-car-world"><use href="#st-rail-land" x="210"/></g>
-        <use href="#st-rail-stock" x="103"/>
-        <g class="st-rail-axis"><path d="M328 258H579l-14-7m14 7-14 7" class="st-axis"/><path d="M328 159V251" class="st-guide"/><text x="320" y="294" class="st-symbol">O′</text><text x="594" y="271" class="st-symbol">x′</text></g>
+      <g transform="translate(736 0)">
+        <g clip-path="url(#st-rail-field)">
+          <use href="#st-rail-landscape"/>
+          <g id="st-rail-car-world"><use href="#st-rail-land"/></g>
+          <use href="#st-rail-stock"/>
+          <g id="st-rail-car-sign"><use href="#st-rail-post" x="285"/></g>
+        </g>
+        <g class="st-rail-axis">
+          <path class="st-rail-axis-line" d="M23 317H658l-16-9m16 9-16 9"/>
+          <path class="st-rail-guide st-rail-guide-inner" d="M374 167V280"/><path class="st-rail-guide" d="M374 280v34"/>
+          <circle class="st-rail-origin" cx="374" cy="317" r="8"/>
+          <text class="st-rail-symbol" x="374" y="365" text-anchor="middle">O′</text>
+          <text class="st-rail-symbol" x="663" y="331">x′</text>
+        </g>
+        <g class="st-rail-answer">
+          <text class="st-rail-word" x="352" y="349" text-anchor="middle">站牌向左，车窗不动</text>
+        </g>
       </g>
     </svg>
   </figure>
-  <div class="st-control st-rail-control" id="st-rail-control" data-no-advance><label for="st-rail-time">同一时刻</label><input id="st-rail-time" type="range" min="0" max="3" step=".1" value="0"><output id="st-rail-time-value" for="st-rail-time">t = 0.0 s</output></div>
+  <div class="st-control st-rail-control" id="st-rail-control" data-no-advance>
+    <label for="st-rail-time">同一时刻</label>
+    <input id="st-rail-time" type="range" min="0" max="3" step=".1" value="0">
+    <output id="st-rail-time-value" for="st-rail-time">0.0 s</output>
+  </div>
   <div class="st-foot" id="st-rail-caption">
-    <div class="st-beat" data-beat="0"><p class="st-copy">跟住同一个车窗。拖动时间：两边分别有什么在移动？</p></div>
-    <div class="st-beat" data-beat="1"><p class="st-copy">列车相对站台在动，相对车厢静止。所选的参照物叫参考系。</p></div>
-    <div class="st-beat" data-beat="2"><p class="st-copy">先选参考系，再把坐标轴固定在它上面，给位置标上数值。</p></div>
+    <div class="st-beat" data-beat="0"><p class="st-copy">拖一拖时间：<span class="st-rail-em">站牌</span>和<span class="st-rail-em">亮窗</span>，谁在动？</p></div>
+    <div class="st-beat" data-beat="1"><p class="st-copy">选作参照的一个物体，或一组彼此静止的物体，叫作<span class="st-rail-em">参考系</span>。</p></div>
+    <div class="st-beat" data-beat="2"><p class="st-copy">要给位置标上数值，就把<span class="st-rail-em">坐标轴</span>固定在参考系上。</p></div>
   </div>
   <div class="st-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
-  <aside class="notes">依据教材印刷第 2 页 §1.1.2，参考课件 PDF 第 8–10 页。可用一个物体或多个彼此无相对运动的物体作为参考系；静止、位置和运动都相对所选参考系。画面中同一时刻共享滑块；在经典力学处理下使用同一个时间参数，不讨论相对论同时性。站台系轴固定于站牌，车厢系轴固定于标出的车窗。参考 Einstein《Relativity》关于铁路路堤与车厢的对照（https://www.gutenberg.org/cache/epub/5001/pg5001-images.html）；Tracker 的原点、坐标角度与物理尺度标定启发最后一步的坐标叠层（https://opensourcephysics.github.io/tracker-website/download/tracker_help.pdf）。全部图形原创。可补问：即使以太阳作行星运动的方便参考，太阳相对银河系也在运动。</aside>
+  <aside class="notes">
+    依据：吴百诗上册印刷第 2 页 §1.1.2，参考课件 PDF 第 8–10 页。先让学生指出站牌和亮窗，再拖动滑块，接着揭示运动与静止的对照。两个画面同一比例，共用时间，站台画面列车向右平移，车厢画面近处的站台向左平移；远景月轮只为表现远近，在这段近距离运动中近似不动，不是台面上的物体。两系 x 正方向均向右，O 取站牌在轨道方向上的投影，O′ 取亮窗的投影；无空间标定，不读距离或速度数值。
+    教材允许用一个物体或一组彼此无相对运动的物体作为参考系。脱离参考系谈位置没有意义；静止和运动同样相对。参考系是选作参照的物体，坐标系是固定在上面的数学工具。可口述追问：以太阳为参照看行星，太阳也会相对银河系运动。
+    教学对照参考 OpenStax《University Physics》相对运动列车案例（https://openstax.org/books/university-physics-volume-1/pages/4-5-relative-motion-in-one-and-two-dimensions）及 Tracker 的坐标标定（https://opensourcephysics.github.io/tracker-website/download/tracker_help.pdf）。原创列车图借鉴里见宗次铁路海报将车身和风景提炼为大色块的方法（https://www.loc.gov/pictures/item/93500093/），不使用海报原图。此处保持固定正侧视图，以便比较平移。
+  </aside>
 </section>
 <section id="mk-1-1-06" class="kin kin-study study-night" data-background-color="#142628">
   <div class="meta st-meta"><span>悟理　/　质点运动学</span><span>06　/　坐标法</span></div>
