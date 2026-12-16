@@ -57,3 +57,8 @@
 .kin-study:is([data-step="1"],[data-step="2"],[data-step="3"]) .st-vec-project {display:inline}
 .kin-study[data-step="3"] .st-vec-angle {display:inline}
 .kin-study .st-vec-plate .st-math {font-size:45px}
+.kin-study .st-arc-map {position:absolute;left:80px;top:222px;width:1440px;height:375px}
+.kin-study .st-arc-control {position:absolute;top:630px;left:470px;width:660px}
+.kin-study .st-arc-chord {display:none}
+.kin-study[data-step="2"] .st-arc-chord {display:inline}
+.kin-study .st-arc-chord-label {fill:var(--st-muted);font:400 24px/1 var(--kin-sans)}
