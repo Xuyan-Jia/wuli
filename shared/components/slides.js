@@ -1,5 +1,6 @@
 import Reveal from 'reveal.js';
 import renderMathInElement from 'katex/contrib/auto-render';
+import { findCourse, getLayout, layoutApplier } from '../editor/overrides.js';
 
 // One logical slide, regardless of browser window or projector aspect ratio.
 export async function createSlides(options = {}) {
@@ -25,6 +26,12 @@ export async function createSlides(options = {}) {
         ...options
     });
     await deck.initialize();
+    const slides = deck.getSlides();
+    const course = findCourse(slides);
+    const applier = layoutApplier(slides);
+    const saved = await getLayout(course);
+    applier.apply(saved.layout);
+
 
     // Presentation controls live outside the slide, and do not compete with its content.
     const bar = document.createElement('nav');
@@ -202,5 +209,9 @@ export async function createSlides(options = {}) {
     });
     document.fonts?.ready.then(refresh);
     refresh();
+    if (import.meta.env.DEV && course) {
+        const { mountEditor } = await import('../editor/editor.js');
+        mountEditor({deck, container, bar, course, saved, applier});
+    }
     return deck;
 }

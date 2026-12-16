@@ -1,14 +1,19 @@
 import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
+import { layoutSave } from './tools/layout-save.js';
 
 export default defineConfig({
 
     base: './',
+    plugins: [layoutSave()],
 
     server: {
         host: '127.0.0.1',
         port: 5173,
-        strictPort: true
+        strictPort: true,
+        // Dev mode reads these files from disk through the save plugin. Saving
+        // layout tweaks must not reload the current editor or reset undo history.
+        watch: { ignored: ['**/layout.overrides.json', '**/.wuli-edit-*.tmp'] }
     },
 
     build: {
