@@ -67,6 +67,22 @@ try {
   if(shotDir) await mkdir(shotDir,{recursive:true});
   for(const [mode,server] of [['dev',dev],['preview',prod]]){
     const origin=server.resolvedUrls.local[0].replace(/\/$/,'');
+    const routes=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+    routes.setDefaultTimeout(12000);
+    try {
+      await routes.goto(origin+'/index.html#courses');
+      await routes.getByRole('link',{name:'进入第一章'}).click();
+      await routes.getByRole('heading',{name:'分节目录'}).waitFor();
+      assert.equal(await routes.locator('.chapter-sections > li').count(),6);
+      assert.equal(await routes.evaluate(()=>document.documentElement.scrollWidth),390);
+      await routes.getByRole('link',{name:/§1\.1.*打开课件/}).click();
+      await routes.locator('#mk-1-1-01.present').waitFor();
+      await routes.getByRole('link',{name:/返回章节/}).click();
+      await routes.getByRole('link',{name:/§1\.2.*下一节/}).click();
+      await routes.getByText('这一节的课件尚未发布。').waitFor();
+      await routes.getByRole('link',{name:/返回分节目录/}).click();
+      await routes.getByRole('heading',{name:'分节目录'}).waitFor();
+    } finally { await routes.close(); }
     for(const viewport of views){
       const page=await browser.newPage({viewport,reducedMotion:'reduce'});
       page.setDefaultTimeout(12000);

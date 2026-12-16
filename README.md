@@ -13,6 +13,8 @@
 
 ### 力学接续点
 
+从首页进入[第一章 · 质点运动学](courses/mechanics/kinematics/index.html)可选择小节。§1.1 进入课件；[§1.2](courses/mechanics/kinematics-1-2/index.html)已保留独立地址，尚未发布课件。下一章可沿用分节目录版式。
+
 | 现有放映页 | 教学内容 |
 | --- | --- |
 | P01–P02 | 章节封面；Muybridge 马匹摄影、机械运动、运动学、质点与近似条件。 |

@@ -1,0 +1,58 @@
+/* Chapter navigation shares the home page palette, not its layout. */
+.chapter-mast {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:18px; padding-block:22px;
+}
+.chapter-mast nav {display:flex; align-items:center; gap:12px; color:var(--muted); font-size:14px}
+.chapter-mast nav a:hover,.chapter-image figcaption a:hover {color:var(--gold); text-decoration:underline; text-underline-offset:4px}
+.chapter-main {padding-bottom:clamp(44px,7vw,104px)}
+.chapter-lead {
+  display:grid; grid-template-columns:minmax(0, .88fr) minmax(0, 1.12fr);
+  gap:clamp(24px,6vw,92px); align-items:center; padding-block:36px 48px;
+}
+.chapter-intro h1,.chapter-placeholder h1 {
+  font:600 clamp(38px,5.25vw,76px)/1.26 var(--serif);
+  letter-spacing:.025em; margin:14px 0 18px;
+}
+.chapter-deck {max-width:27em; font-size:clamp(16px,1.55vw,20px); color:var(--muted); line-height:1.8}
+.chapter-image img {
+  width:100%; aspect-ratio:2.1; object-fit:cover; object-position:50% 60%;
+  border-radius:3px;
+}
+.chapter-image figcaption {margin-top:8px; font-size:11px; color:var(--muted); text-align:right}
+.chapter-directory {max-width:1000px; margin-inline:auto}
+.chapter-directory-head {
+  display:flex; justify-content:space-between; align-items:baseline;
+  gap:16px; margin-bottom:16px; padding-inline:20px;
+}
+.chapter-directory-head h2 {font:600 clamp(25px,2.9vw,34px)/1.35 var(--serif); letter-spacing:.035em}
+.chapter-directory-head p {font:400 13px/1.5 var(--sans); letter-spacing:.05em; color:var(--muted)}
+.chapter-sections {list-style:none; margin:0; padding:0; border-top:1px solid var(--rule)}
+.chapter-row {
+  display:grid; grid-template-columns:72px minmax(0,1fr) auto; align-items:center;
+  gap:14px; min-height:68px; padding:13px 20px;
+  border-bottom:1px solid var(--rule);
+}
+a.chapter-row {transition:background .18s}
+a.chapter-row:hover,a.chapter-row:focus-visible {background:#20353d}
+.chapter-row.available {background:#1a2b33}
+.chapter-number {font:400 22px/1 Georgia,serif; font-variant-numeric:lining-nums; color:var(--gold)}
+.chapter-row-title {font:600 clamp(17px,2vw,23px)/1.5 var(--serif); min-width:0}
+.chapter-row-state {color:var(--gold); font-size:13px; white-space:nowrap}
+.chapter-row-state span {margin-left:7px; font-size:17px}
+.chapter-row.pending :is(.chapter-number,.chapter-row-state) {color:var(--muted)}
+.chapter-row.pending .chapter-row-title {color:#c1ccca}
+.chapter-placeholder {max-width:900px; margin:clamp(60px,11vw,145px) auto 0}
+.chapter-placeholder h1 {font-size:clamp(36px,5.7vw,70px)}
+.chapter-placeholder .course-action {gap:12px}
+.chapter-placeholder .course-action:hover span {transform:translateX(-4px)}
+@media(max-width:700px) {
+  .chapter-mast {padding-block:16px}
+  .chapter-lead {grid-template-columns:1fr; padding-block:18px 31px; gap:18px}
+  .chapter-intro h1 {margin-block:9px 10px}
+  .chapter-image img {aspect-ratio:2.45}
+  .chapter-directory-head {padding-inline:0}
+  .chapter-row {grid-template-columns:44px minmax(0,1fr) auto; gap:10px; padding:11px 5px}
+  .chapter-number {font-size:19px}
+  .chapter-row-state {font-size:12px}
+}

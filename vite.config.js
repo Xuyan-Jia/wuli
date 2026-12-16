@@ -25,6 +25,14 @@ export default defineConfig({
                     new URL('./index.html', import.meta.url)
                 ),
 
+                kinematicsChapter: fileURLToPath(
+                    new URL('./courses/mechanics/kinematics/index.html', import.meta.url)
+                ),
+
+                kinematics12: fileURLToPath(
+                    new URL('./courses/mechanics/kinematics-1-2/index.html', import.meta.url)
+                ),
+
                 kinematics11: fileURLToPath(
                     new URL('./courses/mechanics/kinematics-1-1/index.html', import.meta.url)
                 ),
