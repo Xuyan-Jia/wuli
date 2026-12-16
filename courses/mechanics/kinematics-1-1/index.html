@@ -42,54 +42,68 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .reveal .kin-motion .stage p{font:400 40px/1.42 var(--m-serif);color:var(--m-ink)}
 .kin-motion .stage-question{grid-template-columns:1fr;gap:0}
 .reveal .kin-motion .stage-question .ask{font-weight:600;color:var(--m-ink)}
-/* P03 — classroom scale study, three review compositions. */
-.reveal .slides>section.kin-model{--p3-bg:#f5f1e7;--p3-ink:#243d3c;--p3-muted:#506660;--p3-gold:#8b5026;--p3-teal:#206f68;--p3-rule:#a6b7aa;--p3-globe:#c6ded3;--p3-grid:#68958b;--p3-serif:'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);background:var(--p3-bg);color:var(--p3-ink)}
-.kin-model .meta{top:40px;color:var(--p3-muted);font:400 26px/1.4 var(--kin-sans)}
-.reveal .kin-model h2{position:absolute;left:80px;right:80px;top:88px;font:700 68px/1.2 var(--p3-serif);letter-spacing:1px;color:var(--p3-ink)}
-.kin-model .model-columns{position:absolute;left:80px;right:80px;top:184px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.kin-model .model-panel{min-width:0;position:relative}
-.reveal .kin-model h3{font:600 44px/1.25 var(--p3-serif);color:var(--p3-ink);display:flex;align-items:baseline;gap:15px}
-.kin-model h3 .ordinal{font:400 27px/1.2 var(--kin-math);color:var(--p3-gold)}
-.kin-model .model-panel svg{display:block;width:100%;height:280px;max-width:none;max-height:none;overflow:visible;font-family:var(--kin-sans);margin:8px 0 0}
-.kin-model .model-result{display:grid;align-content:start;gap:5px;margin-top:5px}
-.reveal .kin-model .model-math{font:400 54px/1.2 var(--kin-math);color:var(--p3-gold);white-space:nowrap}
-.reveal .kin-model .model-verdict{font:400 40px/1.35 var(--kin-sans);color:var(--p3-ink)}
-.kin-model .model-verdict strong{color:var(--p3-teal);font-weight:600}
-.kin-model .latitude-control{display:flex;align-items:center;gap:13px;font:400 40px/1.3 var(--kin-sans);color:var(--p3-ink)}
-.kin-model .latitude-control label,.kin-model .latitude-control output{white-space:nowrap;font-variant-numeric:tabular-nums}
-.kin-model .latitude-control input{flex:1;min-width:95px;accent-color:var(--p3-gold);margin:0;cursor:pointer}
-.kin-model .latitude-control input:focus-visible{outline:3px solid var(--p3-teal);outline-offset:4px}
-.kin-model .latitude-control #p3-speed{font:400 40px/1.3 var(--kin-math);color:var(--p3-gold);min-width:265px}
-.kin-model .model-footer{position:absolute;left:80px;right:80px;top:735px;border-top:1px solid var(--p3-rule)}
-.kin-model .model-footer>div,.kin-model .model-footer>p{position:absolute;left:0;right:0;top:15px}
-.reveal .kin-model .model-footer>p,.reveal .kin-model .model-thought{font:600 43px/1.35 var(--p3-serif);color:var(--p3-ink)}
-.kin-model .model-thought span{color:var(--p3-gold)}
-.reveal .kin-model .model-extension{font:400 40px/1.3 var(--kin-sans);color:var(--p3-muted);margin-top:3px}
-/* B — dark observatory, two horizontal experiments. */
-.reveal .slides>section.kin-model[data-layout="b"]{--p3-bg:#172b30;--p3-ink:#f5f0e5;--p3-muted:#c3d4ce;--p3-gold:#f3c58c;--p3-teal:#a3dccc;--p3-rule:#597773;--p3-globe:#294b51;--p3-grid:#85b7ac}
-.kin-model[data-layout="b"] .model-columns{top:181px;grid-template-columns:1fr;gap:4px}
-.kin-model[data-layout="b"] .model-panel{display:grid;grid-template-columns:660px 1fr;grid-template-rows:56px 1fr;column-gap:52px;height:270px;align-items:center}
-.kin-model[data-layout="b"] .model-panel h3{grid-column:2;grid-row:1;align-self:end}
-.kin-model[data-layout="b"] .model-panel svg{grid-column:1;grid-row:1/3;height:261px;margin:0;align-self:center}
-.kin-model[data-layout="b"] .model-result{grid-column:2;grid-row:2;align-self:center;margin:0;gap:9px}
-.kin-model[data-layout="b"] .spin-panel{border-top:1px solid var(--p3-rule);padding-top:5px}
-.kin-model[data-layout="b"] .model-footer{top:735px}
-/* C — scientific exhibit: both diagrams read along one horizontal sight line, evidence above. */
-.reveal .slides>section.kin-model[data-layout="c"]{--p3-bg:#e5ebe7;--p3-ink:#253c43;--p3-muted:#52696b;--p3-gold:#9b512b;--p3-teal:#276c68;--p3-rule:#a1b8b3;--p3-globe:#c5dcd8;--p3-grid:#6e9c97}
-.kin-model[data-layout="c"] .model-columns{top:187px;gap:60px}
-.kin-model[data-layout="c"] .model-panel{display:grid;grid-template-rows:57px 130px 315px;align-content:start}
-.kin-model[data-layout="c"] .model-panel h3{grid-row:1}
-.kin-model[data-layout="c"] .model-result{grid-row:2;grid-column:1;margin-top:6px;gap:4px}
-.kin-model[data-layout="c"] .model-panel svg{grid-row:3;grid-column:1;height:275px;margin:8px 0 0}
-.kin-model[data-layout="c"] .model-math{font-size:52px}
-.kin-model[data-layout="c"] .spin-panel .model-result{grid-template-columns:1fr;gap:4px}
-.kin-model[data-layout="c"] .latitude-control{position:absolute;top:480px;left:0;right:0}
-.kin-model[data-layout="c"] .model-footer{top:735px}
+/* P03 — one subject, three views. All coordinates refer to the 1600 × 900 stage. */
+.reveal .slides>section.kin-model {
+  --p3-bg:#101b22; --p3-ink:#f8f2e9; --p3-muted:#c0d0d0;
+  --p3-accent:#ffce93; --p3-line:#698088;
+  --p3-serif:'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);
+  background:radial-gradient(ellipse at 72% 44%,#253943 0%,#15252e 38%,var(--p3-bg) 77%);
+  color:var(--p3-ink); font-family:var(--p3-serif);
+}
+.kin-model .meta {top:46px;color:var(--p3-muted);font:400 24px/1.4 var(--kin-sans);letter-spacing:1px}
+.reveal .kin-model h2 {position:absolute;top:96px;left:80px;font:700 68px/1.23 var(--p3-serif);letter-spacing:.035em;color:var(--p3-ink);z-index:1}
+.kin-model .p3-copy {position:absolute;inset:204px 780px 184px 80px;z-index:2}
+.kin-model .p3-beat {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;visibility:hidden;opacity:0;pointer-events:none}
+.kin-model:not([data-phase]) .p3-question,
+.kin-model[data-phase="0"] .p3-question,.kin-model[data-phase="1"] .p3-orbit,.kin-model[data-phase="2"] .p3-spin {
+  visibility:visible;opacity:1;pointer-events:auto;
+}
+.kin-model .p3-question {padding-bottom:72px;gap:23px}
+.reveal .kin-model h3 {font:600 42px/1.28 var(--p3-serif);color:var(--p3-accent);letter-spacing:.03em}
+.reveal .kin-model .p3-beat p {font:400 40px/1.45 var(--p3-serif);color:var(--p3-ink)}
+.reveal .kin-model .p3-question p {font-size:50px;line-height:1.55}
+.kin-model .p3-question strong {color:var(--p3-accent);font-weight:500;font-family:var(--kin-math)}
+.kin-model .p3-orbit {gap:13px}
+.reveal .kin-model p.p3-scale-label {line-height:1.32}
+.reveal .kin-model p.p3-big {font:400 128px/.99 var(--kin-math);letter-spacing:-3px;color:var(--p3-ink)}
+.kin-model .p3-big span {font-size:60px;letter-spacing:0;color:var(--p3-accent)}
+.reveal .kin-model p.p3-ratio {font-size:40px;line-height:1.34;white-space:nowrap}
+.reveal .kin-model p.p3-equations {font-size:50px;color:var(--p3-accent);white-space:nowrap}
+.reveal .kin-model p.p3-decision {font-weight:600;margin-top:7px}
+.kin-model .p3-controls {display:grid;grid-template-columns:185px minmax(120px,1fr) 190px;align-items:center;gap:18px;width:710px;min-height:61px;border-block:1px solid var(--p3-line);padding:5px 0}
+.kin-model .p3-controls label {display:flex;align-items:baseline;gap:11px;white-space:nowrap;font:400 40px/1.25 var(--p3-serif)}
+.kin-model .p3-controls output {color:var(--p3-accent);font:400 40px/1.2 var(--kin-math);white-space:nowrap;font-variant-numeric:tabular-nums}
+.kin-model #p3-speed {text-align:right}
+.kin-model .p3-controls input {min-width:0;width:100%;height:40px;margin:0;cursor:pointer;accent-color:var(--p3-accent)}
+.kin-model .p3-controls input:focus-visible {outline:2px solid var(--p3-accent);outline-offset:4px}
+.kin-model .p3-scene {position:absolute;left:790px;top:140px;width:740px;height:590px}
+.kin-model .p3-earth,.kin-model .p3-draw {position:absolute;margin:0;max-width:none;max-height:none;pointer-events:none}
+.kin-model img.p3-earth {left:157px;top:52px;width:488px;height:488px;filter:drop-shadow(0 0 20px #6c9cba2a);transform-origin:center;transition:transform .48s cubic-bezier(.25,.62,.28,1),opacity .28s ease}
+.kin-model[data-phase="0"] img.p3-earth {transform:scale(1.10)}
+.kin-model[data-phase="1"] img.p3-earth {transform:translateX(164px) scale(.032);opacity:0}
+.kin-model .p3-draw {inset:0;width:740px;height:590px;overflow:visible}
+.kin-model .p3-spin-draw,.kin-model .p3-orbit-draw {opacity:0;transition:opacity .25s ease}
+.kin-model[data-phase="1"] .p3-orbit-draw {opacity:1;transition-delay:.22s}
+.kin-model[data-phase="2"] .p3-spin-draw {opacity:1;transition-delay:.19s}
+.kin-model .p3-draw text {font:400 28px/1 var(--p3-serif);fill:var(--p3-ink);paint-order:stroke fill;stroke:var(--p3-bg);stroke-width:3.5px;stroke-linejoin:round}
+.kin-model .p3-draw .p3-svg-math {font:italic 37px/1 var(--kin-math);fill:var(--p3-accent)}
+.kin-model .p3-measure {stroke:var(--p3-accent);stroke-width:3.5}
+.kin-model .p3-dot {fill:var(--p3-accent);stroke:var(--p3-bg);stroke-width:2}
+.kin-model .p3-dot-ring {stroke:var(--p3-accent);fill:none;stroke-width:1.4;stroke-opacity:.58}
+.kin-model .p3-axis {stroke:#ebeeeb;stroke-width:2.1;stroke-dasharray:8 7}
+.kin-model .p3-equator {stroke:#e0f0ef;stroke-width:1.8;stroke-opacity:.66;stroke-dasharray:4 8}
+.kin-model .p3-figcap {position:absolute;top:570px;left:0;right:0;text-align:center;font:400 23px/1.4 var(--kin-sans);color:var(--p3-muted)}
+.kin-model .p3-figcap span {display:none}
+.kin-model:not([data-phase]) .p3-cap-photo,.kin-model[data-phase="0"] .p3-cap-photo,.kin-model[data-phase="1"] .p3-cap-orbit,.kin-model[data-phase="2"] .p3-cap-spin {display:inline}
+.kin-model .p3-takeaway {position:absolute;left:80px;right:80px;top:748px;border-top:1px solid var(--p3-line);padding-top:12px;visibility:hidden}
+.kin-model[data-phase="2"] .p3-takeaway {visibility:visible}
+.reveal .kin-model .p3-takeaway p {font:400 40px/1.38 var(--p3-serif);color:var(--p3-ink)}
+.reveal .kin-model .p3-takeaway p:first-child {color:var(--p3-accent)}
+.kin-model .p3-reveal-cues {position:absolute;width:0;height:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce) {
+ .kin-model img.p3-earth,.kin-model .p3-orbit-draw,.kin-model .p3-spin-draw {transition:none}
+}
 
-.reveal .kin-model .model-math .rho-def{font:400 40px/1.3 var(--kin-sans);color:var(--p3-muted);margin-left:22px}
-.reveal .kin-model .model-prompt{position:absolute;left:0;right:0;top:365px;font:400 40px/1.35 var(--kin-sans);color:var(--p3-ink)}
-.reveal .kin-model[data-layout="b"] .model-prompt{left:712px;top:100px}
-.reveal .kin-model[data-layout="c"] .model-prompt{top:67px}
 /* P04 — accepted motion study. */
 .reveal .slides>section.kin-car{--c-bg:#182322;--c-ink:#f7f3e7;--c-muted:#c3cec3;--c-gold:#efc88d;--c-teal:#91cfc5;--c-line:#607a73;--c-road:#344847;--c-car:#527b78;--c-glass:#203938;background:var(--c-bg);color:var(--c-ink)}
 .kin-car .meta{top:52px;color:var(--c-muted)}
@@ -267,31 +281,78 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 </div>
 <aside class="notes">依据吴百诗《大学物理》上册2019版印刷第2页章导言、§1.1.1及参考课件第2页。三步：先播放并引出机械运动与运动学；第一次前进提出研究整匹马的位置是否需要记录每个部分；第二次前进给出质点及适用条件。运动学从几何观点描述机械运动，不考虑质量与所受的力，但质点模型仍具有质量。马能否作为质点取决于问题。影像帧已对齐，编号只表示顺序，播放速度是教学设置，不是原始时间标定。来源：Wikimedia Commons The Horse in Motion-anim.gif，Muybridge 1878，动画整理 Nevit Dilmen，公共领域标记；保留原仓库11帧 WebP。原始影像档案 https://www.loc.gov/item/97502309/ 。教学参考：Tracker https://opensourcephysics.github.io/tracker-website/ 及视频 https://www.youtube.com/watch?v=La3H7JywgX0 ；OpenStax https://openstax.org/books/university-physics-volume-1/pages/3-introduction ；PhET Maze Game https://phet.colorado.edu/en/simulations/maze-game （借鉴观察、预测、操作，不嵌入游戏）。设计参考：Moholy-Nagy 图文摄影 https://exhibitions.letterformarchive.org/bauhaus/walkthroughs/typophoto-in-moholy-nagy-s-painting-photography-film ；Müller-Brockmann 网格与信息等级 https://swissgrid.posterhouse.org/ ；Eye Magazine https://www.eyemagazine.com/feature/article/reputations-josef-muller-brockmann 。下一页讨论模型适用条件。</aside>
 </section>
-<section id="mk-1-1-03" class="kin kin-model" data-layout="a" data-background-color="#f5f1e7">
-<div class="meta"><span>悟理　/　质点运动学</span><span>02　·　SCALE &amp; MODEL</span></div>
-<h2>同一个地球，两种物理模型。</h2>
-<div class="model-columns">
-<div class="model-panel orbit-panel"><h3><span class="ordinal">01</span> 研究公转</h3>
-<svg viewBox="0 0 690 290" role="img" aria-label="圆轨道近似，日地距离远大于地球半径，天体标记放大">
-<defs><radialGradient id="p3sun"><stop stop-color="#fff1bd"/><stop offset=".65" stop-color="#e9b86d"/><stop offset="1" stop-color="#b26a36"/></radialGradient><marker id="p3orbarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--p3-gold)"/></marker></defs>
-<circle cx="154" cy="140" r="113" fill="none" stroke="var(--p3-rule)" stroke-width="2.5"/><path d="M55 85A113 113 0 0 1 132 29" fill="none" stroke="var(--p3-gold)" stroke-width="3" marker-end="url(#p3orbarr)"/>
-<circle cx="154" cy="140" r="29" fill="#d5a460" opacity=".19"/><circle cx="154" cy="140" r="19" fill="url(#p3sun)"/><path d="M176 140H257" stroke="var(--p3-gold)" stroke-width="2.5" stroke-dasharray="7 5"/><circle cx="267" cy="140" r="10" fill="var(--p3-teal)"/><circle cx="267" cy="140" r="17" fill="none" stroke="var(--p3-teal)" stroke-width="1.4" opacity=".5"/>
-<g fill="var(--p3-ink)" font-size="32"><text x="154" y="190" text-anchor="middle">太阳</text><text x="281" y="120">地球</text><text x="221" y="127" text-anchor="middle" font-family="KaTeX_Math,serif" font-size="32" fill="var(--p3-gold)">L</text></g><text x="154" y="279" text-anchor="middle" font-size="23" fill="var(--p3-muted)">圆轨道近似 · 标记放大</text>
-<g><path d="M350 38V252" stroke="var(--p3-rule)" stroke-width="1.3"/><g fill="var(--p3-muted)" font-size="44"><text x="376" y="61">日地距离 L</text><text x="376" y="157">地球半径 R</text></g><g fill="var(--p3-ink)" font-size="46" font-family="KaTeX_Main,serif"><text x="376" y="110">1.496 × 10⁸ km</text><text x="376" y="205">6.371 × 10³ km</text></g><text x="376" y="255" font-size="26" fill="var(--p3-muted)">平均值近似</text></g>
-</svg>
-<p class="model-prompt fragment fade-out" data-fragment-index="0">地球半径与日地距离<br>相差多少个数量级？</p><div class="model-result fragment fade-in" data-fragment-index="0"><p class="model-math">\(R/L\approx4.3\times10^{-5}\)</p><p class="model-verdict">地球半径相对很小，<strong>可视为质点。</strong></p></div></div>
-<div class="model-panel spin-panel"><h3><span class="ordinal">02</span> 研究自转</h3>
-<svg viewBox="0 0 690 290" role="img" aria-label="球形地球正视图，纬度越大，到自转轴距离越小，自转线速度越小">
-<defs><clipPath id="p3sphere"><circle cx="170" cy="139" r="116"/></clipPath><radialGradient id="p3globe" cx="32%" cy="28%" r="83%"><stop stop-color="var(--p3-globe)"/><stop offset="1" stop-color="var(--p3-grid)"/></radialGradient></defs>
-<circle cx="170" cy="139" r="116" fill="url(#p3globe)" stroke="var(--p3-teal)" stroke-width="2"/><g clip-path="url(#p3sphere)" fill="none" stroke="var(--p3-teal)" stroke-width="1.4" opacity=".53"><ellipse cx="170" cy="139" rx="53" ry="116"/><ellipse cx="170" cy="139" rx="94" ry="116"/><path d="M54 139H286M70 81H270M70 197H270"/></g>
-<path d="M170 6V255" stroke="var(--p3-ink)" stroke-width="2.6" stroke-dasharray="7 5"/><text x="146" y="23" text-anchor="end" font-size="26" fill="var(--p3-muted)">自转轴</text><circle cx="170" cy="23" r="5" fill="var(--p3-gold)"/><circle cx="286" cy="139" r="5" fill="var(--p3-gold)"/>
-<path d="M177 23H350M294 139H350" stroke="var(--p3-rule)" stroke-width="2"/><g fill="var(--p3-ink)" font-size="44"><text x="372" y="44">北极</text><text x="372" y="159">赤道</text></g><text x="170" y="279" text-anchor="middle" font-size="23" fill="var(--p3-muted)">球形近似 · 沿赤道面观察</text>
-<g class="fragment fade-in" data-fragment-index="1"><g fill="var(--p3-gold)" font-family="KaTeX_Main,serif" font-size="46"><text x="372" y="94">v = 0</text><text x="372" y="210">v = ωR</text></g><line id="p3-rho" x1="170" y1="81" x2="270.46" y2="81" stroke="var(--p3-gold)" stroke-width="4"/><circle id="p3-point" cx="270.46" cy="81" r="7" fill="var(--p3-gold)" stroke="var(--p3-bg)" stroke-width="2"/><text id="p3-rholabel" x="220.23" y="70" text-anchor="middle" font-family="KaTeX_Main,serif" font-size="32" fill="var(--p3-gold)">ρ</text></g>
-</svg>
-<p class="model-prompt fragment fade-out" data-fragment-index="1">北极与赤道上的点，<br>自转线速度相同吗？</p><div class="model-result fragment fade-in" data-fragment-index="1"><p class="model-math">\(v=\omega\rho\)<span class="rho-def">ρ：到转轴的距离</span></p><p class="model-verdict">各点线速度不同，<strong>不能视为质点。</strong></p><div class="latitude-control" data-no-advance data-prevent-swipe><label for="p3-lat">纬度 <output id="p3-lat-out">30°</output></label><input id="p3-lat" type="range" min="0" max="90" step="1" value="30" aria-label="北纬角度"><output id="p3-speed">v / (ωR) = 0.87</output></div></div></div>
-</div>
-<div class="model-footer"><p class="fragment fade-out" data-fragment-index="0">若把日地距离缩为 1 m，地球的半径是多少？</p><p class="fragment fade-in-then-out" data-fragment-index="0">半径仅约 0.043 mm。若要研究地球自转呢？</p><div class="fragment fade-in" data-fragment-index="1"><p class="model-thought">能否视为质点，主要取决于<span>所研究问题的性质。</span></p><p class="model-extension">即使是约 \(10^{-10}\,\mathrm m\) 的原子，研究其内部结构时也不能视为质点。</p></div></div>
-<aside class="notes">吴百诗《大学物理》上册（2019）印刷第2页 §1.1.1：地球公转与原子内部结构反例。自转与纬度是补充案例。L取半长轴约1.496×10⁸ km，R取平均半径6371 km，R/L=4.26×10⁻⁵；1 m模型半径0.0426 mm。球形地球正视，ρ为到转轴距离，ρ=R cosφ，v=ωρ，仅自转线速度。第0步预测比例，第1步揭示公转数据与结论，第2步拖动纬度、比较北极与赤道，最终归纳教材原文的模型判据。并非所有公转问题都能忽略地球大小，例如潮汐；自转不能由单质点描述其姿态和各点运动。原子尺度约10⁻¹⁰ m；保留教材反例。教学参考：NASA JPL 比例模型 https://www.jpl.nasa.gov/edu/resources/project/make-a-scale-solar-system/ 、比例视频 https://www.jpl.nasa.gov/edu/resources/video/solar-system-size-and-distance/ 、Blue Marble 自转动画 https://science.nasa.gov/svs/rotating-blue-marble/ 、Bartosz Ciechanowski Earth and Sun https://ciechanow.ski/earth-and-sun/ 、比例预测游戏 https://www.scalethesolarsystem.com/ 。艺术参考：Herbert Bayer World Geo-Graphic Atlas https://exhibitions.letterformarchive.org/bauhaus/walkthroughs/bayer-s-world-geographic-atlas 、NFB Cosmic Zoom https://www.nfb.ca/film/cosmic_zoom/ 、牛津科学史博物馆浑仪 https://www.hsm.ox.ac.uk/node/351691 。采用比例预测、交互纬度、分阶段尺度对照和原创科学图形，未嵌入外部资源。下一页平动与转动、汽车案例。</aside>
+<section id="mk-1-1-03" class="kin kin-model" data-background-color="#101b22">
+  <div class="meta"><span>悟理　/　质点运动学</span><span>03　/　模型的尺度</span></div>
+  <h2>地球，可以看成一个点吗？</h2>
+  <div class="p3-scene" aria-hidden="true">
+    <img class="p3-earth" src="./assets/p03-blue-marble.webp" width="488" height="488" alt="">
+    <svg class="p3-draw" viewBox="0 0 740 590" focusable="false">
+      <defs>
+        <linearGradient id="p3-orbit-ink" x1="350" x2="715" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#637f89" stop-opacity="0"/><stop offset=".8" stop-color="#8caab1"/></linearGradient>
+        <radialGradient id="p3-sun-ink" cx="37%" cy="34%" r="70%"><stop stop-color="#fff0c7"/><stop offset=".75" stop-color="#e9b975"/><stop offset="1" stop-color="#ad653f"/></radialGradient>
+      </defs>
+      <g class="p3-orbit-draw">
+        <path d="M 470 26 A 432 432 0 0 1 470 566" fill="none" stroke="url(#p3-orbit-ink)" stroke-width="2.6"/>
+        <path d="M132 296H565" class="p3-measure" stroke-dasharray="7 8" opacity=".85"/>
+        <circle cx="132" cy="296" r="38" fill="#e8af78" fill-opacity=".07"/>
+        <circle cx="132" cy="296" r="26" fill="url(#p3-sun-ink)"/>
+        <text x="132" y="366" text-anchor="middle">太阳</text>
+        <text x="565" y="366" text-anchor="middle">地球</text>
+        <text x="336" y="269" text-anchor="middle" class="p3-svg-math">L</text>
+        <circle cx="565" cy="296" r="19" class="p3-dot-ring"/>
+        <circle cx="565" cy="296" r="8" class="p3-dot"/>
+      </g>
+      <g class="p3-spin-draw">
+        <path d="M157 296H645" class="p3-equator"/>
+        <path d="M401 28V566" class="p3-axis" />
+        <text x="421" y="42">自转轴</text>
+        <text x="663" y="304">赤道</text>
+        <line id="p3-rho" x1="401" y1="174" x2="612.31" y2="174" class="p3-measure"/>
+        <circle id="p3-point" cx="612.31" cy="174" r="7.5" class="p3-dot"/>
+        <text id="p3-rholabel" x="506.65" y="157" text-anchor="middle" class="p3-svg-math">ρ</text>
+      </g>
+    </svg>
+    <div class="p3-figcap">
+      <span class="p3-cap-photo">NASA / Blue Marble</span>
+      <span class="p3-cap-orbit">圆轨道近似 · 标记不按比例</span>
+      <span class="p3-cap-spin">从赤道面看 · 球形近似</span>
+    </div>
+  </div>
+  <div class="p3-copy">
+    <div class="p3-beat p3-question">
+      <h3>先猜一猜</h3>
+      <p>把日地距离缩成 <strong>1 m</strong>，<br>地球的半径还有多大？</p>
+    </div>
+    <div class="p3-beat p3-orbit">
+      <h3>只追踪地球绕太阳的轨迹</h3>
+      <p class="p3-scale-label">日地距离缩为 1 m，地球半径约</p>
+      <p class="p3-big">0.043 <span>mm</span></p>
+      <p class="p3-ratio">半径与日地距离之比　\(R/L\approx 4.3\times10^{-5}\)</p>
+      <p class="p3-decision">这个尺度下，可把地球视为质点。</p>
+    </div>
+    <div class="p3-beat p3-spin">
+      <h3>改问地球表面怎么转</h3>
+      <p>赤道和北极，谁的线速度更大？</p>
+      <p class="p3-equations">\(\rho=R\cos\varphi,\qquad v=\omega\rho\)</p>
+      <div class="p3-controls" data-no-advance>
+        <label for="p3-lat">纬度 <output id="p3-lat-out" for="p3-lat">30°</output></label>
+        <input id="p3-lat" aria-label="北纬" type="range" min="0" max="90" step="1" value="30">
+        <output id="p3-speed" for="p3-lat">402 m/s</output>
+      </div>
+      <p class="p3-decision">各处线速度不同，不能视为质点。</p>
+    </div>
+  </div>
+  <div class="p3-takeaway">
+    <p><strong>能不能看成质点，取决于研究的问题。</strong></p>
+    <p>再小的原子，研究内部结构时也不能看成质点。</p>
+  </div>
+  <div class="p3-reveal-cues" aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span></div>
+  <aside class="notes">
+    第0步，先让学生预测。第1步，地球平均半径 R=6371 km，日地平均距离取轨道半长轴 L=1.496×10⁸ km，故 R/L≈4.26×10⁻⁵；按 L=1 m 换算，R≈0.0426 mm。只追踪地球整体的公转轨迹可近似视为质点，不代表潮汐等问题也适用。
+    第2步，拖纬度比较赤道与北极。图为赤道面内正交投影，金色线是点到自转轴的垂距 ρ，φ为纬度。球形地球模型下，ω=2π/(23.9345 h)，赤道速率约465 m/s，北极为0，两地角速度相同（沿轴处的点没有线速度）。单一质点没有内部结构，不能表述地球的姿态或各点自转运动。最后用吴百诗《大学物理》上册（2019）印刷第2页 §1.1.1 所举的原子反例收束。
+    物理数据：https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html 。底图：NASA GSFC Scientific Visualization Studio 与 NASA Earth Observatory，Blue Marble；平面卫星合成数据重新投影为球面图，不是某时刻的实拍，https://svs.gsfc.nasa.gov/2915/ 。
+    设计与教学参考：Eames Office《Powers of Ten》的尺度切换（https://www.eamesoffice.com/the-work/powers-of-ten/）；Bartosz Ciechanowski《Earth and Sun》的局部几何交互（https://ciechanow.ski/earth-and-sun/）；ETH Zurich Imhof 晕渲档案（https://ikgrelief.ethz.ch/cartographers/imhof/）。图形、动效和纬度交互原创，无外部运行依赖。
+  </aside>
 </section>
 <section id="mk-1-1-04" class="kin kin-car" data-background-color="#182322">
 <div class="meta"><span>悟理　/　质点运动学</span><span>03　·　MOTION &amp; ABSTRACTION</span></div>
@@ -349,5 +410,5 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <aside class="notes">主教材吴百诗《大学物理》上册2019印刷第3–5页例1.2及§1.2.1，式(1.7)(1.8)。原题t=15 s，教材将x取整为66 m，模约87 m；按原方程未取整x=66.25 m，方向约−41°。本页扩展取t1=5 s，P=(56.25,−10)m，t2由滑块决定，默认15 s，Δr=(10i−47j)m。路程L由速度模在区间数值积分求得；位矢模增量有正负，区别于位移的模。O′相对O固定平移(20,−20)m，两组坐标轴平行，同一参考系内位移不变；非相对运动参考系间的位移变换。图按等比例坐标绘制，脚印是模型采样标记而非真实动物足迹。先观察运动方程与轨迹，再显示位矢，最后显示位移、路程、模增量，并切换原点作预测。下一页平均速度与瞬时速度。教学参考：MIT OCW 位移视频 https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/1-3-displacement-vector-in-1d/；OpenStax https://openstax.org/books/university-physics-volume-1/pages/4-1-displacement-and-velocity-vectors；PhET Moving Man 教学 https://phet.colorado.edu/zh_CN/activities/3080；PhET Maze Game https://phet.colorado.edu/nb/activities/2934；Physics Classroom https://www.physicsclassroom.com/Teacher-Toolkits/Position-Velocity-Acceleration 。艺术与信息设计参考：Paul Klee Pedagogical Sketchbook https://www.lars-mueller-publishers.com/pedagogical-sketchbook；Richard Long A Walk of Four Hours and Four Circles https://www.moma.org/collection/works/147075；MoMA Magazine Looking at Lines in Art and Life https://mobile-api.moma.org/magazine/articles/1206；Edward Tufte Maps moving in time https://www.edwardtufte.com/notebook/maps-moving-in-time-a-standard-of-excellence-for-data-displays/ 。借鉴时间采样、线条作为运动痕迹、以同一数据比较坐标表达。原创SVG及交互，未复制外部素材。</aside>
 </section>
 </div></div>
-<script type="module">const root=document.documentElement;try{const params=new URLSearchParams(location.search),modelVariant=params.get("p03"),modelLayouts={a:"#f5f1e7",b:"#172b30",c:"#e5ebe7"},modelReview=["a","b","c"].includes(modelVariant),modelSlide=document.getElementById("mk-1-1-03");if(modelReview){modelSlide.dataset.layout=modelVariant;modelSlide.dataset.backgroundColor=modelLayouts[modelVariant]}const variant=params.get("p07");const layouts={a:"#f4f1e7",b:"#e7edef",c:"#172b2b"};const displacement=document.getElementById("mk-1-1-07"),review=["a","b","c"].includes(variant),hasHash=!!location.hash;if(review){displacement.dataset.layout=variant;displacement.dataset.backgroundColor=layouts[variant]}const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);const{bindModelScale}=await import("./model.js");bindModelScale(deck);const{bindCarStudy}=await import("./car.js");bindCarStudy(deck);const{bindReferenceStudy}=await import("./reference.js");bindReferenceStudy(deck);const{bindPositionStudy}=await import("./position.js");bindPositionStudy(deck);const{bindDisplacementStudy}=await import("./displacement.js");bindDisplacementStudy(deck);if(!hasHash){if(modelReview)deck.slide(2,0,-1);else if(review)deck.slide(6,0,-1);}requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
+<script type="module">const root=document.documentElement;try{const params=new URLSearchParams(location.search),modelReview=params.get("p03")==="preview";const variant=params.get("p07");const layouts={a:"#f4f1e7",b:"#e7edef",c:"#172b2b"};const displacement=document.getElementById("mk-1-1-07"),review=["a","b","c"].includes(variant),hasHash=!!location.hash;if(review){displacement.dataset.layout=variant;displacement.dataset.backgroundColor=layouts[variant]}const{createSlides}=await import('../../../shared/components/slides.js');const deck=await createSlides();const{bindMotionArchive}=await import("./motion.js");bindMotionArchive(deck);const{bindModelScale}=await import("./model.js");bindModelScale(deck);const{bindCarStudy}=await import("./car.js");bindCarStudy(deck);const{bindReferenceStudy}=await import("./reference.js");bindReferenceStudy(deck);const{bindPositionStudy}=await import("./position.js");bindPositionStudy(deck);const{bindDisplacementStudy}=await import("./displacement.js");bindDisplacementStudy(deck);if(!hasHash){if(modelReview)deck.slide(2,0,-1);else if(review)deck.slide(6,0,-1);}requestAnimationFrame(()=>root.removeAttribute('data-wuli-startup'))}catch(error){root.dataset.wuliStartup='error';console.error('课件初始化失败',error)}</script>
 </body></html>
