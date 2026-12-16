@@ -24,7 +24,7 @@ function contrast(a,b) {
   const [light,dark]=[luminance(a),luminance(b)].sort((x,y)=>y-x);
   return (light+.05)/(dark+.05);
 }
-const keyLabels = '.st-title, .st-meta span, .p6-lesson h3, .p6-lesson p, .p6-math, .p6-alt-grid h3, .p6-alt-grid p, .p6-tuple, .st-foot p, .p6-var, .p6-label';
+const keyLabels = '.st-title, .st-meta span, .st-heading, .st-copy, .p7-step h3, .p7-step p, .p6-lesson h3, .p6-lesson p, .p6-math, .p6-alt-grid h3, .p6-alt-grid p, .p6-tuple, .st-foot p, .p6-var, .p6-label';
 const keyMarks = '.p6-axis, .p6-tick, .p6-project, .p6-component, .p6-angle, .p6-height, .p6-point, .p6-origin';
 
 async function check(page, mode, step) {
@@ -81,11 +81,24 @@ try {
         await page.evaluate(()=>document.fonts.ready);
       };
       try {
-        // Check both base palettes and all per-slide paper variants.
-        for(const n of [5,6,7,8,9,10,11,12,13]){
+        // Check each retained slide and its teaching beats, not only the page count.
+        await goto(5);
+        const ids=await page.locator('.reveal .slides > section').evaluateAll(slides=>slides.map(s=>s.id));
+        assert.deepEqual(ids,Array.from({length:11},(_,i)=>`mk-1-1-${String(i+1).padStart(2,'0')}`));
+        for(const n of [5,6,7,8,9,10,11]){
           await goto(n);
-          await check(page,mode,null);
+          const slide=page.locator('section.kin-study.present');
+          const beats=await slide.locator('.st-cues .fragment').count()+1;
+          for(let step=0;step<beats;step++){
+            if(step>0) await next();
+            await page.locator(`section.kin-study.present[data-step="${step}"]`).waitFor();
+            await check(page,mode,step);
+          }
         }
+        // The last beat of P11 must stop, not enter a leftover review or assignment slide.
+        assert.equal(await page.locator('[data-action="next"]').isDisabled(),true);
+        await next();
+        assert.equal(await page.locator('section.present').getAttribute('id'),'mk-1-1-11');
         await goto(6);
         for(const full of [false,true]){
           if(full) {
@@ -111,7 +124,7 @@ try {
           }
         }
         assert.deepEqual(errors,[],mode);
-        console.log(`${mode} ${viewport.width}×${viewport.height}: P05–P13 palette; P06 four beats in window + fullscreen`);
+        console.log(`${mode} ${viewport.width}×${viewport.height}: P05–P11 all retained beats; P06 in window + fullscreen`);
       } finally { await page.close(); }
     }
   }

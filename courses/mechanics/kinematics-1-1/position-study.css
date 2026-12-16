@@ -31,42 +31,41 @@
 .kin-study .st-guide {stroke:var(--st-line);stroke-width:2;stroke-dasharray:7 8;fill:none}
 /* P05: synchronized railway views, with classroom-scale direct labels. */
 .reveal .slides>section.kin-study.kin-rail {--st-paper:#f7f2e6;--st-ink:#182e32;--st-accent:#753814}
-.reveal .kin-rail .st-title {top:93px;font-size:80px;letter-spacing:.015em}
-.kin-rail .st-rail-head {position:absolute;left:80px;right:80px;top:212px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.reveal .kin-rail .st-rail-head h3 {font:700 48px/1.2 var(--kin-serif);color:var(--st-ink)}
-.kin-rail .st-rail-art {position:absolute;top:284px;left:80px;width:1440px;height:374px}
+.reveal .kin-rail .st-title {top:97px;font-size:68px;letter-spacing:.015em}
+.kin-rail .st-rail-head {position:absolute;left:80px;right:80px;top:216px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.reveal .kin-rail .st-rail-head h3 {font:700 43px/1.24 var(--kin-serif);color:var(--st-ink)}
+.kin-rail .st-rail-art {position:absolute;top:278px;left:80px;width:1440px;height:374px}
 .kin-rail .st-rail-post-label {fill:#183539;font:700 42px/1 var(--kin-sans);pointer-events:bounding-box}
-.kin-rail .st-rail-word {fill:var(--st-ink);font:700 44px/1 var(--kin-serif)}
-.kin-rail .st-rail-symbol {fill:var(--st-ink);font:italic 46px/1 var(--kin-math)}
+.kin-rail .st-rail-word {fill:var(--st-ink);font:700 40px/1 var(--kin-serif)}
+.kin-rail .st-rail-symbol {fill:var(--st-ink);font:italic 42px/1 var(--kin-math)}
 .kin-rail .st-rail-axis-line {fill:none;stroke:#244343;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
 .kin-rail .st-rail-guide {fill:none;stroke:#244343;stroke-width:4;stroke-dasharray:6 5}
 .kin-rail .st-rail-guide-inner {stroke:#f7f2e6;stroke-width:3;filter:drop-shadow(1px 0 #183539)}
 .kin-rail .st-rail-origin {fill:#753814}
 .kin-rail .st-rail-axis,.kin-rail .st-rail-answer {display:none}
 .kin-rail[data-step="1"] .st-rail-answer,.kin-rail[data-step="2"] .st-rail-axis {display:inline}
-.kin-rail .st-rail-control {position:absolute;top:680px;left:369px;width:862px;height:56px;gap:24px;color:var(--st-ink);font:600 40px/1 var(--kin-serif)}
+.kin-rail .st-rail-control {position:absolute;top:674px;left:393px;width:814px;height:56px;gap:22px;color:var(--st-ink);font:600 37px/1 var(--kin-serif)}
 .kin-rail .st-rail-control :is(label,output) {white-space:nowrap}
-.kin-rail .st-rail-control button {min-width:128px;min-height:56px;border:2px solid #214f52;border-radius:5px;background:#214f52;color:#fff7e6;font:700 38px/1.1 var(--kin-serif)}
+.kin-rail .st-rail-control button {min-width:128px;min-height:56px;border:2px solid #214f52;border-radius:5px;background:#214f52;color:#fff7e6;font:700 35px/1.1 var(--kin-serif)}
 .kin-rail .st-rail-control button:hover {background:#143c40}
-.kin-rail .st-rail-control output {color:var(--st-ink);font-size:42px;min-width:110px;text-align:right}
+.kin-rail .st-rail-control output {color:var(--st-ink);font-size:38px;min-width:102px;text-align:right}
 .kin-rail .st-rail-control input {appearance:none;margin:0;background:transparent}
 .kin-rail .st-rail-control input::-webkit-slider-runnable-track {height:8px;background:#627c75;border-radius:12px}
 .kin-rail .st-rail-control input::-webkit-slider-thumb {appearance:none;width:29px;height:29px;margin-top:-10.5px;border:3px solid var(--st-paper);border-radius:50%;background:#1d5355;box-shadow:0 0 0 2px #1d5355}
 .kin-rail .st-rail-control input::-moz-range-track {height:8px;background:#627c75;border-radius:12px}
 .kin-rail .st-rail-control input::-moz-range-thumb {width:24px;height:24px;border:3px solid var(--st-paper);border-radius:50%;background:#1d5355;box-shadow:0 0 0 2px #1d5355}
-.kin-rail .st-foot {top:765px;bottom:auto;padding:20px 0 0;border-top:2px solid #bbc7b8}
-.reveal .kin-rail .st-foot .st-copy {font:600 50px/1.25 var(--kin-serif);text-align:center}
-.reveal .kin-rail #st-rail-caption [data-beat="1"] .st-copy {font-size:46px}
+.kin-rail .st-foot {top:761px;bottom:auto;padding:25px 0 0;border-top:2px solid #bbc7b8}
+.reveal .kin-rail .st-foot .st-copy {font:600 42px/1.30 var(--kin-serif);text-align:center}
 .kin-rail .st-rail-em {color:var(--st-accent);font-weight:700}
 /* P06: classroom-scale projections and a full-width coordinate atlas. */
-.reveal .kin-coord .st-title {top:96px;font-size:74px}
-.kin-coord .p6-layout {position:absolute;left:80px;top:232px;right:80px;height:494px;display:grid;grid-template-columns:510px 900px;gap:30px;align-items:center}
+.reveal .kin-coord .st-title {top:97px;font-size:68px}
+.kin-coord .p6-layout {position:absolute;left:80px;top:222px;right:80px;height:494px;display:grid;grid-template-columns:460px 900px;gap:65px;align-items:center}
 .kin-coord[data-step="3"] .p6-layout {display:none}
-.kin-coord .p6-lesson {padding-left:12px}
-.reveal .kin-coord .p6-lesson h3 {font:700 61px/1 var(--kin-serif);color:#ffc792;white-space:nowrap}
-.kin-coord .p6-lesson h3 span {display:inline-block;font:400 174px/.9 var(--kin-math);margin-right:8px;font-variant-numeric:lining-nums}
-.reveal .kin.kin-coord .p6-lesson p {font:700 52px/1.25 var(--kin-serif);color:#fff4df;margin-top:23px}
-.kin-coord .p6-math {font:400 65px/1.2 var(--kin-math);color:#c3f0dc;margin-top:22px}
+.kin-coord .p6-lesson {padding-left:0}
+.reveal .kin-coord .p6-lesson h3 {font:700 50px/1 var(--kin-serif);color:#ffc792;white-space:nowrap}
+.kin-coord .p6-lesson h3 span {display:inline-block;font:400 142px/.9 var(--kin-math);margin-right:8px;font-variant-numeric:lining-nums}
+.reveal .kin.kin-coord .p6-lesson p {font:700 44px/1.30 var(--kin-serif);color:#fff4df;margin-top:24px}
+.kin-coord .p6-math {font:400 54px/1.24 var(--kin-math);color:#c3f0dc;margin-top:22px}
 .kin-coord svg {max-width:none;max-height:none;margin:0}
 .kin-coord .p6-axis,.kin-coord .p6-tick {stroke:#bacec5;stroke-width:4;fill:none;stroke-linejoin:round;stroke-linecap:round}
 .kin-coord .p6-project {stroke:#abc8bb;stroke-width:3.5;stroke-dasharray:8 8;fill:none}
@@ -76,19 +75,19 @@
 .kin-coord .p6-plane {fill:#284541}
 .kin-coord .p6-point {fill:#ffcb96;stroke:#142628;stroke-width:3}
 .kin-coord .p6-origin {fill:#e0ece4;stroke:#142628;stroke-width:3}
-.kin-coord .p6-var {font:italic 52px/1 var(--kin-math);fill:#f9f1df;text-anchor:middle}
+.kin-coord .p6-var {font:italic 47px/1 var(--kin-math);fill:#f9f1df;text-anchor:middle}
 .kin-coord .p6-var.p6-gold {fill:#ffcb96}
 .kin-coord .p6-label {font:600 42px/1 var(--kin-serif);fill:#f9f1df}
-.kin-coord .p6-alt {position:absolute;left:80px;right:80px;top:210px}
+.kin-coord .p6-alt {position:absolute;left:80px;right:80px;top:214px}
 .kin-coord .p6-alt-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:60px;text-align:center}
 .kin-coord .p6-alt-grid figure {min-width:0;margin:0}
 .kin-coord .p6-alt-grid figure:not(:last-child) {position:relative}
 .kin-coord .p6-alt-grid figure:not(:last-child)::after {content:"";position:absolute;top:55px;right:-30px;bottom:5px;border-right:1px solid #57736d}
-.reveal .kin.kin-coord .p6-alt-grid h3 {font:700 50px/1.2 var(--kin-serif);color:#fff4df;margin-top:10px}
-.reveal .kin.kin-coord .p6-alt-grid p {font:600 40px/1.3 var(--kin-serif);color:#bce9d6;margin-top:13px;white-space:nowrap}
-.kin-coord .p6-tuple {font:400 45px/1.14 var(--kin-math);color:#f9f1df;margin-top:3px}
-.kin-coord .st-foot {top:765px;bottom:auto;border-top:2px solid #56766a}
-.reveal .kin-coord .st-foot p {font:600 48px/1.25 var(--kin-serif);color:#fff4df;text-align:center}
+.reveal .kin.kin-coord .p6-alt-grid h3 {font:700 43px/1.25 var(--kin-serif);color:#fff4df;margin-top:18px}
+.reveal .kin.kin-coord .p6-alt-grid p {font:600 40px/1.3 var(--kin-serif);color:#bce9d6;margin-top:10px;white-space:nowrap}
+.kin-coord .p6-tuple {font:400 42px/1.18 var(--kin-math);color:#f9f1df;margin-top:8px}
+.kin-coord .st-foot {top:761px;bottom:auto;padding-top:25px;border-top:2px solid #56766a}
+.reveal .kin-coord .st-foot p {font:600 42px/1.30 var(--kin-serif);color:#fff4df;text-align:center}
 /* Shared position-study figures after P06. */
 .kin-study .st-plate {position:absolute;left:80px;right:80px;top:246px;bottom:140px;display:grid;grid-template-columns:490px 1fr;gap:62px;align-items:center}
 .kin-study .st-plate-copy {align-self:center;min-width:0}
@@ -103,14 +102,14 @@
 .kin-study .st-big-number {font:400 180px/1 var(--kin-math);fill:var(--st-proof);opacity:.11}
 .kin-study .st-svg-proof {stroke:var(--st-proof);stroke-width:4;fill:none}
 /* P07: the vector, its signed projections, its length, its direction. */
-.reveal .kin-vector .st-title {top:96px;font-size:74px}
-.kin-vector .p7-plate {position:absolute;left:80px;right:80px;top:224px;height:503px;display:grid;grid-template-columns:715px 705px;gap:20px;align-items:center}
-.reveal .kin-vector .p7-step h3 {font:700 51px/1.2 var(--kin-serif);color:#763e26;margin-bottom:22px}
-.reveal .kin-vector .p7-step p {font:600 46px/1.49 var(--kin-serif);color:#182e32;margin:0}
-.kin-vector .p7-math {color:#174c4d;font:400 53px/1.3 var(--kin-math);margin-top:19px}
-.kin-vector .p7-math div+div {margin-top:16px}
-.kin-vector .p7-math.p7-length {font-size:51px}
-.kin-vector .p7-math.p7-dir {display:flex;justify-content:space-between;gap:12px;font-size:46px;line-height:1.5;margin-top:32px}
+.reveal .kin-vector .st-title {top:98px;font-size:67px}
+.kin-vector .p7-plate {position:absolute;left:80px;right:80px;top:218px;height:514px;display:grid;grid-template-columns:680px 705px;gap:55px;align-items:center}
+.reveal .kin-vector .p7-step h3 {font:700 44px/1.25 var(--kin-serif);color:#763e26;margin-bottom:21px}
+.reveal .kin-vector .p7-step p {font:600 41px/1.52 var(--kin-serif);color:#182e32;margin:0}
+.kin-vector .p7-math {color:#174c4d;font:400 47px/1.34 var(--kin-math);margin-top:22px}
+.kin-vector .p7-math div+div {margin-top:12px}
+.kin-vector .p7-math.p7-length {font-size:47px}
+.kin-vector .p7-math.p7-dir {display:flex;justify-content:space-between;gap:18px;font-size:41px;line-height:1.48;margin-top:28px}
 .kin-vector .p7-dir div+div {margin-top:0}
 .kin-vector .p7-dir sub {font-size:.69em}
 .kin-vector .p7-svg {margin:0;max-width:none;max-height:none}
@@ -118,25 +117,25 @@
 .kin-vector .p7-guide {stroke:#728a81;stroke-width:3.1;stroke-dasharray:8 8;fill:none}
 .kin-vector .p7-projection {stroke:#914a2c;stroke-width:6.5;stroke-linecap:round;fill:none}
 .kin-vector .p7-arrow {stroke:#174c4d;stroke-width:8;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.kin-vector .p7-var {font:italic 50px/1 var(--kin-math);fill:#182e32}
-.kin-vector .p7-part {font:400 43px/1 var(--kin-math);fill:#763e26}
-.kin-vector .p7-vec-name {font:italic 700 55px/1 var(--kin-math);fill:#174c4d;paint-order:stroke fill;stroke:#f4f0e4;stroke-width:8}
+.kin-vector .p7-var {font:italic 45px/1 var(--kin-math);fill:#182e32}
+.kin-vector .p7-part {font:400 41px/1 var(--kin-math);fill:#763e26}
+.kin-vector .p7-vec-name {font:italic 700 49px/1 var(--kin-math);fill:#174c4d;paint-order:stroke fill;stroke:#f4f0e4;stroke-width:8}
 .kin-vector .p7-diagram-project,.kin-vector .p7-diagram-numbers {display:none}
 .kin-vector:is([data-step="1"],[data-step="2"]) .p7-diagram-project,.kin-vector[data-step="2"] .p7-diagram-numbers {display:inline}
-.kin-vector .st-foot {top:765px;bottom:auto;border-top:2px solid #b8c5b6}
-.reveal .kin-vector .st-foot p {font:600 46px/1.23 var(--kin-serif);text-align:center;color:#182e32}
+.kin-vector .st-foot {top:761px;bottom:auto;padding-top:25px;border-top:2px solid #b8c5b6}
+.reveal .kin-vector .st-foot p {font:600 42px/1.30 var(--kin-serif);text-align:center;color:#182e32}
 /* P08: the terrain is quiet; only the route and measured arc carry color. */
-.reveal .kin-arc .st-title {top:94px;font-size:74px}
-.kin-arc .st-arc-map {position:absolute;left:80px;top:230px;width:1440px;height:375px}
-.kin-arc .st-arc-control {position:absolute;top:672px;left:376px;width:848px;height:58px;gap:24px;font:700 44px/1.14 var(--kin-serif);color:#fff2df}
+.reveal .kin-arc .st-title {top:97px;font-size:67px}
+.kin-arc .st-arc-map {position:absolute;left:80px;top:222px;width:1440px;height:375px}
+.kin-arc .st-arc-control {position:absolute;top:670px;left:378px;width:844px;height:58px;gap:24px;font:700 40px/1.18 var(--kin-serif);color:#fff2df}
 .kin-arc .st-arc-control :is(label,output) {white-space:nowrap}
-.kin-arc .st-arc-control output {font-size:47px;min-width:204px;text-align:right;color:#ffce95}
+.kin-arc .st-arc-control output {font-size:42px;min-width:174px;text-align:right;color:#ffce95}
 .kin-arc .st-arc-control input {margin:0;appearance:none;background:transparent}
 .kin-arc .st-arc-control input::-webkit-slider-runnable-track {height:8px;background:#abbfb3;border-radius:10px}
 .kin-arc .st-arc-control input::-webkit-slider-thumb {appearance:none;width:29px;height:29px;margin-top:-10.5px;border:3px solid #142628;border-radius:50%;background:#ffce95;box-shadow:0 0 0 2px #ffce95}
 .kin-arc .st-arc-control input::-moz-range-track {height:8px;background:#abbfb3;border-radius:10px}
 .kin-arc .st-arc-control input::-moz-range-thumb {width:24px;height:24px;border:3px solid #142628;border-radius:50%;background:#ffce95}
-.kin-arc .p8-key {position:absolute;left:80px;right:80px;top:605px;display:flex;gap:70px;justify-content:center;font:600 40px/1.1 var(--kin-serif);color:#fff2df}
+.kin-arc .p8-key {position:absolute;left:80px;right:80px;top:604px;display:flex;gap:68px;justify-content:center;font:600 38px/1.18 var(--kin-serif);color:#fff2df}
 .kin-arc .p8-key span {display:flex;align-items:center;gap:14px}
 .kin-arc .p8-key i {width:52px;border-top:6px solid #ffc583;border-radius:4px}
 .kin-arc .p8-key .p8-key-chord {display:none}
@@ -144,9 +143,9 @@
 .kin-arc .p8-key-chord i {border-top:4px dashed #a4e7c9;border-radius:0}
 .kin-arc .st-arc-chord {display:none;stroke:#a4e7c9;stroke-width:5;stroke-dasharray:11 10}
 .kin-arc[data-step="2"] .st-arc-chord {display:inline}
-.kin-arc .p8-symbol {font:italic 54px/1 var(--kin-math);fill:#fff3df;paint-order:stroke fill;stroke:#142628;stroke-width:8;stroke-linejoin:round}
-.kin-arc .st-foot {top:765px;bottom:auto;border-top:2px solid #58766d}
-.reveal .kin-arc .st-foot p {font:600 47px/1.26 var(--kin-serif);color:#fff2df;text-align:center}
+.kin-arc .p8-symbol {font:italic 49px/1 var(--kin-math);fill:#fff3df;paint-order:stroke fill;stroke:#142628;stroke-width:8;stroke-linejoin:round}
+.kin-arc .st-foot {top:761px;bottom:auto;padding-top:25px;border-top:2px solid #58766d}
+.reveal .kin-arc .st-foot p {font:600 42px/1.30 var(--kin-serif);color:#fff2df;text-align:center}
 .kin-study .st-arc-chord-label {fill:var(--st-muted);font:400 24px/1 var(--kin-sans)}
 .kin-study .st-law-plate {grid-template-columns:620px 1fr;gap:36px;top:227px;bottom:182px}
 .kin-study .st-law-control {position:absolute;left:762px;right:105px;top:665px}
@@ -154,26 +153,26 @@
 .kin-study:is([data-step="1"],[data-step="2"]) .st-law-secondary {display:inline}
 .kin-study .st-law-plate .st-math {font-size:44px}
 /* P09: keep the same plot while revealing different jobs of an equation. */
-.reveal .kin-law .st-title {top:96px;font-size:72px}
-.kin-law .st-law-plate {grid-template-columns:641px 1fr;gap:28px;top:220px;bottom:206px}
-.kin-law .st-law-plate .st-heading {font-size:49px;margin-bottom:21px;color:#773f28}
-.kin-law .st-law-plate .st-copy {font-size:46px;font-weight:600;line-height:1.43;color:#182e32}
-.kin-law .st-law-plate .st-math {font-size:47px;line-height:1.35;margin-top:20px;color:#204b4b}
-.kin-law .st-law-plate .st-math div+div {margin-top:5px}
+.reveal .kin-law .st-title {top:97px;font-size:67px}
+.kin-law .st-law-plate {grid-template-columns:617px 1fr;gap:48px;top:217px;bottom:208px}
+.kin-law .st-law-plate .st-heading {font-size:44px;margin-bottom:20px;color:#773f28}
+.kin-law .st-law-plate .st-copy {font-size:41px;font-weight:600;line-height:1.52;color:#182e32}
+.kin-law .st-law-plate .st-math {font-size:43px;line-height:1.40;margin-top:21px;color:#204b4b}
+.kin-law .st-law-plate .st-math div+div {margin-top:6px}
 .kin-law .st-law-plate .st-math .p9-a-formula {color:#893c26}
 .kin-law .st-law-plate .st-math .p9-b-formula {color:#13585b}
-.kin-law .p9-result {padding-left:88px}
-.kin-law .p9-method {font:600 44px/1.74 var(--kin-serif);color:#182e32;margin:0;padding-left:67px}
+.kin-law .p9-result {padding-left:77px}
+.kin-law .p9-method {font:600 41px/1.62 var(--kin-serif);color:#182e32;margin:0;padding-left:58px}
 .kin-law .p9-method li::marker {color:#773f28;font-family:var(--kin-math)}
 .kin-law .p9-axis,.kin-law .p9-grid,.kin-law .p9-guide {fill:none}
 .kin-law .p9-axis {stroke:#365d5a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .kin-law .p9-grid {stroke:#a7b8ab;stroke-width:2}
 .kin-law .p9-guide {stroke:#758f84;stroke-width:3;stroke-dasharray:7 7}
-.kin-law .p9-var {font:italic 48px/1 var(--kin-math);fill:#182e32;paint-order:stroke fill;stroke:#f4f0e4;stroke-width:7;stroke-linejoin:round}
+.kin-law .p9-var {font:italic 44px/1 var(--kin-math);fill:#182e32;paint-order:stroke fill;stroke:#f4f0e4;stroke-width:7;stroke-linejoin:round}
 .kin-law #st-law-a-label {fill:#893c26}
 .kin-law #st-law-b-label {fill:#13585b}
-.kin-law .st-law-control {top:679px;left:817px;right:136px;color:#182e32;font:700 42px/1 var(--kin-serif);gap:20px}
-.kin-law .st-law-control output {font-size:46px;color:#245555;text-align:right}
+.kin-law .st-law-control {top:676px;left:822px;right:129px;color:#182e32;font:700 39px/1.16 var(--kin-serif);gap:22px}
+.kin-law .st-law-control output {font-size:42px;color:#245555;text-align:right}
 .kin-law .st-law-control input {margin:0;appearance:none;background:transparent}
 .kin-law .st-law-control input::-webkit-slider-runnable-track {height:8px;background:#718b83;border-radius:12px}
 .kin-law .st-law-control input::-webkit-slider-thumb {appearance:none;width:28px;height:28px;margin-top:-10px;border:3px solid #f4f0e4;border-radius:50%;background:#1d5355;box-shadow:0 0 0 2px #1d5355}
@@ -181,8 +180,8 @@
 .kin-law .st-law-control input::-moz-range-thumb {width:24px;height:24px;border:3px solid #f4f0e4;border-radius:50%;background:#1d5355}
 .kin-law .p9-domain {display:none}
 .kin-law[data-step="2"] .p9-domain {display:inline}
-.kin-law .st-foot {top:765px;bottom:auto;border-top:2px solid #b8c5b6}
-.reveal .kin-law .st-foot p {font:600 46px/1.23 var(--kin-serif);text-align:center;color:#182e32}
+.kin-law .st-foot {top:761px;bottom:auto;padding-top:25px;border-top:2px solid #b8c5b6}
+.reveal .kin-law .st-foot p {font:600 42px/1.30 var(--kin-serif);text-align:center;color:#182e32}
 .kin-law[data-step="2"] .st-law-secondary {display:none}
 .kin-study .st-circle-plate {grid-template-columns:650px 1fr;gap:32px;top:220px;bottom:186px}
 .kin-study .st-circle-control {position:absolute;left:790px;right:105px;top:673px}
@@ -191,29 +190,29 @@
 .kin-study[data-step="3"] .st-circle-arc,.kin-study[data-step="4"] .st-circle-shift {display:inline}
 .kin-study .st-circle-plate .st-math {font-size:44px}
 /* P10: a single circle carries the description through all five beats. */
-.reveal .kin-circle .st-title {top:96px;font-size:74px}
-.kin-circle .st-circle-plate {grid-template-columns:638px 1fr;gap:26px;top:222px;bottom:202px}
-.kin-circle .st-circle-plate .st-heading {font-size:52px;color:#ffc994;margin-bottom:20px}
-.kin-circle .st-circle-plate .st-copy {font-size:46px;font-weight:600;color:#fff3e1;line-height:1.44}
-.kin-circle .st-circle-plate .st-math {font-size:52px;color:#bfead7;line-height:1.53;margin-top:22px}
-.kin-circle .st-circle-plate [data-beat="4"] .st-math {font-size:47px}
+.reveal .kin-circle .st-title {top:97px;font-size:68px}
+.kin-circle .st-circle-plate {grid-template-columns:613px 1fr;gap:45px;top:213px;bottom:206px}
+.kin-circle .st-circle-plate .st-heading {font-size:44px;color:#ffc994;margin-bottom:21px}
+.kin-circle .st-circle-plate .st-copy {font-size:41px;font-weight:600;color:#fff3e1;line-height:1.51}
+.kin-circle .st-circle-plate .st-math {font-size:46px;color:#bfead7;line-height:1.48;margin-top:23px}
+.kin-circle .st-circle-plate [data-beat="4"] .st-math {font-size:43px}
 .kin-circle .p10-axis {fill:none;stroke:#b6c9c1;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .kin-circle .p10-guide {fill:none;stroke:#abe5cc;stroke-width:4;stroke-dasharray:9 7}
-.kin-circle .p10-var {font:italic 49px/1 var(--kin-math);fill:#fff3e1;paint-order:stroke fill;stroke:#142628;stroke-width:7;stroke-linejoin:round}
+.kin-circle .p10-var {font:italic 45px/1 var(--kin-math);fill:#fff3e1;paint-order:stroke fill;stroke:#142628;stroke-width:7;stroke-linejoin:round}
 .kin-circle .p10-radius {fill:none;stroke:#afe3cb;stroke-width:6;stroke-linecap:round}
 .kin-circle .p10-start,.kin-circle .p10-angle {display:none}
 .kin-circle:is([data-step="0"],[data-step="3"]) .p10-start,.kin-circle:is([data-step="0"],[data-step="1"],[data-step="3"]) .p10-angle {display:inline}
 .kin-circle:is([data-step="3"],[data-step="4"]) .p10-radius {stroke:#8eb2a5;stroke-width:4}
 .kin-circle #st-circle-point {fill:#ffd19b}
-.kin-circle .st-circle-control {top:680px;left:819px;right:124px;color:#fff3e1;font:700 42px/1 var(--kin-serif);gap:20px}
-.kin-circle .st-circle-control output {font-size:46px;color:#ffc994;text-align:right}
+.kin-circle .st-circle-control {top:676px;left:822px;right:128px;color:#fff3e1;font:700 39px/1.16 var(--kin-serif);gap:22px}
+.kin-circle .st-circle-control output {font-size:42px;color:#ffc994;text-align:right}
 .kin-circle .st-circle-control input {margin:0;appearance:none;background:transparent}
 .kin-circle .st-circle-control input::-webkit-slider-runnable-track {height:8px;background:#abbfb3;border-radius:10px}
 .kin-circle .st-circle-control input::-webkit-slider-thumb {appearance:none;width:28px;height:28px;margin-top:-10px;border:3px solid #142628;border-radius:50%;background:#ffce95;box-shadow:0 0 0 2px #ffce95}
 .kin-circle .st-circle-control input::-moz-range-track {height:8px;background:#abbfb3;border-radius:10px}
 .kin-circle .st-circle-control input::-moz-range-thumb {width:24px;height:24px;border:3px solid #142628;border-radius:50%;background:#ffce95}
-.kin-circle .st-foot {top:765px;bottom:auto;border-top:2px solid #58766d}
-.reveal .kin-circle .st-foot .st-copy {font:600 46px/1.26 var(--kin-serif);color:#fff2df;text-align:center}
+.kin-circle .st-foot {top:761px;bottom:auto;padding-top:25px;border-top:2px solid #58766d}
+.reveal .kin-circle .st-foot .st-copy {font:600 42px/1.30 var(--kin-serif);color:#fff2df;text-align:center}
 .reveal .slides>section.kin-study.study-snow {--st-paper:#eaf0ef;--st-ink:#203338;--st-muted:#4c646b;--st-proof:#1b6269;--st-accent:#95593f;--st-line:#9aadb0}
 .kin-study .st-vole-plate {grid-template-columns:660px 1fr;gap:34px;top:222px;bottom:168px}
 .kin-study .st-vole-control {position:absolute;top:671px;left:798px;right:110px}
@@ -222,70 +221,31 @@
 .kin-study:is([data-step="1"],[data-step="3"]) .st-vole-vector {display:inline}
 .kin-study .st-vole-plate #st-vole-figure {align-self:start;margin-top:12px}
 /* P11: maintain a common metric scale and keep the reading outside the plot. */
-.reveal .kin-vole .st-title {top:95px;font-size:73px}
-.kin-vole .st-vole-plate {grid-template-columns:712px 1fr;gap:28px;top:218px;bottom:203px}
-.kin-vole .st-vole-plate .st-heading {font-size:49px;color:#783f27;margin-bottom:20px}
-.kin-vole .st-vole-plate .st-copy {font-size:45px;font-weight:600;line-height:1.43;color:#1a3138}
-.kin-vole .st-vole-plate .st-proof {font-size:46px;color:#14505a;margin-top:22px}
-.kin-vole .st-vole-plate .st-math {font-size:50px;color:#14505a;line-height:1.46;margin-top:12px}
+.reveal .kin-vole .st-title {top:97px;font-size:67px}
+.kin-vole .st-vole-plate {grid-template-columns:680px 1fr;gap:53px;top:211px;bottom:210px}
+.kin-vole .st-vole-plate .st-heading {font-size:44px;color:#783f27;margin-bottom:20px}
+.kin-vole .st-vole-plate .st-copy {font-size:41px;font-weight:600;line-height:1.51;color:#1a3138}
+.kin-vole .st-vole-plate .st-proof {font-size:42px;color:#14505a;margin-top:23px}
+.kin-vole .st-vole-plate .st-math {font-size:45px;color:#14505a;line-height:1.46;margin-top:15px}
 .reveal .kin-vole .st-vole-plate .p11-result {margin-top:20px}
 .kin-vole .p11-grid,.kin-vole .p11-axis,.kin-vole .p11-guide,.kin-vole .p11-arrow {fill:none}
 .kin-vole .p11-grid {stroke:#a7bebc;stroke-width:1.5}
 .kin-vole .p11-axis {stroke:#436769;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .kin-vole .p11-guide {stroke:#658987;stroke-width:3;stroke-dasharray:8 7}
 .kin-vole .p11-arrow {stroke:#195761;stroke-width:6;stroke-linecap:round}
-.kin-vole .p11-var {font:italic 42px/1 var(--kin-math);fill:#1a3138;paint-order:stroke fill;stroke:#eaf0ef;stroke-width:6}
+.kin-vole .p11-var {font:italic 40px/1 var(--kin-math);fill:#1a3138;paint-order:stroke fill;stroke:#eaf0ef;stroke-width:6}
 .kin-vole .p11-ticks {font:400 41px/1 var(--kin-math);fill:#385a5c;paint-order:stroke fill;stroke:#eaf0ef;stroke-width:6}
 .kin-vole .p11-angle,.kin-vole .p11-target {display:none}
 .kin-vole[data-step="1"] .p11-angle,.kin-vole[data-step="2"] .p11-target {display:inline}
 .kin-vole path.p11-angle {stroke:#a4502c;stroke-width:4;fill:none}
 .kin-vole text.p11-angle {fill:#81411f}
 .kin-vole .p11-target {stroke:#a4502c;stroke-width:5;fill:none}
-.kin-vole .st-vole-control {top:679px;left:869px;right:115px;color:#182e32;font:700 42px/1 var(--kin-serif);gap:20px}
-.kin-vole .st-vole-control output {font-size:44px;color:#14505a;text-align:right;min-width:132px;white-space:nowrap}
+.kin-vole .st-vole-control {top:676px;left:862px;right:120px;color:#182e32;font:700 39px/1.16 var(--kin-serif);gap:23px}
+.kin-vole .st-vole-control output {font-size:41px;color:#14505a;text-align:right;min-width:126px;white-space:nowrap}
 .kin-vole .st-vole-control input {margin:0;appearance:none;background:transparent}
 .kin-vole .st-vole-control input::-webkit-slider-runnable-track {height:8px;background:#718b83;border-radius:12px}
 .kin-vole .st-vole-control input::-webkit-slider-thumb {appearance:none;width:28px;height:28px;margin-top:-10px;border:3px solid #eaf0ef;border-radius:50%;background:#1d5355;box-shadow:0 0 0 2px #1d5355}
 .kin-vole .st-vole-control input::-moz-range-track {height:8px;background:#718b83;border-radius:12px}
 .kin-vole .st-vole-control input::-moz-range-thumb {width:24px;height:24px;border:3px solid #eaf0ef;border-radius:50%;background:#1d5355}
-.kin-vole .st-foot {top:765px;bottom:auto;border-top:2px solid #b1c5bf}
-.reveal .kin-vole .st-foot .st-copy {font:600 45px/1.26 var(--kin-serif);color:#1a3138;text-align:center}
-.kin-study .st-recall {position:absolute;left:80px;right:80px;top:244px;bottom:139px;display:grid;grid-template-columns:825px 1fr;gap:65px;align-items:center}
-.kin-study .st-recall .st-math {font-size:45px}
-.reveal .kin-study .st-recall .st-copy {line-height:1.52}
-.kin-study .st-recall-symbols {height:488px}
-.kin-study .st-recall-symbols svg {overflow:visible}
-.kin-study .st-recall-tag {fill:var(--st-muted);font:400 28px/1 var(--kin-sans)}
-/* P12: one readable question and one diagram at a time. */
-.reveal .kin-recall .st-title {top:95px;font-size:73px}
-.kin-recall .st-recall {left:80px;right:80px;top:225px;bottom:178px;grid-template-columns:834px 558px;gap:48px}
-.kin-recall .st-recall .st-heading {font-size:50px;color:#773f28;margin-bottom:24px}
-.reveal .kin-recall .st-recall .st-copy {font-size:47px;font-weight:600;line-height:1.45;color:#182e32}
-.reveal .kin-recall .st-recall .p12-follow {margin-top:23px}
-.kin-recall .st-recall .st-math {font-size:57px;color:#19565a}
-.kin-recall .p12-options {font:600 44px/1.48 var(--kin-serif);color:#182e32;margin:20px 0 0;padding-left:57px}
-.kin-recall .p12-options li::marker {font-family:var(--kin-math);color:#773f28}
-.kin-recall .st-recall-symbols .st-axis {stroke:#3e6662;stroke-width:4;stroke-linecap:round}
-.kin-recall .st-recall-symbols .st-guide {stroke:#7b938a;stroke-width:3.5}
-.kin-recall .st-recall-symbols .st-symbol {font-size:50px}
-.kin-recall .st-recall-symbols .st-recall-tag {font:600 44px/1 var(--kin-serif);fill:#182e32;paint-order:stroke fill;stroke:#f4f0e4;stroke-width:8;stroke-linejoin:round}
-.kin-recall .st-recall-symbols .st-svg-proof {stroke-width:6}
-.kin-recall .st-foot {top:765px;bottom:auto;border-top:2px solid #bac6b7}
-.reveal .kin-recall .st-foot .st-copy {font:600 45px/1.26 var(--kin-serif);color:#182e32;text-align:center}
-/* P13: separate today's work from both sources of later work. */
-.reveal .kin-homework .st-title {top:96px;font-size:82px}
-.kin-homework .st-assignment {position:absolute;top:232px;left:80px;right:80px;bottom:155px}
-.kin-homework .p13-now {display:grid;grid-template-columns:900px 470px;gap:70px;align-items:center}
-.reveal .kin-homework .p13-now h3,.reveal .kin-homework .p13-later h3 {font:700 52px/1.22 var(--kin-serif);color:#ffc994;margin:0}
-.reveal .kin-homework .p13-big {font:400 153px/1.13 var(--kin-math);color:#fff2db;letter-spacing:.002em;margin:13px 0 23px}
-.reveal .kin-homework .p13-copy {font:600 47px/1.4 var(--kin-serif);color:#fff2db}
-.kin-homework .p13-axis {stroke:#a6c6b8;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.kin-homework .p13-var {font:italic 49px/1 var(--kin-math);fill:#fff2db}
-.kin-homework .p13-later {width:100%;padding-top:10px}
-.kin-homework .p13-row {display:grid;grid-template-columns:680px 1fr;gap:42px;align-items:center;border-top:1px solid #72918a;padding:29px 0}
-.kin-homework .p13-row:first-of-type {margin-top:40px}
-.reveal .kin-homework .p13-row p {font:600 44px/1.3 var(--kin-serif);color:#fff2db}
-.kin-homework .p13-row b {font:500 59px/1.25 var(--kin-serif);color:#c9efdf;white-space:nowrap}
-.kin-homework .p13-row.p13-workbook {grid-template-columns:530px 1fr}
-.kin-homework .st-foot {top:765px;bottom:auto;border-top:2px solid #5d7e74}
-.reveal .kin-homework .st-foot p {font:600 47px/1.25 var(--kin-serif);color:#fff2db;text-align:center}
+.kin-vole .st-foot {top:761px;bottom:auto;padding-top:25px;border-top:2px solid #b1c5bf}
+.reveal .kin-vole .st-foot .st-copy {font:600 42px/1.30 var(--kin-serif);color:#1a3138;text-align:center}
