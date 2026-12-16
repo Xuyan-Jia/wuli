@@ -8,7 +8,7 @@
 
 | 课件 | 内容与状态 |
 | --- | --- |
-| [力学 · §1.1 确定质点位置的方法](courses/mechanics/kinematics-1-1/index.html) | 11 页。已更新至 P11「雪地里的脚印，藏着时刻。」。 |
+| [力学 · §1.1 确定质点位置的方法](courses/mechanics/kinematics-1-1/index.html) | 12 页。已更新至 P12「合上书，重新描述一次运动。」。 |
 | [光学 · 薄膜干涉](courses/optics/thin-film/index.html) | 18 页教学内容，保留为前期试作，尚不是完整一节；暂不继续扩页。临时字号标定已退出正式放映，可在 [Git 历史](https://github.com/Xuyan-Jia/wuli/blob/3284b7afa49a8d00e41b21d020a4373c6236fc6c/courses/optics/thin-film/index.html#L287) 恢复。 |
 
 ### 力学接续点
@@ -24,6 +24,7 @@
 | P09 | 轨迹只画形状，方程还给时间。 |
 | P10 | 同一个圆，三种写法。 |
 | P11 | 雪地里的脚印，藏着时刻。 |
+| P12 | 合上书，重新描述一次运动。 |
 
 教材、参考课件和习题编号已对照到现有放映画面，详见 [§1.1 覆盖与接续清单](docs/kinematics-1-1-coverage.md)。P04 用同图叠影讲汽车平动、制动前倾与转弯。接下来从参考系、坐标系着手，完成本节知识与题目闭环。P03 旧方案已退出当前课件，[仍可从 Git 历史查阅](https://github.com/Xuyan-Jia/wuli/commit/f46d807702802a91b558ef9ff52dda81efa000a3)。
 

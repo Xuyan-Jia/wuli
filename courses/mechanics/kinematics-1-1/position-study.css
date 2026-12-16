@@ -80,3 +80,9 @@
 .kin-study .st-vole-vector {display:none}
 .kin-study:is([data-step="1"],[data-step="3"]) .st-vole-vector {display:inline}
 .kin-study .st-vole-plate #st-vole-figure {align-self:start;margin-top:12px}
+.kin-study .st-recall {position:absolute;left:80px;right:80px;top:244px;bottom:139px;display:grid;grid-template-columns:825px 1fr;gap:65px;align-items:center}
+.kin-study .st-recall .st-math {font-size:45px}
+.reveal .kin-study .st-recall .st-copy {line-height:1.52}
+.kin-study .st-recall-symbols {height:488px}
+.kin-study .st-recall-symbols svg {overflow:visible}
+.kin-study .st-recall-tag {fill:var(--st-muted);font:400 28px/1 var(--kin-sans)}
