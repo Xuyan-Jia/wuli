@@ -82,27 +82,18 @@ try {
       assert.equal(numbers.length,6);
       assert.ok(numbers.every(metrics=>metrics.join('|')===numbers[0].join('|')),'Section numbers must share the same type and dimensions');
       assert.equal(await routes.evaluate(()=>document.documentElement.scrollWidth),390);
-      await routes.getByRole('button',{name:'播放时间切片'}).waitFor();
-      const clock=routes.locator('#folio-time');
-      assert.equal(await clock.inputValue(),'4');
-      await clock.press('Home');
-      assert.equal(await routes.locator('.folio-sample.elapsed').count(),1);
-      await clock.press('End');
-      assert.equal(await routes.locator('.folio-sample.elapsed').count(),7);
-      await routes.getByText('观察挑战',{exact:true}).click();
-      await routes.getByRole('button',{name:'0–1 s'}).click();
-      assert.equal(await clock.inputValue(),'1');
-      assert.match(await routes.locator('.folio-feedback').innerText(),/对照/);
-      await routes.getByRole('button',{name:'5–6 s'}).click();
-      assert.equal(await clock.inputValue(),'6');
-      assert.match(await routes.locator('.folio-feedback').innerText(),/平均速率/);
+      await routes.locator('.chapter-stars img').evaluate(img=>img.decode());
+      assert.equal(await routes.locator('.chapter-sections a').count(),6);
       await routes.getByRole('link',{name:/§1\.1.*打开课件/}).click();
       await routes.locator('#mk-1-1-01.present').waitFor();
       await routes.getByRole('link',{name:/返回章节/}).click();
-      await routes.getByRole('link',{name:/§1\.2.*下一节/}).click();
-      await routes.getByText('这一节的课件尚未发布。').waitFor();
-      await routes.getByRole('link',{name:/返回分节目录/}).click();
-      await routes.getByRole('heading',{name:'分节目录'}).waitFor();
+      for(const n of [2,3,4,5,6]){
+        await routes.locator('.chapter-sections a').nth(n-1).click();
+        await routes.getByText('这一节的课件尚未发布。').waitFor();
+        assert.ok(new URL(routes.url()).pathname.endsWith(`/kinematics-1-${n}/index.html`));
+        await routes.getByRole('link',{name:/返回分节目录/}).click();
+        await routes.getByRole('heading',{name:'分节目录'}).waitFor();
+      }
     } finally { await routes.close(); }
     for(const viewport of views){
       const page=await browser.newPage({viewport,reducedMotion:'reduce'});

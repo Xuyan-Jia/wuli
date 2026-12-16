@@ -13,7 +13,7 @@
 
 ### 力学接续点
 
-从首页进入[第一章 · 质点运动学](courses/mechanics/kinematics/index.html)可选择小节。§1.1 进入课件；[§1.2](courses/mechanics/kinematics-1-2/index.html)已保留独立地址，尚未发布课件。下一章可沿用分节目录版式。第一章入口的时间切片、馆藏素材和教学参考见[分节页设计说明](docs/kinematics-chapter-design.md)。
+从首页进入[第一章 · 质点运动学](courses/mechanics/kinematics/index.html)，可在星轨背景上进入六个小节。§1.1 可放映，§1.2–§1.6 已有独立入口，尚未发布课件。
 
 | 现有放映页 | 教学内容 |
 | --- | --- |

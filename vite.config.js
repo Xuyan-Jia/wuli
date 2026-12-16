@@ -37,6 +37,22 @@ export default defineConfig({
                     new URL('./courses/mechanics/kinematics-1-1/index.html', import.meta.url)
                 ),
 
+                kinematics13: fileURLToPath(
+                    new URL('./courses/mechanics/kinematics-1-3/index.html', import.meta.url)
+                ),
+
+                kinematics14: fileURLToPath(
+                    new URL('./courses/mechanics/kinematics-1-4/index.html', import.meta.url)
+                ),
+
+                kinematics15: fileURLToPath(
+                    new URL('./courses/mechanics/kinematics-1-5/index.html', import.meta.url)
+                ),
+
+                kinematics16: fileURLToPath(
+                    new URL('./courses/mechanics/kinematics-1-6/index.html', import.meta.url)
+                ),
+
                 thinFilm: fileURLToPath(
                     new URL(
                         './courses/optics/thin-film/index.html',
