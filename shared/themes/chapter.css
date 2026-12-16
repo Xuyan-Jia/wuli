@@ -1,58 +1,106 @@
-/* Chapter navigation shares the home page palette, not its layout. */
+/* Common chapter navigation and individual section landing pages. */
 .chapter-mast {
   display:flex; align-items:center; justify-content:space-between;
   gap:18px; padding-block:22px;
 }
 .chapter-mast nav {display:flex; align-items:center; gap:12px; color:var(--muted); font-size:14px}
-.chapter-mast nav a:hover,.chapter-image figcaption a:hover {color:var(--gold); text-decoration:underline; text-underline-offset:4px}
+.chapter-mast nav a:hover,.atlas-photo figcaption a:hover {color:var(--gold); text-decoration:underline; text-underline-offset:4px}
 .chapter-main {padding-bottom:clamp(44px,7vw,104px)}
-.chapter-lead {
-  display:grid; grid-template-columns:minmax(0, .88fr) minmax(0, 1.12fr);
-  gap:clamp(24px,6vw,92px); align-items:center; padding-block:36px 48px;
-}
-.chapter-intro h1,.chapter-placeholder h1 {
-  font:600 clamp(38px,5.25vw,76px)/1.26 var(--serif);
+.chapter-placeholder {max-width:900px; margin:clamp(60px,11vw,145px) auto 0}
+.chapter-placeholder h1 {
+  font:600 clamp(36px,5.7vw,70px)/1.26 var(--serif);
   letter-spacing:.025em; margin:14px 0 18px;
 }
 .chapter-deck {max-width:27em; font-size:clamp(16px,1.55vw,20px); color:var(--muted); line-height:1.8}
-.chapter-image img {
-  width:100%; aspect-ratio:2.1; object-fit:cover; object-position:50% 60%;
-  border-radius:3px;
-}
-.chapter-image figcaption {margin-top:8px; font-size:11px; color:var(--muted); text-align:right}
-.chapter-directory {max-width:1000px; margin-inline:auto}
-.chapter-directory-head {
-  display:flex; justify-content:space-between; align-items:baseline;
-  gap:16px; margin-bottom:16px; padding-inline:20px;
-}
-.chapter-directory-head h2 {font:600 clamp(25px,2.9vw,34px)/1.35 var(--serif); letter-spacing:.035em}
-.chapter-directory-head p {font:400 13px/1.5 var(--sans); letter-spacing:.05em; color:var(--muted)}
-.chapter-sections {list-style:none; margin:0; padding:0; border-top:1px solid var(--rule)}
-.chapter-row {
-  display:grid; grid-template-columns:72px minmax(0,1fr) auto; align-items:center;
-  gap:14px; min-height:68px; padding:13px 20px;
-  border-bottom:1px solid var(--rule);
-}
-a.chapter-row {transition:background .18s}
-a.chapter-row:hover,a.chapter-row:focus-visible {background:#20353d}
-.chapter-row.available {background:#1a2b33}
-.chapter-number {font:400 22px/1 Georgia,serif; font-variant-numeric:lining-nums; color:var(--gold)}
-.chapter-row-title {font:600 clamp(17px,2vw,23px)/1.5 var(--serif); min-width:0}
-.chapter-row-state {color:var(--gold); font-size:13px; white-space:nowrap}
-.chapter-row-state span {margin-left:7px; font-size:17px}
-.chapter-row.pending :is(.chapter-number,.chapter-row-state) {color:var(--muted)}
-.chapter-row.pending .chapter-row-title {color:#c1ccca}
-.chapter-placeholder {max-width:900px; margin:clamp(60px,11vw,145px) auto 0}
-.chapter-placeholder h1 {font-size:clamp(36px,5.7vw,70px)}
 .chapter-placeholder .course-action {gap:12px}
 .chapter-placeholder .course-action:hover span {transform:translateX(-4px)}
-@media(max-width:700px) {
+
+/* The star trails open the chapter; below, each section gets its own figure. */
+.chapter-atlas {
+  --atlas-ink:#f5eee0; --atlas-mist:#bac9c9; --atlas-gold:#efcb89;
+  --atlas-rule:#32484e; --atlas-panel:#13232a;
+  background:#0e191f; color:var(--atlas-ink);
+}
+.atlas-hero {
+  position:relative; isolation:isolate; min-height:clamp(300px,32vw,405px);
+  display:flex; align-items:center; padding:clamp(32px,5.4vw,79px);
+  overflow:hidden; border-radius:3px; background:#101d26;
+}
+.atlas-photo {position:absolute; inset:0; z-index:-1}
+.atlas-photo img {width:100%; height:100%; object-fit:cover; object-position:52% 57%}
+.atlas-photo::after {
+  position:absolute; inset:0; content:""; pointer-events:none;
+  background:linear-gradient(90deg,#101c25 0%,rgb(16 28 37 / .97) 19%,rgb(16 28 37 / .81) 37%,rgb(16 28 37 / .36) 58%,transparent 78%),
+    linear-gradient(0deg,rgb(7 13 19 / .72),transparent 32%);
+}
+.atlas-photo figcaption {
+  position:absolute; right:16px; bottom:12px; z-index:1;
+  color:#dee4de; font-size:11px; text-shadow:0 1px 4px #0b151a;
+}
+.atlas-intro {max-width:min(100%,620px)}
+.atlas-kicker {display:flex; align-items:center; gap:12px; color:var(--atlas-gold); font-size:13px; letter-spacing:.16em}
+.atlas-kicker span {display:block; width:27px; height:1px; background:currentColor}
+.atlas-intro h1 {font:600 clamp(39px,6.4vw,94px)/1.1 var(--serif); letter-spacing:.025em; margin:20px 0}
+.atlas-deck {font-size:clamp(15px,1.57vw,21px); color:#d5ddda; line-height:1.75; text-wrap:pretty}
+
+.atlas-directory {margin-top:clamp(34px,4.15vw,63px)}
+.atlas-directory-head {display:flex; align-items:baseline; gap:16px; margin-bottom:20px}
+.atlas-directory-head h2 {font:600 clamp(28px,3.05vw,40px)/1.3 var(--serif); letter-spacing:.03em}
+.atlas-directory-head > span {font-size:13px; color:var(--atlas-mist); letter-spacing:.08em}
+.atlas-grid {
+  list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px; padding:0; margin:0;
+}
+.atlas-grid > li {display:flex; min-width:0}
+.atlas-card {
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(88px,12vw,156px);
+  align-items:center; column-gap:clamp(12px,2vw,24px);
+  width:100%; min-height:163px; padding:18px 23px; border:1px solid var(--atlas-rule);
+  border-radius:3px; background:var(--atlas-panel);
+  transition:background .18s,border-color .18s;
+}
+.atlas-card.available {background:#1a2c34; border-color:#627676}
+.atlas-card.next {background:#172932; border-color:#526b70}
+a.atlas-card:is(:hover,:focus-visible) {background:#233841; border-color:var(--atlas-gold)}
+.atlas-card-text {display:grid; align-self:stretch; grid-template-rows:auto 1fr auto; align-items:start; gap:7px}
+.atlas-card .chapter-number {
+  /* One set of lining, tabular glyphs and a single size for all six rows. */
+  display:block; width:max-content;
+  font:500 23px/1.06 ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+  font-variant-numeric:lining-nums tabular-nums; font-synthesis:none;
+  letter-spacing:-.04em; color:var(--atlas-gold);
+}
+.atlas-card h3 {font:600 clamp(18px,2vw,26px)/1.42 var(--serif); text-wrap:balance}
+.atlas-phrase {display:inline-block; white-space:nowrap}
+.atlas-state {width:max-content; color:var(--atlas-gold); font-size:13px}
+.atlas-state span {display:inline-block; margin-left:6px}
+.atlas-card.pending h3 {color:#c9d2cf}
+.atlas-card.pending .atlas-state {color:var(--atlas-mist)}
+.atlas-glyph {width:100%; max-width:146px; justify-self:end}
+.atlas-glyph path,.atlas-glyph circle {
+  fill:none; stroke:#829fa1; stroke-width:1.15; stroke-linejoin:round;
+  stroke-linecap:round; vector-effect:non-scaling-stroke;
+}
+.atlas-glyph .guide {stroke:#78979b; stroke-dasharray:3 5}
+.atlas-glyph .signal {stroke:#e3bd7e; stroke-width:1.65}
+.atlas-glyph .node {fill:#e3bd7e; stroke:none}
+.atlas-card.pending .atlas-glyph .signal {stroke:#aac0bc}
+.atlas-card.pending .atlas-glyph .node {fill:#aac0bc}
+@media(max-width:760px) {
   .chapter-mast {padding-block:16px}
-  .chapter-lead {grid-template-columns:1fr; padding-block:18px 31px; gap:18px}
-  .chapter-intro h1 {margin-block:9px 10px}
-  .chapter-image img {aspect-ratio:2.45}
-  .chapter-directory-head {padding-inline:0}
-  .chapter-row {grid-template-columns:44px minmax(0,1fr) auto; gap:10px; padding:11px 5px}
-  .chapter-number {font-size:19px}
-  .chapter-row-state {font-size:12px}
+  .atlas-grid {grid-template-columns:1fr}
+  .atlas-hero {min-height:285px; padding:24px}
+  .atlas-photo img {object-position:54% 58%}
+  .atlas-photo::after {
+    background:linear-gradient(90deg,rgb(16 28 37 / .98),rgb(16 28 37 / .72) 52%,rgb(16 28 37 / .16)),
+      linear-gradient(0deg,rgb(7 13 19 / .82),transparent 32%);
+  }
+  .atlas-intro h1 {margin:15px 0}
+  .atlas-card {grid-template-columns:minmax(0,1fr) 86px; min-height:130px; padding:15px 16px}
+  .atlas-card .chapter-number {font-size:20px}
+}
+@media(max-width:370px) {
+  .atlas-hero {padding:20px}
+  .atlas-intro h1 {font-size:36px}
+  .atlas-card {grid-template-columns:minmax(0,1fr) 66px; column-gap:10px; padding-inline:12px}
 }

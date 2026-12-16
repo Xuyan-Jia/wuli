@@ -74,6 +74,13 @@ try {
       await routes.getByRole('link',{name:'进入第一章'}).click();
       await routes.getByRole('heading',{name:'分节目录'}).waitFor();
       assert.equal(await routes.locator('.chapter-sections > li').count(),6);
+      await routes.evaluate(()=>document.fonts.ready);
+      const numbers=await routes.locator('.chapter-number').evaluateAll(labels=>labels.map(el=>{
+        const css=getComputedStyle(el),box=el.getBoundingClientRect();
+        return [css.fontFamily,css.fontSize,css.fontWeight,css.fontVariantNumeric,box.width,box.height];
+      }));
+      assert.equal(numbers.length,6);
+      assert.ok(numbers.every(metrics=>metrics.join('|')===numbers[0].join('|')),'Section numbers must share the same type and dimensions');
       assert.equal(await routes.evaluate(()=>document.documentElement.scrollWidth),390);
       await routes.getByRole('link',{name:/§1\.1.*打开课件/}).click();
       await routes.locator('#mk-1-1-01.present').waitFor();
