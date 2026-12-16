@@ -116,13 +116,13 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .kin-car .meta {top:46px;color:var(--p4-muted);font:400 24px/1.4 var(--kin-sans);letter-spacing:1.15px}
 .reveal .kin-car h2 {position:absolute;top:99px;left:80px;font:700 65px/1.24 var(--p4-serif);letter-spacing:.015em;color:var(--p4-ink)}
 .kin-car .p4-story {position:absolute;left:80px;top:278px;width:486px;height:422px;z-index:2}
-.kin-car .p4-beat {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:24px;visibility:hidden;opacity:0;pointer-events:none}
+.kin-car .p4-beat {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:20px;visibility:hidden;opacity:0;pointer-events:none}
 .kin-car:not([data-phase]) .p4-predict,.kin-car[data-phase="0"] .p4-predict,
 .kin-car[data-phase="1"] .p4-translate,.kin-car[data-phase="2"] .p4-pitch,.kin-car[data-phase="3"] .p4-turn {visibility:visible;opacity:1}
 .reveal .kin-car h3 {color:var(--p4-a);font:700 40px/1.26 var(--p4-serif);letter-spacing:.015em}
 .reveal .kin-car .p4-beat p {font:400 42px/1.55 var(--p4-serif);color:var(--p4-ink)}
 .reveal .kin-car p.p4-key {font-weight:700;line-height:1.37;color:var(--p4-b);margin-top:4px}
-.kin-car .p4-figure {position:absolute;left:576px;top:211px;width:944px;height:516px;background:#f8f3e9;border-radius:4px}
+.kin-car .p4-figure {position:absolute;left:576px;top:211px;width:944px;height:493px}
 .kin-car #p4-art {display:block;width:944px;height:442px;max-width:none;max-height:none;margin:0;overflow:hidden}
 .kin-car .p4-turn-graphic,.kin-car[data-phase="3"] .p4-side-graphic {display:none}
 .kin-car[data-phase="3"] .p4-turn-graphic {display:inline}
@@ -138,15 +138,15 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .kin-car .p4-letter {font:600 37px/1 var(--kin-math);fill:var(--p4-mark)}
 .kin-car .p4-legend {font:400 25px/1 var(--kin-sans);fill:var(--p4-muted)}
 .kin-car:not([data-phase]) .p4-evidence,.kin-car[data-phase="0"] .p4-evidence {visibility:hidden}
-.kin-car .p4-pitch-note {display:none}
-.kin-car[data-phase="2"] .p4-pitch-note {display:inline}
+.kin-car .p4-pitch-note {display:none;margin-left:auto;font:400 24px/1.25 var(--kin-sans);color:var(--p4-muted);white-space:nowrap}
+.kin-car[data-phase="2"] .p4-pitch-note {display:block}
 .kin-car .p4-turn-road {stroke:var(--p4-road);stroke-width:153;opacity:.68}
 .kin-car .p4-turn-edge {stroke:var(--p4-bg);stroke-width:149}
 .kin-car .p4-route {stroke:var(--p4-a);stroke-width:3.2;stroke-dasharray:6 7;stroke-linecap:round}
 .kin-car .p4-heading {stroke:var(--p4-b);stroke-width:4;stroke-linecap:round}
 .kin-car .p4-center {fill:var(--p4-a);stroke:var(--p4-bg);stroke-width:3}
 .kin-car[data-mode="point"] #p4-top-body,.kin-car[data-mode="point"] .p4-heading-key {visibility:hidden}
-.kin-car .p4-toolbar {position:absolute;inset:438px 35px auto;display:flex;align-items:center;gap:13px;min-height:58px;padding-top:9px;border-top:1px solid #c3c9bf}
+.kin-car .p4-toolbar {position:absolute;inset:421px 35px auto;display:flex;align-items:center;gap:13px;min-height:58px}
 .kin-car .p4-toolbar button {min-height:48px;border:1.5px solid var(--p4-rule);padding:5px 12px;background:transparent;border-radius:3px;color:var(--p4-ink);font:500 25px/1.25 var(--kin-sans);cursor:pointer;white-space:nowrap}
 .kin-car .p4-toolbar #p4-play {background:var(--p4-ink);color:var(--p4-bg);min-width:118px;border-color:var(--p4-ink)}
 .kin-car .p4-toolbar label {font:400 26px/1.2 var(--kin-sans);color:var(--p4-muted);white-space:nowrap;margin-left:4px}
@@ -156,7 +156,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .kin-car .p4-modes {display:none;gap:6px;margin-left:auto}
 .kin-car[data-phase="3"] .p4-modes {display:flex}
 .kin-car .p4-modes button[aria-pressed="true"] {color:var(--p4-bg);background:var(--p4-b);border-color:var(--p4-b)}
-.kin-car .p4-takeaway {position:absolute;left:80px;right:80px;top:771px;padding-top:22px;border-top:1px solid var(--p4-rule)}
+.kin-car .p4-takeaway {position:absolute;left:80px;right:80px;top:747px;padding-top:23px;border-top:1px solid var(--p4-rule)}
 .reveal .kin-car .p4-takeaway p {font:500 40px/1.35 var(--p4-serif);color:var(--p4-ink)}
 .reveal .kin-car p.p4-end-answer,.reveal .kin-car .p4-end-question {display:none}
 .reveal .kin-car p.p4-end-answer {color:var(--p4-b)}
@@ -445,14 +445,13 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
         <line id="p4-guide-a" class="p4-leader p4-a"/><line id="p4-guide-b" class="p4-leader p4-b"/>
         <text id="p4-label-a" class="p4-letter p4-a" text-anchor="middle">A</text>
         <text id="p4-label-b" class="p4-letter p4-b" text-anchor="middle">B</text>
-        <g class="p4-legend" transform="translate(66 426)">
+        <g class="p4-legend" transform="translate(66 411)">
           <path d="M0 0h31" class="p4-ghost"/>
           <text x="44" y="7">起始轮廓</text>
           <circle cx="188" cy="0" r="6" class="p4-track-dot p4-a"/>
           <circle cx="207" cy="0" r="6" class="p4-track-dot p4-b"/>
           <text x="222" y="7">当前标记</text>
           <g class="p4-evidence"><path d="M370 0h39" class="p4-vector p4-b" marker-end="url(#p4-arrow-b)"/><text x="421" y="7">同一时段的位移</text></g>
-          <text class="p4-pitch-note" x="790" y="7" text-anchor="end">前倾幅度夸张示意</text>
         </g>
       </g>
       <g class="p4-turn-graphic">
@@ -463,7 +462,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
           <g id="p4-top-body"><use href="#p4-top-car"/><path d="M104 0H162" class="p4-heading" marker-end="url(#p4-arrow-heading)"/></g>
           <circle id="p4-center" class="p4-center" r="11"/>
         </g>
-        <g class="p4-legend" transform="translate(66 426)">
+        <g class="p4-legend" transform="translate(66 411)">
           <path d="M0 0h34" class="p4-route"/><text x="47" y="7">车身中心的路线</text>
           <g class="p4-heading-key"><path d="M257 0h34" class="p4-heading" marker-end="url(#p4-arrow-heading)"/><text x="305" y="7">车头朝向</text></g>
           <text x="790" y="7" text-anchor="end">俯视示意</text>
@@ -475,6 +474,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
       <label for="p4-time">进度</label>
       <input id="p4-time" type="range" min="0" max="100" step="1" value="70" aria-label="观察进度（百分比）">
       <output id="p4-progress" for="p4-time">70%</output>
+      <small class="p4-pitch-note">前倾幅度夸张示意</small>
       <div class="p4-modes" role="group" aria-label="转弯时保留的运动信息">
         <button id="p4-point-mode" type="button" aria-pressed="false">路线</button>
         <button id="p4-body-mode" type="button" aria-pressed="true">连同朝向</button>
