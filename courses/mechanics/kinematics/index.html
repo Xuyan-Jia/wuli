@@ -7,114 +7,138 @@
   <meta name="description" content="大学物理第一章质点运动学的分节目录。">
   <link rel="stylesheet" href="../../../shared/themes/home.css">
   <link rel="stylesheet" href="../../../shared/themes/chapter.css">
+  <link rel="stylesheet" href="./folio.css">
 </head>
-<body class="chapter-page chapter-atlas">
+<body class="chapter-page mechanics-folio">
   <a class="skip-link" href="#main">跳至主要内容</a>
   <header class="page-width chapter-mast">
     <a class="wordmark" href="../../../index.html" aria-label="悟理首页"><span class="mark" aria-hidden="true">Φ</span><span class="name">悟理<small>WULI</small></span></a>
     <nav aria-label="页面位置"><a href="../../../index.html#courses">课程首页</a><span aria-hidden="true">/</span><span aria-current="page">第一章</span></nav>
   </header>
-  <main id="main" class="page-width chapter-main">
-    <section class="atlas-hero" aria-labelledby="chapter-title">
-      <figure class="atlas-photo">
-        <img src="../kinematics-1-1/assets/stars.webp" alt="国际空间站的长曝光叠加影像中，星光在画面上形成同心弧">
-        <figcaption><a href="https://github.com/Xuyan-Jia/wuli#摄影素材署名">星轨摄影 · NASA / Don Pettit</a></figcaption>
-      </figure>
-      <div class="atlas-intro">
-        <p class="atlas-kicker"><span aria-hidden="true"></span> 力学 · 第一章</p>
+  <main id="main" class="page-width folio-main">
+    <section class="folio-opening" aria-labelledby="chapter-title">
+      <div class="folio-title">
+        <p class="folio-overline"><span>01</span> 力学 · 第一章</p>
         <h1 id="chapter-title">质点运动学</h1>
-        <p class="atlas-deck">沿着时间，追踪一个点的位置。</p>
+        <p class="folio-lede">沿时间，追踪一个点。</p>
+        <p class="folio-intro">一条轨迹告诉我们它经过哪里。<br>给每个位置标上时刻，才知道它怎样走过。</p>
+        <a class="folio-index-link" href="#sections-title">浏览本章六节 <span aria-hidden="true">↓</span></a>
       </div>
+
+      <figure class="folio-instrument" aria-labelledby="motion-title" aria-describedby="motion-description">
+        <figcaption class="folio-instrument-head">
+          <span id="motion-title">时间切片</span><span>运动示意</span>
+        </figcaption>
+        <svg class="folio-trajectory" viewBox="0 0 730 375" role="img" aria-label="一条弯曲轨迹上标出每隔一秒记录的位置，越往后，相邻位置沿轨迹的距离越远。">
+          <defs>
+            <linearGradient id="folio-track-tint" x1="0" y1="1" x2="1" y2="0">
+              <stop stop-color="#6ea9a1"/><stop offset=".62" stop-color="#deeadb"/><stop offset="1" stop-color="#e6a875"/>
+            </linearGradient>
+            <radialGradient id="folio-light">
+              <stop stop-color="#f4b983" stop-opacity=".37"/><stop offset="1" stop-color="#f4b983" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g class="folio-guides" aria-hidden="true">
+            <path d="M25 319Q253 -86 695 66M18 354Q253 -44 707 92M109 353Q302 57 704 154M182 355Q367 118 707 209M259 355Q445 181 713 261"/>
+            <path class="folio-datum" d="M25 352H703M25 354V58M703 354V58"/>
+          </g>
+          <path id="folio-curve" d="M56 323Q257 -25 674 107" fill="none" stroke="url(#folio-track-tint)" stroke-width="2"/>
+          <path id="folio-comparison" d="M56 323Q257 -25 674 107" pathLength="1" hidden/>
+          <g id="folio-samples" aria-hidden="true">
+            <circle class="folio-sample elapsed" cx="56.00" cy="323.00" r="5"/>
+            <circle class="folio-sample elapsed" cx="84.33" cy="277.89" r="5"/>
+            <circle class="folio-sample elapsed" cx="133.68" cy="215.11" r="5"/>
+            <circle class="folio-sample elapsed" cx="213.45" cy="144.71" r="5"/>
+            <circle class="folio-sample elapsed" cx="333.21" cy="87.94" r="5"/>
+            <circle class="folio-sample " cx="491.53" cy="71.55" r="5"/>
+            <circle class="folio-sample " cx="674.00" cy="107.00" r="5"/>
+          </g>
+          <g id="folio-point" transform="translate(333.21 87.94)" aria-hidden="true">
+            <circle r="36" fill="url(#folio-light)"/>
+            <circle class="folio-ring" r="15"/>
+            <circle class="folio-core" r="8"/>
+          </g>
+          <text class="folio-axis-label" x="54" y="351">0 s</text>
+          <text class="folio-axis-label" x="674" y="135" text-anchor="middle">6 s</text>
+        </svg>
+        <div class="folio-controls" hidden>
+          <button type="button" id="folio-play" aria-label="播放时间切片"><span aria-hidden="true">▷</span><span data-play-label>播放</span></button>
+          <label for="folio-time">时刻</label>
+          <input id="folio-time" type="range" min="0" max="6" value="4" step=".01" aria-label="时刻（秒）">
+          <output id="folio-reading" for="folio-time" aria-live="off">4.0 s</output>
+        </div>
+        <p id="motion-description" class="folio-note">每隔一秒留一个点。亮点是当前时刻的位置。</p>
+        <details class="folio-question" hidden>
+          <summary>观察挑战</summary>
+          <p>沿着曲线，哪一秒走得更远？</p>
+          <div class="folio-choices" role="group" aria-label="比较两个一秒区间">
+            <button type="button" data-answer="early" aria-pressed="false">0–1 s</button>
+            <button type="button" data-answer="late" aria-pressed="false">5–6 s</button>
+          </div>
+          <p class="folio-feedback" role="status"></p>
+        </details>
+      </figure>
     </section>
-    <section class="atlas-directory" aria-labelledby="sections-title">
-      <div class="atlas-directory-head">
+
+    <section class="folio-directory" aria-labelledby="sections-title">
+      <div class="folio-directory-title">
+        <p>章节索引</p>
         <h2 id="sections-title">分节目录</h2>
-        <span>六节</span>
       </div>
-      <ol class="chapter-sections atlas-grid">
-        <li>
-          <a class="atlas-card available" href="../kinematics-1-1/index.html">
-            <div class="atlas-card-text">
-              <span class="chapter-number">§1.1</span>
-              <h3>确定质点位置的方法</h3>
-              <span class="atlas-state">打开课件 <span aria-hidden="true">↗</span></span>
-            </div>
-            <svg class="atlas-glyph" viewBox="0 0 140 100" aria-hidden="true" focusable="false">
-                <path class="guide" d="M27 78H125M35 87V11M91 78V29H35"/>
-                <path class="signal" d="M35 78L91 29m-12 2 12-2-3 12"/><circle class="node" cx="91" cy="29" r="3.8"/>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a class="atlas-card next" href="../kinematics-1-2/index.html">
-            <div class="atlas-card-text">
-              <span class="chapter-number">§1.2</span>
-              <h3><span class="atlas-phrase">质点的位移、</span><wbr><span class="atlas-phrase">速度和加速度</span></h3>
-              <span class="atlas-state">下一节 <span aria-hidden="true">↗</span></span>
-            </div>
-            <svg class="atlas-glyph" viewBox="0 0 140 100" aria-hidden="true" focusable="false">
-                <path class="guide" d="M18 83H125M24 88V13"/>
-                <path class="curve" d="M19 71Q77 92 118 16"/>
-                <path class="signal" d="M49 81l52-29m-11 0h11l-5 10"/><circle class="node" cx="72.75" cy="67.75" r="4"/>
-            </svg>
-          </a>
-        </li>
-        <li>
-          <div class="atlas-card pending">
-            <div class="atlas-card-text">
-              <span class="chapter-number">§1.3</span>
-              <h3><span class="atlas-phrase">用直角坐标表示</span><wbr><span class="atlas-phrase">位移、速度和加速度</span></h3>
-              <span class="atlas-state">未开放</span>
-            </div>
-            <svg class="atlas-glyph" viewBox="0 0 140 100" aria-hidden="true" focusable="false">
-                <path class="guide" d="M25 77H127M31 86V12M31 31H108V77"/>
-                <path class="signal" d="M31 77h77M31 77V31"/><circle class="node" cx="108" cy="31" r="3.8"/>
-            </svg>
-          </div>
-        </li>
-        <li>
-          <div class="atlas-card pending">
-            <div class="atlas-card-text">
-              <span class="chapter-number">§1.4</span>
-              <h3><span class="atlas-phrase">用自然坐标表示</span><wbr><span class="atlas-phrase">位移、速度和加速度</span></h3>
-              <span class="atlas-state">未开放</span>
-            </div>
-            <svg class="atlas-glyph" viewBox="0 0 140 100" aria-hidden="true" focusable="false">
-                <path class="curve" d="M18 72Q37 18 69 49T126 27"/>
-                <path class="guide" d="M43 24l52 50"/>
-                <path class="signal" d="M69 49l25-26m-9 3 9-3-3 9"/><circle class="node" cx="69" cy="49" r="3.8"/>
-            </svg>
-          </div>
-        </li>
-        <li>
-          <div class="atlas-card pending">
-            <div class="atlas-card-text">
-              <span class="chapter-number">§1.5</span>
-              <h3><span class="atlas-phrase">圆周运动的</span><wbr><span class="atlas-phrase">角量表示；</span><wbr><span class="atlas-phrase">角量与线量的关系</span></h3>
-              <span class="atlas-state">未开放</span>
-            </div>
-            <svg class="atlas-glyph" viewBox="0 0 140 100" aria-hidden="true" focusable="false">
-                <circle class="guide" cx="69" cy="52" r="33"/>
-                <path class="guide" d="M20 52h100M69 8v89"/>
-                <path class="signal" d="M102 52a33 33 0 0 0-15-28M69 52l18-28"/><circle class="node" cx="87" cy="24" r="3.8"/>
-            </svg>
-          </div>
-        </li>
-        <li>
-          <div class="atlas-card pending">
-            <div class="atlas-card-text">
-              <span class="chapter-number">§1.6</span>
-              <h3><span class="atlas-phrase">不同坐标系中的</span><wbr><span class="atlas-phrase">速度和加速度</span><wbr><span class="atlas-phrase">变换定理简介</span></h3>
-              <span class="atlas-state">未开放</span>
-            </div>
-            <svg class="atlas-glyph" viewBox="0 0 140 100" aria-hidden="true" focusable="false">
-                <path class="guide" d="M24 75h67M24 75V27M63 55h63M63 55V12"/>
-                <path class="signal" d="M24 75l39-20m-10 0 10 0-5 8"/><circle class="node" cx="24" cy="75" r="3.2"/><circle class="node" cx="63" cy="55" r="3.8"/>
-            </svg>
-          </div>
-        </li>
+      <ol class="chapter-sections folio-sections">
+        <li><a class="folio-section live" href="../kinematics-1-1/index.html">
+          <span class="chapter-number">§1.1</span>
+          <span class="folio-section-copy"><span class="folio-section-name">确定质点位置的方法</span><span class="folio-subtitle">参考系 · 坐标 · 位矢</span></span>
+          <span class="folio-status">打开课件 <span aria-hidden="true">↗</span></span>
+        </a></li>
+        <li><a class="folio-section live" href="../kinematics-1-2/index.html">
+          <span class="chapter-number">§1.2</span>
+          <span class="folio-section-copy"><span class="folio-section-name">质点的位移、速度和加速度</span><span class="folio-subtitle">从位置到位置的变化</span></span>
+          <span class="folio-status">下一节 <span aria-hidden="true">↗</span></span>
+        </a></li>
+        <li><div class="folio-section unreleased">
+          <span class="chapter-number">§1.3</span>
+          <span class="folio-section-copy"><span class="folio-section-name"><span class="folio-phrase">用直角坐标表示</span><wbr><span class="folio-phrase">位移、速度和加速度</span></span></span>
+          <span class="folio-status">未开放</span>
+        </div></li>
+        <li><div class="folio-section unreleased">
+          <span class="chapter-number">§1.4</span>
+          <span class="folio-section-copy"><span class="folio-section-name"><span class="folio-phrase">用自然坐标表示</span><wbr><span class="folio-phrase">位移、速度和加速度</span></span></span>
+          <span class="folio-status">未开放</span>
+        </div></li>
+        <li><div class="folio-section unreleased">
+          <span class="chapter-number">§1.5</span>
+          <span class="folio-section-copy"><span class="folio-section-name"><span class="folio-phrase">圆周运动的</span><wbr><span class="folio-phrase">角量表示；</span><wbr><span class="folio-phrase">角量与线量的关系</span></span></span>
+          <span class="folio-status">未开放</span>
+        </div></li>
+        <li><div class="folio-section unreleased">
+          <span class="chapter-number">§1.6</span>
+          <span class="folio-section-copy"><span class="folio-section-name"><span class="folio-phrase">不同坐标系中的</span><wbr><span class="folio-phrase">速度和加速度</span><wbr><span class="folio-phrase">变换定理简介</span></span></span>
+          <span class="folio-status">未开放</span>
+        </div></li>
       </ol>
     </section>
+
+    <aside class="folio-archive" aria-labelledby="folio-archive-title">
+      <figure>
+        <img src="./assets/marey-bird.webp" width="1200" height="227" loading="lazy" alt="马雷在同一底片上记录飞鸟连续几个时刻的姿态">
+        <figcaption><a href="https://www.metmuseum.org/art/collection/search/286544">马雷，《飞鸟》，1886 · 大都会艺术博物馆</a></figcaption>
+      </figure>
+      <div>
+        <p class="folio-label">从影像到测量</p>
+        <h2 id="folio-archive-title">让运动留下痕迹</h2>
+        <p>隔着相同的时间连续曝光，不同的瞬间就留在同一张底片上。定好比例尺，影像也能成为测量记录。</p>
+        <details>
+          <summary>延伸观看与实验</summary>
+          <ul>
+            <li><a href="https://www.nfb.ca/film/pas_de_deux_en/">《双人舞》：麦克拉伦怎样用叠影表现动作</a></li>
+            <li><a href="https://www.compadre.org/osp/webdocs/Tools.cfm?t=Tracker">Tracker：从视频里测量位置随时间的变化</a></li>
+            <li><a href="https://www.thephysicsaviary.com/Physics/Curriculum/singlepage.php?ID=289">运动图像配对：用速度和加速度还原运动</a></li>
+          </ul>
+        </details>
+      </div>
+    </aside>
   </main>
+  <script type="module" src="./folio.js"></script>
 </body>
 </html>

@@ -1,0 +1,153 @@
+/* A chapter as a printed folio: warm paper, one dark motion plate, no card grid. */
+.mechanics-folio {
+  color-scheme:light;
+  --folio-paper:#f2ede2; --folio-ink:#172724; --folio-muted:#485954;
+  --folio-rust:#98452d; --folio-rule:#bdbcb0; --folio-green:#102827;
+  color:var(--folio-ink);
+  background:var(--folio-paper);
+}
+.mechanics-folio a:focus-visible,.mechanics-folio :is(button,input,summary):focus-visible {outline:2px solid var(--folio-rust);outline-offset:4px}
+.mechanics-folio .chapter-mast nav,.mechanics-folio .wordmark {color:var(--folio-ink)}
+.mechanics-folio .wordmark .mark,.mechanics-folio .chapter-mast nav a:hover {color:var(--folio-rust)}
+.mechanics-folio .skip-link {background:var(--folio-green);color:white}
+.folio-main {padding-bottom:clamp(46px,6vw,94px); padding-top:12px}
+.folio-opening {
+  display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  align-items:center; gap:clamp(30px,6vw,87px); margin-bottom:clamp(58px,6.5vw,99px);
+}
+.folio-title {padding:9px 0 16px}
+.folio-overline,.folio-label,.folio-directory-title > p {
+  color:var(--folio-rust);font:650 13px/1.45 var(--sans);letter-spacing:.12em;
+}
+.folio-overline {display:flex;align-items:center;gap:13px}
+.folio-overline span {
+  font:400 28px/1 Georgia,serif; letter-spacing:-.035em;
+  padding-right:13px; border-right:1px solid var(--folio-rule);
+}
+.folio-title h1 {
+  font:600 clamp(40px,5vw,79px)/1.18 var(--serif); letter-spacing:.015em;
+  margin:21px 0 31px;
+}
+.folio-lede {font:600 clamp(21px,2.18vw,32px)/1.46 var(--serif);letter-spacing:.025em}
+.folio-intro {font-size:clamp(15px,1.33vw,18px);line-height:1.88;color:var(--folio-muted);margin-top:12px}
+.folio-index-link {
+  width:max-content;display:flex;gap:17px;align-items:center;
+  border-bottom:1px solid var(--folio-rust);padding-bottom:5px;margin-top:31px;
+  font:650 14px/1.5 var(--sans);color:var(--folio-rust);
+}
+.folio-index-link span {font:400 20px/1 Georgia,serif}
+.folio-index-link:hover span {transform:translateY(2px)}
+
+.folio-instrument {
+  color-scheme:dark; margin:0; position:relative; min-width:0;
+  padding:clamp(16px,2.25vw,32px); overflow:hidden;
+  color:#f1eee0; background:radial-gradient(ellipse at 69% 35%,#244642 0%,#162f2d 54%,#102523 100%);
+}
+.folio-instrument-head {
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  color:#ece7d5; font:600 clamp(18px,2.1vw,27px)/1.2 var(--serif);letter-spacing:.05em;
+}
+.folio-instrument-head span+span {font:500 11px/1.4 var(--sans);color:#bdcec6;letter-spacing:.08em}
+.folio-trajectory {width:100%;height:auto;margin:12px 0 6px;overflow:visible}
+.folio-guides path {fill:none;stroke:#739b91;opacity:.31;stroke-width:1}
+.folio-guides .folio-datum {stroke-dasharray:2 6;opacity:.46}
+.folio-sample {fill:#365e54;stroke:#adc5b7;stroke-width:1.2}
+.folio-sample.elapsed {fill:#c9e0ce;stroke:none}
+.folio-core {fill:#ffe1a6}
+.folio-ring {fill:none;stroke:#efb987;stroke-width:1.2;opacity:.86}
+.folio-axis-label {fill:#d7e0d2;font:500 22px/1 ui-monospace,Menlo,Consolas,monospace;}
+.folio-controls {
+  display:grid;grid-template-columns:78px auto minmax(28px,1fr) 66px;align-items:center;
+  gap:12px;font-size:13px;
+}
+.folio-controls[hidden] {display:none}
+.folio-controls button {
+  border:1px solid #78978c;color:#fde3ad;background:transparent;padding:6px;
+  min-height:37px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  white-space:nowrap;cursor:pointer;font:600 13px/1.3 var(--sans);
+}
+.folio-controls button:hover {background:#2b4b45;border-color:#e7be86}
+.folio-controls button span:first-child {font:400 17px/1 Georgia,serif;width:17px}
+.mechanics-folio .folio-controls :is(button,input):focus-visible {outline-color:#ffde9e}
+.folio-controls input {width:100%;min-width:0;margin:0;accent-color:#eec287;cursor:pointer}
+.folio-controls output {font:400 16px/1 ui-monospace,Menlo,Consolas,monospace;text-align:right;color:#f6d8a2}
+.folio-note {margin-top:15px;padding-top:12px;border-top:1px solid #557069;color:#c4d2c9;font-size:12px;line-height:1.55}
+
+#folio-comparison {fill:none;stroke:#fbc17e;stroke-width:5;stroke-linecap:butt}
+#folio-comparison[hidden],.folio-question[hidden] {display:none}
+.folio-question {font-size:13px;line-height:1.6;margin-top:10px;color:#e2e6d9}
+.folio-question summary {width:max-content;cursor:pointer;color:#f7d79d}
+.folio-question summary:focus-visible,.folio-choices button:focus-visible {outline-color:#ffde9e!important}
+.folio-question > p {margin-top:7px}
+.folio-choices {display:flex;gap:8px;margin-top:7px}
+.folio-choices button {
+  border:1px solid #78978c; background:transparent;color:#ffdfaa;cursor:pointer;
+  font:500 13px/1.25 ui-monospace,Menlo,Consolas,monospace;padding:7px 10px;
+}
+.folio-choices button[aria-pressed="true"] {background:#ffdfaa;color:#102827;border-color:#ffdfaa}
+.folio-feedback:not(:empty) {margin-top:7px}
+
+.folio-directory {
+  display:grid;grid-template-columns:minmax(160px,.31fr) minmax(0,1fr);
+  gap:clamp(18px,4vw,58px);border-top:2px solid var(--folio-ink);padding-top:19px;
+}
+.folio-directory-title h2 {font:600 clamp(26px,3.26vw,45px)/1.3 var(--serif);margin-top:7px}
+.folio-sections {list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;padding:0;margin:0;}
+.folio-sections > li {border-top:1px solid var(--folio-rule);display:flex;min-width:0}
+.folio-sections > li:nth-child(-n+2) {border-color:#8d9790}
+.folio-section {
+  position:relative; width:100%;min-height:118px;display:grid;align-items:start;
+  grid-template-columns:61px minmax(0,1fr);grid-template-rows:1fr auto;
+  column-gap:11px;row-gap:5px;padding:14px 8px 13px 0;
+}
+.folio-section.live {color:var(--folio-ink);transition:background .18s;}
+.folio-section.live:is(:hover,:focus-visible) {background:#e8e0d0;}
+.folio-section .chapter-number {
+  display:block;width:max-content;margin-top:3px;
+  color:var(--folio-rust);font:500 20px/1.1 ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+  font-variant-numeric:lining-nums tabular-nums;font-synthesis:none;letter-spacing:-.035em;
+}
+.folio-section-copy {min-width:0}
+.folio-section-name {display:block;font:600 clamp(16px,1.65vw,24px)/1.45 var(--serif)}
+.folio-phrase {display:inline-block}
+.folio-subtitle,.folio-status {display:block;font-size:12px;line-height:1.4;color:var(--folio-muted);}
+.folio-subtitle {margin-top:6px}
+.folio-status {grid-column:2;}
+.folio-status span {margin-left:4px}
+.folio-section.live .folio-status {color:var(--folio-rust);font-weight:650;}
+.folio-section.unreleased .folio-section-name {color:#425450;}
+.folio-archive {
+  margin-top:clamp(46px,6vw,84px);border-top:1px solid var(--folio-rule);padding-top:25px;
+  display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);
+  align-items:start;gap:clamp(20px,5vw,62px);font-size:14px;color:var(--folio-muted);
+}
+.folio-archive figure {align-self:center}
+.folio-archive img {width:100%;height:auto;display:block}
+.folio-archive figcaption {margin-top:7px;font-size:11px;}
+.folio-archive a {color:var(--folio-rust);text-decoration:underline;text-underline-offset:3px}
+.folio-archive h2 {font:600 clamp(23px,2.65vw,35px)/1.4 var(--serif);color:var(--folio-ink);margin:6px 0 10px}
+.folio-archive details {margin-top:13px}
+.folio-archive summary {width:max-content;cursor:pointer;color:var(--folio-rust)}
+.folio-archive ul {margin:8px 0 0;padding-left:20px}
+@media(max-width:1080px) {
+  .folio-opening {gap:30px}
+  .folio-directory {grid-template-columns:1fr;gap:18px}
+  .folio-directory-title {display:flex;align-items:baseline;gap:12px;}
+  .folio-directory-title > p {order:1;}
+  .folio-directory-title h2 {margin:0}
+}
+@media(max-width:760px) {
+  .folio-main {padding-top:14px}
+  .folio-opening {grid-template-columns:1fr;gap:19px;margin-bottom:45px;}
+  .folio-title {padding:0}
+  .folio-title h1 {font-size:clamp(41px,8.2vw,67px);margin:12px 0 17px;}
+  .folio-intro {margin-top:7px}
+  .folio-index-link {margin-top:16px}
+  .folio-archive {grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:560px) {
+  .folio-sections {grid-template-columns:1fr}
+  .folio-section {min-height:91px;}
+  .folio-controls {grid-template-columns:61px auto minmax(21px,1fr) 48px;gap:7px;}
+  .folio-controls output {font-size:13px;}
+}
