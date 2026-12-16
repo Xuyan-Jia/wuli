@@ -1,0 +1,23 @@
+name: Slide readability
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Use the same integrity-pinned tarballs without depending on the regional mirror.
+      - run: |
+          sed -i 's@https://registry.npmmirror.com/@https://registry.npmjs.org/@g' package-lock.json
+          npm ci --registry https://registry.npmjs.org
+      - run: npx --no-install playwright-core install --with-deps chromium
+      - run: npm run test:slides

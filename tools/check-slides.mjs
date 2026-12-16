@@ -1,0 +1,122 @@
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+import { build, createServer, preview } from 'vite';
+import { chromium } from 'playwright-core';
+
+const course = '/courses/mechanics/kinematics-1-1/';
+const shotDir = process.env.SLIDE_SCREENSHOTS;
+const views = [{width:1600,height:900},{width:1024,height:768}];
+const hex = /^#([a-f\d]{6})$/i;
+function channels(color) {
+  const match = hex.exec(color.trim());
+  const nums = match ? match[1].match(/../g).map(x=>parseInt(x,16))
+    : /^rgb\((\d+), (\d+), (\d+)\)$/.exec(color)?.slice(1).map(Number);
+  assert.equal(nums?.length,3,`Expected opaque RGB: ${color}`);
+  return nums;
+}
+function luminance(color) {
+  return channels(color).reduce((sum,v,i)=>{
+    const n=v/255;
+    return sum+[.2126,.7152,.0722][i]*(n<=.04045?n/12.92:((n+.055)/1.055)**2.4);
+  },0);
+}
+function contrast(a,b) {
+  const [light,dark]=[luminance(a),luminance(b)].sort((x,y)=>y-x);
+  return (light+.05)/(dark+.05);
+}
+const keyLabels = '.st-title, .st-meta span, .p6-lesson h3, .p6-lesson p, .p6-math, .p6-alt-grid h3, .p6-alt-grid p, .p6-tuple, .st-foot p, .p6-var, .p6-label';
+const keyMarks = '.p6-axis, .p6-tick, .p6-project, .p6-component, .p6-angle, .p6-height, .p6-point, .p6-origin';
+
+async function check(page, mode, step) {
+  const result=await page.locator('section.kin-study.present').evaluate((slide,{step,keyLabels,keyMarks})=>{
+    const style=getComputedStyle(slide);
+    const visible=s=>[...slide.querySelectorAll(s)].filter(el=>el.getClientRects().length>0 && getComputedStyle(el).visibility==='visible');
+    const bounds=slide.getBoundingClientRect();
+    return {id:slide.id,paper:style.backgroundColor,expected:style.getPropertyValue('--st-paper'),
+      mathErrors:slide.querySelectorAll('.katex-error').length,
+      labels:visible(step===null?'.st-title, .st-meta span':keyLabels).map(el=>{
+        const rect=el.getBoundingClientRect();
+        const clipped=rect.left<bounds.left-1 || rect.top<bounds.top-1 || rect.right>bounds.right+1 || rect.bottom>bounds.bottom+1;
+        return {label:el.textContent,clipped,ink:el instanceof SVGElement?getComputedStyle(el).fill:getComputedStyle(el).color};
+      }),
+      marks:step===null?[]:visible(keyMarks).map(el=>{
+        const cs=getComputedStyle(el);
+        return {label:el.getAttribute('class'),ink:cs.fill==='none'?cs.stroke:cs.fill};
+      })};
+  },{step,keyLabels,keyMarks});
+  const context=`${mode} ${result.id}${step===null?'':` step ${step+1}`}`;
+  assert.deepEqual(channels(result.paper),channels(result.expected),`${context}: background ${result.paper} does not match ${result.expected}`);
+  assert.equal(result.mathErrors,0,context);
+  assert.ok(result.labels.length>=3,`${context}: missing title or labels`);
+  for(const {label,ink,clipped} of result.labels){
+    assert.ok(!clipped,`${context}: clipped label ${label}`);
+    assert.ok(contrast(ink,result.paper)>=4.5,`${context}: unreadable label ${label}: ${ink} on ${result.paper}`);
+  }
+  for(const {label,ink} of result.marks){
+    assert.ok(contrast(ink,result.paper)>=3,`${context}: unreadable mark ${label}`);
+  }
+}
+
+let dev,prod,browser;
+try {
+  await build({logLevel:'error'});
+  dev=await createServer({logLevel:'error',server:{host:'127.0.0.1',port:0}});
+  await dev.listen();
+  prod=await preview({logLevel:'error',preview:{host:'127.0.0.1',port:0}});
+  browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
+  if(shotDir) await mkdir(shotDir,{recursive:true});
+  for(const [mode,server] of [['dev',dev],['preview',prod]]){
+    const origin=server.resolvedUrls.local[0].replace(/\/$/,'');
+    for(const viewport of views){
+      const page=await browser.newPage({viewport,reducedMotion:'reduce'});
+      page.setDefaultTimeout(12000);
+      const errors=[];
+      page.on('pageerror',error=>errors.push(error.message));
+      const next=()=>page.keyboard.press('ArrowRight');
+      const goto=async n=>{
+        const id=`mk-1-1-${String(n).padStart(2,'0')}`;
+        await page.goto(origin+course+'?slide-check='+n+'#/'+id);
+        await page.locator(`#${id}.present`).waitFor();
+        await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
+        await page.evaluate(()=>document.fonts.ready);
+      };
+      try {
+        // Check both base palettes and all per-slide paper variants.
+        for(const n of [5,6,7,8,9,10,11,12,13]){
+          await goto(n);
+          await check(page,mode,null);
+        }
+        await goto(6);
+        for(const full of [false,true]){
+          if(full) {
+            await page.getByRole('button',{name:'全屏放映'}).click();
+            await page.waitForFunction(()=>Boolean(document.fullscreenElement));
+          }
+          for(let step=0;step<4;step++){
+            if(step>0) await next();
+            await page.locator(`#mk-1-1-06.present[data-step="${step}"]`).waitFor();
+            await check(page,`${mode} ${viewport.width}×${viewport.height}${full?' fullscreen':''}`,step);
+            if(shotDir){
+              await page.locator('#mk-1-1-06.present').screenshot({
+                path:`${shotDir}/${mode}-${viewport.width}-${full?'full':'window'}-p6-${step+1}.png`
+              });
+            }
+          }
+          if(!full){
+            // The previous-key path must reveal the same content and restore phase zero.
+            for(let step=2;step>=0;step--){
+              await page.keyboard.press('ArrowLeft');
+              await page.locator(`#mk-1-1-06.present[data-step="${step}"]`).waitFor();
+            }
+          }
+        }
+        assert.deepEqual(errors,[],mode);
+        console.log(`${mode} ${viewport.width}×${viewport.height}: P05–P13 palette; P06 four beats in window + fullscreen`);
+      } finally { await page.close(); }
+    }
+  }
+} finally {
+  await browser?.close();
+  await dev?.close();
+  if(prod) await new Promise((resolve,reject)=>prod.httpServer.close(err=>err?reject(err):resolve()));
+}
