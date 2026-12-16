@@ -120,10 +120,28 @@
 .kin-vector:is([data-step="1"],[data-step="2"]) .p7-diagram-project,.kin-vector[data-step="2"] .p7-diagram-numbers {display:inline}
 .kin-vector .st-foot {top:765px;bottom:auto;border-top:2px solid #b8c5b6}
 .reveal .kin-vector .st-foot p {font:600 46px/1.23 var(--kin-serif);text-align:center;color:#182e32}
-.kin-study .st-arc-map {position:absolute;left:80px;top:222px;width:1440px;height:375px}
-.kin-study .st-arc-control {position:absolute;top:630px;left:470px;width:660px}
-.kin-study .st-arc-chord {display:none}
-.kin-study[data-step="2"] .st-arc-chord {display:inline}
+/* P08: the terrain is quiet; only the route and measured arc carry color. */
+.reveal .kin-arc .st-title {top:94px;font-size:74px}
+.kin-arc .st-arc-map {position:absolute;left:80px;top:230px;width:1440px;height:375px}
+.kin-arc .st-arc-control {position:absolute;top:672px;left:376px;width:848px;height:58px;gap:24px;font:700 44px/1.14 var(--kin-serif);color:#fff2df}
+.kin-arc .st-arc-control :is(label,output) {white-space:nowrap}
+.kin-arc .st-arc-control output {font-size:47px;min-width:204px;text-align:right;color:#ffce95}
+.kin-arc .st-arc-control input {margin:0;appearance:none;background:transparent}
+.kin-arc .st-arc-control input::-webkit-slider-runnable-track {height:8px;background:#abbfb3;border-radius:10px}
+.kin-arc .st-arc-control input::-webkit-slider-thumb {appearance:none;width:29px;height:29px;margin-top:-10.5px;border:3px solid #142628;border-radius:50%;background:#ffce95;box-shadow:0 0 0 2px #ffce95}
+.kin-arc .st-arc-control input::-moz-range-track {height:8px;background:#abbfb3;border-radius:10px}
+.kin-arc .st-arc-control input::-moz-range-thumb {width:24px;height:24px;border:3px solid #142628;border-radius:50%;background:#ffce95}
+.kin-arc .p8-key {position:absolute;left:80px;right:80px;top:605px;display:flex;gap:70px;justify-content:center;font:600 40px/1.1 var(--kin-serif);color:#fff2df}
+.kin-arc .p8-key span {display:flex;align-items:center;gap:14px}
+.kin-arc .p8-key i {width:52px;border-top:6px solid #ffc583;border-radius:4px}
+.kin-arc .p8-key .p8-key-chord {display:none}
+.kin-arc[data-step="2"] .p8-key-chord {display:flex}
+.kin-arc .p8-key-chord i {border-top:4px dashed #a4e7c9;border-radius:0}
+.kin-arc .st-arc-chord {display:none;stroke:#a4e7c9;stroke-width:5;stroke-dasharray:11 10}
+.kin-arc[data-step="2"] .st-arc-chord {display:inline}
+.kin-arc .p8-symbol {font:italic 54px/1 var(--kin-math);fill:#fff3df;paint-order:stroke fill;stroke:#142628;stroke-width:8;stroke-linejoin:round}
+.kin-arc .st-foot {top:765px;bottom:auto;border-top:2px solid #58766d}
+.reveal .kin-arc .st-foot p {font:600 47px/1.26 var(--kin-serif);color:#fff2df;text-align:center}
 .kin-study .st-arc-chord-label {fill:var(--st-muted);font:400 24px/1 var(--kin-sans)}
 .kin-study .st-law-plate {grid-template-columns:620px 1fr;gap:36px;top:227px;bottom:182px}
 .kin-study .st-law-control {position:absolute;left:762px;right:105px;top:665px}

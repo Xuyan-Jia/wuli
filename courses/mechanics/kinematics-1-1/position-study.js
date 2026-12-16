@@ -36,15 +36,19 @@ export function bindNaturalPosition(slide) {
   const set=(el,props)=>Object.entries(props).forEach(([k,v])=>el.setAttribute(k,v));
   const origin=point(0);
   set(at('zero'),{cx:origin.x,cy:origin.y});
-  set(at('origin'),{x:origin.x-19,y:origin.y-24});
+  const dir = point(3.2), behind = point(3.15);
+  const angle = Math.atan2(dir.y-behind.y,dir.x-behind.x) * 180 / Math.PI;
+  set(at('direction'),{d:'M-30 -15L0 0 -30 15',transform:'translate('+dir.x+' '+dir.y+') rotate('+angle+')'});
   function render(){
     const s=Number(range.value),p=point(s),start=Math.min(4,s+4);
-    set(at('point'),{cx:p.x,cy:p.y});
-    set(at('point-name'),{x:p.x+18,y:p.y-15,visibility:Math.abs(s)<.16?'hidden':'visible'});
+    const near=Math.abs(s)<.95;
+    at('origin').textContent=s===0?'O = P':'O';
+    set(at('origin'),{x:origin.x-(s===0?61:38),y:origin.y-32});
+    set(at('point'),{cx:p.x,cy:p.y,visibility:s===0?'hidden':'visible'});
+    set(at('point-name'),{x:p.x+(near?19:20),y:p.y+(near?45:-22),visibility:s===0?'hidden':'visible'});
     set(at('sample'),{'stroke-dasharray':Math.abs(s)+' 10','stroke-dashoffset':-start,visibility:s===0?'hidden':'visible'});
-    set(at('chord'),{x1:origin.x,y1:origin.y,x2:p.x,y2:p.y,visibility:Math.abs(s)<.5?'hidden':'visible'});
-    set(at('chord-caption'),{x:(origin.x+p.x)/2,y:(origin.y+p.y)/2+30,visibility:Math.abs(s)<2?'hidden':'visible'});
-    at('reading').value=(s>0?'+':'')+s.toFixed(1)+' km';
+    set(at('chord'),{x1:origin.x,y1:origin.y,x2:p.x,y2:p.y,visibility:Math.abs(s)<.15?'hidden':'visible'});
+    at('reading').value=(s>0?'+':s<0?'−':'')+Math.abs(s).toFixed(1)+' km';
   }
   range.addEventListener('input',render); render();
 }
