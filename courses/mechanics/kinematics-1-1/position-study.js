@@ -9,6 +9,7 @@ export function bindPositionLesson(deck) {
     sync();
   }
   bindNaturalPosition(document.getElementById("mk-1-1-08"));
+  bindMotionLaw(document.getElementById("mk-1-1-09"));
   const rail=document.getElementById('mk-1-1-05');
   if(!rail)return;
   const slider=rail.querySelector('#st-rail-time'),output=rail.querySelector('#st-rail-time-value');
@@ -43,4 +44,21 @@ export function bindNaturalPosition(slide) {
     at('reading').value=(s>0?'+':'')+s.toFixed(1)+' km';
   }
   range.addEventListener('input',render); render();
+}
+
+function bindMotionLaw(slide) {
+  if(!slide)return;
+  const get=id=>slide.querySelector('#st-law-'+id),range=get('time');
+  function render(){
+    const t=Number(range.value);
+    for(const [id,x] of [['a',t],['b',t*t/2.5]]){
+      const px=102+250*x,py=397-120*(x-1)**2;
+      get(id).setAttribute('cx',px);get(id).setAttribute('cy',py);
+      get(id+'-label').setAttribute('x',px+(id==='a'?15:-35));
+      get(id+'-label').setAttribute('y',py+(id==='a'?-14:39));
+      get(id+'-trace').setAttribute('d',`M${px} ${py}V397`);
+    }
+    get('reading').value=t.toFixed(2);
+  }
+  range.addEventListener('input',render);render();
 }
