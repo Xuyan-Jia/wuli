@@ -40,7 +40,8 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 .kin-motion .stage{position:absolute;inset:24px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-content:start;align-items:start}
 .reveal .kin-motion .stage h3{font:600 44px/1.25 var(--m-serif);color:var(--m-accent);margin:0 0 15px}
 .reveal .kin-motion .stage p{font:400 40px/1.42 var(--m-serif);color:var(--m-ink)}
-.reveal .kin-motion .stage-question .ask{font:600 45px/1.4 var(--m-serif);align-self:start;margin-top:70px}
+.kin-motion .stage-question{grid-template-columns:1fr;gap:0}
+.reveal .kin-motion .stage-question .ask{font-weight:600;color:var(--m-ink)}
 /* P03 — classroom scale study, three review compositions. */
 .reveal .slides>section.kin-model{--p3-bg:#f5f1e7;--p3-ink:#243d3c;--p3-muted:#506660;--p3-gold:#8b5026;--p3-teal:#206f68;--p3-rule:#a6b7aa;--p3-globe:#c6ded3;--p3-grid:#68958b;--p3-serif:'Source Han Serif SC','Source Han Serif CN','思源宋体 SC',var(--kin-serif);background:var(--p3-bg);color:var(--p3-ink)}
 .kin-model .meta{top:40px;color:var(--p3-muted);font:400 26px/1.4 var(--kin-sans)}
@@ -261,7 +262,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <p class="credit"><a href="https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion-anim.gif" target="_blank" rel="noopener">《奔跑的马》 · Muybridge，1878</a></p><p class="caveat">影像已对齐 · 非真实位移测量</p>
 <div class="lesson">
 <div class="stage stage-intro fragment fade-out" data-fragment-index="0"><div><h3>机械运动</h3><p>物体相对于参考物的位置<br>随时间变化。</p></div><div><h3>运动学</h3><p>描述物体如何运动，<br>不研究运动的原因。</p></div></div>
-<div class="stage stage-question fragment fade-in-then-out" data-fragment-index="0"><div><h3>观察与思考</h3><p>马腿与躯干的运动并不相同。</p></div><p class="ask">若只研究整匹马的位置，<br>需要记录所有细节吗？</p></div>
+<div class="stage stage-question fragment fade-in-then-out" data-fragment-index="0"><div><h3>观察与思考</h3><p>马腿与躯干的运动并不相同。<br><span class="ask">若只研究整匹马的位置，需要记录所有细节吗？</span></p></div></div>
 <div class="stage stage-answer fragment fade-in" data-fragment-index="1"><div><h3>质点</h3><p>忽略物体的大小和内部结构，<br>视为一个有质量的几何点。</p></div><div class="condition"><h3>适用条件</h3><p>各部分运动状态的差异<br>对所研究问题只起次要作用。</p></div></div>
 </div>
 <aside class="notes">依据吴百诗《大学物理》上册2019版印刷第2页章导言、§1.1.1及参考课件第2页。三步：先播放并引出机械运动与运动学；第一次前进提出研究整匹马的位置是否需要记录每个部分；第二次前进给出质点及适用条件。运动学从几何观点描述机械运动，不考虑质量与所受的力，但质点模型仍具有质量。马能否作为质点取决于问题。影像帧已对齐，编号只表示顺序，播放速度是教学设置，不是原始时间标定。来源：Wikimedia Commons The Horse in Motion-anim.gif，Muybridge 1878，动画整理 Nevit Dilmen，公共领域标记；保留原仓库11帧 WebP。原始影像档案 https://www.loc.gov/item/97502309/ 。教学参考：Tracker https://opensourcephysics.github.io/tracker-website/ 及视频 https://www.youtube.com/watch?v=La3H7JywgX0 ；OpenStax https://openstax.org/books/university-physics-volume-1/pages/3-introduction ；PhET Maze Game https://phet.colorado.edu/en/simulations/maze-game （借鉴观察、预测、操作，不嵌入游戏）。设计参考：Moholy-Nagy 图文摄影 https://exhibitions.letterformarchive.org/bauhaus/walkthroughs/typophoto-in-moholy-nagy-s-painting-photography-film ；Müller-Brockmann 网格与信息等级 https://swissgrid.posterhouse.org/ ；Eye Magazine https://www.eyemagazine.com/feature/article/reputations-josef-muller-brockmann 。下一页讨论模型适用条件。</aside>
