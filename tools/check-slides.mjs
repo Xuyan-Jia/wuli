@@ -57,6 +57,49 @@ async function check(page, mode, step) {
   }
 }
 
+async function checkFormulaMarquee(page, panel, slide, step) {
+  const beat=slide.locator(`.p6-lesson [data-beat="${step}"]`);
+  const h=beat.locator('h3'),p=beat.locator('p'),formula=beat.locator('.katex');
+  const elements=[h,p,formula];
+  const before=await Promise.all(elements.map(el=>el.boundingBox()));
+  // Select the visible heading, prose, and formula without including the
+  // full-width grid cell. This also exercises KaTeX's outer inline wrapper.
+  const ink=await Promise.all([h,p].map(el=>el.evaluate(node=>{
+    const r=document.createRange();r.selectNodeContents(node);
+    return r.getBoundingClientRect().toJSON();
+  })));
+  const x=Math.min(ink[0].left,ink[1].left,before[2].x)-12;
+  const y=Math.min(ink[0].top,ink[1].top,before[2].y)-12;
+  const right=Math.max(ink[0].right,ink[1].right,before[2].x+before[2].width)+12;
+  const bottom=Math.max(ink[0].bottom,ink[1].bottom,before[2].y+before[2].height)+12;
+  const drag=async(x,y,endX,endY)=>{
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(endX,endY,{steps:5});
+    await page.mouse.up();
+  };
+  await panel.locator('[data-we="marquee"]').click();
+  await drag(x,y,right,bottom);
+  assert.match(await panel.locator('[data-we="selection"]').textContent(),/已选中 3 个元素/);
+  async function checkOffsets(dx,dy) {
+    for(const [i,el] of elements.entries()){
+      const actual=await el.boundingBox(),start=before[i];
+      assert.ok(Math.abs(actual.x-start.x-dx)<1.5 && Math.abs(actual.y-start.y-dy)<1.5,
+        `P06 step ${step+1}: marquee ${['heading','prose','visible formula'][i]} must move by (${dx}, ${dy}), got (${actual.x-start.x}, ${actual.y-start.y})`);
+    }
+  }
+  const cx=(ink[1].left+ink[1].right)/2,cy=(ink[1].top+ink[1].bottom)/2;
+  await drag(cx,cy,cx+32,cy);
+  await checkOffsets(32,0);
+  await drag(cx+32,cy,cx-24,cy);
+  await checkOffsets(-24,0);
+  const undo=panel.getByRole('button',{name:'撤销',exact:true});
+  await undo.click();
+  await checkOffsets(32,0);
+  await undo.click();
+  await checkOffsets(0,0);
+}
+
 async function checkFormulaDrag(page) {
   await page.locator('.we-entry').click();
   const panel=page.getByRole('complementary',{name:'课件编辑模式'});
@@ -83,6 +126,7 @@ async function checkFormulaDrag(page) {
     assert.equal(await formula.evaluate(el=>getComputedStyle(el).display),displayBefore);
     const restored=await formula.boundingBox();
     assert.ok(Math.abs(restored.x-x)<1.5 && Math.abs(restored.y-y)<1.5,'Undo must restore the position');
+    await checkFormulaMarquee(page,panel,slide,step);
   }
   await panel.getByRole('button',{name:'返回放映'}).click();
 }
