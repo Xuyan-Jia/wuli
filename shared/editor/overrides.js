@@ -93,6 +93,13 @@ export function layoutApplier(slides) {
       props['transform-origin']='0 0';
       if(isSVGPart(el)) props['transform-box']='fill-box';
     }
+    // A KaTeX inline span can be selected, but CSS transforms do not move
+    // non-replaced inline boxes. Make the whole expression transformable
+    // only while it has a position or scale override, without changing keys.
+    if((props.translate || props.scale) && el.matches('.katex') &&
+       (states.get(el)?.has('display') || getComputedStyle(el).display==='inline')){
+      props.display='inline-block';
+    }
     if(values.font) props['font-family']=fonts[values.font][1];
     if(values.size) props['font-size']=values.size+'px';
     if(values.color) props[isSVGPart(el)?'fill':'color']=values.color;

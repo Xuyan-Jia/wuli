@@ -57,9 +57,42 @@ async function check(page, mode, step) {
   }
 }
 
+async function checkFormulaDrag(page) {
+  await page.locator('.we-entry').click();
+  const panel=page.getByRole('complementary',{name:'课件编辑模式'});
+  await panel.getByText('排版工作台').waitFor();
+  for(let step=0;step<3;step++){
+    if(step) await panel.getByRole('button',{name:/下一步/}).click();
+    const slide=page.locator(`#mk-1-1-06.present[data-step="${step}"]`);
+    const formula=slide.locator(`.p6-lesson [data-beat="${step}"] .p6-math .katex`);
+    const displayBefore=await formula.evaluate(el=>getComputedStyle(el).display);
+    const before=await formula.boundingBox();
+    const copy=slide.locator(`.p6-lesson [data-beat="${step}"] > p`);
+    const copyBefore=await copy.boundingBox();
+    const {x,y,width,height}=before;
+    await page.mouse.move(x+width/2,y+height/2);
+    await page.mouse.down();
+    await page.mouse.move(x+width/2+30,y+height/2+16,{steps:5});
+    await page.mouse.up();
+    assert.match(await panel.locator('[data-we="selection"]').textContent(),/公式/);
+    const moved=await formula.boundingBox();
+    assert.ok(Math.abs(moved.x-x-30)<1.5 && Math.abs(moved.y-y-16)<1.5,'Drag must move the visible formula');
+    const copyAfter=await copy.boundingBox();
+    assert.ok(Math.abs(copyAfter.y-copyBefore.y)<1.5 && Math.abs(copyAfter.x-copyBefore.x)<1.5,'Formula drag must not move the text above it');
+    await panel.getByRole('button',{name:'撤销',exact:true}).click();
+    assert.equal(await formula.evaluate(el=>getComputedStyle(el).display),displayBefore);
+    const restored=await formula.boundingBox();
+    assert.ok(Math.abs(restored.x-x)<1.5 && Math.abs(restored.y-y)<1.5,'Undo must restore the position');
+  }
+  await panel.getByRole('button',{name:'返回放映'}).click();
+}
+
 let dev,prod,browser;
 try {
   await build({logLevel:'error'});
+  // Vite's build sets NODE_ENV to production in this process. Enable the
+  // local-only editor in the dev server without affecting the built preview.
+  process.env.NODE_ENV='development';
   dev=await createServer({logLevel:'error',server:{host:'127.0.0.1',port:0}});
   await dev.listen();
   prod=await preview({logLevel:'error',preview:{host:'127.0.0.1',port:0}});
@@ -67,6 +100,16 @@ try {
   if(shotDir) await mkdir(shotDir,{recursive:true});
   for(const [mode,server] of [['dev',dev],['preview',prod]]){
     const origin=server.resolvedUrls.local[0].replace(/\/$/,'');
+    if(mode==='dev'){
+      const editor=await browser.newPage({viewport:views[0],reducedMotion:'reduce'});
+      editor.setDefaultTimeout(12000);
+      try{
+        await editor.goto(origin+course+'#/mk-1-1-06');
+        await editor.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
+        await editor.evaluate(()=>document.fonts.ready);
+        await checkFormulaDrag(editor);
+      }finally{await editor.close();}
+    }
     const routes=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
     routes.setDefaultTimeout(12000);
     try {
