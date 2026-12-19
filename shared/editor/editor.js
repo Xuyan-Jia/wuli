@@ -1,7 +1,7 @@
 import './editor.css';
 import { elementKey, isSVGPart } from './overrides.js';
 import { endpoint, fonts, isLayout, layoutFiles, round, songFallback } from './schema.js';
-import { bounds, contained, fontLabel, hitBounds, outermost } from './selection.js';
+import { bounds, fontLabel, marqueeElements, outermost } from './selection.js';
 
 const blocked = 'section,aside.notes,script,style,defs,clipPath,mask,linearGradient,radialGradient,pattern,marker,title,desc,.p4-cues,.katex-mathml';
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
@@ -48,9 +48,7 @@ function vectorToParent(el,slide,scale) {
   if(!matrix){
     matrix=new DOMMatrix().scale(scale);
     const ancestors=[];
-    for(let n=el.parentElement;n;n=n.parentElement){
-      ancestors.unshift(n);if(n===slide)break;
-    }
+    for(let n=el.parentElement;n&&n!==slide;n=n.parentElement)ancestors.unshift(n);
     for(const node of ancestors){
       const cs=getComputedStyle(node);
       const rotate=cs.rotate?.match(/^(-?[\d.]+)deg$/);
@@ -85,9 +83,10 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     <div class="we-selection"><p class="we-hint" data-we="selection">点击选中，拖动移动；拖动蓝框右下角缩放。也可从列表选择组合。</p><div class="we-select-tools"><button type="button" data-we="marquee" aria-pressed="false">框选</button><button type="button" data-we="parent" disabled>选上一级</button></div></div>
     <fieldset data-we="fields" disabled>
       <legend>位置与大小</legend>
+      <p class="we-origin">以画布左上角为原点，显示蓝框左上角坐标。</p>
       <div class="we-grid">
-        <label>水平偏移（px）<input type="number" step="any" min="-4000" max="4000" data-we="x"></label>
-        <label>垂直偏移（px）<input type="number" step="any" min="-4000" max="4000" data-we="y"></label>
+        <label>X 坐标（px）<input type="number" step="any" data-we="x"></label>
+        <label>Y 坐标（px）<input type="number" step="any" data-we="y"></label>
         <label>宽（画布 px）<input type="number" step="any" min="1" max="8000" data-we="width"></label>
         <label>高（画布 px）<input type="number" step="any" min="1" max="8000" data-we="height"></label>
       </div>
@@ -124,7 +123,12 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
   const single=()=>selected.length===1?selected[0]:null;
   const measured=()=>bounds(selected.map(item=>item.el));
   const items=slide=>slide?[...slide.querySelectorAll('*')].filter(el=>selectable(el,slide)):[];
-  const canvasScale=()=>deck.getScale()||1;
+  // DOM bounds and pointer events use viewport CSS pixels. Measure the actual
+  // rendered slide, including any scaling outside Reveal's own layout.
+  function canvasFrame(){
+    const slide=current(),{left,top,width}=slide.getBoundingClientRect();
+    return {left,top,scale:width/slide.offsetWidth||deck.getScale()||1};
+  }
   function setArmed(value){
     armed=value;ui('marquee').setAttribute('aria-pressed',String(armed));
     document.body.classList.toggle('we-armed',armed);
@@ -165,19 +169,21 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     ui('fields').disabled=!rect;
     ui('parent').disabled=!item||!selectable(item.el.parentElement,item.slide);
     ui('items').value=item?.key||'';
+    ui('items').options[0].textContent=multi?'多选 · '+selected.length+' 个元素':'点击画面选择元素';
     panel.querySelector('.we-font').hidden=multi;
     if(!rect){
+      for(const key of ['x','y','width','height'])ui(key).value='';
       ui('selection').textContent='从空白处拖框可多选；按 ⌘ 或 Shift 点击可增减。选中后可一起移动或缩放。';
       return;
     }
-    ui('selection').textContent=multi?'已选中 '+selected.length+' 个元素 · 可一起移动或缩放':nameOf(item.el);
-    const v=item?values(item):{};
-    const scale=canvasScale(),width=rect.width/scale,height=rect.height/scale;
-    ui('x').value=v.x||0;ui('y').value=v.y||0;
+    ui('selection').textContent=multi?'已选中 '+selected.length+' 个元素，拖动蓝框可整体移动。':nameOf(item.el);
+    const {left,top,scale}=canvasFrame(),width=rect.width/scale,height=rect.height/scale;
+    ui('x').value=round((rect.left-left)/scale);
+    ui('y').value=round((rect.top-top)/scale);
     ui('width').value=round(width);ui('height').value=round(height);
     ui('width').disabled=width<.5;ui('height').disabled=height<.5;
-    ui('x').title=ui('y').title=multi?'输入本次移动的偏移量；多选框内的元素一起移动':'';
     if(multi)return;
+    const v=values(item);
     const cs=getComputedStyle(item.el);
     const original=applier.originalFontFamily(item.el);
     const option=ui('font').options[0];
@@ -253,10 +259,11 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     if(active){updateActions();loop();}
     else toggle.focus();
   }
-  function poses(){
+  function poses(scale=canvasFrame().scale){
     return selected.map(item=>{
       const v=values(item),r=item.el.getBoundingClientRect();
-      return {item,r,xy:vectorToParent(item.el,item.slide,canvasScale()),
+      return {item,r,xy:vectorToParent(item.el,item.slide,scale),
+        inline:item.el instanceof HTMLElement&&getComputedStyle(item.el).display==='inline',
         x:v.x||0,y:v.y||0,sx:v.sx??1,sy:v.sy??1};
     });
   }
@@ -271,7 +278,30 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
   }
   function move(pos, dx,dy){
     const delta=pos.xy(dx,dy);
-    return {x:round(clamp(pos.x+delta.x,-4000,4000)),y:round(clamp(pos.y+delta.y,-4000,4000))};
+    // Don't accumulate display rounding on repeated nudges in scaled parents.
+    const offset=n=>Number(clamp(n,-4000,4000).toFixed(4));
+    return {x:offset(pos.x+delta.x),y:offset(pos.y+delta.y)};
+  }
+  function moveSelection(positions,dx,dy){
+    // Respect the saved translation limits without splitting a selection.
+    let fraction=1;
+    for(const pos of positions){
+      const delta=pos.xy(dx,dy);
+      for(const axis of ['x','y']){
+        const d=delta[axis];
+        if(d)fraction=Math.min(fraction,(Math.sign(d)*4000-pos[axis])/d);
+      }
+    }
+    dx*=fraction;dy*=fraction;
+    for(const pos of positions)change(pos.item,move(pos,dx,dy));
+    // The first translation makes an inline formula an inline-block. Its
+    // baseline can shift slightly. Keep the requested corner fixed.
+    for(const pos of positions){
+      if(!pos.inline)continue;
+      const r=pos.item.el.getBoundingClientRect();
+      const ex=pos.r.left+dx-r.left,ey=pos.r.top+dy-r.top;
+      if(Math.abs(ex)>.001||Math.abs(ey)>.001)change(pos.item,move(pos,dx+ex,dy+ey));
+    }
   }
   function adjustGroup(positions,area,rx,ry,axis,lock){
     const limit=(r,axes)=>{
@@ -301,7 +331,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     if(drag.kind==='marquee'){
       band.hidden=false;drawRect(band,bandRect(event.clientX,event.clientY));return;
     }
-    if(drag.kind==='move')for(const pos of drag.poses)change(pos.item,move(pos,dx,dy));
+    if(drag.kind==='move')moveSelection(drag.poses,dx,dy);
     else adjustGroup(drag.poses,drag.area,1+dx/Math.max(2,drag.area.width),
       1+dy/Math.max(2,drag.area.height),null,ui('ratio').checked!==event.shiftKey);
     syncFields();paint();
@@ -314,7 +344,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
       if(event.type!=='pointercancel'){
         if(completed.started){
           const rect=bandRect(event.clientX,event.clientY);
-          const inside=items(current()).filter(el=>contained(hitBounds(el),rect));
+          const inside=marqueeElements(items(current()),rect);
           choose(completed.add?[...completed.previous,...inside]:inside);
         }else if(completed.add&&completed.hit)toggleElement(completed.hit);
         else if(!completed.add)choose(completed.hit?[completed.hit]:[]);
@@ -377,27 +407,33 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
       if(key==='size'&&input.value==='')return doChange({size:null});
       const n=input.valueAsNumber;
       if(!Number.isFinite(n)||!input.checkValidity()){syncFields();return;}
-      const before=snapshot(),area=measured();
+      const before=snapshot(),area=measured(),{left,top,scale}=canvasFrame();
       if(key==='width'||key==='height'){
-        const axis=key==='width'?'x':'y',length=area[key]/canvasScale();
+        const axis=key==='width'?'x':'y',length=area[key]/scale;
         if(length<.5)return syncFields();
         const ratio=n/length;
-        adjustGroup(poses(),area,axis==='x'?ratio:1,axis==='y'?ratio:1,axis,ui('ratio').checked);
-      }else if(selected.length>1&&(key==='x'||key==='y')){
-        const px=n*canvasScale();
-        for(const pos of poses())change(pos.item,move(pos,key==='x'?px:0,key==='y'?px:0));
+        adjustGroup(poses(scale),area,axis==='x'?ratio:1,axis==='y'?ratio:1,axis,ui('ratio').checked);
+      }else if(key==='x'||key==='y'){
+        // Absolute in the UI, relative to the original layout in saved files.
+        moveSelection(poses(scale),key==='x'?left+n*scale-area.left:0,key==='y'?top+n*scale-area.top:0);
       }else return doChange({[key]:round(n)});
       history(before);syncFields();paint();
     });
   }
   const swallow=event=>{if(active){event.preventDefault();event.stopImmediatePropagation();}};
   for(const event of ['click','dblclick','contextmenu'])container.addEventListener(event,swallow,true);
-  container.addEventListener('pointerdown',event=>{
+  function pointerDown(event){
     if(!active||event.button!==0)return;
     event.preventDefault();event.stopImmediatePropagation();
     if(document.activeElement instanceof HTMLElement) document.activeElement.blur();
     const slide=current();
-    let el=event.target instanceof Element?atomic(event.target):null;
+    let target=event.target;
+    if(target===box){
+      if(!armed&&!isAdditive(event)&&!event.altKey)return startDrag(event,'move');
+      // Modifier clicks still address layers beneath the draggable outline.
+      target=document.elementsFromPoint(event.clientX,event.clientY).find(node=>slide.contains(node));
+    }
+    let el=target instanceof Element?atomic(target):null;
     while(el&&el!==slide&&!selectable(el,slide))el=el.parentElement;
     if(el===slide)el=null;
     if(event.altKey&&el&&selectable(el.parentElement,slide))el=el.parentElement;
@@ -411,7 +447,9 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     if(isAdditive(event)){toggleElement(el);return;}
     if(!member)choose([el]);
     startDrag(event,'move');
-  },true);
+  }
+  container.addEventListener('pointerdown',pointerDown,true);
+  box.addEventListener('pointerdown',pointerDown);
   box.querySelector('button').addEventListener('pointerdown',event=>{
     event.preventDefault();event.stopPropagation();startDrag(event,'resize');
   });
@@ -426,7 +464,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
       if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
       void save();return;
     }
-    if(event.target instanceof Element&&event.target.closest(controls))return;
+    if(drag||event.target instanceof Element&&event.target.closest(controls))return;
     if(event.key==='Escape'){event.preventDefault();choose([]);setArmed(false);return;}
     if(mod&&['z','y'].includes(event.key.toLowerCase())){
       event.preventDefault();
@@ -435,9 +473,9 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     }
     if(selected.length&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)){
       event.preventDefault();
-      const dir=event.key.slice(5),n=(event.shiftKey?10:1)*canvasScale(),before=snapshot();
-      for(const pos of poses())change(pos.item,move(pos,n*(dir==='Right'?1:dir==='Left'?-1:0),
-        n*(dir==='Down'?1:dir==='Up'?-1:0)));
+      const dir=event.key.slice(5),{scale}=canvasFrame(),n=(event.shiftKey?10:1)*scale,before=snapshot();
+      moveSelection(poses(scale),n*(dir==='Right'?1:dir==='Left'?-1:0),
+        n*(dir==='Down'?1:dir==='Up'?-1:0));
       history(before);syncFields();paint();
     }
   },true);

@@ -57,6 +57,13 @@ async function check(page, mode, step) {
   }
 }
 
+async function drag(page,x,y,endX,endY){
+  await page.mouse.move(x,y);
+  await page.mouse.down();
+  await page.mouse.move(endX,endY,{steps:5});
+  await page.mouse.up();
+}
+
 async function checkFormulaMarquee(page, panel, slide, step) {
   const beat=slide.locator(`.p6-lesson [data-beat="${step}"]`);
   const h=beat.locator('h3'),p=beat.locator('p'),formula=beat.locator('.katex');
@@ -72,14 +79,8 @@ async function checkFormulaMarquee(page, panel, slide, step) {
   const y=Math.min(ink[0].top,ink[1].top,before[2].y)-12;
   const right=Math.max(ink[0].right,ink[1].right,before[2].x+before[2].width)+12;
   const bottom=Math.max(ink[0].bottom,ink[1].bottom,before[2].y+before[2].height)+12;
-  const drag=async(x,y,endX,endY)=>{
-    await page.mouse.move(x,y);
-    await page.mouse.down();
-    await page.mouse.move(endX,endY,{steps:5});
-    await page.mouse.up();
-  };
   await panel.locator('[data-we="marquee"]').click();
-  await drag(x,y,right,bottom);
+  await drag(page,x,y,right,bottom);
   assert.match(await panel.locator('[data-we="selection"]').textContent(),/已选中 3 个元素/);
   async function checkOffsets(dx,dy) {
     for(const [i,el] of elements.entries()){
@@ -89,9 +90,9 @@ async function checkFormulaMarquee(page, panel, slide, step) {
     }
   }
   const cx=(ink[1].left+ink[1].right)/2,cy=(ink[1].top+ink[1].bottom)/2;
-  await drag(cx,cy,cx+32,cy);
+  await drag(page,cx,cy,cx+32,cy);
   await checkOffsets(32,0);
-  await drag(cx+32,cy,cx-24,cy);
+  await drag(page,cx+32,cy,cx-24,cy);
   await checkOffsets(-24,0);
   const undo=panel.getByRole('button',{name:'撤销',exact:true});
   await undo.click();
@@ -131,6 +132,56 @@ async function checkFormulaDrag(page) {
   await panel.getByRole('button',{name:'返回放映'}).click();
 }
 
+async function checkCircleEditor(page) {
+  await page.locator('.we-entry').click();
+  const ui=key=>page.locator(`[data-we="${key}"]`);
+  await ui('next').click();
+  const slide=page.locator('#mk-1-1-10.present[data-step="1"]');
+  await slide.waitFor();
+  // Include scaling outside Reveal, so a mix of screen and canvas units fails.
+  await page.addStyleTag({content:'body.we-active .reveal {scale: .9; transform-origin: 0 0;}'});
+  const frame=await slide.boundingBox(),s=frame.width/1600;
+  const svg=await slide.locator('#st-circle-figure svg').boundingBox();
+  const control=await slide.locator('.st-circle-control').boundingBox();
+  const elements=['#st-circle-figure circle:first-of-type','#st-circle-point','#st-circle-time'];
+  const read=()=>Promise.all(elements.map(selector=>slide.locator(selector).boundingBox()));
+  const start=await read();
+  const x=(Math.min(svg.x,control.x)-frame.x)/s,y=(Math.min(svg.y,control.y)-frame.y)/s;
+  async function verify(dx,dy){
+    const boxes=await read();
+    for(const [i,r] of boxes.entries()){
+      assert.ok(Math.abs((r.x-start[i].x)/s-dx)<.2&&Math.abs((r.y-start[i].y)/s-dy)<.2,
+        `P10: ${elements[i]} should move by (${dx}, ${dy}) in canvas units`);
+    }
+    assert.ok(Math.abs(Number(await ui('x').inputValue())-x-dx)<.2,'P10 absolute X');
+    assert.ok(Math.abs(Number(await ui('y').inputValue())-y-dy)<.2,'P10 absolute Y');
+  }
+  // Enclose all the ink, leaving some empty SVG margin outside the marquee.
+  await ui('marquee').click();
+  await drag(page,svg.x+45*s,svg.y-12*s,svg.x+svg.width+8*s,control.y+control.height+12*s);
+  assert.match(await ui('selection').textContent(),/已选中 2 个元素/);
+  await verify(0,0);
+  for(let i=0;i<5;i++)await page.keyboard.press('Shift+ArrowLeft');
+  await page.keyboard.press('ArrowDown');
+  await verify(-50,1);
+  // Start in blank space between the visible circle and the slider.
+  const a=Math.round(control.x+80*s),b=Math.round(control.y-35*s);
+  await drag(page,a,b,a+32,b-12);
+  await verify(-50+32/s,1-12/s);
+  await ui('undo').click();
+  await verify(-50,1);
+  await ui('redo').click();
+  await verify(-50+32/s,1-12/s);
+  for(const [axis,value] of [['x',x-25.5],['y',y+8]]){
+    await ui(axis).fill(String(value));
+    await ui(axis).press('Enter');
+  }
+  await verify(-25.5,8);
+  await ui('undo-all').click();
+  await verify(0,0);
+  await ui('exit').click();
+}
+
 let dev,prod,browser;
 try {
   await build({logLevel:'error'});
@@ -152,6 +203,10 @@ try {
         await editor.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
         await editor.evaluate(()=>document.fonts.ready);
         await checkFormulaDrag(editor);
+        await editor.goto(origin+course+'?slide-check=editor#/mk-1-1-10');
+        await editor.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
+        await editor.evaluate(()=>document.fonts.ready);
+        await checkCircleEditor(editor);
       }finally{await editor.close();}
     }
     const routes=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});

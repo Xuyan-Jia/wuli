@@ -34,6 +34,28 @@ export function contained(r, box, padding=2){
     r.right<=box.right+padding&&r.bottom<=box.bottom+padding;
 }
 
+// A diagram's viewport can extend well beyond its visible drawing. When all
+// visible parts are enclosed, move the SVG, including layers shown in later
+// steps. A partial marquee still gives access to the individual parts.
+export function marqueeElements(elements, box) {
+  const inside=new Set();
+  const diagrams=new Map();
+  for(const el of elements){
+    // Auto-render wraps the formula in an extra span with different font
+    // metrics. Use the same visible box as a direct click.
+    if(el.matches('span')&&el.childNodes.length===1&&el.firstElementChild?.matches('.katex'))continue;
+    if(contained(hitBounds(el),box))inside.add(el);
+    const svg=el.ownerSVGElement;
+    if(!svg||el.matches('g,svg'))continue;
+    if(!diagrams.has(svg))diagrams.set(svg,[]);
+    diagrams.get(svg).push(el);
+  }
+  for(const [svg,parts] of diagrams){
+    if(parts.length>1&&parts.every(el=>inside.has(el)))inside.add(svg);
+  }
+  return [...inside];
+}
+
 const fontNames=new Map([
   ['PingFang SC','苹方简体 (PingFang SC)'],['Songti SC','宋体 (Songti SC)'],
   ['Noto Serif CJK SC','思源宋体 (Noto Serif CJK SC)'],['Noto Sans CJK SC','思源黑体 (Noto Sans CJK SC)'],
