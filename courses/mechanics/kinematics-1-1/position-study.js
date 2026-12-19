@@ -59,46 +59,55 @@ export function bindPositionLesson(deck) {
   render(time);syncButton();
 }
 
-// Build the number line from one coordinate map: ticks, labels and P share xFor().
+// Build the number line from a single set of SVG coordinates.
 function buildFirstCoordinateAxis(slide){
   const svg=slide?.querySelector('[data-beat="0"] svg');
   if(!svg)return;
   const ruler=svg.querySelector('#p6-ruler-generated');
   const labels=svg.querySelector('#p6-ruler-labels');
+  const originLabel=svg.querySelector('#p6-ruler-origin-label');
   const marker=svg.querySelector('.p6-tracer');
   const component=svg.querySelector('.p6-component');
-  const xFor=value=>480+104*value;
   const ns='http://www.w3.org/2000/svg';
-  const tickParts=[];
-  for(let i=-32;i<=32;i++){
-    const x=480+i*13;
-    const major=i%8===0;
-    const medium=!major&&i%4===0;
-    const half=!major&&!medium&&i%2===0;
-    const top=major?222:medium?232:half?236:238;
-    const bottom=major?266:medium?256:half?252:250;
-    tickParts.push('M'+x+' '+top+'v'+(bottom-top));
+  const xFor=value=>64+(value+4)*104;
+  const ticks=[];
+  for(let step=0;step<=64;step++){
+    const x=64+step*13;
+    const major=step%8===0, medium=!major&&step%4===0, half=!major&&!medium&&step%2===0;
+    const y1=major?222:medium?232:half?236:238;
+    const y2=major?266:medium?256:half?252:250;
+    ticks.push('M'+x+' '+y1+'v'+(y2-y1));
   }
-  ruler.setAttribute('d',tickParts.join(''));
+  ruler.setAttribute('d',ticks.join(''));
   labels.replaceChildren();
   for(let value=-4;value<=4;value++){
     if(value===0)continue;
     const label=document.createElementNS(ns,'text');
-    label.setAttribute('x',xFor(value));
+    label.setAttribute('x',String(xFor(value)));
     label.setAttribute('y','311');
     label.setAttribute('class','p6-number');
     label.setAttribute('text-anchor','middle');
+    label.setAttribute('dominant-baseline','alphabetic');
     label.textContent=value<0?'−'+Math.abs(value):String(value);
     labels.append(label);
   }
+  const zero=document.createElementNS(ns,'text');
+  zero.setAttribute('x',String(xFor(0)));
+  zero.setAttribute('y','311');
+  zero.setAttribute('class','p6-number p6-origin-number');
+  zero.setAttribute('text-anchor','middle');
+  zero.setAttribute('dominant-baseline','alphabetic');
+  zero.textContent='O';
+  originLabel.replaceChildren(zero);
+
+  // Read the actual +3 major-tick coordinate and use it for every part of P.
   const x3=xFor(3);
-  marker.querySelectorAll('circle').forEach(circle=>{
-    circle.setAttribute('cx',x3);
-    if(circle.getAttribute('cy')==='244')circle.setAttribute('cy','244');
-  });
-  marker.querySelector('text').setAttribute('x',x3);
-  component.setAttribute('d','M480 244H'+x3);
-  marker.dataset.dx=String(xFor(-3)-x3);
+  const majorTickX=64+56*13;
+  if(Math.abs(majorTickX-x3)>0.001) throw new Error('P06 ruler coordinate map mismatch');
+  marker.querySelectorAll('circle').forEach(circle=>circle.setAttribute('cx',String(majorTickX)));
+  marker.querySelector('text').setAttribute('x',String(majorTickX));
+  component.setAttribute('d','M'+xFor(0)+' 244H'+majorTickX);
+  marker.dataset.dx=String(xFor(-3)-majorTickX);
 }
 
 // Travel along one coordinate only. Keep P and its projections synchronized.
