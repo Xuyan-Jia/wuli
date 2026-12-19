@@ -8,6 +8,7 @@ export function bindPositionLesson(deck) {
     for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
     sync();
   }
+  buildFirstCoordinateAxis(document.getElementById("mk-1-1-06"));
   bindCoordinates(document.getElementById("mk-1-1-06"));
   bindNaturalPosition(document.getElementById("mk-1-1-08"));
   bindMotionLaw(document.getElementById("mk-1-1-09"));
@@ -56,6 +57,48 @@ export function bindPositionLesson(deck) {
     if(document.body.classList.contains('we-active'))pause();
   }).observe(document.body,{attributes:true,attributeFilter:['class']});
   render(time);syncButton();
+}
+
+// Build the number line from one coordinate map: ticks, labels and P share xFor().
+function buildFirstCoordinateAxis(slide){
+  const svg=slide?.querySelector('[data-beat="0"] svg');
+  if(!svg)return;
+  const ruler=svg.querySelector('#p6-ruler-generated');
+  const labels=svg.querySelector('#p6-ruler-labels');
+  const marker=svg.querySelector('.p6-tracer');
+  const component=svg.querySelector('.p6-component');
+  const xFor=value=>480+104*value;
+  const ns='http://www.w3.org/2000/svg';
+  const tickParts=[];
+  for(let i=-32;i<=32;i++){
+    const x=480+i*13;
+    const major=i%8===0;
+    const medium=!major&&i%4===0;
+    const half=!major&&!medium&&i%2===0;
+    const top=major?222:medium?232:half?236:238;
+    const bottom=major?266:medium?256:half?252:250;
+    tickParts.push('M'+x+' '+top+'v'+(bottom-top));
+  }
+  ruler.setAttribute('d',tickParts.join(''));
+  labels.replaceChildren();
+  for(let value=-4;value<=4;value++){
+    if(value===0)continue;
+    const label=document.createElementNS(ns,'text');
+    label.setAttribute('x',xFor(value));
+    label.setAttribute('y','311');
+    label.setAttribute('class','p6-number');
+    label.setAttribute('text-anchor','middle');
+    label.textContent=value<0?'−'+Math.abs(value):String(value);
+    labels.append(label);
+  }
+  const x3=xFor(3);
+  marker.querySelectorAll('circle').forEach(circle=>{
+    circle.setAttribute('cx',x3);
+    if(circle.getAttribute('cy')==='244')circle.setAttribute('cy','244');
+  });
+  marker.querySelector('text').setAttribute('x',x3);
+  component.setAttribute('d','M480 244H'+x3);
+  marker.dataset.dx=String(xFor(-3)-x3);
 }
 
 // Travel along one coordinate only. Keep P and its projections synchronized.
