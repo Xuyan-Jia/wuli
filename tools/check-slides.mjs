@@ -24,7 +24,7 @@ function contrast(a,b) {
   const [light,dark]=[luminance(a),luminance(b)].sort((x,y)=>y-x);
   return (light+.05)/(dark+.05);
 }
-const keyLabels = '.st-title, .st-meta span, .st-heading, .st-copy, .p7-step h3, .p7-step p, .p6-lesson h3, .p6-lesson p, .p6-math, .p6-alt-grid h3, .p6-alt-grid p, .p6-tuple, .st-foot p, .p6-var, .p6-label';
+const keyLabels = '.st-title, .st-meta span, .st-heading, .st-copy, .p7-step h3, .p7-step p, .p6-lesson h3, .p6-lesson p, .p6-math, .p6-alt-grid h3, .p6-alt-grid p, .p6-tuple, .st-foot p, .p6-var, .p6-read, .p6-number';
 const keyMarks = '.p6-axis, .p6-tick, .p6-project, .p6-component, .p6-angle, .p6-height, .p6-point, .p6-origin';
 
 async function check(page, mode, step) {
@@ -55,6 +55,29 @@ async function check(page, mode, step) {
   for(const {label,ink} of result.marks){
     assert.ok(contrast(ink,result.paper)>=3,`${context}: unreadable mark ${label}`);
   }
+}
+
+async function checkCoordinates(page,step){
+  const slide=page.locator('#mk-1-1-06.present');
+  const button=slide.locator('#p6-switch');
+  if(step===3){
+    assert.equal(await button.isVisible(),false);
+    assert.equal(await slide.locator('.p6-alt-grid svg:visible').count(),3);
+    return;
+  }
+  const point=slide.locator('.p6-tracer:visible .p6-point');
+  const before=await point.boundingBox();
+  await button.click();
+  assert.equal(await slide.getAttribute('data-step'),String(step));
+  assert.equal(await slide.locator('.p6-read:visible').textContent(),['P(−3)','P(3, −2)','P(3, 2, −2)'][step]);
+  const after=await point.boundingBox();
+  const fixed=step===0?'y':'x';
+  assert.ok(Math.abs(after[fixed]-before[fixed])<.1);
+  assert.ok(step===0?after.x<before.x:after.y>before.y);
+  await check(page,'P06 negative coordinate',step);
+  await button.click();
+  const restored=await point.boundingBox();
+  assert.ok(Math.hypot(before.x-restored.x,before.y-restored.y)<.1);
 }
 
 async function drag(page,x,y,endX,endY){
@@ -263,6 +286,7 @@ try {
             if(step>0) await next();
             await page.locator(`section.kin-study.present[data-step="${step}"]`).waitFor();
             await check(page,mode,step);
+            if(n===6)await checkCoordinates(page,step);
           }
         }
         // The last beat of P11 must stop, not enter a leftover review or assignment slide.

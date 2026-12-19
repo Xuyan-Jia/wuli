@@ -8,6 +8,7 @@ export function bindPositionLesson(deck) {
     for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
     sync();
   }
+  bindCoordinates(document.getElementById("mk-1-1-06"));
   bindNaturalPosition(document.getElementById("mk-1-1-08"));
   bindMotionLaw(document.getElementById("mk-1-1-09"));
   bindCircle(document.getElementById("mk-1-1-10"));
@@ -55,6 +56,51 @@ export function bindPositionLesson(deck) {
     if(document.body.classList.contains('we-active'))pause();
   }).observe(document.body,{attributes:true,attributeFilter:['class']});
   render(time);syncButton();
+}
+
+// Travel along one coordinate only. Keep P and its projections synchronized.
+function bindCoordinates(slide){
+  if(!slide)return;
+  const button=slide.querySelector('#p6-switch');
+  const diagrams=[...slide.querySelectorAll('.p6-diagrams .st-beat')];
+  let frame=0,position=0;
+  function render(beat,t){
+    position=t;
+    const dot=beat.querySelector('.p6-tracer'),guide=beat.querySelector('.p6-guide');
+    const dx=dot.dataset.dx*t,dy=dot.dataset.dy*t;
+    dot.setAttribute('transform','translate('+dx+' '+dy+')');
+    const k=1-2*t;
+    if(Number(dot.dataset.dx)){
+      guide.setAttribute('transform','translate('+(960*t)+' 0) scale('+k+' 1)');
+    }else if(guide.querySelector('.p6-face')){
+      const y=145+dy;
+      guide.querySelector('.p6-face').setAttribute('d','M468 380V'+(y+80)+'L660 '+y+'V300Z');
+      guide.querySelector('.p6-height').setAttribute('d','M660 300V'+y);
+    }else{
+      guide.setAttribute('transform','translate(0 '+(520*t)+') scale(1 '+k+')');
+    }
+    const label=dot.querySelector('text');
+    label.textContent=t===0?label.dataset.plus:t===1?label.dataset.minus:'P';
+  }
+  function update(animate){
+    cancelAnimationFrame(frame);
+    const i=Number(slide.dataset.step),beat=diagrams[i];
+    if(!beat)return;
+    const target=animate&&button.getAttribute('aria-pressed')!=='true'?1:0;
+    button.textContent='改变 '+['x','y','z'][i]+' 的符号';
+    button.setAttribute('aria-pressed',String(Boolean(target)));
+    if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return render(beat,target);
+    const start=performance.now(),from=position;
+    function tick(now){
+      const t=Math.min(1,Math.max(0,(now-start)/520));
+      render(beat,t===1?target:from+(target-from)*t*t*(3-2*t));
+      if(t<1)frame=requestAnimationFrame(tick);
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  button.addEventListener('click',()=>{update(true);button.blur();});
+  new MutationObserver(()=>update(false)).observe(slide,{attributes:true,attributeFilter:['data-step','aria-hidden']});
+  update(false);
 }
 
 // Reuse measured arc length, not the Bézier's parameter, to locate P.

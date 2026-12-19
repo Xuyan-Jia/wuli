@@ -499,80 +499,126 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 <section id="mk-1-1-06" class="kin kin-study study-night kin-coord" data-background-color="#142628">
   <div class="meta st-meta"><span>悟理　/　质点运动学</span><span>06　/　坐标法</span></div>
   <h2 class="st-title">找到一个点，需要几个数？</h2>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <linearGradient id="p6-wash" x2="1" y2=".4"><stop stop-color="#274755" stop-opacity=".3"/><stop offset=".65" stop-color="#285555"/><stop offset="1" stop-color="#284947" stop-opacity=".4"/></linearGradient>
+    <radialGradient id="p6-light"><stop stop-color="#ffbd70" stop-opacity=".44"/><stop offset="1" stop-color="#ffb671" stop-opacity="0"/></radialGradient>
+  </defs></svg>
   <div class="p6-layout" id="st-coord-plate">
     <div id="st-coord-copy" class="p6-lesson">
-      <div class="st-beat" data-beat="0"><h3><span>1</span> 个数</h3><p>沿一条直线</p><div class="p6-math">\(P(x)\)</div></div>
-      <div class="st-beat" data-beat="1"><h3><span>2</span> 个数</h3><p>在一个平面</p><div class="p6-math">\(P(x,y)\)</div></div>
-      <div class="st-beat" data-beat="2"><h3><span>3</span> 个数</h3><p>在三维空间</p><div class="p6-math">\(P(x,y,z)\)</div></div>
+      <div class="st-beat" data-beat="0"><h3><span>1</span> 个坐标</h3><p>沿一条直线</p><div class="p6-math">\(P(x)\)</div></div>
+      <div class="st-beat" data-beat="1"><h3><span>2</span> 个坐标</h3><p>在一个平面内</p><div class="p6-math">\(P(x,y)\)</div></div>
+      <div class="st-beat" data-beat="2"><h3><span>3</span> 个坐标</h3><p>在三维空间中</p><div class="p6-math">\(P(x,y,z)\)</div></div>
     </div>
     <div id="st-coord-diagrams" class="p6-diagrams">
       <div class="st-beat" data-beat="0">
-        <svg viewBox="0 0 900 494" width="900" height="494" role="img" aria-label="以 O 为原点，取向右为正。点 P 的坐标 x 为正。">
-          <path class="p6-axis" d="M52 288H844l-23 -12m23 12-23 12"/>
-          <path class="p6-tick" d="M103 275V301m124-26v26m124-26v26m124-26v26m124-26v26m124-26v26"/>
-          <path class="p6-component" d="M227 288H599"/>
-          <circle cx="227" cy="288" r="9" class="p6-origin"/>
-          <circle cx="599" cy="288" r="15" class="p6-point"/>
-          <text x="227" y="349" class="p6-var">O</text>
-          <text x="599" y="349" class="p6-var">x</text>
-          <text x="599" y="246" class="p6-var p6-gold">P</text>
-          <text x="832" y="348" class="p6-label" text-anchor="end">正向</text>
+        <svg viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="数轴上，点 P 关于原点对称移动">
+          <path class="p6-ruler" d="M64 222v44M77 238v12M90 238v12M103 238v12M116 232v24M129 238v12M142 238v12M155 238v12M168 222v44M181 238v12M194 238v12M207 238v12M220 232v24M233 238v12M246 238v12M259 238v12M272 222v44M285 238v12M298 238v12M311 238v12M324 232v24M337 238v12M350 238v12M363 238v12M376 222v44M389 238v12M402 238v12M415 238v12M428 232v24M441 238v12M454 238v12M467 238v12M480 222v44M493 238v12M506 238v12M519 238v12M532 232v24M545 238v12M558 238v12M571 238v12M584 222v44M597 238v12M610 238v12M623 238v12M636 232v24M649 238v12M662 238v12M675 238v12M688 222v44M701 238v12M714 238v12M727 238v12M740 232v24M753 238v12M766 238v12M779 238v12M792 222v44M805 238v12M818 238v12M831 238v12M844 232v24M857 238v12M870 238v12M883 238v12M896 222v44"/>
+          <path class="p6-axis" d="M38 244H920l-19 -10m19 10-19 10"/>
+          <text x="945" y="258" class="p6-var">x</text>
+          <text x="64" y="311" class="p6-number">−4</text>
+          <text x="168" y="311" class="p6-number">−3</text>
+          <text x="272" y="311" class="p6-number">−2</text>
+          <text x="376" y="311" class="p6-number">−1</text>
+          <text x="584" y="311" class="p6-number">1</text>
+          <text x="688" y="311" class="p6-number">2</text>
+          <text x="792" y="311" class="p6-number">3</text>
+          <text x="896" y="311" class="p6-number">4</text>
+          <text x="480" y="315" class="p6-var">O</text>
+          <g class="p6-guide"><path class="p6-component" d="M480 244H792"/></g>
+          <circle cx="480" cy="244" r="9" class="p6-origin"/>
+          <g class="p6-tracer" data-dx="-624" data-dy="0">
+            <circle cx="792" cy="244" r="97" fill="url(#p6-light)"/>
+            <circle cx="792" cy="244" r="27" fill="none" stroke="#ffc383" stroke-width="2"/>
+            <circle cx="792" cy="244" r="16" class="p6-point"/>
+            <text x="792" y="187" class="p6-read" data-plus="P(3)" data-minus="P(−3)">P(3)</text>
+          </g>
         </svg>
       </div>
       <div class="st-beat" data-beat="1">
-        <svg viewBox="0 0 900 494" width="900" height="494" role="img" aria-label="两条垂直坐标轴。由 P 向两轴作垂线，分别读出横坐标 x 和纵坐标 y。">
-          <path class="p6-axis" d="M214 398H828l-23 -12m23 12-23 12M214 398V53l-12 23m12-23 12 23"/>
-          <path class="p6-project" d="M214 144H617V398"/>
-          <path class="p6-component" d="M214 144V398H617"/>
-          <circle cx="214" cy="398" r="9" class="p6-origin"/>
-          <circle cx="617" cy="144" r="15" class="p6-point"/>
-          <text x="174" y="444" class="p6-var">O</text>
-          <text x="617" y="455" class="p6-var">x</text>
-          <text x="171" y="160" class="p6-var">y</text>
-          <text x="651" y="151" class="p6-var p6-gold">P</text>
+        <svg viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="固定横坐标，改变纵坐标">
+          <rect x="97" y="35" width="770" height="450" fill="url(#p6-wash)"/>
+          <path class="p6-grid" d="M97 35v450M152 35v450M207 35v450M262 35v450M317 35v450M372 35v450M427 35v450M482 35v450M537 35v450M592 35v450M647 35v450M702 35v450M757 35v450M812 35v450M867 35v450M97 35.0h770M97 72.5h770M97 110.0h770M97 147.5h770M97 185.0h770M97 222.5h770M97 260.0h770M97 297.5h770M97 335.0h770M97 372.5h770M97 410.0h770M97 447.5h770M97 485.0h770"/>
+          <path class="p6-axis" d="M59 260H905l-18 -9m18 9-18 9M372 496V18l-9 18m9 -18 9 18"/>
+          <path class="p6-component" d="M372 260H702"/>
+          <text x="926" y="271" class="p6-var">x</text>
+          <text x="332" y="39" class="p6-var">y</text>
+          <text x="330" y="304" class="p6-var">O</text>
+          <text x="663" y="309" class="p6-number">3</text>
+          <text x="321" y="126" class="p6-number">2</text>
+          <text x="313" y="424" class="p6-number">−2</text>
+          <g class="p6-guide"><path d="M372 260V110H702V260Z" fill="#79efdf" opacity=".10"/>
+          <path class="p6-project" d="M372 110H702V260"/></g>
+          <circle cx="372" cy="260" r="9" class="p6-origin"/>
+          <g class="p6-tracer" data-dx="0" data-dy="300">
+            <circle cx="702" cy="110" r="97" fill="url(#p6-light)"/>
+            <circle cx="702" cy="110" r="27" fill="none" stroke="#ffc383" stroke-width="2"/>
+            <circle cx="702" cy="110" r="16" class="p6-point"/>
+            <text x="748" y="125" class="p6-read" data-plus="P(3, 2)" data-minus="P(3, −2)">P(3, 2)</text>
+          </g>
         </svg>
       </div>
       <div class="st-beat" data-beat="2">
-        <svg viewBox="0 0 900 494" width="900" height="494" role="img" aria-label="三维直角坐标系中，先在 xy 平面确定落点，再沿 z 方向定位 P。Q 是 P 在 xy 平面的投影，浅绿为 x、y 对应的轴上段，橙线为从 Q 到 P 的带符号 z。">
-          <path class="p6-plane" d="M323 327H657L763 415H429Z"/>
-          <path class="p6-axis" d="M323 327H825l-23 -12m23 12-23 12M323 327V53l-12 23m12-23 12 23M323 327L502 476l-24-5m24 5-9-23"/>
-          <path class="p6-project" d="M429 415H763L657 327"/>
-          <path class="p6-component" d="M323 327H657M323 327L429 415"/>
-          <path class="p6-height" d="M763 415V232"/>
-          <circle cx="323" cy="327" r="9" class="p6-origin"/>
-          <circle cx="763" cy="415" r="9" class="p6-origin"/>
-          <text id="p6-cart-q" x="801" y="439" class="p6-var">Q</text>
-          <circle cx="763" cy="232" r="15" class="p6-point"/>
-          <text x="279" y="359" class="p6-var">O</text>
-          <text x="527" y="472" class="p6-var">x</text>
-          <text x="857" y="343" class="p6-var">y</text>
-          <text x="358" y="77" class="p6-var">z</text>
-          <text x="802" y="234" class="p6-var p6-gold">P</text>
+        <svg viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="固定平面投影 Q，改变点 P 的高度">
+          <path d="M84 260L468 100 900 280 516 440Z" fill="url(#p6-wash)"/>
+          <path class="p6-grid" d="M84 260l432 180M132 240l432 180M180 220l432 180M228 200l432 180M276 180l432 180M324 160l432 180M372 140l432 180M420 120l432 180M468 100l432 180M84 260l384 -160M132 280l384 -160M180 300l384 -160M228 320l384 -160M276 340l384 -160M324 360l384 -160M372 380l384 -160M420 400l384 -160M468 420l384 -160M516 440l384 -160"/>
+          <path class="p6-axis" d="M110 231L536 408l-21 2m21 -2-13 -16M110 289L564 100l-21 -2m21 2-13 16M180 345V29l-9 18m9 -18 9 18"/>
+          <path class="p6-project" d="M180 260L468 380 660 300 372 180Z"/>
+          <path class="p6-component" d="M468 380L180 260 372 180"/>
+          <text x="564" y="439" class="p6-var">x</text>
+          <text x="591" y="103" class="p6-var">y</text>
+          <text x="139" y="54" class="p6-var">z</text>
+          <text x="136" y="333" class="p6-var">O</text>
+          <text x="453" y="431" class="p6-number">3</text>
+          <text x="357" y="157" class="p6-number">2</text>
+          <circle cx="660" cy="300" r="10" class="p6-origin"/>
+          <text x="707" y="316" class="p6-var">Q</text>
+          <g class="p6-guide"><path class="p6-face" d="M468 380V225L660 145V300Z" fill="#90eade" opacity=".14"/>
+          <path class="p6-height" d="M660 300V145"/></g>
+          <circle cx="180" cy="260" r="9" class="p6-origin"/>
+          <g class="p6-tracer" data-dx="0" data-dy="310">
+            <circle cx="660" cy="145" r="97" fill="url(#p6-light)"/>
+            <circle cx="660" cy="145" r="27" fill="none" stroke="#ffc383" stroke-width="2"/>
+            <circle cx="660" cy="145" r="16" class="p6-point"/>
+            <text x="698" y="158" class="p6-read" data-plus="P(3, 2, 2)" data-minus="P(3, 2, −2)">P(3, 2, 2)</text>
+          </g>
         </svg>
       </div>
+    </div>
+    <div class="p6-action" data-no-advance>
+      <button type="button" id="p6-switch">改变 x 的符号</button>
     </div>
   </div>
   <div class="st-beat p6-alt" data-beat="3" id="p6-other-coordinates">
     <div class="p6-alt-grid">
       <figure>
         <svg viewBox="0 0 440 338" width="440" height="338" role="img" aria-label="俯视 xy 平面：用极径和从正 x 轴量起的方位角定位投影 Q。">
-          <path class="p6-axis" d="M54 221H368l-15 -8m15 8-15 8M170 279V35l-8 15m8-15 8 15"/>
-          <path class="p6-component" d="M170 221L245 121"/>
-          <path class="p6-angle" d="M249.00 221.00 L248.76 214.90 L248.06 208.84 L246.89 202.85 L245.26 196.97 L243.18 191.23 L240.66 185.67 L237.72 180.32 L234.38 175.21 L230.65 170.38 L226.56 165.85 L222.14 161.65 L217.40 157.80"/>
-          <circle cx="170" cy="221" r="8" class="p6-origin"/>
-          <circle cx="245" cy="121" r="11" class="p6-point"/>
-          <text id="p6-polar-x" x="395" y="234" class="p6-var">x</text>
-          <text id="p6-polar-y" x="145" y="48" class="p6-var">y</text>
-          <text id="p6-polar-o" x="137" y="253" class="p6-var">O</text>
-          <text id="p6-polar-rho" x="191" y="157" class="p6-var">ρ</text>
-          <text id="p6-polar-phi" x="276" y="193" class="p6-var p6-gold">φ</text>
-          <text id="p6-polar-q" x="271" y="106" class="p6-var p6-gold">Q</text>
+          <g class="p6-mesh">
+            <circle cx="190" cy="184" r="136"/>
+          <circle cx="190" cy="184" r="68"/>
+            <path d="M54 184H326M190 48V320M94 88L286 280M94 280L286 88"/>
+          </g>
+          <path class="p6-axis" d="M36 184H379l-15 -8m15 8-15 8M190 309V17l-8 15m8-15 8 15"/>
+          <path class="p6-component" d="M190 184L271.6 75.2"/>
+          <path class="p6-angle" d="M262 184A72 72 0 0 0 233.2 126.4"/>
+          <circle cx="190" cy="184" r="8" class="p6-origin"/>
+          <circle cx="271.6" cy="75.2" r="12" class="p6-point"/>
+          <text id="p6-polar-x" x="408" y="198" class="p6-var">x</text>
+          <text id="p6-polar-y" x="155" y="38" class="p6-var">y</text>
+          <text id="p6-polar-o" x="153" y="225" class="p6-var">O</text>
+          <text id="p6-polar-rho" x="214" y="101" class="p6-var">ρ</text>
+          <text id="p6-polar-phi" x="292" y="151" class="p6-var p6-gold">φ</text>
+          <text id="p6-polar-q" x="310" y="71" class="p6-var p6-gold">Q</text>
         </svg>
-        <h3>平面极坐标</h3><p>在平面上定位 Q</p><div class="p6-tuple">\((\rho,\varphi)\)</div>
+        <h3>平面极坐标</h3><p>极径与方位角</p><div class="p6-tuple">\((\rho,\varphi)\)</div>
       </figure>
       <figure>
         <svg viewBox="0 0 440 338" width="440" height="338" role="img" aria-label="球坐标直接定位 P：R 是 OP 的长度，θ 从正 z 轴量到 OP，φ 从正 x 轴量到投影射线 OQ。">
-          <path class="p6-axis" d="M65 199H366l-15 -8m15 8-15 8M156 199V31l-8 15m8-15 8 15"/>
+
+          <g transform="translate(77 17) scale(.78)">
+            <g class="p6-mesh"><circle r="176.777" transform="matrix(1.16619 .23667 0 1.07498 156 199)"/>
+              <circle r="176.777" transform="matrix(1 0 .6 .46 156 199)"/>
+              <circle r="176.777" transform="matrix(.6 .46 0 -1 156 199)"/></g>
+          <path class="p6-axis" d="M-35 199H410l-15 -8m15 8-15 8M156 199V-8l-8 15m8-15 8 15"/>
           <path class="p6-project" d="M156 199L291 245V120"/>
           <path class="p6-component" d="M156 199L291 120"/>
           <path class="p6-angle" d="M156.00 120.00 L161.58 122.07 L167.14 124.47 L172.65 127.19 L178.08 130.22 L183.43 133.54 L188.65 137.14 L193.74 141.01 L198.66 145.12 L203.40 149.47 L207.94 154.02 L212.26 158.77 L216.33 163.70"/>
@@ -580,47 +626,56 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
           <circle cx="156" cy="199" r="8" class="p6-origin"/>
           <circle cx="291" cy="245" r="8" class="p6-origin"/>
           <circle cx="291" cy="120" r="11" class="p6-point"/>
-          <text id="p6-sphere-o" x="126" y="229" class="p6-var">O</text>
-          <text id="p6-sphere-x" x="392" y="213" class="p6-var">x</text>
-          <text id="p6-sphere-z" x="129" y="51" class="p6-var">z</text>
-          <text id="p6-sphere-r" x="269" y="173" class="p6-var">R</text>
-          <text id="p6-sphere-theta" x="201" y="107" class="p6-var p6-gold">θ</text>
-          <text id="p6-sphere-phi" x="235" y="260" class="p6-var p6-gold">φ</text>
-          <text id="p6-sphere-q" x="318" y="264" class="p6-var">Q</text>
-          <text id="p6-sphere-p" x="322" y="122" class="p6-var p6-gold">P</text>
+          </g>
+          <text id="p6-sphere-o" x="154" y="209" class="p6-var">O</text>
+          <text id="p6-sphere-x" x="422" y="187" class="p6-var">x</text>
+          <text id="p6-sphere-z" x="163" y="32" class="p6-var">z</text>
+          <text id="p6-sphere-r" x="280" y="100" class="p6-var">R</text>
+          <text id="p6-sphere-theta" x="228" y="97" class="p6-var p6-gold">θ</text>
+          <text id="p6-sphere-phi" x="253" y="253" class="p6-var p6-gold">φ</text>
+          <text id="p6-sphere-q" x="332" y="243" class="p6-var">Q</text>
+          <text id="p6-sphere-p" x="335" y="113" class="p6-var p6-gold">P</text>
         </svg>
-        <h3>球坐标</h3><p>用距离和两个角定位 P</p><div class="p6-tuple">\((R,\theta,\varphi)\)</div>
+        <h3>球坐标</h3><p>距离与两个角</p><div class="p6-tuple">\((R,\theta,\varphi)\)</div>
       </figure>
       <figure>
         <svg viewBox="0 0 440 338" width="440" height="338" role="img" aria-label="柱坐标先用极径和方位角定位 Q，再以带符号的 z 坐标定位点 P。">
-          <path class="p6-axis" d="M65 199H366l-15 -8m15 8-15 8M156 199V31l-8 15m8-15 8 15"/>
+          <g transform="translate(77 17) scale(.78)">
+            <g class="p6-mesh"><circle r="125" transform="matrix(1 0 .6 .46 156 199)"/>
+              <circle r="125" transform="matrix(1 0 .6 .46 156 74)"/>
+              <path d="M10.23 44.42V169.42M301.77 103.58V228.58"/></g>
+          <path class="p6-axis" d="M-35 199H410l-15 -8m15 8-15 8M156 199V-8l-8 15m8-15 8 15"/>
           <path class="p6-component" d="M156 199L291 245"/>
           <path class="p6-height" d="M291 245V120"/>
           <path class="p6-angle" d="M232.00 199.00 L235.29 201.70 L238.11 204.38 L240.44 207.03 L242.27 209.63 L243.58 212.17 L244.37 214.63 L244.63 217.00 L244.36 219.26 L243.57 221.40 L242.25 223.41 L240.42 225.27 L238.08 226.97"/>
           <circle cx="156" cy="199" r="8" class="p6-origin"/>
           <circle cx="291" cy="245" r="8" class="p6-origin"/>
           <circle cx="291" cy="120" r="11" class="p6-point"/>
-          <text id="p6-cyl-o" x="126" y="229" class="p6-var">O</text>
-          <text id="p6-cyl-x" x="392" y="213" class="p6-var">x</text>
-          <text id="p6-cyl-z-axis" x="129" y="51" class="p6-var">z</text>
-          <text id="p6-cyl-rho" x="199" y="267" class="p6-var">ρ</text>
-          <text id="p6-cyl-phi" x="250" y="273" class="p6-var p6-gold">φ</text>
-          <text id="p6-cyl-z" x="321" y="190" class="p6-var p6-gold">z</text>
-          <text id="p6-cyl-q" x="320" y="266" class="p6-var">Q</text>
-          <text id="p6-cyl-p" x="322" y="122" class="p6-var p6-gold">P</text>
+          </g>
+          <text id="p6-cyl-o" x="154" y="209" class="p6-var">O</text>
+          <text id="p6-cyl-x" x="422" y="187" class="p6-var">x</text>
+          <text id="p6-cyl-z-axis" x="163" y="32" class="p6-var">z</text>
+          <text id="p6-cyl-rho" x="216" y="251" class="p6-var">ρ</text>
+          <text id="p6-cyl-phi" x="274" y="252" class="p6-var p6-gold">φ</text>
+          <text id="p6-cyl-z" x="337" y="158" class="p6-var p6-gold">z</text>
+          <text id="p6-cyl-q" x="337" y="240" class="p6-var">Q</text>
+          <text id="p6-cyl-p" x="339" y="114" class="p6-var p6-gold">P</text>
         </svg>
-        <h3>柱坐标</h3><p>由 Q 加上带符号的 z</p><div class="p6-tuple">\((\rho,\varphi,z)\)</div>
+        <h3>柱坐标</h3><p>极径、方位角与高度</p><div class="p6-tuple">\((\rho,\varphi,z)\)</div>
       </figure>
     </div>
   </div>
   <div class="st-foot" id="p6-takeaway">
-    <div class="st-beat" data-beat="0"><p>先定原点和正向，再读一个带正负号的数。</p></div>
-    <div class="st-beat" data-beat="1"><p>向两条互相垂直的轴投影，读出两个数。</p></div>
-    <div class="st-beat" data-beat="2"><p>先确定 P 在 xy 平面上的投影 Q，再读带符号的 z。</p></div>
-    <div class="st-beat" data-beat="3"><p>同一个点 P，可以用不同的坐标描述。</p></div>
+    <div class="st-beat" data-beat="0"><p>把数轴固定在参考系上，选定原点、正向和单位长度。</p></div>
+    <div class="st-beat" data-beat="1"><p>向两条互相垂直的轴作投影。只知道 \(x\)，能确定 \(P\) 吗？</p></div>
+    <div class="st-beat" data-beat="2"><p>固定 \(P\) 在 \(xy\) 平面上的投影 \(Q\)，改变 \(z\) 的正负，\(P\) 如何移动？</p></div>
+    <div class="st-beat" data-beat="3"><p>极坐标确定投影 \(Q\)，柱坐标和球坐标都能确定空间点 \(P\)。</p></div>
   </div>
   <div class="st-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
-  <aside class="notes">教材印刷第 2 页“坐标法”，参考课件 PDF 第 10 页。坐标轴固连于所选参考系。沿直线、平面内、三维空间的直角坐标数分别为 1、2、3。第二步可先问：“只知道横坐标，点会在哪条线上？”第三步先找平面投影，再加带正负号的 z；三轴在空间互相垂直，屏幕所画的是斜投影，不是轴之间的实际夹角。末步不要求换算：平面极坐标定位 Q，球坐标和柱坐标定位同一个 P。采用本课记号：极坐标 (ρ, φ)，球坐标 (R, θ, φ)，柱坐标 (ρ, φ, z)。θ 自正 z 轴量到 OP；φ 在 xy 平面内自正 x 轴量到 OQ。P 在 xy 平面下方时 z 为负。教材只提到这三类坐标系，不指定符号；OpenStax 的两个角所用字母与本课相反。借鉴 OpenStax 对柱、球坐标按距离、角和高度拆读的图示（https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates），图形为原创教学示意。</aside>
+  <aside class="notes">坐标系固定在选定的参考系上。先让学生预测改变一个坐标的正负后 P 的位置，再按按钮验证。第一步看原点两侧，第二步比较同一条竖线上的两点，第三步观察 Q 不动。最后以正坐标的点作示意，图中长度不按前面的数值标定。教材印刷第 2 页“坐标法”，参考课件 PDF 第 10 页。坐标轴固连于所选参考系。沿直线、平面内、三维空间的直角坐标数分别为 1、2、3。第二步可先问：“只知道横坐标，点会在哪条线上？”第三步先找平面投影，再加带正负号的 z；三轴在空间互相垂直，屏幕所画的是斜投影，不是轴之间的实际夹角。末步不要求换算：平面极坐标定位 Q，球坐标和柱坐标定位同一个 P。采用本课记号：极坐标 (ρ, φ)，球坐标 (R, θ, φ)，柱坐标 (ρ, φ, z)。θ 自正 z 轴量到 OP；φ 在 xy 平面内自正 x 轴量到 OQ。P 在 xy 平面下方时 z 为负。教材只提到这三类坐标系，不指定符号；OpenStax 的两个角所用字母与本课相反。借鉴 OpenStax 对柱、球坐标按距离、角和高度拆读的图示（https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates），图形为原创教学示意。
+    互动参考 GeoGebra 的空间定位练习（https://www.geogebra.org/m/swfn4vb4）。让学生先在图上指出目标位置，再按键核对。图解参考 Math Insight（https://mathinsight.org/image/spherical_coordinates）和 MIT 18.02 第 26 讲（https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lecture-26-spherical-coordinates/），角度字母以本页为准。
+    视觉参考 Gego 的线网雕塑（https://www.moma.org/collection/works/132790）和 Eames 的《十的幂》（https://www.eamesoffice.com/the-work/powers-of-ten/）。以疏密不同的网线表现平面和曲面，始终用同一色彩标记定位点。所有图和动画均在本地绘制。
+  </aside>
 </section>
 <section id="mk-1-1-07" class="kin kin-study kin-vector" data-background-color="#f4f0e4">
   <div class="meta st-meta"><span>悟理　/　质点运动学</span><span>07　/　位矢法</span></div>
