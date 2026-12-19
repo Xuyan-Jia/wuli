@@ -59,55 +59,51 @@ export function bindPositionLesson(deck) {
   render(time);syncButton();
 }
 
-// Build the number line from a single set of SVG coordinates.
+// Build the number line with tick marks, labels and P anchored to shared SVG groups.
 function buildFirstCoordinateAxis(slide){
   const svg=slide?.querySelector('[data-beat="0"] svg');
   if(!svg)return;
   const ruler=svg.querySelector('#p6-ruler-generated');
   const labels=svg.querySelector('#p6-ruler-labels');
-  const originLabel=svg.querySelector('#p6-ruler-origin-label');
   const marker=svg.querySelector('.p6-tracer');
   const component=svg.querySelector('.p6-component');
   const ns='http://www.w3.org/2000/svg';
   const xFor=value=>64+(value+4)*104;
-  const ticks=[];
-  for(let step=0;step<=64;step++){
-    const x=64+step*13;
-    const major=step%8===0, medium=!major&&step%4===0, half=!major&&!medium&&step%2===0;
-    const y1=major?222:medium?232:half?236:238;
-    const y2=major?266:medium?256:half?252:250;
-    ticks.push('M'+x+' '+y1+'v'+(y2-y1));
-  }
-  ruler.setAttribute('d',ticks.join(''));
-  labels.replaceChildren();
-  for(let value=-4;value<=4;value++){
-    if(value===0)continue;
-    const label=document.createElementNS(ns,'text');
-    label.setAttribute('x',String(xFor(value)));
-    label.setAttribute('y','311');
-    label.setAttribute('class','p6-number');
-    label.setAttribute('text-anchor','middle');
-    label.setAttribute('dominant-baseline','alphabetic');
-    label.textContent=value<0?'−'+Math.abs(value):String(value);
-    labels.append(label);
-  }
-  const zero=document.createElementNS(ns,'text');
-  zero.setAttribute('x',String(xFor(0)));
-  zero.setAttribute('y','311');
-  zero.setAttribute('class','p6-number p6-origin-number');
-  zero.setAttribute('text-anchor','middle');
-  zero.setAttribute('dominant-baseline','alphabetic');
-  zero.textContent='O';
-  originLabel.replaceChildren(zero);
+  const make=(tag,attrs,parent)=>{
+    const el=document.createElementNS(ns,tag);
+    for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));
+    parent.append(el);return el;
+  };
 
-  // Read the actual +3 major-tick coordinate and use it for every part of P.
+  ruler.replaceChildren();
+  labels.replaceChildren();
+
+  // Integer tick marks and their labels are children of the same translated group.
+  for(let value=-4;value<=4;value++){
+    const x=xFor(value);
+    const tickGroup=make('g',{transform:'translate('+x+' 0)'},ruler);
+    make('line',{x1:0,x2:0,y1:222,y2:266,class:'p6-major-tick'},tickGroup);
+    const labelGroup=make('g',{transform:'translate('+x+' 0)'},labels);
+    const label=make('text',{x:0,y:311,class:'p6-number','text-anchor':'middle','dominant-baseline':'alphabetic'},labelGroup);
+    label.textContent=value===0?'O':value<0?'−'+Math.abs(value):String(value);
+  }
+
+  // Subdivisions are positioned relative to the same integer-tick coordinate map.
+  for(let step=1;step<64;step++){
+    if(step%8===0)continue;
+    const x=64+step*13;
+    const majorInterval=Math.floor(step/8);
+    const offset=step%8;
+    const length=offset%4===0?24:offset%2===0?16:12;
+    make('line',{x1:x,x2:x,y1:244-length/2,y2:244+length/2,class:'p6-subtick'},ruler);
+  }
+
   const x3=xFor(3);
-  const majorTickX=64+56*13;
-  if(Math.abs(majorTickX-x3)>0.001) throw new Error('P06 ruler coordinate map mismatch');
-  marker.querySelectorAll('circle').forEach(circle=>circle.setAttribute('cx',String(majorTickX)));
-  marker.querySelector('text').setAttribute('x',String(majorTickX));
-  component.setAttribute('d','M'+xFor(0)+' 244H'+majorTickX);
-  marker.dataset.dx=String(xFor(-3)-majorTickX);
+  marker.setAttribute('data-x',String(x3));
+  marker.setAttribute('data-y','244');
+  marker.setAttribute('transform','translate('+x3+' 244)');
+  marker.dataset.dx=String(xFor(-3)-x3);
+  component.setAttribute('d','M'+xFor(0)+' 244H'+x3);
 }
 
 // Travel along one coordinate only. Keep P and its projections synchronized.
@@ -120,7 +116,7 @@ function bindCoordinates(slide){
     position=t;
     const dot=beat.querySelector('.p6-tracer'),guide=beat.querySelector('.p6-guide');
     const dx=dot.dataset.dx*t,dy=dot.dataset.dy*t;
-    dot.setAttribute('transform','translate('+dx+' '+dy+')');
+    dot.setAttribute('transform','translate('+(Number(dot.dataset.x)+dx)+' '+(Number(dot.dataset.y)+dy)+')');
     const k=1-2*t;
     if(Number(dot.dataset.dx)){
       guide.setAttribute('transform','translate('+(960*t)+' 0) scale('+k+' 1)');
