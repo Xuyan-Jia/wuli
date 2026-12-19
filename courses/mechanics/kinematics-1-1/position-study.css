@@ -58,6 +58,10 @@
 .reveal .kin-rail .st-foot .st-copy {font:600 42px/1.30 var(--kin-serif);text-align:center}
 .kin-rail .st-rail-em {color:var(--st-accent);font-weight:700}
 /* P06 — one coordinate changes at a time. */
+/* Keep numeric labels and plotted points geometrically registered to major ticks. */
+.kin-coord .p6-number { text-anchor:middle; dominant-baseline:alphabetic; font-variant-numeric:tabular-nums; }
+.kin-coord .p6-tracer .p6-point { vector-effect:non-scaling-stroke; }
+
 .reveal .kin-coord .st-title {top:97px;font-size:68px}
 .kin-coord .p6-layout {position:absolute;left:100px;right:80px;top:211px;height:520px;display:grid;grid-template-columns:380px 960px;gap:80px}
 .kin-coord[data-step="3"] .p6-layout {display:none}
