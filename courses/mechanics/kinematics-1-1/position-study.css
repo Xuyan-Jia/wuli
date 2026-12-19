@@ -86,7 +86,6 @@
 .kin-coord .p6-component {stroke:#aee4cb;stroke-width:7;stroke-linecap:round;fill:none}
 .kin-coord .p6-height {stroke:#ffcb96;stroke-width:5;stroke-dasharray:8 8;fill:none}
 .kin-coord .p6-angle {stroke:#ffcb96;stroke-width:4;fill:none;stroke-linecap:round}
-.kin-coord .p6-alt .p6-var {font-size:42px;paint-order:stroke;stroke:#142628;stroke-width:6px;stroke-linejoin:round}
 .kin-coord .p6-point {fill:#ffcb96;stroke:#142628;stroke-width:3}
 .kin-coord .p6-origin {fill:#e0ece4;stroke:#142628;stroke-width:3}
 .kin-coord .p6-var {font:italic 47px/1 var(--kin-math);fill:#f9f1df;text-anchor:middle}
@@ -96,7 +95,7 @@
 .kin-coord .p6-alt-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:60px;text-align:center}
 .kin-coord .p6-alt-grid figure {min-width:0;margin:0}
 .kin-coord .p6-alt-grid figure:not(:last-child) {position:relative}
-.kin-coord .p6-alt-grid figure:not(:last-child)::after {content:"";position:absolute;top:40px;right:-30px;bottom:5px;border-right:1px solid #57736d}
+.kin-coord .p6-alt-grid figure:not(:last-child)::after {content:"";position:absolute;top:55px;right:-30px;bottom:5px;border-right:1px solid #57736d}
 .reveal .kin.kin-coord .p6-alt-grid h3 {font:700 43px/1.25 var(--kin-serif);color:#fff4df;margin-top:18px}
 .reveal .kin.kin-coord .p6-alt-grid p {font:600 40px/1.3 var(--kin-serif);color:#bce9d6;margin-top:10px;white-space:nowrap}
 .kin-coord .p6-tuple {font:400 42px/1.18 var(--kin-math);color:#f9f1df;margin-top:8px}
