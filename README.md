@@ -99,12 +99,200 @@
 | GitHub 插件／连接器 | 通过授权的 GitHub 接口读取最新分支、目录、代码和提交，按需创建 Issue、查看 Actions 运行结果、获取 artifact，并提交更新。能否读写或传输二进制文件以实际工具权限为准；也可使用已授权的 Git CLI。 |
 | AI 代码执行环境 | 在 AI 可用的工作区中获取源码、运行终端、处理素材、修改代码、启动 Vite、使用真实浏览器渲染、保存及查看截图。通常是独立的远程执行环境，不是教师 Mac 上的目录或 Safari。 |
 | 网页搜索、图片搜索与网页浏览器 | 搜索教学与艺术素材，查找原始页面、原图地址及授权；必要时用可交互的浏览器查看网页。它与代码执行环境中的测试浏览器可能是不同环境，并非必然能访问对方的 localhost。 |
-| GitHub Actions | 在 GitHub 托管的运行器执行仓库已有的工作流：下载图片、导出源码快照，以及自动化课件回归测试。不是搜索引擎，也不负责替代 AI 的艺术审查。 |
+| GitHub Actions | 在 GitHub 托管的运行器执行仓库已有的工作流：下载图片、导出源码快照，以及自动化课件回归测试。临时分支也可借助该测试执行 Chromium 真实渲染并回传截图（见本章第 2 节）。不是搜索引擎，也不负责替代 AI 的艺术审查。 |
 | 教师本地 Mac | 同步正式源码，使用本地 Vite 和 Safari／Chrome 放映、编辑及最终课堂验收。 |
 
 新会话须检查真实可用的 GitHub 权限、终端、网络、浏览器与项目资料。不要因为同属 ChatGPT 就假定上一会话的临时文件、软件环境或浏览器可以直接继承。第一手教材、参考课件和习题册从教师提供的项目资料读取，不放进公开仓库。
 
-### 2. 取出最新源码与依赖
+### 2. 已跑通的纯远端路线：从 GitHub 到真实截图再到 main
+
+**新 AI 从这里开始。** 教师要求不访问其本机时，默认走本节。先看会话提供的环境信息和工具说明。即使有 `tools.exec_command`，它也可能连到教师的 Mac，不能靠执行 `pwd` 试探。不要访问本机目录、浏览器或 localhost。整条路线只需要 GitHub 连接器、能处理字符串的 AI 工具和能看图的接口，无须教师运行命令。若明确有独立 Linux 容器，可选第 3、5 节的直连路线。两条路线共享教学、视觉和交付标准。
+
+| 环节 | 谁在哪里做 |
+| --- | --- |
+| 读源码、设计修改、组织提交、还原截图 | ChatGPT 的 `functions.exec` 调度 GitHub 插件，在 JavaScript 中处理文本。它本身不启动浏览器。 |
+| 安装依赖、构建、启动 Vite、操作真实浏览器 | GitHub Actions 的 Ubuntu 运行器。Playwright 与 Chromium 在同一台运行器访问 Vite。 |
+| 看图、判断、继续修改 | AI 用 `image(...)` 打开回传图像。拿到日志或通过断言都不能代替看图。 |
+| 正式交付 | AI 经授权将验收过的文件更新到 main，核对新一轮 CI。教师决定最终教学和艺术验收。 |
+
+#### A. 确认基准并读懂目标页
+
+以下示例适用于本次 ChatGPT 工具接口。先用 `ALL_TOOLS.filter(t=>t.name.includes('github'))` 核对可用方法和参数。下文简称均加前缀 `mcp__codex_apps__github_`。工具若改名，按实际接口映射。每次 `functions.exec` 都是新的 JS 上下文，跨调用用 `store(key,value)` 与 `load(key)` 暂存文本、SHA 和截图，或重新定义函数。不要依赖上一对话的缓存。只输出摘要，避免把整份日志或 Base64 展开到对话。
+
+```js
+const repo = 'Xuyan-Jia/wuli';
+async function gh(name, args) {
+  const r = await tools['mcp__codex_apps__github_' + name](args);
+  if (r.isError || !r.structuredContent) throw Error(name + ' ' + JSON.stringify(r.content).slice(0,400));
+  return r.structuredContent;
+}
+const read = {repo_full_name:repo}, write = {repository_full_name:repo};
+const head = async branch => (await gh('fetch_commit',{...read,commit_sha:branch})).commit.sha;
+const file = async (path,ref) => (await gh('fetch_file',{...write,path,ref})).content;
+const git = async path => JSON.parse((await gh('fetch',{
+  url:'https://api.github.com/repos/'+repo+'/git/'+path
+})).content);
+const base = await head('main');
+store('base',base);
+const tree = await git('trees/'+base+'?recursive=1');
+if (tree.truncated) throw Error('需逐个读取子树');
+text(tree.tree.filter(x=>x.type==='blob').map(x=>x.path));
+```
+
+- 同一轮用固定 SHA 读取文件。新接手先看目录，再按任务读取。P06 示例目录为 `courses/mechanics/kinematics-1-1/`，读取 `index.html`、`position-study.js`、`position-study.css`、`typography.css`、`layout.overrides.json` 及 [知识覆盖清单](docs/kinematics-1-1-coverage.md)。同时核对前后页、教材、教师已确认的要求。改共享行为再看 `shared/components/slides.js` 和 `shared/editor/`。保留稳定 ID 与同级定位路径。
+- 核对 [测试脚本](tools/check-slides.mjs)、[工作流](.github/workflows/slide-regression.yml)、`package.json`、锁文件与 Vite 入口。确定页面 ID、分步控制、交互和预期结果。P06 是 `#/mk-1-1-06`，Reveal 片段驱动 `data-step`，0–3 分别对应直线、平面、空间、坐标系对照。其他课件要按自己的状态机制编写检查。
+- 在 JS 内存中保存原文及候选文件。精确替换前确认匹配次数，检查修改范围。**分别保留正式文件集和临时测试文件集**，后者只额外加入截图回传。无需下载整仓、安装 npm 或把源码 ZIP 传到 AI 端，Actions 会检出目标提交。
+
+#### B. 在临时分支加入截图回传
+
+此次验证过的完整示例见 [固定版本的测试脚本](https://github.com/Xuyan-Jia/wuli/blob/e3ada06305022ed00a7dce72854902fe5cd26947/tools/check-slides.mjs)。只参考捕获逻辑，每次从新 main 的测试脚本增量修改。不要用旧脚本覆盖新测试。正式 main 的 `SLIDE_SCREENSHOTS` 只保存运行器文件，当前工作流不会自动上传这些文件。
+
+在测试脚本顶层加入临时函数。仅允许回传可公开的课件画面。**公开仓库的分支、提交和 Actions 日志均可能公开，Base64 可还原**。不得带入私有教材、未授权图片、凭据或个人信息。
+
+```js
+async function capture(page,id) {
+  const jpg = await page.screenshot({type:'jpeg',quality:80});
+  const data = jpg.toString('base64');
+  for (let i=0; i<data.length; i+=6000)
+    console.log('SHOT'+id+'_'+i+' '+data.slice(i,i+6000));
+}
+```
+
+在已有逐页逐步循环中，保留原来的 `goto`、等待和 `check`；把原先对 P06 的 `checkCoordinates` 调用扩展如下。每个编号只采一次，避免开发版、预览版和多个视口同号混杂。
+
+```js
+if (n===6) {
+  if (mode==='dev' && viewport.width===1600) {
+    await capture(page,step);
+    if (step<3) {
+      await page.locator('#p6-switch').click();
+      await capture(page,step+4);
+      await page.locator('#p6-switch').click(); // 恢复初态再运行原测试
+    }
+  }
+  await checkCoordinates(page,step);
+}
+```
+
+| 截图编号 | 画面 | 核对重点 |
+| --- | --- | --- |
+| 0、4 | x 为 3、−3 | 质点、刻度和读数共线 |
+| 1、5 | y 为 2、−2 | x 不变，投影不穿过数字 |
+| 2、6 | z 为 2、−2 | 平面投影 Q 固定，高度变号 |
+| 3 | 极、球、柱坐标 | 原点、角度、半径和符号清楚，变号按钮隐藏 |
+
+本例默认 `reducedMotion:'reduce'`，验证稳定端点。涉及动画还要以 `no-preference` 单独检查中间帧、连续操作和复位。新页面先等 Reveal 就绪、字体和图片解码、目标页及步骤可见、动画进入所需状态，再截图。根据需要给前后页、局部裁切、全屏或构建预览另编唯一编号。日志量大时分批采集，精细线条可另取无损 PNG，须同步调整解码器和 MIME。
+
+#### C. 提交一次试验，触发 Chromium
+
+确认用户授权范围覆盖公开临时分支和最终提交。P06 使用过 `qa/p06-render`；新任务从最新 main 创建唯一分支，不续写来源不明的旧分支。以下函数沿用 A 中的变量。传入的 files 是“仓库相对路径 → 完整 UTF-8 文本”对象，普通文件模式为 100644。二进制另用 `create_blob` 与对应 SHA。
+
+```js
+async function publish(branch,parent,files,message,create=false) {
+  if (!create && await head(branch)!==parent) throw Error('分支已变化，先核对差异');
+  const base_tree_sha = (await git('commits/'+parent)).tree.sha;
+  const tree_elements = Object.entries(files).map(([path,content])=>
+    ({path,mode:'100644',type:'blob',content}));
+  const tree = await gh('create_tree',{...write,base_tree_sha,tree_elements});
+  const {sha} = await gh('create_commit',{
+    ...write,tree_sha:tree.sha,parent_sha:parent,message
+  });
+  const ref = {...write,branch_name:branch,sha};
+  if (create) await gh('create_branch',ref);
+  else await gh('update_ref',{...ref,expected_sha:parent,force:false});
+  if (await head(branch)!==sha) throw Error('分支读回不一致');
+  return sha;
+}
+```
+
+例如，本轮只改一个课件文件并增强测试时，先由 AI 编写 lessonText（课件候选）、testText（含正式回归检查）、captureText（在 testText 上加入 B 的采集逻辑）。按如下方式隔离文件集，若还改了 HTML 或 CSS，同样列入 finalFiles。
+
+```js
+const lessonPath='courses/mechanics/kinematics-1-1/position-study.js';
+const testPath='tools/check-slides.mjs';
+const finalFiles={[lessonPath]:lessonText,[testPath]:testText};
+const qaFiles={...finalFiles,[testPath]:captureText};
+store('finalFiles',finalFiles);
+```
+
+首次执行 `publish(branch,base,qaFiles,message,true)`，把返回值保存为 qaSha。后续以已验证的上轮 qaSha 为父提交，调用 `publish(branch,qaSha,qaFiles,message)`。引用冲突时读回远端，检查差异后重新应用并验证，禁止强推。只创建 Git 对象而未更新分支不会触发 push。
+
+当前 `Slide readability` 在 push／pull request 触发，job 为 `contrast`。Ubuntu 检出源码，设置 Node 24，在运行器内将锁文件镜像地址替换为 npm 官方源，执行 `npm ci`、`npx --no-install playwright-core install --with-deps chromium`、`npm run test:slides`。脚本自行构建并启动开发与预览服务，服务端口由脚本选择。无需外部浏览器连接运行器。
+
+#### D. 找到本次运行，取回并打开截图
+
+按提交 SHA 和 push 事件查找，避免误读别人的运行。刚推送可能查不到，间隔约 15–30 秒重查。状态未完成时继续等待。若一直没有运行，核对分支 SHA、触发条件、Actions 权限及队列。不要为轮询重复提交。
+
+```js
+async function inspect(sha) {
+  const {workflow_runs} = await gh('fetch_commit_workflow_runs',{
+    ...read,commit_sha:sha,event:'push'
+  });
+  const run = workflow_runs.find(r=>r.name==='Slide readability');
+  if (!run || run.status!=='completed') return {pending:true,run};
+  const {jobs} = await gh('fetch_workflow_run_jobs',{...read,run_id:run.id});
+  const job = jobs.find(j=>j.name==='contrast');
+  if (!job) throw Error('核对工作流中的 job 名称');
+  const {content} = await gh('fetch_workflow_job_logs',{...read,job_id:job.id});
+  return {run,job,log:content};
+}
+```
+
+检查 run 和 job 的 conclusion。失败时检查失败步骤与堆栈，区分安装、启动、断言或画面问题。中途失败可看已采集的画面排错，但不能作为验收。完整日志在 `structuredContent.content`，不要输出整份日志。下面的解析函数已用第三轮 P06 日志复核。它按截图 ID 分组，按 Base64 字符偏移量排序，核对连续性和 JPEG 首尾。
+
+```js
+function recover(log, ids) {
+  const frames = new Map(ids.map(id => [id, new Map()]));
+  for (const [,id,offset,data] of log.matchAll(/SHOT(\d+)_(\d+) ([A-Za-z0-9+/=]+)/g)) {
+    const chunks = frames.get(+id);
+    if (!chunks) continue;
+    if (chunks.has(+offset)) throw Error(`重复片段 ${id}/${offset}`);
+    chunks.set(+offset, data);
+  }
+  return ids.map(id => {
+    let s = '';
+    for (const [offset,data] of [...frames.get(id)].sort((a,b)=>a[0]-b[0])) {
+      if (offset !== s.length) throw Error(`缺片 ${id}/${s.length}`);
+      s += data;
+    }
+    {
+      const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+      const tail=s.replace(/=+$/,'').slice(-4);
+      const bits=[...tail].map(c=>alphabet.indexOf(c).toString(2).padStart(6,'0')).join('');
+      const pad=s.endsWith('==')?4:s.endsWith('=')?2:0;
+      if (!s.startsWith('/9j/') || s.length%4 ||
+          !bits.slice(0,24-pad).endsWith('1111111111011001')) throw Error(`检查 JPEG ${id}`);
+    }
+    return s;
+  });
+}
+
+// 在同一个 functions.exec 中使用，qaSha 为本轮临时提交。
+const result = await inspect(qaSha);
+if (result.pending) { text(result.run?.status ?? '等待注册'); exit(); }
+text([result.run.id,result.run.conclusion,result.job.conclusion]);
+const pics = recover(result.log,[0,1,2,3,4,5,6]);
+store('pics-'+qaSha,pics);
+for (const id of [0,1,2,3,4,5,6]) {
+  text('画面 '+id);
+  image('data:image/jpeg;base64,'+pics[id]);
+}
+```
+
+- 必须看到实际解码图像。若缺片、日志截断、重复编号、JPEG 解码失败，先检查日志格式，减少单轮图片数量，重新运行。不要拼接不同轮次的片段。历史日志可能过期，按当前源码重跑。
+- 可选 artifact 路线需要工作流显式上传文件。用 `fetch_workflow_run_artifacts` 列出产物，`download_workflow_artifact` 取回引用，须能实际取得 ZIP、解包并显示图片。**P06 成功使用的是日志分片回传**，没有依赖 ZIP 自动进入工作区。
+- 逐张看整页和重点局部，按第六章验收。自动检查几何与操作，人工视觉判断字形、遮挡、视线和课堂可读性。记录问题，回到 B、C 修改再渲染。节省上下文时可逐字节比较同条件截图，已看过且完全相同的画面无需重复展开，任何不同的画面都要重看。测试成功仍可能有标注贴线。
+
+#### E. 只发布验收过的结果
+
+1. 读回通过测试的 qaSha 文件，核对正式候选与试验版的差异仅含临时采集逻辑。保留有价值的回归断言。不要把日志分片、试验稿、截图和缓存带到 main。不要直接合并带有临时采集代码的分支。
+2. 再次读取 main。若与 A 保存的 base 不同，先检查新改动，在新基准重新应用并重新测试。确认一致后，以 base 为父提交，调用 `publish('main',base,finalFiles,message)`。finalFiles 仅列出实际修改的正式文件。遵守分支保护，若必须走 PR 则用干净分支并明确报告状态。
+3. 用 `fetch_commit` 核对 main 的 SHA 和变更文件，按正式 SHA 读回文件。用 D 的 `inspect` 等待正式 CI，正式日志通常没有 SHOT，**不要对它调用 recover**。核对各模式输出，失败要继续诊断。报告提交、运行链接、视觉迭代、实际测试与未验证范围。未经授权不删除分支。
+4. 若任务仅更新说明文档，核对文档内容、代码示例、链接、差异和远端 CI 即可，不将历史课件截图说成本轮新渲染。
+
+**可追溯实例。** [首轮](https://github.com/Xuyan-Jia/wuli/actions/runs/50805953894) 修复缺失平移量；[第二轮](https://github.com/Xuyan-Jia/wuli/actions/runs/50806335611) 分离投影与数字并增加 SVG 位置断言；[第三轮](https://github.com/Xuyan-Jia/wuli/actions/runs/50806642007) 避开球坐标半径标注；[正式提交](https://github.com/Xuyan-Jia/wuli/commit/832d999ca0aac39471d162654ab371ad58f6f114) 与 [正式测试](https://github.com/Xuyan-Jia/wuli/actions/runs/50807026399)。当时人工查看的是 1600 × 900 开发版七种状态，自动测试还覆盖 1024 × 768、构建预览、全屏和窗口。不能据此推断 Safari 或教学现场已通过。
+
+### 3. 独立容器路线的源码与依赖
 
 优先在执行环境中通过 Git clone/fetch 获取最新 `main`；也可用 GitHub 插件读取必要文件或完整仓库树。核对提交 SHA，不使用版本不明的旧副本，不让教师反复上传整套源码。
 
@@ -128,7 +316,7 @@
 
 缓存不提交 `main`。
 
-### 3. 搜索素材，并将素材实际带入制作环境
+### 4. 搜索素材，并将素材实际带入制作环境
 
 先使用 AI 的网页搜索、图片搜索和其他相关能力，比较科学、教学与艺术作品，精选有实际用途的素材，记录来源、原图地址与正式使用许可。能直接下载时从可信来源获取原图。
 
@@ -141,7 +329,7 @@
 
 **搜索、下载、使用是三件事。** Action 不会帮 AI 搜索素材，也不会自动把图片提交到仓库。现有 Action 支持图片，不是通用视频、动画或教学游戏下载器；此类资源须按实际许可、可用工具和教学目的选择引用、本地素材或自行实现。
 
-### 4. 编码、渲染、截图和自主迭代
+### 5. 独立容器路线的编码、渲染、截图和自主迭代
 
 这是创作的核心。教学方案确认后，在 AI 的代码工作区实现设计，而非只在聊天中描述构图。
 
@@ -153,11 +341,11 @@
 
 工程回归使用 `npm run build`、`npm run preview` 和 `npm run test:slides`；[自动测试脚本](tools/check-slides.mjs) 使用 Playwright 运行开发版及构建预览，可用 `SLIDE_SCREENSHOTS=.cache/slide-checks npm run test:slides` 保存脚本中已配置的截图。新增或改动页面的完整视觉检查应另外覆盖，不能假定现有回归覆盖每页、每个交互和每个设计缺陷。
 
-### 5. 更新 GitHub 与教师验收
+### 6. 更新 GitHub 与教师验收
 
 只有实际渲染、自审及相关功能检查通过，才按授权提交正式源码和素材。能直接使用 Git 时核对 diff、commit 后 fast-forward push；使用 GitHub 插件时核对最新父提交、构造相关变更并更新 `main`，提交后读回确认。不把工作中的备选稿、浏览器缓存或临时截图提交到仓库。
 
-仓库的 [Slide readability](.github/workflows/slide-regression.yml) Action 由 push／pull request 触发，在 GitHub 运行器安装依赖和 Chromium，执行 `npm run test:slides`；应查看实际运行日志和结论。它负责追加回归检查，不是日常创作渲染的替代，也不自动提供可见的艺术验收截图。若失败，定位原因、修正并重新验证；不得把失败或仍在排队的测试称为通过。
+仓库的 [Slide readability](.github/workflows/slide-regression.yml) Action 由 push／pull request 触发，在 GitHub 运行器安装依赖和 Chromium，执行 `npm run test:slides`；应查看实际运行日志和结论。正式脚本负责回归检查，不会自动回传画面。纯远端创作时按本章第 2 节在临时分支额外采集截图。若失败，定位原因、修正并重新验证；不得把失败或仍在排队的测试称为通过。
 
 交付时给出真实渲染成果、修改说明、测试结论、提交编号与未验证范围。教师在已有本地仓库中执行 `git pull --ff-only origin main`，必要时重新安装依赖，再通过 `npm run dev` 查看正式课件。本地有未提交修改时先检查差异，不强制覆盖。
 
