@@ -1,5 +1,6 @@
 // User-controlled figures on P05 onward. A slide's phase always follows Reveal fragments.
-export function bindPositionLesson(deck) {
+export function bindPositionLesson(deck, warn=console.error) {
+  const init=(name,fn)=>{try{fn()}catch(error){warn(name,error)}};
   for (const slide of deck.getSlides().filter(el=>el.matches('.kin-study'))) {
     const sync=()=>{
       slide.dataset.step=String(slide.querySelectorAll('.st-cues .visible').length);
@@ -8,13 +9,20 @@ export function bindPositionLesson(deck) {
     for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
     sync();
   }
-  buildFirstCoordinateAxis(document.getElementById("mk-1-1-06"));
-  bindCoordinates(document.getElementById("mk-1-1-06"));
-  bindVector(document.getElementById('mk-1-1-07'));
-  bindNaturalPosition(document.getElementById("mk-1-1-08"));
-  bindMotionLaw(document.getElementById("mk-1-1-09"));
-  bindCircle(document.getElementById("mk-1-1-10"));
-  bindVole(document.getElementById("mk-1-1-11"));
+  init('P06 坐标法',()=>{
+    const slide=document.getElementById('mk-1-1-06');
+    buildFirstCoordinateAxis(slide);
+    bindCoordinates(slide);
+  });
+  init('P07 位矢法',()=>bindVector(document.getElementById('mk-1-1-07')));
+  init('P08 自然坐标',()=>bindNaturalPosition(document.getElementById('mk-1-1-08')));
+  init('P09 运动方程',()=>bindMotionLaw(document.getElementById('mk-1-1-09')));
+  init('P10 圆周运动',()=>bindCircle(document.getElementById('mk-1-1-10')));
+  init('P11 例题',()=>bindVole(document.getElementById('mk-1-1-11')));
+  init('P05 参考系',()=>bindRail(deck));
+}
+
+function bindRail(deck){
   const rail=document.getElementById('mk-1-1-05');
   if(!rail)return;
   const slider=rail.querySelector('#st-rail-time'),output=rail.querySelector('#st-rail-time-value');

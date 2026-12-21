@@ -4,6 +4,7 @@ import { findCourse, getLayout, layoutApplier } from '../editor/overrides.js';
 
 // One logical slide, regardless of browser window or projector aspect ratio.
 export async function createSlides(options = {}) {
+    const {onEditorError,...deckOptions}=options;
     const container = document.querySelector('.reveal');
     renderMathInElement(container, {
         delimiters: [
@@ -23,7 +24,7 @@ export async function createSlides(options = {}) {
         transition:'fade', transitionSpeed:'fast', autoSlide:0,
         loop:false, touch:false, fragments:true,
         keyboardCondition: e => !e.target?.closest?.('input, select, textarea, button, [contenteditable]'),
-        ...options
+        ...deckOptions
     });
     await deck.initialize();
     const slides = deck.getSlides();
@@ -210,8 +211,13 @@ export async function createSlides(options = {}) {
     document.fonts?.ready.then(refresh);
     refresh();
     if (import.meta.env.DEV && course) {
-        const { mountEditor } = await import('../editor/editor.js');
-        mountEditor({deck, container, bar, course, saved, applier});
+        try {
+          const { mountEditor } = await import('../editor/editor.js');
+          mountEditor({deck, container, bar, course, saved, applier});
+        } catch(error) {
+          if(!onEditorError) throw error;
+          onEditorError(error);
+        }
     }
     return deck;
 }
