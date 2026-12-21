@@ -66,6 +66,25 @@ async function checkCoordinates(page,step){
     return;
   }
   const point=slide.locator('.p6-tracer:visible .p6-point');
+  if(step===0){
+    const geometry=await slide.locator('#p6-ruler-generated').evaluate(ruler=>{
+      const svg=ruler.ownerSVGElement;
+      const center=el=>{
+        const b=el.getBoundingClientRect();
+        return b.left+b.width/2;
+      };
+      const o=svg.querySelector('.p6-origin');
+      const b=o.getBoundingClientRect(), y=b.top+b.height/2;
+      const ticks=[...ruler.querySelectorAll('line')];
+      const anchors=[...ruler.querySelectorAll('.p6-major-tick')];
+      anchors.splice(4,0,o);
+      const labels=[...svg.querySelectorAll('#p6-ruler-labels text')];
+      return [ticks.length,anchors.length,labels.length,
+        ticks.every(t=>Math.abs(t.getBoundingClientRect().bottom-y)<0.2),
+        labels.every((l,i)=>Math.abs(center(l)-center(anchors[i]))<1 && l.getBoundingClientRect().top>b.bottom)];
+    });
+    assert.deepEqual(geometry,[32,9,9,true,true]);
+  }
   const before=await point.boundingBox();
   const pose=()=>point.evaluate(el=>{
     const matrix=el.getCTM();

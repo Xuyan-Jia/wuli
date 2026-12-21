@@ -75,7 +75,8 @@
 .kin-coord #p6-switch::before {content:'⇄';font:40px/1 var(--kin-sans)}
 .kin-coord #p6-switch:hover,.kin-coord #p6-switch:focus-visible {color:white}
 .kin-coord .p6-grid,.kin-coord .p6-mesh {fill:none;stroke:#86c7c3;stroke-opacity:.4;stroke-width:1.6}
-.kin-coord .p6-ruler {stroke:#a1c8c3;stroke-width:2.5}
+.kin-coord .p6-ruler {stroke:#a1c8c3;stroke-width:2.5;stroke-linecap:butt}
+.kin-coord .p6-major-tick {stroke:#d1e5db;stroke-width:3.5}
 .kin-coord .p6-read,.kin-coord .p6-number {font:400 45px var(--kin-math);fill:#c3f0dc;text-anchor:middle}
 .kin-coord .p6-read {fill:#ffcb96;font-size:48px;paint-order:stroke;stroke:#142628;stroke-width:7;stroke-linejoin:round}
 .kin-coord :is([data-beat="1"],[data-beat="2"]) .p6-read {text-anchor:start}
@@ -264,6 +265,5 @@
 .reveal .kin-vole .st-foot .st-copy {font:600 42px/1.30 var(--kin-serif);color:#1a3138;text-align:center}
 
 /* P06 number-line labels share one baseline and one geometric coordinate map. */
-.kin-coord #p6-ruler-labels .p6-number,
-.kin-coord #p6-ruler-origin-label .p6-number { text-anchor:middle; dominant-baseline:alphabetic; }
-.kin-coord #p6-ruler-origin-label .p6-origin-number { font-style:italic; }
+.kin-coord #p6-ruler-labels .p6-number { text-anchor:middle; dominant-baseline:alphabetic; }
+.kin-coord #p6-ruler-labels .p6-origin-number { font-style:normal; fill:#e0ece4; }
