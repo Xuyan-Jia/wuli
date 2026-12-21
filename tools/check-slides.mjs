@@ -82,15 +82,23 @@ async function checkCoordinates(page,step){
       };
       const o=svg.querySelector('.p6-origin');
       const b=o.getBoundingClientRect(), y=b.top+b.height/2;
+      const screen=(el,p)=>p.matrixTransform(el.getScreenCTM());
+      const axis=svg.querySelector('.p6-axis');
+      const start=screen(axis,axis.getPointAtLength(0));
+      const guide=svg.querySelector('.p6-component');
+      const from=screen(guide,guide.getPointAtLength(0));
+      const point=svg.querySelector('.p6-point').getBoundingClientRect();
+      const aligned=Math.abs(start.y-y)<0.2 && Math.abs(from.y-y)<0.2 &&
+        Math.abs(from.x-center(o))<0.2 && Math.abs(point.top+point.height/2-y)<0.2;
       const ticks=[...ruler.querySelectorAll('line')];
       const anchors=[...ruler.querySelectorAll('.p6-major-tick')];
       anchors.splice(4,0,o);
       const labels=[...svg.querySelectorAll('#p6-ruler-labels text')];
-      return [ticks.length,anchors.length,labels.length,
+      return [ticks.length,anchors.length,labels.length,aligned,
         ticks.every(t=>Math.abs(t.getBoundingClientRect().bottom-y)<0.2),
         labels.every((l,i)=>Math.abs(center(l)-center(anchors[i]))<1 && l.getBoundingClientRect().top>b.bottom)];
     });
-    assert.deepEqual(geometry,[32,9,9,true,true]);
+    assert.deepEqual(geometry,[32,9,9,true,true,true]);
   }
   const before=await point.boundingBox();
   const pose=()=>point.evaluate(el=>{
@@ -262,6 +270,24 @@ try {
         await editor.goto(origin+course+'#/mk-1-1-06');
         await editor.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
         await editor.evaluate(()=>document.fonts.ready);
+        // Reproduce older layouts where only the axis and origin were translated.
+        const locked=await editor.evaluate(async()=>{
+          const {layoutApplier,elementKey}=await import('/shared/editor/overrides.js');
+          const slide=document.getElementById('mk-1-1-06');
+          const unit=slide.querySelector('svg[data-layout-unit]');
+          const applier=layoutApplier([slide]);
+          const axis=unit.querySelector('.p6-axis');
+          const origin=unit.querySelector('.p6-origin');
+          const rect=()=>[axis,origin].map(el=>el.getBoundingClientRect().top);
+          const before=rect();
+          for(const el of [axis,origin])applier.set(slide.id,elementKey(el,slide),{x:-10,y:-27});
+          const fixed=rect().every((v,i)=>v===before[i]);
+          applier.set(slide.id,elementKey(unit,slide),{y:12});
+          const moved=rect().every((v,i)=>v>before[i]);
+          applier.apply({slides:{}});
+          return fixed && moved;
+        });
+        assert.ok(locked,'P06 must move as one diagram');
         await checkFormulaDrag(editor);
         await editor.goto(origin+course+'?slide-check=editor#/mk-1-1-10');
         await editor.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
@@ -323,8 +349,18 @@ try {
             if(step>0) await next();
             await page.locator(`section.kin-study.present[data-step="${step}"]`).waitFor();
             await check(page,mode,step);
-            if(n===6&&step===0&&mode==='dev'&&viewport.width===1600) await capture(page,0);
-            if(n===6)await checkCoordinates(page,step);
+            if (n===6) {
+  if (mode==='dev' && viewport.width===1600) {
+    await capture(page,step);
+    if (step<3) {
+      await page.locator('#p6-switch').click();
+      await capture(page,step+4);
+      await page.locator('#p6-switch').click(); // 恢复初态再运行原测试
+    }
+  }
+  await checkCoordinates(page,step);
+}
+
           }
         }
         // The last beat of P11 must stop, not enter a leftover review or assignment slide.
@@ -333,6 +369,7 @@ try {
         assert.equal(await page.locator('section.present').getAttribute('id'),'mk-1-1-11');
         await goto(6);
         for(const full of [false,true]){
+          if(full && mode==='preview' && viewport.width===1600)await page.setViewportSize({width:2048,height:1280});
           if(full) {
             await page.getByRole('button',{name:'全屏放映'}).click();
             await page.waitForFunction(()=>Boolean(document.fullscreenElement));
@@ -341,6 +378,7 @@ try {
             if(step>0) await next();
             await page.locator(`#mk-1-1-06.present[data-step="${step}"]`).waitFor();
             await check(page,`${mode} ${viewport.width}×${viewport.height}${full?' fullscreen':''}`,step);
+            if(full && mode==='preview' && viewport.width===1600 && step===0) await capture(page,7);
             if(shotDir){
               await page.locator('#mk-1-1-06.present').screenshot({
                 path:`${shotDir}/${mode}-${viewport.width}-${full?'full':'window'}-p6-${step+1}.png`

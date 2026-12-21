@@ -17,10 +17,11 @@ function visible(el) {
   return (r.width>0||r.height>0)&&cs.visibility==='visible'&&Number(cs.opacity)>0;
 }
 function atomic(el) {
-  return el.closest('.katex') || el.closest('button,label') || el;
+  return el.closest('[data-layout-unit]') || el.closest('.katex') || el.closest('button,label') || el;
 }
 function selectable(el,slide){
   return el instanceof Element && el!==slide && slide.contains(el) &&
+    !el.matches('[data-layout-unit] *') &&
     !el.closest('aside.notes,.p4-cues,.katex-mathml,defs,clipPath,mask,marker,pattern') &&
     !el.matches(blocked) && !el.closest('.fragment:not(.visible)') &&
     (!el.closest('.katex')||el.matches('.katex')) && (!el.closest('button,label')||el.matches('button,label')) &&

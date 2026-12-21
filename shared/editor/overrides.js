@@ -86,6 +86,11 @@ export function layoutApplier(slides) {
   function set(slideId,key,values){
     const slide=byId.get(slideId),el=slide&&locateElement(slide,key);
     if(!el) return false;
+    // Keep saved styles and the whole diagram pose, but never separate its geometry.
+    // Do not mutate the teacher's saved layout.
+    if(el.matches('[data-layout-unit] *')) {
+      values={font:values.font,size:values.size,color:values.color};
+    }
     const props={};
     if(values.x || values.y) props.translate=`${values.x||0}px ${values.y||0}px`;
     if((values.sx??1)!==1 || (values.sy??1)!==1){
