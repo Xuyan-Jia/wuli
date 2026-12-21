@@ -119,6 +119,11 @@ function bindCoordinates(slide){
     dot.setAttribute('transform','translate('+(Number(dot.dataset.x ?? 0)+dx)+' '+(Number(dot.dataset.y ?? 0)+dy)+')');
     const k=1-2*t;
     if(Number(dot.dataset.dx)){
+      // Avoid a tick showing through the ring around P at either endpoint.
+      for(const tick of beat.querySelectorAll('.p6-major-tick')){
+        const distance=Math.abs(tick.x1.baseVal.value-(Number(dot.dataset.x)+dx));
+        tick.style.opacity=String(Math.min(1,Math.max(0,(distance-12)/12)));
+      }
       guide.setAttribute('transform','translate('+(960*t)+' 0) scale('+k+' 1)');
     }else if(guide.querySelector('.p6-face')){
       const y=145+dy;

@@ -266,4 +266,4 @@
 
 /* P06 number-line labels share one baseline and one geometric coordinate map. */
 .kin-coord #p6-ruler-labels .p6-number { text-anchor:middle; dominant-baseline:alphabetic; }
-.kin-coord #p6-ruler-labels .p6-origin-number { font-style:italic; }
+.kin-coord #p6-ruler-labels .p6-origin-number { font-style:normal; fill:#e0ece4; }
