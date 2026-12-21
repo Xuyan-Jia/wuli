@@ -117,25 +117,25 @@
 .kin-study .st-svg-proof {stroke:var(--st-proof);stroke-width:4;fill:none}
 /* P07: the vector, its signed projections, its length, its direction. */
 .reveal .kin-vector .st-title {top:98px;font-size:67px}
-.kin-vector .p7-plate {position:absolute;left:128px;right:80px;top:209px;height:514px;display:grid;grid-template-columns:640px 705px;gap:30px;align-items:center}
-/* Keep the heading on the same line as the proof changes length. */
-.kin-vector .p7-step {align-self:start;margin-top:96px;min-width:0}
-.reveal .kin-vector .p7-step h3 {font:700 44px/1.25 var(--kin-serif);color:#763e26;margin:0 0 16px}
-.reveal .kin-vector .p7-step p {font:600 41px/1.45 var(--kin-serif);color:#182e32;margin:0}
-.kin-vector .p7-math {color:#174c4d;font:400 46px/1.3 var(--kin-math);margin-top:18px}
-.kin-vector .p7-length div+div {margin-top:6px}
-.kin-vector .p7-length div:nth-child(3) {margin-top:18px}
-.kin-vector .p7-math.p7-dir {display:grid;grid-template-columns:repeat(3,max-content);gap:20px;font-size:41px;line-height:1.4;margin-top:22px}
-.kin-vector .p7-svg {margin:0;max-width:none;max-height:none}
-.kin-vector .p7-axis {stroke:#4b6967;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.kin-vector .p7-guide {stroke:#728a81;stroke-width:3.1;stroke-dasharray:8 8;fill:none}
-.kin-vector .p7-projection {stroke:#914a2c;stroke-width:6.5;stroke-linecap:round;fill:none}
-.kin-vector .p7-arrow {stroke:#174c4d;stroke-width:8;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.kin-vector .p7-var {font:italic 45px/1 var(--kin-math);fill:#182e32}
-.kin-vector .p7-part {font:400 41px/1 var(--kin-math);fill:#763e26}
-.kin-vector .p7-vec-name {font:italic 700 49px/1 var(--kin-math);fill:#174c4d;paint-order:stroke fill;stroke:#f4f0e4;stroke-width:8}
-.kin-vector .p7-diagram-project,.kin-vector .p7-diagram-numbers {display:none}
-.kin-vector:is([data-step="1"],[data-step="2"]) .p7-diagram-project,.kin-vector[data-step="2"] .p7-diagram-numbers {display:inline}
+.kin-vector .p7-plate {position:absolute;inset:183px 72px auto 80px;height:560px;display:grid;grid-template-columns:628px 820px;align-items:center}
+.kin-vector .p7-step {min-width:0}
+.reveal .kin-vector .p7-step h3 {font:700 45px/1.28 var(--kin-serif);color:#93401e;margin:0 0 28px}
+.reveal .kin-vector .p7-step p {font:500 41px/1.55 var(--kin-serif);color:#182e32;margin:0}
+.kin-vector .p7-math {color:#075352;font:400 52px/1.35 var(--kin-math);margin:27px 0 0}
+.kin-vector [data-beat="0"] .p7-math {font-size:70px}
+.kin-vector [data-beat="1"] .p7-math {margin:25px 0}
+.kin-vector .p7-length {font-size:47px}
+.kin-vector .p7-length div+div {margin-top:14px}
+.kin-vector .p7-length div:nth-child(2) {margin-top:32px}
+.kin-vector .p7-dir {font-size:46px}
+.kin-vector .p7-dir [hidden]{display:none}
+.kin-vector .v7-choices {display:flex;gap:16px;margin:23px 0}
+.kin-vector .v7-pick {cursor:pointer;font:500 35px/1.35 var(--kin-serif);padding:6px 26px;background:transparent;border:2px solid #246160;color:#164848;border-radius:4px}
+.kin-vector .v7-pick[aria-pressed=true] {background:#104d4d;color:#fff8e6}
+.kin-vector .v7-pick:focus-visible {outline:4px solid #ae4617;outline-offset:4px}
+.kin-vector .p7-svg text {font:italic 45px var(--kin-math);fill:#183b3d;text-anchor:middle;paint-order:stroke;stroke:#f4f0e4;stroke-width:6;stroke-linejoin:round}
+.kin-vector .p7-svg .v7-value {font:400 42px var(--kin-math);fill:#075352}
+.kin-vector .p7-svg .v7-hot {fill:#a13e15;font-weight:700}
 .kin-vector .st-foot {top:761px;bottom:auto;padding-top:25px;border-top:2px solid #b8c5b6}
 .reveal .kin-vector .st-foot p {font:600 42px/1.30 var(--kin-serif);text-align:center;color:#182e32}
 /* P08: the terrain is quiet; only the route and measured arc carry color. */

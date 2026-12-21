@@ -10,6 +10,7 @@ export function bindPositionLesson(deck) {
   }
   buildFirstCoordinateAxis(document.getElementById("mk-1-1-06"));
   bindCoordinates(document.getElementById("mk-1-1-06"));
+  bindVector(document.getElementById('mk-1-1-07'));
   bindNaturalPosition(document.getElementById("mk-1-1-08"));
   bindMotionLaw(document.getElementById("mk-1-1-09"));
   bindCircle(document.getElementById("mk-1-1-10"));
@@ -278,4 +279,70 @@ function bindVole(slide) {
     if(n!==last){if(n==='1')range.value='15';if(n==='3')range.value='5';last=n;render();}
   }).observe(slide,{attributes:true,attributeFilter:['data-step']});
   range.addEventListener('input',render);render();
+}
+
+// P07: oblique projection for decomposition; true-size axial sections for angles.
+function bindVector(slide){
+  if(!slide)return;
+  const svg=slide.querySelector('.p7-svg');
+  const buttons=[...slide.querySelectorAll('.v7-pick')];
+  const coords=[-3,2,5], length=Math.hypot(...coords);
+  const ink='#285456', jade='#08756e', red='#b34519';
+  const line=(a,b,c=ink,w=3,d='')=>'<path d="M'+a+'L'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+(d||'none')+'" fill="none"/>';
+  const dot=(p,c,r)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'" stroke="#f4f0e4" stroke-width="3"/>';
+  const label=(x,y,s,c='')=>'<text x="'+x+'" y="'+y+'" class="'+c+'">'+s+'</text>';
+  const poly=(pts,c,opacity)=>'<polygon points="'+pts.join(' ')+'" fill="'+c+'" opacity="'+opacity+'"/>';
+  function arrow(a,b,c,w,margin=0){
+    const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy);
+    const at=(u,v)=>[b[0]-((margin+u)*dx+v*dy)/n,b[1]-((margin+u)*dy-v*dx)/n];
+    return line(a,at(3*w,0),c,w)+poly([at(0,0),at(4*w,1.55*w),at(3*w,0),at(4*w,-1.55*w)],c,1);
+  }
+  function scene(step){
+    const map=(x,y,z=0)=>[245-62*x+108*y,382+32*x-48*z];
+    const [x,y,z]=coords,O=map(0,0),X=map(x,0),Y=map(0,y),Z=map(0,0,z);
+    const Q=map(x,y),A=map(x,0,z),B=map(0,y,z),P=map(x,y,z);
+    let s=poly([map(2,-.6),map(-4,-.6),map(-4,2.8),map(2,2.8)],jade,.065);
+    for(let i=-4;i<=2;i++)s+=line(map(i,-.6),map(i,2.8),'#a5bdb2',1.4);
+    for(let i=0;i<=2;i++)s+=line(map(-4,i),map(2,i),'#a5bdb2',1.4);
+    if(step>0){
+      s+=poly([O,X,Q,Y],jade,.19)+poly([Y,Q,P,B],jade,.13)+poly([Z,A,P,B],jade,.075);
+      for(const [a,b] of [[Z,A],[A,P],[P,B],[B,Z],[X,A],[Y,B],[X,Q],[Y,Q],[Q,P]])
+        s+=line(a,b,'#497a77',2.6,'8 7');
+      if(step===2)s+=poly([O,Q,P],red,.12)+line(O,Q,red,3,'9 7');
+    }
+    for(const end of [[76,469],[765,382],[245,35]])s+=arrow(O,end,ink,4.6);
+    if(step>0){
+      for(const end of [X,Y,Z])s+=line(O,end,jade,7)+dot(end,jade,8);
+      const values=step===1?['x','y','z']:['−3','2','5'];
+      const style=step===1?'':'v7-value';
+      s+=label(440,263,values[0],style)+label(461,435,values[1],style)+label(205,157,values[2],style);
+    }
+    return s+arrow(O,P,red,9,13)+dot(O,ink,10)+dot(P,red,14)+
+      label(54,504,'x')+label(789,397,'y')+label(216,55,'z')+label(244,439,'O')+
+      label(689,61,'P','v7-hot')+label(427,194,'r','v7-hot');
+  }
+  function section(i){
+    const a=Math.acos(coords[i]/length),R=308,O=[368,389];
+    const at=(t,r)=>[O[0]+r*Math.cos(t),O[1]-r*Math.sin(t)];
+    const P=at(a,R),H=[P[0],O[1]],axis='xyz'[i],angle='αβγ'[i];
+    const arc=(r,t,c,w)=>'<path d="M'+at(0,r)+' A'+r+' '+r+' 0 0 0 '+at(t,r)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+    let s=arc(R,Math.PI,'#9bb9ae',2);
+    for(let k=0;k<=180;k+=5)s+=line(at(k*Math.PI/180,R),at(k*Math.PI/180,R-(k%15?8:16)),ink,2);
+    s+=poly([O,H,P],jade,.12)+arrow([28,389],[752,389],ink,4.5)+line(O,H,jade,8)+line(H,P,jade,3,'8 7');
+    s+=arc(104,a,red,4)+arrow(O,P,red,9,13)+dot(O,ink,10)+dot(H,jade,8)+dot(P,red,14);
+    const mid=at(a/2,150),v=at(a,209);
+    return s+label(782,402,axis)+label(368,444,'O')+label(H[0],444,String(coords[i]).replace('-','−'),'v7-value')+
+      label(P[0]+(i===0?-30:30),P[1]-15,'P','v7-hot')+label(mid[0],mid[1]+14,angle,'v7-hot')+
+      label(v[0]-40,v[1],'r','v7-hot')+label(394,528,angle+' ≈ '+(a*180/Math.PI).toFixed(1)+'°','v7-value');
+  }
+  function draw(i=0){
+    const step=Number(slide.dataset.step||0);
+    buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+    slide.querySelectorAll('.p7-dir>div').forEach((el,k)=>el.hidden=i!==k);
+    svg.setAttribute('aria-label',step===3?'位矢与正'+ 'xyz'[i]+'轴的夹角及投影，长度单位厘米':'从原点 O 指向 P 的位矢，x 为负，y 和 z 为正');
+    svg.innerHTML=step===3?section(i):scene(step);
+  }
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>draw(i)));
+  new MutationObserver(()=>draw()).observe(slide,{attributes:true,attributeFilter:['data-step']});
+  draw();
 }

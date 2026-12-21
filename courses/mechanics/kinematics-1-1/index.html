@@ -655,66 +655,56 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
 </section>
 <section id="mk-1-1-07" class="kin kin-study kin-vector" data-background-color="#f4f0e4">
   <div class="meta st-meta"><span>悟理　/　质点运动学</span><span>07　/　位矢法</span></div>
-  <h2 class="st-title">一支箭头，记下一个位置。</h2>
+  <h2 class="st-title">怎样用一个矢量确定位置？</h2>
   <div class="p7-plate">
     <div class="p7-step" id="st-vector-copy">
       <div class="st-beat" data-beat="0">
         <h3>从原点指向质点</h3>
-        <p>在参考系上取固定点 \(O\)。<br>从 \(O\) 指向质点 \(P\) 的矢量，<br>叫作位置矢量，简称位矢。</p>
+        <p>在参考系中选定原点 \(O\)。<br>从 \(O\) 指向质点 \(P\) 的矢量，<br>称为位置矢量，简称位矢。</p>
         <div class="p7-math">\(\boldsymbol r=\overrightarrow{OP}\)</div>
       </div>
       <div class="st-beat" data-beat="1">
-        <h3>三条轴，三个分量</h3>
-        <p>\(x,y,z\) 是带正负号的分量。<br>\(\mathbf i,\mathbf j,\mathbf k\) 是三条轴正向的<br>单位矢量。</p>
+        <h3>沿三条坐标轴分解</h3>
+        <p>\(\mathbf i,\mathbf j,\mathbf k\) 分别是 \(x,y,z\) 轴<br>正向的单位矢量。</p>
         <div class="p7-math">\(\boldsymbol r=x\mathbf i+y\mathbf j+z\mathbf k\)</div>
+        <p>分量 \(x,y,z\) 是有符号的投影。</p>
       </div>
       <div class="st-beat" data-beat="2">
-        <h3>知道分量，就能求长度</h3>
+        <h3>由分量求模长</h3>
+        <p>取 \(P(-3,\,2,\,5)\)，单位为厘米。</p>
         <div class="p7-math p7-length">
-          <div>\(P:\;(-3,2,5)\,\mathrm{cm}\)</div>
           <div>\(\boldsymbol r=(-3\mathbf i+2\mathbf j+5\mathbf k)\,\mathrm{cm}\)</div>
           <div>\(|\boldsymbol r|=\sqrt{x^2+y^2+z^2}\)</div>
           <div>\(\phantom{|\boldsymbol r|}=\sqrt{38}\,\mathrm{cm}\)</div>
         </div>
       </div>
       <div class="st-beat" data-beat="3">
-        <h3>朝向由三个夹角确定</h3>
-        <p>与 \(x,y,z\) 轴正向的夹角，<br>依次是 \(\alpha,\beta,\gamma\)。</p>
-        <div class="p7-math p7-dir">
-          <div>\(\cos\alpha=\dfrac{x}{|\boldsymbol r|}\)</div><div>\(\cos\beta=\dfrac{y}{|\boldsymbol r|}\)</div>
-          <div>\(\cos\gamma=\dfrac{z}{|\boldsymbol r|}\)</div>
+        <h3>方向余弦</h3>
+        <p>非零位矢与三条坐标轴正向<br>的夹角依次为 \(\alpha,\beta,\gamma\)。</p>
+        <div class="v7-choices" role="group" aria-label="选择正轴，查看对应夹角">
+          <button class="v7-pick" aria-pressed="true" aria-label="查看 x 轴夹角">\(x\) 轴</button>
+          <button class="v7-pick" aria-pressed="false" aria-label="查看 y 轴夹角">\(y\) 轴</button>
+          <button class="v7-pick" aria-pressed="false" aria-label="查看 z 轴夹角">\(z\) 轴</button>
+        </div>
+        <div class="p7-math p7-dir" aria-live="polite">
+          <div>\(\cos\alpha=\dfrac{x}{|\boldsymbol r|}=\dfrac{-3}{\sqrt{38}}\)</div>
+          <div hidden>\(\cos\beta=\dfrac{y}{|\boldsymbol r|}=\dfrac{2}{\sqrt{38}}\)</div>
+          <div hidden>\(\cos\gamma=\dfrac{z}{|\boldsymbol r|}=\dfrac{5}{\sqrt{38}}\)</div>
         </div>
       </div>
     </div>
     <figure class="st-figure" id="st-vector-figure">
-      <svg class="p7-svg" viewBox="0 0 705 503" width="705" height="503" role="img" aria-label="位矢从 O 指向 P。x 沿负向，y、z 沿正向。">
-        <path class="p7-axis" d="M209 358H643l-22-11m22 11-22 11M209 358V38l-11 22m11-22 11 22M209 358L56 451l24-4m-24 4 13-19"/>
-        <g class="p7-diagram-project">
-          <path d="M209 152H373L505 72V278H341L209 358H373L505 278M373 358V152m-32 126V72H505M209 152L341 72" class="p7-guide"/>
-          <path d="M209 358L341 278M209 358H373M209 358V152" class="p7-projection"/>
-          <g fill="#914a2c"><circle cx="341" cy="278" r="8"/><circle cx="373" cy="358" r="8"/><circle cx="209" cy="152" r="8"/></g>
-        </g>
-        <path d="M209 358L495 82l-24 9m24-9-9 25" class="p7-arrow"/>
-        <circle cx="209" cy="358" r="10" fill="#244747"/>
-        <circle cx="505" cy="72" r="13" fill="#914a2c" stroke="#f4f0e4" stroke-width="3"/>
-        <text x="535" y="83" class="p7-var">P</text>
-        <text x="165" y="405" class="p7-var">O</text>
-        <text x="653" y="371" class="p7-var">y</text>
-        <text x="23" y="474" class="p7-var">x</text>
-        <text x="232" y="49" class="p7-var">z</text>
-        <text x="373" y="220" class="p7-vec-name">r</text>
-        <g class="p7-diagram-numbers p7-part"><text x="307" y="331">−3</text><text x="370" y="411">2</text><text x="156" y="166">5</text></g>
-      </svg>
+      <svg class="p7-svg" data-layout-unit viewBox="0 0 820 560" width="820" height="560" role="img" aria-label="从原点 O 指向 P 的位矢及其在三条坐标轴上的投影"></svg>
     </figure>
   </div>
   <div class="st-foot">
-    <div class="st-beat" data-beat="0"><p>位矢的模长，就是原点到质点的直线距离。</p></div>
-    <div class="st-beat" data-beat="1"><p>\(x&lt;0\) 表示投影在 \(x\) 轴负向，长度本身不为负。</p></div>
-    <div class="st-beat" data-beat="2"><p>负号要保留在分量里；求模时，再把分量平方。</p></div>
-    <div class="st-beat" data-beat="3"><p>\(\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1\)；零位矢没有方向。</p></div>
+    <div class="st-beat" data-beat="0"><p>箭头给出方向，模长 \(|\boldsymbol r|\) 给出原点到质点的直线距离。</p></div>
+    <div class="st-beat" data-beat="1"><p>沿 \(x\) 轴看，投影落在原点的哪一侧？为什么 \(x&lt;0\)？</p></div>
+    <div class="st-beat" data-beat="2"><p>分量可以为负，模长总是非负的。这里的 \(\sqrt{38}\) 来自哪三项？</p></div>
+    <div class="st-beat" data-beat="3"><p>\(\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1\)　　零位矢没有方向。</p></div>
   </div>
   <div class="st-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
-  <aside class="notes">教材印刷第 2–3 页，式（1.1）–（1.3），参考课件 PDF 第 13–14 页。举例数据沿用教材，三个投影与坐标一一对应；图为斜投影，轴上单位屏幕长度不等，不可用尺直接量三维长度，也不在示意图上标伪装成真实角度的弧。请学生比较三条正轴：因为 x 为负，α 是钝角；另两个分量为正，另两个夹角为锐角。非零位矢的方向余弦平方和为 1，来自模长平方；零矢量时没有定义。关于正交分解参考 OpenStax 三维向量（https://openstax.org/books/calculus-volume-3/pages/2-2-vectors-in-three-dimensions）。</aside>
+  <aside class="notes">教材印刷第 2–3 页，式（1.1）–（1.3），参考课件第 13–14 页。先问只给距离能否确定位置。前三图为斜投影，画面长度不可直接量取。由底面勾股定理得 x²+y²，再加 z²。末步在 r 与所选轴张成的平面内等比例作图，先预测哪一个角是钝角，再点三条轴核对。三式平方相加即得恒等式。原创建模与图形。参考 OpenStax https://openstax.org/books/calculus-volume-3/pages/2-2-vectors-in-three-dimensions 、GeoGebra https://www.geogebra.org/m/a3bm3gh3 、PhET https://phet.colorado.edu/en/simulations/vector-addition 、3Blue1Brown https://www.youtube.com/watch?v=fNk_zzaMoSs 、构图研究 https://www.moma.org/collection/works/79040/ 。</aside>
 </section>
 <section id="mk-1-1-08" class="kin kin-study study-night kin-arc" data-background-color="#142628">
   <div class="meta st-meta"><span>悟理　/　质点运动学</span><span>08　/　自然法</span></div>
