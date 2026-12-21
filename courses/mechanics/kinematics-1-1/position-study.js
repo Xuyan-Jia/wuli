@@ -85,16 +85,16 @@ function buildFirstCoordinateAxis(slide){
     make('line',{x1:0,x2:0,y1:222,y2:266,class:'p6-major-tick'},tickGroup);
     const labelGroup=make('g',{transform:'translate('+x+' 0)'},labels);
     const label=make('text',{x:0,y:311,class:'p6-number','text-anchor':'middle','dominant-baseline':'alphabetic'},labelGroup);
+    if(value===0)label.setAttribute('font-style','italic');
     label.textContent=value===0?'O':value<0?'−'+Math.abs(value):String(value);
   }
 
   // Subdivisions are positioned relative to the same integer-tick coordinate map.
   for(let step=1;step<64;step++){
-    if(step%8===0)continue;
+    if(step%8===0 || step%2)continue;
     const x=64+step*13;
-    const majorInterval=Math.floor(step/8);
     const offset=step%8;
-    const length=offset%4===0?24:offset%2===0?16:12;
+    const length=offset%4===0?24:14;
     make('line',{x1:x,x2:x,y1:244-length/2,y2:244+length/2,class:'p6-subtick'},ruler);
   }
 
@@ -125,6 +125,7 @@ function bindCoordinates(slide){
       guide.querySelector('.p6-face').setAttribute('d','M468 380V'+(y+80)+'L660 '+y+'V300Z');
       guide.querySelector('.p6-height').setAttribute('d','M660 300V'+y);
     }else{
+      beat.querySelector('[data-x-tick]').setAttribute('y',t>.5?239:309);
       guide.setAttribute('transform','translate(0 '+(520*t)+') scale(1 '+k+')');
     }
     const label=dot.querySelector('text');

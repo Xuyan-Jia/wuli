@@ -73,16 +73,27 @@ async function checkCoordinates(page,step){
   }
   const point=slide.locator('.p6-tracer:visible .p6-point');
   const before=await point.boundingBox();
+  const pose=()=>point.evaluate(el=>{
+    const matrix=el.getCTM();
+    const svg=el.ownerSVGElement;
+    const local=svg.getCTM().inverse().multiply(matrix);
+    const p=new DOMPoint(el.cx.baseVal.value,el.cy.baseVal.value).matrixTransform(local);
+    return [p.x,p.y].map(v=>Math.round(v*100)/100);
+  });
+  const initial=[[792,244],[702,110],[660,145]][step];
+  assert.deepEqual(await pose(),initial);
   await button.click();
   assert.equal(await slide.getAttribute('data-step'),String(step));
   assert.equal(await slide.locator('.p6-read:visible').textContent(),['P(−3)','P(3, −2)','P(3, 2, −2)'][step]);
   const after=await point.boundingBox();
+  assert.deepEqual(await pose(),[[168,244],[702,410],[660,455]][step]);
   const fixed=step===0?'y':'x';
   assert.ok(Math.abs(after[fixed]-before[fixed])<.1);
   assert.ok(step===0?after.x<before.x:after.y>before.y);
   await check(page,'P06 negative coordinate',step);
   await button.click();
   const restored=await point.boundingBox();
+  assert.deepEqual(await pose(),initial);
   assert.ok(Math.hypot(before.x-restored.x,before.y-restored.y)<.1);
 }
 
