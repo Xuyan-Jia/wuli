@@ -10,7 +10,7 @@
 
 现阶段的核心任务是系统制作高水平的大学物理网页课件：每一节独立成套，可分步放映、演示和交互。未来逐步发展虚拟实验、物理教学游戏和可复用的科学可视化工具。它不是传统的商业汇报 PPT，也不是追求出稿速度的课件生成器。
 
-**本 README 是项目唯一的长期工作总纲。** 新接手的 AI 应首先理解这里的目标、协作方式和质量标准，再读取最新源码与教学资料开展工作。项目现状以 GitHub 最新 `main` 为准，不依赖旧进度记录。
+**本 README 是项目唯一的长期工作总纲。** 新接手的 AI 应首先理解这里的目标、协作方式和质量标准，再读取最新源码与教学资料开展工作。项目现状以 GitHub 最新 `main` 为准，不依赖旧进度记录。工具分工与具体执行步骤见第七节。
 
 ## 二、教学内容与课程设计
 
@@ -87,12 +87,85 @@
 
 发现问题立即自行修改并再次验证。科学错误、错位、遮挡、低对比度、难以阅读、功能失效，都是不可抵消的交付缺陷。**尚未完成真实渲染或存在未解决的明显问题，不得宣称验收通过或作为正式成果更新主分支。** 如受环境限制，说明实际障碍，不虚构验证结果。Chromium 测试与 Safari、真实课堂投影测试应明确区分。
 
-## 七、工程与长期维护
+## 七、AI 实际操作流程（新对话必读）
+
+### 1. 工作环境与工具分工
+
+本项目的实际协作方式是：教师在 ChatGPT 桌面端的对话中提出任务，AI 在具备相应工具时自行完成研究、源码获取、编程、浏览器渲染、截图、审查、迭代和远端提交。**教师无须在每次创作中手动运行代码或截图。** 各环节的分工如下：
+
+| 工具或环境 | 具体用途 |
+| --- | --- |
+| GitHub 仓库 | `Xuyan-Jia/wuli` 的 `main` 保存权威源码、正式素材、依赖锁文件和规范；不是日常课件渲染服务器。 |
+| GitHub 插件／连接器 | 通过授权的 GitHub 接口读取最新分支、目录、代码和提交，按需创建 Issue、查看 Actions 运行结果、获取 artifact，并提交更新。能否读写或传输二进制文件以实际工具权限为准；也可使用已授权的 Git CLI。 |
+| AI 代码执行环境 | 在 AI 可用的工作区中获取源码、运行终端、处理素材、修改代码、启动 Vite、使用真实浏览器渲染、保存及查看截图。通常是独立的远程执行环境，不是教师 Mac 上的目录或 Safari。 |
+| 网页搜索、图片搜索与网页浏览器 | 搜索教学与艺术素材，查找原始页面、原图地址及授权；必要时用可交互的浏览器查看网页。它与代码执行环境中的测试浏览器可能是不同环境，并非必然能访问对方的 localhost。 |
+| GitHub Actions | 在 GitHub 托管的运行器执行仓库已有的工作流：下载图片、导出源码快照，以及自动化课件回归测试。不是搜索引擎，也不负责替代 AI 的艺术审查。 |
+| 教师本地 Mac | 同步正式源码，使用本地 Vite 和 Safari／Chrome 放映、编辑及最终课堂验收。 |
+
+新会话须检查真实可用的 GitHub 权限、终端、网络、浏览器与项目资料。不要因为同属 ChatGPT 就假定上一会话的临时文件、软件环境或浏览器可以直接继承。第一手教材、参考课件和习题册从教师提供的项目资料读取，不放进公开仓库。
+
+### 2. 取出最新源码与依赖
+
+优先在执行环境中通过 Git clone/fetch 获取最新 `main`；也可用 GitHub 插件读取必要文件或完整仓库树。核对提交 SHA，不使用版本不明的旧副本，不让教师反复上传整套源码。
+
+若执行环境无法直接获取完整仓库，可使用已配置的 [Wuli visual assets](.github/workflows/fetch-visual-assets.yml) 工作流中的源码快照功能：经授权由仓库所有者创建标题以 `wuli-source:` 开头的 Issue，等待 snapshot job 完成，从该 run 获取 `wuli-source-<run_id>` artifact。它包含 `source.zip`、`revision.txt` 和 `SHA256SUMS`，保留 1 天。验证实际 ZIP 字节、SHA-256 与目标版本后解压工作；插件返回下载链接不代表文件已进入执行环境。若不能直传，才请教师下载该 artifact 后上传。
+
+依赖按 `package-lock.json` 安装。依赖缺失或版本变化时，在可联网环境中执行 `npm ci`；已正确安装则直接复用。若网络受限，可从项目资料获取 `wuli_render_deps.zip`（离线渲染缓存），在临时工作区解压到仓库根目录。原包包含 Reveal.js 和 KaTeX；更新包可加入朱雀仿宋（`node_modules/@free-fonts/zhuque-fangsong`）。核对版本与完整性；这个 ZIP 不是整套源码，也不提供完整 Vite、Node.js 或浏览器。它只辅助受限环境的离线预览，不代替正式课件构建。教师如需重建，从已安装依赖的仓库根目录运行：
+
+```bash
+(
+  set -e
+  npm ci
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+  zip -qr "$tmp/wuli_render_deps.zip" \
+    node_modules/reveal.js node_modules/katex \
+    node_modules/@free-fonts/zhuque-fangsong
+  unzip -tq "$tmp/wuli_render_deps.zip"
+  mv "$tmp/wuli_render_deps.zip" ~/Downloads/
+)
+```
+
+缓存不提交 `main`。
+
+### 3. 搜索素材，并将素材实际带入制作环境
+
+先使用 AI 的网页搜索、图片搜索和其他相关能力，比较科学、教学与艺术作品，精选有实际用途的素材，记录来源、原图地址与正式使用许可。能直接下载时从可信来源获取原图。
+
+当执行环境不能直连素材网站时，使用仓库已经建好的 [Wuli visual assets](.github/workflows/fetch-visual-assets.yml) 工作流代为下载：
+
+1. 按 [视觉素材手册](tools/VISUAL_ASSET_SKILL.md) 构造 JSON manifest（每批 1–6 张图片，包括英文文件名、直接 HTTPS 图片 URL、来源与用途）。
+2. 经教师授权，由仓库所有者通过 GitHub 插件创建标题以 `wuli-assets:` 开头的 Issue，正文为原始 JSON；也可由所有者手动运行 Actions 的 workflow_dispatch。Action 调用 `tools/fetch_assets.py` 下载原图，并生成 `wuli-assets-<run_id>` artifact，保留 3 天。
+3. 检查 Action 成功状态及 artifact，取得 ZIP 实际文件、解压、核验文件大小、SHA-256、格式、像素、完整解码和内容。直传不可用时请教师下载后上传，或在有网络的受控环境中运行素材脚本。
+4. 在临时目录比较、裁切和处理素材，仅将最终获准使用的文件放入课程 `assets/` 并记录署名。
+
+**搜索、下载、使用是三件事。** Action 不会帮 AI 搜索素材，也不会自动把图片提交到仓库。现有 Action 支持图片，不是通用视频、动画或教学游戏下载器；此类资源须按实际许可、可用工具和教学目的选择引用、本地素材或自行实现。
+
+### 4. 编码、渲染、截图和自主迭代
+
+这是创作的核心。教学方案确认后，在 AI 的代码工作区实现设计，而非只在聊天中描述构图。
+
+- 通常在同一个 AI 执行环境中从仓库根目录启动 `npm run dev`，Vite 服务地址为 `http://127.0.0.1:5173/`，打开目标课程入口和实际 slide ID。不要把该地址当作教师机器或外部云浏览器的地址。
+- **优先使用执行环境中的 Playwright + Chromium 真实渲染**，而不是用绘图脚本模拟 PPT 截图。若测试浏览器缺失，按实际环境安装依赖：`npx --no-install playwright-core install chromium`（Linux 所需系统依赖也必须可用）；若已有可用的 Chromium，可按测试脚本约定指定 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`。
+- 使用 1600 × 900 视口，等待 Reveal 初始化、实际字体和图片加载、当前放映状态稳定后，使用浏览器的 screenshot 功能保存每一步 PNG。Playwright 可通过 `page.goto(...)`、`page.keyboard.press('ArrowRight')` 和 `page.locator('section.present').screenshot(...)` 做逐步截图；跳页路径和分步状态以真实源码为准。截图后必须打开图片亲自审视，不仅检查元素坐标或测试输出。
+- 在重要重构中实际渲染比较几种方案，对最佳方案逐步精修；完成每次修改后重新截图观察，检查完整画面、关键局部、所有相关分步、交互和前后页。用户看到的方案图必须来自真实渲染，不能用人工绘制的模拟图冒充。
+- 若正常 Vite/Chromium 环境暂时不可用，可使用已取得的渲染依赖和其他**真正能运行课件的浏览器**作临时离线预览，例如过去在 AI 执行环境中使用静态本地服务配合 WebKitGTK MiniBrowser。预览所需模块路径适配只在临时副本进行，不能误写入正式源码；这种预览不等于完整 Vite 构建或真实 Safari 验证。可交互云端浏览器只有在能打开实际预览服务时才适合用于课件渲染。任何方案都必须验证浏览器确实运行了目标页面和所需状态。
+
+工程回归使用 `npm run build`、`npm run preview` 和 `npm run test:slides`；[自动测试脚本](tools/check-slides.mjs) 使用 Playwright 运行开发版及构建预览，可用 `SLIDE_SCREENSHOTS=.cache/slide-checks npm run test:slides` 保存脚本中已配置的截图。新增或改动页面的完整视觉检查应另外覆盖，不能假定现有回归覆盖每页、每个交互和每个设计缺陷。
+
+### 5. 更新 GitHub 与教师验收
+
+只有实际渲染、自审及相关功能检查通过，才按授权提交正式源码和素材。能直接使用 Git 时核对 diff、commit 后 fast-forward push；使用 GitHub 插件时核对最新父提交、构造相关变更并更新 `main`，提交后读回确认。不把工作中的备选稿、浏览器缓存或临时截图提交到仓库。
+
+仓库的 [Slide readability](.github/workflows/slide-regression.yml) Action 由 push／pull request 触发，在 GitHub 运行器安装依赖和 Chromium，执行 `npm run test:slides`；应查看实际运行日志和结论。它负责追加回归检查，不是日常创作渲染的替代，也不自动提供可见的艺术验收截图。若失败，定位原因、修正并重新验证；不得把失败或仍在排队的测试称为通过。
+
+交付时给出真实渲染成果、修改说明、测试结论、提交编号与未验证范围。教师在已有本地仓库中执行 `git pull --ff-only origin main`，必要时重新安装依赖，再通过 `npm run dev` 查看正式课件。本地有未提交修改时先检查差异，不强制覆盖。
+
+## 八、工程与长期维护
 
 - 以 GitHub `main` 为唯一权威源码。遵循既有工程结构与视觉体系，优先复用已经验证的组件；不为形式上的统一而重做已验收内容，不引入不必要的依赖或工具。
 - 课件基于 HTML/CSS/JavaScript、Vite、Reveal.js、KaTeX；课程入口位于 `courses/`，公用能力见 [shared/README.md](shared/README.md)。修改页面结构须保护已保存的教师排版及稳定元素标识。
-- 在现有仓库运行 `npm ci`（首次或依赖变更时）、`npm run dev`；构建与预览使用 `npm run build`、`npm run preview`，课件回归使用 `npm run test:slides`。按实际源码与锁文件确定运行环境。
-- 提交前核对最新基准、变更范围及测试，提交后确认远端更新。不强推、不覆盖教师的改动；清理未采用方案和无用资源。
+- 清理未采用方案和无用资源；不强推、不覆盖教师的改动。
 - 尊重素材版权与科学资料的使用条件；正式素材须核验出处、许可、署名和修改说明。素材操作见 [视觉素材手册](tools/VISUAL_ASSET_SKILL.md)，已用素材的署名见 [素材来源与授权](docs/asset-credits.md)。私有教材、课件、习题册、密钥、缓存及临时渲染文件不进入公开仓库。
 
 ---
