@@ -282,6 +282,8 @@ try {
           return fixed && moved;
         });
         assert.ok(locked,'P06 must move as one diagram');
+        assert.equal(await editor.locator('.kin-warning').count(),0);
+        await checkIsolatedFailure(browser,origin);
         await checkFormulaDrag(editor);
         await editor.goto(origin+course+'?slide-check=editor#/mk-1-1-10');
         await editor.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
@@ -333,6 +335,7 @@ try {
       try {
         // Check each retained slide and its teaching beats, not only the page count.
         await goto(5);
+        assert.equal(await page.locator('.kin-warning').count(),0);
         const ids=await page.locator('.reveal .slides > section').evaluateAll(slides=>slides.map(s=>s.id));
         assert.deepEqual(ids,Array.from({length:11},(_,i)=>`mk-1-1-${String(i+1).padStart(2,'0')}`));
         for(const n of [5,6,7,8,9,10,11]){
@@ -396,6 +399,27 @@ try {
   if(prod) await new Promise((resolve,reject)=>prod.httpServer.close(err=>err?reject(err):resolve()));
 }
 
+async function checkIsolatedFailure(browser,origin){
+  const tab=await browser.newPage({viewport:views[0],reducedMotion:'reduce'});
+  try {
+    await tab.addInitScript(()=>{
+      const original=SVGPathElement.prototype.getTotalLength;
+      SVGPathElement.prototype.getTotalLength=function(){
+        if(this.id==='st-arc-line')throw Error('simulated path measurement error');
+        return original.call(this);
+      };
+    });
+    await tab.goto(origin+course+'#/mk-1-1-07');
+    await tab.locator('#mk-1-1-07.present .p7-svg circle').first().waitFor({timeout:12000});
+    await tab.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
+    const warning=tab.locator('#kin-warnings .kin-warning');
+    assert.match(await warning.innerText({timeout:3000}),/P08.*simulated path measurement error/);
+    await warning.getByRole('button').click();
+    await tab.keyboard.press('ArrowRight');
+    await tab.locator('#mk-1-1-07[data-step="1"]').waitFor();
+  }finally{await tab.close()}
+}
+
 async function capture(page,id) {
   const jpg = await page.screenshot({type:'jpeg',quality:80});
   const data = jpg.toString('base64');
@@ -418,7 +442,19 @@ async function probe(dev,prod){
       await tab.goto(new URL(course+'?test=7#/mk-1-1-07',server.resolvedUrls.local[0]).href);
       await tab.waitForFunction(()=>document.documentElement.dataset.wuliStartup!=='loading',null,{timeout:16000});
       console.log('WKSTATE7',await tab.evaluate(()=>document.documentElement.dataset.wuliStartup||'ready'));
+      assert.equal(await tab.locator('.kin-warning').count(),0);
+      await tab.locator('#mk-1-1-07.present .p7-svg circle').first().waitFor();
+      await tab.evaluate(()=>document.fonts.ready);
+      await tab.waitForTimeout(550);
       await capture(tab,server===dev?0:1);
+      if(server===dev){
+        await tab.route('**/motion.js*',route=>route.abort());
+        await tab.reload();
+        await tab.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
+        await tab.locator('#mk-1-1-07.present .p7-svg circle').first().waitFor();
+        assert.match(await tab.locator('.kin-warning').innerText({timeout:3000}),/P02/);
+        console.log('WKISOLATED P02 failed, P07 ready');
+      }
       await tab.close();
     }
   }finally{await wk.close()}
