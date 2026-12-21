@@ -57,6 +57,13 @@ async function check(page, mode, step) {
   }
 }
 
+async function capture(page,id) {
+  const jpg = await page.screenshot({type:'jpeg',quality:80});
+  const data = jpg.toString('base64');
+  for (let i=0; i<data.length; i+=6000)
+    console.log('SHOT'+id+'_'+i+' '+data.slice(i,i+6000));
+}
+
 async function checkCoordinates(page,step){
   const slide=page.locator('#mk-1-1-06.present');
   const button=slide.locator('#p6-switch');
@@ -343,6 +350,12 @@ try {
             await page.locator(`section.kin-study.present[data-step="${step}"]`).waitFor();
             await check(page,mode,step);
             if(n===6)await checkCoordinates(page,step);
+            if(n===7 && mode==='dev' && viewport.width===1600){
+              await capture(page,step);
+              if(step===3 && await page.locator('.v7-pick').count()){
+                for(let i=1;i<3;i++){await page.locator('.v7-pick').nth(i).click();await capture(page,step+i);}
+              }
+            }
           }
         }
         // The last beat of P11 must stop, not enter a leftover review or assignment slide.
