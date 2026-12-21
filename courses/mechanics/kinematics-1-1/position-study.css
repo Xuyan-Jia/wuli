@@ -130,7 +130,7 @@
 .kin-vector .p7-dir {font-size:46px}
 .kin-vector .p7-dir [hidden]{display:none}
 .kin-vector .v7-choices {display:flex;gap:16px;margin:23px 0}
-.kin-vector .v7-pick {cursor:pointer;font:500 35px/1.35 var(--kin-serif);padding:6px 26px;background:transparent;border:2px solid #246160;color:#164848;border-radius:4px}
+.kin-vector .v7-pick {cursor:pointer;font:500 40px/1.35 var(--kin-serif);padding:6px 26px;background:transparent;border:2px solid #246160;color:#164848;border-radius:4px}
 .kin-vector .v7-pick[aria-pressed=true] {background:#104d4d;color:#fff8e6}
 .kin-vector .v7-pick:focus-visible {outline:4px solid #ae4617;outline-offset:4px}
 .kin-vector .p7-svg text {font:italic 45px var(--kin-math);fill:#183b3d;text-anchor:middle;paint-order:stroke;stroke:#f4f0e4;stroke-width:6;stroke-linejoin:round}

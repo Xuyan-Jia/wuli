@@ -659,15 +659,15 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
   <div class="p7-plate">
     <div class="p7-step" id="st-vector-copy">
       <div class="st-beat" data-beat="0">
-        <h3>从原点指向质点</h3>
+        <h3>先确定起点</h3>
         <p>在参考系中选定原点 \(O\)。<br>从 \(O\) 指向质点 \(P\) 的矢量，<br>称为位置矢量，简称位矢。</p>
         <div class="p7-math">\(\boldsymbol r=\overrightarrow{OP}\)</div>
       </div>
       <div class="st-beat" data-beat="1">
-        <h3>沿三条坐标轴分解</h3>
+        <h3>沿三条正交轴分解</h3>
         <p>\(\mathbf i,\mathbf j,\mathbf k\) 分别是 \(x,y,z\) 轴<br>正向的单位矢量。</p>
         <div class="p7-math">\(\boldsymbol r=x\mathbf i+y\mathbf j+z\mathbf k\)</div>
-        <p>分量 \(x,y,z\) 是有符号的投影。</p>
+        <p>三个分量都是有符号的投影。</p>
       </div>
       <div class="st-beat" data-beat="2">
         <h3>由分量求模长</h3>
@@ -680,7 +680,7 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
       </div>
       <div class="st-beat" data-beat="3">
         <h3>方向余弦</h3>
-        <p>非零位矢与三条坐标轴正向<br>的夹角依次为 \(\alpha,\beta,\gamma\)。</p>
+        <p>位矢与三条轴的正向分别成<br>\(\alpha,\beta,\gamma\) 角。哪个是钝角？</p>
         <div class="v7-choices" role="group" aria-label="选择正轴，查看对应夹角">
           <button class="v7-pick" aria-pressed="true" aria-label="查看 x 轴夹角">\(x\) 轴</button>
           <button class="v7-pick" aria-pressed="false" aria-label="查看 y 轴夹角">\(y\) 轴</button>
@@ -698,9 +698,9 @@ html[data-wuli-startup] .reveal>.slides>section:not(:first-of-type){visibility:h
     </figure>
   </div>
   <div class="st-foot">
-    <div class="st-beat" data-beat="0"><p>箭头给出方向，模长 \(|\boldsymbol r|\) 给出原点到质点的直线距离。</p></div>
-    <div class="st-beat" data-beat="1"><p>沿 \(x\) 轴看，投影落在原点的哪一侧？为什么 \(x&lt;0\)？</p></div>
-    <div class="st-beat" data-beat="2"><p>分量可以为负，模长总是非负的。这里的 \(\sqrt{38}\) 来自哪三项？</p></div>
+    <div class="st-beat" data-beat="0"><p>箭头指向质点，模长 \(|\boldsymbol r|\) 给出原点到质点的直线距离。</p></div>
+    <div class="st-beat" data-beat="1"><p>观察三个投影，哪个分量为负？</p></div>
+    <div class="st-beat" data-beat="2"><p>先求底面投影的长度，再求位矢的模。两次都用到了勾股定理。</p></div>
     <div class="st-beat" data-beat="3"><p>\(\cos^2\alpha+\cos^2\beta+\cos^2\gamma=1\)　　零位矢没有方向。</p></div>
   </div>
   <div class="st-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>

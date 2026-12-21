@@ -298,11 +298,11 @@ function bindVector(slide){
     return line(a,at(3*w,0),c,w)+poly([at(0,0),at(4*w,1.55*w),at(3*w,0),at(4*w,-1.55*w)],c,1);
   }
   function scene(step){
-    const map=(x,y,z=0)=>[245-62*x+108*y,382+32*x-48*z];
+    const map=(x,y,z=0)=>[245-45*x+132*y,382+30*x-48*z];
     const [x,y,z]=coords,O=map(0,0),X=map(x,0),Y=map(0,y),Z=map(0,0,z);
     const Q=map(x,y),A=map(x,0,z),B=map(0,y,z),P=map(x,y,z);
-    let s=poly([map(2,-.6),map(-4,-.6),map(-4,2.8),map(2,2.8)],jade,.065);
-    for(let i=-4;i<=2;i++)s+=line(map(i,-.6),map(i,2.8),'#a5bdb2',1.4);
+    let s=poly([map(2,-.6),map(-4,-.6),map(-4,2.65),map(2,2.65)],jade,.065);
+    for(let i=-4;i<=2;i++)s+=line(map(i,-.6),map(i,2.65),'#a5bdb2',1.4);
     for(let i=0;i<=2;i++)s+=line(map(-4,i),map(2,i),'#a5bdb2',1.4);
     if(step>0){
       s+=poly([O,X,Q,Y],jade,.19)+poly([Y,Q,P,B],jade,.13)+poly([Z,A,P,B],jade,.075);
@@ -310,16 +310,16 @@ function bindVector(slide){
         s+=line(a,b,'#497a77',2.6,'8 7');
       if(step===2)s+=poly([O,Q,P],red,.12)+line(O,Q,red,3,'9 7');
     }
-    for(const end of [[76,469],[765,382],[245,35]])s+=arrow(O,end,ink,4.6);
+    for(const end of [[89,486],[765,382],[245,35]])s+=arrow(O,end,ink,4.6);
     if(step>0){
       for(const end of [X,Y,Z])s+=line(O,end,jade,7)+dot(end,jade,8);
       const values=step===1?['x','y','z']:['−3','2','5'];
       const style=step===1?'':'v7-value';
-      s+=label(440,263,values[0],style)+label(461,435,values[1],style)+label(205,157,values[2],style);
+      s+=label(422,282,values[0],style)+label(509,435,values[1],style)+label(205,157,values[2],style);
     }
     return s+arrow(O,P,red,9,13)+dot(O,ink,10)+dot(P,red,14)+
-      label(54,504,'x')+label(789,397,'y')+label(216,55,'z')+label(244,439,'O')+
-      label(689,61,'P','v7-hot')+label(427,194,'r','v7-hot');
+      label(60,521,'x')+label(789,397,'y')+label(216,55,'z')+label(244,439,'O')+
+      label(687,68,'P','v7-hot')+label(442,180,'r','v7-hot');
   }
   function section(i){
     const a=Math.acos(coords[i]/length),R=308,O=[368,389];
@@ -329,11 +329,11 @@ function bindVector(slide){
     let s=arc(R,Math.PI,'#9bb9ae',2);
     for(let k=0;k<=180;k+=5)s+=line(at(k*Math.PI/180,R),at(k*Math.PI/180,R-(k%15?8:16)),ink,2);
     s+=poly([O,H,P],jade,.12)+arrow([28,389],[752,389],ink,4.5)+line(O,H,jade,8)+line(H,P,jade,3,'8 7');
-    s+=arc(104,a,red,4)+arrow(O,P,red,9,13)+dot(O,ink,10)+dot(H,jade,8)+dot(P,red,14);
-    const mid=at(a/2,150),v=at(a,209);
-    return s+label(782,402,axis)+label(368,444,'O')+label(H[0],444,String(coords[i]).replace('-','−'),'v7-value')+
+    s+=arc(77,a,red,4)+arrow(O,P,red,9,13)+dot(O,ink,10)+dot(H,jade,8)+dot(P,red,14);
+    const mid=at(a/2,i===1?170:145),v=at(a,209);
+    return s+label(782,402,axis)+label(i===1?343:368,444,'O')+label(H[0],444,String(coords[i]).replace('-','−')+' cm','v7-value')+
       label(P[0]+(i===0?-30:30),P[1]-15,'P','v7-hot')+label(mid[0],mid[1]+14,angle,'v7-hot')+
-      label(v[0]-40,v[1],'r','v7-hot')+label(394,528,angle+' ≈ '+(a*180/Math.PI).toFixed(1)+'°','v7-value');
+      label(v[0]+(i===0?42:-40),v[1],'r','v7-hot')+label(394,528,angle+' ≈ '+(a*180/Math.PI).toFixed(1)+'°','v7-value');
   }
   function draw(i=0){
     const step=Number(slide.dataset.step||0);
