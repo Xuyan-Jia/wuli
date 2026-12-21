@@ -78,32 +78,32 @@ function buildFirstCoordinateAxis(slide){
   ruler.replaceChildren();
   labels.replaceChildren();
 
-  // Integer tick marks and their labels are children of the same translated group.
-  for(let value=-4;value<=4;value++){
-    const x=xFor(value);
-    const tickGroup=make('g',{transform:'translate('+x+' 0)'},ruler);
-    make('line',{x1:0,x2:0,y1:222,y2:266,class:'p6-major-tick'},tickGroup);
-    const labelGroup=make('g',{transform:'translate('+x+' 0)'},labels);
-    const label=make('text',{x:0,y:311,class:'p6-number','text-anchor':'middle','dominant-baseline':'alphabetic'},labelGroup);
-    if(value===0)label.setAttribute('font-style','italic');
-    label.textContent=value===0?'O':value<0?'−'+Math.abs(value):String(value);
-  }
-
-  // Subdivisions are positioned relative to the same integer-tick coordinate map.
-  for(let step=1;step<64;step++){
-    if(step%8===0 || step%2)continue;
-    const x=64+step*13;
-    const offset=step%8;
-    const length=offset%4===0?24:14;
-    make('line',{x1:x,x2:x,y1:244-length/2,y2:244+length/2,class:'p6-subtick'},ruler);
+  // Ticks rise from the same baseline. The origin disc replaces the zero tick.
+  const axisY=244;
+  const origin=svg.querySelector('.p6-origin');
+  origin.setAttribute('cx',xFor(0));
+  origin.setAttribute('cy',axisY);
+  for(let q=-16;q<=16;q++){
+    const x=xFor(q/4);
+    const major=q%4===0;
+    if(q!==0){
+      const height=major?27:q%2===0?17:10;
+      make('line',{x1:x,x2:x,y1:axisY-height,y2:axisY,
+        class:major?'p6-major-tick':'p6-subtick'},ruler);
+    }
+    if(!major)continue;
+    const group=make('g',{transform:'translate('+x+' 0)'},labels);
+    const label=make('text',{x:0,y:axisY+60,class:'p6-number'},group);
+    if(q===0)label.classList.add('p6-origin-number');
+    label.textContent=q===0?'O':String(q/4).replace('-','−');
   }
 
   const x3=xFor(3);
   marker.setAttribute('data-x',String(x3));
-  marker.setAttribute('data-y','244');
-  marker.setAttribute('transform','translate('+x3+' 244)');
+  marker.setAttribute('data-y',String(axisY));
+  marker.setAttribute('transform','translate('+x3+' '+axisY+')');
   marker.dataset.dx=String(xFor(-3)-x3);
-  component.setAttribute('d','M'+xFor(0)+' 244H'+x3);
+  component.setAttribute('d','M'+xFor(0)+' '+axisY+'H'+x3);
 }
 
 // Travel along one coordinate only. Keep P and its projections synchronized.

@@ -57,6 +57,13 @@ async function check(page, mode, step) {
   }
 }
 
+async function capture(page,id) {
+  const jpg = await page.screenshot({type:'jpeg',quality:80});
+  const data = jpg.toString('base64');
+  for (let i=0; i<data.length; i+=6000)
+    console.log('SHOT'+id+'_'+i+' '+data.slice(i,i+6000));
+}
+
 async function checkCoordinates(page,step){
   const slide=page.locator('#mk-1-1-06.present');
   const button=slide.locator('#p6-switch');
@@ -66,6 +73,25 @@ async function checkCoordinates(page,step){
     return;
   }
   const point=slide.locator('.p6-tracer:visible .p6-point');
+  if(step===0){
+    const geometry=await slide.locator('#p6-ruler-generated').evaluate(ruler=>{
+      const svg=ruler.ownerSVGElement;
+      const center=el=>{
+        const b=el.getBoundingClientRect();
+        return b.left+b.width/2;
+      };
+      const o=svg.querySelector('.p6-origin');
+      const b=o.getBoundingClientRect(), y=b.top+b.height/2;
+      const ticks=[...ruler.querySelectorAll('line')];
+      const anchors=[...ruler.querySelectorAll('.p6-major-tick')];
+      anchors.splice(4,0,o);
+      const labels=[...svg.querySelectorAll('#p6-ruler-labels text')];
+      return [ticks.length,anchors.length,labels.length,
+        ticks.every(t=>Math.abs(t.getBoundingClientRect().bottom-y)<0.2),
+        labels.every((l,i)=>Math.abs(center(l)-center(anchors[i]))<1 && l.getBoundingClientRect().top>b.bottom)];
+    });
+    assert.deepEqual(geometry,[32,9,9,true,true]);
+  }
   const before=await point.boundingBox();
   const pose=()=>point.evaluate(el=>{
     const matrix=el.getCTM();
@@ -297,7 +323,18 @@ try {
             if(step>0) await next();
             await page.locator(`section.kin-study.present[data-step="${step}"]`).waitFor();
             await check(page,mode,step);
-            if(n===6)await checkCoordinates(page,step);
+            if (n===6) {
+  if (mode==='dev' && viewport.width===1600) {
+    await capture(page,step);
+    if (step<3) {
+      await page.locator('#p6-switch').click();
+      await capture(page,step+4);
+      await page.locator('#p6-switch').click(); // 恢复初态再运行原测试
+    }
+  }
+  await checkCoordinates(page,step);
+}
+
           }
         }
         // The last beat of P11 must stop, not enter a leftover review or assignment slide.
