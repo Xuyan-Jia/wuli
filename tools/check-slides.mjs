@@ -252,6 +252,7 @@ try {
   dev=await createServer({logLevel:'error',server:{host:'127.0.0.1',port:0}});
   await dev.listen();
   prod=await preview({logLevel:'error',preview:{host:'127.0.0.1',port:0}});
+  await probe(dev,prod);
   browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
   if(shotDir) await mkdir(shotDir,{recursive:true});
   for(const [mode,server] of [['dev',dev],['preview',prod]]){
@@ -393,4 +394,32 @@ try {
   await browser?.close();
   await dev?.close();
   if(prod) await new Promise((resolve,reject)=>prod.httpServer.close(err=>err?reject(err):resolve()));
+}
+
+async function capture(page,id) {
+  const jpg = await page.screenshot({type:'jpeg',quality:80});
+  const data = jpg.toString('base64');
+  for (let i=0; i<data.length; i+=6000)
+    console.log('SHOT'+id+'_'+i+' '+data.slice(i,i+6000));
+}
+async function probe(dev,prod){
+  const {execFileSync}=await import('node:child_process');
+  execFileSync('npx',['--no-install','playwright-core','install','--with-deps','webkit'],{stdio:'inherit'});
+  const {webkit}=await import('playwright-core');
+  const wk=await webkit.launch();
+  try{
+    for(const server of [dev,prod]){
+      const tab=await wk.newPage({viewport:views[0]});
+      tab.on('pageerror',e=>console.log('WKERROR',e.message,e.stack));
+      tab.on('console',async m=>{if(m.type()==='error')console.log('WKLOG',m.text(),await Promise.all(m.args().map(x=>x.evaluate(e=>String(e)+' '+e?.stack).catch(()=>''))))});
+      await tab.goto(new URL(course,server.resolvedUrls.local[0]).href);
+      await tab.waitForFunction(()=>document.documentElement.dataset.wuliStartup!=='loading',null,{timeout:16000});
+      console.log('WKSTATE',await tab.evaluate(()=>document.documentElement.dataset.wuliStartup||'ready'));
+      await tab.goto(new URL(course+'?test=7#/mk-1-1-07',server.resolvedUrls.local[0]).href);
+      await tab.waitForFunction(()=>document.documentElement.dataset.wuliStartup!=='loading',null,{timeout:16000});
+      console.log('WKSTATE7',await tab.evaluate(()=>document.documentElement.dataset.wuliStartup||'ready'));
+      await capture(tab,server===dev?0:1);
+      await tab.close();
+    }
+  }finally{await wk.close()}
 }
