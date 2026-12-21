@@ -116,7 +116,7 @@ function bindCoordinates(slide){
     position=t;
     const dot=beat.querySelector('.p6-tracer'),guide=beat.querySelector('.p6-guide');
     const dx=dot.dataset.dx*t,dy=dot.dataset.dy*t;
-    dot.setAttribute('transform','translate('+(Number(dot.dataset.x)+dx)+' '+(Number(dot.dataset.y)+dy)+')');
+    dot.setAttribute('transform','translate('+(Number(dot.dataset.x ?? 0)+dx)+' '+(Number(dot.dataset.y ?? 0)+dy)+')');
     const k=1-2*t;
     if(Number(dot.dataset.dx)){
       guide.setAttribute('transform','translate('+(960*t)+' 0) scale('+k+' 1)');
