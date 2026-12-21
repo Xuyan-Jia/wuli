@@ -342,6 +342,17 @@ try {
             if(step>0) await next();
             await page.locator(`section.kin-study.present[data-step="${step}"]`).waitFor();
             await check(page,mode,step);
+            if(n===7 && step===3){
+              const picks=slide.locator('.v7-pick');
+              for(const k of [0,1,2,0]){
+                await picks.nth(k).click();
+                assert.equal(await picks.nth(k).getAttribute('aria-pressed'),'true');
+                assert.equal(await slide.locator('.p7-dir>div:visible').count(),1);
+                const angle=Math.acos([-3,2,5][k]/Math.sqrt(38))*180/Math.PI;
+                assert.ok((await slide.locator('.p7-svg').textContent()).includes(angle.toFixed(1)+'°'));
+                await check(page,mode,step);
+              }
+            }
             if(n===6)await checkCoordinates(page,step);
           }
         }
