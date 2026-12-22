@@ -9,7 +9,7 @@ body {background:#092e32}
 .reveal .race .story p {margin-top:25px;font:400 40px/1.55 var(--r-main-font)}
 .race .lap-values {position:absolute;color:#ddf1eb;top:663px;width:602px;border-top:2px solid #67938c;padding-top:20px;display:grid;grid-template-columns:48% 52%;font:500 33px/1.4 var(--r-main-font)}
 .race .lap-values span {display:flex;gap:20px;align-items:baseline}
-.race .lap-values b {font:500 48px/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
+.race .lap-values b {font:500 48px/1.2 Arial,"Liberation Sans",sans-serif;font-variant-numeric:lining-nums tabular-nums}
 #distance {color:#ffef70}
 #failure {position:fixed;inset:30%;color:white;background:#092e32;z-index:10}
 #magnitude {color:#faffff}
