@@ -123,3 +123,21 @@ P02 完成位移的定义、路径依赖性与坐标原点不变性。后续页�
 
 - [GeoGebra 参数曲线上的速度与加速度](https://www.geogebra.org/m/W7yHR8Er)、[切向与法向加速度视频](https://www.youtube.com/watch?v=LQNC7klG0F8)、[Physics Classroom 矢量合成练习](https://www.physicsclassroom.com/getContentAsset/e84519e7-a47a-4bb6-b951-111926d58bf9/a7b0f33b-0cd6-405f-bda0-c4264cc9ff84/vectoradditioninteractive.pdf?language=en)。借鉴移动矢量、先作图后核对和控制变量的交互方式。
 - [惠特尼美术馆 Calder《Big Red》](https://whitney.org/collection/works/2826) 与 [MoMA 米罗展览图录](https://www.moma.org/documents/moma_catalogue_1933_300062190.pdf)。用悬置的色块、弧线和留白组织画面。轨迹、向量和动画均为原创，离线可用。
+
+## P09 终点相同，平均速度相同吗？
+
+吴百诗上册第 6 页思考题 1.5。以桌面为参考系，观察唱片上距转轴 R 的标记点。转盘周期为 T，演示中每半圈用时 0.95 s，真实计算保留符号。将唱片上黄点与空间中固定的 A、B 位置分开说明。首圈黄色，第二圈青色覆盖，弧线重合但路程累加。
+
+先请学生预测，分别点击半圈与一圈半，再比较一圈与两圈。四个按钮可直接跳转，重复点击重放；选择两圈显示完整对照表。关闭动态效果时直接显示终点。
+
+| 时间 | 路程 | 位移 | 平均速度大小 | 平均速率 |
+|---|---|---|---|---|
+| T/2 | πR | 向右 2R | 4R/T | 2πR/T |
+| T | 2πR | 零 | 0 | 2πR/T |
+| 3T/2 | 3πR | 向右 2R | 4R/(3T) | 2πR/T |
+| 2T | 4πR | 零 | 0 | 2πR/T |
+
+挑战学生找出两组终点相同的运动，解释为何第一组平均速度不同，第二组却相同。追问每次到达 B 点时的瞬时速度方向和加速度方向（分别向下、向左），回扣切线与凹侧。
+
+- 教学参考 [GeoGebra 平均速度与速率](https://www.geogebra.org/m/bkertx8x)、[圆周运动例题视频](https://www.youtube.com/watch?v=b6YbqxgK8B0)、[路程与位移演示](https://www.youtube.com/watch?v=B3qWCi9gdFE)。将端点对照和运动回放改编为四组选项的课堂预测活动。
+- 视觉参考 [唱片沟槽显微摄影](https://ugsmag.com/vinyl-record-grooves-under-an-electron-microscope/)、[MoMA 馆藏 Musica Viva 海报](https://www.moma.org/collection/works/7233) 和 [Blue Note 唱片封面设计史视频](https://www.youtube.com/watch?v=kY_twIwMCOA)。用同心刻纹、双色台面和左右分栏组织信息，唱片与动画均为原创 SVG，离线可用。

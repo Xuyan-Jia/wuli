@@ -257,7 +257,7 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
     await page.evaluate(()=>document.fonts.ready);
     const ids=await page.locator('.reveal .slides>section').evaluateAll(nodes=>nodes.map(node=>node.id));
-    assert.deepEqual(ids,['mk-1-2-01','mk-1-2-02','mk-1-2-03','mk-1-2-04','mk-1-2-05','mk-1-2-06','mk-1-2-07','mk-1-2-08']);
+    assert.deepEqual(ids,['mk-1-2-01','mk-1-2-02','mk-1-2-03','mk-1-2-04','mk-1-2-05','mk-1-2-06','mk-1-2-07','mk-1-2-08','mk-1-2-09']);
     for(const step of [0,1,2,3,2,1,0,1,2]){
       const previous=Number(await slide.getAttribute('data-step'));
       if(step!==previous)await page.keyboard.press(step>previous?'ArrowRight':'ArrowLeft');
@@ -449,6 +449,23 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
       }
     }
     console.log(mode,viewport.width,'P08 velocity difference and three acceleration directions passed');
+    for(let i=0;i<4;i++)await page.keyboard.press('ArrowRight');
+    const lp=page.locator('#mk-1-2-09.present');
+    await lp.waitFor();
+    for(const n of [1,3,2,4,1]){
+      const button=lp.locator('[data-turn="'+n+'"]');
+      await button.click();
+      await page.waitForSelector('#mk-1-2-09[data-step="'+n+'"][data-motion="done"]');
+      assert.equal(await button.getAttribute('aria-pressed'),'true');
+      assert.equal(await lp.locator('#lp-vector').isVisible(),n%2===1);
+      assert.equal(await lp.locator('#lp-dot').getAttribute('transform'),'rotate('+180*n+')');
+      assert.equal(await lp.locator('#lp-extra').getAttribute('stroke-dasharray'),Math.max(0,n/2-1)+' 2');
+      assert.equal(await lp.locator('table').isVisible(),n===4);
+    }
+    await page.keyboard.press('ArrowLeft');
+    await page.waitForSelector('#mk-1-2-09[data-step="0"]');
+    assert.equal(await lp.locator('.katex-error').count(),0);
+    console.log(mode,viewport.width,'P09 four playback intervals, displacement and reverse passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}

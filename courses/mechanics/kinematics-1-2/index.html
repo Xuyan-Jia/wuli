@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./bend.css">
 <link rel="stylesheet" href="./accel.css">
 <link rel="stylesheet" href="./concave.css">
+<link rel="stylesheet" href="./vinyl.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -473,6 +474,65 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 6 页思考题 1.6。先投票。过 P 时向右，若只向左加速会改变速率，却没有使速度向上转的分量。作图用 y=x²/4，P 处速率为 3 m/s，Q 的横坐标为 1 m。取水平速度 3−1.5x+0.5x²，速度由 (3,0) 变为 (2,1) m/s，变化量为 (−1,1) m/s。比较两点的切向速度，将 Q 处速度平移。对光滑轨迹上速率非零、曲率非零的点，取切线为横轴，y=f(x)，此处 f′=0，故 y″(t)=f″(x)·[x′(t)]² 为正。这个论证说明法向分量在极限中仍为正。最后三种情况固定轨迹和瞬时速率，只改速率变化率。切向分量为 −4.5、0、4.5 m/s²，法向分量均为 4.5 m/s²。凹侧是切线划分的半平面，加速度不一定沿法线。静止点和曲率为零的点不适用。速度与加速度的箭头标尺独立。</aside>
+</section>
+<section id="mk-1-2-09" class="vinyl" data-step="0" data-background-color="#f5e7c8">
+  <svg class="lp-plate" viewBox="0 0 1600 900" role="img" aria-label="唱片上的黄色标记从左侧 A 点出发，顺时针匀速转动。白箭头表示位移。">
+    <defs>
+      <linearGradient id="lp-metal" x2=".74" y2="1"><stop stop-color="#fffbe0"/><stop offset=".3" stop-color="#899a9a"/><stop offset=".6" stop-color="#29353d"/><stop offset="1" stop-color="#bfc5bc"/></linearGradient>
+      <linearGradient id="lp-light" x1="0" y1=".72" x2="1" y2=".28"><stop stop-color="#080e17"/><stop offset=".21" stop-color="#304253"/><stop offset=".4" stop-color="#090f19"/><stop offset=".63" stop-color="#0c121c"/><stop offset=".82" stop-color="#3d515e"/><stop offset="1" stop-color="#09121a"/></linearGradient>
+      <radialGradient id="lp-fade"><stop stop-color="#fff" stop-opacity=".36"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M774 0H1600V900H774Z" fill="#b23721"/>
+    <path d="M774 0H1600V213L774 683Z" fill="#df512b"/>
+    <g transform="translate(1187 389)">
+      <circle cy="12" r="363" fill="#711f18"/>
+      <circle r="363" fill="url(#lp-metal)"/>
+      <circle r="352" fill="url(#lp-light)" stroke="#10181e" stroke-width="9"/>
+      <g id="lp-rings" data-layout-unit fill="none"></g>
+      <g id="lp-disc" data-layout-unit>
+        <circle r="119" fill="#ee542b" stroke="#070e16" stroke-width="9"/>
+        <circle r="107" stroke="#ffbd7a" stroke-width="2" fill="none"/>
+        <path d="M-89 -30A94 94 0 0 1 89 -30ZM-70 47H70A85 85 0 0 1-70 47Z" fill="#112a36"/>
+        <path d="M-37 -49V-62M-22 -49V-75M-7 -49V-84M8 -49V-71M23 -49V-78M38 -49V-57" stroke="#f5e7c8" stroke-width="7"/>
+        <path d="M-36 66H36" stroke="#fff4ca" stroke-width="5"/>
+      </g>
+      <circle r="11" fill="url(#lp-metal)" stroke="#111" stroke-width="3"/>
+      <circle r="269" stroke="#f8f1d1" stroke-opacity=".45" stroke-width="3" fill="none"/>
+      <circle id="lp-trail" r="269" transform="rotate(180)" pathLength="1" fill="none" stroke="#ffdb55" stroke-width="7" stroke-dasharray="0 2"/>
+      <circle id="lp-extra" r="269" transform="rotate(180)" pathLength="1" fill="none" stroke="#71e9e3" stroke-width="7" stroke-dasharray="0 2"/>
+      <g id="lp-radius"><path d="M-269 0H-10" stroke="#fff9e5" stroke-width="5"/><text x="-164" y="-22">R</text><path d="M-62 -260L-15 -269L-51 -296Z" fill="#ffdb55"/></g>
+      <g id="lp-vector"><path d="M-269 0H220" stroke="#fff" stroke-width="9"/><path d="M247 0L203 -19V19Z" fill="#fff"/></g>
+      <circle cx="-269" r="13" fill="#0c1b23" stroke="#fff" stroke-width="5"/>
+      <text x="-288" y="72">A</text>
+      <text id="lp-b" x="250" y="72">B</text>
+      <circle id="lp-dot" cx="-269" r="18" fill="#ffdf49" stroke="#081922" stroke-width="5"/>
+    </g>
+  </svg>
+  <div class="lp-copy">
+    <p class="series">悟理　 /　 质点运动学　 /　 思考题 1.5</p>
+    <h1>终点相同，<br>平均速度相同吗？</h1>
+    <div class="lp-story">
+      <div><h2>盯住唱片上的黄点。</h2>黄点绕圆心做匀速圆周运动，<br>半径为 \(R\)，周期为 \(T\)。<br>从 \(A\) 出发，转半圈和一圈半，<br>两次位移有什么关系？</div>
+      <div hidden><h2>半圈，恰好到达对面的 \(B\)。</h2>路程是半圆弧长 \(\pi R\)，<br>位移向右，大小为直径 \(2R\)。<br>\(\displaystyle|\overline{\boldsymbol v}|=\frac{2R}{T/2}=\frac{4R}{T}\)</div>
+      <div hidden><h2>一圈，回到起点 \(A\)。</h2>路程是 \(2\pi R\)，位移为零。<br>平均速度为零，黄点仍在运动。<br>\(\displaystyle|\overline{\boldsymbol v}|=\frac{0}{T}=0\)</div>
+      <div hidden><h2>一圈半，再次到达 \(B\)。</h2>青色标出多走的半圈。<br>和半圈相比，位移相同，用时<br>是原来的 \(3\) 倍。<br>\(\displaystyle|\overline{\boldsymbol v}|=\frac{2R}{3T/2}=\frac{4R}{3T}\)</div>
+      <div hidden><h2>两圈，再次回到 \(A\)。</h2>
+        <table aria-label="四段运动对比">
+          <tr><th>用时</th><th>路程</th><th>位移大小</th><th>平均速度大小</th></tr>
+          <tr><td>\(T/2\)</td><td>\(\pi R\)</td><td>\(2R\)</td><td>\(4R/T\)</td></tr>
+          <tr><td>\(T\)</td><td>\(2\pi R\)</td><td>\(0\)</td><td>\(0\)</td></tr>
+          <tr><td>\(3T/2\)</td><td>\(3\pi R\)</td><td>\(2R\)</td><td>\(4R/(3T)\)</td></tr>
+          <tr><td>\(2T\)</td><td>\(4\pi R\)</td><td>\(0\)</td><td>\(0\)</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="lp-note"><span>选一个圈数，观察黄点的终点。</span><span hidden>平均速率　\(\displaystyle\bar v=\frac{\Delta s}{\Delta t}=\frac{2\pi R}{T}\)</span></div>
+  </div>
+  <div class="lp-choices" role="group" aria-label="选择或重放圈数">
+    <button data-turn="1">半圈</button><button data-turn="2">一圈</button><button data-turn="3">一圈半</button><button data-turn="4">两圈</button>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 6 页思考题 1.5。以桌面为参考系，黄点固定在匀速转动的唱片上，A、B 是空间中固定的位置。每次从 A 重新计时，第一圈用黄色描出，第二圈用青色覆盖相同圆弧，白箭头表示位移。先请学生预测，再按右键或直接点击圈数，重复点击可重放。先比较半圈与一圈半，再比较一圈与两圈。追问：黄点每次到达 B 时瞬时速度是否相同？相同，均沿切线向下，大小等于平均速率。注意平均速度则向右。板书：同一位移除以不同时间，结果一般不同，零位移除以任意正时间仍是零。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
