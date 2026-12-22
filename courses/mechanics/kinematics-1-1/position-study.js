@@ -237,10 +237,12 @@ function bindCircle(slide) {
     set('travel',{'stroke-dasharray':degrees+' 360',visibility:degrees===0?'hidden':'visible'});
     set('point',{cx:x,cy:y});
     const topEdge=Math.sin(angle)>.88, bottomEdge=Math.sin(angle)<-.9;
-    const nearStart=degrees<12||degrees>334;
+    const approaching=degrees>315&&degrees<360;
+    set('start-label',{y:approaching?196:280});
+    const nearStart=degrees<12||degrees===360;
     set('label',{
       x:nearStart?607:topEdge?x+(x>437?47:-49):bottomEdge?x+44:x+47*Math.cos(angle),
-      y:nearStart?196:topEdge?y+13:bottomEdge?y+8:y-46*Math.sin(angle)+14,
+      y:approaching?Math.max(275,y+25):nearStart?196:topEdge?y+13:bottomEdge?y+8:y-46*Math.sin(angle)+14,
       'text-anchor':'middle'
     });
     get('center-label').textContent=shifted?'C':'O';
