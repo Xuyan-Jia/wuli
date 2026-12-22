@@ -577,6 +577,37 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
       }
     }
     console.log(mode,viewport.width,'§1.3 P03 vole tangent, quadrant, zero components and reverse passed');
+    for(let i=0;i<6;i++)await page.keyboard.press('ArrowRight');
+    const tangent=page.locator('#mk-1-3-04.present');
+    await tangent.waitFor();
+    for(const n of [0,1,2,3,4,5,4,3,2,1,0]){
+      const prev=Number(await tangent.getAttribute('data-step'));
+      if(n!==prev)await page.keyboard.press(n>prev?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-3-04[data-step="'+n+'"]');
+      assert.equal(await tangent.locator('.katex-error').count(),0);
+      assert.equal(await tangent.locator('#tg-angle').isVisible(),n===1);
+      assert.equal(await tangent.locator('#tg-square').isVisible(),n===2);
+      assert.equal(await tangent.locator('#tg-both').isVisible(),n===5);
+      assert.equal(await tangent.locator('#tg-travel').isVisible(),false);
+      if(n===3||n===4){
+        const choice=tangent.locator('button'),index=n-3;
+        await choice.nth(1-index).click();
+        assert.match(await tangent.locator('output').textContent(),/左上/);
+        await choice.nth(index).click();
+        await page.waitForSelector('#mk-1-3-04[data-motion="done"]');
+        const point=await tangent.locator('#tg-travel').evaluate(g=>{
+          const m=g.transform.baseVal.consolidate().matrix;
+          return [m.e,m.f,m.a,m.b];
+        });
+        const x=(index===0?1:-1)*266/Math.SQRT2;
+        assert.ok([x,-x,1,0].every((v,i)=>Math.abs(v-point[i])<.001));
+        assert.equal(await tangent.locator('#tg-center').isVisible(),false);
+        await choice.nth(index).click();
+      }
+    }
+    await page.keyboard.press('ArrowLeft');
+    await vole.waitFor();
+    console.log(mode,viewport.width,'§1.3 P04 clockwise, counterclockwise, replay and reverse passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}

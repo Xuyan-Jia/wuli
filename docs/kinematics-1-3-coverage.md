@@ -42,9 +42,24 @@
 - [GeoGebra 参数曲线速度演示](https://www.geogebra.org/m/W7yHR8Er)、[切矢量与速度视频](https://www.youtube.com/watch?v=-veEpMvq_XM)、[分量判断游戏](https://www.onlinemathlearning.com/trig-vectors-game.html)。用切向箭头跟随质点，加入相反方向的二选一问题，答错时反馈分量符号。
 - [Woodland Trust 田鼠照片](https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/field-vole)、[史密森尼亚洲艺术博物馆《Mice》](https://asia-archive.si.edu/object/S2003.8.2094/)、[美国国家公园管理局 Charley Harper 专题](https://www.nps.gov/people/charley-harper.htm)。观察短耳、圆背与小眼的形态，以简化色块组织皮毛和雪地，把草茎和松林控制在画面下沿。插画、方向盘和轨迹都在本地绘制，不加载外部媒体。
 
+## P04 质点在哪个象限？
+
+吴百诗《大学物理》上册第 8 页想想看 1.7。上页由分量判断速度指向，本页反过来由切线与转向判断位置。题目沿用教材的速度 (4, −4) m/s，圆心为 O。图中圆半径仅为示意，轴旁的 4 和 −4 是速度分量的数值。
+
+1. 先问能否仅靠速度确定位置。圆心处的箭头是把速度平移后得到的，质点实际在圆周上。
+2. 从正 x 轴逆时针量为正。与正 x 轴的无向夹角为 45°，有向角为 −45° 或 315°。速度指向右下方，这还不能确定位置象限。
+3. 由半径与速度垂直，得到 4x − 4y = 0，所以两个候选点分别为 A = (R/√2, R/√2) 与 B = (−R/√2, −R/√2)。
+4. 顺时针。把径向量顺时针转 90°，方向为 (y, −x)。要向右下方，须有 y > 0、x > 0，故选 A。
+5. 逆时针。相同方法得到 (−y, x)，故选 B。在每一轮中，误选时提示实际速度朝左上，选对后播放到达该点前的一段圆弧，点击同一选项可以重放。短弧用匀速演示，判断本身不要求匀速。
+6. 并列两种可能情形。强调同一时刻只有一个位置。追问运动中速度方向不断变化，怎样由速度分量描述加速度？
+
+### 研究与转化
+
+- [GeoGebra 圆周运动演示](https://www.geogebra.org/m/chJsggZx)、[位置和速度矢量视频](https://www.youtube.com/watch?v=S9_Oe51XkVY)、[Physics Classroom 动画](https://www.physicsclassroom.com/mmedia/circmot/ucm.cfm) 和[课堂活动](https://www.physicsclassroom.com/getattachment/Teacher-Toolkits/Circular-Motion/Circular-Motion-Toolkit-To-Go/Circular-Motion-Toolkit-To-Go.pdf)。由看动画改为先预测、再验证。位置与速度通过同一个旋转变换更新，保证每帧相互垂直。
+- [Calder 悬挂雕塑](https://www.nga.gov/artworks/92731-untitled-constellation-mobile)、[Herbert Bayer 海报](https://www.wright20.com/auctions/2023/08/mass-modern/129/print) 与[夜间摄影资料](https://www.ssccphotography.org/wp-content/uploads/2018/02/Night-Show-Handouts-Gary-Silverstein.pdf)。取圆点、细杆和大色块的对照，用渐淡的弧形光迹表示刚刚经过的路径。所有图形与运动均在本地生成，支持减少动态效果。
+
 ## 本节后续覆盖计划
 
-- 速度应用。想想看 1.7，利用圆周运动的切向速度与旋转方向判断位置象限。
 - 加速度。式（1.21）至（1.25）及方向余弦，区分分量和模。联系参考课件第 43–55 页的积分、消参和方向判断。
 - 学校《习题-上册》第一章第 6 题用于从运动方程求加速度及轨迹，第 1、2、7 题用于从加速度反求运动，第 5 题用于约束关系。第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
 

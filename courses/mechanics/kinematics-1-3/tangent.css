@@ -1,0 +1,17 @@
+.reveal .slides>section.tg{width:1600px;height:900px;overflow:hidden;background:linear-gradient(90deg,#f6f1df 50%,#101c48 50%);color:#142149;text-align:left}
+.tg-copy{position:absolute;left:61px;top:72px;width:720px}
+.tg .tg-meta{font:26px KaTeX_Main,var(--r-main-font);letter-spacing:2px;color:#475779}
+.reveal .tg h1{font:400 79px/1.18 'Zhuque Fangsong',serif;margin:54px 0 32px}
+.tg .tg-given{font-size:46px;color:#a63017;border-bottom:2px solid #aeb3b2;padding-bottom:29px;width:666px}
+.tg-story{font:40px/1.57 var(--r-main-font);margin-top:43px}
+.reveal .tg h2{font:600 45px/1.35 var(--r-main-font);color:#203eac}
+.tg-story p{margin-top:23px}
+.tg-story .katex{font-size:1.08em}
+.tg-options{margin-top:28px}
+.tg-options button{font:40px KaTeX_Main,var(--r-main-font);color:#172e7c;border:2px solid #2b45a3;background:transparent;cursor:pointer;padding:10px 18px;margin-right:14px}
+.tg-options button:hover,.tg-options button[aria-pressed=true]{color:white;background:#233fa8}
+.tg output{display:block;font:40px/1.4 var(--r-main-font);margin-top:22px;color:#97351d}
+.tg-drawing{position:absolute;left:800px;top:20px;width:800px;height:860px}
+.tg-drawing text{font:italic 44px KaTeX_Main,serif;fill:#fffbe9;paint-order:stroke;stroke:#142964;stroke-width:5px}
+#tg-angle text{font-style:normal;font-size:38px}
+#tg-center text{font-weight:bold;fill:#ffcb53}
