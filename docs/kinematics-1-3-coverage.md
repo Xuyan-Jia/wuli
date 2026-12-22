@@ -58,9 +58,25 @@
 - [GeoGebra 圆周运动演示](https://www.geogebra.org/m/chJsggZx)、[位置和速度矢量视频](https://www.youtube.com/watch?v=S9_Oe51XkVY)、[Physics Classroom 动画](https://www.physicsclassroom.com/mmedia/circmot/ucm.cfm) 和[课堂活动](https://www.physicsclassroom.com/getattachment/Teacher-Toolkits/Circular-Motion/Circular-Motion-Toolkit-To-Go/Circular-Motion-Toolkit-To-Go.pdf)。由看动画改为先预测、再验证。位置与速度通过同一个旋转变换更新，保证每帧相互垂直。
 - [Calder 悬挂雕塑](https://www.nga.gov/artworks/92731-untitled-constellation-mobile)、[Herbert Bayer 海报](https://www.wright20.com/auctions/2023/08/mass-modern/129/print) 与[夜间摄影资料](https://www.ssccphotography.org/wp-content/uploads/2018/02/Night-Show-Handouts-Gary-Silverstein.pdf)。取圆点、细杆和大色块的对照，用渐淡的弧形光迹表示刚刚经过的路径。所有图形与运动均在本地生成，支持减少动态效果。
 
+## P05 加速度指向哪里？
+
+教材上册第 8–9 页 §1.3.3，式（1.21）至（1.26），参考课件第 39–42 页。承接 P04，特意增加匀速条件。只知道一个时刻的速度，不能断定加速度一定沿半径。
+
+1. 先投票。光点在圆的最右端逆时针运动，速率恒定，此刻加速度向上、向左还是为零？区分速度方向与速度的变化方向。
+2. 从速度的导数回到位矢的二阶导数。说明固定直角坐标系内三个基矢的时间导数都为零。
+3. 对各分量求导。点号表示对时间求导。用横、纵轴两种颜色分别标出加速度分量，z 方向保留通式。
+4. 取圆心为原点，从正 x 轴开始。由坐标先得到 vx = −ωy、vy = ωx，再得 ax = −ω²x、ay = −ω²y。因 ω 为常量且 z 恒为零，加速度总与位矢反向。
+5. 取 R = 2 m、ω = 1 rad/s，每格 0.5 m。播放、暂停或拖动角度，比较四个象限的分量符号。水平、竖直虚线首尾相接，合成金色箭头。两个分量改变，模仍为 2 m/s²。速度和加速度分别使用独立标尺。
+6. 非零加速度的方向余弦等于各分量除以模。光点转过 45° 时，加速度为 (−√2, −√2, 0) m/s²，与三条正轴的夹角分别为 135°、135°、90°。区分与正 x 轴的夹角和从正 x 轴逆时针起算的平面有向角 225°。下一页迁移到例 1.4。
+
+### 教学与视觉参考
+
+- [MIT 圆周运动加速度方向课程](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/9-1/)、[GeoGebra 匀速圆周运动](https://www.geogebra.org/m/r4ncmssh)、[Physics Classroom 互动任务](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Circular-and-Satellite-Motion/Uniform-Circular-Motion/Uniform-Circular-Motion-Exercise/CircMotionActivity.pdf?lang=en-US)。把方向预测、投影观察和可暂停的定量检验串在一起。
+- [High Museum 的 Lightning Fields 182](https://high.org/collection/lightning-fields-182/)、[大阪中之岛美术馆的平面与空间设计展](https://nakka-art.jp/en/exhibition-post/sib-2024-en/)。以暗底上的光迹保留运动方向，用等距细网格对齐位置和分量，减少装饰。示波器风格的图形、动画和题目均在本地运行，无外部媒体依赖。
+
 ## 本节后续覆盖计划
 
-- 加速度。式（1.21）至（1.25）及方向余弦，区分分量和模。联系参考课件第 43–55 页的积分、消参和方向判断。
+- 加速度应用。例 1.4 田鼠的加速度与想想看 1.9，例 1.5 斜抛运动。联系参考课件第 43–55 页的积分、消参和方向判断。
 - 学校《习题-上册》第一章第 6 题用于从运动方程求加速度及轨迹，第 1、2、7 题用于从加速度反求运动，第 5 题用于约束关系。第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
 
 ## 研究与转化

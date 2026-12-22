@@ -1,3 +1,4 @@
+import {initScope} from "./scope.js";
 import {initTangent} from "./tangent.js";
 import {initVole} from "./vole.js";
 import {initFlight} from "./flight.js";
@@ -89,6 +90,7 @@ createSlides().then(deck=>{
   initFlight(deck);
   initVole(deck);
   initTangent(deck);
+  initScope(deck);
   function update(){
     const n=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=n;

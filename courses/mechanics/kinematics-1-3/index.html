@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./flight.css">
 <link rel="stylesheet" href="./vole.css">
 <link rel="stylesheet" href="./tangent.css">
+<link rel="stylesheet" href="./scope.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -316,6 +317,89 @@
   </svg>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 8 页想想看 1.7。速度单位为 m/s。先区分位置和速度，平移速度只为读方向，质点不在圆心。以逆时针为正，速度方向角 −45° 或 315°，与正 x 轴的无向夹角 45°。若半径为 R，两个候选位置为 ±(R/√2,R/√2)。顺时针时速度是径向向量顺时针旋转 90° 后的方向，逆时针反之。第 4、5 拍先选点，答对后播放抵达该点的短弧，可再次点击重放。演示用等角速率，题目只限定某一瞬间，不要求匀速。最后两支箭头表示两种情形，不能理解为同一个质点同时出现在两处。追问速度方向在变，怎样用分量描述加速度？</aside>
+</section>
+<section class="scope" id="mk-1-3-05" data-step="0" data-background-color="#081e22">
+  <div class="sc-copy">
+    <p class="sc-meta">悟理　 /　 §1.3　直角坐标系　 /　 加速度</p>
+    <h1>加速度指向哪里？</h1>
+    <div class="sc-story">
+      <div>
+        <h2>光点逆时针做匀速圆周运动</h2>
+        <p>此刻光点在圆的最右端，<br>速度竖直向上，速率保持不变。</p>
+        <p>这一刻，加速度怎样？</p>
+        <div class="sc-quiz"><button>向上</button><button>向左</button><button>为零</button></div>
+        <output aria-live="polite"></output>
+      </div>
+      <div hidden>
+        <h2>对速度矢量再求一次导数</h2>
+        <p>\(\displaystyle\boldsymbol a=\frac{\mathrm d\boldsymbol v}{\mathrm dt}=\frac{\mathrm d^2\boldsymbol r}{\mathrm dt^2}\)</p>
+        <p>在固定直角坐标系中，<br>三个单位矢量都不随时间改变。</p>
+        <p>\(\boldsymbol v=v_x\boldsymbol i+v_y\boldsymbol j+v_z\boldsymbol k\)<br>\(\boldsymbol a=\dot v_x\boldsymbol i+\dot v_y\boldsymbol j+\dot v_z\boldsymbol k\)</p>
+      </div>
+      <div hidden>
+        <h2>沿每条坐标轴分别计算</h2>
+        <p>\(\boldsymbol a=a_x\boldsymbol i+a_y\boldsymbol j+a_z\boldsymbol k\)</p>
+        <div class="sc-eqs">
+          <span>\(\displaystyle a_x=\frac{\mathrm dv_x}{\mathrm dt}=\frac{\mathrm d^2x}{\mathrm dt^2}\)</span>
+          <span>\(\displaystyle a_y=\frac{\mathrm dv_y}{\mathrm dt}=\frac{\mathrm d^2y}{\mathrm dt^2}\)</span>
+          <span>\(\displaystyle a_z=\frac{\mathrm dv_z}{\mathrm dt}=\frac{\mathrm d^2z}{\mathrm dt^2}\)</span>
+        </div>
+      </div>
+      <div hidden>
+        <h2>把光点的坐标求两次导数</h2>
+        <p>取半径 \(R\)，角速度 \(\omega&gt;0\) 恒定。<br>从最右端开始计时，\(z=0\)。</p>
+        <p>\(x=R\cos\omega t,\quad y=R\sin\omega t\)</p>
+        <p>\(v_x=-\omega y,\quad v_y=\omega x\)</p>
+        <p>\(a_x=-\omega^2 x,\quad a_y=-\omega^2 y\)</p>
+        <p class="sc-gold">\(\boldsymbol a=-\omega^2\boldsymbol r\)，始终指向圆心。</p>
+      </div>
+      <div hidden>
+        <h2>大小不变，分量会变吗？</h2>
+        <p>\(R=2\,\mathrm m,\quad\omega=1\,\mathrm{rad/s}\)</p>
+        <p>\(a=\sqrt{a_x^2+a_y^2+a_z^2}\)<br>\(\phantom a=\omega^2R=2\,\mathrm{m/s^2}\)</p>
+        <p>拖动滑块，让光点转一圈。<br>在哪些位置，\(a_x\) 或 \(a_y\) 为零？</p>
+      </div>
+      <div hidden>
+        <h2>由分量确定加速度方向</h2>
+        <p>当 \(a\ne0\) 时，加速度与三个正轴<br>的夹角依次为 \(\alpha,\beta,\gamma\)。</p>
+        <p>\(\displaystyle(\cos\alpha,\cos\beta,\cos\gamma)=\frac{(a_x,a_y,a_z)}{a}\)</p>
+        <p>光点转过 \(45^\circ\) 时，两个平面分量<br>都为负，平面有向角为 \(225^\circ\)。</p>
+      </div>
+    </div>
+  </div>
+  <div class="sc-figure">
+    <svg viewBox="-360 -320 720 640" data-layout-unit role="img" aria-label="逆时针圆周运动。青色速度箭头沿切线，金色加速度箭头指向圆心。">
+      <defs>
+        <pattern id="sc-grid" x="0" y="0" width="52" height="52" patternUnits="userSpaceOnUse">
+          <path d="M0 52V0H52" fill="none" stroke="#59877f" stroke-width="1.6" opacity=".6"/>
+          <path d="M24 26h4m-2-2v4" stroke="#8dbdb0" opacity=".32"/>
+        </pattern>
+        <radialGradient id="sc-halo"><stop stop-color="#acffdf" stop-opacity=".9"/><stop offset=".24" stop-color="#52ffb4" stop-opacity=".44"/><stop offset="1" stop-color="#24e09b" stop-opacity="0"/></radialGradient>
+        <marker id="sc-vtip" markerWidth="24" markerHeight="24" refX="23" refY="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 2L24 12 0 22 5 12Z" fill="#66ffd9"/></marker>
+        <marker id="sc-atip" markerWidth="24" markerHeight="24" refX="23" refY="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 2L24 12 0 22 5 12Z" fill="#ffcb65"/></marker>
+      </defs>
+      <rect x="-312" y="-260" width="624" height="520" fill="url(#sc-grid)" stroke="#3a655c"/>
+      <path d="M-320 0H330l-13-7m13 7-13 7M0 276V-285l-7 13m7-13 7 13" stroke="#c3ded3" stroke-width="2" fill="none"/>
+      <text x="327" y="40">x</text><text x="-43" y="-270">y</text><text id="sc-origin" x="-43" y="43">O</text>
+      <circle r="208" fill="none" stroke="#92ffd6" stroke-opacity=".62" stroke-width="3"/>
+      <g id="sc-moving">
+        <g id="sc-tail"/>
+        <path id="sc-v" d="M208 0V-146" stroke="#66ffd9" stroke-width="7" marker-end="url(#sc-vtip)"/>
+        <path id="sc-a" d="M208 0H62" stroke="#ffcb65" stroke-width="7" marker-end="url(#sc-atip)"/>
+        <circle cx="208" r="46" fill="url(#sc-halo)"/><circle cx="208" r="11" fill="#fffef0"/>
+      </g>
+      <g id="sc-components" fill="none" stroke-width="4" stroke-dasharray="8 5">
+        <path id="sc-x" stroke="#ff9476"/><path id="sc-y" stroke="#c0b4ff"/>
+      </g>
+    </svg>
+    <div id="sc-key"><span>速度 \(\boldsymbol v\)</span><span>加速度 \(\boldsymbol a\)</span></div>
+    <div class="sc-controls" hidden>
+      <div id="sc-values"><span></span><span></span><span>m/s²</span></div>
+      <label><span id="sc-angle"></span><input type="range" min="0" max="360" step="1" value="45" aria-label="光点逆时针转过的角度"><button type="button" id="sc-play">播放</button></label>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 8–9 页，式（1.21）至（1.26）。上一题只知某时刻的速度，本题增加匀速条件。原点是圆心，固定坐标系内逆时针为正。点号表示对时间求导。引导学生检验中间一步 vx=−Rω sin(ωt)，vy=Rω cos(ωt)。图中速度与加速度采用各自的比例尺，箭头长度不能跨物理量比较。光尾表示此前经过的位置。第 5 拍每格 0.5 m，虚线为加速度两分量的首尾分解。最右、最左端 ay 为零，最高、最低点 ax 为零。末拍 a=(−√2,−√2,0) m/s²，三个方向角依次为 135°、135°、90°。平面有向角从正 x 轴逆时针量起，勿与方向角 α 混淆。下一页回到例 1.4，求田鼠的加速度。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

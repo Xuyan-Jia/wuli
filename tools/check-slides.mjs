@@ -608,6 +608,48 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.keyboard.press('ArrowLeft');
     await vole.waitFor();
     console.log(mode,viewport.width,'§1.3 P04 clockwise, counterclockwise, replay and reverse passed');
+    await page.keyboard.press('ArrowRight');
+    await tangent.waitFor();
+    for(let i=0;i<6;i++)await page.keyboard.press('ArrowRight');
+    const sc=page.locator('#mk-1-3-05.present');
+    await sc.waitFor();
+    const scRange=sc.locator('input');
+    for(const n of [0,1,2,3,4,5,4,3,2,1,0]){
+      const prev=Number(await sc.getAttribute('data-step'));
+      if(n!==prev)await page.keyboard.press(n>prev?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-3-05[data-step="'+n+'"]');
+      assert.equal(await sc.locator('.katex-error').count(),0);
+      assert.equal(await scRange.isVisible(),n===4);
+      assert.equal(await sc.locator('#sc-play').textContent(),'播放');
+      if(n===0){
+        for(const i of [0,2,1]){
+          await sc.locator('.sc-quiz button').nth(i).click();
+          assert.equal(await sc.locator('#sc-a').evaluate(el=>getComputedStyle(el).display!=='none'),i===1);
+          assert.equal(await sc.locator('#sc-key>span').last().isVisible(),i===1);
+        }
+      }
+      if(n===4){
+        for(const deg of [0,45,90,180,225,270,360]){
+          await scRange.fill(String(deg));
+          const theta=deg*Math.PI/180;
+          const values=await sc.locator('#sc-values span').allTextContents();
+          for(const [i,k] of [Math.cos(theta),Math.sin(theta)].entries()){
+            const v=Number(values[i].split(' = ')[1].replace('−','-'));
+            assert.ok(Math.abs(v+2*k)<.005);
+          }
+          assert.equal(await sc.locator('#sc-moving').getAttribute('transform'),'rotate('+(-deg)+')');
+        }
+        await sc.locator('#sc-play').click();
+        await page.waitForFunction(()=>{const angle=document.querySelector('#sc-angle').textContent;return angle!=='转过 0°'&&angle!=='转过 360°'});
+        await sc.locator('#sc-play').click();
+        assert.equal(await sc.locator('#sc-play').textContent(),'播放');
+        await sc.locator('#sc-play').click();
+      }
+      if(n===5)assert.equal(await scRange.inputValue(),'45');
+    }
+    await page.keyboard.press('ArrowLeft');
+    await tangent.waitFor();
+    console.log(mode,viewport.width,'§1.3 P05 acceleration projections, playback and reverse passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}
