@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./axes.css">
+<link rel="stylesheet" href="./flight.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -64,6 +65,75 @@
   <button class="view" aria-pressed="false">俯视</button>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 7 页思考题 1.6、图 1.9、式（1.15）。固定右手直角坐标系，每格 1 m。先读出 P、Q 的位矢，再找相同的坐标。位移平行于 Oxy 面，图中箭头位于 z=2 m 处。切换俯视，读出向左七格、向上十二格。斜视图不保角，不要直接量屏幕上的夹角。i、j、k 为三个正轴的单位矢量。非零位移才有方向余弦，α 为钝角、β 为锐角、γ 为直角。交换起终点，哪些量变号？下一页让时间间隔趋于零。</aside>
+</section>
+<section id="mk-1-3-02" class="flight" data-step="0" data-background-color="#f7f1df">
+  <div class="fl-copy">
+    <p class="fl-series">悟理　 /　 §1.3　直角坐标系　 /　 速度</p>
+    <h1>最高点，球停了吗？</h1>
+    <div class="fl-story">
+      <div>
+        <h2>每隔 \(0.1\,\mathrm s\) 拍一次</h2>
+        <p>球从左向右飞。观察最高点<br>前后的球影，哪个方向的<br>运动发生了反转？</p>
+        <p>最高点处，什么量为零？</p>
+        <div class="fl-vote"><button>速度</button><button>竖直分量</button></div>
+        <output aria-live="polite"></output>
+      </div>
+      <div hidden>
+        <h2>把测量的时间间隔缩短</h2>
+        <p>从最高点起，观察接下来<br>\(\Delta t\) 内的平均速度。</p>
+        <p>\(\displaystyle\bar v_x=\frac{\Delta x}{\Delta t}=8\,\mathrm{m/s}\)</p>
+        <p>\(\displaystyle\bar v_y=\frac{\Delta y}{\Delta t}=-5\,\Delta t\)　（SI）</p>
+        <p>当 \(\Delta t\to0\)，箭头趋于水平。</p>
+      </div>
+      <div hidden>
+        <h2>为什么可以逐个坐标求导？</h2>
+        <p>\(\boldsymbol r=x\boldsymbol i+y\boldsymbol j+z\boldsymbol k\)</p>
+        <p>在固定直角坐标系中，三个<br>单位矢量都不随时间改变。</p>
+        <p>\(\displaystyle\boldsymbol v=\frac{\mathrm d\boldsymbol r}{\mathrm dt}=\dot x\boldsymbol i+\dot y\boldsymbol j+\dot z\boldsymbol k\)</p>
+        <p>\(\displaystyle v_x=\frac{\mathrm dx}{\mathrm dt},\quad v_y=\frac{\mathrm dy}{\mathrm dt},\quad v_z=\frac{\mathrm dz}{\mathrm dt}\)</p>
+      </div>
+      <div hidden>
+        <h2>哪个分量改变了符号？</h2>
+        <p>取水平向右、竖直向上为正，<br>时间用秒，坐标用米。</p>
+        <p>\(x=8t,\quad y=10t-5t^2\)</p>
+        <p>\(v_x=8,\quad v_y=10-10t\)　（SI）</p>
+        <p>最高点处，\(v_y=0\)，<br>球仍以 \(8\,\mathrm{m/s}\) 向右运动。</p>
+      </div>
+      <div hidden>
+        <h2>由分量求速率和方向</h2>
+        <p>\(v=|\boldsymbol v|=\sqrt{v_x^2+v_y^2+v_z^2}\)</p>
+        <p>速度非零时，与三个正轴的<br>夹角依次为 \(\alpha,\beta,\gamma\)。</p>
+        <p>\(\displaystyle(\cos\alpha,\cos\beta,\cos\gamma)=\frac{(v_x,v_y,v_z)}{v}\)</p>
+        <p>比较 \(0.5\,\mathrm s\) 和 \(1.5\,\mathrm s\) 时的<br>速率与速度方向。</p>
+      </div>
+    </div>
+  </div>
+  <div class="fl-photo">
+    <svg viewBox="0 0 800 800" data-layout-unit role="img" aria-label="斜抛运动频闪模拟，球心按相同时间间隔排列。向右为 x 正向，向上为 y 正向。">
+      <defs>
+        <radialGradient id="fl-sun" cx=".32" cy=".25" r=".78"><stop stop-color="#ffffcf"/><stop offset=".48" stop-color="#ffe957"/><stop offset=".83" stop-color="#efa21d"/><stop offset="1" stop-color="#b15117"/></radialGradient>
+        <g id="fl-orb"><circle r="14" fill="url(#fl-sun)"/><path d="M-12 -7Q-2 0 -12 7M12 -7Q2 0 12 7" stroke="#ffffe4" stroke-width="1.6" fill="none"/></g>
+        <pattern id="fl-grid" width="36" height="36" patternUnits="userSpaceOnUse" x="76" y="450"><path d="M0 36V0H36" fill="none" stroke="#91dee2" opacity=".22" stroke-width="2"/></pattern>
+      </defs>
+      <rect x="40" y="126" width="720" height="432" fill="url(#fl-grid)"/>
+      <path d="M76 482V123M44 450H750" fill="none" stroke="#bce0d5" stroke-width="2"/>
+      <path d="M76 117l-6 16h12ZM760 450l-16 -6v12Z" fill="#bce0d5"/>
+      <text x="38" y="138">y</text><text x="746" y="423">x</text><text x="34" y="494">O</text>
+      <g id="fl-trail"></g>
+      <g id="fl-arrows"></g>
+      <use id="fl-ball" href="#fl-orb"/>
+    </svg>
+    <div class="fl-top">斜抛运动　 /　 频闪模拟</div><span id="fl-key"></span>
+    <div class="fl-meter">
+      <div class="fl-intro">忽略空气阻力，取 \(g=10\,\mathrm{m/s^2}\)</div>
+      <div class="fl-data" hidden>
+        <div id="fl-read"></div>
+        <label><span id="fl-clock"></span><input type="range"></label>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 7–8 页，图 1.10、式（1.16）至（1.20）。原创新例，平面内 z=0。球影每隔 0.1 s 记录一次，球的尺寸为示意，每格 1 m。先比较等时水平间距。第 2 拍把滑块向左拉，白箭头是平均速度，虚线连结测量端点。由 y(1+h)−y(1)=−5h² 推出竖直平均速度，亦可从左侧取极限。第 3 拍点号表示对时间求导。第 4 拍拖动时间，白箭头表示瞬时速度，橙、青为分量，重合时只画合速度。末拍比较 0.5 s 和 1.5 s，速度为 (8,±5,0) m/s，速率均为 √89 m/s，方向不同。端点取飞行段的单侧极限。追问若水平分量也为负，如何判断象限？接教材例 1.3。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

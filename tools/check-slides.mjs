@@ -508,6 +508,42 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.waitForFunction(()=>document.querySelector('#drawing').textContent.includes('z'));
     assert.equal(await axes.locator('output').textContent(),'');
     console.log(mode,viewport.width,'§1.3 P01 quiz, projection, components and direction passed');
+    for(let i=0;i<6;i++)await page.keyboard.press('ArrowRight');
+    const flight=page.locator('#mk-1-3-02.present');
+    await flight.waitFor();
+    assert.equal(await flight.locator('#fl-trail use').count(),21);
+    for(const [index,hint] of [[0,'间距'],[1,'向右']]){
+      await flight.locator('button').nth(index).click();
+      assert.ok((await flight.locator('output').textContent()).includes(hint));
+    }
+    for(const step of [1,2,3,4,3,2,1,0]){
+      const before=Number(await flight.getAttribute('data-step'));
+      await page.keyboard.press(before<step?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-3-02[data-step="'+step+'"]');
+      assert.equal(await flight.locator('.katex-error').count(),0);
+      assert.equal(await flight.locator('input').isVisible(),[1,3,4].includes(step));
+      if(!step)continue;
+      assert.ok((await flight.locator('#fl-key').textContent()).includes(step===1?'平均':'瞬时'));
+      const cases=step===1?[[1,'−5.0'],[0.1,'−0.5']]:step===2?[[1,'0.0']]:
+        [[0,'10.0'],[0.5,'5.0'],[1,'0.0'],[1.5,'−5.0'],[2,'−10.0']];
+      for(const [t,vy] of cases){
+        if(step!==2)await flight.locator('input').fill(String(t));
+        const values=await flight.locator('#fl-read span').allTextContents();
+        assert.ok(values[1].endsWith('= '+vy));
+        if(step===4 && (t===0.5||t===1.5))assert.ok(values[2].includes('9.43'));
+        const head=await flight.locator('#fl-arrows path').last().evaluate(el=>{
+          const p=el.getPointAtLength(0).matrixTransform(el.transform.baseVal.consolidate().matrix);
+          return [Math.round(p.x),Math.round(p.y)];
+        });
+        const time=step===1?1:t;
+        assert.deepEqual(head,[76+288*time+96,450-180*time*(2-time)-12*Number(vy.replace('−','-'))]);
+        assert.ok(head[1]<606);
+      }
+      await flight.locator('input').blur();
+    }
+    await page.keyboard.press('ArrowLeft');
+    await axes.waitFor();
+    console.log(mode,viewport.width,'§1.3 P02 strobe, secant, velocity and reverse passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}
@@ -586,6 +622,7 @@ try {
       await routes.getByRole('link',{name:/返回章节/}).click();
       await routes.getByRole("link",{name:/§1[.]3.*打开课件/}).click();
       await routes.locator("#mk-1-3-01.present").waitFor();
+      await routes.waitForFunction(()=>document.querySelectorAll("#mk-1-3-02 #fl-trail use").length===21);
       await routes.getByRole("link",{name:/返回章节/}).click();
       for(const n of [4,5,6]){
         await routes.locator('.chapter-sections a').nth(n-1).click();

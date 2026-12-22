@@ -1,0 +1,29 @@
+.reveal .slides>section.flight{width:1600px;height:900px;overflow:hidden;background:#f7f1df;color:#142e30;text-align:left}
+.fl-copy{position:absolute;left:68px;top:75px;width:706px}
+.flight .fl-series{font:26px KaTeX_Main,var(--r-main-font);letter-spacing:2px;color:#426260}
+.reveal .flight h1{font:400 77px/1.2 'Zhuque Fangsong',serif;margin:55px 0 53px;white-space:nowrap}
+.reveal .flight h2{font:600 45px/1.4 var(--r-main-font);color:#a63719}
+.fl-story{font:40px/1.52 var(--r-main-font)}
+.fl-story p{margin:25px 0}
+.flight .katex{font-size:1.07em}
+.fl-vote{display:flex;gap:20px}
+.fl-vote button{font:40px var(--r-main-font);cursor:pointer;padding:7px 28px;border:2px solid #315653;background:transparent;color:#173c3b}
+.fl-vote button:hover,.fl-vote button[aria-pressed=true]{background:#17413e;color:#fff7e4}
+.fl-story output{display:block;color:#a63719;margin-top:19px}
+.fl-photo{position:absolute;right:44px;top:50px;width:800px;height:800px;background:radial-gradient(ellipse at 45% 46%,#16515a,#072b36 55%,#061e28);color:#fff9e4;overflow:hidden;border-radius:4px}
+.fl-photo svg{width:100%;height:100%}
+.fl-photo text{font:italic 40px KaTeX_Main,serif;fill:#d6f0e9}
+.fl-top{position:absolute;left:48px;top:41px;font:32px var(--r-main-font);letter-spacing:4px;color:#bfe7dd}
+.fl-meter{position:absolute;top:606px;left:46px;width:708px;border-top:2px solid #66928d;padding-top:24px;font:40px KaTeX_Main,var(--r-main-font)}
+.fl-intro{padding-top:20px}
+.fl-meter label{display:flex;align-items:center;margin-top:18px}
+.fl-meter input{flex:1;accent-color:#ffd256;height:42px;cursor:pointer}
+#fl-clock{min-width:219px;color:#ffe780}
+#fl-read{display:flex;justify-content:space-between;white-space:nowrap}
+#fl-read span:first-child{color:#ffa982}
+#fl-read span:nth-child(2){color:#6ef3dc}
+.flight[data-step="2"] .fl-meter label{display:none}
+#fl-key{position:absolute;right:42px;top:36px;font:40px var(--r-main-font);color:#fffef1}
+#fl-read sub{font:italic 30px KaTeX_Main,serif;vertical-align:-.2em}
+.flight[data-step="4"] .fl-story p{margin:18px 0}
+.reveal .flight h1{margin:45px 0 45px}

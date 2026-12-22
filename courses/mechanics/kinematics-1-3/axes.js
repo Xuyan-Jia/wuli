@@ -1,3 +1,4 @@
+import {initFlight} from "./flight.js";
 import {createSlides} from '../../../shared/components/slides.js';
 
 const slide=document.querySelector('.axes');
@@ -83,6 +84,7 @@ choices.forEach((button,i)=>button.onclick=()=>{
   button.blur();
 });
 createSlides().then(deck=>{
+  initFlight(deck);
   function update(){
     const n=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=n;
