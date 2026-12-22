@@ -1,0 +1,20 @@
+.reveal .slides>section.swim{width:1600px;height:900px;overflow:hidden;text-align:left;color:#073956;background:#f8f3e5;font:40px/1.6 KaTeX_Main,var(--r-main-font)}
+.reveal .swim h1{position:absolute;left:76px;top:48px;font:700 80px/1.2 'Songti SC','Noto Serif CJK SC',serif}
+.swim svg{position:absolute;left:0;top:170px;width:100%;height:360px}
+.sw-clock{position:absolute;right:82px;top:62px}
+.sw-clock output{color:#b13720;font-size:52px}
+.sw-data{position:absolute;top:538px;left:86px;right:86px;display:flex;gap:92px;align-items:center;border-bottom:2px solid #9fb9ba;padding-bottom:10px}
+.sw-data label{display:flex;align-items:center;gap:24px;margin-left:auto}
+.sw-data input{width:355px;accent-color:#b13720;cursor:pointer;height:40px}
+.sw-data output{display:inline-block;min-width:100px}
+.swim:not([data-step="3"]) label,.swim[data-step="3"] .sw-data span:nth-child(2),.swim[data-step="0"] #sw-vector{visibility:hidden}
+.sw-story{position:absolute;left:84px;top:652px}
+.reveal .swim h2{font:600 49px/1.4 KaTeX_Main,var(--r-main-font);margin-bottom:22px;color:#005571}
+.swim .katex{font-size:1.07em}
+.sw-answer{position:absolute;left:929px;top:628px;line-height:2.55;font-size:43px}
+.sw-live{line-height:2;margin-top:9px}
+.sw-live output{margin-left:32px;color:#ac311c}
+@media(prefers-reduced-motion:no-preference){
+  .swim.present #sw-light path{animation:sw-ripples 8s linear infinite}
+  @keyframes sw-ripples{to{stroke-dashoffset:-85}}
+}

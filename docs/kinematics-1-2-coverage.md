@@ -69,3 +69,12 @@ P02 完成位移的定义、路径依赖性与坐标原点不变性。后续页�
 - 交互参考 [GeoGebra 圆周运动演示](https://www.geogebra.org/m/chJsggZx)、[圆周运动位置与速度矢量视频](https://www.youtube.com/watch?v=S9_Oe51XkVY) 和 [The Physics Classroom 圆周运动活动](https://www.physicsclassroom.com/Physics-Interactives/Circular-and-Satellite-Motion/Uniform-Circular-Motion)。用角度控制与目标值挑战检验预测。
 - 视觉参考 [NASA 北天星轨](https://science.nasa.gov/image-article/apod-1998-september-12-star-trails-in-northern-skies/) 与 [古根海姆馆藏康定斯基作品](https://prints.guggenheimstore.org/feature/vasily-kandinsky)。用不同亮度与弧长组织同心线条，原创 SVG 绘制，离线运行。
 - 延用教师 P01、P02 手工排版中的 KaTeX Main 数字、点名和单位。新页正文内的数学符号用 KaTeX。
+
+## P04 平均速度与平均速率
+
+吴百诗《大学物理》上册第 5 页式（1.9）。固定池岸参考系，以 A 为原点、向右为正。先让学生投票，再按右键分步比较白箭头与黄线。泳者此刻向左游，从出发到此刻的平均速度却向右，这是引出瞬时速度的关键。
+
+去程 50 m，回程 x m。为看清折返，两条路线在图中错开，实际沿同一直线运动。挑战环节设速率恒为 2 m/s，忽略转身时间。总用时 (50+x)/2 秒，平均速度的水平分量为 2(50−x)/(50+x) m/s。先预测再拖动，回程 0、30、50 m 分别对应 2、0.5、0 m/s。平均速率始终为 2 m/s。加问：回到起点后再休息 10 秒，以这一刻为终点，平均速率降到 100/60 m/s，平均速度仍为零。
+
+- 教学参考 [游泳折返视频题](https://www.youtube.com/watch?v=9yd4hAnH6B8)、[ComPADRE 平均速率与平均速度交互](https://www.compadre.org/portal/items/detail.cfm?ID=7253)、[OpenStax 3.2](https://openstax.org/books/university-physics-volume-1/pages/3-2-instantaneous-velocity-and-speed)。改编为先预测再拖动的回程挑战，数据自拟。
+- 视觉参考 [霍克尼泳池版画](https://geistmc.com/our-artists/david-hockney/series/pool-prints/) 的水面线条与 [Poster House 慕尼黑奥运会海报展](https://posterhouse.org/wp-content/uploads/2024/04/PH_Exh_Munich-Olympics_Archive.pdf#page=21) 的运动图形和色彩分区。泳者、浮标和水面均为原创 SVG，水纹支持减少动态效果，放映时无需联网。

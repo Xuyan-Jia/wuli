@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./track.css">
 <link rel="stylesheet" href="./displacement.css">
 <link rel="stylesheet" href="./orbit.css">
+<link rel="stylesheet" href="./swim.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -186,6 +187,61 @@
   <label class="orbit-angle">转角 <input type="range" min="0" max="180" value="180" aria-label="转角，单位为度"><output>180°</output></label>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材上册第 5 页式（1.8）。固定参考系和圆心 O。先投票，再看四分之一圈的两个位矢。走半圈时白箭头覆盖直径，方向从 P 到 Q。最后请学生把位移大小调到 5 m，答案是 60°，此时 OPQ 为等边三角形。读数四舍五入到 0.01 m。追问若沿半径从 5 m 处向内走到 3 m 处，Δr 为 −2 m，位移大小为 2 m。一般有 |Δr|（标量变化的绝对值）不大于位移大小。接下来把位移除以所用时间，得到平均速度。</aside>
+</section>
+<section id="mk-1-2-04" class="swim" data-step="0" data-background-color="#f8f3e5">
+  <h1>平均速度与平均速率</h1>
+  <div class="sw-clock">总用时　<output id="sw-time">40 s</output></div>
+  <svg viewBox="0 0 1600 360" role="img" aria-label="俯视泳道，黄色线表示去程和回程，白箭头表示从起点到当前位置的位移">
+    <defs>
+      <linearGradient id="sw-sea" x2=".3" y2="1">
+        <stop stop-color="#056997"/><stop offset=".55" stop-color="#128eb2"/><stop offset="1" stop-color="#005782"/>
+      </linearGradient>
+      <pattern id="sw-tiles" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#b4fffa" opacity=".24" stroke-width="2"/></pattern>
+      <pattern id="sw-float" width="36" height="24" patternUnits="userSpaceOnUse">
+        <rect rx="4" width="32" height="20" fill="#fff8db"/><path d="M5 15H27" stroke="#adcfce" stroke-width="5"/>
+      </pattern>
+      <g id="sw-rope"><path d="M100 12H1500" stroke="#043857" stroke-width="8"/>
+        <path d="M100 12H288M1312 12H1500" stroke="#ff5b38" stroke-width="20" stroke-dasharray="30 5"/>
+        <rect x="288" width="1024" height="24" fill="url(#sw-float)"/>
+      </g>
+    </defs>
+    <rect width="1600" height="360" fill="url(#sw-sea)"/>
+    <rect width="1600" height="360" fill="url(#sw-tiles)"/>
+    <path d="M206 167H1394M206 117V217M1394 117V217" stroke="#004e79" stroke-width="23" opacity=".66"/>
+    <g id="sw-light" data-layout-unit fill="none" stroke="#baffff"></g>
+    <path d="M0 0H100V360H0ZM1500 0H1600V360H1500Z" fill="#063b58"/>
+    <use href="#sw-rope" y="25"/><use href="#sw-rope" y="309"/>
+    <g fill="#fffce9" font-size="46" text-anchor="middle"><text x="50" y="123">A</text><text x="1550" y="123">B</text></g>
+    <path id="sw-path" fill="none" stroke="#ffea63" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M770 91L812 108L770 125Z" fill="#ffea63"/>
+    <g id="sw-vector" fill="white"><path id="sw-line" stroke="white" stroke-width="8"/><path id="sw-head" d="M0 0L-36 -17V17Z"/></g>
+    <clipPath id="sw-lane"><rect x="100" width="1400" height="360"/></clipPath><g clip-path="url(#sw-lane)"><g id="sw-person" data-layout-unit>
+      <g fill="none" stroke="white" stroke-linecap="round" opacity=".7">
+        <path d="M10 -20Q46 -40 108 -26M17 25Q65 39 132 28M76 -12L155 -5" stroke-width="4"/>
+        <path d="M30 -31L67 -40M93 16L146 18M80 -37L161 -22" stroke-width="3" stroke-dasharray="7 11"/>
+      </g>
+      <path d="M46 -8L108 -15M46 8L99 15M14 -13L-15 -25L-61 -14M18 13L46 27L65 21" fill="none" stroke="#ffb680" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6 -16Q18 -24 55 -9V9Q18 24 6 16Z" fill="#082e50"/>
+      <circle r="15" fill="#ff593a" stroke="#fff9dc" stroke-width="4"/>
+    </g>
+    </g>
+  </svg>
+  <div class="sw-data"><span>去程　50 m</span><span>回程　<output id="sw-back">30 m</output></span>
+    <label>回程 <input type="range" aria-label="回程距离（米）" min="0" max="50" value="30" step="5"><output id="sw-choice">30 m</output></label>
+  </div>
+  <div class="sw-story" aria-live="polite">
+    <div><h2>游了 \(80\,\mathrm m\)，平均速度的大小是 \(2\,\mathrm{m/s}\) 吗？</h2>从 \(A\) 游到 \(B\)，再往回游。先想一想，终点离起点有多远？</div>
+    <div hidden><h2>平均速度用位移来算。</h2>白箭头向右，长度对应 \(50-30=20\,\mathrm m\)。</div>
+    <div hidden><h2>平均速率用路程来算。</h2>沿黄线，去程和回程相加，共 \(80\,\mathrm m\)。</div>
+    <div hidden><h2>游回起点，哪个量为零？</h2>保持速率 \(2\,\mathrm{m/s}\)，拖动回程滑块。<br>比较从出发到此刻的两个平均量。</div>
+  </div>
+  <div class="sw-answer">
+    <div hidden>\(\displaystyle\overline{\boldsymbol v}=\frac{\Delta\boldsymbol r}{\Delta t}\)<br>\(\displaystyle\frac{20\,\mathrm m}{40\,\mathrm s}=0.5\,\mathrm{m/s}\)　向右</div>
+    <div hidden>\(\displaystyle\bar v=\frac{\Delta s}{\Delta t}\)<br>\(\displaystyle\frac{80\,\mathrm m}{40\,\mathrm s}=2\,\mathrm{m/s}\)</div>
+    <div hidden class="sw-live">平均速度 <output id="sw-v"></output><br>平均速率 <output>2 m/s</output></div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材上册第 5 页式（1.9）。以池岸为参考系，向右为正，泳者视为质点。第一次投票后，按右键出现位移。平均速度是位移除以正的时间间隔，位移非零时两者同向。平均速率是标量，等于总路程除以总时间，包含停留时间。平均速度的大小不超过平均速率，直线不折返时取等号。最后假设匀速率游进、瞬间折返，忽略转身时间。两条黄线为看清往返而错开，按同一条直线计算，以泳帽标记位置。比较回程 0、30、50 米，读数最多保留两位小数。追问全程平均速度为零能否说明每一刻静止，引出瞬时速度。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

@@ -257,7 +257,7 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
     await page.evaluate(()=>document.fonts.ready);
     const ids=await page.locator('.reveal .slides>section').evaluateAll(nodes=>nodes.map(node=>node.id));
-    assert.deepEqual(ids,['mk-1-2-01','mk-1-2-02','mk-1-2-03']);
+    assert.deepEqual(ids,['mk-1-2-01','mk-1-2-02','mk-1-2-03','mk-1-2-04']);
     for(const step of [0,1,2,3,2,1,0,1,2]){
       const previous=Number(await slide.getAttribute('data-step'));
       if(step!==previous)await page.keyboard.press(step>previous?'ArrowRight':'ArrowLeft');
@@ -317,6 +317,26 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
       }
     }
     console.log(mode,viewport.width,'P03 angle and chord passed');
+    for(let i=0;i<4;i++)await page.keyboard.press('ArrowRight');
+    const swim=page.locator('#mk-1-2-04.present');
+    await swim.waitFor();
+    for(const step of [0,1,2,3,2,1,0]){
+      const prev=Number(await swim.getAttribute('data-step'));
+      if(prev!==step)await page.keyboard.press(prev<step?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-2-04[data-step="'+step+'"]');
+      assert.equal(await swim.locator('.katex-error').count(),0);
+      assert.equal(await swim.locator('#sw-vector').isVisible(),step>0);
+      if(step===3){
+        for(const [back,time,v] of [[0,25,2],[30,40,0.5],[50,50,0]]){
+          await swim.locator('input').fill(String(back));
+          assert.equal(await swim.locator('#sw-time').textContent(),time+' s');
+          assert.equal(await swim.locator('#sw-v').textContent(),v+' m/s'+(v?'　向右':''));
+          assert.equal(await swim.locator('#sw-vector').isVisible(),back<50);
+        }
+        await swim.locator('input').blur();
+      }
+    }
+    console.log(mode,viewport.width,'P04 return distance, time and velocity passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}
