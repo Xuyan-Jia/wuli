@@ -1,0 +1,16 @@
+.reveal .slides>section.xian{width:1600px;height:900px;overflow:hidden;background:#f5efdc;color:#193c37;text-align:left}
+.xa-map{position:absolute;inset:0;width:100%;height:100%}
+.xa-map text{font:43px KaTeX_Main,var(--r-main-font);fill:#163e37;paint-order:stroke;stroke:#f5efdc;stroke-width:7}
+.xa-map .xa-km{fill:#b83422}
+.xa-copy{position:absolute;top:76px;left:70px;width:712px}
+.reveal .xian .series{font:500 26px/1.3 KaTeX_Main,var(--r-main-font);color:#4a645c;letter-spacing:2px}
+.reveal .xian h1{margin:73px 0 0;font:400 83px/1.17 'Zhuque Fangsong','Songti SC',serif;white-space:nowrap}
+.xa-story{position:absolute;top:288px;font:400 40px/1.62 var(--r-main-font)}
+.reveal .xian h2{font:600 45px/1.4 var(--r-main-font);color:#ae3822;margin:0 0 21px}
+.xian .katex{font-size:1.09em}
+.xa-foot{position:absolute;top:659px;width:666px;border-top:2px solid #7e998a;padding-top:18px;font:400 40px/1.5 var(--r-main-font)}
+.xa-foot label{display:flex;gap:28px;align-items:center}
+.xa-foot input{accent-color:#a83924;width:370px;height:40px;cursor:pointer}
+.xa-foot output{font:44px KaTeX_Main,var(--r-main-font);color:#a83924}
+.xian:not([data-step="2"]) :is(.xa-foot label,.xa-foot output),.xian[data-step="2"] .xa-note{display:none}
+.xian[data-step="0"] .xa-km,.xian:is([data-step="2"],[data-step="3"]) .xa-given{display:none}

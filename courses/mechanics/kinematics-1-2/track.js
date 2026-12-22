@@ -1,3 +1,4 @@
+import {initXian} from './xian.js';
 import {initVinyl} from './vinyl.js';
 import {initConcave} from './concave.js';
 import {initAcceleration} from './accel.js';
@@ -18,6 +19,7 @@ async function start(){
   initAcceleration(deck);
   initConcave(deck);
   initVinyl(deck);
+  initXian(deck);
   const slide=document.querySelector('#mk-1-2-01');
   const get=id=>slide.querySelector('#'+id);
   const lap=get('lap'), length=lap.getTotalLength();

@@ -141,3 +141,15 @@ P02 完成位移的定义、路径依赖性与坐标原点不变性。后续页�
 
 - 教学参考 [GeoGebra 平均速度与速率](https://www.geogebra.org/m/bkertx8x)、[圆周运动例题视频](https://www.youtube.com/watch?v=b6YbqxgK8B0)、[路程与位移演示](https://www.youtube.com/watch?v=B3qWCi9gdFE)。将端点对照和运动回放改编为四组选项的课堂预测活动。
 - 视觉参考 [唱片沟槽显微摄影](https://ugsmag.com/vinyl-record-grooves-under-an-electron-microscope/)、[MoMA 馆藏 Musica Viva 海报](https://www.moma.org/collection/works/7233) 和 [Blue Note 唱片封面设计史视频](https://www.youtube.com/watch?v=kY_twIwMCOA)。用同心刻纹、双色台面和左右分栏组织信息，唱片与动画均为原创 SVG，离线可用。
+
+## P10 离车站远了多少？
+
+吴百诗《大学物理》上册第 6 页思考题 1.4。沿用西安站、碑林和大雁塔三个地名，另设直角三角形，图中距离仅供计算，不能用来导航。
+
+1. 先投票。游客到车站的距离从 3 km 变为 5 km，能否说位移大小是 2 km？请学生指认两条虚线和红箭头各表示什么。
+2. 再计算。两次测距相减得到 2 km，而由直角关系得到 BD = √(5² − 3²) km = 4 km。
+3. 找零挑战。保持 B、D 不动，每次任选一个固定原点比较两端。滑至中点正上方，两段虚线等长。继续向右，距离变化为负，位移仍向右且大小不变。追问所有等距原点的轨迹。
+4. 将原点选在 B 侧延长线上，距离增加量等于位移大小。反向追问若原点在 D 侧延长线上会怎样，引出 |OD − OB| ≤ BD，并用两次三角不等式证明。
+
+- 教学设计参考 [Physlet 位移矢量动画](https://www.compadre.org/Physlets/mechanics/ex3_1.cfm)、[PhET 矢量相加](https://clixplatform.tiss.ac.in/phet/en/simulation/vector-addition.html)、[位置与位移视频](https://www.youtube.com/watch?v=QSTJYXIJ47A) 和 [Waterloo 讲义](https://ece.uwaterloo.ca/~ne112/Lecture_materials/Course_text.1.pdf#page=78)。把移动、观察、预测改成只改变测距原点的实验。
+- 取景参考 [碑林全景](https://www.360cities.net/zh/image/xi-an-beilin-museum-6-shaanxi-province)、[大雁塔照片](https://commons.wikimedia.org/wiki/File%3AXian%2C_Big_Goose_Pagoda_%286169636399%29.jpg)。结合[长安图碑](https://www.csgpc.org/detail/8013.html)的线刻和[中国国家博物馆绘画展](https://www.chnmuseum.cn/portals/0/web/zt/202109bhqf/)的山水层次，将建筑压在图下方，保留测距线的活动空间。插画和交互均为本地原创，放映无需联网。
