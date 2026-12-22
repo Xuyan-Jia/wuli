@@ -1,7 +1,9 @@
 import {createSlides} from '../../../shared/components/slides.js';
+import {initDisplacement} from './displacement.js';
 
 async function start(){
   const deck=await createSlides();
+  initDisplacement(deck);
   const slide=document.querySelector('#mk-1-2-01');
   const get=id=>slide.querySelector('#'+id);
   const lap=get('lap'), length=lap.getTotalLength();
@@ -17,8 +19,8 @@ async function start(){
     get('distance').textContent=Math.round(m)+' m';
   }
   function show(){
-    if(deck.getCurrentSlide()!==slide)return;
     cancelAnimationFrame(frame);
+    if(deck.getCurrentSlide()!==slide)return;
     const step=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=step;
     panels.forEach((el,i)=>el.hidden=i!==step);

@@ -11,15 +11,52 @@
 
 跑道是理想几何模型。两段直道各长 200 − 40π m，两段半圆弧各长 40π m。绘图比例 3.65 逻辑像素每米，外道宽度为装饰性示意，动画时间不代表比赛计时。
 
-## 取材与设计
+## P02 路线不同，位移相同
 
-- [OpenStax College Physics §2.1](https://openstax.org/books/college-physics/pages/2-1-displacement) 用起终位置和经过的路径区分两种量。
-- [Distance vs Displacement](https://dmccreary.github.io/intro-to-physics-course/sims/distance-displacement/) 参考同时观察路径和位移的交互方式。课堂版增加暂停预测与反向回看。
-- [教学视频](https://www.youtube.com/watch?v=B3qWCi9gdFE) 和 [中文视频](https://www.youtube.com/watch?v=n9xtCegraLY) 供备课延伸。
-- [田径场俯拍](https://unsplash.com/s/photos/athletics-track) 与 [SFMOMA 馆藏 Otl Aicher 奥运海报](https://www.sfmoma.org/artwork/2014.626/) 提供视角与运动图形参考。
+**教学目标**
 
-画面、轨迹和动画均为本项目原创 SVG 与 JS，无第三方媒体嵌入或放映时联网依赖。
+1. 将位移理解为位置矢量的增量，而不是质点走过的轨迹长度。
+2. 能用起点、终点和矢量箭头区分位置矢量、位移矢量与路程。
+3. 理解位移只由初、末位置决定；改变运动路径或坐标原点，不改变位移。
+4. 理解路程是标量，且始终满足 \(\Delta s\geq |\Delta\boldsymbol r|\)。
+
+**课堂节奏**
+
+- 第 0 拍：先让学生切换直线、沿街道、绕行三条路线。三个路线共享 P、Q 两个端点，路程由几何路径计算。
+- 第 1 拍：显示 \(\boldsymbol r_P\)、\(\boldsymbol r_Q\) 和从 P 指向 Q 的 \(\Delta\boldsymbol r\)。
+- 第 2 拍：此时可以平移原点。揭示 \(\Delta\boldsymbol r=\boldsymbol r_Q-\boldsymbol r_P=\overrightarrow{PQ}\)。
+- 第 3 拍：对比路径长度和位移大小。只有沿直线且不改变方向时，路程才等于位移大小。
+- 交互：点击“平移原点”。位置矢量随原点改变，位移矢量保持不变。引导学生说出“两个位置矢量同时减去同一个平移量，其差不变”。
+
+**物理核对**
+
+- 吴百诗《大学物理（上册）》2019 彩色版，第一章 §1.2.1，印刷页 4–5（上传 PDF 第 17–18 页）；重点核对式（1.7）、图 1.4、图 1.5，以及“位移与路程不同”“位移不依赖坐标原点”的论述。
+- 参考课件《第一章 质点运动学.pdf》第 21–23 页：位移定义、位移的大小与方向、位移和路程的区别。
+- 示意图采用统一比例：每个网格间隔 100 m；P=(−320,160) m，Q=(280,410) m（相对 O）。故 \(|\Delta\boldsymbol r|=\sqrt{600^2+250^2}=650\,\mathrm m\)。三条路线分别为 650 m、850 m、1050 m。路线长度由 SVG 几何计算，不代表真实道路测量。
+
+## 教学素材检索
+
+**教材、课程与交互资源**
+
+- [OpenStax University Physics Vol. 1 §4.1 Displacement and Velocity Vectors](https://openstax.org/books/university-physics-volume-1/pages/4-1-displacement-and-velocity-vectors)：位置矢量、位移矢量及其分量表达。
+- [OpenStax College Physics §2.1 Relative Motion, Distance, and Displacement](https://openstax.org/books/physics/pages/2-1-relative-motion-distance-and-displacement)：用真实出行路线说明路程与直线位移的区别。
+- [MIT OpenCourseWare 8.01SC · 1.3 Displacement Vector in 1D](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/1-3-displacement-vector-in-1d/)：本科课程视频与文字定义。
+- [PASCO · Investigation 3A: Displacement](https://www.pasco.com/curriculum/essential-physics/BookInd-1263)：一维与二维位移交互练习，包含移动坐标原点的活动。
+- [Distance vs Displacement MicroSim](https://dmccreary.github.io/intro-to-physics-course/sims/distance-displacement/)：p5.js 交互模拟，比较实际路径与端点连线。
+- [PhET · The Moving Man](https://phet.colorado.edu/en/simulations/moving-man)：位置、速度、加速度与图像的交互模拟，作为后续速度页的教学资源。
+- [The Physics Classroom · Distance vs. Displacement](https://www.physicsclassroom.com/Physics-Video-Tutorial/Kinematics/Distance-vs-Displacement/Learning-Tools)：视频、讲义和例题。
+- [Universitat Politècnica de València · Position and Trajectory Vector](https://www.youtube.com/watch?v=aS6nSRKtoxw)：从参考系、位置矢量过渡到轨迹和位移的短视频。
+
+**平面设计与视觉艺术参考**
+
+- [Smithsonian Cooper Hewitt · Otl Aicher, Münich Olympics (1972)](https://www.si.edu/object/munich-olympics%3Achndm_1997-19-167)：网格、图形符号和系统化信息层级。
+- [SFMOMA · Otl Aicher: München 1972](https://www.sfmoma.org/exhibition/otl-aicher/)：统一网格、动态配色和图形语言如何形成完整视觉系统。
+- [London Museum · How Harry Beck revolutionised the Tube map](https://www.londonmuseum.org.uk/collections/london-stories/harry-beck-revolutionised-the-tube-map/)：将复杂路线抽象为易读图解的设计方法。
+- [Inventory Press · Bruno Munari, Design and Visual Communication](https://www.inventorypress.com/product/bruno-munari-design-and-visual-communication)：以客观、清晰的视觉传达组织图像、运动和文字。
+- [NASA · Apollo Mission Flight Plan](https://science.nasa.gov/resource/apollo-mission-flight-plan-1967/)：科学任务路线图的线条、标记和信息编排参考。
+
+本页的地图、路径、箭头、坐标网格和动画均为原创 SVG/JavaScript。外部素材用于教学研究与视觉方法参考，不直接复制第三方图片或视频。页面不依赖放映时联网。
 
 ## 后续核对
 
-本次仅制作开场页。吴百诗教材、参考课件及校习题册原件待核对，尚未标注页码或题号。后续展开位移与路程、平均量与瞬时量、速度及加速度。
+P02 完成位移的定义、路径依赖性与坐标原点不变性。后续页面继续处理位移大小与位矢大小变化的区别、平均速度、瞬时速度、速率及加速度，避免在本页提前塞入导数内容。
