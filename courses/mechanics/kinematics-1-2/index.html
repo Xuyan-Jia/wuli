@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="./swim.css">
 <link rel="stylesheet" href="./instant.css">
 <link rel="stylesheet" href="./bend.css">
+<link rel="stylesheet" href="./accel.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -361,6 +362,63 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 6 页 §1.2.3 式（1.11）、（1.12）与图 1.7。以上一页速度沿切线为起点。俯视地面参考系，取向右、向上为正。忽略车身尺寸，车心沿四分之一圆以恒定速率行驶，弧长 80 m，半径 160/π m。动画压缩时间。按右键观察切向速度，再看末速度平移，平移不改变矢量。选择方向后用红箭头检验。初速度 (0,20)，末速度 (20,0)，速度增量 (20,−20)，两个直角边均为 20 m/s。平均加速度与速度增量同向，分量 (5,−5) m/s²，大小约 7.07 m/s²。强调这是整段的平均加速度，不能据此判断每一刻的加速度方向。若选取的时间越来越短会怎样？引出瞬时加速度。</aside>
+</section>
+<section id="mk-1-2-07" class="accel" data-step="0" data-background-color="#081f2d">
+  <svg class="ac-track" viewBox="0 0 1600 900" role="img" aria-label="俯视四分之一圆弯道。蓝箭头表示平均加速度，橙箭头表示瞬时加速度，黄箭头表示速度。">
+    <defs>
+      <path id="ac-rail" d="M940 704V515A400 400 0 0 1 1340 115H1600"/>
+      <pattern id="ac-lines" patternUnits="userSpaceOnUse" width="13" height="13" patternTransform="rotate(35)">
+        <path d="M0 0V13" stroke="#245464" stroke-width="5"/>
+      </pattern>
+    </defs>
+    <path d="M787 702V515A553 553 0 0 1 1340 -38H1600V704Z" fill="url(#ac-lines)"/>
+    <g fill="none">
+      <use href="#ac-rail" stroke="#082331" stroke-width="221"/>
+      <use href="#ac-rail" stroke="#558e97" stroke-width="177" stroke-dasharray="2 11"/>
+      <use href="#ac-rail" stroke="#081f2d" stroke-width="147"/>
+      <use href="#ac-rail" stroke="#d8e8cd" stroke-width="133"/>
+      <use href="#ac-rail" stroke="#f1593a" stroke-width="132" stroke-dasharray="24 24"/>
+      <use href="#ac-rail" stroke="#214957" stroke-width="109"/>
+      <use href="#ac-rail" stroke="#86b6b7" stroke-width="3" stroke-dasharray="16 12"/>
+    </g>
+    <circle cx="1340" cy="515" r="277" fill="#081f2d"/>
+    <g fill="none" stroke="#255262" stroke-width="2">
+      <circle cx="1340" cy="515" r="208"/><circle cx="1340" cy="515" r="139"/><circle cx="1340" cy="515" r="70"/>
+    </g>
+    <path id="ac-arc" fill="none" stroke="#54e1ed" stroke-width="10"/>
+    <path id="ac-radius" stroke="#f4e9c9" stroke-width="3" stroke-dasharray="9 10"/>
+    <circle cx="1340" cy="515" r="9" fill="#fff1d0"/>
+    <text x="1360" y="556">O</text>
+    <text x="812" y="533">P</text><text x="1321" y="45">Q</text>
+    <use id="ac-car" href="#b-racer"/>
+    <g id="ac-velocity" fill="#ffec83">
+      <path d="M0 -5H144V-17L180 0L144 17V5H0Z"/>
+    </g>
+    <g id="ac-vector">
+      <path id="ac-bar" stroke="currentColor" stroke-width="10"/>
+      <path id="ac-tip" d="M0 0L-44 -20L-36 0L-44 20Z" fill="currentColor"/>
+    </g>
+    <circle id="ac-origin" r="8" fill="#fff6df"/>
+  </svg>
+  <div class="ac-copy">
+    <p class="series">悟理　 /　 质点运动学　 /　 § 1.2</p>
+    <h1>瞬时加速度</h1>
+    <div class="ac-story">
+      <div><h2>在 \(P\) 点，加速度指向哪里？</h2>从 \(P\) 到 \(Q\) 用了 \(4\,\mathrm s\)。<br>蓝箭头表示这段时间的<br>平均加速度，方向朝右下方。</div>
+      <div hidden><h2>只看经过 \(P\) 后的一小段。</h2>缩短时间间隔，观察蓝箭头。<br>它与半径 \(PO\) 的夹角怎样变？<br>加速度的大小趋近于零吗？</div>
+      <div hidden><h2>取极限，得到这一刻的加速度。</h2>
+        \(\displaystyle\boldsymbol a=\lim_{\Delta t\to0}\frac{\Delta\boldsymbol v}{\Delta t}=\frac{\mathrm d\boldsymbol v}{\mathrm dt}=\frac{\mathrm d^2\boldsymbol r}{\mathrm dt^2}\)
+        <p>在 \(P\) 点，加速度水平向右。<br>它垂直于此刻的速度。</p>
+      </div>
+      <div hidden><h2>沿弯道移动，观察两支箭头。</h2>赛车以 \(20\,\mathrm{m/s}\) 做匀速圆周运动。<br><strong>速度</strong>沿切线，方向不断改变。<br><em>加速度</em>始终指向圆心。<br>\(\displaystyle\frac{\mathrm dv}{\mathrm dt}=0\)，但 \(\boldsymbol a\ne\boldsymbol 0\)。</div>
+    </div>
+  </div>
+  <div class="ac-footer">
+    <span id="ac-caption">平均加速度大小</span><output id="ac-value"></output>
+    <label><span id="ac-label">时间间隔</span><input type="range" min="1" max="40" value="40"><output id="ac-time"></output></label>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材上册第 6 页式（1.13）、（1.14）。延续 P06，以地面为参考系。P、Q 是匀速圆周运动中的两个采样点，图中直道仅作装饰，假设圆弧在两点外仍光滑延续。蓝箭头平移到 P 便于比较，代表整个选定区间。先猜方向，再挑战把平均加速度大小调到 7.80 m/s² 以上。速率 20 m/s，4 s 转过 π/2，角速度 π/8 rad/s。若时间间隔为 h，速度增量大小为 40 sin(πh/16)，平均加速度方向向右偏下 πh/16。极限大小为 5π/2 m/s²。滑块不取零，下一步直接显示极限。一般加速度可以改变速率或方向，也可以同时改变两者。只有本例的匀速圆周运动保证加速度始终垂直于速度且指向圆心。追问：两支箭头的长度各自不变，它们代表的两个矢量是否恒定？</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

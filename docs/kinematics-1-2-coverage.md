@@ -98,3 +98,17 @@ P02 完成位移的定义、路径依赖性与坐标原点不变性。后续页�
 
 - [MIT 圆周运动加速度方向视频](https://www.youtube.com/watch?v=l_NW5pPXhg4)、[Physics Classroom 互动练习](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Circular-and-Satellite-Motion/Uniform-Circular-Motion/Uniform-Circular-Motion-Exercise/CircMotionActivity.pdf?lang=en-US)、[GeoGebra 轨迹与速度矢量](https://www.geogebra.org/m/uxsjhpzr)。把切向速度、矢量平移和方向判断做成可重复的课堂练习。
 - [Géo Ham 1936 摩纳哥大奖赛海报](https://classicvintageposters.com/1936-monaco-grand-prix-fine-art-print-poster-ap6755/) 与 [古根海姆藏康定斯基《构成八号》](https://www.guggenheim.org/artwork/1924)。取赛车海报的色彩分区和几何构图中的圆弧、斜线节奏。赛车、赛道、箭头及运动均为原创 SVG 和 JavaScript，离线可用。
+
+## P07 瞬时加速度
+
+吴百诗上册第 6 页式（1.13）、（1.14）。沿用 P06 的圆弧和初末速度。把 P、Q 当作光滑圆周上的采样点，以地面为参考系，直道不参与计算。
+
+1. 复习整段 4 s 的平均加速度，蓝箭头向右下。先猜 P 点的瞬时加速度方向。
+2. 固定 P，把观察间隔从 4.0 s 调到 0.1 s。挑战学生找出让读数超过 7.80 m/s² 的最长可选间隔（1.0 s）。留意 0.1 s 的平均值为 7.853 m/s²。
+3. 取极限，方向水平向右。给出速度的一阶导数和位矢的二阶导数，瞬时值为 7.854 m/s²。滑块只演示正间隔，零处使用解析极限。
+4. 切换为经过时间，沿弯道寻找加速度竖直向下的位置。黄箭头与橙箭头各按自己的比例绘制。这里速率恒定而速度在变，不能把速率的导数当作加速度大小。
+
+教师核算：速率 20 m/s，角速度 π/8 rad/s。观察间隔 h 内，速度增量的模为 40 sin(πh/16)，除以 h 后取极限为 5π/2 m/s²。平均加速度相对向右方向向下偏转 πh/16。最后一拍分别显示切向速度和径向加速度，数值测试用速度分量独立计算。
+
+- [MIT 二维瞬时加速度视频](https://www.youtube.com/watch?v=sgymEX-4FxE)、[UCSD 匀速圆周运动模拟](https://ptsai.physics.ucsd.edu/Phys1_Sim_1A_CircularMotionBasic_SimCode01.html)、[Physics Classroom 课堂活动](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Circular-and-Satellite-Motion/Uniform-Circular-Motion/Uniform-Circular-Motion-Exercise/CircMotionActivity.pdf?lang=en-US)。借鉴时间区间收缩、成对矢量和目标值挑战。
+- [赛车遥测图](https://docs.motorlytics.com.au/telemetry/g-force/) 与 [史密森学会藏 Beethoven 平面设计](https://collections.si.edu/search/detail/edanmdm%3Achndm_2019-22-6)。以同心圆和刻度显示固定圆心，保留 P06 赛车造型。图形和交互均在本地实现，放映无需联网。

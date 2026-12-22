@@ -257,7 +257,7 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
     await page.evaluate(()=>document.fonts.ready);
     const ids=await page.locator('.reveal .slides>section').evaluateAll(nodes=>nodes.map(node=>node.id));
-    assert.deepEqual(ids,['mk-1-2-01','mk-1-2-02','mk-1-2-03','mk-1-2-04','mk-1-2-05','mk-1-2-06']);
+    assert.deepEqual(ids,['mk-1-2-01','mk-1-2-02','mk-1-2-03','mk-1-2-04','mk-1-2-05','mk-1-2-06','mk-1-2-07']);
     for(const step of [0,1,2,3,2,1,0,1,2]){
       const previous=Number(await slide.getAttribute('data-step'));
       if(step!==previous)await page.keyboard.press(step>previous?'ArrowRight':'ArrowLeft');
@@ -394,6 +394,32 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
       }
     }
     console.log(mode,viewport.width,'P06 quarter turn, vector translation and quiz passed');
+    for(let i=0;i<4;i++)await page.keyboard.press('ArrowRight');
+    const accel=page.locator('#mk-1-2-07.present');
+    await accel.waitFor();
+    const time=accel.locator('input');
+    for(const step of [0,1,2,3,2,1,0]){
+      const prev=Number(await accel.getAttribute('data-step'));
+      if(prev!==step)await page.keyboard.press(prev<step?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-2-07[data-step="'+step+'"]');
+      assert.equal(await accel.locator('.katex-error').count(),0);
+      assert.equal(await accel.locator('#ac-velocity').isVisible(),step===3);
+      assert.equal(await time.isVisible(),step===1||step===3);
+      if(step===1||step===3){
+        await page.waitForFunction(v=>document.querySelector('.accel input').value===v,step===1?'10':'20');
+        for(const n of step===1?[40,10,1]:[0,20,40]){
+          await time.fill(String(n));
+          const t=n/10,w=Math.PI/8;
+          const expected=step===1?Math.hypot(20*Math.sin(w*t),20*(Math.cos(w*t)-1))/t:20*w;
+          assert.equal(await accel.locator('#ac-value').textContent(),expected.toFixed(3)+' m/s²');
+          const angle=await accel.locator('#ac-vector').evaluate(el=>el.transform.baseVal.getItem(1).angle);
+          assert.equal(angle,step===1?11.25*t:22.5*t);
+        }
+        await time.blur();
+      }
+      if(step===2)assert.equal(await accel.locator('#ac-value').textContent(),'7.854 m/s²');
+    }
+    console.log(mode,viewport.width,'P07 acceleration magnitude, direction and limit passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}
