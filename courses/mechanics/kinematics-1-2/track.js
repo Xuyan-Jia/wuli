@@ -1,9 +1,11 @@
+import {initOrbit} from './orbit.js';
 import {createSlides} from '../../../shared/components/slides.js';
 import {initDisplacement} from './displacement.js';
 
 async function start(){
   const deck=await createSlides();
   initDisplacement(deck);
+  initOrbit(deck);
   const slide=document.querySelector('#mk-1-2-01');
   const get=id=>slide.querySelector('#'+id);
   const lap=get('lap'), length=lap.getTotalLength();

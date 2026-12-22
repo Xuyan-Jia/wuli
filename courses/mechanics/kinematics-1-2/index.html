@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./track.css">
 <link rel="stylesheet" href="./displacement.css">
+<link rel="stylesheet" href="./orbit.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -147,6 +148,44 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗《大学物理》上册式（1.7）。固定地面参考系，先投票，再依次选沿街、绕行和直达。每格 100 m，直达距离为 650 m。动画仅示意路径，不比较速度。按右键，从 O 出发沿 OP 再沿 PQ，得到 OQ。若 P、Q 对应 t 和 t+Δt，则 Δr = r(t+Δt) − r(t)。平移一次原点，两位矢同时减去 OO′，差不变。最后让学生选取等号的路线，追问中途停留、沿直线折返各有何影响。停留不增加路程，折返会增加路程。下一问，位移的大小是否等于两个位矢大小之差？</aside>
+</section>
+<section id="mk-1-2-03" class="orbit" data-step="0" data-background-color="#081e2b">
+  <svg viewBox="0 0 1600 900" role="img" aria-label="质点从左端 P 沿上半圆运动，青色半径从圆心出发，白色位移箭头从 P 指向 Q">
+    <defs>
+      <radialGradient id="o-sky"><stop stop-color="#19505b"/><stop offset=".62" stop-color="#103740"/><stop offset="1" stop-color="#081e2b"/></radialGradient>
+      <marker id="o-tip" markerWidth="6" markerHeight="5" refX="7" refY="2.5" orient="auto"><path d="M0 0L6 2.5L0 5L1 2.5Z" fill="white"/></marker>
+      <marker id="o-radius" markerWidth="7" markerHeight="6" refX="9" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#89ead7"/></marker>
+    </defs>
+    <circle cx="1150" cy="432" r="575" fill="url(#o-sky)"/>
+    <g data-layout-unit id="o-stars" fill="none" transform="translate(1150 432)"></g>
+    <circle cx="1150" cy="432" r="300" fill="none" stroke="#b3d6d6" stroke-opacity=".62" stroke-width="3"/>
+    <path id="o-arc" fill="none" stroke="#ffeb86" stroke-width="9"/>
+    <g id="o-radii" stroke="#89ead7" stroke-width="5" marker-end="url(#o-radius)">
+      <path d="M1150 432H850"/><path id="o-rq"/>
+    </g>
+    <path id="o-delta" stroke="white" stroke-width="8" marker-end="url(#o-tip)"/>
+    <circle cx="1150" cy="432" r="8" fill="#89ead7" stroke="#081e2b" stroke-width="3"/>
+    <circle cx="850" cy="432" r="12" fill="#081e2b" stroke="white" stroke-width="5"/>
+    <circle id="o-point" r="13" fill="#ffeb86" stroke="#081e2b" stroke-width="4"/>
+    <text x="833" y="498">P</text><text id="o-q">Q</text><text x="1132" y="498">O</text>
+  </svg>
+  <div class="orbit-copy">
+    <p class="series">悟理　 /　 质点运动学　 /　 § 1.2</p>
+    <h1>半径不变，<br>位移就为零吗？</h1>
+    <div class="orbit-story">
+      <div><h2>以圆心 \(O\) 为原点。</h2>质点从 \(P\) 出发，沿圆周走半圈。<br>半径是 \(5\,\mathrm m\)，位移有多大？</div>
+      <div hidden><h2>先看位矢的长度。</h2>从 \(P\) 到 \(Q\)，两条半径一样长。<br>\(\Delta r=|\boldsymbol r_Q|-|\boldsymbol r_P|\)<br>\(\phantom{\Delta r}=5\,\mathrm m-5\,\mathrm m=0\)</div>
+      <div hidden><h2>再看位矢的方向。</h2>两位矢反向，白箭头表示位移。<br>\(|\Delta\boldsymbol r|=|\boldsymbol r_Q-\boldsymbol r_P|\)<br>\(\phantom{|\Delta\boldsymbol r|}=2R=10\,\mathrm m\)</div>
+      <div hidden><h2>拖动滑块，比较两个量。</h2>位移大小看弦长，<br>位矢大小的变化看半径之差。<br>只要方向改变，位矢就变了。</div>
+    </div>
+    <div class="orbit-values">
+      <span>半径之差 <b id="o-diff">0 m</b></span>
+      <span>位移大小 <b id="o-length" data-live-value>0 m</b></span>
+    </div>
+  </div>
+  <label class="orbit-angle">转角 <input type="range" min="0" max="180" value="180" aria-label="转角，单位为度"><output>180°</output></label>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材上册第 5 页式（1.8）。固定参考系和圆心 O。先投票，再看四分之一圈的两个位矢。走半圈时白箭头覆盖直径，方向从 P 到 Q。最后请学生把位移大小调到 5 m，答案是 60°，此时 OPQ 为等边三角形。读数四舍五入到 0.01 m。追问若沿半径从 5 m 处向内走到 3 m 处，Δr 为 −2 m，位移大小为 2 m。一般有 |Δr|（标量变化的绝对值）不大于位移大小。接下来把位移除以所用时间，得到平均速度。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

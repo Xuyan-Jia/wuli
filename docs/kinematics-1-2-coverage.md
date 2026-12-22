@@ -60,3 +60,12 @@
 ## 后续核对
 
 P02 完成位移的定义、路径依赖性与坐标原点不变性。后续页面继续处理位移大小与位矢大小变化的区别、平均速度、瞬时速度、速率及加速度，避免在本页提前塞入导数内容。
+
+## P03 半径不变，位移就为零吗？
+
+吴百诗《大学物理》上册印刷页 5，式（1.8）。接 P02 的位矢差，固定圆心作原点，选择半径 5 m 的圆周。先预测，四分之一圈比较两条半径，半圈观察直径，最后用滑块挑战“找出位移大小等于半径的转角”。取 0° 到 180°，唯一答案 60°。白箭头表示位移，黄色为轨迹，青色为位矢。近半圈时淡出青色避免箭头重叠。星轨仅作背景，动画时间不表示角速度。
+
+- 位矢大小的变化为末半径减初半径，可以为负。位移大小是先作矢量差再取模，非负。本例读数分别为 0 和 2R sin(θ/2)。下一页讨论平均速度。
+- 交互参考 [GeoGebra 圆周运动演示](https://www.geogebra.org/m/chJsggZx)、[圆周运动位置与速度矢量视频](https://www.youtube.com/watch?v=S9_Oe51XkVY) 和 [The Physics Classroom 圆周运动活动](https://www.physicsclassroom.com/Physics-Interactives/Circular-and-Satellite-Motion/Uniform-Circular-Motion)。用角度控制与目标值挑战检验预测。
+- 视觉参考 [NASA 北天星轨](https://science.nasa.gov/image-article/apod-1998-september-12-star-trails-in-northern-skies/) 与 [古根海姆馆藏康定斯基作品](https://prints.guggenheimstore.org/feature/vasily-kandinsky)。用不同亮度与弧长组织同心线条，原创 SVG 绘制，离线运行。
+- 延用教师 P01、P02 手工排版中的 KaTeX Main 数字、点名和单位。新页正文内的数学符号用 KaTeX。
