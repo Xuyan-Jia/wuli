@@ -1,3 +1,4 @@
+import {initWinter} from "./winter.js";
 import {initScope} from "./scope.js";
 import {initTangent} from "./tangent.js";
 import {initVole} from "./vole.js";
@@ -91,6 +92,7 @@ createSlides().then(deck=>{
   initVole(deck);
   initTangent(deck);
   initScope(deck);
+  initWinter(deck);
   function update(){
     const n=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=n;

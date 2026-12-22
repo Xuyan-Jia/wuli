@@ -650,6 +650,47 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.keyboard.press('ArrowLeft');
     await tangent.waitFor();
     console.log(mode,viewport.width,'§1.3 P05 acceleration projections, playback and reverse passed');
+    await page.keyboard.press('ArrowRight');
+    await sc.waitFor();
+    for(let i=0;i<6;i++)await page.keyboard.press('ArrowRight');
+    const winter=page.locator('#mk-1-3-06.present');
+    await winter.waitFor();
+    for(const n of [0,1,2,3,4,5,6,5,4,3,2,1,0]){
+      const prev=Number(await winter.getAttribute('data-step'));
+      if(n!==prev)await page.keyboard.press(n>prev?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-3-06[data-step="'+n+'"]');
+      assert.equal(await winter.locator('.katex-error').count(),0);
+      assert.equal(await winter.locator('#wi-detail').isVisible(),n===3);
+      assert.equal(await winter.locator('#wi-accel').isVisible(),[1,2,4].includes(n));
+      if(n===4){
+        const slider=winter.locator('input');
+        for(const t of [0,5,15,25]){
+          await slider.fill(String(t));
+          const data=await winter.evaluate(slide=>{
+            const xy=slide.querySelector('#wi-point').transform.baseVal.consolidate().matrix;
+            const end=id=>{const p=slide.querySelector(id),q=p.getPointAtLength(p.getTotalLength());return [q.x,q.y]};
+            return [xy.e,xy.f,...end('#wi-velocity'),...end('#wi-accel')];
+          });
+          const expected=[950+5*(28+7.2*t-.31*t*t),295-5*(30-9.1*t+.22*t*t),
+            24*(7.2-.62*t),-24*(-9.1+.44*t),-136.4,-96.8];
+          assert.ok(data.every((v,i)=>Math.abs(v-expected[i])<.001));
+        }
+        await slider.blur();
+      }
+      if(n===5){
+        const rows=winter.locator('.wi-tasks button');
+        if(prev===6)assert.equal(await winter.locator('.wi-tasks [aria-pressed=true]').count(),3);
+        else for(const [indices,hint] of [[[],'遗漏'],[[1],'三次项'],[[1,0,2,3],'正确']]){
+          for(const i of indices)await rows.nth(i).click();
+          await winter.locator('.wi-check').click();
+          assert.ok((await winter.locator('output').textContent()).includes(hint));
+        }
+      }
+      if(n===6)assert.equal(await winter.locator('.wi-results p:visible').count(),4);
+    }
+    await page.keyboard.press('ArrowLeft');
+    await sc.waitFor();
+    console.log(mode,viewport.width,'§1.3 P06 constant acceleration, direction and quiz passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}

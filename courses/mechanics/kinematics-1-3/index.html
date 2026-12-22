@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./vole.css">
 <link rel="stylesheet" href="./tangent.css">
 <link rel="stylesheet" href="./scope.css">
+<link rel="stylesheet" href="./winter.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -156,7 +157,7 @@
     <path d="M0 799Q320 774 591 810T1192 802Q1432 778 1600 822V900H0Z" fill="#e7f2ef"/>
     <use href="#snow-grass" transform="translate(146 875) rotate(-9)"/>
     <use href="#snow-grass" transform="translate(201 865) scale(.68)"/>
-    <g transform="translate(397 833)">
+    <g transform="translate(397 833)"><g id="wi-mouse">
       <ellipse cx="24" cy="13" rx="180" ry="12" fill="#b1ccd2"/>
       <path d="M100-21Q148 1 216-11T311-8" stroke="#754c32" stroke-width="7" fill="none" stroke-linecap="round"/>
       <path d="M-117-26Q-104-68-42-89C10-120 103-105 128-47Q145-10 106 0L-29 3Q-97 4-117-26" fill="#aa5331"/>
@@ -167,7 +168,7 @@
       <path stroke="#573729" stroke-width="2" fill="none" d="M-99-23l-35-12m37 17-43 1m44 3-36 9"/>
       <path d="M-48-5l-31 14h39l15-14M72-11L41 4h54l10-18" fill="#81422c"/>
     </g>
-    <use href="#snow-grass" transform="translate(684 897) scale(.6)"/>
+    </g><use href="#snow-grass" transform="translate(684 897) scale(.6)"/>
   </svg>
   <div class="vole-copy">
     <p class="vole-meta">悟理　 /　 §1.3　速度　 /　 教材例 1.3</p>
@@ -400,6 +401,115 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 8–9 页，式（1.21）至（1.26）。上一题只知某时刻的速度，本题增加匀速条件。原点是圆心，固定坐标系内逆时针为正。点号表示对时间求导。引导学生检验中间一步 vx=−Rω sin(ωt)，vy=Rω cos(ωt)。图中速度与加速度采用各自的比例尺，箭头长度不能跨物理量比较。光尾表示此前经过的位置。第 5 拍每格 0.5 m，虚线为加速度两分量的首尾分解。最右、最左端 ay 为零，最高、最低点 ax 为零。末拍 a=(−√2,−√2,0) m/s²，三个方向角依次为 135°、135°、90°。平面有向角从正 x 轴逆时针量起，勿与方向角 α 混淆。下一页回到例 1.4，求田鼠的加速度。</aside>
+</section>
+<section id="mk-1-3-06" class="winter" data-step="0" data-background-color="#eaf3f1">
+  <svg viewBox="0 0 1600 900" class="wi-art" data-layout-unit role="img" aria-label="晨光下的雪原，一只田鼠跑过林地">
+    <defs>
+      <linearGradient id="wi-sky" x2="0" y2="1"><stop stop-color="#d3e8eb"/><stop offset=".54" stop-color="#f5f5ea"/><stop offset=".85" stop-color="#ffdfbd"/></linearGradient>
+      <g id="wi-fir"><path d="M-3 0V-146H3V0M0-200L-20-142L-10-146L-31-106L-13-112L-43-63L-20-71L-54-18L0-32L49-18L19-69L39-59L12-110L27-104L10-148L17-139Z" fill="currentColor"/><path d="M0-201L-20-142L0-157L13-150L0-172L0-128L-30-106L-7-114L-42-64L-18-81L-4-84L0-122Z" fill="#f6fcf8" opacity=".74"/></g>
+    </defs>
+    <rect width="1600" height="900" fill="url(#wi-sky)"/>
+    <circle cx="643" cy="746" r="75" fill="#f88557"/>
+    <path d="M0 749L164 726 222 737 388 695 519 748 607 727 746 759 930 728 1600 713V900H0" fill="#9ab7bf"/>
+    <path d="M0 791L175 734 336 776 472 758 716 797 1017 743 1600 768V900H0" fill="#628999"/>
+    <g id="wi-forest"/>
+    <path d="M0 754Q163 736 408 799T847 789Q1259 734 1600 755V900H0" fill="#c6dee1"/>
+    <path d="M0 824Q151 773 500 826T950 822Q1265 752 1600 795V900H0" fill="#fafffa"/>
+    <use href="#wi-fir" transform="translate(43 820) scale(.92)" color="#245266"/>
+    <use href="#wi-fir" transform="translate(129 808) scale(.55)" color="#397082"/>
+    <use href="#wi-fir" transform="translate(737 855) scale(.7)" color="#235469"/>
+    <use href="#wi-mouse" transform="translate(349 823) scale(.86)"/>
+  </svg>
+  <div class="wi-copy">
+    <p class="wi-meta">悟理　 /　 §1.3　加速度　 /　 教材例 1.4</p>
+    <h1>转弯时，加速度也转吗？</h1>
+    <div class="wi-story">
+      <div>
+        <h2>回到雪地，取 \(t=15\,\mathrm s\)</h2>
+        <p>\(x=-0.31t^2+7.2t+28\)<br>\(y=0.22t^2-9.1t+30\)　（SI）</p>
+        <p>此刻田鼠正向左下方跑。<br>它的加速度有多大，指向哪里？</p>
+      </div>
+      <div hidden>
+        <h2>从速度分量再求一次导数</h2>
+        <p>\(v_x=-0.62t+7.2\)<br>\(v_y=0.44t-9.1\)　（SI）</p>
+        <p>\(\displaystyle a_x=\frac{\mathrm dv_x}{\mathrm dt}=-0.62\,\mathrm{m/s^2}\)<br>\(\displaystyle a_y=\frac{\mathrm dv_y}{\mathrm dt}=0.44\,\mathrm{m/s^2}\)</p>
+      </div>
+      <div hidden>
+        <h2>合成加速度，求大小</h2>
+        <p>\(\boldsymbol a=(-0.62\boldsymbol i+0.44\boldsymbol j)\,\mathrm{m/s^2}\)</p>
+        <p>\(a=\sqrt{a_x^2+a_y^2}\)<br>\(\phantom a=\sqrt{(-0.62)^2+0.44^2}\,\mathrm{m/s^2}\)<br>\(\phantom a\approx0.76\,\mathrm{m/s^2}\)</p>
+      </div>
+      <div hidden>
+        <h2>一个分量向左，一个向上</h2>
+        <p>\(a_x&lt;0,\ a_y&gt;0\)，指向第二象限。</p>
+        <p>\(\displaystyle\theta=180^\circ-\arctan\frac{0.44}{0.62}\)<br>\(\phantom{\theta}\approx145^\circ\)</p>
+      </div>
+      <div hidden>
+        <h2>换个时刻，比较两支箭头</h2>
+        <p>拖动时间滑块。蓝箭头沿着切线，<br>随着田鼠转弯而改变方向。</p>
+        <p>红箭头的长度和方向都不变。<br>这是一段恒加速度曲线运动。</p>
+      </div>
+      <div hidden>
+        <h2>想想看 1.9　哪些加速度恒定？</h2>
+        <p>选出所有加速度恒定的运动。<br>同时检查两个坐标的二阶导数。</p>
+        <button class="wi-check">核对选择</button>
+        <output aria-live="polite"></output>
+      </div>
+      <div hidden>
+        <h2>第 ①、③、④ 组加速度恒定</h2>
+        <p>一次项求两次导数后为零。<br>二次项求两次导数后为常数。</p>
+        <p>第 ② 组含有 \(4t^3\)，<br>所以 \(a_x=24t\)，随时间变化。</p>
+      </div>
+    </div>
+  </div>
+  <svg class="wi-chart" data-layout-unit viewBox="0 0 1600 900" role="img" aria-label="雪地轨迹上的蓝色速度和红色加速度，及加速度分解图">
+    <defs>
+      <marker id="wi-red" refX="24" refY="12" markerUnits="userSpaceOnUse" markerWidth="25" markerHeight="24" orient="auto"><path d="M0 1L25 12 0 23 5 12Z" fill="#bb351c"/></marker>
+      <marker id="wi-blue" refX="22" refY="11" markerUnits="userSpaceOnUse" markerWidth="23" markerHeight="22" orient="auto"><path d="M0 1L23 11 0 21 5 11Z" fill="#135695"/></marker>
+      <pattern id="wi-grid" x="950" y="295" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 50V0H50" fill="none" stroke="#517f86" stroke-width="1.6" opacity=".55"/></pattern>
+    </defs>
+    <g id="wi-map">
+      <rect x="850" y="95" width="550" height="550" fill="url(#wi-grid)" stroke="#87a8ac"/>
+      <path d="M839 295H1450l-13-7m13 7-13 7M950 655V68l-7 13m7-13 7 13" stroke="#345e69" stroke-width="3" fill="none"/>
+      <text x="1463" y="306">x/m</text><text x="836" y="73">y/m</text><text x="905" y="339">O</text>
+      <g class="wi-tick"><text x="1133" y="278">40</text><text x="1333" y="278">80</text><text x="887" y="403">−20</text><text x="887" y="603">−60</text></g>
+      <path id="wi-route" stroke="#537d7c" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round" fill="none"/>
+      <g id="wi-samples"/>
+      <g id="wi-point">
+        <path id="wi-parts" d="M0 0H-136.4V-96.8" stroke="#b44b36" fill="none" stroke-width="3" stroke-dasharray="8 6"/>
+        <path id="wi-velocity" stroke="#135695" stroke-width="7" marker-end="url(#wi-blue)"/>
+        <path id="wi-accel" d="M0 0L-136.4-96.8" stroke="#bb351c" stroke-width="8" marker-end="url(#wi-red)"/>
+        <circle r="10" fill="#143644" stroke="#fff" stroke-width="3"/>
+      </g>
+    </g>
+    <g id="wi-detail" transform="translate(1250 405)">
+      <circle r="249" stroke="#88acad" fill="#fbfcf2" stroke-width="2"/>
+      <path d="M-357 0H274l-14-8m14 8-14 8M0 252V-291l-8 14m8-14 8 14" stroke="#466875" stroke-width="3" fill="none"/>
+      <path d="M0 0H-248V-176H0" fill="#e9784c" fill-opacity=".09" stroke="#a04026" stroke-width="3" stroke-dasharray="9 7"/>
+      <path d="M0 0L-248-176" stroke="#bb351c" stroke-width="8" marker-end="url(#wi-red)"/>
+      <path id="wi-arc" stroke="#bb351c" stroke-width="4" fill="none" marker-end="url(#wi-red)"/>
+      <text x="255" y="47">x</text><text x="-42" y="-276">y</text>
+      <text x="-180" y="46">−0.62</text><text x="15" y="-161">0.44</text>
+      <text x="12" y="-40" class="wi-red">145°</text><text x="-120" y="315">单位　m/s²</text>
+    </g>
+  </svg>
+  <div class="wi-foot">
+    <div class="wi-key"><span>速度</span><span>加速度</span></div>
+    <label hidden><span id="wi-time"></span><input aria-label="运动时刻（秒）" type="range" min="0" max="25" step="0.1" value="15"></label>
+  </div>
+  <div class="wi-tasks" hidden>
+    <button>①　\(x=2t^2,\quad y=-4t-3\)</button>
+    <button>②　\(x=4t^3-2t,\quad y=3\)</button>
+    <button>③　\(\boldsymbol r=-(3t^2-4t+2)\boldsymbol i\)<br>　　 \(\quad+(6t^2-4t)\boldsymbol j\)</button>
+    <button>④　\(\boldsymbol r=-(3t^2+4t)\boldsymbol i\)<br>　　 \(\quad-(5t^2-6)\boldsymbol j\)</button>
+  </div>
+  <div class="wi-results" hidden>
+    <h2>两次求导后的分量（SI）</h2>
+    <p>①　\(\boldsymbol a=4\boldsymbol i\)</p><p>②　\(\boldsymbol a=24t\boldsymbol i\)</p>
+    <p>③　\(\boldsymbol a=-6\boldsymbol i+12\boldsymbol j\)</p><p>④　\(\boldsymbol a=-6\boldsymbol i-10\boldsymbol j\)</p>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 9 页例 1.4、图 1.4 与想想看 1.9，承接例 1.2、1.3。时间用秒，坐标用米。先请学生预测转弯是否一定意味着加速度方向改变。第 15 秒末田鼠在 (66.25,−57) m，速度为 (−2.1,−2.5) m/s。位置图每格 10 m。速度和加速度量纲不同，不能跨量比较箭头长度。方向图将加速度移至原点，数值单位 m/s²，从正 x 轴逆时针计角。淡红箭头保留第 5、15、25 秒的加速度。核对练习后归纳第一类问题的解法，从运动方程求导得到速度、加速度的分量，合成矢量，再求大小与方向。下一步反过来，已知加速度还需要哪些初始条件？</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
