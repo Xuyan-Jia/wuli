@@ -257,7 +257,7 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
     await page.evaluate(()=>document.fonts.ready);
     const ids=await page.locator('.reveal .slides>section').evaluateAll(nodes=>nodes.map(node=>node.id));
-    assert.deepEqual(ids,['mk-1-2-01','mk-1-2-02','mk-1-2-03','mk-1-2-04']);
+    assert.deepEqual(ids,['mk-1-2-01','mk-1-2-02','mk-1-2-03','mk-1-2-04','mk-1-2-05']);
     for(const step of [0,1,2,3,2,1,0,1,2]){
       const previous=Number(await slide.getAttribute('data-step'));
       if(step!==previous)await page.keyboard.press(step>previous?'ArrowRight':'ArrowLeft');
@@ -337,6 +337,39 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
       }
     }
     console.log(mode,viewport.width,'P04 return distance, time and velocity passed');
+    for(let i=0;i<4;i++)await page.keyboard.press('ArrowRight');
+    const instant=page.locator('#mk-1-2-05.present');
+    await instant.waitFor();
+    for(const step of [0,1,2,3,2,1,0]){
+      const prev=Number(await instant.getAttribute('data-step'));
+      if(prev!==step)await page.keyboard.press(prev<step?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-2-05[data-step="'+step+'"]');
+      assert.equal(await instant.locator('.katex-error').count(),0);
+      assert.equal(await instant.locator('#i-arrow').isVisible(),step>0);
+      if(step===2){
+        const error=await instant.locator('#i-path').evaluate(path=>{
+          const len=path.getTotalLength();
+          return Math.max(...[.1,.25,.5,.75,.9].map(f=>{
+            const {x,y}=path.getPointAtLength(f*len),u=(x-875)/705;
+            return Math.abs(y-(555-235*u*(4-5*u)));
+          }));
+        });
+        assert.ok(error<.5);
+        await page.waitForFunction(()=>document.querySelector('#i-time').textContent==='0.20 s');
+        for(const [dt,speed] of [[80,'3.00'],[20,'4.24'],[1,'4.96']]){
+          await instant.locator('input').fill(String(dt));
+          assert.equal(await instant.locator('#i-speed').textContent(),speed+' m/s');
+          const x=Number(await instant.locator('#i-end').getAttribute('cx'));
+          assert.ok(Math.abs(x-875-7.05*dt)<.01);
+        }
+        await instant.locator('input').blur();
+      }
+      if(step===3){
+        assert.equal(await instant.locator('#i-marker').isVisible(),false);
+        assert.equal(await instant.locator('#i-tip').getAttribute('transform'),'translate(510 0)');
+      }
+    }
+    console.log(mode,viewport.width,'P05 chord, velocity limit and reverse passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}

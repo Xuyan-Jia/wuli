@@ -1,0 +1,21 @@
+.reveal .slides>section.instant{width:1600px;height:900px;text-align:left;overflow:hidden;background:#071724;color:#fff6df}
+.i-film{position:absolute;inset:0;width:100%;height:100%}
+.i-film text{font:50px KaTeX_Main,serif;fill:#fff6df;paint-order:stroke;stroke:#092030;stroke-width:7px}
+.i-copy{position:absolute;left:76px;top:76px;width:710px}
+.reveal .instant .series{font:500 26px/1.3 var(--r-main-font);color:#adcdc4;letter-spacing:2px}
+.reveal .instant h1{margin:50px 0 0;font:700 96px/1.2 'Songti SC','Noto Serif CJK SC',serif}
+.i-story{position:absolute;top:260px;font:400 40px/1.64 var(--r-main-font)}
+.reveal .instant h2{font:600 48px/1.36 var(--r-main-font);color:#def052;margin:0 0 22px}
+.instant .katex{font-size:1.1em}
+.i-story .mfrac{margin-top:12px}
+.i-foot{position:absolute;left:76px;right:76px;top:724px;border-top:2px solid #446770;padding-top:26px;font:400 40px/1.4 var(--r-main-font)}
+.i-foot label{position:absolute;right:0;top:26px;display:flex;gap:25px;align-items:center}
+.i-foot input{width:340px;accent-color:#68e8f2;height:42px;cursor:pointer}
+.i-foot output{font:48px KaTeX_Main,serif;color:#68e8f2}
+#i-time{width:145px}
+#i-arrow{color:#68e8f2}
+.instant[data-step="3"] #i-arrow{color:#ffae69}
+.instant[data-step="0"] :is(#i-sec,#i-arrow,#i-marker,.i-foot),.instant[data-step="3"] :is(.i-reading,#i-marker,.i-foot label),.instant:not([data-step="3"]) .i-final{display:none}
+.instant:not([data-step="2"]) input{display:none}
+.i-reading{color:#68e8f2}
+.i-final .katex{color:#ffae69}

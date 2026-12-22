@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./displacement.css">
 <link rel="stylesheet" href="./orbit.css">
 <link rel="stylesheet" href="./swim.css">
+<link rel="stylesheet" href="./instant.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -242,6 +243,49 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材上册第 5 页式（1.9）。以池岸为参考系，向右为正，泳者视为质点。第一次投票后，按右键出现位移。平均速度是位移除以正的时间间隔，位移非零时两者同向。平均速率是标量，等于总路程除以总时间，包含停留时间。平均速度的大小不超过平均速率，直线不折返时取等号。最后假设匀速率游进、瞬间折返，忽略转身时间。两条黄线为看清往返而错开，按同一条直线计算，以泳帽标记位置。比较回程 0、30、50 米，读数最多保留两位小数。追问全程平均速度为零能否说明每一刻静止，引出瞬时速度。</aside>
+</section>
+<section id="mk-1-2-05" class="instant" data-background-color="#071724" data-step="0">
+  <svg class="i-film" viewBox="0 0 1600 900" role="img" aria-label="网球向右上方飞过 P，沿抛物线到达 Q。缩短时间间隔时，平均速度的方向逐渐接近 P 点的切线方向。">
+    <defs>
+      <radialGradient id="i-halo"><stop stop-color="#134451"/><stop offset="1" stop-color="#071724"/></radialGradient>
+      <radialGradient id="i-felt" cx=".34" cy=".24" r=".8"><stop stop-color="#fcffa4"/><stop offset=".55" stop-color="#d6ed39"/><stop offset=".85" stop-color="#a1b822"/><stop offset="1" stop-color="#627810"/></radialGradient>
+      <g id="i-ball"><circle r="32" fill="url(#i-felt)"/><path d="M-30 -10Q0 -4 -6 31M5 -31Q-2 4 30 10" fill="none" stroke="#fffad2" stroke-width="3.5"/></g>
+      <pattern id="i-grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M0 5V0H5" stroke="#9ecfd6" stroke-width="2" fill="none"/></pattern>
+    </defs>
+    <ellipse cx="1170" cy="445" rx="575" ry="570" fill="url(#i-halo)"/>
+    <rect x="728" y="56" width="840" height="728" fill="url(#i-grid)" opacity=".36"/>
+    <path id="i-path" fill="none" stroke="#c7ebed" stroke-width="2" stroke-dasharray="5 9" opacity=".65"/>
+    <g id="i-echo" data-layout-unit></g>
+    <g id="i-sec"><path id="i-guide" stroke="#b0e1ea" stroke-width="3" stroke-dasharray="12 9"/>
+    </g>
+    <use href="#i-ball" x="875" y="555"/>
+    <text x="837" y="637">P</text>
+    <g id="i-arrow" transform="translate(875 555)">
+      <path id="i-shaft" stroke="currentColor" stroke-width="9"/>
+      <path id="i-tip" d="M0 0L-44 -19L-36 0L-44 19Z" fill="currentColor"/>
+    </g>
+    <g id="i-marker">
+      <circle id="i-end" r="24" fill="#072b3a" stroke="#68e8f2" stroke-width="5"/>
+      <text id="i-q">Q</text>
+    </g>
+  </svg>
+  <div class="i-copy">
+    <p class="series">悟理　 /　 质点运动学　 /　 § 1.2</p>
+    <h1>瞬时速度</h1>
+    <div class="i-story">
+      <div><h2>网球飞过 \(P\) 的那一刻，<br>速度指向哪里？</h2>从左向右看，球先升后降。<br>试着用手指出它在 \(P\) 点的<br>运动方向。</div>
+      <div hidden><h2>先看一段时间。</h2>经过 \(0.80\,\mathrm s\)，球到达 \(Q\)。<br>两点等高，平均速度水平向右。<br>\(\displaystyle\overline{\boldsymbol v}=\frac{\boldsymbol r(t+\Delta t)-\boldsymbol r(t)}{\Delta t}\)</div>
+      <div hidden><h2>把时间间隔调小。</h2>固定 \(P\)，让 \(Q\) 沿轨迹靠近 \(P\)。<br>观察蓝色的平均速度箭头。<br>位移趋于零，平均速度呢？</div>
+      <div hidden><h2>瞬时速度沿切线向前。</h2>当 \(\Delta t\to0\)，平均速度的极限<br>就是这一刻的速度。<br>\(\displaystyle\boldsymbol v(t)=\lim_{\Delta t\to0}\frac{\Delta\boldsymbol r}{\Delta t}=\frac{\mathrm d\boldsymbol r}{\mathrm dt}\)</div>
+    </div>
+  </div>
+  <div class="i-foot">
+    <div class="i-reading">\(|\overline{\boldsymbol v}|\)　<output id="i-speed">3.00 m/s</output></div>
+    <div class="i-final">瞬时速率　\(\displaystyle v=|\boldsymbol v|=\frac{\mathrm ds}{\mathrm dt}=5\,\mathrm{m/s}\)</div>
+    <label>时间间隔 <input type="range" min="1" max="80" value="80" aria-label="时间间隔，单位为百分之一秒"><output id="i-time">0.80 s</output></label>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 5–6 页式（1.10）、图 1.6。接泳池例子，往返平均速度为零，不能推出每一刻静止。网球视为质点，忽略阻力，取 g = 10 m/s²。频闪间隔 0.08 s。以 P 为位置原点，从经过 P 起计时，向右、向上为正，x = 3τ，y = 4τ − 5τ²（国际单位制）。平均速度分量为 (3, 4 − 5Δt)，箭头长度代表速度，虚线代表割线。挑战：把时间调到平均速度恰好水平，再调到 0.20 s，观察它的方向。最后一步直接画极限，不代入零作除法。这里只从右侧演示，光滑轨迹上左右导数相同。非零速度沿运动方向与轨迹相切，速率为速度的大小，s 为累计路程。追问：速度大小不变，方向改变，有没有加速度？</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

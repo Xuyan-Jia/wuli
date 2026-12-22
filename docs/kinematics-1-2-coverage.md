@@ -78,3 +78,14 @@ P02 完成位移的定义、路径依赖性与坐标原点不变性。后续页�
 
 - 教学参考 [游泳折返视频题](https://www.youtube.com/watch?v=9yd4hAnH6B8)、[ComPADRE 平均速率与平均速度交互](https://www.compadre.org/portal/items/detail.cfm?ID=7253)、[OpenStax 3.2](https://openstax.org/books/university-physics-volume-1/pages/3-2-instantaneous-velocity-and-speed)。改编为先预测再拖动的回程挑战，数据自拟。
 - 视觉参考 [霍克尼泳池版画](https://geistmc.com/our-artists/david-hockney/series/pool-prints/) 的水面线条与 [Poster House 慕尼黑奥运会海报展](https://posterhouse.org/wp-content/uploads/2024/04/PH_Exh_Munich-Olympics_Archive.pdf#page=21) 的运动图形和色彩分区。泳者、浮标和水面均为原创 SVG，水纹支持减少动态效果，放映时无需联网。
+
+## P05 瞬时速度
+
+教材第 5–6 页，式（1.10）与图 1.6。从上一页游泳往返的平均速度为零追问，运动员在途中静止了吗？换用网球的光滑轨迹，避免在理想化瞬时折返点求导。
+
+1. 频闪间隔 0.08 s。让学生在 P 处用手比出速度方向。
+2. 初始间隔 0.80 s，两点等高。蓝箭头代表平均速度，虚线沿割线。位置和速度采用不同标尺。
+3. 自动缩到 0.20 s，再让学生寻找平均速度大小超过 4.9 m/s 的最大滑块读数（0.02 s）。间隔为 0.01 s 时读数约 4.96 m/s，不能当作极限值。
+4. 橙箭头表示极限速度，沿切线向右上方。以 P 为原点，位置为 (3τ, 4τ−5τ²)，使用国际单位制。平均速度为 (3,4−5Δt)，取极限得到 (3,4)，瞬时速率为 5 m/s。s 为累计路程。演示只取正间隔，模型在 P 处可导。若速度为零，不能给零矢量指定方向。
+
+教学借鉴 [MIT OCW 二维瞬时速度](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/3-1/)、[PhET 二维运动](https://www.compadre.org/portal/items/detail.cfm?ID=6095) 和 [3Blue1Brown 导数演示](https://www.3blue1brown.com/lessons/derivatives/)，将向量、时间滑块与逼近目标结合。视觉借鉴 [MIT 埃杰顿频闪摄影资料](https://ocw.mit.edu/courses/ec-050-recreate-experiments-from-history-inform-the-future-from-the-past-galileo-january-iap-2010/3cb4bd1fdb1a2429a1024722922dd3f0_MITEC_050IAP10_lec01.pdf) 和 [大都会艺术博物馆藏莫霍利-纳吉光影作品](https://www.metmuseum.org/art/collection/search/265197)。图像与动画为本地原创 SVG，无外部运行依赖。

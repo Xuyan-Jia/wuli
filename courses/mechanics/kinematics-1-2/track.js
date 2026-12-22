@@ -1,3 +1,4 @@
+import {initInstant} from './instant.js';
 import {initSwim} from './swim.js';
 import {initOrbit} from './orbit.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -8,6 +9,7 @@ async function start(){
   initDisplacement(deck);
   initOrbit(deck);
   initSwim(deck);
+  initInstant(deck);
   const slide=document.querySelector('#mk-1-2-01');
   const get=id=>slide.querySelector('#'+id);
   const lap=get('lap'), length=lap.getTotalLength();
