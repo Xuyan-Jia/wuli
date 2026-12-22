@@ -1,26 +1,79 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>§1.2 质点的位移、速度和加速度 · 悟理</title>
-  <meta name="description" content="质点运动学第一章第二节。">
-  <link rel="stylesheet" href="../../../shared/themes/home.css">
-  <link rel="stylesheet" href="../../../shared/themes/chapter.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§1.2 质点的位移、速度和加速度 · 悟理</title>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./track.css">
 </head>
-<body class="chapter-page">
-  <a class="skip-link" href="#main">跳至主要内容</a>
-  <header class="page-width chapter-mast">
-    <a class="wordmark" href="../../../index.html" aria-label="悟理首页"><span class="mark" aria-hidden="true">Φ</span><span class="name">悟理<small>WULI</small></span></a>
-    <nav aria-label="页面位置"><a href="../kinematics/index.html">第一章</a><span aria-hidden="true">/</span><span aria-current="page">§1.2</span></nav>
-  </header>
-  <main id="main" class="page-width chapter-main">
-    <div class="chapter-placeholder">
-      <p class="eyebrow">质点运动学 · §1.2</p>
-      <h1>质点的位移、速度和加速度</h1>
-      <p class="chapter-deck">这一节的课件尚未发布。</p>
-      <a class="course-action" href="../kinematics/index.html#sections-title"><span aria-hidden="true">←</span> 返回分节目录</a>
+<body>
+<a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="mk-1-2-01" class="race" data-step="0" data-background-color="#092e32">
+  <svg viewBox="0 0 1600 900" role="img" aria-label="俯视跑道，沿亮黄色路线跑半圈，再回到起点">
+    <defs>
+      <linearGradient id="clay" x2="1" y2=".7">
+        <stop stop-color="#f36d43"/><stop offset=".52" stop-color="#cb3e27"/><stop offset="1" stop-color="#942a25"/>
+      </linearGradient>
+      <pattern id="grass" width="70" height="70" patternUnits="userSpaceOnUse">
+        <rect width="70" height="70" fill="#0e5652"/><rect width="35" height="70" fill="#105d57"/>
+      </pattern>
+      <pattern id="checks" width="16" height="16" patternUnits="userSpaceOnUse">
+        <rect width="16" height="16" fill="#fff7db"/><path d="M0 0h8v8H0zM8 8h8v8H8z" fill="#33242a"/>
+      </pattern>
+    </defs>
+    <g transform="translate(1156 450) scale(.93) rotate(29)">
+      <rect x="-334" y="-469.66" width="668" height="939.32" rx="334" fill="url(#clay)"/>
+      <rect x="-130" y="-265.66" width="260" height="531.32" rx="130" fill="url(#grass)"/>
+      <g fill="none" stroke="#ffdcc2" stroke-width="2" opacity=".84">
+        <rect x="-130" y="-265.65999999999997" width="260" height="531.32" rx="130"/>
+        <rect x="-164" y="-299.65999999999997" width="328" height="599.32" rx="164"/>
+        <rect x="-198" y="-333.65999999999997" width="396" height="667.32" rx="198"/>
+        <rect x="-232" y="-367.65999999999997" width="464" height="735.32" rx="232"/>
+        <rect x="-266" y="-401.65999999999997" width="532" height="803.32" rx="266"/>
+        <rect x="-300" y="-435.65999999999997" width="600" height="871.32" rx="300"/>
+        <rect x="-334" y="-469.65999999999997" width="668" height="939.32" rx="334"/>
+      </g>
+      <g fill="#ffebce" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700">
+        <text x="-147" y="48">1</text>
+        <text x="-181" y="48">2</text>
+        <text x="-215" y="48">3</text>
+        <text x="-249" y="48">4</text>
+        <text x="-283" y="48">5</text>
+        <text x="-317" y="48">6</text>
+      </g>
+      <rect x="-334" y="-8" width="204" height="16" fill="url(#checks)"/>
+      <path d="M130 0H334M-334 -135.66H-130M130 135.66H334" stroke="#ffe6c9" stroke-width="3"/>
+      <path id="lap" d="M-146 0V-135.66a146 146 0 0 1 292 0V135.66a146 146 0 0 1 -292 0Z" fill="none" stroke="#ffef70" stroke-width="12" stroke-linecap="round"/>
+      <g id="chord" fill="#faffff">
+        <path d="M-146 0H109" stroke="#faffff" stroke-width="8"/><path d="M124 0L95 -15V15Z"/>
+      </g>
+      <g fill="#fff9e7" font-family="Georgia,serif" font-size="44" font-style="italic">
+        <text transform="translate(-116 -32) rotate(-29)">A</text>
+        <text id="endLabel" transform="translate(86 -30) rotate(-29)">B</text>
+      </g>
+      <circle r="14" cx="-146" fill="#092e32" stroke="#fff9e7" stroke-width="6"/>
+      <circle id="runner" r="16" fill="#ffef70" stroke="#092e32" stroke-width="6"/>
+    </g>
+  </svg>
+  <div class="race-copy">
+    <p class="series">悟理　 /　 质点运动学　 /　 § 1.2</p>
+    <h1>质点的位移、<br>速度和加速度</h1>
+    <div class="story" aria-live="polite">
+      <div><h2>跑了一圈，位移有多大？</h2><p>从 A 出发，沿内道跑 400 m，<br>恰好回到起点。</p></div>
+      <div hidden><h2>先跑半圈，到达 B。</h2><p>路程是 200 m。<br>位移的大小也是 200 m 吗？</p></div>
+      <div hidden><h2>位移从起点指向终点。</h2><p>两段直道的中点相距 80 m。<br>\(\Delta\boldsymbol r=\boldsymbol r_B-\boldsymbol r_A=\overrightarrow{AB}\)</p></div>
+      <div hidden><h2>跑完一圈，回到 A。</h2><p>起点和终点重合。<br>\(\Delta\boldsymbol r=\boldsymbol r_A-\boldsymbol r_A=\boldsymbol 0\)</p></div>
     </div>
-  </main>
-</body>
-</html>
+    <div class="lap-values"><span>路程 <b id="distance">0 m</b></span><span>位移大小 <b id="magnitude">0 m</b></span></div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">接上节同一位置可以对应不同时刻。以地面为参考系，将跑者视为质点，先投票，再按右键。黄线记录跑过的路径，白箭头表示位移。理想跑道由半径 40 m 的两个半圆和两段各长 (200−40π) m 的直道组成，A、B 是两段直道的中点。外道宽度为示意。追问：回到 A 时，能断定他此刻停下来了吗？引出平均速度与瞬时速度。</aside>
+</section>
+</div></div>
+<p id="failure" hidden role="alert"></p>
+<script type="module" src="./track.js"></script>
+</body></html>

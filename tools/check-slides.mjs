@@ -310,7 +310,10 @@ try {
       await routes.getByRole('link',{name:/§1\.1.*打开课件/}).click();
       await routes.locator('#mk-1-1-01.present').waitFor();
       await routes.getByRole('link',{name:/返回章节/}).click();
-      for(const n of [2,3,4,5,6]){
+      await routes.locator('.chapter-sections a').nth(1).click();
+      await routes.locator('#mk-1-2-01.present').waitFor();
+      await routes.getByRole('link',{name:/返回章节/}).click();
+      for(const n of [3,4,5,6]){
         await routes.locator('.chapter-sections a').nth(n-1).click();
         await routes.getByText('这一节的课件尚未发布。').waitFor();
         assert.ok(new URL(routes.url()).pathname.endsWith(`/kinematics-1-${n}/index.html`));
@@ -319,6 +322,25 @@ try {
       }
     } finally { await routes.close(); }
     for(const viewport of views){
+      const race=await browser.newPage({viewport,reducedMotion:viewport.width===1600?'no-preference':'reduce'});
+      try{
+        await race.goto(origin+'/courses/mechanics/kinematics-1-2/');
+        await race.locator('#mk-1-2-01.present #runner[cx]').waitFor({timeout:10000});
+        await race.evaluate(()=>document.fonts.ready);
+        for(const step of [0,1,2,3,2,1,0]){
+          const previous=Number(await race.locator('#mk-1-2-01').getAttribute('data-step'));
+          if(step!==previous)await race.keyboard.press(step>previous?'ArrowRight':'ArrowLeft');
+          await race.waitForFunction(s=>document.querySelector('#mk-1-2-01').dataset.step===String(s)&&document.querySelector('#magnitude').textContent!=='…',step,{timeout:5000});
+          assert.equal(await race.locator('#distance').textContent(),['0 m','200 m','200 m','400 m'][step]);
+          assert.equal(await race.locator('#magnitude').textContent(),['0 m','?','80 m','0 m'][step]);
+          assert.equal(await race.locator('#chord').isVisible(),step===2);
+          assert.equal(await race.locator('#magnitude').evaluate(el=>getComputedStyle(el).color),'rgb(250, 255, 255)');
+          const point=await race.locator('#runner').evaluate(el=>[el.cx.baseVal.value,el.cy.baseVal.value]);
+          assert.ok(Math.hypot(point[0]-(step===1||step===2?146:-146),point[1])<0.1);
+          assert.equal(await race.locator('.race-copy .katex-error').count(),0);
+        }
+        console.log(mode,viewport.width,"§1.2 P01 forward and reverse passed");
+      }finally{await race.close()}
       const page=await browser.newPage({viewport,reducedMotion:'reduce'});
       page.setDefaultTimeout(12000);
       const errors=[];
