@@ -1,0 +1,20 @@
+.reveal .slides>section.concave{width:1600px;height:900px;overflow:hidden;text-align:left;background:#faf1db;color:#122f39}
+.concave svg{position:absolute;inset:0;width:100%;height:100%}
+.concave svg text{font:48px KaTeX_Main,var(--r-main-font);fill:#122f39;paint-order:stroke;stroke:#faf1db;stroke-width:7px}
+.concave svg .cc-blue{fill:#124fa2}
+.concave svg .cc-red{fill:#be2d15}
+.cc-copy{position:absolute;left:76px;top:66px;width:686px}
+.reveal .concave .series{font:500 26px/1.4 KaTeX_Main,var(--r-main-font);letter-spacing:2px;color:#315c5d}
+.reveal .concave h1{font:700 85px/1.18 'Songti SC','Noto Serif CJK SC',serif;margin:54px 0 0}
+.cc-story{position:absolute;top:346px;font:400 40px/1.63 var(--r-main-font)}
+.reveal .concave h2{font:600 45px/1.38 var(--r-main-font);color:#b82d17;margin:0 0 23px}
+.concave .katex{font-size:1.08em}
+.cc-foot{position:absolute;top:648px;width:637px;border-top:2px solid #87a69e;padding-top:18px;font:500 40px/1.4 var(--r-main-font);color:#164984}
+.cc-buttons{position:absolute;left:877px;top:724px;display:flex;gap:16px}
+.cc-buttons button{background:transparent;border:2px solid #122f39;color:#122f39;padding:10px 24px;cursor:pointer;font:500 40px/1.3 var(--r-main-font)}
+.cc-buttons button[aria-pressed=true]{color:#fff9e9;background:#122f39}
+.cc-buttons button:is(:hover,:focus-visible){outline:3px solid #be2d15;outline-offset:4px}
+.concave:not([data-step="3"]) :is(.cc-buttons,#cc-result),.concave:is([data-step="0"],[data-step="3"]) #cc-proof,.concave:not([data-step="2"]) #cc-change{display:none}
+.concave[data-step="2"] .cc-foot{top:689px}
+.concave[data-step="2"] #cc-proof>text{display:none}
+.concave[data-step="3"] .cc-foot{font-size:40px;width:680px}

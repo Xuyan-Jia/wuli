@@ -257,7 +257,7 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
     await page.evaluate(()=>document.fonts.ready);
     const ids=await page.locator('.reveal .slides>section').evaluateAll(nodes=>nodes.map(node=>node.id));
-    assert.deepEqual(ids,['mk-1-2-01','mk-1-2-02','mk-1-2-03','mk-1-2-04','mk-1-2-05','mk-1-2-06','mk-1-2-07']);
+    assert.deepEqual(ids,['mk-1-2-01','mk-1-2-02','mk-1-2-03','mk-1-2-04','mk-1-2-05','mk-1-2-06','mk-1-2-07','mk-1-2-08']);
     for(const step of [0,1,2,3,2,1,0,1,2]){
       const previous=Number(await slide.getAttribute('data-step'));
       if(step!==previous)await page.keyboard.press(step>previous?'ArrowRight':'ArrowLeft');
@@ -420,6 +420,35 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
       if(step===2)assert.equal(await accel.locator('#ac-value').textContent(),'7.854 m/s²');
     }
     console.log(mode,viewport.width,'P07 acceleration magnitude, direction and limit passed');
+    for(let i=0;i<4;i++)await page.keyboard.press('ArrowRight');
+    const curve=page.locator('#mk-1-2-08.present');
+    await curve.waitFor();
+    for(const step of [0,1,2,3,2,1,0]){
+      const prev=Number(await curve.getAttribute('data-step'));
+      if(prev!==step)await page.keyboard.press(prev<step?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-2-08[data-step="'+step+'"]');
+      assert.equal(await curve.locator('.katex-error').count(),0);
+      assert.equal(await curve.locator('#cc-result').isVisible(),step===3);
+      if(step===2){
+        await page.waitForFunction(()=>document.querySelector('#cc-change').style.opacity==='1');
+        const tip=await curve.locator('#cc-next').evaluate(el=>
+          new DOMPoint(156.525,0).matrixTransform(el.transform.baseVal.consolidate().matrix).toJSON());
+        assert.ok(Math.hypot(tip.x-1300,tip.y-500)<.01);
+      }
+      if(step===3){
+        for(const sign of [0,1,-1]){
+          const button=curve.locator('[data-trend="'+sign+'"]');
+          await button.click();
+          assert.equal(await button.getAttribute('aria-pressed'),'true');
+          const tip=await curve.locator('#cc-arrow').evaluate(el=>{
+            const end=el.querySelector('#cc-tip').transform.baseVal.getItem(0).matrix.e;
+            return new DOMPoint(end,0).matrixTransform(el.transform.baseVal.consolidate().matrix).toJSON();
+          });
+          assert.ok(Math.hypot(tip.x-1160-205*sign,tip.y-365)<.01);
+        }
+      }
+    }
+    console.log(mode,viewport.width,'P08 velocity difference and three acceleration directions passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}

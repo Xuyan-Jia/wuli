@@ -112,3 +112,14 @@ P02 完成位移的定义、路径依赖性与坐标原点不变性。后续页�
 
 - [MIT 二维瞬时加速度视频](https://www.youtube.com/watch?v=sgymEX-4FxE)、[UCSD 匀速圆周运动模拟](https://ptsai.physics.ucsd.edu/Phys1_Sim_1A_CircularMotionBasic_SimCode01.html)、[Physics Classroom 课堂活动](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Circular-and-Satellite-Motion/Uniform-Circular-Motion/Uniform-Circular-Motion-Exercise/CircMotionActivity.pdf?lang=en-US)。借鉴时间区间收缩、成对矢量和目标值挑战。
 - [赛车遥测图](https://docs.motorlytics.com.au/telemetry/g-force/) 与 [史密森学会藏 Beethoven 平面设计](https://collections.si.edu/search/detail/edanmdm%3Achndm_2019-22-6)。以同心圆和刻度显示固定圆心，保留 P06 赛车造型。图形和交互均在本地实现，放映无需联网。
+
+## P08 减速过弯，加速度朝哪儿？
+
+吴百诗上册第 6 页思考题 1.6。接上一页匀速圆周运动，先请学生在 P 点画加速度，保留答案。观察 Q 点速度，平移箭头后按末速度减初速度作图。最后固定 P 点的轨迹和瞬时速度，分别选择减速、速率不变、加速。再次作图并解释为什么“减速”不能推出“加速度与速度反向”。
+
+在国际单位制中取 y=x²/4，P=(0,0)，Q=(1,1/4)。水平速度为 3−1.5x+0.5x²，竖直速度为水平速度乘 x/2。两点速度分别为 (3,0)、(2,1)，差为 (−1,1)。当 Q 趋近 P 时，由链式法则得 P 点加速度 (−4.5,4.5)。最后的对照实验把水平分量改为 0 和 +4.5，竖直分量保持 +4.5。速度标尺每 m/s 对应 70 px，加速度另用统一标尺。不要用一个有限时间内的速度差直接代替瞬时加速度。
+
+一般证明可在轨迹上选取切线水平、凹侧向上的局部坐标系。对光滑曲线 y=f(x)，切点处 f′=0，若曲率非零、速率非零，则竖直加速度 f″(x)·(dx/dt)²>0。加速度朝向凹侧，但未必沿法线。静止点、拐点等需另行判断。此页只作几何理解，后续自然坐标再推一般公式。
+
+- [GeoGebra 参数曲线上的速度与加速度](https://www.geogebra.org/m/W7yHR8Er)、[切向与法向加速度视频](https://www.youtube.com/watch?v=LQNC7klG0F8)、[Physics Classroom 矢量合成练习](https://www.physicsclassroom.com/getContentAsset/e84519e7-a47a-4bb6-b951-111926d58bf9/a7b0f33b-0cd6-405f-bda0-c4264cc9ff84/vectoradditioninteractive.pdf?language=en)。借鉴移动矢量、先作图后核对和控制变量的交互方式。
+- [惠特尼美术馆 Calder《Big Red》](https://whitney.org/collection/works/2826) 与 [MoMA 米罗展览图录](https://www.moma.org/documents/moma_catalogue_1933_300062190.pdf)。用悬置的色块、弧线和留白组织画面。轨迹、向量和动画均为原创，离线可用。
