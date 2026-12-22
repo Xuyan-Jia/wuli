@@ -19,6 +19,7 @@ export function initDisplacement(deck){
     const o=ORIGINS[origin];
     $('axis-x').setAttribute('d',`M ${o.x} ${o.y} H 950`);
     $('axis-y').setAttribute('d',`M ${o.x} ${o.y} V 72`);
+    $('axis-y-label').setAttribute('x',o.x-22);
     $('rP').setAttribute('d',`M ${o.x} ${o.y} L ${P.x} ${P.y}`);
     $('rQ').setAttribute('d',`M ${o.x} ${o.y} L ${Q.x} ${Q.y}`);
     $('origin-mark').setAttribute('cx',o.x);
