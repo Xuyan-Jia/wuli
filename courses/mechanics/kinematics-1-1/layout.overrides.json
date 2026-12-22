@@ -1,4 +1,111 @@
 {
   "version": 1,
-  "slides": {}
+  "slides": {
+    "mk-1-1-05": {
+      "#st-rail-station-post-label": {
+        "size": 38
+      },
+      "#st-rail-car-post-label": {
+        "size": 38
+      }
+    },
+    "mk-1-1-06": {
+      "#st-coord-copy/div:1/h3:1": {
+        "x": 33
+      },
+      "#st-coord-copy/div:1/p:1": {
+        "x": 33
+      },
+      "#st-coord-copy/div:1/div:1/span:1": {
+        "x": 33
+      },
+      "#st-coord-copy": {
+        "y": -46.66,
+        "x": -16.95
+      },
+      "#st-coord-diagrams/div:1/svg:1/path:1": {
+        "y": -27.53,
+        "x": -10
+      },
+      "#st-coord-diagrams/div:1/svg:1/path:2": {
+        "y": -27.53,
+        "x": -10
+      },
+      "#st-coord-diagrams/div:1/svg:1/path:3": {
+        "y": -27.53,
+        "x": -10
+      },
+      "#st-coord-diagrams/div:1/svg:1/circle:1": {
+        "y": -27.53,
+        "x": -10
+      },
+      "#st-coord-diagrams/div:1/svg:1/circle:2": {
+        "y": -27.53,
+        "x": -10
+      },
+      "#st-coord-diagrams/div:1/svg:1/text:1": {
+        "y": -27.53,
+        "x": -10
+      },
+      "#st-coord-diagrams/div:1/svg:1/text:2": {
+        "y": -27.53,
+        "x": -10
+      },
+      "#st-coord-diagrams/div:1/svg:1/text:3": {
+        "y": -27.53,
+        "x": -10
+      },
+      "#st-coord-diagrams/div:1/svg:1/text:4": {
+        "y": -27.53,
+        "x": -10
+      },
+      "#st-coord-copy/div:2/h3:1": {
+        "x": 27.12
+      },
+      "#st-coord-copy/div:2/p:1": {
+        "x": 27.12
+      },
+      "#st-coord-copy/div:2/div:1/span:1": {
+        "x": 27.12
+      },
+      "#st-coord-copy/div:3/h3:1": {
+        "x": 27
+      },
+      "#st-coord-copy/div:3/p:1": {
+        "x": 27
+      },
+      "#st-coord-copy/div:3/div:1/span:1": {
+        "x": 27
+      }
+    },
+    "mk-1-1-07": {
+      "#st-vector-copy/div:1/h3:1": {
+        "size": 46,
+        "y": -16,
+        "x": -4
+      },
+      "#st-vector-copy/div:1/p:1": {
+        "y": -16,
+        "x": -4
+      },
+      "#st-vector-copy/div:1/div:1/span:1": {
+        "y": -16,
+        "x": -4
+      },
+      "#st-vector-copy/div:2/h3:1": {
+        "size": 46
+      },
+      "#st-vector-copy": {
+        "y": -27
+      }
+    },
+    "mk-1-1-10": {
+      "#st-circle-copy/div:1/div:1/span:1": {
+        "x": 46
+      },
+      "#st-circle-copy/div:1/div:1/span:1/span:1": {
+        "x": -46
+      }
+    }
+  }
 }

@@ -1,4 +1,257 @@
 {
   "version": 1,
-  "slides": {}
+  "slides": {
+    "mk-1-2-01": {
+      "#distance": {
+        "parts": [
+          {
+            "slot": 0,
+            "source": "0 m",
+            "runs": [
+              {
+                "start": 0,
+                "end": 1,
+                "font": "math"
+              },
+              {
+                "start": 2,
+                "end": 3,
+                "font": "math"
+              }
+            ]
+          }
+        ]
+      },
+      "#magnitude": {
+        "parts": [
+          {
+            "slot": 0,
+            "source": "0 m",
+            "runs": [
+              {
+                "start": 0,
+                "end": 1,
+                "font": "math"
+              },
+              {
+                "start": 2,
+                "end": 3,
+                "font": "math"
+              }
+            ]
+          }
+        ]
+      },
+      "div:1/div:1/div:1/p:1": {
+        "parts": [
+          {
+            "slot": 0,
+            "source": "从 A 出发，沿内道跑 400 m，",
+            "runs": [
+              {
+                "start": 2,
+                "end": 3,
+                "font": "math"
+              },
+              {
+                "start": 12,
+                "end": 15,
+                "font": "math",
+                "size": 43
+              },
+              {
+                "start": 15,
+                "end": 16,
+                "font": "math"
+              },
+              {
+                "start": 16,
+                "end": 17,
+                "font": "math",
+                "size": 43
+              }
+            ]
+          }
+        ]
+      },
+      "div:1/div:1/div:3/p:1": {
+        "parts": [
+          {
+            "slot": 0,
+            "source": "两段直道的中点相距 80 m。",
+            "runs": [
+              {
+                "start": 10,
+                "end": 12,
+                "font": "math",
+                "size": 43
+              },
+              {
+                "start": 13,
+                "end": 14,
+                "font": "math",
+                "size": 43
+              }
+            ]
+          }
+        ]
+      },
+      "div:1/div:1/div:2/p:1": {
+        "parts": [
+          {
+            "slot": 0,
+            "source": "路程是 200 m。",
+            "runs": [
+              {
+                "start": 4,
+                "end": 7,
+                "font": "math",
+                "size": 43
+              },
+              {
+                "start": 8,
+                "end": 9,
+                "font": "math",
+                "size": 43
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "source": "位移的大小也是 200 m 吗？",
+            "runs": [
+              {
+                "start": 8,
+                "end": 11,
+                "font": "math",
+                "size": 43
+              },
+              {
+                "start": 12,
+                "end": 13,
+                "font": "math",
+                "size": 43
+              }
+            ]
+          }
+        ]
+      },
+      "div:1/div:1/div:2/h2:1": {
+        "parts": [
+          {
+            "slot": 0,
+            "source": "先跑半圈，到达 B。",
+            "runs": [
+              {
+                "start": 8,
+                "end": 9,
+                "font": "math"
+              }
+            ]
+          }
+        ]
+      },
+      "div:1/div:1/div:4/h2:1": {
+        "parts": [
+          {
+            "slot": 0,
+            "source": "跑完一圈，回到 A。",
+            "runs": [
+              {
+                "start": 8,
+                "end": 9,
+                "font": "math"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "mk-1-2-02": {
+      "div:1/div:1/div:1": {
+        "parts": [
+          {
+            "slot": 0,
+            "source": "从 P 出发，到 Q 停下。",
+            "runs": [
+              {
+                "start": 2,
+                "end": 3,
+                "font": "math"
+              },
+              {
+                "start": 9,
+                "end": 10,
+                "font": "math"
+              }
+            ]
+          }
+        ]
+      },
+      "#route-length": {
+        "font": "math"
+      },
+      "div:1/div:1/div:2/h2:1": {
+        "parts": [
+          {
+            "slot": 0,
+            "source": "白箭头从 P 指向 Q。",
+            "runs": [
+              {
+                "start": 5,
+                "end": 6,
+                "font": "math"
+              },
+              {
+                "start": 10,
+                "end": 11,
+                "font": "math"
+              }
+            ]
+          }
+        ]
+      },
+      "div:1/div:1/div:2": {
+        "parts": [
+          {
+            "slot": 0,
+            "source": "从原点 O 看，起点和终点",
+            "runs": [
+              {
+                "start": 4,
+                "end": 5,
+                "font": "math"
+              }
+            ]
+          }
+        ]
+      },
+      "div:1/div:2/span:2": {
+        "font": "math"
+      },
+      "#displacement-length": {
+        "font": "math"
+      },
+      "#origin-note": {
+        "parts": [
+          {
+            "slot": 0,
+            "source": "把原点从 O 移到 O′，",
+            "runs": [
+              {
+                "start": 5,
+                "end": 6,
+                "font": "math"
+              },
+              {
+                "start": 10,
+                "end": 11,
+                "font": "math"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
 }
