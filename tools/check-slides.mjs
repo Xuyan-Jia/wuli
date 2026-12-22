@@ -57,6 +57,13 @@ async function check(page, mode, step) {
   }
 }
 
+async function capture(page,id) {
+  const jpg = await page.screenshot({type:'jpeg',quality:80});
+  const data = jpg.toString('base64');
+  for (let i=0; i<data.length; i+=6000)
+    console.log('SHOT'+id+'_'+i+' '+data.slice(i,i+6000));
+}
+
 async function checkCoordinates(page,step){
   const slide=page.locator('#mk-1-1-06.present');
   const button=slide.locator('#p6-switch');
@@ -357,6 +364,7 @@ try {
               }
             }
             if(n===6)await checkCoordinates(page,step);
+            if(n===10 && mode==='dev' && viewport.width===1600) await capture(page,step);
           }
         }
         // The last beat of P11 must stop, not enter a leftover review or assignment slide.
