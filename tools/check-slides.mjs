@@ -294,7 +294,8 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}
 }
-\nlet dev,prod,browser;
+
+let dev,prod,browser;
 try {
   await build({logLevel:'error'});
   // Vite's build sets NODE_ENV to production in this process. Enable the
@@ -391,7 +392,8 @@ try {
           assert.equal(await race.locator('.race-copy .katex-error').count(),0);
         }
         console.log(mode,viewport.width,"§1.2 P01 forward and reverse passed");
-      }finally{await race.close()}\n      await checkDisplacement(browser,origin,mode,viewport,shotDir);
+      }finally{await race.close()}
+      await checkDisplacement(browser,origin,mode,viewport,shotDir);
       const page=await browser.newPage({viewport,reducedMotion:'reduce'});
       page.setDefaultTimeout(12000);
       const errors=[];
