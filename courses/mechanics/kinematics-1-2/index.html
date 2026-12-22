@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./orbit.css">
 <link rel="stylesheet" href="./swim.css">
 <link rel="stylesheet" href="./instant.css">
+<link rel="stylesheet" href="./bend.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -286,6 +287,80 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 5–6 页式（1.10）、图 1.6。接泳池例子，往返平均速度为零，不能推出每一刻静止。网球视为质点，忽略阻力，取 g = 10 m/s²。频闪间隔 0.08 s。以 P 为位置原点，从经过 P 起计时，向右、向上为正，x = 3τ，y = 4τ − 5τ²（国际单位制）。平均速度分量为 (3, 4 − 5Δt)，箭头长度代表速度，虚线代表割线。挑战：把时间调到平均速度恰好水平，再调到 0.20 s，观察它的方向。最后一步直接画极限，不代入零作除法。这里只从右侧演示，光滑轨迹上左右导数相同。非零速度沿运动方向与轨迹相切，速率为速度的大小，s 为累计路程。追问：速度大小不变，方向改变，有没有加速度？</aside>
+</section>
+<section id="mk-1-2-06" class="bend" data-step="0" data-background-color="#f8efd9">
+  <svg class="b-film" viewBox="0 0 1600 900" role="img" aria-label="赛车从 P 向上驶入右弯，经过四分之一圆后从 Q 向右驶出。将末速度平移到 P，从初速度箭头尖端指向末速度箭头尖端得到速度增量。">
+    <defs>
+      <pattern id="b-hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+        <path d="M0 0V16" stroke="#247868" stroke-width="5"/>
+      </pattern>
+      <pattern id="b-check" width="36" height="36" patternUnits="userSpaceOnUse">
+        <path d="M0 0H18V18H0ZM18 18H36V36H18Z" fill="#fff6dc"/>
+      </pattern>
+      <path id="b-road" d="M930 920V585A345 345 0 0 1 1275 240H1630"/>
+      <g id="b-racer">
+        <path d="M-38 -26H38V27H-38Z" fill="#091622"/>
+        <path d="M-31 -33V33M29 -33V33" stroke="#10212d" stroke-width="7"/>
+        <g fill="#091722" stroke="#526069" stroke-width="2">
+          <rect x="-51" y="-37" width="31" height="17" rx="4"/><rect x="-51" y="20" width="31" height="17" rx="4"/>
+          <rect x="20" y="-35" width="24" height="15" rx="4"/><rect x="20" y="20" width="24" height="15" rx="4"/>
+        </g>
+        <path d="M-53 -8L-18 -19H4L18 -10L56 -5V5L18 10L4 19H-18L-53 8Z" fill="#ff5128" stroke="#ff9571" stroke-width="2"/>
+        <path d="M-49 0H55" stroke="#fff4cf" stroke-width="5"/>
+        <path d="M-54 -28V28M52 -25V25" stroke="#ff572f" stroke-width="10"/>
+        <ellipse rx="14" ry="11" fill="#092738"/><circle cx="-3" r="8" fill="#ffd951"/>
+      </g>
+      <g id="b-vel" fill="#ffee8b"><path d="M0 -5H197V-18L237 0L197 18V5H0Z"/></g>
+    </defs>
+    <path d="M765 900V580A510 510 0 0 1 1275 70H1600V900Z" fill="#70b49c"/>
+    <path d="M1090 915V585A185 185 0 0 1 1275 400H1620V915Z" fill="url(#b-hatch)"/>
+    <circle cx="1500" cy="110" r="138" fill="#fa6137"/>
+    <g fill="none">
+      <use href="#b-road" stroke="#fdf1d1" stroke-width="232"/>
+      <use href="#b-road" stroke="#e64d30" stroke-width="230" stroke-dasharray="35 35"/>
+      <use href="#b-road" stroke="#163546" stroke-width="187"/>
+      <use href="#b-road" stroke="#bad8cf" stroke-width="162"/>
+      <use href="#b-road" stroke="#163546" stroke-width="158"/>
+      <use href="#b-road" stroke="#668791" stroke-width="3" stroke-dasharray="19 20"/>
+    </g>
+    <rect x="844" y="777" width="172" height="54" fill="url(#b-check)"/>
+    <g id="b-base"><use href="#b-racer" transform="translate(930 585) rotate(-90)"/></g>
+    <use id="b-car" href="#b-racer"/>
+    <text x="836" y="606">P</text><text x="1256" y="190">Q</text>
+    <g id="b-vectors">
+      <use href="#b-vel" transform="translate(930 585) rotate(-90)"/>
+      <text x="858" y="466">𝐯<tspan dy="12" font-size="32">1</tspan></text>
+      <g id="b-second"><use href="#b-vel"/><text x="105" y="62">𝐯<tspan dy="12" font-size="32">2</tspan></text></g>
+      <circle cx="930" cy="585" r="10" fill="#fff7de"/>
+    </g>
+    <g id="b-delta">
+      <path d="M930 348L1167 585" stroke="#fff7de" stroke-width="16"/>
+      <path d="M930 348L1149 567" stroke="#bd321c" stroke-width="9"/>
+      <path d="M1167 585L1121 568L1150 539Z" fill="#bd321c" stroke="#fff7de" stroke-width="3"/>
+      <text x="1120" y="440">Δ𝐯</text>
+    </g>
+  </svg>
+  <div class="b-copy">
+    <p class="series">悟理　 /　 质点运动学　 /　 § 1.2</p>
+    <h1>速率不变，<br>有加速度吗？</h1>
+    <div class="b-story">
+      <div><h2>过弯时车速保持 \(20\,\mathrm{m/s}\)。</h2>赛车用 \(4\,\mathrm s\) 从 \(P\) 开到 \(Q\)，<br>行驶方向转过了 \(90^\circ\)。<br>这段时间里，速度变了吗？</div>
+      <div hidden><h2>速率没变，速度变了。</h2>两支箭头等长，方向不同。<br>初速度向上，末速度向右。<br>\(\Delta\boldsymbol v=\boldsymbol v_2-\boldsymbol v_1\)</div>
+      <div hidden><h2>把两个速度移到同一起点。</h2>从初速度的箭头尖端出发，<br>指向末速度的箭头尖端。<br>速度增量 \(\Delta\boldsymbol v\) 指向哪里？</div>
+      <div hidden><h2>平均加速度指向右下方。</h2>\(\displaystyle\overline{\boldsymbol a}=\frac{\Delta\boldsymbol v}{\Delta t}\)<br>\(\displaystyle|\overline{\boldsymbol a}|=\frac{20\sqrt 2}{4}\,\mathrm{m/s^2}\)<br>\(\phantom{|\overline{\boldsymbol a}|}=5\sqrt 2\,\mathrm{m/s^2}\)</div>
+    </div>
+    <div class="b-task">
+      <button id="b-replay">重放过弯</button>
+      <span class="b-diff">速率变化　\(\Delta v=0\)</span>
+      <div class="b-vote" role="group" aria-label="选择速度增量方向">
+        <button data-dir="nw">↖ 左上</button><button data-dir="ne">↗ 右上</button><button data-dir="se">↘ 右下</button>
+      </div>
+      <output id="b-feedback"></output>
+      <span class="b-size">\(|\Delta\boldsymbol v|=20\sqrt 2\,\mathrm{m/s}\)</span>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 6 页 §1.2.3 式（1.11）、（1.12）与图 1.7。以上一页速度沿切线为起点。俯视地面参考系，取向右、向上为正。忽略车身尺寸，车心沿四分之一圆以恒定速率行驶，弧长 80 m，半径 160/π m。动画压缩时间。按右键观察切向速度，再看末速度平移，平移不改变矢量。选择方向后用红箭头检验。初速度 (0,20)，末速度 (20,0)，速度增量 (20,−20)，两个直角边均为 20 m/s。平均加速度与速度增量同向，分量 (5,−5) m/s²，大小约 7.07 m/s²。强调这是整段的平均加速度，不能据此判断每一刻的加速度方向。若选取的时间越来越短会怎样？引出瞬时加速度。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

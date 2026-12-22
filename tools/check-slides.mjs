@@ -257,7 +257,7 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
     await page.evaluate(()=>document.fonts.ready);
     const ids=await page.locator('.reveal .slides>section').evaluateAll(nodes=>nodes.map(node=>node.id));
-    assert.deepEqual(ids,['mk-1-2-01','mk-1-2-02','mk-1-2-03','mk-1-2-04','mk-1-2-05']);
+    assert.deepEqual(ids,['mk-1-2-01','mk-1-2-02','mk-1-2-03','mk-1-2-04','mk-1-2-05','mk-1-2-06']);
     for(const step of [0,1,2,3,2,1,0,1,2]){
       const previous=Number(await slide.getAttribute('data-step'));
       if(step!==previous)await page.keyboard.press(step>previous?'ArrowRight':'ArrowLeft');
@@ -370,6 +370,30 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
       }
     }
     console.log(mode,viewport.width,'P05 chord, velocity limit and reverse passed');
+    for(let i=0;i<4;i++)await page.keyboard.press('ArrowRight');
+    const bend=page.locator('#mk-1-2-06.present');
+    await bend.waitFor();
+    for(const step of [0,1,2,3,2,1,0]){
+      const prev=Number(await bend.getAttribute('data-step'));
+      if(step!==prev)await page.keyboard.press(prev<step?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-2-06[data-step="'+step+'"]');
+      assert.equal(await bend.locator('.katex-error').count(),0);
+      assert.equal(await bend.locator('#b-vectors').isVisible(),step>0);
+      assert.equal(await bend.locator('#b-delta').isVisible(),step===3);
+      if(step===0){
+        await bend.locator('#b-replay').click();
+        await page.waitForFunction(()=>document.querySelector('#b-car').getAttribute('transform').endsWith('rotate(0)'));
+      }
+      if(step===2){
+        await page.waitForFunction(()=>document.querySelector('#b-second').getAttribute('transform')==='translate(930 585)');
+        for(const dir of ['nw','ne','se']){
+          await bend.locator('[data-dir="'+dir+'"]').click();
+          assert.equal(await bend.locator('#b-delta').isVisible(),dir==='se');
+          assert.ok((await bend.locator('#b-feedback').textContent()).length);
+        }
+      }
+    }
+    console.log(mode,viewport.width,'P06 quarter turn, vector translation and quiz passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}

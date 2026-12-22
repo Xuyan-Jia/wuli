@@ -89,3 +89,12 @@ P02 完成位移的定义、路径依赖性与坐标原点不变性。后续页�
 4. 橙箭头表示极限速度，沿切线向右上方。以 P 为原点，位置为 (3τ, 4τ−5τ²)，使用国际单位制。平均速度为 (3,4−5Δt)，取极限得到 (3,4)，瞬时速率为 5 m/s。s 为累计路程。演示只取正间隔，模型在 P 处可导。若速度为零，不能给零矢量指定方向。
 
 教学借鉴 [MIT OCW 二维瞬时速度](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/3-1/)、[PhET 二维运动](https://www.compadre.org/portal/items/detail.cfm?ID=6095) 和 [3Blue1Brown 导数演示](https://www.3blue1brown.com/lessons/derivatives/)，将向量、时间滑块与逼近目标结合。视觉借鉴 [MIT 埃杰顿频闪摄影资料](https://ocw.mit.edu/courses/ec-050-recreate-experiments-from-history-inform-the-future-from-the-past-galileo-january-iap-2010/3cb4bd1fdb1a2429a1024722922dd3f0_MITEC_050IAP10_lec01.pdf) 和 [大都会艺术博物馆藏莫霍利-纳吉光影作品](https://www.metmuseum.org/art/collection/search/265197)。图像与动画为本地原创 SVG，无外部运行依赖。
+
+## P06 速率不变，有加速度吗？
+
+教材上册第 6 页 §1.2.3，式（1.11）、（1.12），图 1.7。接 P05 速度沿切线的结论。先重放赛车过弯，投票判断加速度是否为零。下一步显示两条等长的切向速度，再将末速度平移至初速度起点，让学生指出差矢量的方向。选左上意味着把减法做反了，右上对应矢量和。选对后显示红箭头，按右键计算平均加速度。
+
+地面参考系，俯视图向右、向上为正。四分之一圆弧长 80 m，速率 20 m/s，用时 4 s，演示用 2.2 s 压缩播放。两个速度分别为 (0,20) 与 (20,0) m/s。速度增量大小为 20√2 m/s，速率变化为零。平均加速度为 (5,−5) m/s²，只描述整段时间。追问若只观察入弯后很短一段时间，红箭头的方向会怎样变化？下一页引入瞬时加速度。
+
+- [MIT 圆周运动加速度方向视频](https://www.youtube.com/watch?v=l_NW5pPXhg4)、[Physics Classroom 互动练习](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Circular-and-Satellite-Motion/Uniform-Circular-Motion/Uniform-Circular-Motion-Exercise/CircMotionActivity.pdf?lang=en-US)、[GeoGebra 轨迹与速度矢量](https://www.geogebra.org/m/uxsjhpzr)。把切向速度、矢量平移和方向判断做成可重复的课堂练习。
+- [Géo Ham 1936 摩纳哥大奖赛海报](https://classicvintageposters.com/1936-monaco-grand-prix-fine-art-print-poster-ap6755/) 与 [古根海姆藏康定斯基《构成八号》](https://www.guggenheim.org/artwork/1924)。取赛车海报的色彩分区和几何构图中的圆弧、斜线节奏。赛车、赛道、箭头及运动均为原创 SVG 和 JavaScript，离线可用。

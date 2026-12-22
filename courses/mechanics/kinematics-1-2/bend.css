@@ -1,0 +1,21 @@
+.reveal .slides>section.bend{width:1600px;height:900px;overflow:hidden;background:#f8efd9;text-align:left;color:#102e40}
+.b-film{position:absolute;inset:0;width:100%;height:100%}
+.b-film text{font:48px KaTeX_Main,serif;fill:#fff8e0;paint-order:stroke;stroke:#163546;stroke-width:8px}
+.b-copy{position:absolute;left:76px;top:66px;width:690px}
+.reveal .bend .series{font:500 26px/1.3 var(--r-main-font);letter-spacing:2px;color:#315c5d}
+.reveal .bend h1{font:700 89px/1.15 'Songti SC','Noto Serif CJK SC',serif;margin:45px 0 0}
+.b-story{position:absolute;top:322px;font:400 40px/1.55 var(--r-main-font)}
+.reveal .bend h2{font:600 45px/1.42 var(--r-main-font);color:#ae321c;margin:0 0 19px}
+.bend .katex{font-size:1.08em}
+.b-task{position:absolute;top:658px;width:645px;padding-top:20px;border-top:2px solid #8ba9a0;font:400 40px/1.4 var(--r-main-font)}
+.b-task button{font:500 40px/1.3 var(--r-main-font);padding:8px 22px;background:#15394a;color:#fff7de;border:0;cursor:pointer}
+.b-task button:is(:hover,:focus-visible){outline:4px solid #d34b25;outline-offset:4px}
+.b-task button[aria-pressed=true]{background:#a22e19}
+#b-feedback{display:block;margin-top:10px}
+.bend:not([data-step="0"]) #b-replay,.bend:not([data-step="1"]) .b-diff,.bend:not([data-step="2"]) .b-vote,.bend:not([data-step="3"]) .b-size,.bend[data-step="0"] #b-vectors,.bend:not([data-step="3"]):not([data-answer="se"]) #b-delta{display:none}
+.bend:not([data-step="0"]) :is(#b-car,#b-base){opacity:.33}
+.bend[data-step="3"] .b-story{line-height:1.97}
+.bend[data-step="3"] .b-task{top:691px}
+.bend[data-step="3"] .b-story{line-height:1.88}
+.b-vote{display:flex;gap:18px}
+#b-vel path{stroke:#163546;stroke-width:3;paint-order:stroke}
