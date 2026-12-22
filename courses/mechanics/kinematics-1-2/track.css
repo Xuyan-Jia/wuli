@@ -1,0 +1,14 @@
+body {background:#092e32}
+.reveal .slides>section.race {width:1600px;height:900px;overflow:hidden;background:#092e32;color:#fff6df;text-align:left}
+.race svg {position:absolute;inset:0;width:100%;height:100%}
+.race-copy {position:absolute;inset:76px auto auto 80px;width:680px}
+.reveal .race .series {font:500 26px/1.3 var(--r-main-font);color:#adcdc4;letter-spacing:2px}
+.reveal .race h1 {margin-top:70px;font:700 96px/1.19 'Songti SC','Noto Serif CJK SC',serif;letter-spacing:2px}
+.race .story {position:absolute;top:419px;width:100%}
+.reveal .race h2 {font:600 48px/1.32 var(--r-main-font);color:#ffef70}
+.reveal .race .story p {margin-top:25px;font:400 40px/1.55 var(--r-main-font)}
+.race .readout {position:absolute;top:663px;width:602px;border-top:2px solid #67938c;padding-top:20px;display:grid;grid-template-columns:46% 54%;font:500 30px/1.4 var(--r-main-font)}
+.race .readout span {display:flex;gap:20px;align-items:baseline}
+.race .readout b {font:500 48px/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
+#distance {color:#ffef70}
+#failure {position:fixed;inset:30%;color:white;background:#092e32;z-index:10}
