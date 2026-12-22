@@ -19,8 +19,8 @@ async function start(){
     get('distance').textContent=Math.round(m)+' m';
   }
   function show(){
-    if(deck.getCurrentSlide()!==slide)return;
     cancelAnimationFrame(frame);
+    if(deck.getCurrentSlide()!==slide)return;
     const step=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=step;
     panels.forEach((el,i)=>el.hidden=i!==step);

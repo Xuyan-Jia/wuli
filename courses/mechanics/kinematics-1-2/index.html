@@ -75,95 +75,79 @@
   <aside class="notes">接上节同一位置可以对应不同时刻。以地面为参考系，将跑者视为质点，先投票，再按右键。黄线记录跑过的路径，白箭头表示位移。理想跑道由半径 40 m 的两个半圆和两段各长 (200−40π) m 的直道组成，A、B 是两段直道的中点。外道宽度为示意。追问：回到 A 时，能断定他此刻停下来了吗？引出平均速度与瞬时速度。</aside>
 </section>
 
-<section id="mk-1-2-02" class="displacement" data-step="0" data-background-color="#f3efe5">
+<section id="mk-1-2-02" class="displacement" data-step="0" data-background-color="#092e32">
+  <svg class="atlas" viewBox="0 0 1600 900" role="img" aria-label="每格 100 米，P 到 Q 向右六格、向上两格半。黄线是所选路线，白箭头表示位移。">
+    <defs>
+      <pattern id="survey" width="100" height="100" patternUnits="userSpaceOnUse">
+        <path d="M100 0H0V100" fill="none" stroke="#75c8b6" stroke-width="2" opacity=".32"/>
+        <path d="M0 8V0H8" fill="none" stroke="#bde3d6" stroke-width="4"/>
+      </pattern>
+      <linearGradient id="wash"><stop stop-color="#092e32"/><stop offset="1" stop-color="#092e32" stop-opacity="0"/></linearGradient>
+      <marker id="mint" markerWidth="8" markerHeight="6" refX="10" refY="3" orient="auto">
+        <path d="M0 0L8 3L0 6L2 3Z" fill="#83efd0"/>
+      </marker>
+      <marker id="snow" markerWidth="6" markerHeight="5" refX="7" refY="2.5" orient="auto">
+        <path d="M0 0L6 2.5L0 5L1 2.5Z" fill="white"/>
+      </marker>
+    </defs>
+    <rect x="600" width="1000" height="900" fill="#104447"/>
+    <g id="isolines" fill="none" stroke="#4aac93" opacity=".38"></g>
+    <rect width="600" height="900" fill="#092e32"/>
+    <rect x="600" width="1000" height="900" fill="url(#survey)"/>
+    <rect x="600" width="230" height="900" fill="url(#wash)"/>
+    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path id="route-direct" d="M800 500L1400 250"/>
+      <path id="route-street" d="M800 500V250H1400"/>
+      <path id="route-park" d="M800 500V150H1400V250"/>
+    </g>
+    <g id="vectorLayer">
+      <g fill="none" stroke="#83efd0" stroke-width="5" marker-end="url(#mint)">
+        <path id="rP"/><path id="rQ"/>
+      </g>
+      <path id="displacementVector" d="M800 500L1400 250" stroke="white" stroke-width="8" marker-end="url(#snow)"/>
+      <text x="1020" y="358" fill="white">Δ𝐫</text>
+      <g fill="#83efd0">
+        <text id="rP-label">𝐫<tspan dy="12" font-size="32">P</tspan></text>
+        <text id="rQ-label">𝐫<tspan dy="12" font-size="32">Q</tspan></text>
+        <circle id="origin-mark" r="10"/><text id="origin-label"/>
+      </g>
+    </g>
+    <g fill="#092e32" stroke="white" stroke-width="5">
+      <circle cx="800" cy="500" r="12"/><circle cx="1400" cy="250" r="12"/>
+    </g>
+    <g fill="#fff6df"><text x="740" y="522">P</text><text x="1432" y="263">Q</text></g>
+    <circle id="traveller" r="14" fill="#ffef70" stroke="#092e32" stroke-width="5"/>
+    <path d="M800 84v-12h100v12" fill="none" stroke="#ddf1eb" stroke-width="4"/>
+    <text x="920" y="90" fill="#ddf1eb" style="font-size:40px">100 m</text>
+  </svg>
   <div class="d02-copy">
-    <p class="d02-kicker">悟理　 /　 质点运动学　 /　 § 1.2 · P02</p>
-    <h1 class="d02-title">路线不同，<br>位移相同。</h1>
-    <p class="d02-lead">从 P 到 Q，可以走过不同的轨迹。先看路线怎样改变，再找出那个始终不变的量。</p>
-    <div id="d02-formula" class="d02-equation fragment">
-      \(\Delta\boldsymbol r=\boldsymbol r_Q-\boldsymbol r_P=\overrightarrow{PQ}\)
+    <p class="series">悟理　 /　 质点运动学　 /　 § 1.2</p>
+    <h1 class="d02-title">路程与位移</h1>
+    <div class="d02-lead">
+      <div><h2>换条路，位移会变吗？</h2>从 P 出发，到 Q 停下。<br>选一条路线，再试试另外两条。<br>黄线的长度就是路程。</div>
+      <div hidden><h2>白箭头从 P 指向 Q。</h2>从原点 O 看，起点和终点<br>各有一个位置矢量。<br>怎样用它们表示位移？</div>
+      <div hidden id="d02-formula"><h2>位移是位矢的增量。</h2>
+        \(\Delta\boldsymbol r=\boldsymbol r_Q-\boldsymbol r_P=\overrightarrow{PQ}\)<br>
+        <span id="origin-note"></span>
+      </div>
+      <div hidden id="d02-bound"><h2>走哪条路能取等号？</h2>
+        路程是标量，位移是矢量。<br>
+        \(\Delta s\geq|\Delta\boldsymbol r|\)<br>
+        沿直线走且不折返时取等号。
+      </div>
     </div>
-    <div id="d02-compare" class="d02-compare">
-      <article><h2>位移　\(\Delta\boldsymbol r\)</h2><strong>矢量</strong><p>只由初、末位置决定</p></article>
-      <article><h2>路程　\(\Delta s\)</h2><strong>标量</strong><p>取决于实际运动轨迹</p></article>
-    </div>
-    <div id="d02-bound" class="d02-bound fragment">
-      <strong>\(\Delta s\geq |\Delta\boldsymbol r|\)</strong>
-      只有沿直线且不改变方向，路程才等于位移的大小。
-    </div>
-  </div>
-  <div class="d02-map-panel">
-    <div class="d02-map-head"><span>同一对端点 · 三种路径</span><span class="plate-no">FIELD NOTE　02 / 06</span></div>
-    <svg class="d02-map-svg" viewBox="0 0 1000 620" role="img" aria-label="坐标原点 O、初位置 P、末位置 Q，以及三条连接 P 和 Q 的不同路线。金色箭头表示位移。">
-      <defs>
-        <pattern id="d02-grid" width="100" height="100" patternUnits="userSpaceOnUse">
-          <path d="M100 0H0V100" class="d02-grid-line"/>
-        </pattern>
-        <marker id="d02-axis-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 0L10 5L0 10Z" fill="#667b7d"/>
-        </marker>
-        <marker id="d02-position-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0 0L10 5L0 10Z" fill="#637d86"/>
-        </marker>
-        <marker id="d02-displacement-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto">
-          <path d="M0 0L10 5L0 10Z" fill="#c18a2c"/>
-        </marker>
-      </defs>
-      <rect x="0" y="0" width="1000" height="620" fill="#f8f6ef"/>
-      <rect x="40" y="20" width="920" height="520" fill="url(#d02-grid)"/>
-      <g class="d02-contour">
-        <path d="M300 95C365 38 490 45 545 102S685 154 760 116 900 84 950 120"/>
-        <path d="M285 112C355 60 480 66 532 120S680 176 755 139 892 111 948 145"/>
-        <path d="M270 130C340 82 470 87 520 140S670 198 748 161 884 136 940 170"/>
-        <path d="M530 485C590 425 690 435 735 478S860 532 945 480"/>
-        <path d="M548 502C610 448 700 455 748 498S870 552 950 505"/>
-        <path d="M65 290C125 260 170 270 198 305S260 350 305 335"/>
-        <path d="M60 310C122 282 165 292 190 326S250 369 295 355"/>
-      </g>
-      <g id="coordinateAxes">
-        <path id="axis-x" class="d02-axis" d="M120 520H950" marker-end="url(#d02-axis-arrow)"/>
-        <path id="axis-y" class="d02-axis" d="M120 520V72" marker-end="url(#d02-axis-arrow)"/>
-      </g>
-      <text id="axis-x-label" class="d02-axis-label" x="950" y="566">x</text>
-      <text id="axis-y-label" class="d02-axis-label" x="98" y="70">y</text>
-      <g class="d02-routes">
-        <path id="route-direct" class="d02-route" d="M220 420L820 160"/>
-        <path id="route-street" class="d02-route active" d="M220 420L220 160L820 160"/>
-        <path id="route-park" class="d02-route" d="M220 420L420 420L420 80L820 80L820 160"/>
-      </g>
-      <g id="vectorLayer" class="fragment">
-        <path id="rP" class="d02-vector-position" d="M120 520L220 420" marker-end="url(#d02-position-arrow)"/>
-        <path id="rQ" class="d02-vector-position" d="M120 520L820 160" marker-end="url(#d02-position-arrow)"/>
-        <path id="displacementVector" class="d02-vector-displacement" d="M220 420L820 160" marker-end="url(#d02-displacement-arrow)"/>
-        <text id="rP-label" class="d02-vector-label" x="144" y="458">r<tspan baseline-shift="sub" font-size="70%">P</tspan></text>
-        <text id="rQ-label" class="d02-vector-label" x="505" y="320">r<tspan baseline-shift="sub" font-size="70%">Q</tspan></text>
-        <text class="d02-vector-label gold" x="520" y="270">Δr</text>
-        <circle id="origin-mark" class="d02-origin" cx="120" cy="520" r="8"/>
-        <text id="origin-label" class="d02-origin-label" x="98" y="552">O</text>
-      </g>
-      <circle class="d02-place" cx="220" cy="420" r="10"/>
-      <text class="d02-place-label" x="188" y="392">P</text><text class="d02-place-sub" x="162" y="370">初位置</text>
-      <circle class="d02-place" cx="820" cy="160" r="10"/>
-      <text class="d02-place-label" x="840" y="152">Q</text><text class="d02-place-sub" x="840" y="178">末位置</text>
-      <circle id="traveller" cx="220" cy="420" r="10"/>
-      <path d="M65 585H165" stroke="#536b72" stroke-width="5"/><path d="M65 579V591M165 579V591" stroke="#536b72" stroke-width="3"/>
-      <text x="180" y="592" fill="#8b9891" font-size="18" font-family="PingFang SC, sans-serif">100 m</text>
-    </svg>
-    <div class="d02-readout" aria-live="polite">
-      <span>当前路线：<strong id="route-name">沿街道</strong>　·　<strong id="route-status">路程 <span id="route-length">860 m</span></strong></span>
-      <span>位移大小：<strong id="displacement-length">654 m</strong>　<span id="origin-note" class="origin-note">原点 O：位置矢量从 O 出发</span></span>
-    </div>
-    <div class="d02-route-controls" aria-label="选择运动路线">
-      <button type="button" data-route="direct" aria-pressed="false">01　直线</button>
-      <button type="button" data-route="street" aria-pressed="true">02　沿街道</button>
-      <button type="button" data-route="park" aria-pressed="false">03　绕行</button>
-      <button type="button" id="origin-toggle" class="origin-control" aria-pressed="false">更换原点 O → O′</button>
+    <div class="measures" aria-live="polite">
+      <span>路程 <b id="route-length"></b></span>
+      <span>位移大小 <b id="displacement-length"></b></span>
     </div>
   </div>
-  <div class="d02-footer"><span>位移是位置矢量的增量，不是运动轨迹的长度。</span><span>WULI　/　MECHANICS　/　01.2</span></div>
-  <aside class="notes">本页对应吴百诗《大学物理（上册）》2019 彩色版第 1 章 §1.2.1，印刷页 4–5（PDF 第 17–18 页），重点是式（1.7）及位移、路程的区别。先让学生切换三条路线：起点 P、终点 Q 不变，路程随路径改变；再按右键显示位置矢量 r_P、r_Q 和位移矢量 Δr。强调 Δr=r_Q−r_P=PQ，位移只与始末位置有关。切换原点 O/O′：两个位置矢量改变，但它们的差不变。最后比较 Δs 与 |Δr|，指出只有沿直线且不改变方向时二者才相等。图为原创示意坐标图，每个网格间隔 100 m；三条路径长度分别由 SVG 几何计算，非真实城市道路测量。备课参考：OpenStax University Physics Vol.1 §4.1；MIT OCW 8.01SC 1.3；PhET Moving Man（后续速度图像页）；PASCO Displacement 交互；UPV Position and Trajectory Vector 视频。设计参考：Otl Aicher 慕尼黑奥运视觉系统、Harry Beck 伦敦地铁图的图解化、Bruno Munari 的视觉传达方法。图形为原创 SVG，不复制上述作品。</aside>
+  <div class="d02-route-controls" role="group" aria-label="路线与原点">
+    <button data-route="direct">直达</button><button data-route="street">沿街</button><button data-route="park">绕行</button>
+    <button id="origin-toggle" hidden>平移原点</button>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗《大学物理》上册式（1.7）。固定地面参考系，先投票，再依次选沿街、绕行和直达。每格 100 m，直达距离为 650 m。动画仅示意路径，不比较速度。按右键，从 O 出发沿 OP 再沿 PQ，得到 OQ。若 P、Q 对应 t 和 t+Δt，则 Δr = r(t+Δt) − r(t)。平移一次原点，两位矢同时减去 OO′，差不变。最后让学生选取等号的路线，追问中途停留、沿直线折返各有何影响。停留不增加路程，折返会增加路程。下一问，位移的大小是否等于两个位矢大小之差？</aside>
 </section>
-
 </div></div>
 <p id="failure" hidden role="alert"></p>
 <script type="module" src="./track.js"></script>

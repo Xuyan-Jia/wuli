@@ -257,32 +257,36 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.evaluate(()=>document.fonts.ready);
     const ids=await page.locator('.reveal .slides>section').evaluateAll(nodes=>nodes.map(node=>node.id));
     assert.deepEqual(ids,['mk-1-2-01','mk-1-2-02']);
-    for(const step of [0,1,2,3,2,1,0]){
+    for(const step of [0,1,2,3,2,1,0,1,2]){
       const previous=Number(await slide.getAttribute('data-step'));
       if(step!==previous)await page.keyboard.press(step>previous?'ArrowRight':'ArrowLeft');
       await page.waitForFunction(s=>document.querySelector('#mk-1-2-02').dataset.step===String(s),step);
-      assert.equal(await slide.locator('#vectorLayer').evaluate(el=>el.classList.contains('visible')),step>=1);
-      assert.equal(await slide.locator('#d02-formula').evaluate(el=>el.classList.contains('visible')),step>=2);
-      assert.equal(await slide.locator('#d02-bound').evaluate(el=>el.classList.contains('visible')),step>=3);
+      assert.equal(await slide.locator('#vectorLayer').isVisible(),step>=1);
+      assert.equal(await slide.locator('#d02-formula').isVisible(),step===2);
+      assert.equal(await slide.locator('#d02-bound').isVisible(),step>=3);
       assert.equal(await slide.locator('.katex-error').count(),0);
       const title=slide.locator('.d02-title');
       assert.ok(parseFloat(await title.evaluate(el=>getComputedStyle(el).fontSize))>=64);
       const lead=slide.locator('.d02-lead');
-      assert.ok(parseFloat(await lead.evaluate(el=>getComputedStyle(el).fontSize))>=32);
+      assert.ok(parseFloat(await lead.evaluate(el=>getComputedStyle(el).fontSize))>=40);
       if(shotDir)await slide.screenshot({path:`${shotDir}/${mode}-${viewport.width}-p02-step-${step}.png`});
     }
     const deltaBefore=await slide.locator('#displacementVector').getAttribute('d');
+    const endpoint=slide.locator("#traveller");
     const posPBefore=await slide.locator('#rP').getAttribute('d');
     const posQBefore=await slide.locator('#rQ').getAttribute('d');
-    for(const [route,length] of [['direct','654 m'],['street','860 m'],['park','1020 m']]){
+    for(const [route,length] of [['direct','650 m'],['street','850 m'],['park','1050 m']]){
       await slide.locator(`button[data-route="${route}"]`).click();
       assert.equal(await slide.getAttribute('data-route'),route);
+      await page.waitForSelector('#mk-1-2-02[data-animation="done"]');
+      assert.deepEqual(await endpoint.evaluate(el=>[el.cx.baseVal.value,el.cy.baseVal.value]),[1400,250]);
       assert.equal(await slide.locator('#route-length').textContent(),length);
       assert.equal(await slide.locator(`button[data-route="${route}"]`).getAttribute('aria-pressed'),'true');
       assert.equal(await slide.locator('#displacementVector').getAttribute('d'),deltaBefore);
-      assert.equal(await slide.locator('#displacement-length').textContent(),'654 m');
+      assert.equal(await slide.locator('#displacement-length').textContent(),'650 m');
     }
     await slide.locator('#origin-toggle').click();
+    if(shotDir)await slide.screenshot({path:`${shotDir}/${mode}-${viewport.width}-shift.png`});
     assert.notEqual(await slide.locator('#rP').getAttribute('d'),posPBefore);
     assert.notEqual(await slide.locator('#rQ').getAttribute('d'),posQBefore);
     assert.equal(await slide.locator('#displacementVector').getAttribute('d'),deltaBefore);
@@ -290,6 +294,8 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await slide.locator('#origin-toggle').click();
     assert.equal(await slide.locator('#rP').getAttribute('d'),posPBefore);
     assert.equal(await slide.locator('#rQ').getAttribute('d'),posQBefore);
+    await page.keyboard.press('ArrowRight');
+    await page.waitForSelector('#d02-bound:visible');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}
