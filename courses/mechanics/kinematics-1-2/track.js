@@ -1,7 +1,7 @@
-import {createSlides} from '../../../shared/components/slides.js';
+import {createSlides} from '../../../shared/components/slides.js';\nimport {initDisplacement} from './displacement.js';
 
 async function start(){
-  const deck=await createSlides();
+  const deck=await createSlides();\n  initDisplacement(deck);
   const slide=document.querySelector('#mk-1-2-01');
   const get=id=>slide.querySelector('#'+id);
   const lap=get('lap'), length=lap.getTotalLength();
