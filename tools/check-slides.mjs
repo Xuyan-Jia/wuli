@@ -275,10 +275,10 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     const posPBefore=await slide.locator('#rP').getAttribute('d');
     const posQBefore=await slide.locator('#rQ').getAttribute('d');
     for(const [route,length] of [['direct','654 m'],['street','860 m'],['park','1020 m']]){
-      await slide.locator(`[data-route="${route}"]`).click();
+      await slide.locator(`button[data-route="${route}"]`).click();
       assert.equal(await slide.getAttribute('data-route'),route);
       assert.equal(await slide.locator('#route-length').textContent(),length);
-      assert.equal(await slide.locator(`[data-route="${route}"]`).getAttribute('aria-pressed'),'true');
+      assert.equal(await slide.locator(`button[data-route="${route}"]`).getAttribute('aria-pressed'),'true');
       assert.equal(await slide.locator('#displacementVector').getAttribute('d'),deltaBefore);
       assert.equal(await slide.locator('#displacement-length').textContent(),'654 m');
     }

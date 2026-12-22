@@ -86,8 +86,9 @@ export function initDisplacement(deck){
     if(step===0)selectRoute(selected,false);
   }
 
-  slide.querySelectorAll('[data-route]').forEach(button=>{
-    button.addEventListener('click',()=>selectRoute(button.dataset.route,true));
+  slide.querySelector('.d02-route-controls').addEventListener('click',event=>{
+    const button=event.target.closest('button[data-route]');
+    if(button)selectRoute(button.dataset.route,true);
   });
   $('origin-toggle').addEventListener('click',()=>{
     origin=origin==='O'?'O2':'O';
