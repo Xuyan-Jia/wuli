@@ -485,6 +485,29 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
       if(step===3)assert.equal(await xa.locator('#xa-zero').getAttribute('transform'),'translate(795 500)');
     }
     console.log(mode,viewport.width,'P10 distance difference passed');
+    await page.goto(origin+'/courses/mechanics/kinematics-1-3/#/mk-1-3-01');
+    const axes=page.locator('#mk-1-3-01.present');
+    await axes.locator('#drawing circle').first().waitFor();
+    if(mode==='dev')await page.locator('.we-entry').waitFor();
+    for(const [choice,hint] of [[1,'x 坐标'],[2,'y 坐标'],[0,'高度']]){
+      await axes.locator('.quiz button').nth(choice).click();
+      assert.ok((await axes.locator('output').textContent()).includes(hint));
+    }
+    await axes.locator('.view').click();
+    await page.waitForFunction(()=>document.querySelector('#drawing circle').getAttribute('cx')==='1350');
+    const points=await axes.locator('#drawing circle[r="10"]').evaluateAll(nodes=>nodes.map(p=>[+p.getAttribute('cx'),+p.getAttribute('cy')]));
+    assert.deepEqual(points,[[1350,705],[1049,189]]);
+    for(const n of [1,2,3,4,5,4,3,2,1,0]){
+      await page.keyboard.press(n>Number(await axes.getAttribute('data-step'))?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-3-01[data-step="'+n+'"]');
+      assert.equal(await axes.locator('.answer').isVisible(),n===5);
+      assert.equal(await axes.locator('.measure').count(),n===0?0:2);
+      assert.equal(await axes.locator('.katex-error').count(),0);
+    }
+    await axes.locator('.view').click();
+    await page.waitForFunction(()=>document.querySelector('#drawing').textContent.includes('z'));
+    assert.equal(await axes.locator('output').textContent(),'');
+    console.log(mode,viewport.width,'§1.3 P01 quiz, projection, components and direction passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}
@@ -561,7 +584,10 @@ try {
       await routes.locator('.chapter-sections a').nth(1).click();
       await routes.locator('#mk-1-2-01.present').waitFor();
       await routes.getByRole('link',{name:/返回章节/}).click();
-      for(const n of [3,4,5,6]){
+      await routes.getByRole("link",{name:/§1[.]3.*打开课件/}).click();
+      await routes.locator("#mk-1-3-01.present").waitFor();
+      await routes.getByRole("link",{name:/返回章节/}).click();
+      for(const n of [4,5,6]){
         await routes.locator('.chapter-sections a').nth(n-1).click();
         await routes.getByText('这一节的课件尚未发布。').waitFor();
         assert.ok(new URL(routes.url()).pathname.endsWith(`/kinematics-1-${n}/index.html`));

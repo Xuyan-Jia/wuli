@@ -1,0 +1,21 @@
+body{background:#0a1730}
+.reveal .slides>section.axes{width:1600px;height:900px;overflow:hidden;color:#f7faff;background:radial-gradient(ellipse at 77% 49%,#173e78,#0a1730 59%);text-align:left}
+.space{position:absolute;inset:0;width:100%;height:100%}
+.space text{font:italic 42px KaTeX_Main,serif;stroke:#112956;stroke-width:6;paint-order:stroke;stroke-linejoin:round}
+.space text.measure{font-style:normal}
+.copy{position:absolute;left:76px;top:76px;width:680px}
+.axes .series{font:26px KaTeX_Main,var(--r-main-font);letter-spacing:2px;color:#adc5ed}
+.reveal .axes h1{margin:55px 0 60px;font:400 88px/1.16 'Zhuque Fangsong',serif}
+.reveal .axes h2{font:500 46px/1.35 var(--r-main-font);color:#ffce6c}
+.story{font:40px/1.5 var(--r-main-font)}
+.axes .story p{margin:24px 0}
+.story .katex{font-size:1.08em}
+.axes button{font:italic 42px KaTeX_Main,serif;color:inherit;background:#10294e;border:2px solid #618cca;padding:9px 34px;cursor:pointer;border-radius:5px}
+.axes button:hover,.axes button:focus-visible,.axes button[aria-pressed=true]{border-color:#80f9ed;color:#80f9ed;background:#183d62}
+.quiz{display:flex;gap:18px}
+.story output{display:block;margin-top:19px;color:#8df5e9}
+.axes .view{position:absolute;right:30px;top:60px;padding:10px 15px;font:36px var(--r-main-font)}
+.axes[data-step="5"] .ask,.axes:not([data-step="5"]) .answer{display:none}
+.axes .answer{color:#ffce6c}
+.axes .story p.dx{color:#ff998d}
+.axes .story p.dy{color:#5ffbe1}

@@ -1,26 +1,71 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>§1.3 用直角坐标表示位移、速度和加速度 · 悟理</title>
-  <meta name="description" content="质点运动学的小节入口。">
-  <link rel="stylesheet" href="../../../shared/themes/home.css">
-  <link rel="stylesheet" href="../../../shared/themes/chapter.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§1.3 用直角坐标表示位移、速度和加速度 · 悟理</title>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./axes.css">
 </head>
-<body class="chapter-page">
-  <a class="skip-link" href="#main">跳至主要内容</a>
-  <header class="page-width chapter-mast">
-    <a class="wordmark" href="../../../index.html" aria-label="悟理首页"><span class="mark" aria-hidden="true">Φ</span><span class="name">悟理<small>WULI</small></span></a>
-    <nav aria-label="页面位置"><a href="../kinematics/index.html">第一章</a><span aria-hidden="true">/</span><span aria-current="page">§1.3</span></nav>
-  </header>
-  <main id="main" class="page-width chapter-main">
-    <div class="chapter-placeholder">
-      <p class="eyebrow">质点运动学 · §1.3</p>
-      <h1>用直角坐标表示位移、速度和加速度</h1>
-      <p class="chapter-deck">这一节的课件尚未发布。</p>
-      <a class="course-action" href="../kinematics/index.html#sections-title"><span aria-hidden="true">←</span> 返回分节目录</a>
+<body>
+<a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="mk-1-3-01" class="axes" data-step="0" data-background-color="#0a1730">
+  <svg class="space" viewBox="0 0 1600 900" data-layout-unit role="img" aria-label="固定直角坐标系中，初末两点同在高度为两米的平面内。白色箭头从 P 指向 Q。">
+    <defs>
+      <linearGradient id="sheet" x2=".25" y2="1"><stop stop-color="#2483ff" stop-opacity=".72"/><stop offset="1" stop-color="#284dbe" stop-opacity=".14"/></linearGradient>
+      <radialGradient id="light"><stop stop-color="#74ccff" stop-opacity=".38"/><stop offset="1" stop-color="#74ccff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="drawing"></g>
+  </svg>
+  <div class="copy">
+    <p class="series">悟理　 /　 质点运动学　 /　 §1.3　直角坐标系</p>
+    <h1>位移的三个分量</h1>
+    <div class="story">
+      <div>
+        <h2>从 P 到 Q，哪一维没变？</h2>
+        <p>初位置　\(P\,(5,-6,2)\,\mathrm m\)<br>末位置　\(Q\,(-2,6,2)\,\mathrm m\)</p>
+        <p>位移平行于哪个坐标面？</p>
+        <div class="quiz"><button>Oxy</button><button>Oyz</button><button>Ozx</button></div>
+        <output aria-live="polite"></output>
+      </div>
+      <div hidden>
+        <h2>末坐标减去初坐标</h2>
+        <p class="dx">\(\Delta x=-2-5=-7\,\mathrm m\)</p>
+        <p class="dy">\(\Delta y=6-(-6)=12\,\mathrm m\)</p>
+        <p>\(\Delta z=2-2=0\,\mathrm m\)</p>
+        <p>两点等高，位移平行于 \(Oxy\) 面。</p>
+      </div>
+      <div hidden>
+        <h2>用三个分量写出位移</h2>
+        <p>\(\Delta\boldsymbol r=\boldsymbol r_2-\boldsymbol r_1\)</p>
+        <p>\(=\Delta x\,\boldsymbol i+\Delta y\,\boldsymbol j+\Delta z\,\boldsymbol k\)</p>
+        <p>\(=(-7\boldsymbol i+12\boldsymbol j)\,\mathrm m\)</p>
+        <p>彩色箭头表示分量矢量，<br>不表示质点实际走过的路径。</p>
+      </div>
+      <div hidden>
+        <h2>位移有多大？</h2>
+        <p>\(|\Delta\boldsymbol r|=\sqrt{\Delta x^2+\Delta y^2+\Delta z^2}\)</p>
+        <p>\(=\sqrt{(-7)^2+12^2+0^2}\,\mathrm m\)</p>
+        <p>\(=\sqrt{193}\,\mathrm m\approx13.9\,\mathrm m\)</p>
+        <p>沿三个相互垂直的坐标轴分解，<br>分量的平方和就是模的平方。</p>
+      </div>
+      <div hidden>
+        <h2>位移指向哪里？</h2>
+        <p>与三个正轴的夹角依次为<br>\(\alpha,\ \beta,\ \gamma\)，方向余弦为</p>
+        <p>\(\displaystyle(\cos\alpha,\cos\beta,\cos\gamma)\)</p>
+        <p>\(\displaystyle=\frac{(\Delta x,\Delta y,\Delta z)}{|\Delta\boldsymbol r|}=\frac{(-7,12,0)}{\sqrt{193}}\)</p>
+        <p class="ask">哪一个角是钝角？</p><p class="answer">\(\Delta x&lt;0\)，所以 \(\alpha\) 是钝角。</p>
+      </div>
     </div>
-  </main>
-</body>
-</html>
+  </div>
+  <button class="view" aria-pressed="false">俯视</button>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 7 页思考题 1.6、图 1.9、式（1.15）。固定右手直角坐标系，每格 1 m。先读出 P、Q 的位矢，再找相同的坐标。位移平行于 Oxy 面，图中箭头位于 z=2 m 处。切换俯视，读出向左七格、向上十二格。斜视图不保角，不要直接量屏幕上的夹角。i、j、k 为三个正轴的单位矢量。非零位移才有方向余弦，α 为钝角、β 为锐角、γ 为直角。交换起终点，哪些量变号？下一页让时间间隔趋于零。</aside>
+</section>
+</div></div>
+<p id="failure" hidden role="alert"></p>
+<script type="module" src="./axes.js"></script>
+</body></html>
