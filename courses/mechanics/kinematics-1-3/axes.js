@@ -1,3 +1,4 @@
+import {initVole} from "./vole.js";
 import {initFlight} from "./flight.js";
 import {createSlides} from '../../../shared/components/slides.js';
 
@@ -85,6 +86,7 @@ choices.forEach((button,i)=>button.onclick=()=>{
 });
 createSlides().then(deck=>{
   initFlight(deck);
+  initVole(deck);
   function update(){
     const n=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=n;

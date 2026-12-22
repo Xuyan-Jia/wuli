@@ -544,6 +544,39 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.keyboard.press('ArrowLeft');
     await axes.waitFor();
     console.log(mode,viewport.width,'§1.3 P02 strobe, secant, velocity and reverse passed');
+    for(let i=0;i<6;i++)await page.keyboard.press('ArrowRight');
+    const vole=page.locator('#mk-1-3-03.present');
+    await vole.waitFor();
+    for(const step of [0,1,2,3,4,5,4,3,2,1,0]){
+      const prev=Number(await vole.getAttribute('data-step'));
+      if(step!==prev)await page.keyboard.press(prev<step?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-3-03[data-step="'+step+'"]');
+      assert.equal(await vole.locator('.katex-error').count(),0);
+      assert.equal(await vole.locator('#vo-vector').isVisible(),[1,2,5].includes(step));
+      assert.equal(await vole.locator('#vo-arc').isVisible(),step===4);
+      if(step===3){
+        for(const [i,hint] of [[0,'正的'],[1,'为负']]){
+          await vole.locator('.vole-vote button').nth(i).click();
+          assert.ok((await vole.locator('output').textContent()).includes(hint));
+        }
+      }
+      if(step===1||step===5){
+        const range=vole.locator('input');
+        for(const t of step===1?[15]:[0,7.2/.62,15,9.1/.44,25]){
+          if(!Number.isInteger(t))await vole.locator('.vole-jump button').nth(t<15?0:1).click();
+          else if(step===5)await range.fill(String(t));
+          const vector=await vole.locator('#vo-vector').evaluate(p=>{
+            const a=p.getPointAtLength(0),b=p.getPointAtLength(p.getTotalLength());
+            return [a.x,a.y,b.x-a.x,b.y-a.y];
+          });
+          const k=step===5?13:32;
+          const expected=[922+5.5*(28+t*(7.2-.31*t)),283-5.5*(30+t*(.22*t-9.1)),k*(7.2-.62*t),k*(9.1-.44*t)];
+          assert.ok(vector.every((n,i)=>Math.abs(n-expected[i])<.001));
+        }
+        if(step===5)await range.blur();
+      }
+    }
+    console.log(mode,viewport.width,'§1.3 P03 vole tangent, quadrant, zero components and reverse passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}

@@ -26,9 +26,25 @@
 - [摩根图书馆藏 Abbott 多重曝光摄影](https://www.themorgan.org/photographs/436963)、[MIT 科学摄影展](https://arts.mit.edu/wp-content/uploads/2014/07/ABBOTT-PRESS-RELEASE-MIT1.pdf)、[Poster House 瑞士网格海报展](https://swissgrid.posterhouse.org/)。用等时球影表现运动节奏，直角网格同时承担尺度和构图功能。
 - [PhET 抛体互动](https://clixplatform.tiss.ac.in/phet/en/simulation/legacy/projectile-motion.html)、[Physics Classroom 教学材料](https://www.physicsclassroom.com/getattachment/Teacher-Toolkits/Projectile-Motion-%281%29/Projectile-Motion-PDF-Version/ProjectileMotion.pdf?ext=.pdf)、[斜抛最高点教学视频](https://www.youtube.com/watch?v=eDSCIWAP-D0)、[Projectile Motion](https://www.youtube.com/watch?v=83NmtaE7fEk)。把预测与即时反馈、逐帧读图、对称时刻比较做成可倒放的本地活动。所有球影和矢量均由运动方程生成，无需远端媒体。
 
+## P03 小田鼠往哪儿跑？
+
+教材上册第 8 页例 1.3、想想看 1.8。沿用第 3–4 页例 1.2 的方程和 §1.1 P11 的雪地情境。图示区间为 0 到 25 s，正 x 向右，正 y 向上。雪景为原创插画，图上白点代表田鼠。
+
+1. 读位置。15 s 时位置为 (66.25, −57) m。先遮住速度箭头，请学生判断只看位矢能否知道速度方向。
+2. 对 x、y 分别求导再代入时刻，得到速度 (−2.1, −2.5) m/s。位矢指向第四象限，速度从当前位置沿切线指向左下。轨迹图两轴均为 5.5 逻辑像素每米，速度标尺为 32 逻辑像素每米每秒。位矢和速度长度不能直接比较。
+3. 算速率。√(2.1² + 2.5²) ≈ 3.3 m/s。比较速度与相邻一小段轨迹的方向。
+4. 辨方向。将速度平移到方向图原点。50° 和 −130° 相差半圈，正切相同。选 50° 时，让学生看两个分量的符号。
+5. 从正 x 轴算起，逆时针为正。atan2(−2.5, −2.1) ≈ −130.03°，与逆时针约 230° 等价。用分量正负判断象限，也可处理反正切比值无定义的轴向情形。
+6. 想想看 1.8。滑动时刻或直接跳到 t₁ = 7.2/0.62 s 与 t₂ = 9.1/0.44 s。依次向右下、竖直向下、左下、水平向左、左上运动。按钮按未舍入的值定位，读数保留两位小数。为了容纳全程的速度变化，这一步的速度标尺改为 13 逻辑像素每米每秒。
+
+### 教学与视觉参考
+
+- [GeoGebra 参数曲线速度演示](https://www.geogebra.org/m/W7yHR8Er)、[切矢量与速度视频](https://www.youtube.com/watch?v=-veEpMvq_XM)、[分量判断游戏](https://www.onlinemathlearning.com/trig-vectors-game.html)。用切向箭头跟随质点，加入相反方向的二选一问题，答错时反馈分量符号。
+- [Woodland Trust 田鼠照片](https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/field-vole)、[史密森尼亚洲艺术博物馆《Mice》](https://asia-archive.si.edu/object/S2003.8.2094/)、[美国国家公园管理局 Charley Harper 专题](https://www.nps.gov/people/charley-harper.htm)。观察短耳、圆背与小眼的形态，以简化色块组织皮毛和雪地，把草茎和松林控制在画面下沿。插画、方向盘和轨迹都在本地绘制，不加载外部媒体。
+
 ## 本节后续覆盖计划
 
-- 速度应用。例 1.3 小田鼠的瞬时速度与象限，想想看 1.7、1.8。
+- 速度应用。想想看 1.7，利用圆周运动的切向速度与旋转方向判断位置象限。
 - 加速度。式（1.21）至（1.25）及方向余弦，区分分量和模。联系参考课件第 43–55 页的积分、消参和方向判断。
 - 学校《习题-上册》第一章第 6 题用于从运动方程求加速度及轨迹，第 1、2、7 题用于从加速度反求运动，第 5 题用于约束关系。第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
 

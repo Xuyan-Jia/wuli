@@ -1,0 +1,26 @@
+.reveal .slides>section.snowfield{width:1600px;height:900px;overflow:hidden;color:#f6f7eb;text-align:left}
+.snow-art,.vole-chart{position:absolute;inset:0;width:100%;height:100%}
+.vole-chart{pointer-events:none}
+.vole-chart text{font:40px KaTeX_Main,serif;fill:#e4f5f4;paint-order:stroke;stroke:#1c394d;stroke-width:6}
+#vo-grid text{font-size:31px}
+#vo-true text{fill:#ffd361}
+.vole-copy{position:absolute;left:69px;top:65px;width:750px}
+.vole-meta{font:27px KaTeX_Main,var(--r-main-font);color:#b1dbdd;letter-spacing:2px}
+.reveal .snowfield h1{font:400 83px/1.2 'Zhuque Fangsong',serif;margin:46px 0}
+.reveal .snowfield h2{font:500 46px/1.3 var(--r-main-font);color:#ffda89}
+.vole-story{font:40px/1.55 var(--r-main-font)}
+.vole-story p{margin:21px 0}
+.vole-story .katex{font-size:1.09em}
+.snowfield button{font:40px KaTeX_Main,var(--r-main-font);background:#163247;color:#fff5dd;border:2px solid #96cbcd;border-radius:6px;padding:7px 27px;min-width:170px;margin-right:20px;cursor:pointer}
+.snowfield button:hover,.snowfield button[aria-pressed=true]{color:#102c43;background:#ffdb85;border-color:#ffdb85}
+.vole-story output{display:block;color:#ffe29a;margin-top:14px}
+.vo-bottom{position:absolute;left:808px;width:752px;top:700px;font:40px KaTeX_Main,var(--r-main-font);text-align:center}
+#vo-caption{background:#183849;padding:7px 20px;display:inline-block;color:#ffde8e;border-radius:6px}
+.vo-bottom label:not([hidden]){display:flex;gap:18px;align-items:center;color:#122e41;margin:38px 45px 0}
+.vo-bottom input{flex:1;accent-color:#a24523;height:38px;cursor:pointer}
+#vo-now{min-width:204px;text-align:left}
+.snowfield[data-step="5"] #vo-grid text{display:none}
+.snowfield[data-step="5"] .vole-story p{margin:17px 0}
+.snowfield[data-step="3"] .vole-story p{margin:16px 0}
+.snowfield[data-step="5"] .vo-bottom{top:684px}
+.snowfield[data-step="5"] .vo-bottom label{margin-top:42px}

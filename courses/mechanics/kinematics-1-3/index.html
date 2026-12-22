@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./axes.css">
 <link rel="stylesheet" href="./flight.css">
+<link rel="stylesheet" href="./vole.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -134,6 +135,110 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 7–8 页，图 1.10、式（1.16）至（1.20）。原创新例，平面内 z=0。球影每隔 0.1 s 记录一次，球的尺寸为示意，每格 1 m。先比较等时水平间距。第 2 拍把滑块向左拉，白箭头是平均速度，虚线连结测量端点。由 y(1+h)−y(1)=−5h² 推出竖直平均速度，亦可从左侧取极限。第 3 拍点号表示对时间求导。第 4 拍拖动时间，白箭头表示瞬时速度，橙、青为分量，重合时只画合速度。末拍比较 0.5 s 和 1.5 s，速度为 (8,±5,0) m/s，速率均为 √89 m/s，方向不同。端点取飞行段的单侧极限。追问若水平分量也为负，如何判断象限？接教材例 1.3。</aside>
+</section>
+<section class="snowfield" id="mk-1-3-03" data-step="0" data-background-color="#142b45">
+  <svg class="snow-art" data-layout-unit viewBox="0 0 1600 900" role="img" aria-label="冬夜雪地里，一只小田鼠从枯草间跑过">
+    <defs>
+      <linearGradient id="snow-sky" x2="0" y2="1"><stop stop-color="#11233c"/><stop offset=".68" stop-color="#204859"/><stop offset="1" stop-color="#80adb2"/></linearGradient>
+      <g id="snow-pine" fill="currentColor"><path d="M0 0l-21 59 9-4-24 48 18-8-34 64 40-12-3 35H8l-2-36 44 11-29-57 14 4-24-51 10 6Z"/></g>
+      <g id="snow-grass" stroke="#876442" stroke-width="3" fill="none">
+        <path d="M0 0Q12-70-29-169M0 0Q-12-73-57-102M3 0Q14-61 40-89"/>
+        <path stroke="#deb477" stroke-width="8" stroke-linecap="round" d="M-23-151l-12-26M-48-95l-17-14M32-79l16-17"/>
+      </g>
+    </defs>
+    <rect width="1600" height="900" fill="url(#snow-sky)"/>
+    <g id="snow-stars"/>
+    <path d="M0 797Q275 684 549 760T1120 754L1600 723V900H0" fill="#7095a2"/>
+    <g id="snow-woods"/>
+    <path fill="#adcad2" d="M0 773Q223 728 476 794T974 784Q1337 717 1600 767V900H0Z"/>
+    <path d="M0 799Q320 774 591 810T1192 802Q1432 778 1600 822V900H0Z" fill="#e7f2ef"/>
+    <use href="#snow-grass" transform="translate(146 875) rotate(-9)"/>
+    <use href="#snow-grass" transform="translate(201 865) scale(.68)"/>
+    <g transform="translate(397 833)">
+      <ellipse cx="24" cy="13" rx="180" ry="12" fill="#b1ccd2"/>
+      <path d="M100-21Q148 1 216-11T311-8" stroke="#754c32" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M-117-26Q-104-68-42-89C10-120 103-105 128-47Q145-10 106 0L-29 3Q-97 4-117-26" fill="#aa5331"/>
+      <path d="M-119-27Q-54-130 74-95Q-20-96-46-35L-26-3Q-94 0-119-27" fill="#e29551"/>
+      <path d="M-117-22Q-92-30-58-10L43-8Q95-33 110-10L94 3H-41Q-97 5-117-22" fill="#ffe4ad"/>
+      <path d="M-42-49Q-73-91-38-85Q-12-82-29-53" fill="#753e2d"/><ellipse cx="-44" cy="-67" rx="10" ry="12" fill="#eb996d"/>
+      <circle cx="-82" cy="-42" r="7" fill="#142334"/><circle cx="-84" cy="-44" r="2" fill="white"/><circle cx="-117" cy="-25" r="5" fill="#2f2730"/>
+      <path stroke="#573729" stroke-width="2" fill="none" d="M-99-23l-35-12m37 17-43 1m44 3-36 9"/>
+      <path d="M-48-5l-31 14h39l15-14M72-11L41 4h54l10-18" fill="#81422c"/>
+    </g>
+    <use href="#snow-grass" transform="translate(684 897) scale(.6)"/>
+  </svg>
+  <div class="vole-copy">
+    <p class="vole-meta">悟理　 /　 §1.3　速度　 /　 教材例 1.3</p>
+    <h1>小田鼠往哪儿跑？</h1>
+    <div class="vole-story">
+      <div>
+        <h2>还记得雪地里的脚印吗？</h2>
+        <p>\(x=-0.31t^2+7.2t+28\)<br>\(y=0.22t^2-9.1t+30\)</p>
+        <p>时间用秒，坐标用米。<br>求 \(t=15\,\mathrm s\) 时的速率和速度方向。</p>
+      </div>
+      <div hidden>
+        <h2>先求导，再代入时刻</h2>
+        <p>\(v_x=-0.62t+7.2\)<br>\(v_y=0.44t-9.1\)　（SI）</p>
+        <p>当 \(t=15\,\mathrm s\) 时，<br>\(\boldsymbol v=(-2.1\boldsymbol i-2.5\boldsymbol j)\,\mathrm{m/s}\)。</p>
+      </div>
+      <div hidden>
+        <h2>位置在右下，速度指向左下</h2>
+        <p>\(v=\sqrt{v_x^2+v_y^2}\)<br>\(\phantom{v}=\sqrt{(-2.1)^2+(-2.5)^2}\,\mathrm{m/s}\)<br>\(\phantom{v}\approx3.3\,\mathrm{m/s}\)</p>
+        <p>位矢从原点出发，速度沿轨迹切线。</p>
+      </div>
+      <div hidden>
+        <h2>两个角的正切相同，选哪个？</h2>
+        <p>\(\displaystyle\tan\theta=\frac{-2.5}{-2.1}\approx1.19\)</p>
+        <p>从 \(x\) 轴正向起，逆时针为正。</p>
+        <div class="vole-vote"><button>50°</button><button>−130°</button></div>
+        <output aria-live="polite"></output>
+      </div>
+      <div hidden>
+        <h2>用分量的正负确定象限</h2>
+        <p>\(v_x&lt;0,\ v_y&lt;0\)，速度指向第三象限。</p>
+        <p>\(\theta\approx50^\circ-180^\circ=-130^\circ\)</p>
+        <p>顺时针转 \(130^\circ\)，也可以说<br>逆时针转 \(230^\circ\)。</p>
+      </div>
+      <div hidden>
+        <h2>哪一刻开始向左？向上？</h2>
+        <p>令 \(v_x=0\)，得 \(t_1\approx11.61\,\mathrm s\)。<br>令 \(v_y=0\)，得 \(t_2\approx20.68\,\mathrm s\)。</p>
+        <p>分量变号时，田鼠停了吗？</p>
+        <div class="vole-jump"><button>跳到 t₁</button><button>跳到 t₂</button></div>
+      </div>
+    </div>
+  </div>
+  <svg class="vole-chart" data-layout-unit viewBox="0 0 1600 900" role="img" aria-label="田鼠的等比例平面轨迹、位矢和切向速度，或平移到原点的速度方向图">
+    <defs>
+      <marker id="vo-tip" markerWidth="22" markerHeight="22" refX="20" refY="11" markerUnits="userSpaceOnUse" orient="auto"><path fill="#ffd361" d="M0 1L22 11 0 21 5 11Z"/></marker>
+      <marker id="vo-blue" markerWidth="20" markerHeight="20" refX="18" refY="10" markerUnits="userSpaceOnUse" orient="auto"><path fill="#90e9fd" d="M0 1L20 10 0 19Z"/></marker>
+    </defs>
+    <g id="vo-map">
+      <g id="vo-grid"/>
+      <path d="M922 90V680M903 283H1480M1470 275L1482 283 1470 291M914 102L922 89 930 102" stroke="#cde9ee" stroke-width="3" fill="none"/>
+      <text x="850" y="82">y/m</text><text x="1491" y="292">x/m</text><text x="873" y="327">O</text>
+      <path id="vo-path" fill="none" stroke="#e4f3ef" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+      <path id="vo-r" fill="none" stroke="#90e9fd" stroke-width="5" marker-end="url(#vo-blue)"/>
+      <path id="vo-vector" fill="none" stroke="#ffd361" stroke-width="7" marker-end="url(#vo-tip)"/>
+      <circle id="vo-dot" r="10" fill="#fffdf0" stroke="#132740" stroke-width="3"/>
+      <text x="1330" y="603" id="vo-time">15 s</text>
+    </g>
+    <g id="vo-dial" transform="translate(1180 380)">
+      <circle r="276" stroke="#8fb7bf" fill="#122f40" stroke-width="2"/>
+      <g id="vo-ticks"/>
+      <path d="M-273 0H273M0-273V273M263-7L273 0 263 7M-7-263L0-273 7-263" stroke="#d0f3ee" stroke-width="3" fill="none"/>
+      <text x="292" y="10">x</text><text x="-12" y="-295">y</text>
+      <g id="vo-false"><path d="M0 0L138.6-165" stroke="#90e9fd" stroke-width="6" marker-end="url(#vo-blue)"/><text x="43" y="-105">50°</text></g>
+      <g id="vo-true"><path d="M0 0L-138.6 165" stroke="#ffd361" stroke-width="7" marker-end="url(#vo-tip)"/><text x="22" y="151">−130°</text></g>
+      <path id="vo-arc" fill="none" stroke="#ffd361" stroke-width="4" marker-end="url(#vo-tip)"/>
+      <circle r="7" fill="#fffdf0"/>
+    </g>
+  </svg>
+  <div class="vo-bottom">
+    <div id="vo-caption"></div>
+    <label hidden><span id="vo-now"></span><input type="range" min="0" max="25" step="any" value="15" aria-label="田鼠运动时刻（秒）"></label>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材上册第 8 页，例 1.3 与想想看 1.8，接例 1.2。白点表示 15 秒时的位置 (66.25,−57) m，蓝箭头为位矢，金箭头为速度，两者的单位与标尺不同。将速度平移到方向盘中心，主值约 50° 的反正切无法区分相反方向。用 atan2(−2.5,−2.1) 得 −130.03°。末步按 t₁、t₂ 定位精确根。先向右下，再向左下，最后向左上。两个分量不会同时为零。运动方程按教材设定，图示 0 到 25 s。雪景为插画，田鼠的朝向不代表各时刻的速度。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
