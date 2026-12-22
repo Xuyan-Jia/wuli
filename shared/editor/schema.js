@@ -6,6 +6,8 @@ export const fonts = Object.freeze({
   fang: ["朱雀仿宋", "'Zhuque Fangsong', 'FangSong', serif"],
   kai: ["楷体", "'Kaiti SC', 'STKaiti', 'KaiTi', serif"],
   system: ["系统无衬线", "system-ui, sans-serif"],
+  arial: ["Arial", "Arial, 'Liberation Sans', sans-serif"],
+  math: ["KaTeX Main", "KaTeX_Main, serif"],
   georgia: ["Georgia", "Georgia, serif"],
 });
 export const layoutFiles = Object.freeze({
@@ -24,6 +26,33 @@ const ranges = {x:[-4000,4000],y:[-4000,4000],sx:[.08,12],sy:[.08,12],size:[6,30
 const simpleId = /^[a-zA-Z][a-zA-Z0-9_-]{0,95}$/;
 export const limits = Object.freeze({body:320000, elements:1800});
 
+function validType(key,value){
+  if(key==='size')return Number.isFinite(value)&&value>=6&&value<=300;
+  if(key==='font')return typeof value==='string'&&Object.hasOwn(fonts,value);
+  return key==='color'&&typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value);
+}
+function validParts(parts){
+  const string=s=>typeof s==='string'&&s.length<=4096&&s.trim().length>0;
+  const index=n=>Number.isInteger(n)&&n>=0;
+  if(!Array.isArray(parts)||!parts.length||parts.length>128)return false;
+  const used=new Set();
+  for(const p of parts){
+    if(!plain(p)||Object.keys(p).some(k=>!['slot','source','text','runs'].includes(k))||
+       !index(p.slot)||p.slot>=128||used.has(p.slot)||!string(p.source)||
+       ('text' in p&&!string(p.text))||!Array.isArray(p.runs)||p.runs.length>512)return false;
+    used.add(p.slot);
+    let cursor=0;
+    for(const run of p.runs){
+      if(!plain(run))return false;
+      const {start,end,...style}=run;
+      if(!index(start)||!index(end)||start<cursor||end<=start||end>(p.text??p.source).length||
+         !Object.keys(style).length||!Object.entries(style).every(([k,v])=>validType(k,v)))return false;
+      cursor=end;
+    }
+  }
+  return true;
+}
+
 export function isLayout(v) {
   if(!plain(v) || v.version !== 1 || Object.keys(v).length !== 2 || !plain(v.slides)) return false;
   let count=0;
@@ -35,11 +64,9 @@ export function isLayout(v) {
         if(Object.hasOwn(ranges,prop)){
           const [min,max]=ranges[prop];
           if(!Number.isFinite(value) || value<min || value>max) return false;
-        } else if(prop==="font"){
-          if(typeof value!=="string" || !Object.hasOwn(fonts,value)) return false;
-        } else if(prop==="color"){
-          if(typeof value!=="string" || !/^#[0-9a-f]{6}$/i.test(value)) return false;
-        } else return false;
+        } else if(prop==='parts'){
+          if(!validParts(value))return false;
+        } else if(!validType(prop,value))return false;
       }
     }
   }

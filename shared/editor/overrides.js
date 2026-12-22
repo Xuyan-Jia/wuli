@@ -1,3 +1,4 @@
+import {textRenderer,wrapper} from './text.js';
 import { emptyLayout, endpoint, fonts, isLayout } from './schema.js';
 
 const idPattern=/^[a-zA-Z_][a-zA-Z0-9_.:-]{0,95}$/;
@@ -23,7 +24,7 @@ export function elementKey(el,slide) {
       steps.unshift('#'+node.id);break;
     }
     const tag=node.localName.toLowerCase();
-    const peers=[...node.parentElement.children].filter(child=>child.localName.toLowerCase()===tag);
+    const peers=[...node.parentElement.children].filter(child=>!child.matches(wrapper)&&child.localName.toLowerCase()===tag);
     steps.unshift(tag+':'+(peers.indexOf(node)+1));
   }
   return steps.join('/');
@@ -37,7 +38,7 @@ export function locateElement(slide,key) {
       if(!el||!slide.contains(el)) return null;
     } else {
       const [tag,n]=step.split(':');
-      el=[...el.children].filter(child=>child.localName.toLowerCase()===tag)[Number(n)-1];
+      el=[...el.children].filter(child=>!child.matches(wrapper)&&child.localName.toLowerCase()===tag)[Number(n)-1];
       if(!el) return null;
     }
   }
@@ -67,7 +68,7 @@ export async function getLayout(course) {
 // state controlled by the lesson (including the existing transform and SVG pose).
 export function layoutApplier(slides) {
   const byId=new Map(slides.map(s=>[s.id,s]));
-  const states=new Map();
+  const states=new Map(),text=textRenderer();
   function write(el,props){
     let state=states.get(el);
     if(!state){state=new Map();states.set(el,state);}
@@ -88,6 +89,7 @@ export function layoutApplier(slides) {
   function set(slideId,key,values){
     const slide=byId.get(slideId),el=slide&&locateElement(slide,key);
     if(!el) return false;
+    text.set(el,values.parts);
     // Keep saved styles and the whole diagram pose, but never separate its geometry.
     // Do not mutate the teacher's saved layout.
     if(el.matches('[data-layout-unit] *')) {
@@ -122,6 +124,7 @@ export function layoutApplier(slides) {
         if(el){seen.add(el);set(slideId,key,values);}
       }
     }
+    text.prune(seen);
     for(const el of states.keys()) if(!seen.has(el)) write(el,{});
   }
   function originalFontFamily(el) {

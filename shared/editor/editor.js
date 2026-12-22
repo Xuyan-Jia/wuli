@@ -1,4 +1,6 @@
 import './editor.css';
+import {textTools} from './format.js';
+import {wrapper} from './text.js';
 import { elementKey, isSVGPart } from './overrides.js';
 import { endpoint, fonts, isLayout, layoutFiles, round, songFallback } from './schema.js';
 import { bounds, fontLabel, marqueeElements, outermost } from './selection.js';
@@ -17,11 +19,12 @@ function visible(el) {
   return (r.width>0||r.height>0)&&cs.visibility==='visible'&&Number(cs.opacity)>0;
 }
 function atomic(el) {
+  el=el.closest(wrapper)?.parentElement??el;
   return el.closest('[data-layout-unit]') || el.closest('.katex') || el.closest('button,label') || el;
 }
 function selectable(el,slide){
   return el instanceof Element && el!==slide && slide.contains(el) &&
-    !el.matches('[data-layout-unit] *') &&
+    !el.closest(wrapper) && !el.matches('[data-layout-unit] *') &&
     !el.closest('aside.notes,.p4-cues,.katex-mathml,defs,clipPath,mask,marker,pattern') &&
     !el.matches(blocked) && !el.closest('.fragment:not(.visible)') &&
     (!el.closest('.katex')||el.matches('.katex')) && (!el.closest('button,label')||el.matches('button,label')) &&
@@ -29,7 +32,7 @@ function selectable(el,slide){
 }
 function nameOf(el) {
   const id=el.id?' #'+el.id:'';
-  const direct=[...el.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE).map(node=>node.textContent).join('').trim();
+  const direct=[...el.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE||node.matches?.(wrapper)).map(node=>node.textContent).join('').trim();
   const heading=el.matches('div,header,article,figure')?el.querySelector(':scope > h1,:scope > h2,:scope > h3,:scope > figcaption'):null;
   const label=el.querySelector(':scope > svg[aria-label]')?.getAttribute('aria-label');
   const content=(el.getAttribute('aria-label')||el.getAttribute('alt')||direct||heading?.textContent||label||'').replace(/\s+/g,' ').trim().slice(0,32);
@@ -83,7 +86,21 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     <label class="we-layers">当前画面的元素<select data-we="items"><option value="">点击画面选择元素</option></select></label>
     <div class="we-selection"><p class="we-hint" data-we="selection">点击选中，拖动移动；拖动蓝框右下角缩放。也可从列表选择组合。</p><div class="we-select-tools"><button type="button" data-we="marquee" aria-pressed="false">框选</button><button type="button" data-we="parent" disabled>选上一级</button></div></div>
     <fieldset data-we="fields" disabled>
-      <legend>位置与大小</legend>
+      <div class="we-font">
+        <div data-we="copy" hidden>
+          <div class="we-line"><strong>文字与数字</strong><button type="button" data-we="pick" aria-pressed="false">画面选字</button></div>
+          <select data-we="part" aria-label="文字段落" hidden></select>
+          <textarea data-we="text" rows="2" maxlength="4096" spellcheck="false" aria-label="编辑文字或拖选部分内容"></textarea>
+          <div class="we-line"><span data-we="scope"></span><button type="button" data-we="whole" hidden>取消选区</button></div>
+        </div>
+        <label>字体<select data-we="font"><option value=""></option></select></label>
+      <div class="we-grid">
+        <label>字号（px）<input type="number" step="any" min="6" max="300" data-we="size" placeholder="原字号"></label>
+        <label>文字颜色<input type="color" data-we="color"></label>
+      </div>
+      <button type="button" data-we="clear-type">恢复原文字样式</button></div>
+      <hr>
+      <strong>位置与大小</strong>
       <p class="we-origin">以画布左上角为原点，显示蓝框左上角坐标。</p>
       <div class="we-grid">
         <label>X 坐标（px）<input type="number" step="any" data-we="x"></label>
@@ -92,13 +109,6 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
         <label>高（画布 px）<input type="number" step="any" min="1" max="8000" data-we="height"></label>
       </div>
       <label class="we-check"><input type="checkbox" data-we="ratio" checked> 缩放时锁定比例</label>
-      <hr>
-      <div class="we-font"><label>字体<select data-we="font"><option value=""></option></select></label>
-      <div class="we-grid">
-        <label>字号（px）<input type="number" step="any" min="6" max="300" data-we="size" placeholder="原字号"></label>
-        <label>文字颜色<input type="color" data-we="color"></label>
-      </div>
-      <button type="button" data-we="clear-type">恢复原文字样式</button></div>
       <button type="button" class="we-reset" data-we="reset">重置所选元素</button>
     </fieldset>
     <footer class="we-foot">
@@ -122,6 +132,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
   const current=()=>deck.getCurrentSlide();
   const values=item=>own(own(layout.slides,item.slide.id)||{},item.key)||{};
   const single=()=>selected.length===1?selected[0]:null;
+  const type=textTools({ui,box,container,values,change,snapshot,history,syncFields,paint,choose,atomic,updateActions});
   const measured=()=>bounds(selected.map(item=>item.el));
   const items=slide=>slide?[...slide.querySelectorAll('*')].filter(el=>selectable(el,slide)):[];
   // DOM bounds and pointer events use viewport CSS pixels. Measure the actual
@@ -134,7 +145,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     armed=value;ui('marquee').setAttribute('aria-pressed',String(armed));
     document.body.classList.toggle('we-armed',armed);
   }
-  const snapshot=()=>structuredClone(layout);
+  function snapshot(){return structuredClone(layout);}
   function history(before){
     if(JSON.stringify(before)===JSON.stringify(layout)) return;
     undo.push(before);if(undo.length>60)undo.shift();
@@ -154,6 +165,9 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     }
     applier.set(id,key,result);
   }
+  function typography(patch){
+    if(!type.format(patch))doChange(patch);
+  }
   function doChange(patch) {
     const before=snapshot();
     for(const item of selected)change(item,patch);
@@ -172,6 +186,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     ui('items').value=item?.key||'';
     ui('items').options[0].textContent=multi?'多选 · '+selected.length+' 个元素':'点击画面选择元素';
     panel.querySelector('.we-font').hidden=multi;
+    const range=type.sync(item);
     if(!rect){
       for(const key of ['x','y','width','height'])ui(key).value='';
       ui('selection').textContent='从空白处拖框可多选；按 ⌘ 或 Shift 点击可增减。选中后可一起移动或缩放。';
@@ -184,26 +199,28 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     ui('width').value=round(width);ui('height').value=round(height);
     ui('width').disabled=width<.5;ui('height').disabled=height<.5;
     if(multi)return;
-    const v=values(item);
-    const cs=getComputedStyle(item.el);
-    const original=applier.originalFontFamily(item.el);
+    const v=range?.style??values(item);
+    const el=range?.el??item.el;
+    const cs=getComputedStyle(el);
+    const original=range?cs.fontFamily:applier.originalFontFamily(el);
     const option=ui('font').options[0];
-    const isHan=/\p{Script=Han}/u.test(item.el.textContent);
+    const isHan=/\p{Script=Han}/u.test(range?ui('text').value.slice(ui('text').selectionStart,ui('text').selectionEnd):el.textContent);
     const originalLabel=fontLabel(original,cs.fontWeight,isHan);
     const songStack=cs.getPropertyValue('--kin-serif').trim()||songFallback;
     const songLabel=fontLabel(songStack,cs.fontWeight,isHan);
     // Keep the persisted "song" preset; hide only a redundant menu choice.
     const duplicateSong=originalLabel===songLabel||songFamily.test(originalLabel);
-    if(duplicateSong) songOption.remove();
+    if(duplicateSong&&!range) songOption.remove();
     else if(!songOption.parentElement) option.after(songOption);
-    const useDefaultOption=duplicateSong&&v.font==='song';
-    option.textContent=useDefaultOption?songLabel:originalLabel;
+    const useDefaultOption=!range&&duplicateSong&&v.font==='song';
+    option.textContent=range?'继承 · '+originalLabel:useDefaultOption?songLabel:originalLabel;
     option.title=useDefaultOption?songStack:original;
     ui('font').value=useDefaultOption?'':v.font||'';
     ui('size').value=v.size??(Number.parseFloat(cs.fontSize)||'');
-    ui('color').value=v.color||originalHex(isSVGPart(item.el)?cs.fill:cs.color);
+    ui('color').value=v.color||originalHex(isSVGPart(el)?cs.fill:cs.color);
   }
   function choose(elements) {
+    type.reset();
     const slide=current();
     selected=outermost(elements.filter(el=>el&&selectable(el,slide)))
       .map(el=>({el,slide,key:elementKey(el,slide)})).filter(item=>item.key);
@@ -254,7 +271,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     document.body.classList.toggle('we-active',active);
     deck.configure({keyboard:!active});
     if(!active){
-      cancelAnimationFrame(frame);selected=[];drag=null;band.hidden=true;setArmed(false);paint();
+      type.reset();cancelAnimationFrame(frame);selected=[];drag=null;band.hidden=true;setArmed(false);paint();
     }
     requestAnimationFrame(()=>{deck.layout();if(active){syncLayers();ui('items').focus();}});
     if(active){updateActions();loop();}
@@ -386,7 +403,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
   ui('next').onclick=()=>{if(!drag)deck.next();};
   ui('undo').onclick=()=>restore(undo,redo);ui('redo').onclick=()=>restore(redo,undo);
   ui('save').onclick=save;
-  ui('marquee').onclick=()=>{if(!drag)setArmed(!armed);};
+  ui('marquee').onclick=()=>{if(!drag){type.reset();syncFields();setArmed(!armed);}};
   ui('undo-all').onclick=()=>{
     if(!dirty()||saving||drag)return;
     const before=snapshot();
@@ -396,16 +413,20 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     ui('status').textContent='已撤回所有未保存改动；仍可用「重做」找回。';
   };
   ui('parent').onclick=()=>choose([single()?.el.parentElement]);
-  ui('reset').onclick=()=>doChange({x:null,y:null,sx:null,sy:null,font:null,size:null,color:null});
-  ui('clear-type').onclick=()=>doChange({font:null,size:null,color:null});
-  ui('font').onchange=e=>doChange({font:e.target.value});
-  ui('color').onchange=e=>doChange({color:e.target.value});
+  ui('reset').onclick=()=>doChange({x:null,y:null,sx:null,sy:null,font:null,size:null,color:null,parts:null});
+  ui('clear-type').onclick=()=>{
+    if(type.format({font:null,size:null,color:null}))return;
+    const parts=(values(single()).parts??[]).filter(p=>p.text).map(p=>({...p,runs:[]}));
+    doChange({font:null,size:null,color:null,parts:parts.length?parts:null});
+  };
+  ui('font').onchange=e=>typography({font:e.target.value});
+  ui('color').onchange=e=>typography({color:e.target.value});
   for(const key of ['x','y','size','width','height']){
     const input=ui(key);
     input.addEventListener('keydown',event=>{if(event.key==='Enter')input.blur();});
     input.addEventListener('change',()=>{
       if(!selected.length)return;
-      if(key==='size'&&input.value==='')return doChange({size:null});
+      if(key==='size'&&input.value==='')return typography({size:null});
       const n=input.valueAsNumber;
       if(!Number.isFinite(n)||!input.checkValidity()){syncFields();return;}
       const before=snapshot(),area=measured(),{left,top,scale}=canvasFrame();
@@ -417,7 +438,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
       }else if(key==='x'||key==='y'){
         // Absolute in the UI, relative to the original layout in saved files.
         moveSelection(poses(scale),key==='x'?left+n*scale-area.left:0,key==='y'?top+n*scale-area.top:0);
-      }else return doChange({[key]:round(n)});
+      }else return typography({[key]:round(n)});
       history(before);syncFields();paint();
     });
   }
@@ -425,6 +446,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
   for(const event of ['click','dblclick','contextmenu'])container.addEventListener(event,swallow,true);
   function pointerDown(event){
     if(!active||event.button!==0)return;
+    if(type.picking()){event.stopImmediatePropagation();return;}
     event.preventDefault();event.stopImmediatePropagation();
     if(document.activeElement instanceof HTMLElement) document.activeElement.blur();
     const slide=current();
@@ -441,7 +463,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     const member=el&&selected.some(item=>item.el===el||item.el.contains(el));
     // Empty parts of containers and SVGs start a marquee, not a drag on the whole layout.
     const isBackground=el?.matches('svg, div, figure, article, header, g') &&
-      ![...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+      ![...el.childNodes].some(n=>(n.nodeType===Node.TEXT_NODE||n.matches?.(wrapper))&&n.textContent.trim());
     if(armed||!el||(isBackground&&!member&&!event.altKey)){
       startDrag(event,'marquee',armed?null:el);return;
     }
@@ -485,7 +507,7 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
   });
   // Course listeners update custom phase visibility during the same Reveal event.
   for(const event of ['slidechanged','fragmentshown','fragmenthidden']){
-    deck.on(event,()=>requestAnimationFrame(syncLayers));
+    deck.on(event,()=>{type.reset();requestAnimationFrame(syncLayers);});
   }
   window.addEventListener('resize',()=>{if(active)requestAnimationFrame(syncFields);});
 }

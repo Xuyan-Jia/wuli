@@ -1,3 +1,4 @@
+import {checkText} from './check-text.mjs';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { build, createServer, preview } from 'vite';
@@ -315,6 +316,7 @@ try {
   for(const [mode,server] of [['dev',dev],['preview',prod]]){
     const origin=server.resolvedUrls.local[0].replace(/\/$/,'');
     if(mode==='dev'){
+      await checkText(browser,origin);
       const editor=await browser.newPage({viewport:views[0],reducedMotion:'reduce'});
       editor.setDefaultTimeout(12000);
       try{
