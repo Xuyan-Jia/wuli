@@ -205,10 +205,15 @@
 .kin-study .st-circle-plate .st-math {font-size:44px}
 /* P10: a single circle carries the description through all five beats. */
 .reveal .kin-circle .st-title {top:97px;font-size:68px}
-.kin-circle .st-circle-plate {grid-template-columns:613px 1fr;gap:45px;top:213px;bottom:206px}
-.kin-circle .st-circle-plate .st-heading {font-size:44px;color:#ffc994;margin-bottom:21px}
-.kin-circle .st-circle-plate .st-copy {font-size:41px;font-weight:600;color:#fff3e1;line-height:1.51}
-.kin-circle .st-circle-plate .st-math {font-size:46px;color:#bfead7;line-height:1.48;margin-top:23px}
+.kin-circle .st-circle-plate {grid-template-columns:620px 760px;gap:0;top:195px;bottom:auto;left:92px;height:488px}
+.kin-circle #st-circle-copy {align-self:start;padding-top:69px}
+.kin-circle #st-circle-copy .st-math>div+div {margin-top:5px}
+.kin-circle #st-circle-copy [data-beat="4"] .st-math>div:last-child {margin-top:21px}
+.kin-circle #st-circle-copy [data-beat="2"] .st-math {font-size:44px}
+.kin-circle #st-circle-copy .st-math {white-space:nowrap}
+.kin-circle .st-circle-plate .st-heading {font-size:44px;color:#ffc994;margin-bottom:24px}
+.kin-circle .st-circle-plate .st-copy {font-size:41px;font-weight:600;color:#fff3e1;line-height:1.45}
+.kin-circle .st-circle-plate .st-math {font-size:46px;color:#bfead7;line-height:1.38;margin-top:30px}
 .kin-circle .st-circle-plate [data-beat="4"] .st-math {font-size:43px}
 .kin-circle .p10-axis {fill:none;stroke:#b6c9c1;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .kin-circle .p10-guide {fill:none;stroke:#abe5cc;stroke-width:4;stroke-dasharray:9 7}
@@ -218,7 +223,7 @@
 .kin-circle:is([data-step="0"],[data-step="3"]) .p10-start,.kin-circle:is([data-step="0"],[data-step="1"],[data-step="3"]) .p10-angle {display:inline}
 .kin-circle:is([data-step="3"],[data-step="4"]) .p10-radius {stroke:#8eb2a5;stroke-width:4}
 .kin-circle #st-circle-point {fill:#ffd19b}
-.kin-circle .st-circle-control {top:676px;left:822px;right:128px;color:#fff3e1;font:700 39px/1.16 var(--kin-serif);gap:22px}
+.kin-circle .st-circle-control {top:671px;left:805px;right:173px;color:#fff3e1;font:600 40px/1.16 var(--kin-serif);gap:26px}
 .kin-circle .st-circle-control output {font-size:42px;color:#ffc994;text-align:right}
 .kin-circle .st-circle-control input {margin:0;appearance:none;background:transparent}
 .kin-circle .st-circle-control input::-webkit-slider-runnable-track {height:8px;background:#abbfb3;border-radius:10px}
