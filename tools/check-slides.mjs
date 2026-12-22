@@ -334,8 +334,13 @@ try {
           assert.equal(await race.locator('#distance').textContent(),['0 m','200 m','200 m','400 m'][step]);
           assert.equal(await race.locator('#magnitude').textContent(),['0 m','?','80 m','0 m'][step]);
           assert.equal(await race.locator('#chord').isVisible(),step===2);
+          assert.equal(await race.locator('#magnitude').evaluate(el=>getComputedStyle(el).color),'rgb(250, 255, 255)');
+          const point=await race.locator('#runner').evaluate(el=>[el.cx.baseVal.value,el.cy.baseVal.value]);
+          assert.ok(Math.hypot(point[0]-(step===1||step===2?146:-146),point[1])<0.1);
+          assert.equal(await race.locator('.race-copy .katex-error').count(),0);
           if(mode==='dev'&&viewport.width===1600&&step>=previous){await race.waitForTimeout(320);await capture(race,step)}
         }
+        console.log(mode,viewport.width,"§1.2 P01 forward and reverse passed");
       }finally{await race.close()}
       const page=await browser.newPage({viewport,reducedMotion:'reduce'});
       page.setDefaultTimeout(12000);
