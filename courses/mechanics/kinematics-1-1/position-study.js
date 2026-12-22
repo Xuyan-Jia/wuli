@@ -233,13 +233,14 @@ function bindCircle(slide) {
     set('radius',{'marker-end':step==='2'?'url(#st-circle-arrow)':'none',d:`M${cx} ${cy}L${x-12*Math.cos(angle)} ${y+12*Math.sin(angle)}`});
     set('projection',{d:`M${x} ${oy}V${y}H${ox}`});
     set('theta',{d:`M${cx+59} ${cy}A59 59 0 ${degrees>180?1:0} 0 ${ax} ${ay}`});
-    set('theta-label',{x:cx+73*Math.cos(angle/2),y:cy-73*Math.sin(angle/2)-5,visibility:degrees<34||degrees>340?'hidden':'visible'});
+    set('theta-label',{x:cx+73*Math.cos(angle/2)+(Math.abs(degrees-180)<42?(degrees<=180?30:-30):0),y:cy-73*Math.sin(angle/2)-5,visibility:degrees<34||degrees>340?'hidden':'visible'});
     set('travel',{'stroke-dasharray':degrees+' 360',visibility:degrees===0?'hidden':'visible'});
     set('point',{cx:x,cy:y});
     const topEdge=Math.sin(angle)>.88, bottomEdge=Math.sin(angle)<-.9;
+    const nearStart=degrees<12||degrees>334;
     set('label',{
-      x:topEdge?x+(x>450?47:-49):bottomEdge?x+44:x+47*Math.cos(angle),
-      y:topEdge?y+13:bottomEdge?y+8:y-46*Math.sin(angle)+14,
+      x:nearStart?607:topEdge?x+(x>437?47:-49):bottomEdge?x+44:x+47*Math.cos(angle),
+      y:nearStart?196:topEdge?y+13:bottomEdge?y+8:y-46*Math.sin(angle)+14,
       'text-anchor':'middle'
     });
     get('center-label').textContent=shifted?'C':'O';

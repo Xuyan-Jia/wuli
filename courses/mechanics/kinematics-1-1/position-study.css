@@ -205,7 +205,7 @@
 .kin-study .st-circle-plate .st-math {font-size:44px}
 /* P10: a single circle carries the description through all five beats. */
 .reveal .kin-circle .st-title {top:97px;font-size:68px}
-.kin-circle .st-circle-plate {grid-template-columns:620px 760px;gap:0;top:195px;bottom:auto;left:92px;height:488px}
+.kin-circle .st-circle-plate {grid-template-columns:620px 760px;gap:12px;top:195px;bottom:auto;left:80px;height:488px}
 .kin-circle #st-circle-copy {align-self:start;padding-top:69px}
 .kin-circle #st-circle-copy .st-math>div+div {margin-top:5px}
 .kin-circle #st-circle-copy [data-beat="4"] .st-math>div:last-child {margin-top:21px}

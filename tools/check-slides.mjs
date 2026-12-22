@@ -364,7 +364,7 @@ try {
               }
             }
             if(n===6)await checkCoordinates(page,step);
-            if(n===10 && mode==='dev' && viewport.width===1600) await capture(page,step);
+            if(n===10 && mode==='dev' && viewport.width===1600) {await capture(page,step);if(step===0){for(const [i,d] of [0,345,360,52].entries()){await page.locator('#st-circle-time').evaluate((el,d)=>{el.value=d;el.dispatchEvent(new Event('input'))},d);if(i<3)await capture(page,5+i)}}}
           }
         }
         // The last beat of P11 must stop, not enter a leftover review or assignment slide.
