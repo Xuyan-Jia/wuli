@@ -328,9 +328,9 @@ try {
         await race.locator('#mk-1-2-01.present #runner[cx]').waitFor({timeout:10000});
         await race.evaluate(()=>document.fonts.ready);
         for(const step of [0,1,2,3,2,1,0]){
-          const previous=Number(await race.locator('.race').getAttribute('data-step'));
+          const previous=Number(await race.locator('#mk-1-2-01').getAttribute('data-step'));
           if(step!==previous)await race.keyboard.press(step>previous?'ArrowRight':'ArrowLeft');
-          await race.waitForFunction(s=>document.querySelector('.race').dataset.step===String(s)&&document.querySelector('#magnitude').textContent!=='…',step,{timeout:5000});
+          await race.waitForFunction(s=>document.querySelector('#mk-1-2-01').dataset.step===String(s)&&document.querySelector('#magnitude').textContent!=='…',step,{timeout:5000});
           assert.equal(await race.locator('#distance').textContent(),['0 m','200 m','200 m','400 m'][step]);
           assert.equal(await race.locator('#magnitude').textContent(),['0 m','?','80 m','0 m'][step]);
           assert.equal(await race.locator('#chord').isVisible(),step===2);
