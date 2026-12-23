@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="./harbor.css">
 <link rel="stylesheet" href="./rail.css">
 <link rel="stylesheet" href="./ramp.css">
+<link rel="stylesheet" href="./launch.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -768,6 +769,69 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗《大学物理》上册第 11–12 页，例 1.6。各式采用 SI 数值，2t 的系数单位是 m/s³。先让学生投票，选 8 时观察虚线矩形。τ 是积分变量，t 是上限。两个面积都是有符号的变化量，本题两个初值恰好都为零。第二幅图纵轴是速度，不能再用三角形面积。末步请先预测，再拖动或播放。圆心指示位置，短刻线每格 0.1 m。追问若只改变 x₀，哪幅图会变？两张时间图都不变，位置标记平移。</aside>
+</section>
+<section class="launch" id="mk-1-3-10" data-step="0" data-background-color="#fff3d9">
+  <div class="lc-copy">
+    <div class="lc-meta">§ 1.3　 /　第一章习题 7　　分段积分</div>
+    <h1>燃料耗尽时，火箭有多高？</h1>
+    <div class="lc-story">
+      <div>
+        <p>火箭从地面静止竖直升空，加速度如图。<br>求 \(50\,\mathrm s\) 燃料耗尽时的速度和高度。</p>
+        <h2>先看前 \(20\,\mathrm s\)，速度增加了多少？</h2>
+        <button data-speed="200">200 m/s</button> <button data-speed="100">100 m/s</button>
+        <p id="lc-hint" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>两块面积，给出两段速度增量。</h2>
+        <p>\(v_{20}=\tfrac12\times20\times10=100\,\mathrm{m/s}\)</p>
+        <p>\(\Delta v_2=\tfrac{10+15}{2}\times30=375\,\mathrm{m/s}\)</p>
+        <p class="lc-result">\(v_{50}=100+375=475\,\mathrm{m/s}\)，方向向上。</p>
+      </div>
+      <div hidden>
+        <h2>第一段　从静止出发</h2>
+        <p>取向上为正，以下各式采用 SI 单位。</p>
+        <p>\(a=t/2\quad\Rightarrow\quad v(t)=t^2/4\)</p>
+        <p class="lc-result">\( \displaystyle h_{20}=\int_0^{20}\frac{t^2}{4}\,\mathrm dt=\frac{2000}{3}\,\mathrm m \)</p>
+      </div>
+      <div hidden>
+        <h2>第二段　重新计时，速度会清零吗？</h2>
+        <p>令 \(\tau=t-20\)，则 \(0\leq\tau\leq30\)。</p>
+        <p>\(a=10+\tfrac{15-10}{30}\tau=10+\tfrac{\tau}{6}\)</p>
+        <p class="lc-result">\( \displaystyle v=100+\int_0^\tau (10+u/6)\,\mathrm du=100+10\tau+\frac{\tau^2}{12} \)</p>
+      </div>
+      <div hidden>
+        <h2>把第二段的位移加到已有高度上。</h2>
+        <p>\( \displaystyle \Delta h_2=\left[100\tau+5\tau^2+\frac{\tau^3}{36}\right]_0^{30} \)</p>
+        <p>\(\phantom{\Delta h_2}=3000+4500+750=8250\,\mathrm m\)</p>
+        <p class="lc-result">\(h_{50}=\tfrac{2000}{3}+8250\approx8917\,\mathrm m\)</p>
+      </div>
+      <div hidden>
+        <h2>回放升空过程，检查分段处的读数。</h2>
+        <p>\(20\,\mathrm s\) 时，\(v=100\,\mathrm{m/s}\)，\(h\approx667\,\mathrm m\)。</p>
+        <p class="lc-result">\(50\,\mathrm s\) 时，\(v=475\,\mathrm{m/s}\)，\(h\approx8.92\,\mathrm{km}\)。</p>
+        <p>若漏掉第二段的初速度，高度会少算多少？</p>
+      </div>
+    </div>
+  </div>
+  <svg class="lc-graph" data-layout-unit="加速度图" viewBox="0 0 600 375" role="img" aria-label="时间和加速度的折线依次经过零点、20 秒时的 10 和 50 秒时的 15，单位为米每二次方秒。">
+    <path d="M72 48V300H550" stroke="#163747" stroke-width="3" fill="none"/>
+    <path id="lc-area" fill="#f5ac4a" d="M72 300L248 150V300Z"/>
+    <path id="lc-trap" fill="#76c8bb" d="M248 300V150L512 75V300Z"/>
+    <path d="M72 150H248V300M72 75H512V300" fill="none" stroke="#456371" stroke-dasharray="7 6" stroke-width="2"/>
+    <path d="M72 300L248 150 512 75" stroke="#b93920" stroke-width="6" fill="none"/>
+    <text x="275" y="51">a / (m/s²)</text><text x="13" y="85">15</text><text x="13" y="160">10</text>
+    <text x="34" y="315">0</text><text x="228" y="343">20</text><text x="492" y="343">50</text><text x="373" y="343">t / s</text>
+    <path id="lc-guide" stroke="#163747" stroke-width="3"/><circle id="lc-point" r="9" fill="#163747"/>
+  </svg>
+  <div class="lc-data"><div id="lc-clock"></div><div id="lc-values"></div>
+    <div id="lc-controls" hidden>
+      <input type="range" min="0" max="50" step="0.1" value="0" aria-label="升空时间（秒）">
+      <button id="lc-play">发射</button><button id="lc-cut">20 s</button>
+    </div>
+  </div>
+  <svg class="lc-sky" data-layout-unit="火箭升空演示" viewBox="0 0 600 900" role="img" aria-label="火箭从山谷竖直升空，位置随计算高度变化，火箭尺寸放大示意"></svg>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">学校《习题-上册》第一章第 7 题。按图上标值重绘，不按扫描图的像素量斜率。给的是竖直方向合加速度，不再减 g。初始高度取零。50 秒读燃尽前一瞬，不外推之后的运动。第一段高度为 t³/12。第二段的积分常量由交界处的速度和位置确定。漏掉 100 m/s 会少算 3000 m。点 20 s 定位并暂停，再点继续。图中火箭放大，尾焰为示意，时间压缩五倍。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

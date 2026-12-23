@@ -144,9 +144,25 @@
 - [GeoGebra 运动图像](https://www.geogebra.org/m/gwgqusaw)与[Physics Classroom 图像挑战](https://www.physicsclassroom.com/Physics-Interactives/1-D-Kinematics/Graph-That-Motion)。转化为可重试的面积判断和同一时间轴驱动的双图。
 - [杉本博司摄影展](https://www.columbiamuseum.org/hiroshi-sugimoto)与[MoMA 海报集 Word and Image](https://www.moma.org/documents/moma_catalogue_2753_300299007.pdf)。用水平标尺稳定画面，用两组不同方向的排线区分正确面积和多算的部分。图形与动画本地绘制，放映无需联网。
 
+## P10 燃料耗尽时，火箭有多高？
+
+学校《习题-上册》第一章第 7 题。已核对原题及嵌图，折线按标注坐标 (0, 0)、(20, 10)、(50, 15) 重绘。沿竖直向上取正，给定的是合加速度。衔接例 1.6，练习分段积分和初值的传递。
+
+1. 用矩形和三角形的面积辨析 200 与 100 m/s。两种选择都可以重试。
+2. 梯形面积是后 30 s 的速度增量 375 m/s。燃尽时速度为 475 m/s，向上。
+3. 前 20 s 按 SI 数值写 a = t/2、v = t²/4、h = t³/12。至分段点已升高 2000/3 m。
+4. 后段取 τ = t − 20。此时 a = 10 + τ/6，积分下限对应速度 100 m/s，得到 v = 100 + 10τ + τ²/12。
+5. 高度再增加 8250 m，总高度为 26750/3 m。提醒学生，速度对时间是二次函数，不能把首末速度的平均当作平均速度。
+6. 五倍速播放或拖动，图中面积、火箭位置和读数同步变化。点 20 s 暂停，讨论漏掉速度初值使结果偏低 3000 m。只演示至燃尽，图中火箭尺寸放大，速度和高度读数按最接近的整数显示。
+
+### 教学与视觉参考
+
+- [NASA Rocket Modeler](https://www.nasa.gov/aeronautics/aeronautics-stem/bga/rocket-modeler-interactive-simulator/)和 [GeoGebra 运动图像](https://www.geogebra.org/m/yEUnXWRU)。借鉴发射、暂停观察和图形联动，让学生用题设曲线检验两个关键时刻。
+- [Artemis I 发射照片](https://www.flickr.com/photos/ulalaunch/52514502244)、[火箭发动机点火慢镜头](https://www.youtube.com/watch?v=0srs5jZ1qdg)和 [JPL 太空旅行海报](https://www.jpl.nasa.gov/galleries/visions-of-the-future/)。从照片和视频观察亮焰与地面烟团的形态，采用旅行海报的分层山景和日轮构图。所有插图、图像和动画均由本地 SVG 与代码生成，不加载外部媒体。
+
 ## 本节后续覆盖计划
 
-- 学校《习题-上册》第一章第 6 题用于从运动方程求加速度及轨迹，第 1、2、7 题用于从加速度反求运动，第 5 题用于约束关系。第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
+- 学校《习题-上册》第一章第 6 题用于从运动方程求加速度及轨迹，第 1、2 题用于从加速度反求运动，第 5 题用于约束关系。第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
 
 ## 研究与转化
 

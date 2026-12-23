@@ -802,6 +802,42 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.keyboard.press('ArrowLeft');
     await rail.waitFor();
     console.log(mode,viewport.width,'§1.3 P09 double integration and playback passed');
+    await page.keyboard.press('ArrowRight');
+    await ramp.waitFor();
+    for(let i=0;i<5;i++)await page.keyboard.press('ArrowRight');
+    const rocketPage=page.locator('#mk-1-3-10.present');
+    await rocketPage.waitFor();
+    for(const n of [0,1,2,3,4,5,4,3,2,1,0]){
+      const prev=Number(await rocketPage.getAttribute('data-step'));
+      if(n!==prev)await page.keyboard.press(n>prev?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-3-10[data-step="'+n+'"]');
+      assert.equal(await rocketPage.locator('.katex-error').count(),0);
+      if(n===0){
+        await rocketPage.locator('[data-speed="200"]').click();
+        assert.match(await rocketPage.locator('#lc-hint').innerText(),/一半/);
+        await rocketPage.locator('[data-speed="100"]').click();
+        assert.match(await rocketPage.locator('#lc-hint').innerText(),/正确/);
+      }
+      if(n===5){
+        const play=rocketPage.locator('#lc-play'),slider=rocketPage.locator('input');
+        await play.click();
+        await page.waitForFunction(()=>Number(document.querySelector('.launch.present input').value)>0);
+        await play.click();
+        await rocketPage.locator('#lc-cut').click();
+        assert.equal(await slider.inputValue(),'20');
+        const values=rocketPage.locator('#lc-values');
+        assert.match(await values.innerText(),/100 m\/s\s+h = 667 m/);
+        await slider.fill('50');
+        await slider.blur();
+        assert.match(await values.innerText(),/475 m\/s\s+h = 8917 m/);
+        assert.ok(await rocketPage.locator('#lc-flame').isHidden());
+        await play.click();
+        await page.waitForFunction(()=>Number(document.querySelector('.launch.present input').value)<20);
+      }
+    }
+    await page.keyboard.press('ArrowLeft');
+    await ramp.waitFor();
+    console.log(mode,viewport.width,'§1.3 P10 staged rocket launch passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}

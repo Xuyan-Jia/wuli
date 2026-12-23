@@ -1,0 +1,17 @@
+.reveal .slides>section.launch{width:1600px;height:900px;overflow:hidden;background:#fff3d9;color:#123345;text-align:left}
+.lc-copy{position:absolute;left:68px;top:43px;width:920px;font:40px/1.42 var(--r-main-font)}
+.lc-meta{font:28px KaTeX_Main,var(--r-main-font);letter-spacing:3px;color:#12645e}
+.reveal .launch h1{font:400 68px/1.24 'Zhuque Fangsong',serif;color:#123345;margin:15px 0 14px;white-space:nowrap}
+.reveal .launch h2{font:600 43px/1.35 var(--r-main-font);color:#a7351c;margin:13px 0}
+.launch .katex{font-size:1.04em}
+.launch .lc-story p{margin:10px 0}
+.launch .lc-result,.launch #lc-hint{color:#08635d}
+.launch button{font:40px KaTeX_Main,var(--r-main-font);margin-right:12px;padding:7px 20px;background:transparent;color:#103346;border:2px solid #103346;cursor:pointer}
+.launch button:hover,.launch button[aria-pressed=true]{background:#103346;color:#fff3d9}
+.lc-graph,.lc-sky{position:absolute;pointer-events:none}
+.lc-graph{width:600px;height:375px;left:52px;bottom:18px;font:35px KaTeX_Main;fill:#123345}
+.lc-sky{width:600px;height:900px;right:0;top:0}
+.lc-data{position:absolute;left:642px;top:548px;width:332px;border-top:2px solid #18515b;padding-top:8px;font:40px/1.31 KaTeX_Main,var(--r-main-font)}
+#lc-clock{color:#a7351c}
+#lc-controls input{width:290px;accent-color:#ae3922;display:block;margin:6px 0 8px;height:26px;cursor:pointer}
+#lc-controls button{padding:5px 13px}
