@@ -151,8 +151,15 @@
 - 教学研究：[MIT 8.223 Virial theorem worked calculation](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/mit8_223_iap17_pset3_sol.pdf#page=1) 的完整周期平均，[MIT 18.01 Integrals and Averages 视频](https://www.ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/clip-1-average-value/) 的面积与平均高度，[OpenStax Calculus §5.3](https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus) 的积分平均矩形，[OpenStax University Physics §15.2](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion) 的两类能量曲线。实际运用为移动积分窗口和面积/矩形互证，而非复制视频或图像。
 - 艺术科技研究：[David Rumsey Map Collection 的 Playfair 手工着色面积图](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~341571~90109394%3ATableau-du-commerce-entre-l-Anglete) 的定量色域与共同时间轴，[Playfair 1786 原图公共领域记录](https://commons.wikimedia.org/wiki/File:Playfair_TimeSeries.png) 的克制标尺与雕版线，以及 [Smithsonian Albers 色彩比例](https://www.si.edu/object/saam_1969.47.51) 的颜色和形状关系；以双色同幅曲线、透明面积和白色等面积矩形突出时间平均的数学结构，全部原创计算图形。
 
+### P22 从位置读能量
+
+- 教材印刷页117想6.10、想6.13，参考课件19–20的简谐振动能量公式。想6.10 保留原题：弹簧原长处为 O，在 x=2.0cm 处 E_k=3J、E_p=2J；①x=0 的动能 E_k=5J；②x=−A 的弹性势能 E_p=5J；③x=−2.0cm 的弹性势能 E_p=2J。E=5J，E_p=½kx²，k=2×2/(0.02²)=10000N/m，A=√(2E/k)=√10cm；势能为偶函数，同一或对称位置的势能与动能相同，并不能由能量唯一确定运动方向。想6.13 在 E_p=E_k=E/2 时，½kx²=¼kA²，故 x=±A/√2，本题 ±√5cm（每种能量2.5J）。瞬时等能不同于完整周期平均等能。想6.11、6.12 的时间曲线留后续独立页。
+- 原创能量景观：位置刻度88.125px/cm、能量35px/J，x∈[−4,4]cm（真实允许区 |x|≤√10cm，斜纹区域不可达），E_p(x)=0.5x_cm² J、总能量水平线5J；铜色竖段从0到E_p、青色竖段从E_p到E为 E_k，左右极值及镜像点、相等能量位置均按同一坐标计算。下方弹簧与图共用横轴空间比例，位移探针不是时间播放，不给未经题干确定的初速方向。四拍先题意再总能量、端点与镜像、推广两能相等，位置滑杆和准确预设；回退、离页无需持续计算。
+- 教学研究：[OpenStax §15.2](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion) 与 [§8.4](https://openstax.org/books/university-physics-volume-1/pages/8-4-potential-energy-diagrams-and-stability) 的转向点、能量图竖直距离，[MIT 8.01 Reading Potential Energy Diagrams 实验讲解视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-8-potential-energy-and-energy-conservation/25-3-reading-potential-energy-diagrams/) 的能量图阅读，[PhET Energy Skate Park](https://phet.colorado.edu/en/simulations/energy-skate-park) 的位置与能量条互动；转换为定量势能抛物线探针及统一坐标的水平振子。
+- 艺术科技研究：[Met Dürer《测量法》1525](https://www.metmuseum.org/art/collection/search/349058) 的精确构造线和几何秩序，[Smithsonian 黑板抛物线绘图工具](https://americanhistory.si.edu/collections/object/nmah_904427) 的器械曲线与中点，[Bridwell Library Dürer 测量法展](https://bridwell.omeka.net/exhibits/show/durer/lastbooks/underweysungdermessung) 的数学结构与版画几何。原创铜色曲线、青色动能柱、精密刻线与斜纹边界作为统一视觉语言，未复制外部图像。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 简谐振动能量思考题6.10–6.13、能量法；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
+1. 简谐振动能量思考题6.11、6.12、能量法；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
 2. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
 ## §6.2 谐振动的合成（待制作）
