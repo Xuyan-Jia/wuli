@@ -10,7 +10,7 @@
 4. 先预测，再缩小圆心角。虚线延长弦的方向。3° 时弧长约 6.2832 m，弦长约 6.2825 m，弦弧比趋于 1。动画只取正向，课堂补问从另一侧逼近时分子和分母的符号。
 5. 在 P 固定切向正方向，切换行驶方向。比较速度与单位切向量，区分有符号的坐标变化率和非负速率。收束问题：若速率不变，速度矢量还会变吗？
 
-后续待讲：教材例 1.8，角量与线量，想想看 1.12–1.15 及配套习题第 3、4 题。
+后续待讲：角量与线量，想想看 1.12–1.15 及配套习题第 3、4 题。
 
 ## 素材与取舍
 
@@ -88,3 +88,19 @@
 - [汽车弯道运动讲解视频](https://www.youtube.com/watch?v=pecqO-7jm8Y)、[GeoGebra 切线与法线](https://www.geogebra.org/m/BkVwecGW) 和 [The Physics Classroom 圆周运动动画](https://www.physicsclassroom.com/mmedia/circmot/ucm.cfm) 用于对照随位置转动的局部坐标。结合 [Concept Builders 活动方式](https://www.physicsclassroom.com/getattachment/Concept-Builders/Directions/Student-Usage/StudentManual.pdf?lang=en-US)，安排两次判断和针对选项的提示。
 - 参考 [海岸公路航拍](https://unsplash.com/photos/curving-road-along-the-rugged-coastline-by-the-blue-ocean-kDzsKmsLZrU)、[Falcucci 1932 年摩纳哥大奖赛海报](https://www.posterauctions.com/auctions/2024/07/rare-posters/062-monaco-grand-prix-1932) 与 [MoMA 汽车设计图录](https://assets.moma.org/documents/moma_catalogue_411_300063104.pdf#page=2) 的弯道构图、冷暖对比和车身轮廓。海岸、帆船、车辆及运动图均由本页 SVG 绘制，无远程媒体依赖。
 - 在根目录运行 `node courses/mechanics/kinematics-1-4/check-coast.mjs`。检查两种视口和开发、预览两种环境，覆盖问答、五步往返、位置角、半径、速度切向性、加速度矢量和、播放暂停和跨页复位。
+
+## P06 第 2 秒内，走了多远？（mk-1-4-06）
+
+吴百诗上册第 15 页例 1.8。上一题从弧长求导，本题从给定切向分量积分。半径 3 m，切向分量 3 m/s²，初速率为零。与教材同向，从圆周最右端 O′ 逆时针出发。
+
+1. 先猜加速度大小是否恒定。初始时刻法向分量为零。随着速率增大，法向分量增大，即使切向分量恒定，合加速度的大小也会改变。
+2. 沿运动方向取正，积分得到 v = 3t（采用 SI 单位）。以四分之一速度演示第 1 秒，白色图线的斜率就是切向加速度，圆周上的箭头始终沿切线。
+3. 第 1 秒末速率为 3 m/s，切向与法向分量均为 3 m/s²。向量图中两个等长分量正交，合加速度大小为 3√2 m/s²，约 4.24 m/s²，方向从切向正向朝圆心偏转 45°。
+4. 从 t = 0 积分得 s = 1.5t²。判断“第 2 秒内”的起止时刻。选择 1 到 2 s，第一秒的圆弧和三角形一起变暗，第二秒的圆弧与梯形保留金色。
+5. 先算 s(2) − s(1) = 6 − 1.5 = 4.5 m，再用梯形面积核对。可拖动进度条、播放、暂停或跳转至两个端点。位置角为 s/R，第一秒转过 0.5 rad，第二秒又转过 1.5 rad。若误答 6 m，请学生指出多计的是哪一块面积。
+
+### 素材与复核
+
+- [OpenStax 非匀速圆周运动](https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-and-nonuniform-circular-motion)、[圆周运动加速度视频](https://www.youtube.com/watch?v=_0PrwAbgoMA) 与 [GeoGebra 速度图](https://www.geogebra.org/m/pe7ucHNr) 用于组织切向箭头、加速度分解与速率图演示。[Physics Aviary 读图挑战](https://www.thephysicsaviary.com/Physics/APPrograms/FindingDistanceFromVelocityGraph/) 启发了时间区间选择题。
+- 视觉参考包括 [NASA 星轨照片](https://science.nasa.gov/image-article/apod-1996-december-01-star-trails-in-northern-skies/)、[康定斯基《几个圆》](https://www.guggenheim.org/artwork/1992) 与 [索尼娅·德洛内《色彩节奏》](https://www.moma.org/collection/works/38198)。外围星轨和内圈色块作背景，白色刻度圆为质点轨迹。图形与动画由本页 SVG 绘制，不依赖远程媒体。
+- 运行 `node courses/mechanics/kinematics-1-4/check-dial.mjs`。检查开发和构建预览、两种视口、暂停续播、五步往返、相邻页跳转、分量正交与矢量和。取五个时刻，分别从 SVG 读取质点位置和着色多边形面积，与弧长方程对照。

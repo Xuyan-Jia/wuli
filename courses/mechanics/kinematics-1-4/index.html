@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./summit.css">
 <link rel="stylesheet" href="./gorge.css">
 <link rel="stylesheet" href="./coast.css">
+<link rel="stylesheet" href="./dial.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -268,6 +269,60 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗《大学物理》上册第 15 页例 1.7。取行驶方向为弧长正向，演示区间为 0 至 10 s，速率始终为正。俯视图中汽车图标放大，白点代表质点。白色为速度，红色为切向分量，青色为法向分量，黄色为合加速度。速度和加速度标尺不同，三个加速度箭头共用标尺。第 1 秒末 s 为 19.8 m，速率为 19.6 m/s。辨析弧长坐标的二阶导数与位矢的二阶导数。计算夹角时要取钝角。第 10 秒末速率为 16 m/s，法向分量为 1.28 m/s²，合加速度大小约为 1.34 m/s²。追问合加速度方向为什么也在改变。</aside>
+</section>
+<section class="dial" id="mk-1-4-06" data-step="0" data-background-color="#171831">
+  <svg class="dl-map" viewBox="0 0 1600 900" role="img" aria-label="质点从圆周最右端逆时针运动，两段圆弧与速率图下的两块面积同色" data-layout-unit="圆周轨迹与速率图"></svg>
+  <div class="dl-copy">
+    <div class="cv-meta">§ 1.4　 /　自然坐标　　例 1.8</div>
+    <h1>第 2 秒内，走了多远？</h1>
+    <div class="dl-story">
+      <div>
+        <p>质点从 \(O'\) 点由静止出发，沿半径为<br>\(3\,\mathrm m\) 的圆周逆时针运动。</p>
+        <p class="dl-eq">\(a_\tau=3\,\mathrm{m/s^2}\)</p>
+        <p>求第 1 秒末的速率和加速度大小，<br>再求第 2 秒内的路程。</p>
+        <h2>切向分量恒定，加速度大小也恒定吗？</h2>
+        <button data-constant="yes">恒定</button><button data-constant="no">不恒定</button>
+        <p id="dl-hint" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>先由切向分量求速率。</h2>
+        <p>沿运动方向取正。由 \(v(0)=0\) 得</p>
+        <p class="dl-eq">\(\displaystyle v(t)=\int_0^t a_\tau\,\mathrm dt'=a_\tau t\)</p>
+        <p>速率图线的斜率为 \(3\,\mathrm{m/s^2}\)。</p>
+        <p class="dl-eq">\(v(1\,\mathrm s)=3\,\mathrm{m/s}\)</p>
+        <button id="dl-first">演示第 1 秒</button>
+        <p>运动时，速度方向始终沿圆周切线。</p>
+      </div>
+      <div hidden>
+        <h2>第 1 秒末，两个分量恰好相等。</h2>
+        <p>此时 \(v=3\,\mathrm{m/s}\)，\(R=3\,\mathrm m\)。</p>
+        <p class="dl-normal">\(\displaystyle a_n=\frac{v^2}{R}=3\,\mathrm{m/s^2}\)</p>
+        <p class="dl-tan">\(a_\tau=3\,\mathrm{m/s^2}\)</p>
+        <p>两个方向互相垂直，合加速度大小为</p>
+        <p class="dl-eq">\(\displaystyle |\vec a|=\sqrt{a_\tau^2+a_n^2}=3\sqrt2\,\mathrm{m/s^2}\)</p>
+        <p>约为 \(4.24\,\mathrm{m/s^2}\)，方向与切线成 \(45^\circ\)。</p>
+      </div>
+      <div hidden>
+        <h2>“第 2 秒内”对应哪一段？</h2>
+        <p>以 \(O'\) 为弧长原点。质点始终沿正向运动，<br>图线下的面积就是这段时间内的路程。</p>
+        <p class="dl-eq">\(\displaystyle s(t)=\int_0^t v(t')\,\mathrm dt'=\frac12 a_\tau t^2\)</p>
+        <button data-span="all">0 到 2 s</button><button data-span="second">1 到 2 s</button>
+        <p id="dl-note" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>只取金色梯形的面积。</h2>
+        <p>第 1 秒走过 \(1.5\,\mathrm m\)，前 2 秒共走过 \(6\,\mathrm m\)。</p>
+        <p class="dl-eq">\(\displaystyle \Delta s=s(2\,\mathrm s)-s(1\,\mathrm s)=4.5\,\mathrm m\)</p>
+        <p>也可以用平均速率乘以时间核对。</p>
+        <p>\(\displaystyle \frac{3+6}{2}\,\mathrm{m/s}\times1\,\mathrm s=4.5\,\mathrm m\)</p>
+        <input id="dl-time" type="range" min="0" max="2" step="0.01" value="2" aria-label="演示时间（秒）">
+        <button id="dl-play">重播</button><button data-moment="1">1 s</button><button data-moment="2">2 s</button>
+        <output id="dl-distance"></output>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 15 页例 1.8。取逆时针为正，起点在圆周最右端。由静止出发时速度为零，切向正向由题设指定。切向分量为常数，法向分量随速率平方增大。第 1 秒末两分量相等，合加速度沿切向正向与内法线的角平分线。演示按四分之一速度播放，位置角等于 s/R。蓝绿色与金色依次标记第一秒和第二秒。第 2 秒内是 1 s 到 2 s，所求为圆弧长度。末步端点速率的算术平均适用于本题速率随时间线性变化的情形。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

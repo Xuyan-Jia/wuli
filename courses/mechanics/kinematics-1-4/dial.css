@@ -1,0 +1,18 @@
+.reveal .slides>section.dial{width:1600px;height:900px;overflow:hidden;background:#171831;color:#fff4da;text-align:left}
+.dl-map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font:40px KaTeX_Main,var(--r-main-font)}
+.dl-map text{stroke:#171831;paint-order:stroke;stroke-width:6px;stroke-linejoin:round}
+.dl-copy{position:absolute;left:65px;top:58px;width:791px;font:40px/1.39 var(--r-main-font)}
+.dial .cv-meta,.dial .dl-normal,.dl-story [role=status]{color:#75eddd}
+.reveal .dial h1{font:400 67px/1.25 'Zhuque Fangsong',serif;letter-spacing:3px;color:#fff0c9;margin:26px 0 22px}
+.dl-story{border-top:2px solid #87a79e;padding-top:8px}
+.reveal .dial h2{font:600 42px/1.4 var(--r-main-font);color:#ffca63;margin:19px 0}
+.dial .dl-story p{margin:19px 0}
+.dial .katex{font-size:1.04em}
+.dial .dl-eq,.dial .dl-normal,.dial .dl-tan{font-size:43px}
+.dial .dl-eq{color:#ffda81}
+.dial .dl-tan{color:#ffa187}
+.dial button{font:40px KaTeX_Main,var(--r-main-font);padding:9px 20px;border:2px solid #ffca63;color:#ffda81;background:#171831;cursor:pointer;margin-right:18px}
+.dial button:hover,.dial button[aria-pressed=true]{color:#171831;background:#ffda81}
+#dl-time{display:block;accent-color:#ffca63;width:655px;height:40px;cursor:pointer;margin:20px 0}
+#dl-distance{display:block;font:40px/1.45 KaTeX_Main,var(--r-main-font);color:#ffda81;margin-top:14px}
+.dial[data-step="4"] .dl-story p{margin:12px 0}
