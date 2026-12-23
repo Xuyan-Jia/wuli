@@ -10,7 +10,7 @@
 4. 先预测，再缩小圆心角。虚线延长弦的方向。3° 时弧长约 6.2832 m，弦长约 6.2825 m，弦弧比趋于 1。动画只取正向，课堂补问从另一侧逼近时分子和分母的符号。
 5. 在 P 固定切向正方向，切换行驶方向。比较速度与单位切向量，区分有符号的坐标变化率和非负速率。收束问题：若速率不变，速度矢量还会变吗？
 
-后续待讲：想想看 1.12–1.18、复习思考题与配套习题第 3、4 题。角量与线量由 §1.5 展开。
+后续待讲：想想看 1.14–1.18、复习思考题与配套习题第 3、4 题。角量与线量由 §1.5 展开。
 
 ## 素材与取舍
 
@@ -122,3 +122,19 @@
 - [伊利诺伊大学切向和法向基底](https://dynref.engr.illinois.edu/rkt.html)、[曲线运动加速度视频](https://www.youtube.com/watch?v=BdtzuJG97AY) 与 [GeoGebra 法向加速度演示](https://www.geogebra.org/m/nH6FNTu5) 用来对照随动矢量与曲率关系。[The Physics Classroom 运动判断活动](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Name-That-Motion/Video/Video-Notes/VideoNotes.pdf?lang=en-US) 启发了开场的四选一判断。
 - [马雷的飞鸟连续摄影](https://www.metmuseum.org/art/collection/search/286544) 与 [埃杰顿的高尔夫挥杆频闪摄影](https://www.moma.org/collection/works/52027) 启发了等时取样的构图。飞鸟、日落、山脊和轨迹均由本页 SVG 绘制，离线呈现。
 - 运行 `node courses/mechanics/kinematics-1-4/check-swift.mjs` 检查开发版与构建预览、两种视口、36 个采样点、矢量长度与方向、分量合成、箭头边界、暂停复位和前后翻页。
+
+## P08 同一位置，同一方向吗？（mk-1-4-08）
+
+吴百诗上册第 13 页“想想看”1.12、1.13。延续 P07 对速率与方向的区分，从有向弧长坐标过渡到换向判断。两个例子均取逆时针为正，原点 O′ 在圆的最右端。
+
+1. 先投票：有向弧长对时间的导数取绝对值，与位矢对时间的导数取模，是否相等？若用有限弧长大于弦长反驳，回看 P01 中的弦弧比极限。
+2. 由单位切向量的模为 1 得证。第一问切换同一点的正负速度投影，速率同为 2 m/s。位矢先求导再取模，与先取模再求导要分清。
+3. 第二问给出 s = t³ − 2t²，故速度沿切线正向的投影为 t(3t − 4)。t = 1 s 时为 −1 m/s，沿顺时针；t = 2 s 时为 4 m/s，经过 O′ 沿逆时针。坐标为零不意味着速度为零。
+4. t = 4/3 s 时速度为零，此刻无运动方向。比较 1.2 s、4/3 s、1.5 s 前后的符号，确认发生换向。可用 s = (t − 1)³ 说明仅靠导数为零不能判定换向。
+5. 在 0 到 2 s 内解 s = −1 m，得到 1 s 和 (1 + √5)/2 s。用两个按钮切换，比较白色速度箭头和图线切线。定位最低点时，斜率为零，速度箭头消失。题中没有指定半径，图示取 1 m，位置角为 s/R。播放速度为实际的四分之一。
+
+### 参考和复核
+
+- [伊利诺伊大学切向与法向基底](https://dynref.engr.illinois.edu/rkt.html)、[Khan Academy 运动数据解读视频](https://www.youtube.com/watch?v=-1xbgz26ZNs) 与 [GeoGebra 运动图线](https://www.geogebra.org/m/atqQ7j3J) 用于设计圆周位置和图线斜率联动。[Physics Classroom 读图练习](https://www.physicsclassroom.com/getattachment/curriculum/1dkin/1dkin6.pdf#page=1) 启发了先判断再切换时刻验证的交互。
+- 参考 [大英博物馆星盘](https://islamicworld.britishmuseum.org/collection/RRM37/)、[大都会艺术博物馆星盘导览](https://www.metmuseum.org/audio-guide/6694) 和 [美国国会图书馆星图](https://www.loc.gov/item/2013593157/)。用金属刻度和网格衬托有向弧段，内部星纹为装饰。图形及动画用本页 SVG 绘制，无远程资源依赖。
+- 在项目根目录运行 `node courses/mechanics/kinematics-1-4/check-brass.mjs`。核对五步往返、同位置反向、换向点零矢量、指定时刻的角位置与图线斜率、暂停续播及返回上一页。图线使用三次贝塞尔曲线精确表示三次函数。

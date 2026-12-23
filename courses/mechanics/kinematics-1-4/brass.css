@@ -1,0 +1,17 @@
+.reveal .slides>section.brass{width:1600px;height:900px;overflow:hidden;background:#0b2133;color:#fff4da;text-align:left}
+.bs-map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font:40px KaTeX_Main,var(--r-main-font)}
+.bs-map text{stroke:#0b2133;paint-order:stroke;stroke-width:6px;stroke-linejoin:round}
+.bs-copy{position:absolute;left:65px;top:58px;width:774px;font:40px/1.39 var(--r-main-font)}
+.brass .cv-meta,.bs-story [role=status]{color:#75eddd}
+.reveal .brass h1{font:400 64px/1.25 'Zhuque Fangsong',serif;letter-spacing:3px;color:#fff0c9;margin:26px 0 22px}
+.bs-story{border-top:2px solid #87a79e;padding-top:8px}
+.reveal .brass h2{font:600 42px/1.4 var(--r-main-font);color:#ffca63;margin:19px 0}
+.brass .bs-story p{margin:19px 0}
+.brass .katex{font-size:1.04em}
+.brass .bs-eq{font-size:43px}
+.brass .bs-eq{color:#ffda81}
+.brass button{font:40px KaTeX_Main,var(--r-main-font);padding:9px 17px;border:2px solid #ffca63;color:#ffda81;background:#0b2133;cursor:pointer;margin-right:18px}
+.brass button:hover,.brass button[aria-pressed=true]{color:#0b2133;background:#ffda81}
+#bs-time{display:block;accent-color:#ffca63;width:655px;height:40px;cursor:pointer;margin:20px 0}
+.brass[data-step="4"] .bs-story p{margin:12px 0}
+.brass #bs-read,.brass #bs-case,.brass #bs-side{font:40px/1.48 KaTeX_Main,var(--r-main-font);color:#75eddd;white-space:pre-line}

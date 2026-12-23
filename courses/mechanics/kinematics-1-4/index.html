@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./coast.css">
 <link rel="stylesheet" href="./dial.css">
 <link rel="stylesheet" href="./swift.css">
+<link rel="stylesheet" href="./brass.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -373,6 +374,57 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 16 页图 1.16、1.17 与式（1.43）、（1.44），参考课件第 79–81 页。频闪图由连续运动方程生成。有限个点只能帮助观察，不能排除采样之间的变化。判别针对整个时段，速率始终大于零。A、C 以 2 m/s 飞行，B、D 从 1 m/s 起以切向加速度 0.5 m/s² 加速。四秒内都飞过 8 m。C 与 D 沿同一段抛物线飞行。白点是质点，鸟形放大示意，速度与加速度的标尺不同。只有法向分量不为零时才能通过除法求有限曲率半径。若某一瞬间切向分量为零，不能据此判定整段速率不变。</aside>
+</section>
+<section class="brass" id="mk-1-4-08" data-step="0" data-background-color="#0b2133">
+  <svg class="bs-map" viewBox="0 0 1600 900" role="img" aria-label="逆时针为正的圆周，金色为有向弧段，白箭头为速度，末步同步显示弧长坐标图线。" data-layout-unit="圆周换向与弧长坐标图"></svg>
+  <div class="bs-copy">
+    <div class="cv-meta">§ 1.4　 /　想想看　　1.12 · 1.13</div>
+    <h1>同一位置，同一方向吗？</h1>
+    <div class="bs-story">
+      <div>
+        <h2>先看两种写法。</h2>
+        <p>用 \(s\) 表示有向弧长，用 \(\vec r\) 表示位矢。</p>
+        <p class="bs-eq">\(\displaystyle \left|\frac{\mathrm ds}{\mathrm dt}\right|\quad\text{与}\quad\left|\frac{\mathrm d\vec r}{\mathrm dt}\right|\)</p>
+        <p>这两个量的数值一定相等吗？</p>
+        <button data-equal="yes">一定相等</button><button data-equal="no">转弯时不等</button>
+        <p id="bs-hint" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>两者都给出速率。</h2>
+        <p>令 \(\vec\tau\) 为沿 \(s\) 增大方向的单位切向量。</p>
+        <p class="bs-eq">\(\displaystyle\vec v=\frac{\mathrm d\vec r}{\mathrm dt}=\dot s\,\vec\tau,\quad|\vec v|=|\dot s|\)</p>
+        <p>标量导数取绝对值，矢量导数取模。<br>只看速率，无法判断运动方向。</p>
+        <p>比较同一点、同一速率的两种运动。</p>
+        <button data-sign="-1">顺时针</button><button data-sign="1">逆时针</button>
+      </div>
+      <div hidden>
+        <h2>用 \(\dot s\) 的正负判断运动方向。</h2>
+        <p>从圆周右端 \(O'\) 量起，逆时针为正。<br>下式中 \(s\) 以米计，\(t\) 以秒计。</p>
+        <p class="bs-eq">\(s=t^3-2t^2\)</p>
+        <p class="bs-eq">\(\dot s=3t^2-4t=t(3t-4)\)</p>
+        <button data-at="1">1 s</button><button data-at="2">2 s</button>
+        <p id="bs-case"></p>
+      </div>
+      <div hidden>
+        <h2>在 \(t=\tfrac43\,\mathrm s\) 时，质点朝哪边走？</h2>
+        <p class="bs-eq">\(\dot s=t(3t-4)\)</p>
+        <p>这个时刻 \(\dot s=0\)，速度为零，<br>没有瞬时运动方向。</p>
+        <button data-side="-1">稍前</button><button data-side="0">此刻</button><button data-side="1">稍后</button>
+        <p id="bs-side"></p>
+        <p>导数由负变正，质点从顺时针转为逆时针。</p>
+      </div>
+      <div hidden>
+        <h2>看斜率，别只看坐标。</h2>
+        <p>令 \(t^3-2t^2=-1\)，可得两个正根。<br>位置相同，两处斜率一负一正。</p>
+        <button data-same="early">去程　1 s</button><button data-same="late">回程　约 1.618 s</button>
+        <input id="bs-time" type="range" min="0" max="2" step="any" value="1" aria-label="演示时间（秒）">
+        <button id="bs-play">从头播放</button><button id="bs-zero">定位换向点</button>
+        <p id="bs-read" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 13 页想想看 1.12、1.13。第一问中粗体 r 是位矢，取模前先求导；若先取模再求导，在以圆心为原点的圆周运动中只会得到零。第二问未指定半径，示意图取 R = 1 m，位置角为 s/R。1 秒时顺时针，2 秒时逆时针，4/3 秒时瞬时静止。换向点 s = −32/27 m。零速度本身不能证明换向，例如 s = (t − 1)³。在 0 到 2 秒内解 s = −1，两个时刻为 1 和 (1 + √5)/2，速率分别为 1 与约 1.382 m/s。末步以四分之一速度播放，速度箭头与图线斜率联动。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
