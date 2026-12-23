@@ -12,6 +12,7 @@ export const fonts = Object.freeze({
 });
 export const layoutFiles = Object.freeze({
   "vibrations-6-1":"courses/mechanics/vibrations-6-1/layout.overrides.json",
+  "kinematics-1-4":"courses/mechanics/kinematics-1-4/layout.overrides.json",
   "kinematics-1-3":"courses/mechanics/kinematics-1-3/layout.overrides.json",
   "kinematics-1-2":"courses/mechanics/kinematics-1-2/layout.overrides.json",
   "kinematics-1-1":"courses/mechanics/kinematics-1-1/layout.overrides.json",

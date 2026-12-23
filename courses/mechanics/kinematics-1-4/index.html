@@ -1,26 +1,69 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>§1.4 用自然坐标表示位移、速度和加速度 · 悟理</title>
-  <meta name="description" content="质点运动学的小节入口。">
-  <link rel="stylesheet" href="../../../shared/themes/home.css">
-  <link rel="stylesheet" href="../../../shared/themes/chapter.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§1.4 用自然坐标表示位移、速度和加速度 · 悟理</title>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./natural.css">
 </head>
-<body class="chapter-page">
-  <a class="skip-link" href="#main">跳至主要内容</a>
-  <header class="page-width chapter-mast">
-    <a class="wordmark" href="../../../index.html" aria-label="悟理首页"><span class="mark" aria-hidden="true">Φ</span><span class="name">悟理<small>WULI</small></span></a>
-    <nav aria-label="页面位置"><a href="../kinematics/index.html">第一章</a><span aria-hidden="true">/</span><span aria-current="page">§1.4</span></nav>
-  </header>
-  <main id="main" class="page-width chapter-main">
-    <div class="chapter-placeholder">
-      <p class="eyebrow">质点运动学 · §1.4</p>
-      <h1>用自然坐标表示位移、速度和加速度</h1>
-      <p class="chapter-deck">这一节的课件尚未发布。</p>
-      <a class="course-action" href="../kinematics/index.html#sections-title"><span aria-hidden="true">←</span> 返回分节目录</a>
+<body>
+<a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section class="curve" id="mk-1-4-01" data-step="0" data-background-color="#fff4db">
+  <svg class="cv-map" viewBox="0 0 1600 900" data-layout-unit="弯道、弧长与位移" role="img" aria-label="俯视弯曲铁轨，列车的白点表示质点。轨道上的黄色圆弧连接 P 和 Q，白色直箭头为位移。"></svg>
+  <div class="cv-copy">
+    <div class="cv-meta">§ 1.4　 /　自然坐标　　位移与速度</div>
+    <h1>沿着弯道，怎样量位置？</h1>
+    <div class="cv-story">
+      <div>
+        <p>列车沿一段圆弧轨道行驶。<br>调度员想知道它到了哪里。</p>
+        <h2>从原点正向出发，哪种读数能区分<br>这条弯道上的每一个位置？</h2>
+        <button data-choice="radius">到圆心的距离</button><button data-choice="arc">沿轨道的弧长</button>
+        <p id="cv-hint" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>把刻度沿轨道铺开。</h2>
+        <p>选定原点 \(O'\) 和正向。沿轨道量出的<br>有向弧长 \(s\)，就是自然坐标。</p>
+        <p class="cv-key">\(s=s(t)\)</p>
+        <p>以 \(O'\) 为零点，试着把列车移到两侧。</p>
+        <input id="cv-position" type="range" min="-60" max="360" step="1" value="120" aria-label="自然坐标（米）">
+        <output id="cv-s"></output>
+      </div>
+      <div hidden>
+        <h2>列车从 \(P\) 开到 \(Q\)。</h2>
+        <p>黄色弧段给出自然坐标的变化。</p>
+        <p class="cv-key">\(\Delta s=s(t+\Delta t)-s(t)\)</p>
+        <p>白色箭头给出位移。</p>
+        <p>\(\Delta\vec r=\vec r_Q-\vec r_P\)</p>
+        <p>在这段圆弧上，\(|\Delta\vec r|\lt|\Delta s|\)。</p>
+        <button id="cv-run">沿弧行驶</button>
+      </div>
+      <div hidden>
+        <h2>让 \(Q\) 逐渐靠近 \(P\)。</h2>
+        <p>弦长与弧长的比值怎样变化？</p>
+        <input id="cv-angle" type="range" min="3" max="120" value="120" aria-label="两点间圆心角（度）">
+        <button id="cv-close">靠近 P</button><button id="cv-wide">拉开</button>
+        <p class="cv-key">\(\displaystyle\lim_{\Delta s\to0}\frac{|\Delta\vec r|}{|\Delta s|}=1\)</p>
+        <p>从正向一侧靠近时，位移方向趋于<br>轨道在 \(P\) 点的切线正向。</p>
+      </div>
+      <div hidden>
+        <h2>速度沿着切线。</h2>
+        <p>令 \(\vec\tau\) 为沿 \(s\) 增大方向的单位切向量。</p>
+        <p>\(\displaystyle\lim_{\Delta s\to0}\frac{\Delta\vec r}{\Delta s}=\vec\tau\)</p>
+        <p class="cv-key">\(\displaystyle\vec v=\frac{\mathrm d\vec r}{\mathrm ds}\frac{\mathrm ds}{\mathrm dt}=\dot s\,\vec\tau\)</p>
+        <p>速率为 \(|\dot s|\)。反向时哪个箭头会变？</p>
+        <button data-dir="1">正向</button><button data-dir="-1">反向</button>
+      </div>
     </div>
-  </main>
-</body>
-</html>
+  </div>
+  <output id="cv-meter"></output>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 12–13 页，式（1.30）至（1.32）。轨道是已知的平面曲线。车头白点表示质点，示意圆弧半径 120 m。以 O′ 为弧长原点，正向按图示，坐标可以为负。沿轨道量出的路程只有在不折返时才等于自然坐标增量的绝对值。比值按 2 sin(θ/2)/θ 计算，θ 用弧度。靠近时虚线辅助延长弦的方向。若从负侧取点，位移与坐标增量同时反号，商仍趋于切线正向。末步固定 P 比较两种经过方式，白箭头表示单位切向量，黄箭头表示速度，二者标尺不同。</aside>
+</section>
+</div></div>
+<p id="failure" hidden role="alert"></p>
+<script type="module" src="./natural.js"></script>
+</body></html>
