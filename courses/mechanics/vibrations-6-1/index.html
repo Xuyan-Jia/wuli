@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="./energy-average.css">
 <link rel="stylesheet" href="./energy-position.css">
 <link rel="stylesheet" href="./energy-graph.css">
+<link rel="stylesheet" href="./energy-coefficients.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -2298,6 +2299,130 @@
   <div class="vengraph-foot">教材想 6.11、6.12 · 读图与能量变化率</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷页117想6.11、6.12，按原图定性重绘。6.11 原图原点 t=0 对应负端点，采用 x/A=−cos(2πu)、v/(Aω)=sin(2πu)，u=t/T。点1、3、5在 u=.25,.75,1.25，过平衡点 x=0，|v|=Aω，动能最大、势能零。点2、4、6在 u=.5,1,1.5，|x|=A，v=0，势能最大、动能零。高度的绝对值反映 |x|，斜率的绝对值反映速率。6.12 原图从平衡位置向正方向出发；重绘 x/A=sin(2πu)、v/(Aω)=cos(2πu)，a,b,c,d 用 u=.38,.61,.89,1.11 代表原图的符号、斜率及顺序，不声称原教材给出了这些数值。a x>0,v<0；b x<0,v<0；c x<0,v>0；d x>0,v>0。由于 E_p=½kx²，dE_p/dt=kxv，机械能守恒 dE_k/dt=−kxv。a,c 向平衡位置靠近，势能减、动能增；b,d 远离，势能增、动能减。若 x=0 或 v=0，瞬时导数为0，并非在一段时间内能量恒定。两题区别在于问瞬时大小与问变化率；两张图统一时间与位移比例，切线为解析导数，竖距反映位置，条宽为 E_p/E、E_k/E 的定性示意（从模型计算，不是原题给定数值）；滑块位置探针在 u=0–1.75，图中无量纲量仅辅助读图。点按钮保持原题编号；四段揭示，先预测再解释。无耗散理想简谐振动，E 非零。</aside>
+</section>
+<section id="mk-6-1-24" class="vibration-energy-coefficients" data-step="0" data-background-color="#f4efe5" aria-label="教材例6.5用能量法求带双弹簧摆的固有频率">
+  <div class="vcoef-copy">
+    <p class="vcoef-meta">悟理　/　§6.1　简谐振动　/　24</p>
+    <h1>从能量读频率</h1>
+    <div class="vcoef-story">
+      <div>
+        <h2>例 6.5：弹簧摆。</h2>
+        <p>轻杆 OA 长 l，末端摆球质量 m。距 O 为 a 处接两根轻弹簧，各自劲度系数 k。</p>
+        <p>摆在竖直位置时，两弹簧均为原长。</p>
+        <p>求小角摆动的固有频率。</p>
+      </div>
+      <div hidden>
+        <h2>最低点：只有动能。</h2>
+        <p>以水平面 MN 为重力势能零点，弹簧原长为弹性势能零点。</p>
+        <div class="vcoef-equation">\(v_{\max}=l\lvert\dot\theta\rvert_{\max}\)</div>
+        <div class="vcoef-equation vcoef-highlight">\(E_1=\tfrac12ml^2\dot\theta_{\max}^{\,2}\)</div>
+        <p>角坐标下的惯性系数为 \(ml^2\)。</p>
+      </div>
+      <div hidden>
+        <h2>转向点：只有势能。</h2>
+        <p>小角近似（弧度）：</p>
+        <div class="vcoef-equation">\(\Delta h=l(1-\cos\theta_m)\approx\tfrac12l\theta_m^2\)</div>
+        <div class="vcoef-equation">\(\Delta L_{\rm 左,右}\approx\pm a\theta_m\)</div>
+        <div class="vcoef-equation">\(E_2\approx mg\Delta h+2\cdot\tfrac12k(a\theta_m)^2\)</div>
+        <div class="vcoef-equation vcoef-highlight">\(E_2\approx\tfrac12(mgl+2ka^2)\theta_m^2\)</div>
+      </div>
+      <div hidden>
+        <h2>令两处机械能相等。</h2>
+        <div class="vcoef-equation">\(\theta=\theta_m\cos(2\pi\nu t+\varphi)\)</div>
+        <div class="vcoef-equation">\(\lvert\dot\theta\rvert_{\max}=2\pi\nu\theta_m\)</div>
+        <div class="vcoef-equation vcoef-highlight">\(\displaystyle \nu=\frac1{2\pi}\sqrt{\frac{mgl+2ka^2}{ml^2}}\)</div>
+        <p>角频率平方就是两系数之比：\(\omega^2=D/C\)。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vcoef-lab" data-no-advance>
+    <svg class="vcoef-figure" viewBox="0 0 854 590" role="img" aria-label="同一双弹簧轻杆摆在最低点及最大摆角的两幅等比例图，附位移放大和能量系数">
+      <defs>
+        <pattern id="vcoef-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8da8a2" stroke-opacity=".13"/></pattern>
+        <pattern id="vcoef-hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="#b9b7a6" stroke-opacity=".35" stroke-width="1.2"/></pattern>
+        <radialGradient id="vcoef-bob-fill" cx=".34" cy=".28" r=".75"><stop stop-color="#f3d4a6"/><stop offset=".65" stop-color="#cf9867"/><stop offset="1" stop-color="#a47652"/></radialGradient>
+        <marker id="vcoef-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#a0d9d1"/></marker>
+      </defs>
+      <rect width="854" height="590" rx="4" fill="#213139"/><rect width="854" height="590" rx="4" fill="url(#vcoef-grid)"/>
+      <path d="M427 23V398M31 399H823" stroke="#a1b6a9" stroke-opacity=".4"/>
+      <text x="31" y="43" class="vcoef-cap">最低点 · θ = 0</text><text x="451" y="43" class="vcoef-cap">转向点 · θₘ = 5°</text>
+      <g id="vcoef-left-view">
+        <path d="M163 66H277V80H163Z" fill="url(#vcoef-hatch)" stroke="#bbc7bc" stroke-width="1.6"/>
+        <path id="vcoef-left-wall-l" stroke="#bbc7bc" stroke-width="5"/><path id="vcoef-left-wall-r" stroke="#bbc7bc" stroke-width="5"/>
+        <path d="M220 80V364" stroke="#c9d6c8" stroke-width="4.5" fill="none"/>
+        <path id="vcoef-left-spring-l" stroke="#edb77e" stroke-width="3.2" fill="none"/><path id="vcoef-left-spring-r" stroke="#edb77e" stroke-width="3.2" fill="none"/>
+        <circle cx="220" cy="80" r="6.8" fill="#e5dfca" stroke="#213139" stroke-width="2"/>
+        <circle id="vcoef-left-attach" cx="220" r="6.3" fill="#edb77e" stroke="#213139" stroke-width="1.8"/>
+        <circle cx="220" cy="364" r="21" fill="url(#vcoef-bob-fill)" stroke="#f2d4a6" stroke-width="1.8"/>
+        <text x="236" y="107" class="vcoef-axis">O</text>
+        <text id="vcoef-left-k1" class="vcoef-axis" text-anchor="middle">k</text><text id="vcoef-left-k2" class="vcoef-axis" text-anchor="middle">k</text>
+        <text x="187" y="344" class="vcoef-axis" text-anchor="end">m</text>
+        <path d="M35 80h12m-12 0V364h12" stroke="#a9c0b1" stroke-width="1.4" fill="none"/>
+        <text x="22" y="227" class="vcoef-axis" text-anchor="middle">l</text>
+        <path d="M58 364H394" stroke="#a6bbaa" stroke-dasharray="5 5" stroke-width="1.5"/>
+        <text x="58" y="389" class="vcoef-axis">M</text><text x="394" y="389" text-anchor="end" class="vcoef-axis">N</text>
+        <g id="vcoef-velocity" visibility="hidden"><path d="M220 364H310" stroke="#a0d9d1" stroke-width="3.5" marker-end="url(#vcoef-arrow)"/><text x="311" y="347" class="vcoef-axis vcoef-kin" text-anchor="end">vₘₐₓ</text></g>
+      </g>
+      <g id="vcoef-right-view">
+        <path d="M583 66H697V80H583Z" fill="url(#vcoef-hatch)" stroke="#bbc7bc" stroke-width="1.6"/>
+        <path id="vcoef-right-wall-l" stroke="#bbc7bc" stroke-width="5"/><path id="vcoef-right-wall-r" stroke="#bbc7bc" stroke-width="5"/>
+        <path d="M640 80V364" stroke="#9fb9ae" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+        <path d="M478 364H802" stroke="#a6bbaa" stroke-dasharray="5 5" stroke-width="1.5"/>
+        <circle cx="640" cy="364" r="21" fill="none" stroke="#9fb9ae" stroke-dasharray="4 5" stroke-width="1.6"/>
+        <path id="vcoef-right-rod" stroke="#f1cf99" stroke-width="4.5" fill="none"/>
+        <path id="vcoef-right-spring-l" stroke="#edb77e" stroke-width="3.2" fill="none"/><path id="vcoef-right-spring-r" stroke="#edb77e" stroke-width="3.2" fill="none"/>
+        <circle cx="640" cy="80" r="6.8" fill="#e5dfca" stroke="#213139" stroke-width="2"/>
+        <circle id="vcoef-right-attach" r="6.3" fill="#edb77e" stroke="#213139" stroke-width="1.8"/>
+        <circle id="vcoef-right-bob" r="21" fill="url(#vcoef-bob-fill)" stroke="#f2d4a6" stroke-width="1.8"/>
+        <text x="611" y="107" class="vcoef-axis">O</text><text x="669" y="113" class="vcoef-axis">θₘ</text>
+        <path d="M640 130A50 50 0 0 0 644.358 129.810" stroke="#f1e4cb" stroke-width="2" fill="none"/>
+        <text id="vcoef-right-k1" class="vcoef-axis" text-anchor="middle">k</text><text id="vcoef-right-k2" class="vcoef-axis" text-anchor="middle">k</text>
+        <path id="vcoef-a-bracket" stroke="#a9c0b1" stroke-width="1.4" fill="none"/><text id="vcoef-a-label" x="833" class="vcoef-axis" text-anchor="middle">a</text>
+        <text x="698" y="344" class="vcoef-axis">m</text><text x="478" y="389" class="vcoef-axis">M</text><text x="802" y="389" text-anchor="end" class="vcoef-axis">N</text>
+      </g>
+      <g id="vcoef-initial">
+        <text x="31" y="449" class="vcoef-cap">同一摆，两个时刻。</text>
+        <text x="31" y="507" class="vcoef-small">轻杆质量忽略；弹簧在竖直位置均为原长。</text>
+        <text x="31" y="550" class="vcoef-small">只需比较最低点与最大摆角的能量。</text>
+      </g>
+      <g id="vcoef-kinetic-text" visibility="hidden">
+        <rect x="31" y="421" width="379" height="135" rx="4" fill="#a0d9d1" fill-opacity=".08" stroke="#a0d9d1" stroke-opacity=".6"/>
+        <text x="50" y="462" class="vcoef-cap vcoef-kin">惯性系数</text><text x="50" y="514" class="vcoef-symbol vcoef-kin">C = ml²</text>
+        <text x="451" y="461" class="vcoef-cap">最低点的速度</text><text x="451" y="515" class="vcoef-symbol vcoef-kin">vₘₐₓ = l|θ̇|ₘₐₓ</text>
+        <text x="451" y="554" class="vcoef-small">角速度最大，方向可正可负</text>
+      </g>
+      <g id="vcoef-geometry" visibility="hidden">
+        <text x="31" y="441" class="vcoef-cap">横向位移 · 4倍放大</text><text x="451" y="441" class="vcoef-cap">升高 · 40倍放大</text>
+        <path d="M88 471V499" stroke="#c4d0bb" stroke-dasharray="4 4" stroke-width="1.8"/>
+        <path id="vcoef-dx-guide" stroke="#edb77e" stroke-width="3" fill="none"/>
+        <path id="vcoef-dx-tick" stroke="#edb77e" stroke-width="2" fill="none"/>
+        <circle cx="88" cy="485" r="5" fill="#213139" stroke="#c4d0bb" stroke-width="2"/><circle id="vcoef-dx-end" cy="485" r="6" fill="#edb77e"/>
+        <text id="vcoef-dx-read" x="31" y="549" class="vcoef-axis vcoef-pot">a sin θₘ = 4.36 cm</text>
+        <path d="M482 526H542" stroke="#c4d0bb" stroke-dasharray="4 4" stroke-width="1.8"/>
+        <path id="vcoef-lift-guide" stroke="#edb77e" stroke-width="3" fill="none"/>
+        <path id="vcoef-lift-tick" stroke="#edb77e" stroke-width="2" fill="none"/>
+        <circle cx="512" cy="526" r="5" fill="#213139" stroke="#c4d0bb" stroke-width="2"/><circle id="vcoef-lift-end" cx="512" r="6" fill="#edb77e"/>
+        <text id="vcoef-lift-read" x="574" y="498" class="vcoef-axis vcoef-pot">Δh = 3.81 mm</text>
+      </g>
+      <g id="vcoef-coefficients" visibility="hidden">
+        <rect x="31" y="419" width="379" height="146" rx="4" fill="#a0d9d1" fill-opacity=".08" stroke="#a0d9d1" stroke-opacity=".6"/>
+        <rect x="444" y="419" width="379" height="146" rx="4" fill="#edb77e" fill-opacity=".08" stroke="#edb77e" stroke-opacity=".6"/>
+        <text x="50" y="454" class="vcoef-cap vcoef-kin">惯性系数 C = ml²</text>
+        <text id="vcoef-C-read" x="50" y="515" class="vcoef-num">1.00 kg·m²</text>
+        <text x="461" y="454" class="vcoef-cap vcoef-pot">D = mgl + 2ka²</text>
+        <text id="vcoef-D-read" x="461" y="498" class="vcoef-num">15.80 J</text>
+        <rect x="479" y="514" width="320" height="17" rx="2" fill="#18252c" stroke="#92a69b"/>
+        <rect id="vcoef-Dg-bar" x="479" y="514" height="17" fill="#f0d9af"/><rect id="vcoef-Ds-bar" y="514" height="17" fill="#c7844f"/>
+        <rect x="479" y="541" width="16" height="14" fill="#f0d9af"/><text x="503" y="554" class="vcoef-small">重力</text><rect x="700" y="541" width="16" height="14" fill="#c7844f"/><text x="724" y="554" class="vcoef-small">弹簧</text>
+      </g>
+    </svg>
+    <div class="vcoef-control"><label for="vcoef-a">连接点 a/l</label><input id="vcoef-a" type="range" min="20" max="80" step="5" value="50" aria-label="弹簧连接点距离与摆长之比"><output id="vcoef-a-read">a/l = 0.50</output></div>
+    <div id="vcoef-readout" class="vcoef-read" hidden><output id="vcoef-freq-read" class="vcoef-copper">ν = 0.633 Hz</output><output id="vcoef-period-read" class="vcoef-teal">T = 1.581 s</output></div>
+    <p id="vcoef-note" class="vcoef-note">示例 m=1 kg，l=1 m，k=12 N/m；摆角 5°。</p>
+  </div>
+  <div class="vcoef-foot">教材例 6.5 · 机械能守恒 · 小角近似</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷117页例6.5：杆 OA 质量忽略，O 处铰链，杆可绕垂直纸面轴在竖直平面摆动，末端质点 m，杆长 l；距 O 为 a 的连接点两侧各一根原长水平轻弹簧，劲度系数 k，竖直时均无变形。小角 θ 用弧度，Δh=l(1−cosθ)≈lθ²/2；弹簧连接点横向位移 a sinθ≈aθ，竖向变化 a(1−cosθ)=O(θ²)，固定水平锚点的实际伸长/压缩一阶为 ±aθ，二阶能量为 2×½k(aθ)²。取 MN 为重力零势能面，原长为弹性势能零点。最低点 K=½ml²|θ̇|max²，转向点 K=0、U≈½(mgl+2ka²)θm²，由守恒及 |θ̇|max=2πνθm 得 ν=(1/2π)√[(mgl+2ka²)/(ml²)]。推广在角坐标 q=θ 下 C=ml²、D=mgl+2ka²，局部二次型 E≈½Cθ̇²+½Dθ²，ω²=D/C，单位 s⁻²；改用位移坐标必须同时换算两系数。守恒本身并不保证简谐振动，需有效惯性恒定与势能在稳定平衡位置局部二次。图两快照共用实际比例284px/m，m=1kg,l=1m,k=12N/m,g=9.8m/s²，θm=5°，a/l∈[.2,.8]；连接点和两固定锚点的真实几何计算弹簧端点及斜度。水平位移/高度仅在下方独立×4、×40放大；主图不夸张摆角。读数使用小角近似的固有频率而非有限摆角精确周期，C,D 数值可比较。右侧回复系数条宽同一 0≤D≤25.16J 标度，浅金为重力 mgl、铜为弹簧 2ka²。两快照不是两个独立摆，也不把无耗散模型演成强迫振动。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
