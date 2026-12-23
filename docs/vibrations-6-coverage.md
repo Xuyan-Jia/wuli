@@ -201,8 +201,15 @@
 - 教学研究：[Harvard Mazur Peer Instruction](https://mazur.harvard.edu/presentations/turning-your-neighbor-peer-instruction) 的先预测再同伴讨论及揭示，[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 初值与运动关系，[MIT 机械振动初始条件免费视频](https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/resources/response-of-the-sdof-system-to-initial-conditions/)、[MIT SHM Problem Solving](https://ocw.mit.edu/courses/res-8-005-vibrations-and-waves-problem-solving-fall-2012/pages/problem-solving-videos/simple-harmonic-motion-and-introduction-to-problem-solving-1/) 建模过程，[PhET 交互课堂演示 Moving Man 预测图](https://phet.colorado.edu/assets/virtual-workshop/Interactive_Lecture_Demonstrations.pdf#page=8) 的先画位置图后核对方法。应用为两组半圆选择与同初值反斜率曲线判读，再用连续关键相位构造曲线。
 - 艺术科技研究：[MoMA Sol LeWitt《Serial Project, I》](https://www.moma.org/collection/works/81533) 同一几何规则在系列图版中的变化，[Met Eadweard Muybridge《Attitudes of Animals in Motion》](https://www.metmuseum.org/art/collection/search/700109) 及[Animal Locomotion 152](https://www.metmuseum.org/art/collection/search/266435) 的运动连续关键帧。用同构两圆、候选路径与四个相位截面形成原创图版，真实物理状态完全由计算得出，不发布原作或原题图。
 
+### P29 音叉的三个初态
+
+- 教材印刷页118–119 例6.6（第六章 PDF 第10、11页，原题图和三解实际渲染核对）：音叉尖端 A=1.0mm=0.1cm，ω=6.28×10²rad/s。①由平衡位置向 x 轴正方向，x₀=0、v₀>0 ⇒ cosφ=0 且 sinφ<0，φ=3π/2（或−π/2）；②负侧最大位移 x₀=−A，v₀=0 ⇒ cosφ=−1，φ=π；③正侧距离 A/2 且向平衡处运动，x₀=A/2，v₀<0 ⇒ cosφ=1/2、sinφ>0，φ=π/3。各方程 x=1.0cos(628t+φ)mm（t 用 s），与教材的 0.1cos(6.28×10²t+φ)cm 等价。周期 T=2π/628≈10.005ms，vₘ=0.628m/s。
+- 原创铜色音叉示意：实际分析右叉尖水平位移，基频模式的左尖端按镜像反相示意，根部固定，叉尖位移以50px/mm放大而整体外形非实比例，形变不是弹性梁计算且非实拍。右尖端位移刻线、速度箭头（独立归一化）、旋转矢量、归一化相位圆、毫秒为横轴的位移图和解析切线同一时钟。三种初态先选择观察，不先透露初相，再逐步呈现三种原题解；共用同一 A、ω 和物理时钟区间、实际单位读数，支持播放暂停、拖动、复位、逆序揭示与离页停止。
+- 教学研究：[Harvard Tuning Forks](https://sciencedemonstrations.fas.harvard.edu/presentations/tuning-forks) 的音叉频率演示，[MIT SHM Problem Solving](https://ocw.mit.edu/courses/res-8-005-vibrations-and-waves-problem-solving-fall-2012/pages/problem-solving-videos/simple-harmonic-motion-and-introduction-to-problem-solving-1/) 的初始条件解题视频，[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 初相与方向，[Science Museum Group Lissajous tuning forks](https://collection.sciencemuseumgroup.org.uk/objects/co5935/tuning-forks-and-stands-for-showing-lissajous-figures) 的音叉科学可视化历史。转化为真实时间标度下的尖端观察、计时起点与波形比较。
+- 艺术科技研究：[Science Museum Group 古典音叉](https://collection.sciencemuseumgroup.org.uk/objects/co77909/tuning-fork-tuning-fork) 的 U 型金属结构，[Met Berenice Abbott《Periodic Straight Waves》](https://www.metmuseum.org/art/collection/search/265861) 的科学摄影节律与光线；用原创铜色器具、极简刻度与周期曲线表达频率和相位之美，不复制原图或藏品影像。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 例6.6、例6.7（页118–119），以及本节复习题。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
+1. 例6.7（页119），以及本节复习题。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
 ## §6.2 谐振动的合成（待制作）
 
