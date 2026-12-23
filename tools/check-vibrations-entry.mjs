@@ -38,7 +38,7 @@ try {
           assert.ok(new URL(page.url()).pathname.endsWith(`/vibrations-6-${n+1}/index.html`));
           if(n===0){
             await page.locator('#mk-6-1-01.present').waitFor();
-            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);await checkP07(page,mode,viewport);await checkP08(page,mode,viewport);await checkP09(page,mode,viewport);await checkP10(page,mode,viewport);await checkP11(page,mode,viewport);await checkP12(page,mode,viewport);await checkP13(page,mode,viewport);await checkP14(page,mode,viewport);await checkP15(page,mode,viewport);await checkP16(page,mode,viewport);await checkP17(page,mode,viewport);await checkP18(page,mode,viewport);await checkP19(page,mode,viewport);await checkP20(page,mode,viewport);await checkP21(page,mode,viewport);await checkP22(page,mode,viewport);}
+            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);await checkP07(page,mode,viewport);await checkP08(page,mode,viewport);await checkP09(page,mode,viewport);await checkP10(page,mode,viewport);await checkP11(page,mode,viewport);await checkP12(page,mode,viewport);await checkP13(page,mode,viewport);await checkP14(page,mode,viewport);await checkP15(page,mode,viewport);await checkP16(page,mode,viewport);await checkP17(page,mode,viewport);await checkP18(page,mode,viewport);await checkP19(page,mode,viewport);await checkP20(page,mode,viewport);await checkP21(page,mode,viewport);await checkP22(page,mode,viewport);await checkP23(page,mode,viewport);}
             await page.getByRole('link',{name:/返回章节/}).click();
           }else{
             await page.getByRole('heading',{name:titles[n],exact:true}).waitFor();
@@ -52,7 +52,7 @@ try {
         await page.getByRole('link',{name:'课程首页'}).click();
         await page.getByRole('link',{name:/进入第六章/}).waitFor();
         assert.deepEqual(errors,[]);
-        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P22, pending sections and back routes passed`);
+        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P23, pending sections and back routes passed`);
       }finally{await page.close()}
     }
   }
@@ -87,7 +87,7 @@ async function checkP01(page,mode,viewport){
     if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p01-${n}.png`});
   };
   const slider=slide.locator('#sp-scrub');const seek=async t=>{await slider.evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))},String(t*1000));await verify(t)};
-  assert.equal(await page.locator('.reveal .slides>section').count(),22);
+  assert.equal(await page.locator('.reveal .slides>section').count(),23);
   assert.equal(await slide.locator('#sp-vectors').isVisible(),false);await verify(0);await capture(0);
   await slide.getByRole('button',{name:'会停下'}).click();assert.equal(await slide.getByRole('button',{name:'会停下'}).getAttribute('aria-pressed'),'true');assert.match(await slide.locator('#sp-feedback').textContent(),/记下判断/);await capture('vote');
   await slide.locator('#sp-play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-01').dataset.u)>.025);await slide.locator('#sp-play').click();const paused=(await state()).u;await page.waitForTimeout(120);assert.equal((await state()).u,paused);
@@ -1035,4 +1035,52 @@ async function checkP22(page,mode,viewport){
   for(const i of [2,1,0]){await gotoStep(i);await verify([2,0,-A][i])}
   await gotoStep(1);await gotoStep(2);await gotoStep(3);await gotoStep(2);await gotoStep(1);await gotoStep(0);await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-21.present').waitFor();
   console.log(`${mode} ${viewport.width} P22: known energy, true energy parabola, turning points, mirror and equal-energy positions passed`);
+}
+
+async function checkP23(page,mode,viewport){
+  for(const pageNo of ['21','22']){
+    const prior=page.locator('#mk-6-1-'+pageNo+'.present');await prior.waitFor();const n=Number(await prior.getAttribute('data-step'));
+    for(let i=n+1;i<=3;i++){await page.keyboard.press('ArrowRight');await page.locator(`#mk-6-1-${pageNo}.present[data-step="${i}"]`).waitFor()}
+    await page.keyboard.press('ArrowRight');
+  }
+  const slide=page.locator('#mk-6-1-23.present');await slide.waitFor();await page.evaluate(()=>document.fonts.ready);
+  assert.equal(await page.locator('[id^=vengraph-]').evaluateAll(els=>new Set(els.map(el=>el.id)).size===els.length),true);
+  const get=id=>slide.locator('#vengraph-'+id),state=()=>page.locator('#mk-6-1-23').evaluate(el=>Object.fromEntries(Object.entries(el.dataset).map(([k,v])=>[k,Number(v)])));
+  const near=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol,`P23 ${a} != ${b}`),nums=s=>s.match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi).map(Number),X=q=>182.5+330*q,Y=x=>206-120*x;
+  const clean=z=>Math.abs(z)<1e-10?0:z;
+  const value=(m,u)=>{const theta=2*Math.PI*u;return {x:clean(m===1?-Math.cos(theta):Math.sin(theta)),v:clean(m===1?Math.sin(theta):Math.cos(theta))}};
+  const verify=async(m,u)=>{
+    const s=await state(),{x,v}=value(m,u),Ep=x*x,Ek=v*v,trend=clean(x*v);
+    for(const [key,z] of Object.entries({mode:m,u,x,v,Ep,Ek,trend}))near(s[key],z);
+    near(s.Ep+s.Ek,1);
+    near(Number(await get('probe').getAttribute('cx')),X(u),.001);near(Number(await get('probe').getAttribute('cy')),Y(x),.001);
+    const tangent=nums(await get('tangent').getAttribute('d')),d=.12,dy=120*2*Math.PI*v*d;
+    near(tangent[0],X(u-d),.001);near(tangent[1],Y(x)+dy,.001);near(tangent[2],X(u+d),.001);near(tangent[3],Y(x)-dy,.001);
+    near(Number(await get('potential-bar').getAttribute('width')),345*Ep,.001);near(Number(await get('kinetic-bar').getAttribute('width')),345*Ek,.001);
+    const sign=z=>z===0?' = 0':z>0?' > 0':' < 0';
+    assert.equal(await get('x-sign').textContent(),'x'+sign(x));assert.equal(await get('v-sign').textContent(),'v'+sign(v));
+    const curve=nums(await get(m===1?'curve-one':'curve-two').getAttribute('d')),a=m===1?-.25:0,b=1.9;for(const i of [0,80,160,240,320]){const t=a+(b-a)*i/320;near(curve[2*i],X(t),.001);near(curve[2*i+1],Y(value(m,t).x),.001)}
+    return s;
+  };
+  const gotoStep=async n=>{await page.keyboard.press(n>Number(await slide.getAttribute('data-step'))?'ArrowRight':'ArrowLeft');await page.locator(`#mk-6-1-23.present[data-step="${n}"]`).waitFor()};
+  const seek=async q=>{await get('time').evaluate((el,q)=>{el.value=String(Math.round(q*1000));el.dispatchEvent(new Event('input',{bubbles:true}))},q)};
+  const choice=async id=>{await slide.locator(`[data-energy-graph-point="${id}"]:visible`).click()};
+  const capture=async n=>{
+    const layout=await slide.evaluate(el=>{const r=el.getBoundingClientRect(),scale=r.width/1600,story=el.querySelector('.vengraph-story'),foot=el.querySelector('.vengraph-foot'),lab=el.querySelector('.vengraph-lab'),head=story.querySelector('div:not([hidden]) h2');const rows=[...el.querySelectorAll('.vengraph-control')].filter(x=>x.getClientRects().length).map(row=>[...row.children].filter(x=>x.getClientRects().length).map(x=>x.getBoundingClientRect()));const labels=[...el.querySelectorAll('.vengraph-figure text')].filter(x=>getComputedStyle(x).visibility==='visible').map(x=>{const b=x.getBBox();return[b.x,b.y,b.x+b.width,b.y+b.height]});return {labels,gap:(foot.getBoundingClientRect().top-story.getBoundingClientRect().bottom)/scale,bottom:(lab.getBoundingClientRect().bottom-r.bottom)/scale,head:parseFloat(getComputedStyle(head).fontSize),paragraphs:[...story.querySelectorAll('p')].filter(x=>x.getClientRects().length).map(x=>parseFloat(getComputedStyle(x).fontSize)),formulas:[...story.querySelectorAll('.katex')].filter(x=>x.getClientRects().length).map(x=>(x.getBoundingClientRect().right-story.getBoundingClientRect().right)/scale),rowGaps:rows.flatMap(row=>row.slice(1).map((x,i)=>(x.left-row[i].right)/scale)),rowRight:rows.flatMap(row=>row.map(x=>(x.right-lab.getBoundingClientRect().right)/scale))}});
+    assert.ok(layout.labels.every(b=>b[0]>=-1&&b[1]>=-1&&b[2]<=855&&b[3]<=581),`P23 SVG label outside figure ${JSON.stringify(layout.labels)}`);assert.ok(layout.gap>=8,`${mode} ${viewport.width} P23 ${n} story/footer gap ${layout.gap}`);assert.ok(layout.bottom<-15,`P23 lab bottom ${layout.bottom}`);assert.equal(layout.head,44);assert.ok(layout.paragraphs.every(x=>x>=40));assert.ok(layout.formulas.every(x=>x<=1),`P23 formula overflow ${layout.formulas}`);assert.ok(layout.rowGaps.every(x=>x>=1)&&layout.rowRight.every(x=>x<=1),`P23 controls overflow ${layout.rowGaps},${layout.rowRight}`);assert.equal(await slide.locator('.katex-error').count(),0);
+    if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p23-${n}.png`});
+  };
+  let s=await verify(1,.25);assert.equal(await get('answers').getAttribute('visibility'),'hidden');await capture(0);
+  await choice('2');s=await verify(1,.5);near(s.Ep,1);near(s.Ek,0);
+  await gotoStep(1);await verify(1,.25);assert.equal(await get('answers').getAttribute('visibility'),'visible');await capture(1);
+  for(const [i,t] of [[1,.25],[2,.5],[3,.75],[4,1],[5,1.25],[6,1.5]]){await choice(String(i));s=await verify(1,t);assert.equal(await get('p-result').textContent(),i%2?'零':'最大');assert.equal(await get('k-result').textContent(),i%2?'最大':'零');if(i===4)await capture('turn')}
+  await seek(.125);s=await verify(1,.125);assert.equal(await get('p-result').textContent(),'介于零与最大');await capture('intermediate');
+  await gotoStep(2);s=await verify(2,.38);assert.ok(s.x>0&&s.v<0);assert.equal(await get('answers').getAttribute('visibility'),'hidden');await capture(2);
+  await choice('b');s=await verify(2,.61);assert.ok(s.x<0&&s.v<0);
+  await gotoStep(3);await verify(2,.38);await capture(3);
+  for(const [id,t,ps,ks] of [['a',.38,'减小 ↓','增大 ↑'],['b',.61,'增大 ↑','减小 ↓'],['c',.89,'减小 ↓','增大 ↑'],['d',1.11,'增大 ↑','减小 ↓']]){await choice(id);s=await verify(2,t);assert.equal(await get('p-result').textContent(),ps);assert.equal(await get('k-result').textContent(),ks);await capture('point-'+id)}
+  for(const q of [0,.25,.5,.75,1,1.75]){await seek(q);s=await verify(2,q);near(s.trend,0);assert.equal(await get('p-result').textContent(),'变化率为零');assert.equal(await get('k-result').textContent(),'变化率为零')}await capture('zero-rate');
+  for(const i of [2,1,0]){await gotoStep(i);await verify(i<2?1:2,i<2?.25:.38)}
+  await gotoStep(1);await gotoStep(2);await gotoStep(3);await gotoStep(2);await gotoStep(1);await gotoStep(0);await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-22.present').waitFor();
+  console.log(`${mode} ${viewport.width} P23: original point categories, tangent geometry, all four energy trends and zero derivative passed`);
 }
