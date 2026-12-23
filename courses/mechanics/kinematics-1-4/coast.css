@@ -1,0 +1,17 @@
+.reveal .slides>section.coast{width:1600px;height:900px;overflow:hidden;background:#092e38;color:#fff4da;text-align:left}
+.cc-map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font:40px KaTeX_Main,var(--r-main-font)}
+.cc-map text{stroke:#082f37;paint-order:stroke;stroke-width:6px;stroke-linejoin:round}
+.cc-copy{position:absolute;left:65px;top:58px;width:773px;font:40px/1.39 var(--r-main-font)}
+.coast .cv-meta,.coast .cc-n,.cc-story [role=status]{color:#75eddd}
+.reveal .coast h1{font:400 74px/1.25 'Zhuque Fangsong',serif;letter-spacing:3px;color:#fff0c9;margin:26px 0 22px}
+.cc-story{border-top:2px solid #87a79e;padding-top:8px}
+.reveal .coast h2{font:600 44px/1.4 var(--r-main-font);color:#ffca63;margin:19px 0}
+.coast .cc-story p{margin:19px 0}
+.coast .katex{font-size:1.04em}
+.coast .cc-eq,.coast .cc-n,.coast .cc-t{font-size:45px}
+.coast .cc-eq{color:#ffda81}
+.coast .cc-t{color:#ffa187}
+.coast button{font:40px KaTeX_Main,var(--r-main-font);padding:9px 20px;border:2px solid #ffca63;color:#ffda81;background:#092e38;cursor:pointer;margin-right:18px}
+.coast button:hover,.coast button[aria-pressed=true]{color:#092e38;background:#ffda81}
+#cc-time{display:block;accent-color:#ffca63;width:655px;height:40px;cursor:pointer;margin:20px 0}
+.coast[data-step="1"] .cc-story p{margin:12px 0}

@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./turn.css">
 <link rel="stylesheet" href="./summit.css">
 <link rel="stylesheet" href="./gorge.css">
+<link rel="stylesheet" href="./coast.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -213,6 +214,60 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 14–15 页，式（1.39）至（1.42）。俯视示意，向右为正。前两步用半径 120 m 的圆弧，速率 12 m/s，法向分量 1.2 m/s²。夹角取 0° 至 180°，由切向投影的符号选象限。速度和加速度的标尺不同。随后改为 y=x²/(2p)，p=120 m。令 u=x/p，曲率半径为 p(1+u²)^(3/2)，曲率中心为 (−pu³,p+3pu²/2)。与轨道弯曲方向相同的相切圆中，只有曲率圆还匹配曲率。直线段曲率为零，可把半径理解为趋于无穷。末题只给定法向加速度上限，按匀速通过计算，属于课堂模型。弯道顶点限制最严，整段匀速通过的最大速率为 12 m/s。</aside>
+</section>
+<section id="mk-1-4-05" class="coast" data-step="0" data-background-color="#092e38">
+  <svg class="cc-map" viewBox="0 0 1600 900" role="img" aria-label="俯视海岸公路，汽车沿圆弧减速行驶，速度和加速度箭头随时间更新" data-layout-unit="海岸公路和汽车运动矢量"></svg>
+  <div class="cc-copy">
+    <div class="cv-meta">§ 1.4　 /　自然坐标　　例 1.7</div>
+    <h1>汽车减速过弯</h1>
+    <div class="cc-story">
+      <div>
+        <p>汽车沿半径 \(R=200\,\mathrm m\) 的圆弧行驶。<br>弧长坐标为（单位取米、秒）</p>
+        <p class="cc-eq">\(s=20t-0.2t^2\)</p>
+        <p>求第 1 秒末的速度和加速度。</p>
+        <h2>对 \(s\) 求两次导数，得到什么？</h2>
+        <button data-pick="total">加速度大小</button><button data-pick="tangent">切向分量</button>
+        <p id="cc-hint" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>先看车速怎样变化。</h2>
+        <p>沿行驶方向取正，\(s=20t-0.2t^2\)。</p>
+        <p class="cc-eq">\(\displaystyle v=\frac{\mathrm ds}{\mathrm dt}=20-0.4t\)</p>
+        <p>在 \(t=1\,\mathrm s\) 时，速度沿切线向前。</p>
+        <p class="cc-eq">\(\vec v=19.6\,\vec\tau\ \mathrm{m/s}\)</p>
+        <p class="cc-t">\(\displaystyle a_\tau=\frac{\mathrm dv}{\mathrm dt}=-0.4\,\mathrm{m/s^2}\)</p>
+        <p>负号表示切向加速度与速度反向。</p>
+      </div>
+      <div hidden>
+        <h2>汽车还在转向。</h2>
+        <p>法向加速度指向圆心 \(O\)。</p>
+        <p class="cc-n">\(\displaystyle a_n=\frac{v^2}{R}=\frac{19.6^2}{200}\)</p>
+        <p class="cc-n">\(a_n=1.9208\,\mathrm{m/s^2}\)</p>
+        <p>合加速度偏向法线的哪一侧？</p>
+        <button data-lean="front">前方</button><button data-lean="back">后方</button>
+        <p id="cc-why" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>把两个垂直分量合起来。</h2>
+        <p>在 \(t=1\,\mathrm s\) 时，</p>
+        <p class="cc-eq">\(\vec a=(\textcolor{#ffa187}{-0.4\,\vec\tau}+\textcolor{#75eddd}{1.9208\,\vec n})\,\mathrm{m/s^2}\)</p>
+        <p>\(\displaystyle |\vec a|=\sqrt{(-0.4)^2+1.9208^2}\)</p>
+        <p class="cc-eq">\(|\vec a|\approx1.96\,\mathrm{m/s^2}\)</p>
+        <p>合加速度朝弯道内侧，略偏向车后。<br>它与速度的夹角约为 \(101.8^\circ\)。</p>
+      </div>
+      <div hidden>
+        <h2>切向分量恒定，合加速度呢？</h2>
+        <p>拖动时间，比较第 \(1\) 秒末和第 \(10\) 秒末。</p>
+        <p class="cc-t">\(a_\tau=-0.4\,\mathrm{m/s^2}\)</p>
+        <p class="cc-n">\(\displaystyle a_n=\frac{(20-0.4t)^2}{200}\)</p>
+        <input id="cc-time" type="range" min="0" max="10" step="0.1" value="1" aria-label="时间（秒）">
+        <button id="cc-play">播放</button><button data-sec="1">1 s</button><button data-sec="10">10 s</button>
+        <p id="cc-read"></p>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗《大学物理》上册第 15 页例 1.7。取行驶方向为弧长正向，演示区间为 0 至 10 s，速率始终为正。俯视图中汽车图标放大，白点代表质点。白色为速度，红色为切向分量，青色为法向分量，黄色为合加速度。速度和加速度标尺不同，三个加速度箭头共用标尺。第 1 秒末 s 为 19.8 m，速率为 19.6 m/s。辨析弧长坐标的二阶导数与位矢的二阶导数。计算夹角时要取钝角。第 10 秒末速率为 16 m/s，法向分量为 1.28 m/s²，合加速度大小约为 1.34 m/s²。追问合加速度方向为什么也在改变。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

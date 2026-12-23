@@ -1,3 +1,4 @@
+import {bindCoast} from "./coast.js";
 import {bindGorge} from "./gorge.js";
 import {bindSummit} from "./summit.js";
 import {bindTurn} from "./turn.js";
@@ -129,6 +130,7 @@ createSlides().then(deck=>{
   bindTurn(deck);
   bindSummit(deck);
   bindGorge(deck);
+  bindCoast(deck);
   function update(){
     stop();
     if(deck.getCurrentSlide()!==ink)return;

@@ -10,7 +10,7 @@
 4. 先预测，再缩小圆心角。虚线延长弦的方向。3° 时弧长约 6.2832 m，弦长约 6.2825 m，弦弧比趋于 1。动画只取正向，课堂补问从另一侧逼近时分子和分母的符号。
 5. 在 P 固定切向正方向，切换行驶方向。比较速度与单位切向量，区分有符号的坐标变化率和非负速率。收束问题：若速率不变，速度矢量还会变吗？
 
-后续待讲：教材例 1.7、1.8，角量与线量，想想看 1.12–1.15 及配套习题第 3、4 题。
+后续待讲：教材例 1.8，角量与线量，想想看 1.12–1.15 及配套习题第 3、4 题。
 
 ## 素材与取舍
 
@@ -72,3 +72,19 @@
 - [The Physics Classroom 运动判断活动](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Name-That-Motion/Video/Video-Notes/VideoNotes.pdf?lang=en-US) 启发了开场的三选一判断和分项反馈。
 - [兰德瓦瑟高架桥](https://www.myswitzerland.com/en-ch/experiences/rhaetian-railways-landwasser-viaduct/) 与大都会艺术博物馆藏歌川广重的 [Snowy Gorge](https://www.metmuseum.org/art/collection/search/56683) 和 [Twilight Moon at Ryōgoku Bridge](https://www.metmuseum.org/art/collection/search/45294) 提供雪谷色调、河流与桥梁构图参考。俯视地形、列车和科学示意均为本地 SVG，无外部媒体依赖。
 - 运行 `node courses/mechanics/kinematics-1-4/check-gorge.mjs`。检查两种视口、开发版与构建预览、分步往返、夹角象限、候选圆、五个位置的圆心距离与法线正交性、超限判断和跨页返回。
+
+## P05 汽车减速过弯（mk-1-4-05）
+
+吴百诗上册第 15 页例 1.7。把前四页的弧长坐标、单位切向量、两项加速度和夹角用于一道完整的圆弧运动题。半径 R = 200 m，s = 20t − 0.2t²，使用米和秒。海岸公路为教学示意，车辆图标放大，白点表示质点。
+
+1. 先判断对弧长坐标求两次导数得到什么。若直接写出加速度大小，追问汽车行驶方向是否改变。
+2. 演示区间为 0 至 10 s，取行驶方向为正。v = 20 − 0.4t，切向分量恒为 −0.4 m/s²。第 1 秒末 s = 19.8 m，v = 19.6 m/s，速度沿该点切线向前。
+3. 指出法向量沿半径指向 O。第 1 秒末法向分量为 19.6²/200 = 1.9208 m/s²。先请学生判断合加速度在法线哪一侧，再揭示合矢量。
+4. 两项以同一标尺首尾相加，合加速度大小约为 1.96 m/s²，与速度的夹角约为 101.8°。负的切向分量使合加速度向车后偏转。
+5. 拖动或播放，比较第 1 秒末和第 10 秒末。后者速率 16 m/s，法向分量 1.28 m/s²，合加速度大小约为 1.34 m/s²。车速下降使法向分量变小，切向分量不变，但局部基向量仍在转动。下一题将从已知切向加速度出发反求速度和路程。
+
+### 素材与复核
+
+- [汽车弯道运动讲解视频](https://www.youtube.com/watch?v=pecqO-7jm8Y)、[GeoGebra 切线与法线](https://www.geogebra.org/m/BkVwecGW) 和 [The Physics Classroom 圆周运动动画](https://www.physicsclassroom.com/mmedia/circmot/ucm.cfm) 用于对照随位置转动的局部坐标。结合 [Concept Builders 活动方式](https://www.physicsclassroom.com/getattachment/Concept-Builders/Directions/Student-Usage/StudentManual.pdf?lang=en-US)，安排两次判断和针对选项的提示。
+- 参考 [海岸公路航拍](https://unsplash.com/photos/curving-road-along-the-rugged-coastline-by-the-blue-ocean-kDzsKmsLZrU)、[Falcucci 1932 年摩纳哥大奖赛海报](https://www.posterauctions.com/auctions/2024/07/rare-posters/062-monaco-grand-prix-1932) 与 [MoMA 汽车设计图录](https://assets.moma.org/documents/moma_catalogue_411_300063104.pdf#page=2) 的弯道构图、冷暖对比和车身轮廓。海岸、帆船、车辆及运动图均由本页 SVG 绘制，无远程媒体依赖。
+- 在根目录运行 `node courses/mechanics/kinematics-1-4/check-coast.mjs`。检查两种视口和开发、预览两种环境，覆盖问答、五步往返、位置角、半径、速度切向性、加速度矢量和、播放暂停和跨页复位。
