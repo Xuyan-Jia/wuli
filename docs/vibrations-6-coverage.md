@@ -193,8 +193,16 @@
 - 教学研究：[Harvard Circular Motion and Simple Harmonic Motion](https://sciencedemonstrations.fas.harvard.edu/presentations/circular-motion-and-simple-harmonic-motion) 双影投影实验与[Harvard SHM Demonstrator](https://sciencedemonstrations.fas.harvard.edu/presentations/simple-harmonic-motion-demonstrator) 同步装置，[UNSW Physclips SHM](https://www.animations.physics.unsw.edu.au/jw/SHM.htm) 的旋转矢量动画与三个时间图，[OpenStax §16.6](https://openstax.org/books/college-physics/pages/16-6-uniform-circular-motion-and-simple-harmonic-motion) 圆周运动投影公式，[UNSW Phasor Addition](https://animations.physics.unsw.edu.au/jw/phasor-addition.html) 对后续同频合成的矢量表达。转化为三种色彩的共同相位几何、投影光束与真实振子直线轨道，配合可选初相及同位移的两相位验证。
 - 艺术科技研究：[Met Moholy-Nagy《Light Prop for an Electric Stage》](https://www.metmuseum.org/art/collection/search/899299) 光与影的运动装置及 1930 年影片《Light Display in Black and White》视觉方法，将影子本身作为主角；[Science Museum Group 谐振绘图仪](https://collection.sciencemuseumgroup.org.uk/objects/co60159/harmonograph-by-newton-1909) 的精密机械刻线。以深色场、精密圆环、三束同向投影和铜金/青/珊瑚分量展示几何之美，原页图和馆藏不复制。
 
+### P28 相位的两次判读
+
+- 教材印刷页118想6.14、6.15（专用教材 PDF 第10页右栏原题和向量图实际渲染核对）。6.14 两种初态分别 x₀=+A/2、v₀<0 和 x₀=−A/2、v₀<0。由 x₀=Acosφ 得各自两候选角；v₀=−Aωsinφ<0 意味 sinφ>0，故均在上半圆，φ₁=π/3、φ₂=2π/3（模2π），v₀/(Aω) 均为−√3/2。保留两候选矢量的同一水平投影、先选择上/下半圆，再揭示速度方向及正确角；错误选择有明确纠正，不作成绩登记。
+- 想6.15 按图示时刻为 t=0，原图初角 −2π/3、旋转箭头逆时针，故 x=Acos(ωt−2π/3)，x₀=−A/2、v₀=+√3 Aω/2，初始上升。候选曲线Ⅰ对应错误初相 +2π/3，从同位置起步向下；Ⅱ为正确相位，从同位置起步向上。以 T=2π/ω、x/A=cos(2πt/T−2π/3) 构造整周期位移图：t/T=1/12 首次向右过零、1/3 正端点、7/12 向左过零、5/6 负端点，t/T=1 返回初始状态。旋转矢量、投影、时间图的点和切线 d(x/A)/d(t/T)=−2πsinθ 共用精确状态。例6.6、6.7 后续独立完成。
+- 原创双联图版与连续四关键帧：6.14 两圆同半径145px、水平投影弦按同一尺度，正确上半圆与错误下半圆以金色与弱化虚线区分，反馈保留课堂选择。6.15 初图按原角度重绘但不复制图像，候选曲线同横纵尺度；揭示后圆和整周期曲线、解析切线同步，四关键帧是严谨计算的角 −π/2、0、π/2、π 与相应时间，缩略圆各自同尺度；时间滑杆、四精确预设、播放/暂停、复位与逆序揭示、离页停止。保留原题号与方向信息、明确归一化与慢放，不把辅助圆误认为质点轨迹。
+- 教学研究：[Harvard Mazur Peer Instruction](https://mazur.harvard.edu/presentations/turning-your-neighbor-peer-instruction) 的先预测再同伴讨论及揭示，[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 初值与运动关系，[MIT 机械振动初始条件免费视频](https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/resources/response-of-the-sdof-system-to-initial-conditions/)、[MIT SHM Problem Solving](https://ocw.mit.edu/courses/res-8-005-vibrations-and-waves-problem-solving-fall-2012/pages/problem-solving-videos/simple-harmonic-motion-and-introduction-to-problem-solving-1/) 建模过程，[PhET 交互课堂演示 Moving Man 预测图](https://phet.colorado.edu/assets/virtual-workshop/Interactive_Lecture_Demonstrations.pdf#page=8) 的先画位置图后核对方法。应用为两组半圆选择与同初值反斜率曲线判读，再用连续关键相位构造曲线。
+- 艺术科技研究：[MoMA Sol LeWitt《Serial Project, I》](https://www.moma.org/collection/works/81533) 同一几何规则在系列图版中的变化，[Met Eadweard Muybridge《Attitudes of Animals in Motion》](https://www.metmuseum.org/art/collection/search/700109) 及[Animal Locomotion 152](https://www.metmuseum.org/art/collection/search/266435) 的运动连续关键帧。用同构两圆、候选路径与四个相位截面形成原创图版，真实物理状态完全由计算得出，不发布原作或原题图。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 想6.14、6.15 与例6.6、例6.7（页118–119），以及本节复习题。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
+1. 例6.6、例6.7（页118–119），以及本节复习题。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
 ## §6.2 谐振动的合成（待制作）
 
