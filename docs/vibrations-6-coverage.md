@@ -81,8 +81,15 @@
 - 教学研究：[OpenStax University Physics §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 说明竖直弹簧的重力改变平衡位置，[OpenStax Calculus Volume 3 §7.3](https://openstax.org/books/calculus-volume-3/pages/7-3-applications) 的向下坐标及平衡伸长抵消常力，[MIT 5.61 Lecture 7](https://www.ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/422437d3f17dea14587e4a8c6ba9a89a_MIT5_61F17_lec7.pdf#page=4) 的平衡参考点，[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 可变重力和矢量观测；落实为三位置同尺、力的有符号读数以及地球月球对比。
 - 艺术研究：[Science Museum Group Salter spring balance](https://collection.sciencemuseumgroup.org.uk/objects/co8407331/spring-balance)、[Hughes spring balance](https://collection.sciencemuseumgroup.org.uk/objects/co8407285/spring-balance-spring-balance) 的精密测量器具比例与刻度造型，[Siemens electro-dynamometer](https://collection.sciencemuseumgroup.org.uk/objects/co36581/siemens-electro-dynamometer-ammeter-no-1214-188-ammeter) 的铜、钢、搪瓷仪器语汇。以铜质质点、同尺度细线、原长和平衡基准线重新构造科学仪器图版；全为程序原创，不复制藏品图像。想6.7 留下一页专门构造无形变/静平衡/抬起三位置的振幅与初相。
 
+### P12 振幅从哪里量？
+
+- 教材印刷页113 想6.7 原题完整覆盖：弹簧无形变时质点位于 a，静平衡 b，ab=Δl；上托至 c（ca=Δl₁）无初速释放。第一拍比较 ab、ca、cb 预测；第二拍以 b 为原点、向下正，x₀=Δl₁−Δl、v₀=0，图示 0&lt;Δl₁&lt;Δl 下 A=|x₀|=Δl−Δl₁=cb，ca 是剩余弹簧伸长而非振幅。第三拍 A>0 时 cosφ=−1、sinφ=0，余弦式取 φ=π（−π等价），先选择后核对；第四拍 x=Acos(ωt+π)=−(Δl−Δl₁)cosωt，其中 ω=√(k/m)。反取向上正则初相0，物理运动不变。
+- 原创三位置尺寸图，Δl 取示意16cm、Δl₁ 初始6cm，允许在[0,16]cm调节；实际物体释放后运动围绕 b，弹簧全周非负伸长。总长度分解采用同一比例的铜色 ca 和青色 cb，不任意拉伸；实际竖直位置和标准位移-时间曲线严格共用模型。选择 c=a 时振幅16cm，c=b 时 A=0 静止，初相未定义、播放禁用；拖动释放位置重新设置初态，时间探针与运动同步，支持复位、倒序与离页停止。
+- 教学研究：[UMD Phys260 Vertical Oscillations](https://physics.umd.edu/courses/Phys260/agashe/S09/notes/lecture2.pdf#page=2) 的原长和平衡伸长参照，[OpenStax University Physics §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 的从负端或正端释放与初态，[UMD SHM demo](https://lecdem.physics.umd.edu/demo-highlight-shm.html) 的实物与图像同步，[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 的参照线与振子演示，实际形成尺寸分解预测、可调释放点及运动图像。
+- 艺术研究：[美国国会图书馆 Tar mechanical drawing](https://www.loc.gov/resource/afc1940001.afc1940001_d27701/) 的尺寸引线、正投影与工程标尺，[Mechanical drawing self-taught](https://www.loc.gov/item/06037457/) 由几何约束表达机械结构，以及 [MoMA Josef Albers: Homage to the Square](https://www.moma.org/collection/works/79438/) 的相邻色彩关系。以精确引线与两色相邻长度块强调部分、整体及差值，并在最终拍由色块几何转换至时间曲线；原创科学图形，未复制作品。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 想6.7（竖直弹簧初态）、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
+1. 串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
 2. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
 3. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
