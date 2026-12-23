@@ -12,7 +12,7 @@ export function initAccelReading(deck){
   const s=accelReadingState(u);for(const [k,v] of Object.entries(s))slide.dataset[k]=String(v);const gx=X(u),gy=Y(s.a);
   set('cursor',{d:`M${gx} 80V326`});const slope=-123*s.slope/(700/max),l=Math.max(118,gx-45),r=Math.min(818,gx+45);set('tangent',{d:`M${l} ${gy+slope*(l-gx)}L${r} ${gy+slope*(r-gx)}`});
   for(let i=0;i<8;i++){const active=Math.abs(u-i/8)<1e-9;set('point-'+i,{r:active?10:5.8,stroke:active?'#f5e1b6':'#213139','stroke-width':active?2.2:1.4})}
-  set('x-dot',{cx:425+175*s.x});set('v-dot',{cx:425+175*s.v});set('v-bar',{d:`M425 585H${425+175*s.v}`});
+  set('x-dot',{cx:425+175*s.x});set('v-dot',{cx:425+160*s.v});set('v-bar',{d:`M425 585H${425+160*s.v}`});
   get('a-read').textContent='a/aₘ = '+fmt(s.a);get('x-read').textContent='x/A = '+fmt(s.x);get('v-read').textContent='v/(Aω) = '+fmt(s.v);
   for(const b of get('points-row').querySelectorAll('button[data-point]'))b.setAttribute('aria-pressed',String(Math.abs(u-(Number(b.dataset.point)-1)/8)<1e-9));
   get('time').value=Math.round(u*1200);get('time-read').textContent='t/T = '+u.toFixed(3);get('play').textContent=frame?'暂停':u===0?'播放':u===max?'重播':'继续'

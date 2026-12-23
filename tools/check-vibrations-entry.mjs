@@ -1476,7 +1476,7 @@ async function checkP32(page,mode,viewport){
   const get=id=>slide.locator('#vacc-'+id),state=()=>slide.evaluate(el=>Object.fromEntries(Object.entries(el.dataset).map(([k,v])=>[k,Number(v)])));
   const near=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol,`P32 ${a} != ${b}`),nums=s=>s.match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi).map(Number),tau=2*Math.PI,phi=Math.PI/4,max=1.375;
   const verify=async u=>{const theta=tau*u+phi,a=Math.sin(theta),x=-a,v=-Math.cos(theta),s=await state();for(const [k,z] of Object.entries({u,theta,a,x,v,slope:-v*tau}))near(s[k],z);
-    near(Number(await get('x-dot').getAttribute('cx')),425+175*x,.001);near(Number(await get('v-dot').getAttribute('cx')),425+175*v,.001);const bar=nums(await get('v-bar').getAttribute('d'));near(bar.at(-1),425+175*v,.001);
+    near(Number(await get('x-dot').getAttribute('cx')),425+175*x,.001);near(Number(await get('v-dot').getAttribute('cx')),425+160*v,.001);const bar=nums(await get('v-bar').getAttribute('d'));near(bar.at(-1),425+160*v,.001);
     const tangent=nums(await get('tangent').getAttribute('d'));near((tangent[3]-tangent[1])/(tangent[2]-tangent[0]),-123*(-v*tau)/(700/max),.001);
     for(let i=0;i<8;i++){const q=i/8;near(Number(await get('point-'+i).getAttribute('cx')),118+700*q/max,.001);near(Number(await get('point-'+i).getAttribute('cy')),203-123*Math.sin(tau*q+phi),.001)}
     return s};
