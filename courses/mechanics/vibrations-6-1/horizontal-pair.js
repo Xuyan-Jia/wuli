@@ -28,11 +28,11 @@ export function initHorizontalPair(deck){
     set('b1',{d:coil(82,bc-40,321)});set('b2',{d:coil(bc+40,714,321)});
     set('mass-a',{transform:`translate(${ac} 0)`});set('mass-b',{transform:`translate(${bc} 0)`});
     arrow('a-force',ac,191,84*s.fa);set('a-force-label',{x:ac+Math.sign(s.a)*31,y:200});visible('a-force-label',step===1&&Math.abs(s.fa)>.05);
-    set('a-d1',{x:(82+j)/2});set('a-d2',{x:(j+ac-40)/2});get('a-d1').textContent=get('a-d2').textContent=Math.abs(s.a)<1e-9?'0':s.a>0?'伸长 x/2':'压缩 |x|/2';
+    set('a-d1',{x:(82+j)/2});set('a-d2',{x:(j+ac-40)/2});get('a-d1').textContent=get('a-d2').textContent=Math.abs(s.a)<1e-9?'k · 原长':s.a>0?'k · 伸长 x/2':'k · 压缩 |x|/2';
     arrow('b-force1',bc,368,84*s.fb1);arrow('b-force2',bc,386,84*s.fb2);
     set('b-left-label',{x:(82+bc-40)/2});set('b-right-label',{x:(bc+40+714)/2});
-    get('b-left-label').textContent=s.b>0?'伸长 x':s.b<0?'压缩 |x|':'原长';
-    get('b-right-label').textContent=s.b>0?'压缩 x':s.b<0?'伸长 |x|':'原长';
+    get('b-left-label').textContent=s.b>0?'k · 伸长 x':s.b<0?'k · 压缩 |x|':'k · 原长';
+    get('b-right-label').textContent=s.b>0?'k · 压缩 x':s.b<0?'k · 伸长 |x|':'k · 原长';
     arrow('displacement',426,465,144*x);get('static-read').textContent=`x/A = ${signed(x)}`;
     const gx=94+656*u;set('cursor',{d:`M${gx} 414V520`});set('dot-a',{cx:gx,cy:467-43*s.a});set('dot-b',{cx:gx,cy:467-43*s.b});
     get('x-slider').value=Math.round(x*100);get('x-read').textContent=`x/A = ${signed(x)}`;
@@ -57,7 +57,7 @@ export function initHorizontalPair(deck){
     if(deck.getCurrentSlide()!==slide){stop();return}
     stop();step=slide.querySelectorAll('.fragment.visible').length;slide.dataset.step=String(step);
     panels.forEach((el,i)=>el.hidden=step!==i);
-    visible('a-forces',step===1);visible('b-forces',step===2);set('a',{opacity:step===2?.55:1});set('b',{opacity:step===1?.55:1});visible('compare-static',step!==3);visible('time-plot',step===3);
+    visible('a-forces',step===1);visible('b-forces',step===2);for(const id of ['a-k1','a-k2'])visible(id,step!==1);for(const id of ['b-k1','b-k2'])visible(id,step!==2);set('a',{opacity:step===2?.55:1});set('b',{opacity:step===1?.55:1});visible('compare-static',step!==3);visible('time-plot',step===3);
     get('displacement-row').hidden=step===3;get('time-row').hidden=step!==3;get('force-read').hidden=step!==1&&step!==2;get('read-a').hidden=step!==1;get('read-b').hidden=step!==2;get('wave-read').hidden=step!==3;
     get('static-title').textContent=['同一位移','同一位移','同一位移',''][step];
     get('note').textContent=['两组分别在各自平衡点 O 取 x 向右为正。','中接点无质量；箭长按 kA 统一标度。','实线：左簧力；虚线：右簧力；变号时反向。','同步释放，青色轨迹在同一时窗内重复两次。'][step];
