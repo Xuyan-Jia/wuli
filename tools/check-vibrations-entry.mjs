@@ -38,7 +38,7 @@ try {
           assert.ok(new URL(page.url()).pathname.endsWith(`/vibrations-6-${n+1}/index.html`));
           if(n===0){
             await page.locator('#mk-6-1-01.present').waitFor();
-            if(viewport.width>=1024)await checkP01(page,mode,viewport);
+            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);}
             await page.getByRole('link',{name:/返回章节/}).click();
           }else{
             await page.getByRole('heading',{name:titles[n],exact:true}).waitFor();
@@ -52,7 +52,7 @@ try {
         await page.getByRole('link',{name:'课程首页'}).click();
         await page.getByRole('link',{name:/进入第六章/}).waitFor();
         assert.deepEqual(errors,[]);
-        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01, pending sections and back routes passed`);
+        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P02, pending sections and back routes passed`);
       }finally{await page.close()}
     }
   }
@@ -87,7 +87,7 @@ async function checkP01(page,mode,viewport){
     if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p01-${n}.png`});
   };
   const slider=slide.locator('#sp-scrub');const seek=async t=>{await slider.evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))},String(t*1000));await verify(t)};
-  assert.equal(await page.locator('.reveal .slides>section').count(),1);
+  assert.equal(await page.locator('.reveal .slides>section').count(),2);
   assert.equal(await slide.locator('#sp-vectors').isVisible(),false);await verify(0);await capture(0);
   await slide.getByRole('button',{name:'会停下'}).click();assert.equal(await slide.getByRole('button',{name:'会停下'}).getAttribute('aria-pressed'),'true');assert.match(await slide.locator('#sp-feedback').textContent(),/记下判断/);await capture('vote');
   await slide.locator('#sp-play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-01').dataset.u)>.025);await slide.locator('#sp-play').click();const paused=(await state()).u;await page.waitForTimeout(120);assert.equal((await state()).u,paused);
@@ -103,4 +103,35 @@ async function checkP01(page,mode,viewport){
   // No required Chinese text is compressed to fit; the designed stage is 1600×900.
   assert.ok(await slide.locator('.sp-story p:visible').evaluateAll(els=>els.every(el=>parseFloat(getComputedStyle(el).fontSize)>=40)));
   console.log(`${mode} ${viewport.width} P01: model/graph/force/velocity, quiz, replay, scrub, four reveals and reverse passed`);
+}
+
+async function checkP02(page,mode,viewport){
+  // Actual continuous teacher navigation, not a detached mock.
+  for(let n=1;n<=3;n++){await page.keyboard.press('ArrowRight');await page.locator(`#mk-6-1-01.present[data-step="${n}"]`).waitFor()}
+  await page.keyboard.press('ArrowRight');const slide=page.locator('#mk-6-1-02.present');await slide.waitFor();await page.evaluate(()=>document.fonts.ready);
+  const get=id=>slide.locator('#hl-'+id);
+  const verify=async(x,k,m,t=0)=>{
+    const s=await slide.evaluate(el=>Object.fromEntries(['x','force','k','m','omega','t'].map(key=>[key,Number(el.dataset[key])])));
+    assert.ok(Math.abs(s.x-x)<1e-5);assert.ok(Math.abs(s.force+k*x)<1e-5);assert.equal(s.k,k);assert.equal(s.m,m);assert.ok(Math.abs(s.omega-Math.sqrt(k/m))<1e-5);assert.ok(Math.abs(s.t-t)<1e-3);
+    const center=Number(await get('block').getAttribute('data-model-x'));assert.ok(Math.abs(center-(452+1100*x))<1e-3);
+    const arrow=await get('force-arrow').evaluate(el=>[Number(el.getAttribute('x1')),Number(el.getAttribute('x2'))]);assert.ok(Math.abs(arrow[0]-center)<1e-3);assert.ok(Math.abs(arrow[1]-center+16*k*x)<1e-3);
+    const step=Number(await slide.getAttribute('data-step'));
+    const dot=await get(step===3?'time-dot':'force-dot').evaluate(el=>[Number(el.getAttribute('cx')),Number(el.getAttribute('cy'))]);
+    assert.ok(Math.abs(dot[0]-(step===3?130+650*t/4:130+650*(x+.2)/.4))<1e-3);assert.ok(Math.abs(dot[1]-(step===3?342-600*x:342+15*k*x))<1e-3);
+  };
+  const seek=async v=>{await get('probe').evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},String(v));};
+  const step=async n=>{await page.keyboard.press(n>Number(await slide.getAttribute('data-step'))?'ArrowRight':'ArrowLeft');await page.locator(`#mk-6-1-02.present[data-step="${n}"]`).waitFor()};
+  const capture=async n=>{
+    const bounds=await slide.evaluate(el=>{const scale=el.getBoundingClientRect().width/1600, story=el.querySelector('.hl-story'),foot=el.querySelector('.hl-foot'),head=story.querySelector('div:not([hidden]) h2'),lab=el.querySelector('.hl-lab'),note=el.querySelector('.hl-note');return {gap:(foot.getBoundingClientRect().top-story.getBoundingClientRect().bottom)/scale,head:parseFloat(getComputedStyle(head).fontSize),headColor:getComputedStyle(head).color,overflow:(note.getBoundingClientRect().bottom-el.getBoundingClientRect().bottom)/scale,paragraphs:[...story.querySelectorAll('div:not([hidden]) p')].filter(x=>x.getClientRects().length).map(x=>parseFloat(getComputedStyle(x).fontSize))};});
+    assert.ok(bounds.gap>=8,`${mode} ${viewport.width} P02 step ${n}: copy/footer gap ${bounds.gap}`);assert.equal(bounds.head,44);assert.equal(bounds.headColor,'rgb(154, 70, 39)');assert.ok(bounds.overflow< -15,`lab overflow ${bounds.overflow}`);assert.ok(bounds.paragraphs.every(v=>v>=40));
+    assert.equal(await slide.locator('.katex-error').count(),0);if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p02-${n}.png`});
+  };
+  await get('block').waitFor();await verify(.1,20,1);assert.ok(await get('k').isDisabled());assert.equal(await get('law-line').getAttribute('visibility'),'hidden');await capture(0);
+  await seek(-.2);await verify(-.2,20,1);await seek(0);await verify(0,20,1);assert.equal(await get('force-arrow').getAttribute('visibility'),'hidden');await seek(.2);await verify(.2,20,1);assert.ok(await get('samples').locator('circle').count()>=4);await capture('probe');
+  await step(1);await verify(-.1,20,1);assert.equal(await get('law-line').getAttribute('visibility'),'visible');await capture(1);
+  await step(2);await verify(.1,20,1);await capture(2);await get('k').selectOption('40');await verify(.1,40,1);await seek(-.2);await verify(-.2,40,1);await get('m').selectOption('4');await verify(-.2,40,4);await capture('params');
+  await step(3);await verify(.2,40,4,0);assert.equal(await get('force-plot').isVisible(),false);assert.equal(await get('time-plot').isVisible(),true);await capture(3);await seek(1.23);await verify(.2*Math.cos(Math.sqrt(10)*1.23),40,4,1.23);await get('k').selectOption('10');await verify(.2*Math.cos(Math.sqrt(2.5)*1.23),10,4,1.23);await get('m').selectOption('1');await verify(.2*Math.cos(Math.sqrt(10)*1.23),10,1,1.23);await seek(4);await verify(.2*Math.cos(Math.sqrt(10)*4),10,1,4);await capture('time');
+  await step(2);await verify(.1,10,1);await step(1);await verify(-.1,20,1);await step(0);await verify(.1,20,1);
+  await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-01.present').waitFor();assert.equal(await page.locator('#mk-6-1-02.present').count(),0);
+  console.log(`${mode} ${viewport.width} P02: force probe, law slope, k/m, omega, time curve, all four reveals and prior-slide navigation passed`);
 }

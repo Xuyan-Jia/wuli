@@ -1,4 +1,5 @@
 import {createSlides} from '../../../shared/components/slides.js';
+import {initHarmonicLaw} from './law.js';
 
 const slide=document.getElementById('mk-6-1-01');
 const get=id=>slide.querySelector('#sp-'+id);
@@ -68,6 +69,6 @@ export function initSpringOpening(deck){
   for(const event of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(event,update);
   update();
 }
-createSlides().then(initSpringOpening).catch(error=>{
+createSlides().then(deck=>{initSpringOpening(deck);initHarmonicLaw(deck)}).catch(error=>{
   const e=document.querySelector('#failure');e.hidden=false;e.textContent='放映启动失败 · '+error.message;console.error(error);
 });
