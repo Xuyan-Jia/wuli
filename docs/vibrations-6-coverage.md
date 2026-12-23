@@ -172,8 +172,15 @@
 - 教学研究：[MIT 8.01 §23.7 Potential Energy and Small Oscillations](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter23.pdf#page=39) 的局部二次曲率，[OpenStax §15.4](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) 摆的小角近似和角坐标惯性，[MIT 23.4 Potential Energy of a Spring 视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/23-3/) 的弹簧能量，[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 的劲度与周期关系。转化为端点能量比较、实际小角几何及可调杠杆臂，不套用扭摆刚度。
 - 艺术科技研究：[Science Museum Group Vulliamy regulator clock](https://collection.sciencemuseumgroup.org.uk/objects/co122/regulator-clock-made-by-vulliamy-for-king-george-iii) 的精密机械计时构型，[Kullberg 调速钟](https://collection.sciencemuseumgroup.org.uk/objects/co8558149/longcase-clock-regulator-by-kullberg) 的金属器件与标尺，[Dürer 测量法](https://www.metmuseum.org/art/collection/search/349058) 的几何构造语言；原创双视图用铜色弹簧、青色惯性与回复系数条、虚线参考面和放大标尺突出频率的物理来源，无复制外部图像。
 
+### P25 摩擦力的限度
+
+- 学校《大学物理》习题上册第六章习题3原 DOCX 题干与原嵌入图（两块上下叠放、B 左接弹簧，初速度箭头向右）实际核对。A 质量 m、B 质量 M、地面光滑、两块始终无相对运动、弹簧劲度 k、初始位置 O、初速度 v。向右为正，整体 (M+m)ẍ=−kx，ω=√[k/(M+m)]，x=v/ω sinωt，A=v/ω；单独研究砝码 A，竖直 N=mg，唯一水平力 f_s=mẍ=−mvωsinωt，静摩擦需求最大 mvω，要求 μ_smg≥mvω，故 μ_s,min=vω/g。题中“最大静摩擦系数μm最小值”按最大静摩擦力不等式求系数最小值。摩擦在平衡点为零、端点绝对值最大，需求方向为加速度方向，而非总与速度反向。无滑动时两物块的静摩擦功相消，E_k=½(M+m)v²cos²ωt、E_p=½(M+m)v²sin²ωt、E=½(M+m)v²。
+- 原创实验图版固定位置尺度600px/m、示意 m=1kg,M=2kg,k=12N/m,g=9.8m/s²,v=.50m/s；ω=2rad/s,T=πs,A=.25m、|f_s|max=1N、μ_min≈.1020408、E=.375J。共同时间探针、位移与所需静摩擦绝对值曲线、速度/摩擦独立标度箭头；μ_s∈[.05,.20]，临界按钮直接设置精确公式，红色区域为需求超出静摩擦上限，整周期不满足时半透明共同运动试算并禁用播放，不将假设轨迹冒充真实滑动（题目未给动摩擦）。同一总能量刻度的三项分配条分解势能、A 动能和 B 动能，四拍前后可逆、慢放暂停、拖动与离页停止。
+- 教学研究：[Illinois PHYS211 练习解](https://courses.physics.illinois.edu/phys211/sp2010/Discussion/week12/solutions/disc12_solns.pdf#page=2) 的双物块不滑动阈值，[OpenStax §6.2 Friction](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction) 的静摩擦响应和最大值，[UCLA Simple Harmonic Motion](https://dbauer.physics.ucla.edu/5b/15-simple-harmonic-motion/) 的转向点加速度，[PhET Forces and Motion: Basics](https://phet.colorado.edu/en/simulations/forces-and-motion-basics?locale=en) 的堆叠、摩擦与受力交互。实际转化为整体/隔离、所需力与上限曲线，可变μ及临界验证。
+- 艺术科技研究：[Science Museum Group Graham friction demonstration engine](https://collection.sciencemuseumgroup.org.uk/objects/co1864/friction-demonstration-engine-george-graham) 的弹簧与机械讲演器具，[MoMA Moholy-Nagy Nickel Construction](https://www.moma.org/collection/works/80832?artist_id=4048&page=1&sov_referrer=artist) 的工业材料/动态螺旋，[MoMA Konstruktionen](https://www.moma.org/collection/works/68722) 的几何平面秩序。以青铜块体、铜色弹簧、相同力轴及红色阈值差区构成原创图形，不发布原题图或外部复制图像。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 简谐振动能量法的学校习题3与选做5（参考课件附例）。
+1. 学校习题选做5（无滑动滚轮，能量法）。
 2. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
 ## §6.2 谐振动的合成（待制作）

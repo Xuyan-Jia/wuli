@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="./energy-position.css">
 <link rel="stylesheet" href="./energy-graph.css">
 <link rel="stylesheet" href="./energy-coefficients.css">
+<link rel="stylesheet" href="./sticking-blocks.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -2423,6 +2424,129 @@
   <div class="vcoef-foot">教材例 6.5 · 机械能守恒 · 小角近似</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷117页例6.5：杆 OA 质量忽略，O 处铰链，杆可绕垂直纸面轴在竖直平面摆动，末端质点 m，杆长 l；距 O 为 a 的连接点两侧各一根原长水平轻弹簧，劲度系数 k，竖直时均无变形。小角 θ 用弧度，Δh=l(1−cosθ)≈lθ²/2；弹簧连接点横向位移 a sinθ≈aθ，竖向变化 a(1−cosθ)=O(θ²)，固定水平锚点的实际伸长/压缩一阶为 ±aθ，二阶能量为 2×½k(aθ)²。取 MN 为重力零势能面，原长为弹性势能零点。最低点 K=½ml²|θ̇|max²，转向点 K=0、U≈½(mgl+2ka²)θm²，由守恒及 |θ̇|max=2πνθm 得 ν=(1/2π)√[(mgl+2ka²)/(ml²)]。推广在角坐标 q=θ 下 C=ml²、D=mgl+2ka²，局部二次型 E≈½Cθ̇²+½Dθ²，ω²=D/C，单位 s⁻²；改用位移坐标必须同时换算两系数。守恒本身并不保证简谐振动，需有效惯性恒定与势能在稳定平衡位置局部二次。图两快照共用实际比例284px/m，m=1kg,l=1m,k=12N/m,g=9.8m/s²，θm=5°，a/l∈[.2,.8]；连接点和两固定锚点的真实几何计算弹簧端点及斜度。水平位移/高度仅在下方独立×4、×40放大；主图不夸张摆角。读数使用小角近似的固有频率而非有限摆角精确周期，C,D 数值可比较。右侧回复系数条宽同一 0≤D≤25.16J 标度，浅金为重力 mgl、铜为弹簧 2ka²。两快照不是两个独立摆，也不把无耗散模型演成强迫振动。</aside>
+</section>
+<section id="mk-6-1-25" class="vibration-sticking-blocks" data-step="0" data-background-color="#f4efe5" aria-label="学校第六章习题3，双物块的共同振动、静摩擦临界条件与能量">
+  <div class="vstick-copy">
+    <p class="vstick-meta">悟理　/　§6.1　简谐振动　/　25</p>
+    <h1>摩擦力的限度</h1>
+    <div class="vstick-story">
+      <div>
+        <h2>学校习题 3</h2>
+        <p>质量 m 的砝码 A 放在质量 M 的滑块 B 上。B 连弹簧 k，地面光滑，二者无相对运动。</p>
+        <p>t = 0 时过平衡位置，速度为 v（向右）。</p>
+        <p>求：振动方程、所需静摩擦系数最小值、任意时刻动能及势能。</p>
+      </div>
+      <div hidden>
+        <h2>① 先将两物块视为整体。</h2>
+        <div class="vstick-equation">\((M+m)\ddot x=-kx\)</div>
+        <div class="vstick-equation">\(\omega=\sqrt{k/(M+m)}\)</div>
+        <p>初值：\(x(0)=0,\ \dot x(0)=v\)。</p>
+        <div class="vstick-equation vstick-highlight">\(\displaystyle x(t)=\frac v\omega\sin\omega t\)</div>
+
+      </div>
+      <div hidden>
+        <h2>② 再隔离上方砝码 A。</h2>
+        <p>A 的水平受力只有静摩擦力。</p>
+        <div class="vstick-equation">\(f_s=m\ddot x=-mv\omega\sin\omega t\)</div>
+        <p>要使整个周期均不滑动：</p>
+        <div class="vstick-equation">\(\lvert f_s\rvert_{\max}=mv\omega\leq\mu_smg\)</div>
+        <div class="vstick-equation vstick-highlight">\(\displaystyle \mu_{s,\min}=\frac{v\omega}{g}\)</div>
+      </div>
+      <div hidden>
+        <h2>③ 把能量看作系统整体。</h2>
+        <p>二者速度相同：\(\dot x=v\cos\omega t\)。</p>
+        <div class="vstick-equation vstick-teal">\(\displaystyle E_k=\tfrac12(M+m)v^2\cos^2\omega t\)</div>
+        <div class="vstick-equation vstick-copper">\(\displaystyle E_p=\tfrac12(M+m)v^2\sin^2\omega t\)</div>
+        <p>静摩擦对两物块的功相消。</p>
+        <div class="vstick-equation vstick-highlight">\(E=\tfrac12(M+m)v^2\)</div>
+      </div>
+    </div>
+  </div>
+  <div class="vstick-lab" data-no-advance>
+    <svg class="vstick-figure" viewBox="0 0 854 555" role="img" aria-label="上下物块共同运动的振子，时间图与静摩擦需求上限及能量分配">
+      <defs>
+        <pattern id="vstick-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8da8a2" stroke-opacity=".13"/></pattern>
+        <pattern id="vstick-hatch" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#b9b7a6" stroke-opacity=".30" stroke-width="1.3"/></pattern>
+        <linearGradient id="vstick-top-fill" x2="0" y2="1"><stop stop-color="#f1d3a4"/><stop offset=".45" stop-color="#ce9a66"/><stop offset="1" stop-color="#996b46"/></linearGradient>
+        <linearGradient id="vstick-bottom-fill" x2="0" y2="1"><stop stop-color="#b9d0c8"/><stop offset=".55" stop-color="#6e9c96"/><stop offset="1" stop-color="#477d79"/></linearGradient>
+        <marker id="vstick-arrow-v" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#a0d9d1"/></marker>
+        <marker id="vstick-arrow-f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#edb77e"/></marker>
+      </defs>
+      <rect width="854" height="555" rx="4" fill="#213139"/><rect width="854" height="555" rx="4" fill="url(#vstick-grid)"/>
+      <text x="31" y="42" class="vstick-cap">共同振动</text>
+      <text x="823" y="42" class="vstick-axis" text-anchor="end">m = 1 kg　M = 2 kg　k = 12 N/m</text>
+      <path d="M39 95H65V220H39Z" fill="url(#vstick-hatch)" stroke="#9ba8a2"/>
+      <path d="M65 95V220M39 220H820" stroke="#bbc7bc" stroke-width="2" fill="none"/>
+      <path d="M445 80V258" stroke="#95b6ac" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <path id="vstick-spring" stroke="#edb77e" stroke-width="3.2" stroke-linejoin="round" fill="none"/>
+      <g id="vstick-blocks">
+        <rect x="-66" y="164" width="132" height="56" rx="2" fill="url(#vstick-bottom-fill)" stroke="#d4e1d0" stroke-width="1.8"/>
+        <rect x="-40" y="114" width="80" height="50" rx="2" fill="url(#vstick-top-fill)" stroke="#f1d3a4" stroke-width="1.8"/>
+        <text x="0" y="146" text-anchor="middle" class="vstick-symbol" style="fill:#25363b">A</text>
+        <text x="0" y="200" text-anchor="middle" class="vstick-symbol" style="fill:#213839">B</text>
+        <text x="48" y="145" class="vstick-axis">m</text><text x="75" y="200" class="vstick-axis">M</text>
+      </g>
+      <path id="vstick-velocity" stroke="#a0d9d1" stroke-width="3.4" marker-end="url(#vstick-arrow-v)" fill="none"/>
+      <path id="vstick-friction" stroke="#edb77e" stroke-width="3.4" marker-end="url(#vstick-arrow-f)" fill="none" visibility="hidden"/>
+      <path d="M704 70H730" stroke="#a0d9d1" stroke-width="3"/><text x="740" y="79" class="vstick-axis vstick-kin">v(t)</text>
+      <g id="vstick-friction-key" visibility="hidden"><path d="M704 101H730" stroke="#edb77e" stroke-width="3"/><text x="740" y="110" class="vstick-axis vstick-pot">fₛ</text></g>
+      <text id="vstick-warning" x="31" y="78" class="vstick-small vstick-alert" visibility="hidden">共同运动试算</text>
+      <path d="M295 253H595M295 247V259M445 247V259M595 247V259" stroke="#9ab5ad" stroke-width="1.6" fill="none"/>
+      <circle id="vstick-body-probe" cy="253" r="6" fill="#edb77e" stroke="#213139" stroke-width="1.8"/>
+      <g class="vstick-axis" text-anchor="middle"><text x="295" y="281">−A</text><text x="445" y="281">O</text><text x="595" y="281">+A</text></g><text x="626" y="261" class="vstick-axis">x</text>
+      <path d="M31 290H823" stroke="#a1b6a9" stroke-opacity=".4"/>
+      <g id="vstick-initial">
+        <text x="31" y="337" class="vstick-cap">初始条件：通过平衡位置</text>
+        <text x="31" y="394" class="vstick-symbol">x(0) = 0,　v(0) = 0.50 m/s</text>
+        <text x="31" y="453" class="vstick-small">地面光滑，接触面却不一定没有摩擦。</text>
+        <text x="31" y="497" class="vstick-small">先把 A、B 当作一个系统，再单独研究 A。</text>
+      </g>
+      <g id="vstick-position-graph" visibility="hidden">
+        <text x="100" y="321" class="vstick-cap">共同位移</text><text x="823" y="321" class="vstick-axis" text-anchor="end">x / m</text>
+        <path d="M100 330V474H800M100 402H800" stroke="#9abbac" stroke-opacity=".65" stroke-width="1.5" fill="none"/>
+        <path d="M275 330V474M450 330V474M625 330V474M800 330V474" stroke="#82a49c" stroke-opacity=".4" stroke-dasharray="4 6" fill="none"/>
+        <g class="vstick-axis" text-anchor="end"><text x="85" y="338">0.25</text><text x="85" y="410">0</text><text x="85" y="482">−0.25</text></g>
+        <path id="vstick-x-curve" stroke="#edb77e" stroke-width="3.6" fill="none"/>
+        <path id="vstick-cursor-x" stroke="#e5e8d2" stroke-opacity=".7" stroke-dasharray="4 5" stroke-width="1.5"/>
+        <circle id="vstick-dot-x" r="7" fill="#edb77e" stroke="#213139" stroke-width="1.8"/>
+        <g class="vstick-axis" text-anchor="middle"><text x="100" y="504">0</text><text x="275" y="504">1/4</text><text x="450" y="504">1/2</text><text x="625" y="504">3/4</text><text x="800" y="504">1</text></g><text x="823" y="531" class="vstick-axis" text-anchor="end">t/T</text>
+      </g>
+      <g id="vstick-force-graph" visibility="hidden">
+        <text x="100" y="321" class="vstick-cap">静摩擦需求 |fₛ|</text><text id="vstick-force-status" x="823" y="321" text-anchor="end" class="vstick-small vstick-kin">整周期不滑动</text>
+        <path d="M100 325V485H800M100 405H800" stroke="#9abbac" stroke-opacity=".65" stroke-width="1.5" fill="none"/>
+        <path d="M275 325V485M450 325V485M625 325V485M800 325V485" stroke="#82a49c" stroke-opacity=".4" stroke-dasharray="4 6" fill="none"/>
+        <g class="vstick-axis" text-anchor="end"><text x="85" y="332">2</text><text x="85" y="412">1</text><text x="85" y="492">0</text></g>
+        <text x="31" y="372" class="vstick-axis">N</text>
+        <path id="vstick-excess" fill="#e77f67" fill-opacity=".35"/>
+        <path id="vstick-limit-line" stroke="#a0d9d1" stroke-width="2.4" stroke-dasharray="7 5" fill="none"/>
+        <path id="vstick-force-curve" stroke="#edb77e" stroke-width="3.8" fill="none"/>
+        <path id="vstick-cursor-f" stroke="#e5e8d2" stroke-opacity=".7" stroke-dasharray="4 5" stroke-width="1.5"/>
+        <circle id="vstick-dot-f" r="7" fill="#edb77e" stroke="#213139" stroke-width="1.8"/>
+        <g class="vstick-axis" text-anchor="middle"><text x="100" y="514">0</text><text x="275" y="514">1/4</text><text x="450" y="514">1/2</text><text x="625" y="514">3/4</text><text x="800" y="514">1</text></g>
+        <text x="31" y="514" class="vstick-axis">t/T</text><text id="vstick-force-value" x="31" y="544" class="vstick-axis vstick-pot">|fₛ| = 1.000 N</text><text id="vstick-limit-value" x="823" y="544" text-anchor="end" class="vstick-axis vstick-kin">μₛmg = 1.176 N</text>
+      </g>
+      <g id="vstick-energy" visibility="hidden">
+        <text x="31" y="332" class="vstick-cap">同一份总能量 · 三项分配</text>
+        <rect x="100" y="360" width="700" height="51" rx="3" fill="#18252c" stroke="#d2e1ca"/>
+        <rect id="vstick-potential-bar" x="100" y="360" height="51" fill="#edb77e"/>
+        <rect id="vstick-top-bar" y="360" height="51" fill="#a0d9d1"/>
+        <rect id="vstick-bottom-bar" y="360" height="51" fill="#5c9b95"/>
+        <g class="vstick-axis"><text x="100" y="441">0</text><text x="800" y="441" text-anchor="end">E = 0.375 J</text></g>
+        <rect x="31" y="472" width="18" height="19" fill="#edb77e"/><text id="vstick-U-value" x="59" y="490" class="vstick-symbol vstick-pot">Eₚ = 0.188 J</text>
+        <rect x="309" y="472" width="18" height="19" fill="#a0d9d1"/><text id="vstick-KA-value" x="337" y="490" class="vstick-symbol vstick-kin">Kₐ = 0.063 J</text>
+        <rect x="584" y="472" width="18" height="19" fill="#5c9b95"/><text id="vstick-KB-value" x="612" y="490" class="vstick-symbol vstick-kin">Kᵦ = 0.125 J</text>
+        <text x="31" y="538" class="vstick-small">弹性势能 + 两物块动能的总和不变</text>
+      </g>
+    </svg>
+    <div class="vstick-control" id="vstick-time-row" hidden><button type="button" id="vstick-play">播放</button><button type="button" id="vstick-reset">复位</button><input id="vstick-time" type="range" min="0" max="1000" step="1" value="0" aria-label="共同振动周期内的时间"><output id="vstick-time-read">t/T = 0.000</output></div>
+    <div class="vstick-control" id="vstick-mu-row" hidden><label for="vstick-mu">静摩擦系数</label><input id="vstick-mu" type="range" min="50" max="200" step="1" value="120" aria-label="最大静摩擦系数"><button type="button" id="vstick-critical">临界</button><output id="vstick-mu-read">μₛ = 0.1200</output></div>
+    <div class="vstick-read" id="vstick-kinematic-read" hidden><output id="vstick-x-read">x = 0.000 m</output><output id="vstick-v-read" class="vstick-teal">v(t) = 0.500 m/s</output></div>
+    <div class="vstick-read" id="vstick-energy-read" hidden><output id="vstick-Ep-read" class="vstick-copper">E<sub>p</sub> = 0.188 J</output><output id="vstick-Ek-read" class="vstick-teal">E<sub>k</sub> = 0.188 J</output><output id="vstick-E-read">E = 0.375 J</output></div>
+    <p id="vstick-note" class="vstick-note">光滑地面；上、下物块间有静摩擦。</p>
+  </div>
+  <div class="vstick-foot">学校第六章习题 3 · 静摩擦约束 · 机械能</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">学校《大学物理》习题上册第六章第3题，实际 DOCX 题干和图（砝码 A 质量 m，滑块 B 质量 M，B 左接水平弹簧 k，地面光滑，A、B 无相对滑动；t=0 滑块恰过平衡位置，图示 v 向右）。取 O 为平衡位置，向右为正，初速度 v 是正的常量。整体水平外力仅弹簧： (M+m)ẍ=−kx，ω=√[k/(M+m)]，x(0)=0,ẋ(0)=v ⇒ x=v/ω sinωt，A=v/ω，v(t)=v cosωt。隔离 A：竖直 N=mg，水平唯一力为静摩擦 f_s=mẍ=−mvω sinωt；所需静摩擦最大值 mvω，须不超过 μ_smg，故 μ_s,min=vω/g。静摩擦并非恒为最大；在平衡位置为零、转向点需求最大，方向跟加速度一致而非总与速度反向。在无相对滑动时，静摩擦对两个物体的功大小相等、符号相反，系统总功为零，机械能守恒。E_k=½(M+m)v² cos²ωt，E_p=½kx²=½(M+m)v²sin²ωt，E=½(M+m)v²。原创示意采用 m=1kg,M=2kg,k=12N/m,g=9.8m/s²,v=.50m/s，所以 ω=2rad/s,T=πs,A=.25m，所需最大 |f_s|=1N、μ_min≈.1020408、E=.375J。物块位置真实600px/m，速度箭头和摩擦箭头各自独立比例。μ_s 取 .05–.20，可点临界值；若小于临界值则整周期共同运动假设失效，停止并禁用播放，只保留半透明共同运动试算/所需力曲线，红色区域表示需求超上限，不模拟实际滑动轨迹（未给动摩擦系数等）。时间 t/T 慢放，滑杆可手动取样共同运动试算。末拍回到安全示例，能量条标出 K_A、K_B 与 E_p 三项同一总能量标度。原题示意图未复制到公开仓库。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
