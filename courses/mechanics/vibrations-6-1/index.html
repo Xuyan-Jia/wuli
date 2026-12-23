@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="./pendulum-pair.css">
 <link rel="stylesheet" href="./physical-pendulum.css">
 <link rel="stylesheet" href="./heave.css">
+<link rel="stylesheet" href="./bifilar-meeting.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -1803,6 +1804,131 @@
   <div class="vhe-foot">参考课件 §6.1 · 平底船 · 理想静水回复模型</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">参考课件第38–39页平底船例。假设平底、垂直舷侧模型的水线面积 S 在运动范围内恒定（参考课件平均水平截面积；这里为恒定水线面积，不是湿表面积），质量 m，静吃水 h。静水中平衡浮力 ρgSh=mg。以随船参考点 P 在静平衡时所在水面的 O 为零，y 向下为正；船竖直移动 y 时，吃水 h+y，排水体积 S(h+y)，浮力大小 F_b=ρgS(h+y) 向上，合力沿 y 正向 F_y=mg−F_b=−ρgSy。排水体积增量 ΔV=Sy 带符号。牛顿第二定律 mÿ=−ρgSy，等效劲度系数 ρgS，ω=√(ρgS/m)，T=2π√(m/(ρgS))；平衡 m=ρSh 代入得到 T=2π√(h/g)。该结论只对理想静水回复模型成立：小位移竖直单自由度（不横摇、纵摇），忽略水流惯性或附加质量、阻尼、波浪及波浪辐射；真实船舶垂荡周期还取决于附加质量等。示意 ρ=1000kg/m³，g=9.8m/s²，水线面积 S=20m²（10m×2m矩形），船体高度2m；静吃水 h=.6–1.4m，按 m=ρSh 调载重，质量12–28t。共同几何比例120px/m，y 可从−.25至+.25m，始终未离水且不漫过甲板；正负排水增量以同宽条带展示，非进水。浮力和重力均按0.32px/kN，净力也同标度；坐标零点 P 与 O 平衡重合。第3拍 F_y vs y 斜率 −196kN/m；末拍 A=.25m、静止释放，y=Acos(ωt)，以0–5秒的同一物理尺度比较静吃水不同的周期，T 箭括注一个完整周期。课堂演示为无阻尼模型，不是海况预测。</aside>
+</section>
+
+<section id="mk-6-1-19" class="vibration-bifilar-meeting" data-step="0" data-background-color="#f5f0e5" aria-label="学校习题2：双绳摆与自由下落小球的相遇">
+  <div class="vbm-copy">
+    <p class="vbm-meta">悟理　/　§6.1　简谐振动　/　19</p>
+    <h1>相遇的时钟</h1>
+    <div class="vbm-story">
+      <div>
+        <h2>学校习题 2</h2>
+        <p>等长双绳 L，与水平夹角 α。A 垂直纸面小摆动（θ₀&lt;5°）。</p>
+        <p>t=0，A 过平衡位置，B 从其正上方 h 处自由下落。</p>
+        <p>若两球相遇，求 h 和 A 的振动方程。</p>
+      </div>
+      <div hidden>
+        <h2>先找真正的摆长。</h2>
+        <p>两绳约束 A 绕支点连线作圆弧运动。</p>
+        <div class="vbm-equation vbm-highlight">\(R=L\sin\alpha\)</div>
+        <div class="vbm-equation">\(\displaystyle T=2\pi\sqrt{\frac{L\sin\alpha}{g}}\)</div>
+        <p>小角度下，R 是等效摆长。</p>
+      </div>
+      <div hidden>
+        <h2>相遇必须同时到平衡点。</h2>
+        <div class="vbm-equation">\(\displaystyle t_n=nT/2,\quad n=1,2,\ldots\)</div>
+        <div class="vbm-equation">\(\displaystyle h_n=\tfrac12 gt_n^2\)</div>
+        <div class="vbm-equation vbm-highlight">\(\displaystyle h_n=\frac{n^2\pi^2}{2}L\sin\alpha\)</div>
+        <p>第一次相遇取 n=1，为最小高度；原题未限定首次。</p>
+      </div>
+      <div hidden>
+        <h2>初相由过零方向决定。</h2>
+        <div class="vbm-equation">\(\omega=\sqrt{g/(L\sin\alpha)}\)</div>
+        <p>若初速度沿 θ 正向，\(\theta(0)=0\)：</p>
+        <div class="vbm-equation vbm-highlight">\(\theta(t)=\theta_0\sin\omega t\)</div>
+        <p>若反向过零，方程整体变号。弧长位移 s=Rθ，θ 用弧度。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vbm-lab" data-no-advance>
+    <svg class="vbm-figure" viewBox="0 0 854 558" role="img" aria-label="双绳摆的正视、侧视、独立下落高度尺与同一时间的摆角曲线">
+      <defs>
+        <pattern id="vbm-grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#cdd5cd" opacity=".055" fill="none"/></pattern>
+        <pattern id="vbm-hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#c3c8b7" opacity=".45"/></pattern>
+      </defs>
+      <rect width="854" height="558" rx="4" fill="#223139"/><rect width="854" height="558" rx="4" fill="url(#vbm-grid)"/>
+      <path d="M427 25V257M30 268H824" stroke="#a6b3a9" stroke-opacity=".45"/>
+      <text x="31" y="43" class="vbm-cap">正视 · 双绳</text><text x="451" y="43" class="vbm-cap">侧视 · 摆动平面</text>
+      <g id="vbm-front">
+        <path id="vbm-support-l" stroke="#d3d1bd" stroke-width="2" fill="url(#vbm-hatch)"/>
+        <path id="vbm-support-r" stroke="#d3d1bd" stroke-width="2" fill="url(#vbm-hatch)"/>
+        <path id="vbm-axis" stroke="#a2b7ac" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+        <path id="vbm-string-l" stroke="#efc18b" stroke-width="3.5" fill="none"/>
+        <path id="vbm-string-r" stroke="#efc18b" stroke-width="3.5" fill="none"/>
+        <circle id="vbm-anchor-l" cy="85" r="4.5" fill="#f1d2a4"/><circle id="vbm-anchor-r" cy="85" r="4.5" fill="#f1d2a4"/>
+        <circle cx="210" cy="85" r="4.5" fill="#a8c1b5"/>
+        <path id="vbm-R-front" stroke="#a1d9ce" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+        <text id="vbm-R-front-label" x="224" y="150" class="vbm-math" fill="#a1d9ce">R</text>
+        <path id="vbm-alpha-arc" fill="none" stroke="#efc18b" stroke-width="2"/>
+        <text id="vbm-alpha-label" class="vbm-math" fill="#efc18b">α</text>
+        <text id="vbm-L-label" class="vbm-math" fill="#efc18b">L</text>
+        <circle id="vbm-front-A" cx="210" r="8" stroke="#eac893" stroke-width="2" fill="#efc18b"/>
+        <text id="vbm-front-A-label" x="190" y="229" class="vbm-math" fill="#efc18b" text-anchor="end">A</text>
+        <text x="210" y="67" class="vbm-axis" text-anchor="middle">O</text>
+        <text x="31" y="251" class="vbm-tiny">两支点连线为转轴</text>
+      </g>
+      <g id="vbm-side">
+        <path d="M589 85H687" stroke="#81978e" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="638" cy="85" r="6" fill="#223139" stroke="#d9d1ab" stroke-width="2.5"/>
+        <path id="vbm-vertical" stroke="#a2b7ac" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+        <path id="vbm-side-rope" stroke="#a1d9ce" stroke-width="4" fill="none"/>
+        <path id="vbm-side-arc" stroke="#a1d9ce" stroke-width="2" fill="none"/>
+        <circle id="vbm-side-O" cx="638" r="4" fill="#d5d4c0"/>
+        <circle id="vbm-side-A" r="8" fill="#efc18b" stroke="#223139" stroke-width="1.6"/>
+        <text id="vbm-side-A-label" class="vbm-math" fill="#efc18b">A</text>
+        <text x="655" y="72" class="vbm-axis">O</text>
+        <text id="vbm-R-side-label" x="603" y="153" class="vbm-math" fill="#a1d9ce">R</text>
+        <path id="vbm-swing-axis" stroke="#d2dfd1" stroke-width="1.5" fill="none"/>
+        <text id="vbm-direction-label" x="798" y="251" text-anchor="end" class="vbm-tiny">θ 向右为正</text>
+        <text x="451" y="251" class="vbm-tiny">角度按实绘制</text>
+      </g>
+      <g id="vbm-fall">
+        <text x="31" y="303" class="vbm-cap">B 的下落</text>
+        <path d="M111 330V513" stroke="#a7b4ac" stroke-width="2" stroke-dasharray="5 5"/>
+        <path d="M103 330H119M103 513H119" stroke="#e9d4a9" stroke-width="2"/>
+        <path d="M67 330H81M74 330V513M67 513H81" stroke="#e9d4a9" stroke-width="2" fill="none"/>
+        <text x="59" y="426" class="vbm-math" text-anchor="end">h</text>
+        <g id="vbm-samples" fill="#a0d8cf" opacity=".35">
+          <circle cx="111" cy="330" r="3"/><circle cx="111" cy="341.4375" r="3"/><circle cx="111" cy="375.75" r="3"/><circle cx="111" cy="432.9375" r="3"/><circle cx="111" cy="513" r="3"/>
+        </g>
+        <circle id="vbm-target" cx="111" cy="513" r="10" stroke="#efc18b" stroke-width="2" fill="#223139"/>
+        <circle id="vbm-B" cx="111" cy="330" r="9" fill="#a0d8cf" stroke="#223139" stroke-width="1.5"/>
+        <text id="vbm-B-label" x="129" y="338" class="vbm-math" fill="#a0d8cf">B</text>
+        <text x="131" y="513" class="vbm-math" fill="#efc18b">A 的平衡点</text>
+        <text x="31" y="546" class="vbm-tiny">高度独立比例尺</text>
+      </g>
+      <g id="vbm-before">
+        <path d="M338 300V529" stroke="#a6b3a9" stroke-opacity=".45"/>
+        <text x="365" y="306" class="vbm-cap">共同起点</text>
+        <text x="365" y="377" class="vbm-readout" fill="#efd2a1">A：正经过平衡位置</text>
+        <text x="365" y="442" class="vbm-readout" fill="#a0d8cf">B：由静止下落</text>
+        <path d="M365 467H817" stroke="#84938f" stroke-opacity=".6"/>
+        <text x="365" y="514" class="vbm-math">t = 0</text>
+      </g>
+      <g id="vbm-chart" visibility="hidden">
+        <path d="M338 300V529" stroke="#a6b3a9" stroke-opacity=".45"/>
+        <text x="364" y="303" class="vbm-cap">A 的摆角 · 同一时间</text>
+        <text x="351" y="340" class="vbm-axis">θ/θ₀</text>
+        <path d="M410 350V510H812M410 430H812" stroke="#a0b0a6" stroke-width="1.5" fill="none"/>
+        <text x="396" y="373" class="vbm-axis" text-anchor="end">1</text><text x="396" y="439" class="vbm-axis" text-anchor="end">0</text><text x="396" y="505" class="vbm-axis" text-anchor="end">−1</text>
+        <path id="vbm-ticks" stroke="#6e8a82" stroke-dasharray="4 5" fill="none"/>
+        <g id="vbm-tick-labels" class="vbm-axis"></g>
+        <path id="vbm-curve" stroke="#efc18b" stroke-width="4" fill="none"/>
+        <path id="vbm-cursor" stroke="#f0e5cc" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+        <circle id="vbm-dot" r="7" fill="#efc18b" stroke="#223139" stroke-width="2"/>
+        <circle id="vbm-contact" cx="812" cy="430" r="11" stroke="#a0d8cf" stroke-width="2.8" fill="none"/>
+        <text x="818" y="340" text-anchor="end" class="vbm-axis">t/T</text>
+      </g>
+    </svg>
+    <div class="vbm-control"><label for="vbm-alpha-slider">夹角 α</label><input id="vbm-alpha-slider" type="range" min="30" max="60" step="5" value="45" aria-label="悬绳与水平方向的夹角"><output id="vbm-alpha-read">45°</output><div id="vbm-n-buttons" hidden><span>n</span> <button type="button" class="vbm-n" data-cross="1" aria-pressed="true">1</button><button type="button" class="vbm-n" data-cross="2" aria-pressed="false">2</button><button type="button" class="vbm-n" data-cross="3" aria-pressed="false">3</button></div><button id="vbm-direction" type="button" hidden>初速向右</button></div>
+    <div id="vbm-time-row" class="vbm-control" hidden><button id="vbm-play" type="button">释放</button><button id="vbm-reset" type="button">复位</button><input id="vbm-time-slider" type="range" min="0" max="1000" step="1" value="0" aria-label="共同时间，在选定相遇时刻前"><output id="vbm-time-read">t = 0.000 s</output></div>
+    <div id="vbm-geo-read" class="vbm-read" hidden><output id="vbm-radius" class="vbm-copper">R = 0.707 m</output><output id="vbm-T-read" class="vbm-teal">T = 1.688 s</output></div>
+    <div id="vbm-meet-read" class="vbm-read" hidden><output id="vbm-height" class="vbm-copper">h₁ = 3.489 m</output><output id="vbm-theta" class="vbm-teal">θ = 0.00°</output></div>
+    <p id="vbm-note" class="vbm-note">L = 1 m，θ₀ = 4° 作示意；两球视为质点。</p>
+  </div>
+  <div class="vbm-foot">学校习题 2 · 双绳约束 · 小角度近似</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">学校《大学物理》习题上册第六章第2题：等长细绳 L，相对水平夹角 α；A 在垂直纸面的平面内作小于5°摆动，最大摆角 θ₀；t=0 从平衡点通过，B 从 A 正上方距离 h 处由静止自由下落，求 h 与 L、α 关系，及 A 振动方程。两条绷紧等长绳限制 A 到两支点距离均为 L，两个球面的交线为圆，圆心 O 是支点连线中点，圆面垂直该连线，R=Lsinα，圆半径恒定。沿圆的切向重力 −mg sinθ，两绳张力均无切向分量，所以 Rθ̈=−g sinθ。小角度下 ω=√(g/R)，T=2π√(R/g)。B 沿 A 平衡点正上方的竖直线下落；在 A 的小幅圆弧上，只有平衡点在这条线上。第一次之后的过平衡点时刻 t_n=nT/2（n=1,2,…），B 落距 h_n=½gt_n²=n²π²R/2=n²π²Lsinα/2；原题未指明次数，通常首次相遇的答案为 n=1，亦为最小高度，其余自然数也是理想质点模型的解。A 初相未给方向，若选初始速度为 θ 正向，则 θ=θ₀sin(ωt)，反向取正为 −θ₀sin(ωt)，等价余弦相位分别 −π/2、+π/2。弧长位移 s=Rθ，纸面垂直方向直线位移 x=Rsinθ≈s。图例 L=1m、α=30–60°、θ₀=4°（满足题设小角度）、g=9.8m/s²；两正交投影共同165px/m，B 的高度尺独立按 h 归一化（实际 h 远大于 R），同一物理时钟 t∈[0,nT/2]，可选 n=1–3 供检验一般公式。B 在高度尺上的下落分数 (t/t_n)²，等时样点、摆角曲线、两个投影由同一时钟计算；相遇后停止，不模拟碰撞。初速方向可切换。教学中不将双绳摆误作刚体扭摆。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

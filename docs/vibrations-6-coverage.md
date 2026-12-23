@@ -130,10 +130,16 @@
 - 教学研究：[Purdue Phys42200 Lecture 4 p.7](https://www.physics.purdue.edu/~jones105/phys42200_Spring2016/notes/Phys42200_Lecture4_notes.pdf#page=7) 的恒截面浮体推导，[MIT 2.016 Buoyancy and Added Mass](https://ocw.mit.edu/courses/2-016-hydrodynamics-13-012-fall-2005/hw3.pdf#page=3) 的真实流体附加质量，[MIT 2.019 Seakeeping](https://www.ocw.mit.edu/courses/2-019-design-of-ocean-systems-spring-2011/bce4ce5626a30f6868668ac7215c9d50_MIT2_019S11_SK2.pdf#page=9) 的静水回复系数，[OpenNAOE Heave](https://opennaoe.org/books/seakeeping/ch03/) 的水线面积与垂荡边界，[UMD Buoyancy Demo](https://lecdem.physics.umd.edu/tools-and-resources/lecdem-blog/651-demo-highlight-buoyancy-blog.html) 的排水浮力、[ASEE Heaving Homemade Buoys](https://peer.asee.org/heaving-homemade-buoys-a-project-leveraging-smart-phone-movies-and-matlab-basd-image-processing-to-teach-dimensional-analysis-in-an-undergraduate-fluid-mechanics-course) 的可见标记与时间追踪。实际落实为固定水线、动态体积条带、箭头比较和同步时间图；没有把附加质量混为阻力。
 - 艺术科技研究：[Royal Museums Greenwich Ship Plans](https://www.rmg.co.uk/collections/our-collections-ship-plans-collection) 的横剖与水线平面互证，[Weybridge 船模](https://www.rmg.co.uk/collections/objects/rmgc-object-67653) 的透明固定水线分割船体，[Science Museum Group Model of half midship section of cargo vessel](https://collection.sciencemuseumgroup.org.uk/objects/co41393/model-of-half-midship-section-of-cargo-vessel) 的金属截面与框架，[Met Hokusai At Sea off Kazusa](https://www.metmuseum.org/art/collection/search/55571) 的青蓝水平色带。原创海图式截面以宁静水面、黄铜刻度及青色体积层表达回复力，未复制任何藏品图像、也不把波浪加入静水模型。
 
+### P19 相遇的时钟
+
+- 学校第六章习题2（《大学物理》习题上册实际原图与题干）。两根等长绳 L 固定在水平线上，平衡时与水平夹角 α，小球 A 垂直纸面作小于5°的摆动，角振幅 θ₀；t=0 时 A 恰过平衡点，B 从 A 正上方 h 由静止自由下落。两根绳到支点距离固定，两个球面交圆的圆心是支点连线中点 O，圆面垂直连线，R=Lsinα。张力沿绳、无圆弧切向分量，Rθ̈=−g sinθ，小角度 ω=√(g/R)，T=2π√(R/g)。只在 A 再过平衡点时 B 能与 A 相遇。t_n=nT/2，n=1,2,…，h_n=gt_n²/2=n²π²Lsinα/2。n=1 是首次、最小高度，原题未限定首次，其余 n 仍为理想质点模型的解。若 θ 正向取初速方向，θ=θ₀sin(ωt)，反向取正则为 −θ₀sin(ωt)，等价余弦相位 −π/2、+π/2；弧长位移 s=Rθ，θ 用弧度，直线横向位移 x=Rsinθ≈s。题中未给初始方向，不能唯一规定符号。
+- 原创正交投影图，两视图同一几何比例140px/m（L=1m），各绳真实长度取 L，在纸面内的投影随摆角变，侧视摆动圆弧真实位置；α=30–60°、θ₀=4°，g=9.8m/s²。B 的高度尺按初始 h 独立归一化，明确非与双绳同一空间比例（h≳4.93R），下落轨迹等时样点按 (t/t_n)² 排列。选择 n=1–3，t∈[0,nT/2]，以同一物理时钟同步 A 摆角图、两视图和 B 高度尺，比较相遇与先前过零但尚未相遇的时刻；在选定时刻停止，不虚构碰撞后运动。末拍方向按钮可改变过零方向。
+- 教学素材研究：[UCSB Pendulums of Different Lengths and Masses](https://www.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/40.21.html) 和 [OpenStax §15.4 Pendulums](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) 小角度周期取摆长，[OpenStax §3.5 Free Fall](https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall) 的共同物理时刻与静止下落位移，[OpenStax §3.4 Constant Acceleration](https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration) 的相遇条件。落实为正交投影、真实几何、小角度角方程、同步时钟与等时下落标记，不引入扭摆公式。
+- 艺术科技研究：[MIT Harold Edgerton](https://lemelson.mit.edu/resources/harold-edgerton) 的频闪时间序列，[Met Drop of Milk](https://www.metmuseum.org/art/collection/search/265359) 的静止影像呈现不可察觉时间尺度，[Science Museum Group Foucault Pendulum apparatus and divided arc](https://collection.sciencemuseumgroup.org.uk/objects/co56297/foucault-pendulum-for-demonstrating-the-earths-rotation-with-stand-divided-arc-lapse-clock-storage-box-demonstration-models-foucault-pendulum-demonstrations) 的悬点与精密角尺；以原创金属线、支点、正交投影和双色等时读数组织不同运动的相遇，不复制外部图像。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 学校习题2（页116及参考课件）。
-2. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
-3. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
+1. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
+2. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
 ## §6.2 谐振动的合成（待制作）
 
