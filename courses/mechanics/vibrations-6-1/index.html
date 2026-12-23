@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="./bifilar-meeting.css">
 <link rel="stylesheet" href="./energy-exchange.css">
 <link rel="stylesheet" href="./energy-average.css">
+<link rel="stylesheet" href="./energy-position.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -2107,6 +2108,106 @@
   <div class="vavg-foot">教材 6.1.4 · 时间平均 · 机械能守恒</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷页117时间平均定义 F̄=(1/T)∫₀ᵀF(t)dt、两种平均能量相等；参考课件20。扩展为任意 [t₀,t₀+Δt] 的平均，Δt>0。令 ψ=ωt+φ，E_p=½kA²cos²ψ、E_k=½mω²A²sin²ψ，mω²=k。cos²ψ=(1+cos2ψ)/2、sin²ψ=(1−cos2ψ)/2，一个振动周期（或任意完整能量周期 T/2）内 cos2ψ 的积分为0，所以各平均为1/2，得 Ē_p=Ē_k=¼kA²=E/2；也可从两曲线循环平移 T/4 相合、完整周期积分相等、E_p+E_k=E推得。不是瞬时值处处相等，也不保证任意短时间窗平均相等。交互复用 P20 的 m=1kg、k=20N/m、A=.20m、φ=0、E=.40J、T=2π√(m/k)。横轴 u=t/T，实际物理面积 I_p=ET[Δu/2+(sin4πu_b−sin4πu_a)/(8π)]，I_k=EΔt−I_p；虚线矩形高度 I/Δt，宽 Δu，因此与归一化阴影面积相等，积分读数乘 T 后单位 J·s。初始窗口 0→T/8，平均 E_p=.3273J、E_k=.0727J；T/2 或 T 对任意起点均为各 .2000J，短窗也可碰巧相等。扫描仅移动测量窗，不是实际振动播放；允许起点 0–T/2，长度 T/8、T/2、T。下一页安排教材思考题及能量法，不在此页重复前页振动能量推导。</aside>
+</section>
+<section id="mk-6-1-22" class="vibration-energy-position" data-step="0" data-background-color="#f4efe5" aria-label="教材想6.10和6.13的能量与位置关系">
+  <div class="vposen-copy">
+    <p class="vposen-meta">悟理　/　§6.1　简谐振动　/　22</p>
+    <h1>从位置读能量</h1>
+    <div class="vposen-story">
+      <div>
+        <h2>想 6.10</h2>
+        <p>弹簧原长处为原点 O。已知物块在 \(x=2.0\,\mathrm{cm}\) 处：</p>
+        <div class="vposen-equation">\(E_k=3\,\mathrm J,\quad E_p=2\,\mathrm J\)</div>
+        <p>求：① \(x=0\) 处的动能；</p>
+        <p>② \(x=-A\) 处的弹性势能；</p>
+        <p>③ \(x=-2.0\,\mathrm{cm}\) 处的弹性势能。</p>
+      </div>
+      <div hidden>
+        <h2>① 先锁定总能量。</h2>
+        <div class="vposen-equation vposen-highlight">\(E=3+2=5\,\mathrm J\)</div>
+        <p>在平衡位置 O，弹簧原长，势能为零，故</p>
+        <div class="vposen-equation vposen-teal">\(E_k=E-E_p=5\,\mathrm J\)</div>
+        <p>由已知点还可定出势能曲线：</p>
+        <div class="vposen-equation">\(k=\frac{2E_p}{x^2}=10^4\,\mathrm{N/m}\)</div>
+      </div>
+      <div hidden>
+        <h2>② 端点；③ 镜像。</h2>
+        <p>左端 \(x=-A\)，速度为零：</p>
+        <div class="vposen-equation vposen-copper">\(E_p=E=5\,\mathrm J\)</div>
+        <p>势能只与位移的平方有关：</p>
+        <div class="vposen-equation">\(E_p(x)=\tfrac12kx^2\)</div>
+        <div class="vposen-equation vposen-highlight">\(E_p(-2.0\,\mathrm{cm})=2\,\mathrm J\)</div>
+        <p>同样的势能，不代表同向运动。</p>
+      </div>
+      <div hidden>
+        <h2>想 6.13：何处两能相等？</h2>
+        <div class="vposen-equation">\(E_p=E_k=\tfrac12 E\)</div>
+        <div class="vposen-equation">\(\tfrac12kx^2=\tfrac14 kA^2\)</div>
+        <div class="vposen-equation vposen-highlight">\(\displaystyle x=\pm\frac{A}{\sqrt2}\)</div>
+        <p>本题振幅为 \(\sqrt{10}\,\mathrm{cm}\)，两处为 \(x=\pm\sqrt5\,\mathrm{cm}\)。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vposen-lab" data-no-advance>
+    <svg class="vposen-figure" viewBox="0 0 854 570" role="img" aria-label="真实比例的弹性势能抛物线、总能量水平线与动能的竖直距离，以及共同位置的水平弹簧图">
+      <defs>
+        <pattern id="vposen-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8da8a2" stroke-opacity=".13"/></pattern>
+        <pattern id="vposen-hatch" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#b9b7a6" stroke-opacity=".23" stroke-width="1.4"/></pattern>
+        <linearGradient id="vposen-mass-fill" x2="0" y2="1"><stop stop-color="#f1d3a4"/><stop offset=".43" stop-color="#d1a173"/><stop offset="1" stop-color="#986b48"/></linearGradient>
+      </defs>
+      <rect width="854" height="570" rx="4" fill="#213139"/><rect width="854" height="570" rx="4" fill="url(#vposen-grid)"/>
+      <text x="31" y="43" class="vposen-cap">位置 · 能量</text>
+      <path d="M573 31H599" stroke="#edb77e" stroke-width="6"/><text x="611" y="42" class="vposen-axis vposen-pot">Eₚ</text>
+      <path d="M676 31H702" stroke="#a0d9d1" stroke-width="6"/><text x="714" y="42" class="vposen-axis vposen-kin">Eₖ</text>
+      <text x="80" y="82" class="vposen-axis" text-anchor="end">E / J</text>
+      <path d="M100 100V380H805M100 100H805M100 170H805M100 240H805M100 310H805" stroke="#9abbac" stroke-opacity=".55" stroke-width="1.4" fill="none"/>
+      <path d="M276.25 100V380M452.5 100V380M628.75 100V380M805 100V380" stroke="#82a49c" stroke-opacity=".45" stroke-dasharray="4 6" fill="none"/>
+      <g class="vposen-axis" text-anchor="end"><text x="80" y="108">8</text><text x="80" y="178">6</text><text x="80" y="248">4</text><text x="80" y="318">2</text><text x="80" y="388">0</text></g>
+      <g id="vposen-landscape" visibility="hidden">
+        <rect id="vposen-shade-left" y="100" height="280" fill="url(#vposen-hatch)"/><rect id="vposen-shade-right" y="100" height="280" fill="url(#vposen-hatch)"/>
+        <path id="vposen-curve" stroke="#edb77e" stroke-width="4" fill="none"/><path id="vposen-total-line" stroke="#f4e3b8" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/>
+        <text x="85" y="213" text-anchor="end" class="vposen-axis" fill="#f4e3b8">5</text><text x="452.5" y="80" text-anchor="middle" class="vposen-axis" fill="#f4e3b8">E = 5 J</text><text x="805" y="82" text-anchor="end" class="vposen-axis vposen-pot">Eₚ(x) = ½kx²</text>
+
+        <path id="vposen-turn-lines" stroke="#d7d5bd" stroke-opacity=".6" stroke-dasharray="5 5" fill="none"/>
+        <circle id="vposen-turn-l" r="7" fill="#213139" stroke="#edb77e" stroke-width="2.5"/><circle id="vposen-turn-r" r="7" fill="#213139" stroke="#edb77e" stroke-width="2.5"/>
+        <text id="vposen-a-l" y="435" text-anchor="middle" class="vposen-axis">−A</text><text id="vposen-a-r" y="435" text-anchor="middle" class="vposen-axis">+A</text>
+      </g>
+      <g id="vposen-mirror" visibility="hidden">
+        <path d="M276.25 310H628.75" stroke="#edb77e" stroke-opacity=".8" stroke-width="1.8" stroke-dasharray="6 6"/>
+        <circle cx="276.25" cy="310" r="6" fill="#edb77e"/><circle cx="628.75" cy="310" r="6" fill="#edb77e"/>
+        <text x="452.5" y="300" class="vposen-axis vposen-pot" text-anchor="middle">Eₚ(−2) = Eₚ(+2)</text>
+      </g>
+      <g id="vposen-equal-guides-group" visibility="hidden">
+        <path id="vposen-equal-line" stroke="#dedcc9" stroke-width="1.6" stroke-dasharray="6 5" fill="none"/>
+        <path id="vposen-equal-guides" stroke="#dedcc9" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+        <circle id="vposen-equal-l" r="8" fill="#213139" stroke="#a0d9d1" stroke-width="3"/><circle id="vposen-equal-r" r="8" fill="#213139" stroke="#a0d9d1" stroke-width="3"/>
+        <text x="452.5" y="280" class="vposen-axis" text-anchor="middle">E/2 = 2.5 J</text>
+        <text id="vposen-equal-l-text" y="435" class="vposen-axis" text-anchor="middle">−A/√2</text><text id="vposen-equal-r-text" y="435" class="vposen-axis" text-anchor="middle">+A/√2</text>
+      </g>
+      <path id="vposen-probe-guide" stroke="#f3e6c5" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="3 5" fill="none"/>
+      <path id="vposen-potential-segment" stroke="#edb77e" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path id="vposen-kinetic-segment" stroke="#a0d9d1" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <circle id="vposen-potential-dot" r="7.5" fill="#edb77e" stroke="#213139" stroke-width="2"/><circle id="vposen-top-dot" r="6" fill="#f4e3b8" stroke="#213139" stroke-width="1.6"/>
+      <g class="vposen-axis" text-anchor="middle"><text x="100" y="409">−4</text><text x="276.25" y="409">−2</text><text x="452.5" y="409">0</text><text x="628.75" y="409">2</text><text x="805" y="409">4</text></g>
+      <text x="31" y="435" class="vposen-axis">x / cm</text>
+      <path d="M31 450H823" stroke="#a1b6a9" stroke-opacity=".4"/>
+      <text x="31" y="483" class="vposen-cap">弹簧振子</text>
+      <path d="M25 493H36V545H25Z" fill="url(#vposen-hatch)" stroke="#a0b3a7"/>
+      <path d="M36 493V545M25 545H822" stroke="#b9c5bb" stroke-width="2" fill="none"/>
+      <path id="vposen-coil" stroke="#edb77e" stroke-width="3" stroke-linejoin="round" fill="none"/>
+      <path d="M452.5 490V552" stroke="#a1b6a9" stroke-dasharray="5 5" fill="none"/>
+      <g id="vposen-mass"><rect x="-30" y="495" width="60" height="50" rx="3" fill="url(#vposen-mass-fill)" stroke="#f1d3a4" stroke-width="1.5"/><text x="0" y="527" class="vposen-axis" style="fill:#29383d" text-anchor="middle">m</text></g>
+      <circle id="vposen-position-dot" cy="552" r="5" fill="#edb77e"/><text x="452.5" y="483" text-anchor="middle" class="vposen-axis">O</text>
+    </svg>
+    <div class="vposen-control" id="vposen-probe-row" hidden><label for="vposen-position">位置探针</label><input id="vposen-position" type="range" min="-1000" max="1000" step="1" value="0" aria-label="振幅范围内的位置探针"><output id="vposen-x-read">x = 2.000 cm</output></div>
+    <div class="vposen-control" id="vposen-pos-buttons" hidden><button type="button" data-energy-position="negA" aria-pressed="false">−A</button><button type="button" data-energy-position="neg2" aria-pressed="false">−2 cm</button><button type="button" data-energy-position="0" aria-pressed="false">O</button><button type="button" data-energy-position="pos2" aria-pressed="true">+2 cm</button><button type="button" data-energy-position="posA" aria-pressed="false">+A</button></div>
+    <div class="vposen-control" id="vposen-equal-buttons" hidden><button type="button" data-energy-position="negE" aria-pressed="false">−A/√2</button><button type="button" data-energy-position="0" aria-pressed="false">O</button><button type="button" data-energy-position="posE" aria-pressed="false">+A/√2</button></div>
+    <div class="vposen-read"><output id="vposen-Ep-read" class="vposen-copper">E<sub>p</sub> = 2.000 J</output><output id="vposen-Ek-read" class="vposen-teal">E<sub>k</sub> = 3.000 J</output><output id="vposen-total-read" hidden>E = 5.000 J</output></div>
+    <p id="vposen-note" class="vposen-note">已知点 x = 2.0 cm；铜色势能，青色动能。</p>
+  </div>
+  <div class="vposen-foot">教材想 6.10、6.13 · 能量守恒 · 势能曲线</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷117页思考6.10，取水平弹簧原长处 O 为原点，x=2.0cm 时动能3J、弹性势能2J，问①x=0 动能，②x=−A 势能，③x=−2.0cm 势能。无耗散时 E=3+2=5J。①E_p(0)=0，E_k=5J；②端点速度为零，E_p=5J；③E_p=½kx² 为偶函数，E_p(−2.0cm)=E_p(2.0cm)=2J。由给定势能点求 k=2×2/(.02²)=10000N/m（在图上用 x 的厘米数表示 E_p=.5x² J），A=√(2E/k)=.0316228m=√10cm。图中 E_p 随 x 成抛物线，水平 E=5J，E_k=E−E_p 是同一 x 处两线间的竖直距离；铜色段从0到E_p、青色段从E_p到E，灰色斜线区 E_p>E，物块不可达；x=±A 是转向点。图的横轴88.125px/cm、纵轴35px/J；下方弹簧图沿同一 x 尺度绘制，固定壁和质点标记大小为示意，不提供速度方向。探针是位置选择，不是时间演化；同一位置速率固定但方向不定。想6.13：振子按 x=Acos(ωt+φ) 作SHM，何处 E_p=E_k？等于总能量一半，可得 ½kx²=¼kA²，因此 x=±A/√2，两个对称位置，本题 ±√5cm。瞬时等能并非周期平均相等。想6.11、6.12另外用时间图教学。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
