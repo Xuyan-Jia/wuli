@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="./lifted.css">
 <link rel="stylesheet" href="./connections.css">
 <link rel="stylesheet" href="./pendulum.css">
+<link rel="stylesheet" href="./horizontal-pair.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -1314,6 +1315,117 @@
   <div class="vpd-foot">教材例 6.4 · 轻绳与质点 · g = 9.8 m/s² · 近似需小角度</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷页115–116 例6.4与式(6.14)–(6.16)。轻绳不可伸长 l，质点质量 m，忽略阻力。角从下垂竖直方向量起，图中向右为正；z轴及右手方向相应取向。张力沿绳通过支点所以关于 O 的力矩为零，重力力矩 M_O=−mgl sinθ，角动量导数 ml²θ̈=M_O（也可沿切线 mlθ̈=−mg sinθ）。精确 θ̈+(g/l)sinθ=0，非线性；弧度展开 sinθ=θ−θ³/6+…，教材通常摆角5°以内，sinθ≈θ，相对误差在5°约0.127%。近似 θ̈+ω₀²θ=0，ω₀²=g/l，T₀=2π√(l/g)、ν₀=1/(2π)√(g/l)，仅小角度时周期近似独立于振幅、质量不影响。由 T₀ 与 l 可测 g。演示释放瞬间角速度0，张力大小 mg cosθ（运动中张力还含向心加速度项，因此时程不显示固定张力）；重力与张力箭长统一 mg 归一化。右图归一化力矩 −sinθ 与近似 −θ，误差按 |sinθ−θ|/|θ| 计。后两拍同时显示共同时间 t/T₀ 内的角度。近似解 θ_lin=θₘcos(2πt/T₀)；精确方程用无量纲时间 τ=ω₀t 的四阶 Runge-Kutta 小步积分，周期用完全椭圆积分 AGM 比值 T/T₀=1/AGM(1,cos(θₘ/2))，仅作数值验证不在课堂要求推导。θₘ=60° 时周期较小角近似长约7.32%，摆动仍周期但并非简谐。θₘ 在1–60°，l=.5–1.5m，g=9.8m/s²；演示慢放。若 l 变化，几何长度和实际秒数 T₀ 随之变化，共同图轴使用 t/T₀。教材想6.8、6.9 和学校习题2另页处理。</aside>
+</section>
+
+<section id="mk-6-1-15" class="vibration-horizontal-pair" data-step="0" data-background-color="#f5f0e5" aria-label="想6.8 两种水平弹簧系统的固有频率">
+  <div class="vhp-copy">
+    <p class="vhp-meta">悟理　/　§6.1　简谐振动　/　15</p>
+    <h1>连接决定频率</h1>
+    <div class="vhp-story">
+      <div>
+        <h2>想 6.8　哪一个振动更快？</h2>
+        <p>四根弹簧的劲度系数均为 k，两个滑块的质量均为 m。</p>
+        <p>同样向右移 x，再静止释放。比较两者的固有频率。</p>
+        <div class="vhp-choices" data-no-advance><button type="button" data-pair="a" aria-pressed="false">a 更快</button><button type="button" data-pair="b" aria-pressed="false">b 更快</button><button type="button" data-pair="same" aria-pressed="false">一样快</button></div>
+      </div>
+      <div hidden>
+        <h2>a　两根弹簧分担位移。</h2>
+        <p>中间连接点无质量，两簧轴向力大小相等；各形变 x/2。</p>
+        <div class="vhp-equation">\(F_a=-kx/2\)</div>
+        <div class="vhp-equation vhp-highlight">\(k_a=k/2\)</div>
+        <div class="vhp-equation vhp-copper">\(\displaystyle\nu_a=\frac{1}{2\pi}\sqrt{\frac{k}{2m}}\)</div>
+      </div>
+      <div hidden>
+        <h2>b　一拉一压，力同向。</h2>
+        <p>向右移 x，左簧伸长，右簧压缩，回复力均向左。</p>
+        <div class="vhp-equation">\(F_b=-kx-kx=-2kx\)</div>
+        <div class="vhp-equation vhp-highlight">\(k_b=2k\)</div>
+        <div class="vhp-equation vhp-teal">\(\displaystyle\nu_b=\frac{1}{2\pi}\sqrt{\frac{2k}{m}}\)</div>
+      </div>
+      <div hidden>
+        <h2>同样的质量，节奏相差两倍。</h2>
+        <div class="vhp-equation">\(\nu_a=\frac{1}{2\pi}\sqrt{k/(2m)}\)</div>
+        <div class="vhp-equation">\(\nu_b=\frac{1}{2\pi}\sqrt{2k/m}\)</div>
+        <div class="vhp-equation vhp-highlight">\(\nu_b=2\nu_a,\quad T_b=T_a/2\)</div>
+        <p>同一时钟：a 完成一次振动，b 已完成两次。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vhp-lab" data-no-advance>
+    <svg class="vhp-figure" viewBox="0 0 854 558" role="img" aria-label="两种水平弹簧振子：串联、两端固定，比较长度、回复力及共同时间">
+      <defs>
+        <pattern id="vhp-grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#cdd5cd" opacity=".055" fill="none"/></pattern>
+        <pattern id="vhp-hatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9L9 0" stroke="#a0aaa4" opacity=".55"/></pattern>
+        <linearGradient id="vhp-brass" x2="0" y2="1"><stop stop-color="#f1d19b"/><stop offset=".5" stop-color="#bb8050"/><stop offset="1" stop-color="#784d32"/></linearGradient>
+        <linearGradient id="vhp-jade" x2="0" y2="1"><stop stop-color="#d0e7dc"/><stop offset=".5" stop-color="#77aaa5"/><stop offset="1" stop-color="#3f706d"/></linearGradient>
+      </defs>
+      <rect width="854" height="558" rx="4" fill="#223139"/>
+      <rect width="854" height="558" rx="4" fill="url(#vhp-grid)"/>
+      <path d="M36 216H818M36 397H818" stroke="#b4babb" stroke-opacity=".28"/>
+      <g id="vhp-a">
+        <text x="35" y="42" class="vhp-cap" fill="#e4b678">a  ·  串联</text>
+        <text x="220" y="43" class="vhp-math" text-anchor="middle" fill="#edc18b">k</text>
+        <text x="496" y="43" class="vhp-math" text-anchor="middle" fill="#edc18b">k</text>
+        <path d="M62 76H82V148H62Z" fill="url(#vhp-hatch)"/><path d="M82 76V148M82 148H812" stroke="#9aa9a8" stroke-width="2"/>
+        <path d="M674 63V205" stroke="#a7b5af" stroke-dasharray="5 6" opacity=".75"/>
+        <text x="674" y="61" class="vhp-math" text-anchor="middle">O</text>
+        <path id="vhp-a1" fill="none" stroke="#e3b47d" stroke-width="4" stroke-linejoin="round"/>
+        <path id="vhp-a2" fill="none" stroke="#e3b47d" stroke-width="4" stroke-linejoin="round"/>
+        <circle id="vhp-joint" cy="112" r="6" fill="#f9d2a2"/>
+        <g id="vhp-mass-a"><rect x="-40" y="77" width="80" height="70" rx="4" fill="url(#vhp-brass)" stroke="#f0ca92" stroke-width="2"/><text x="0" y="121" text-anchor="middle" class="vhp-math" fill="#233139">m</text></g>
+        <g id="vhp-a-forces" visibility="hidden">
+          <path id="vhp-a-force" stroke="#efc18b" stroke-width="4" fill="none"/>
+          <text id="vhp-a-force-label" y="195" class="vhp-math" fill="#efc18b" text-anchor="middle">Fₐ</text>
+          <g class="vhp-small" fill="#f1d2ab"><text id="vhp-a-d1" y="72" text-anchor="middle">x/2</text><text id="vhp-a-d2" y="72" text-anchor="middle">x/2</text></g>
+        </g>
+      </g>
+      <g id="vhp-b">
+        <text x="35" y="245" class="vhp-cap">b  ·  两端固定</text>
+        <text x="220" y="277" class="vhp-math" text-anchor="middle" fill="#9ad7cd">k</text>
+        <text x="576" y="277" class="vhp-math" text-anchor="middle" fill="#9ad7cd">k</text>
+        <path d="M62 285H82V357H62ZM714 285H734V357H714Z" fill="url(#vhp-hatch)"/>
+        <path d="M82 285V357H714V285" stroke="#9aa9a8" stroke-width="2" fill="none"/>
+        <path d="M398 278V393" stroke="#a7b5af" stroke-dasharray="5 6" opacity=".75"/>
+        <text x="398" y="277" class="vhp-math" text-anchor="middle">O</text>
+        <path id="vhp-b1" fill="none" stroke="#99d1c8" stroke-width="4" stroke-linejoin="round"/>
+        <path id="vhp-b2" fill="none" stroke="#99d1c8" stroke-width="4" stroke-linejoin="round"/>
+        <g id="vhp-mass-b"><rect x="-40" y="286" width="80" height="70" rx="4" fill="url(#vhp-jade)" stroke="#a8d9d1" stroke-width="2"/><text x="0" y="330" text-anchor="middle" class="vhp-math" fill="#233139">m</text></g>
+        <g id="vhp-b-forces" visibility="hidden">
+          <path id="vhp-b-force1" stroke="#a0dbd1" stroke-width="4" fill="none"/>
+          <path id="vhp-b-force2" stroke="#a0dbd1" stroke-width="4" stroke-dasharray="8 4" fill="none"/>
+          <text id="vhp-b-left-label" y="303" class="vhp-small" text-anchor="middle" fill="#a0dbd1"></text>
+          <text id="vhp-b-right-label" y="303" class="vhp-small" text-anchor="middle" fill="#a0dbd1"></text>
+        </g>
+      </g>
+      <g id="vhp-compare-static">
+        <text x="36" y="441" class="vhp-cap" id="vhp-static-title">同一位移</text>
+        <path d="M282 465H570" stroke="#788d8c" stroke-width="2"/>
+        <path d="M426 450V480" stroke="#d1d8cc" stroke-width="2"/>
+        <text x="282" y="502" class="vhp-scale" text-anchor="middle">−A</text><text x="426" y="502" class="vhp-scale" text-anchor="middle">0</text><text x="570" y="502" class="vhp-scale" text-anchor="middle">+A</text>
+        <path id="vhp-displacement" stroke="#e8d5af" stroke-width="5" fill="none"/>
+        <text id="vhp-static-read" x="783" y="474" text-anchor="end" class="vhp-math" fill="#efdaa9">x/A = +1.00</text>
+      </g>
+      <g id="vhp-time-plot" visibility="hidden">
+        <text x="35" y="431" class="vhp-scale">x/A</text>
+        <path d="M94 414V520H750M94 467H750" stroke="#80918f" stroke-width="1.5" fill="none"/>
+        <path d="M258 414V520M422 414V520M586 414V520M750 414V520" stroke="#627673" stroke-dasharray="4 6" fill="none"/>
+        <text x="76" y="432" class="vhp-scale" text-anchor="end">1</text><text x="76" y="514" class="vhp-scale" text-anchor="end">−1</text>
+        <text x="94" y="546" class="vhp-scale" text-anchor="middle">0</text><text x="422" y="546" class="vhp-scale" text-anchor="middle">½</text><text x="750" y="546" class="vhp-scale" text-anchor="middle">1</text><text x="830" y="546" class="vhp-scale" text-anchor="end">t/Tₐ</text>
+        <path id="vhp-curve-a" stroke="#efc18b" stroke-width="4" fill="none"/>
+        <path id="vhp-curve-b" stroke="#9ad7cd" stroke-width="4" fill="none"/>
+        <path id="vhp-cursor" stroke="#faf0d4" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+        <circle id="vhp-dot-a" r="6" fill="#efc18b" stroke="#223139" stroke-width="2"/><circle id="vhp-dot-b" r="6" fill="#a0dbd1" stroke="#223139" stroke-width="2"/>
+      </g>
+    </svg>
+    <div id="vhp-displacement-row" class="vhp-control"><label for="vhp-x-slider">位移 x</label><input id="vhp-x-slider" type="range" min="-100" max="100" step="1" value="75" aria-label="共同位移 x 除以振幅"><output id="vhp-x-read">x/A = +0.75</output></div>
+    <div id="vhp-time-row" class="vhp-control" hidden><button id="vhp-play" type="button">释放</button><button id="vhp-reset" type="button">复位</button><input id="vhp-time-slider" type="range" min="0" max="1000" step="1" value="0" aria-label="共同时间 t 除以 a 的周期"><output id="vhp-time-read">t/Tₐ = 0.000</output></div>
+    <div id="vhp-force-read" class="vhp-read" hidden><output id="vhp-read-a" class="vhp-copper">Fₐ/(kA) = −0.375</output><output id="vhp-read-b" class="vhp-teal">Fᵦ/(kA) = −1.50</output></div>
+    <div id="vhp-wave-read" class="vhp-read" hidden><output id="vhp-wave-a" class="vhp-copper">a : x/A = +1.00</output><output id="vhp-wave-b" class="vhp-teal">b : x/A = +1.00</output></div>
+    <p id="vhp-note" class="vhp-note">两组分别在各自平衡点 O 取 x 向右为正。</p>
+  </div>
+  <div class="vhp-foot">教材想 6.8 · 轻质理想弹簧 · 光滑水平面 · 同一长度比例</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷页116 想想看6.8。两幅图四弹簧均 k，滑块质量均 m，轻簧可在弹性范围拉压；图示平衡位置弹簧原长、无预紧。取各自平衡坐标，向右为正。a 中间连接点无质量，两簧轴向力大小相等，形变量均 x/2（带符号）；滑块仅受第二根弹簧回复力 −kx/2，k_eff=k/2。b 当 x>0 时左簧伸长 x 向左拉、右簧压缩 x 向左推；x<0 两者方向反转；两贡献均 −kx，合力 −2kx，k_eff=2k。即使有相同预紧，平衡力抵消、增量仍为 −2kx；本图无预紧，不能用不支持压缩的松弛绳替代。ν_a=(1/2π)√(k/(2m))、ν_b=(1/2π)√(2k/m)，ν_b/ν_a=2。末拍从 x=A、v=0 同时释放，u=t/T_a，x_a/A=cos(2πu)，x_b/A=cos(4πu)。图示长度每根未变形均276px，每 A 对应64px，质量块半宽40px。两系统同一时间而非各自归一化周期；力箭头均按 kA 归一化。第一次到 O 分别 T_a/4 与 T_a/8。按钮预测无惩罚，允许拖动正负位移、共同时间及释放复位。 </aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
