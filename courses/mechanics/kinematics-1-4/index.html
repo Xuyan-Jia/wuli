@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./dial.css">
 <link rel="stylesheet" href="./swift.css">
 <link rel="stylesheet" href="./brass.css">
+<link rel="stylesheet" href="./orbit.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -425,6 +426,62 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 13 页想想看 1.12、1.13。第一问中粗体 r 是位矢，取模前先求导；若先取模再求导，在以圆心为原点的圆周运动中只会得到零。第二问未指定半径，示意图取 R = 1 m，位置角为 s/R。1 秒时顺时针，2 秒时逆时针，4/3 秒时瞬时静止。换向点 s = −32/27 m。零速度本身不能证明换向，例如 s = (t − 1)³。在 0 到 2 秒内解 s = −1，两个时刻为 1 和 (1 + √5)/2，速率分别为 1 与约 1.382 m/s。末步以四分之一速度播放，速度箭头与图线斜率联动。</aside>
+</section>
+<section class="orbit" id="mk-1-4-09" data-step="0" data-background-color="#fcf3de">
+  <svg class="ob-art" viewBox="0 0 1600 900" role="img" aria-label="圆周运动矢量图，蓝色表示速度，红色表示总加速度。" data-layout-unit="圆周运动矢量作图"></svg>
+  <div class="ob-copy">
+    <div class="cv-meta">§ 1.4　 /　想想看　　1.14 · 1.15</div>
+    <h1>加速度总指向圆心吗？</h1>
+    <div class="ob-story">
+      <div>
+        <h2>1.14　先判断绕行方向</h2>
+        <p>质点绕原点做匀速率圆周运动。<br>在 \(x=-4\,\mathrm m\) 处，速度为</p>
+        <p>\(\boldsymbol v=-2\boldsymbol j\ \mathrm{m/s}\)。</p>
+        <p>沿蓝色箭头走，质点会怎样绕行？</p>
+        <button data-spin="cw">顺时针</button><button data-spin="ccw">逆时针</button>
+        <p id="ob-feedback" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>最左端向下，沿逆时针绕行。</h2>
+        <p>速度竖直，半径水平，所以<br>\(R=4\,\mathrm m\)，\(v=2\,\mathrm{m/s}\)。</p>
+        <p>速率不变，\(\boldsymbol a_\tau=\boldsymbol 0\)。<br>法向加速度大小为</p>
+        <p>\(a_n=\dfrac{v^2}{R}=\dfrac{2^2}{4}=1\,\mathrm{m/s^2}\)。</p>
+        <p>合加速度就是法向加速度。<br>到达最高点时，速度指向哪边？</p>
+      </div>
+      <div hidden>
+        <h2>沿切线画速度，向圆心画加速度。</h2>
+        <button data-place="top">最高点　y = 4 m</button><button data-place="right">最右端　x = 4 m</button>
+        <p>两点的切向加速度都为零。</p>
+        <div id="ob-top">
+          <p>\(\boldsymbol v=-2\boldsymbol i\ \mathrm{m/s}\)</p>
+          <p>\(\boldsymbol a=\boldsymbol a_n=-\boldsymbol j\ \mathrm{m/s^2}\)</p>
+        </div>
+        <div id="ob-right" hidden>
+          <p>\(\boldsymbol v=2\boldsymbol j\ \mathrm{m/s}\)</p>
+          <p>\(\boldsymbol a=\boldsymbol a_n=-\boldsymbol i\ \mathrm{m/s^2}\)</p>
+        </div>
+        <p>大小相同，方向随位置改变。</p>
+      </div>
+      <div hidden>
+        <h2>1.15　新情境，质点顺时针运动</h2>
+        <p>在 M 点，速度沿切线指向右下方。<br>法向加速度仍然指向圆心。</p>
+        <p>如果质点正在减速，切向加速度<br>应当指向哪边？</p>
+        <button data-brake="along">右下方</button><button data-brake="against">左上方</button>
+        <p id="ob-reply" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>合加速度偏向哪一侧？</h2>
+        <p>固定 M 点的速度，沿速度方向取正。<br>拖动滑块，改变切向加速度。</p>
+        <div class="ob-scale"><span>减速</span><span>切向分量为零</span><span>加速</span></div>
+        <input id="ob-ratio" aria-label="切向加速度与法向加速度之比" type="range" min="-1" max="1" step="0.5" value="1">
+        <p id="ob-result" role="status"></p>
+        <p>\(\boldsymbol a=\boldsymbol a_n+\boldsymbol a_\tau\)</p>
+        <p>切向分量为零时，合加速度才向心。</p>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 14 页。1.14 用半径垂直速度推出 y = 0，再由位置和速度判断转向。i、j 分别沿 x、y 正向。按题目次序比较两个位置，不表示质点依次经过它们。速度与加速度的箭长使用不同标度。1.15 为独立情境，切向正方向改取沿速度方向。先让学生画两种情况再拖动验证。图示的切法分量比只是示例，题目没有给出唯一的合加速度方向角。滑块改变同一瞬间的条件，不模拟时间流逝。切向分量为零只说明此刻速率变化率为零。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

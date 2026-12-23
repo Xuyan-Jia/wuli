@@ -1,0 +1,16 @@
+.reveal .slides>section.orbit{width:1600px;height:900px;overflow:hidden;background:#fcf3de;color:#192e38;text-align:left}
+.ob-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font:42px KaTeX_Main,var(--r-main-font)}
+.ob-art text{paint-order:stroke;stroke:#fcf3de;stroke-width:8px;stroke-linejoin:round}
+.ob-copy{position:absolute;left:64px;top:59px;width:748px;font:40px/1.43 var(--r-main-font)}
+.orbit .cv-meta,.orbit [role=status]{color:#00635d}
+.reveal .orbit h1{font:400 65px/1.26 'Zhuque Fangsong',serif;letter-spacing:2px;color:#192e38;margin:30px 0 27px}
+.ob-story{border-top:3px solid #192e38;padding-top:9px}
+.reveal .orbit h2{font:600 42px/1.36 var(--r-main-font);color:#ad301d;margin:20px 0}
+.orbit .ob-story p{margin:20px 0}
+.orbit .katex{font-size:1.08em}
+.orbit button{font:40px KaTeX_Main,var(--r-main-font);padding:10px 16px;color:#123d88;background:transparent;border:2px solid currentColor;margin-right:18px;cursor:pointer}
+.orbit button:hover,.orbit button[aria-pressed=true]{color:#fff8e8;background:#123d88;border-color:#123d88}
+.ob-scale{display:flex;justify-content:space-between;width:660px}
+#ob-ratio{width:660px;height:36px;accent-color:#ad301d;cursor:pointer}
+.ob-art [data-vector=v],.ob-art [data-vector=tangent]{paint-order:stroke;stroke:#fcf3de;stroke-width:6px;stroke-linejoin:round}
+.orbit[data-step="4"] .ob-story p{margin:12px 0}

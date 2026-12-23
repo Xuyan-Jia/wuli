@@ -1,3 +1,4 @@
+import {bindOrbit} from "./orbit.js";
 import {bindBrass} from "./brass.js";
 import {bindSwift} from "./swift.js";
 import {bindDial} from "./dial.js";
@@ -137,6 +138,7 @@ createSlides().then(deck=>{
   bindDial(deck);
   bindSwift(deck);
   bindBrass(deck);
+  bindOrbit(deck);
   function update(){
     stop();
     if(deck.getCurrentSlide()!==ink)return;

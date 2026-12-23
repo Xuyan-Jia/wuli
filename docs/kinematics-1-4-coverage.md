@@ -10,7 +10,7 @@
 4. 先预测，再缩小圆心角。虚线延长弦的方向。3° 时弧长约 6.2832 m，弦长约 6.2825 m，弦弧比趋于 1。动画只取正向，课堂补问从另一侧逼近时分子和分母的符号。
 5. 在 P 固定切向正方向，切换行驶方向。比较速度与单位切向量，区分有符号的坐标变化率和非负速率。收束问题：若速率不变，速度矢量还会变吗？
 
-后续待讲：想想看 1.14–1.18、复习思考题与配套习题第 3、4 题。角量与线量由 §1.5 展开。
+后续待讲：想想看 1.16–1.18、复习思考题与配套习题第 3、4 题。角量与线量由 §1.5 展开。
 
 ## 素材与取舍
 
@@ -138,3 +138,19 @@
 - [伊利诺伊大学切向与法向基底](https://dynref.engr.illinois.edu/rkt.html)、[Khan Academy 运动数据解读视频](https://www.youtube.com/watch?v=-1xbgz26ZNs) 与 [GeoGebra 运动图线](https://www.geogebra.org/m/atqQ7j3J) 用于设计圆周位置和图线斜率联动。[Physics Classroom 读图练习](https://www.physicsclassroom.com/getattachment/curriculum/1dkin/1dkin6.pdf#page=1) 启发了先判断再切换时刻验证的交互。
 - 参考 [大英博物馆星盘](https://islamicworld.britishmuseum.org/collection/RRM37/)、[大都会艺术博物馆星盘导览](https://www.metmuseum.org/audio-guide/6694) 和 [美国国会图书馆星图](https://www.loc.gov/item/2013593157/)。用金属刻度和网格衬托有向弧段，内部星纹为装饰。图形及动画用本页 SVG 绘制，无远程资源依赖。
 - 在项目根目录运行 `node courses/mechanics/kinematics-1-4/check-brass.mjs`。核对五步往返、同位置反向、换向点零矢量、指定时刻的角位置与图线斜率、暂停续播及返回上一页。图线使用三次贝塞尔曲线精确表示三次函数。
+
+## P09 加速度总指向圆心吗？（mk-1-4-09）
+
+吴百诗上册印刷页 14，想想看 1.14、1.15。先由速度还原圆轨道，再比较同一瞬时速度下的不同加速度。
+
+1. 1.14 给出 x = −4 m，速度沿 y 轴负方向。半径垂直速度，故 y = 0。让学生在最左端用手比出速度，投票判断转向。
+2. 逆时针，半径 4 m，速率 2 m/s。切向加速度为零，法向加速度大小为 1 m/s²。速度和加速度用不同箭长标度。
+3. 切换最高点与最右端。按 (x,y) 分量写，速度依次为 (−2,0)、(0,2) m/s，总加速度等于法向加速度，依次为 (0,−1)、(−1,0) m/s²。两次定位均按逆时针转动，动画时长仅用于过渡。
+4. 1.15 另起情境，依原图在第一象限 M 点沿顺时针运动。先画指向 O 的法向箭头，再判断减速时的切向箭头。以速度方向为切向正方向，和图中标出的 τ 方向相反。
+5. 固定位置和速度，滑块选择切向与法向分量之比 −1、−0.5、0、0.5、1。用平行四边形作图，合加速度与速度的夹角依次从钝角经直角变为锐角。题目只给出加速或减速，不能唯一确定夹角。可追问瞬时速率变化率为零能否推出全程匀速率。
+
+### 素材与验证
+
+- [MIT 8.01 视频 10.1](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/10/)、[Physics Classroom 圆周动画](https://www.physicsclassroom.com/mmedia/circmot/ucm.cfm)、[课堂探究活动](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Circular-and-Satellite-Motion/Uniform-Circular-Motion/Uniform-Circular-Motion-Exercise/CircMotionActivity.pdf) 和 [GeoGebra 分量演示](https://www.geogebra.org/m/B5avFf98) 分别用于设计分解顺序、随动箭头、预测反馈与分量调节。
+- 参考 [Sonia Delaunay《Colored Rhythm》](https://www.metmuseum.org/art/collection/search/485826) 的色彩节奏和 [El Lissitzky《Proun 1 A》](https://www.moma.org/collection/works/165512) 的几何构成。用断开的色环包围连续的细轨道，箭头以纸色描边。图形、动画及判断题均为本页原创，离线运行。
+- 在根目录运行 `node courses/mechanics/kinematics-1-4/check-orbit.mjs`。验证正反翻页、答题反馈、两个坐标位置、五档合矢量方向、公式渲染和内容边界。
