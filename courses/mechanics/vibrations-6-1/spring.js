@@ -22,6 +22,8 @@ export function initSpringOpening(deck){
   function arrow(key,x,scaled){
     const line=get(key),dot=get(key+'-zero'),label=get(key+'-value');
     line.setAttribute('x1',x);line.setAttribute('x2',x+scaled);
+    // Keep the arrowhead proportionate even very close to a turning point.
+    const head=get(key+'-head'),size=Math.min(22,Math.abs(scaled)*.72);head.setAttribute('markerWidth',Math.max(.01,size));head.setAttribute('markerHeight',Math.max(.01,size*.91));
     const zero=scaled===0;line.setAttribute('visibility',zero?'hidden':'visible');dot.setAttribute('visibility',zero?'visible':'hidden');dot.setAttribute('cx',x);
     label.textContent=zero?'0':'';label.setAttribute('x',x+13);label.setAttribute('visibility',zero?'visible':'hidden');
   }
