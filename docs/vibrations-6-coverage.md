@@ -74,8 +74,15 @@
 - 教学研究：[MIT 8.01L Lecture 21](https://ocw.mit.edu/courses/8-01l-physics-i-classical-mechanics-fall-2005/d53ce3624f3079d55394446e0b704eab_lec21.pdf) 的最大速度与初相，[UC Davis Classical Mechanics §8.1](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Classical_Mechanics/8%3A_Small_Oscillations/8.1%3A_Simple_Harmonic_Motion) 对平衡点最大速度的解释，[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 的速度、加速度矢量关系，[MIT RES.8-005 Problems](https://www.ocw.mit.edu/courses/res-8-005-vibrations-and-waves-problem-solving-fall-2012/pages/problem-solving-videos/simple-harmonic-motion-and-introduction-to-problem-solving-1/problems/) 将周期换算到未直接给出的加速度。实际落地数字迁移、状态对比和正负选择。
 - 艺术研究：[MoMA Josef Müller-Brockmann, Musica Viva](https://www.moma.org/collection/works/4885/) 的音乐节奏与几何组织，[The Architectonic in Graphic Design](https://www.moma.org/collection/works/6704) 的图文结构，[Bartosz Ciechanowski Mechanical Watch](https://ciechanow.ski/mechanical-watch/) 的摆轮节拍、颜色编码与时间拖动。将物理周期组织为四个严格对齐的状态谱，细线、金色位置点与绿铜两色量值、连续探针联动；全部原创计算图形。
 
+### P11 重力搬动了原点
+
+- 教材印刷页114–115 例6.2及式(6.12)(6.13)，参考课件第5、10页弹簧振子、角频率和周期；第15–17页串并联作为后续。第一拍静伸长 δ_st=mg/k，以静平衡 O 为原点、向下为 x 正向。第二拍物体所受 P=mg、f=−k(δ_st+x)，F_R=P+f=−kx，注意回复力指向静平衡而非原长处。第三拍 m ẍ=−kx，ω²=k/m=g/δ_st，ẍ+ω²x=0；下拉 A 无初速释放，x=Acos(ωt)。第四拍 T=2π√(δ_st/g)，ν=(1/2π)√(g/δ_st)，静伸长可通过实验测得从而求固有频率。恒定力改变平衡位置但不改变同一 k,m 的固有频率；适用于理想胡克弹簧，忽略弹簧质量、阻尼。
+- 原创精密弹簧秤示意和连续力探针：同一绘图长度比例显示原长、静平衡、当前状态；P、f、F_R 的箭头按同一 55px/N 力尺度，平移标示，不把净力箭头任意放大。演示 m=.20 kg、k=10 N/m、A=.025 m（仅演示参数，非教材给定数值）；地球 g=9.8 m/s²、月球 g=1.6 m/s²，δ_st 分别19.6cm、3.2cm，T=.889s、ν≈1.125Hz 均不变；以各自静平衡为原点，整周弹簧保持拉伸。先手动改 x 比较力，再静止释放与拖动相位，切换地球/月球而保持坐标相位；并非正在运动中瞬间搬运物体的实验。
+- 教学研究：[OpenStax University Physics §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 说明竖直弹簧的重力改变平衡位置，[OpenStax Calculus Volume 3 §7.3](https://openstax.org/books/calculus-volume-3/pages/7-3-applications) 的向下坐标及平衡伸长抵消常力，[MIT 5.61 Lecture 7](https://www.ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/422437d3f17dea14587e4a8c6ba9a89a_MIT5_61F17_lec7.pdf#page=4) 的平衡参考点，[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 可变重力和矢量观测；落实为三位置同尺、力的有符号读数以及地球月球对比。
+- 艺术研究：[Science Museum Group Salter spring balance](https://collection.sciencemuseumgroup.org.uk/objects/co8407331/spring-balance)、[Hughes spring balance](https://collection.sciencemuseumgroup.org.uk/objects/co8407285/spring-balance-spring-balance) 的精密测量器具比例与刻度造型，[Siemens electro-dynamometer](https://collection.sciencemuseumgroup.org.uk/objects/co36581/siemens-electro-dynamometer-ammeter-no-1214-188-ammeter) 的铜、钢、搪瓷仪器语汇。以铜质质点、同尺度细线、原长和平衡基准线重新构造科学仪器图版；全为程序原创，不复制藏品图像。想6.7 留下一页专门构造无形变/静平衡/抬起三位置的振幅与初相。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 竖直弹簧、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
+1. 想6.7（竖直弹簧初态）、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
 2. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
 3. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
