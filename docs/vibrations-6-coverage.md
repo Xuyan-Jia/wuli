@@ -53,12 +53,18 @@
 - 教学研究：[MIT Signals and Systems Lecture 2](https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-2-signals-and-systems-part-i/) 的正弦信号时间平移与相位，[Exploratorium Magnetic Pendulums](https://annex.exploratorium.edu/xref/exhibits/magnetic_pendulums.html) 同相反相运动观测，[PhET Trig Tour](https://phet.colorado.edu/en/simulations/trig-tour) 的角度和曲线关系，[OpenStax 波叠加](https://openstax.org/books/college-physics-2e/pages/16-10-superposition-and-interference) 同相/反相两图（合成留待后续）。落实为双通道图与同一相位时间差探针、图形预测选择。
 - 艺术研究：[MoMA 的 John Cage 比例记谱](https://www.moma.org/collection/works/163616?art_term_slug=score&sov_referrer=art_term) 和 [Toshi Ichiyanagi 的 Music for Electric Metronome](https://www.moma.org/collection/works/127398) 的节奏与纸面长度的关联，[Science Museum Group dual-beam oscilloscope](https://collection.sciencemuseumgroup.org.uk/objects/co7632/dual-beam-oscilloscope-type-565-serial-no-000665) 的双通道时间比较。以双条谱线、共同时间尺、峰值联线作为图版美学，曲线全部原创计算。
 
+### P08 初值决定轨迹
+
+- 参考课件14、18页；教材印刷页113 §6.1.3 式(6.11a,b)、想6.6。第一拍用三道角度指针和独立归一化标尺表示 x=Acosθ、v=Aωcos(θ+π/2)、a=Aω²cos(θ+π)，v 超前 x π/2，a 与 x 反相。给定ω，第二拍从 x₀=Acosφ、−v₀/ω=Asinφ 建立固定初值几何坐标，改变两个独立初值生成不同精确运动。第三拍由勾股 A=√(x₀²+(v₀/ω)²) 和 tanφ=−v₀/(ωx₀)；必须同时查看正余弦符号定象限，x₀=0 不适用正切，A=0 时物体不振动且初相未定义。初值点的角度使用 atan2 并取 (−π,π] 的等价代表，静态初值几何不是物体旋转轨迹。
+- 几何与曲线共享输入 x₀、q=v₀/ω（cm）；几何竖坐标为 −q，三量的相位幅值各自归一化。初值可从 −6到+6 cm 独立调节，右图 x(t)=x₀cos(ωt)+q sin(ωt) 与 A cos(ωt+φ) 严格等价；初始切线按横轴 t/T 精确计算，选择初值是选择另一个运动，而非P06重标同一运动时钟。第四拍想6.6 图I x₀/A=−1/2、v₀&gt;0，φ=−2π/3；图II x₀/A=+1/2、v₀&lt;0，φ=π/3。切换两张对应曲线、选择角度，再揭晓标准答案和象限几何，单位切换为归一化。
+- 教学研究：[MIT RES.8-009 Oscillations Lectures 2–3](https://ocw.mit.edu/courses/res-8-009-introduction-to-oscillations-and-waves-summer-2017/mitres_8_009su17_lec2_3.pdf#page=8) 从给定初值直接重构余弦正弦系数，[MIT 8.01 Chapter 23](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter23.pdf#page=9) 由系数确定振幅初相，[PhET Trig Tour](https://phet.colorado.edu/en/simulations/trig-tour) 的单位圆符号与读图，[3Blue1Brown 三角函数导数动画与几何](https://www.3blue1brown.com/lessons/derivatives-trig-functions/) 连接相位与导数。落实为相位盘、可调初值几何、切线及题目核对。
+- 艺术研究：[Smithsonian Byrne 的《几何原本》](https://library.si.edu/finding-aid/fun-euclid) 的色彩直接标识几何边、角、证明关系，以及 [Nicholas Rougeux 的交互式重绘](https://www.c82.net/euclid/about/) 对原图精确几何及交互式阅读的尊重。以青色和铜色表示两直角边，淡金色斜边和角弧表示振幅初相，原创图形与程序计算证明关系。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 位移、速度、加速度的相位关系（参考课件14页；自然连接 P07 与初值问题）。
-2. 初始条件确定振幅与初相、例6.1；学校第六章习题1（页113–114）。
-3. 竖直弹簧、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
-4. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
-5. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
+1. 例6.1、学校第六章习题1（页113–114），由初始条件求具体振动方程、状态、改计时原点。
+2. 竖直弹簧、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
+3. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
+4. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
 ## §6.2 谐振动的合成（待制作）
 
