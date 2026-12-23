@@ -32,9 +32,16 @@
 - 教学研究：[Eric Mazur 的 Peer Instruction](https://mazur.harvard.edu/presentations/peer-instruction-getting-students-think-class-0) 先独立思考、同伴讨论、再揭示理由；[PhET 胡克定律交互](https://phet.colorado.edu/sims/html/hookes-law/1.2.0/hookes-law_zh_CN.html) 比较力与位移；[MIT 线性回复力](https://www.ocw.mit.edu/ans7870/18/18.013a/textbook/HTML/chapter16/section02.html) 的动力学特征；[MIT 相平面动画讲授](https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/resources/phase-plane-pictures-spirals-and-centers/) 的位置、速度闭合轨迹。应用为可选命题图版、图形预测和联动探针。
 - 艺术研究：[Sol LeWitt《Serial Project, I (ABCD)》](https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/sol-lewitt-serial-project-i-abcd-1966/) 的系统排列、相同网格突出变量差异；[Science Museum Group Donkin 谐振绘图仪](https://collection.sciencemuseumgroup.org.uk/objects/co60268/donkins-harmonograph) 的精密曲线记录。实际采用浅色系列比较图版与深色两联关系图，原创计算图形，不照搬馆藏。
 
+### P05 振动的尺度与节奏
+
+- 教材印刷页111–112 振幅、周期、频率、角频率，式(6.8)–(6.10)，参考课件9–10页。四拍：振幅 A 为最大离开平衡位置距离而非两端间距 2A、完整运动状态最短正重复间隔 T 与 ωT=2π、ν=1/T 及 ω=2πν 和两种等价频率写法、弹簧振子 T=2π√(m/k) 与 ν=(1/2π)√(k/m)。区分振幅由初始条件决定、理想线性弹簧振子固有周期和频率只由 m、k 决定。想6.4 延至初相/初始位置推理页。
+- 两不耦合理想振子同从右端静止释放（φ=0）；基准 A=.20m、k=20N/m、m=1kg，实验 A=.10/.20/.30m，k=10/20/40N/m、m=1/2/4kg（k、m 到末拍解锁）。共享物理秒与米坐标，统一 0–6s 和 −.30 至 +.30m 图；振幅标尺、两曲线同步游标、T 的两个相同状态、1秒视窗及数值读数由同一精确模型获得。播放为教学慢放，可拖时刻、暂停复位。档位极值均在固定图窗内，基准始终不变。
+- 教学研究：[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 的周期与振幅独立性，[PhET Masses and Springs: Basics](https://phet.colorado.edu/en/simulations/masses-and-springs-basics) 的周期影响因素实验，[MIT 两个不同振幅单摆的演示](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-1-video-pop3/index.html) 启发同步对比（单摆小角度近似，不混作弹簧精确模型），[OpenStax College Physics §16.3](https://openstax.org/books/college-physics-2e/pages/16-3-simple-harmonic-motion-a-special-periodic-motion) 的双尺同时拨动比较。转化为共享时轴的可操控对比实验，不用外部在线依赖。
+- 艺术研究：[Science Museum Group Metronome](https://collection.sciencemuseumgroup.org.uk/objects/co114787/metronome) 的精准节奏标尺，[Marey《Bird in Flight》](https://www.metmuseum.org/art/collection/search/286544) 的连续时刻合成可视化，[MoMA Advent of Cinema](https://www.moma.org/collection/terms/film/advent-of-cinema) 的连续影像时间观。以暗色计时仪器、共享刻度与铜色度量构建图版；轨迹和运动位置完全用数学模型生成。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 正弦等价形式(6.7)（页111），与初相、不同初始状态的描述连贯讲解。
-2. 振幅、周期、频率、角频率、相位、初相、同相/反相与相位差（页112–113）。
+1. 正弦等价形式(6.7)（页111）、相位、初相、想6.4 与不同初始状态的描述连贯讲解（页112–113）。
+2. 同相/反相与相位差、相位超前滞后（页112–113）。
 3. 初始条件确定振幅与初相、例6.1；学校第六章习题1（页113–114）。
 4. 竖直弹簧、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
 5. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
