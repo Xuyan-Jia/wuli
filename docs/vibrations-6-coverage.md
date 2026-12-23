@@ -221,8 +221,16 @@
 - 原创复习图版：统一弹簧与同一归一化时钟；左/右运动学及动力学两图的探针和箭头与实际状态相同，第二/三拍两同参数弹簧振幅 A、2A 共用100px/A的真实位移标度，五项比值采用同一0–4无量纲标度；分别选择倍数、最终揭示保留原选与纠正（不计分）；第四拍两个重新计时的辅助圆与两条曲线同物理周期、初相相反，说明相位依赖计时起点。四拍可逆，慢放、复位、拖动、离页停止。
 - 教学研究：[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion)、[§15.2](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion)、[概念习题](https://openstax.org/books/university-physics-volume-1/pages/15-conceptual-questions)，[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 的参数实验与[Harvard Mazur Peer Instruction](https://mazur.harvard.edu/presentations/peer-instruction-getting-students-think-class-2) 的预测/讨论/核对步骤。艺术科技参考：[Science Museum Group 圆形弹簧秤](https://collection.sciencemuseumgroup.org.uk/objects/co2340/circular-spring-balance-late-18th-century)、[David Rumsey Playfair《Commercial and Political Atlas》](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~354715~90121670) 的共同标度比较与统计图，[Met Kandinsky《Punkt und Linie zu Fläche》](https://collectionapi.metmuseum.org/art/collection/search/818895) 的线与几何关系。原创铜/青振子、线性与周期曲线、无量纲倍数条，没有复制馆藏及教材图。
 
-### 待覆盖（按教材顺序组织，逐页完成）
-1. 本节复习思考题 6.4–6.9（页119），逐项核对原题；已覆盖想想看6.1–6.15及复习6.1–6.3。
+### P32 从加速度读运动
+
+- 精选教材印刷页119复习思考题6.7，实际渲染核对原题和图（点号1–8及加速度正负、极值和过零）。由 a=−ω²x，x=−a/ω²；对时间求导 da/dt=−ω²v，故 v=−(da/dt)/ω²。①点2加速度达到 +a_m，位置 x=−x_m；②点4加速度为0、图线斜率为负，速度为正；③点5的加速度 −a_m<a<0，故 0<x<x_m。曲线高度给位置，斜率给速度，是从动力学量反推出运动的综合迁移。
+- 原创图保留源题点号和定性关系，以 a/a_m=sin(2πt/T+π/4) 归一化示意，点1–8取归一化等间隔时刻0、1/8…7/8（原题没有精确时间数据）；x/A=−a/a_m、v/(Aω)=−cos(2πt/T+π/4)，所有探针、两水平标尺和解析切线严格同步。四揭示从提问、正极值定负端点、斜率定速度、负高度定位置区间，八点可单选检查，时间可慢放/暂停/复位/拖动、逆序揭示。切线不是速度本身，必须反号并除以 ω²；两标尺无量纲分别归一化。
+- 教学研究：[UNSW Physclips SHM 动画](https://www.animations.physics.unsw.edu.au/jw/SHM.htm) 的三个时间图与切线，[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 的运动学动力学关系，[OpenStax §16.3](https://openstax.org/books/college-physics-2e/pages/16-3-simple-harmonic-motion-a-special-periodic-motion) 的图像互证。艺术科技参考：[Cleveland Museum of Art Berenice Abbott《Focusing Water Waves》](https://www.clevelandart.org/art/2000.80) 的光迹节律；以原创建模的单一加速度曲线、放大彩色切线和两水平度量条展示从曲线读取运动的数学美，不复制题图或馆藏。
+- 按教师提出的复习思考题选练而非逐题上屏原则，本节只选新增的加速度反向读图训练。复习6.4（摆角/初相已于小角单摆与初相页覆盖）、6.5（频率与静止端初值）、6.6（同/反相）、6.8（单一初值不足）、6.9（剪断弹簧劲度与频率）保留为课后/按薄弱点选练；不因重复概念增加课件页数。复习6.1–6.3已在P31。
+
+## §6.1 课堂内容完成
+
+下一步按教材进入 §6.2 谐振动的合成。第六章专属回归工作流按开发与生产预览分为两个并行任务，二者均完整检查全部课件页、原有两投影尺寸和手机路由；本地不设 VIBRATIONS_TEST_MODE 时仍执行全部。仅调整第六章独立工作流，不动第一章或通用测试；超时从10分钟提高到15分钟，避免安装耗时导致误超时。
 
 ## §6.2 谐振动的合成（待制作）
 

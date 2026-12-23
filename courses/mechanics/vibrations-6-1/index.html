@@ -38,6 +38,7 @@
 <link rel="stylesheet" href="./tuning-fork.css">
 <link rel="stylesheet" href="./first-crossing.css">
 <link rel="stylesheet" href="./review-three.css">
+<link rel="stylesheet" href="./accel-reading.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -3280,6 +3281,43 @@
  <div class="vrev-foot">教材复习思考题 6.1–6.3 · 定义 · 振幅 · 初相</div>
  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
  <aside class="notes">教材印刷页119复习思考题6.1、6.2、6.3原题实际渲染核对（与前面的想想看题编号区分）。6.1 运动学 x=Acos(ωt+φ)，加速度 a=−ω²x；动力学为相对平衡位置的线性反向合力 F=−kx，k&gt;0、质量恒定。6.2 给定理想弹簧振子 m、k不变，振幅增大一倍即2A；k及ν=(1/2π)√(k/m)不变，总机械能½kA²变4倍，v_m=ωA和a_m=ω²A均变2倍。画面两个同参数振子从各自正端点释放，同一个物理时钟，同一位移标度，每 A=100px；五个条为无量纲倍数，不能直接比较不同量纲物理量。6.3 同一振子向右过O开始 φ=3π/2或−π/2，x=A sinωt；向左过O开始 φ=π/2，x=−A sinωt；两者初相相差π模2π，计时起点相隔半周期，不是两个物理振子。两辅助矢量同时显示各自重新计时的角度。按课上步骤讨论和验证，非成绩登记。播放为慢放，离页停止。</aside>
+</section>
+<section id="mk-6-1-32" class="vibration-accel-reading" data-step="0" data-background-color="#f4efe5" aria-label="精选复习思考题6.7 从加速度图推断运动">
+ <div class="vacc-copy"><p class="vacc-meta">悟理　/　§6.1　简谐振动　/　32</p><h1>从加速度读运动</h1>
+  <div class="vacc-story">
+   <div><h2>复习思考题 6.7</h2><p>图为简谐振动的加速度–时间曲线。</p><p>① 哪个点对应 \(x=-x_m\)？</p><p>② 点4的速度是正、负还是零？</p><p>③ 点5的位置在哪个区间？</p><p class="vacc-prompt">只给加速度图，能反推出位置和速度吗？</p></div>
+   <div hidden><h2>① 先读加速度的高度</h2><div class="vacc-equation">\(a=-\omega^2x\)</div><div class="vacc-equation">\(\displaystyle x=-\frac{a}{\omega^2}\)</div><p>负端点对应正的最大加速度 \(a_m=\omega^2x_m\)。</p><div class="vacc-equation vacc-highlight">点 2：\(x=-x_m\)</div></div>
+   <div hidden><h2>② 再读曲线的斜率</h2><p>由 \(a=-\omega^2x\)，两边对时间求导：</p><div class="vacc-equation">\(\displaystyle v=-\frac{1}{\omega^2}\frac{\mathrm da}{\mathrm dt}\)</div><p>点4处加速度为零，但曲线斜率为负。</p><div class="vacc-equation vacc-highlight">点 4：\(v&gt;0\)</div></div>
+   <div hidden><h2>③ 高度确定位置区间</h2><p>点5加速度为负，且非极小值。</p><div class="vacc-equation">\(-a_m&lt;a_5&lt;0\)</div><div class="vacc-equation vacc-highlight">\(0&lt;x_5&lt;x_m\)</div><p>高度定位置，斜率定速度。</p></div>
+  </div>
+ </div>
+ <div class="vacc-lab" data-no-advance>
+  <svg class="vacc-figure" viewBox="0 0 854 625" role="img" aria-label="思考题6.7原点编号重绘及加速度高度、切线、位移与速度探针">
+   <defs><clipPath id="vacc-tangent-clip"><rect x="118" y="80" width="700" height="246"/></clipPath><pattern id="vacc-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#8da8a2" stroke-opacity=".1" fill="none"/></pattern></defs>
+   <rect width="854" height="625" rx="3" fill="#213139"/><rect width="854" height="625" rx="3" fill="url(#vacc-grid)"/>
+   <text x="30" y="42" class="vacc-cap">加速度–时间图 · 原题点号</text><text x="823" y="42" text-anchor="end" class="vacc-small">按 aₘ、T 归一化重绘</text>
+   <g stroke="#8ba29e" stroke-width="1.6" fill="none"><path d="M118 80V326H818M79 203H818"/><path d="M118 80H818M118 326H818" stroke-dasharray="4 5" stroke-opacity=".65"/></g>
+   <g class="vacc-axis" text-anchor="end"><text x="108" y="87">+1</text><text x="108" y="210">0</text><text x="108" y="333">−1</text></g><text x="30" y="155" class="vacc-axis">a/aₘ</text>
+   <path id="vacc-wave" stroke="#edb77e" stroke-width="4.1" fill="none"/>
+   <path id="vacc-cursor" stroke="#dbe0d0" stroke-width="1.6" stroke-dasharray="5 5" fill="none"/>
+   <path id="vacc-tangent" clip-path="url(#vacc-tangent-clip)" stroke="#a0d9d1" stroke-width="3.4" fill="none" visibility="hidden"/>
+   <g id="vacc-points"/>
+   <g class="vacc-axis" text-anchor="middle"><text x="118" y="362">0</text><text x="245.27" y="362">1/4</text><text x="372.55" y="362">1/2</text><text x="499.82" y="362">3/4</text><text x="627.09" y="362">1</text><text x="754.36" y="362">5/4</text></g><text x="30" y="362" class="vacc-axis">t/T</text>
+   <path d="M30 383H824" stroke="#748a82" stroke-opacity=".8"/>
+   <g id="vacc-prompt"><text x="30" y="435" class="vacc-cap">把曲线分成两种信息</text><text x="30" y="497" class="vacc-small vacc-gold">高度：加速度与位置如何关联？</text><text x="30" y="557" class="vacc-small vacc-teal">斜率：加速度变化率能告诉我们什么？</text></g>
+   <g id="vacc-readout" visibility="hidden">
+    <text x="30" y="424" class="vacc-small vacc-gold">加速度高度与位移</text><text id="vacc-a-read" x="824" y="424" text-anchor="end" class="vacc-symbol vacc-gold">a/aₘ = +1.000</text>
+    <path d="M250 470H600M250 461V479M425 460V480M600 461V479" stroke="#a8b6b0" stroke-width="1.7" fill="none"/><g class="vacc-axis" text-anchor="middle"><text x="250" y="507">−A</text><text x="425" y="507">O</text><text x="600" y="507">+A</text></g>
+    <circle id="vacc-x-dot" cy="470" r="10" fill="#edb77e" stroke="#f0d5a6" stroke-width="1.6"/><text id="vacc-x-read" x="824" y="507" text-anchor="end" class="vacc-symbol vacc-gold">x/A = −1.000</text>
+    <g id="vacc-v-group" visibility="hidden"><text x="30" y="552" class="vacc-small vacc-teal">速度（斜率反号）</text><path d="M265 585H585M265 577V593M425 575V595M585 577V593" stroke="#a8b6b0" stroke-width="1.7" fill="none"/><path id="vacc-v-bar" stroke="#a0d9d1" stroke-width="8" stroke-linecap="round"/><circle id="vacc-v-dot" cy="585" r="6" fill="#a0d9d1"/><text id="vacc-v-read" x="824" y="592" text-anchor="end" class="vacc-symbol vacc-teal">v/(Aω) = +1.000</text></g>
+   </g>
+  </svg>
+  <div class="vacc-control vacc-choices" id="vacc-points-row"><span>探查原题点号</span><button type="button" data-point="1">1</button><button type="button" data-point="2">2</button><button type="button" data-point="3">3</button><button type="button" data-point="4">4</button><button type="button" data-point="5">5</button><button type="button" data-point="6">6</button><button type="button" data-point="7">7</button><button type="button" data-point="8">8</button></div>
+  <div class="vacc-control" id="vacc-time-row" hidden><button type="button" id="vacc-play">播放</button><button type="button" id="vacc-reset">复位</button><input type="range" id="vacc-time" min="0" max="1650" step="1" value="0" aria-label="加速度曲线探针"><output id="vacc-time-read">t/T = 0.000</output></div>
+  <p id="vacc-note" class="vacc-note">编号与教材一致；时刻为归一化示意，原题未给精确数据。</p>
+ </div><div class="vacc-foot">教材复习思考题 6.7 · 加速度图 · 反推位移与速度</div>
+ <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+ <aside class="notes">精选教材印刷页119复习思考题6.7，原图与题干实际核对。原图点1在t=0加速度正，2正最大、3正下降、4过零下降、5负下降、6负最大、7负上升、8过零上升。以示意 a/a_m=sin(2πu+π/4)、u=t/T，点1–8分别0,1/8,...,7/8，保持原图定性关系而非原题测量时刻。a_m=ω²A，x/A=−a/a_m；v/(Aω)=−cos(2πu+π/4)，由 da/dt=−ω²v 得速度符号与加速度图斜率反向。①点2，x=−x_m；②点4斜率负，v&gt;0；③点5加速度负但非极值，0&lt;x&lt;x_m。实际切线按解析导数绘制，位置与速度轨道均分别归一化，共用时间探针，点号选择与慢放、暂停、复位、逆序揭示。精简本节复习题，仅此题新的反向读图值得课堂讲练，其余复习题按薄弱点选用，不全放。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
