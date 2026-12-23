@@ -66,3 +66,19 @@
 - [NASA Rotating Blue Marble 动画](https://svs.gsfc.nasa.gov/3639) 和 [MoMA 地理设计展 Airways to Peace](https://assets.moma.org/documents/moma_catalogue_3138_300174104.pdf) 启发了球面投影、地表明暗与剖面叠绘。
 - 地表陆地取自 [Natural Earth 1:110m Land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/)，经 world-atlas 2.0.2、topojson-client 和 d3-geo 离线投影成 1440 × 720 等距圆柱路径。land.js 保留许可。浏览器端以正射投影反算经纬度，绘制球面，未添加项目依赖或外部请求。
 - 仓库根目录运行 `node courses/mechanics/kinematics-1-5/check-latitude.mjs`，检查开发和构建预览、两种视口、答题、六处纬度、动画暂停复位、布局边界、跨页回退。
+
+## P05 停下前还会转几圈？（mk-1-5-05）
+
+教材第 18 页式（1.51）至（1.53），参考课件第 91、97–99 页。用一道胶片盘制动题串起三个关系式。选取便于心算的演示参数，不代表真实放映机的工作转速。取逆时针为正，恒定的负角加速度持续到盘面第一次停止，随后保持静止。
+
+1. 初始转速每秒 1 圈，α = −π/2 rad/s²。等时间隔的四帧标记由同一运动方程计算。先请学生投票，讨论能否直接用初始角速度乘时间。
+2. 角速度随时间线性减小。用 ω = ω₀ + αt 求出停止时间 4 s。
+3. 从梯形面积得到 Δθ = ω₀t + αt²/2。停止时三角形面积为 4π rad，对应 2 圈。拖到第 2 秒末，已转 1.5 圈。
+4. 消去时间，得到 ω² − ω₀² = 2αΔθ，进而 N = ω₀²/(4π|α|)。没有换向，才可以直接用正的角位移计算经过的总圈数。
+5. 初始转速加倍，制动强度取原来的 1、2、4 倍，分别在 8、4、2 s 后停止，转过 8、4、2 圈。选项展示最终结果，重播可观察全过程。实线为新实验，虚线为初始实验，横纵轴量程均扩大到原来的两倍。
+
+### 教学与视觉参考
+
+- [OpenStax 恒角加速度转动](https://openstax.org/books/university-physics-volume-1/pages/10-2-rotation-with-constant-angular-acceleration)、[MIT 由角加速度求角位置的视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/10-2/)、[GeoGebra 转动实验](https://www.geogebra.org/m/u3VWRUqy)用于设计公式顺序及联动读数。借鉴 [Stop on the Line](https://phisicos.com/games/motion/stop-on-the-line/) 的定点制动目标，改成限定停止圈数。
+- [胶片盘照片](https://commons.wikimedia.org/wiki/File:Film_reel.jpg)、[美国国会图书馆胶片规格图解](https://blogs.loc.gov/now-see-hear/2023/10/for-your-consideration-all-about-film-formats/)、[Saul Bass 电影海报](https://www.moma.org/collection/works/4824)及[维尔托夫《持摄影机的人》](https://www.moma.org/collection/works/303131)启发了开孔盘面、齿孔胶片、橙黑配色和连续分镜。原生 SVG 自绘，无外部资源请求。
+- 仓库根目录运行 `node courses/mechanics/kinematics-1-5/check-reel.mjs`。测试两种视口和两种运行模式，验证盘面转角、圈数、图形面积、制动选项、播放暂停、复位、版面和往返翻页。

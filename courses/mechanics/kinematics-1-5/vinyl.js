@@ -1,3 +1,4 @@
+import {bindReel} from "./reel.js";
 import {bindLatitude} from "./latitude.js";
 import {bindRim} from "./rim.js";
 import {bindScope} from "./scope.js";
@@ -119,6 +120,7 @@ createSlides().then(deck=>{
   bindScope(deck);
   bindRim(deck);
   bindLatitude(deck);
+  bindReel(deck);
   function update(){
     stop();
     if(deck.getCurrentSlide()!==el)return;

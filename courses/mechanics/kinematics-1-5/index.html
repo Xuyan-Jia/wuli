@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./scope.css">
 <link rel="stylesheet" href="./rim.css">
 <link rel="stylesheet" href="./latitude.css">
+<link rel="stylesheet" href="./reel.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -218,6 +219,57 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">改编参考课件第 94–96 页和教材复习思考题 1.18 的自转部分。取球形地球、地心非旋转系，忽略公转，24 小时是课堂近似。三地分别取北纬 40°、31°、23°，用未舍入角速度计算。图从赤道平面看，剖面选过观测点与地轴的平面，纬线圆侧投影为水平线段。正东向的速度与剖面垂直。动画压缩时间，背面的标记隐藏。北极随地球同转但位于轴上，自转线速度及向心加速度均为零。可追问为什么低纬度发射场有利于向东发射。</aside>
+</section>
+<section class="reel" id="mk-1-5-05" data-step="0" data-background-color="#261820">
+  <div class="rl-copy">
+    <div class="rl-meta">§ 1.5　 /　匀变速圆周运动</div>
+    <h1>停下前还会转几圈？</h1>
+    <div class="rl-story">
+      <div>
+        <h2>先猜一猜</h2>
+        <p>胶片盘起初每秒转一圈。从 \(t=0\) 开始，它以恒定的角加速度减速至停止。</p>
+        <p>取逆时针为正，已知</p>
+        <p>\(\omega_0=2\pi\,\mathrm{rad/s}\)，\(\alpha=-\dfrac{\pi}{2}\,\mathrm{rad/s^2}\)。</p>
+        <button data-turns="1">1 圈</button><button data-turns="2">2 圈</button><button data-turns="4">4 圈</button>
+        <p id="rl-hint" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>用斜率求停止时间</h2>
+        <p>角加速度恒定，角速度随时间线性变化。</p>
+        <p>\(\omega=\omega_0+\alpha t\)</p>
+        <p>停下时 \(\omega=0\)，因此</p>
+        <p>\(t_*=-\dfrac{\omega_0}{\alpha}=4\,\mathrm{s}\)。</p>
+        <p>起初每秒一圈，为什么不能直接乘 4？</p>
+      </div>
+      <div hidden>
+        <h2>用面积求角位移</h2>
+        <p>角位移等于图线下的有向面积。</p>
+        <p>\(\Delta\theta=\omega_0t+\dfrac12\alpha t^2\)</p>
+        <p>停止时，取三角形面积。</p>
+        <p>\(\Delta\theta_*=\dfrac12\times4\times2\pi=4\pi\,\mathrm{rad}\)</p>
+        <p>所以胶片盘共转了 \(4\pi/(2\pi)=2\) 圈。</p>
+      </div>
+      <div hidden>
+        <h2>不求时间，能直接算圈数吗？</h2>
+        <p>把 \(t=(\omega-\omega_0)/\alpha\) 代入角位移公式。</p>
+        <p>\(\omega^2-\omega_0^2=2\alpha\Delta\theta\)</p>
+        <p>令末角速度为零，得到停止前的圈数</p>
+        <p>\(N=\dfrac{\Delta\theta_*}{2\pi}=\dfrac{\omega_0^2}{4\pi|\alpha|}\)。</p>
+        <p>若制动强度不变，初始转速翻倍，圈数会变成原来的几倍？</p>
+      </div>
+      <div hidden>
+        <h2>怎样才能仍然只转两圈？</h2>
+        <p>初始转速加倍，要恰好转两圈停下，\(|\alpha|\) 应调到原来的几倍？</p>
+        <p>\(N=\dfrac{\omega_0^2}{4\pi|\alpha|}\)</p>
+        <button data-brake="1">保持不变</button><button data-brake="2">2 倍</button><button data-brake="4">4 倍</button>
+        <p id="rl-result" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <svg class="rl-scene" viewBox="0 0 800 900" role="img" aria-label="胶片盘的橙色标记与角速度图同步，标记从正上方开始逆时针转动" data-layout-unit="胶片盘与角速度图"></svg>
+  <div class="rl-bar"><button id="rl-play">播放</button><input type="range" id="rl-time" min="0" max="4" step="0.01" value="0" aria-label="制动时间（秒）"><button id="rl-reset">复位</button></div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 18 页式（1.51）至（1.53），参考课件第 91、97–99 页。用胶片盘作理想定轴转动教具，恒定负角加速度只持续到第一次停止。第 1 步先投票，第 2 步点播放找横截距，第 3 步拖动看面积。此处没有换向，故角位移除以 2π 就是圈数。第 4 步消去时间，类比匀变速直线运动。末步保持初始转速为原来的两倍，依次试三种制动强度，对应 8、4、2 圈。两轴刻度同时扩大一倍，虚线为原实验。若需与课件弧坐标形式对照，取 v₀ = Rω₀、b = R|α|，则 N = v₀²/(4πRb)。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
