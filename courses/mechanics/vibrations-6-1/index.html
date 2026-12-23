@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="./initial-state.css">
 <link rel="stylesheet" href="./worked-example.css">
 <link rel="stylesheet" href="./four-beats.css">
+<link rel="stylesheet" href="./vertical.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -872,6 +873,110 @@
   <div class="vqb-foot">学校第六章习题 1 · 四拍时隔相等 · 位置轨道共用相同尺度</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">学校《中国矿业大学（北京）大学物理习题》第六章第1题（用户上传的习题-上册.docx 原题）。给定速度最大值 v_m=.03 m/s、A=2 cm；t=0 物体位于平衡位置、沿 x 轴负向运动。第一问：转换 A=.02m，ω=v_m/A=1.5 rad/s，T=2π/ω=4π/3 s≈4.19s。第二问：a_m=Aω²=.045 m/s²，为加速度大小的最大值；t=0 加速度0；负端 x=−A 时 a=+a_m，正端 x=A 时 a=−a_m。先让学生预测 T/4 时加速度符号，再核对。第三问：x₀=0,v₀=−.03 m/s；cosφ=0、sinφ&gt;0，因此 φ=π/2；x(t)=.02cos(1.5t+π/2)=−.02sin(1.5t)m。四个等时状态：t=0 (x,v,a)=(0,−.03,0)；T/4 (−.02,0,+.045)；T/2 (0,+.03,0)；3T/4 (+.02,0,−.045)，T 回到初态。右表 x 使用 cm 便于读数，v、a 使用 SI；探针的实际轨道厘米，箭长分别按各自最大值归一化，不能比较不同量纲；零矢量用点标示。学生能够借助四拍重构函数并区分速度极值与加速度极值。教材 p111 §6.1.1–2 的 x/v/a 公式及 p113 初态确相。</aside>
+</section>
+<section id="mk-6-1-11" class="vibration-vertical" data-step="0" data-background-color="#f5f0e5" aria-label="例6.2 竖直弹簧的平衡位置及运动微分方程">
+  <div class="vvs-copy">
+    <p class="vvs-meta">悟理　/　§6.1　简谐振动　/　11</p>
+    <h1>重力搬动了原点</h1>
+    <div class="vvs-story">
+      <div>
+        <h2>例 6.2　先找到静平衡。</h2>
+        <p>轻弹簧悬挂物体 m，重力使它静伸长。</p>
+        <div class="vvs-equation">\(mg-k\delta_{\mathrm{st}}=0\)</div>
+        <div class="vvs-equation vvs-highlight">\(\displaystyle\delta_{\mathrm{st}}=\frac{mg}{k}\)</div>
+        <p>静平衡 O 为原点，向下为正。</p>
+      </div>
+      <div hidden>
+        <h2>离开平衡点，求合力。</h2>
+        <p>位移 x 不等于总伸长。</p>
+        <div class="vvs-equation">\(P=mg\)</div>
+        <div class="vvs-equation vvs-accent">\(f=-k(\delta_{\mathrm{st}}+x)\)</div>
+        <div class="vvs-equation">\(F_R=mg-k(\delta_{\mathrm{st}}+x)\)</div>
+        <div class="vvs-equation vvs-highlight">\(F_R=-kx\)</div>
+        <p>合力始终指向平衡位置。</p>
+      </div>
+      <div hidden>
+        <h2>净回复力，决定运动规律。</h2>
+        <div class="vvs-equation">\(m\ddot x=-kx\)</div>
+        <div class="vvs-equation">\(\displaystyle\omega^2=\frac{k}{m}=\frac{g}{\delta_{\mathrm{st}}}\)</div>
+        <div class="vvs-equation vvs-highlight">\(\ddot x+\omega^2x=0\)</div>
+        <p>下拉 A 后静止释放。</p>
+        <div class="vvs-equation">\(x(t)=A\cos(\omega t)\)</div>
+      </div>
+      <div hidden>
+        <h2>静伸长也能给出周期。</h2>
+        <div class="vvs-equation">\(T=2\pi\sqrt{\delta_{\mathrm{st}}/g}\)</div>
+        <div class="vvs-equation">\(\nu=\frac{1}{2\pi}\sqrt{g/\delta_{\mathrm{st}}}\)</div>
+        <p>测静伸长可求固有频率。</p>
+        <p class="vvs-highlight">m、k 不变：g 改变静平衡，不改变周期。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vvs-lab" data-no-advance>
+    <svg class="vvs-figure" viewBox="0 0 854 542" role="img" aria-label="三个同一轻弹簧状态 原长 静平衡和当前运动，标出静伸长和位移以及重力弹力合力">
+      <defs>
+        <pattern id="vvs-paper" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#ecdbb4" opacity=".065" fill="none"/></pattern>
+        <pattern id="vvs-hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2 M0 10L10 0 M8 12L12 8" stroke="#aab6a8" stroke-width="1.2" opacity=".6"/></pattern>
+        <linearGradient id="vvs-metal"><stop stop-color="#b88547"/><stop offset=".5" stop-color="#f3d49b"/><stop offset="1" stop-color="#986136"/></linearGradient>
+        <linearGradient id="vvs-spring"><stop stop-color="#8f6845"/><stop offset=".48" stop-color="#e6c79a"/><stop offset="1" stop-color="#9e7350"/></linearGradient>
+        <marker id="vvs-P-head" viewBox="0 0 14 14" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7L1 13Z" fill="#efa873"/></marker>
+        <marker id="vvs-f-head" viewBox="0 0 14 14" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7L1 13Z" fill="#89d5d1"/></marker>
+        <marker id="vvs-net-head" viewBox="0 0 14 14" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7L1 13Z" fill="#f5d89b"/></marker>
+      </defs>
+      <rect x="2" y="2" width="850" height="538" rx="4" fill="#222f36" stroke="#8c9180" stroke-width="2"/>
+      <rect x="9" y="9" width="836" height="524" fill="url(#vvs-paper)"/>
+      <text id="vvs-cap" class="vvs-cap" x="26" y="40">同一轻弹簧，三种长度</text>
+      <g text-anchor="middle" class="vvs-caption"><text x="135" y="88">原长</text><text x="372" y="88">静平衡</text><text id="vvs-motion-title" x="626" y="88" visibility="hidden">当前状态</text></g>
+      <g fill="url(#vvs-hatch)" stroke="#c9c9b3" stroke-width="1.5"><rect x="78" y="100" width="114" height="12"/><rect x="315" y="100" width="114" height="12"/><rect id="vvs-motion-anchor" x="569" y="100" width="114" height="12" visibility="hidden"/></g>
+      <g id="vvs-reference">
+        <path d="M60 208H834" stroke="#b1c0b3" stroke-dasharray="5 5" opacity=".46"/>
+        <path id="vvs-equilibrium-line" d="" stroke="#e5c88e" stroke-dasharray="6 5" opacity=".72"/>
+        <g id="vvs-earth-reference" visibility="hidden"><path d="M60 364.8H834" stroke="#9aafa9" stroke-dasharray="9 7" opacity=".52"/><text x="28" y="388" class="vvs-small" fill="#b1c3bd">地球平衡线</text></g>
+        <text x="20" y="199" class="vvs-small" fill="#b4c6be">原长线</text>
+        <text id="vvs-eq-label" x="20" class="vvs-small" fill="#e5c88e">平衡线</text>
+      </g>
+      <g stroke="url(#vvs-spring)" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path id="vvs-natural-coil"/><path id="vvs-static-coil"/><path id="vvs-motion-coil" visibility="hidden"/>
+      </g>
+      <path d="M53 112V208 M47 112H59 M47 208H59" stroke="#c7c9b6" stroke-width="1.8" fill="none"/>
+      <text x="43" y="164" text-anchor="end" class="vvs-math">l₀</text>
+      <path id="vvs-delta-bracket" stroke="#e1b67b" stroke-width="2.5" fill="none"/>
+      <text id="vvs-delta-label" x="254" class="vvs-math" fill="#f0c989">δₛₜ</text>
+      <g id="vvs-static-mass"><rect x="345" y="-18" width="54" height="36" rx="3" fill="url(#vvs-metal)" stroke="#f0d0a0" stroke-width="1.5"/><circle cx="372" cy="0" r="3.5" fill="#343134"/><text x="372" y="7" text-anchor="middle" font-size="28" fill="#231c19">m</text></g>
+      <g id="vvs-static-forces">
+        <path id="vvs-static-P" fill="none" stroke="#efa873" stroke-width="4" marker-end="url(#vvs-P-head)"/>
+        <path id="vvs-static-f" fill="none" stroke="#89d5d1" stroke-width="4" marker-end="url(#vvs-f-head)"/>
+        <text id="vvs-static-P-label" x="415" class="vvs-math" fill="#efa873">P</text>
+        <text id="vvs-static-f-label" x="323" text-anchor="end" class="vvs-math" fill="#89d5d1">f</text>
+      </g>
+      <g id="vvs-motion-group" visibility="hidden">
+        <path id="vvs-axis" stroke="#c3d2c8" fill="none" stroke-width="2"/>
+        <text id="vvs-axis-O" x="506" text-anchor="end" class="vvs-math">O</text>
+        <text id="vvs-axis-x" x="506" text-anchor="end" class="vvs-math">x</text>
+        <path id="vvs-x-bracket" stroke="#f0d0a0" stroke-width="2.4" fill="none"/>
+        <text id="vvs-x-label" x="545" class="vvs-math" fill="#f0d0a0">x</text>
+        <g id="vvs-moving-mass"><rect x="599" y="-18" width="54" height="36" rx="3" fill="url(#vvs-metal)" stroke="#f0d0a0" stroke-width="1.5"/><circle cx="626" cy="0" r="3.5" fill="#343134"/><text x="626" y="8" text-anchor="middle" font-size="28" fill="#231c19">m</text></g>
+        <path id="vvs-force-guide" stroke="#d0c5a7" stroke-dasharray="3 5" opacity=".38" fill="none"/>
+        <g class="vvs-math" text-anchor="middle"><text id="vvs-P-label" x="690" y="135" fill="#efa873">P</text><text id="vvs-f-label" x="749" y="135" fill="#89d5d1">f</text><text id="vvs-net-label" x="804" y="135" fill="#f5d89b">Fᵣ</text></g>
+        <path id="vvs-P" stroke="#efa873" stroke-width="4" marker-end="url(#vvs-P-head)" fill="none"/>
+        <path id="vvs-f" stroke="#89d5d1" stroke-width="4" marker-end="url(#vvs-f-head)" fill="none"/>
+        <path id="vvs-net" stroke="#f5d89b" stroke-width="4" marker-end="url(#vvs-net-head)" fill="none"/>
+        <circle id="vvs-net-zero" cx="804" r="5" fill="#f5d89b" visibility="hidden"/>
+        <text id="vvs-net-zero-label" x="816" class="vvs-small" fill="#f5d89b" visibility="hidden">0</text>
+      </g>
+      <text id="vvs-figure-note" x="28" y="521" class="vvs-small">弹簧无质量，图示位移以同一比例绘制。</text>
+    </svg>
+    <div class="vvs-params" id="vvs-params"><output>m = 0.20 kg</output><output>k = 10 N/m</output><output id="vvs-g">g = 9.8 m/s²</output></div>
+    <div id="vvs-static-value" class="vvs-static-value"><output id="vvs-delta">δₛₜ = 19.6 cm</output><span id="vvs-static-force-text">P + f = 0</span></div>
+    <div class="vvs-displacement" id="vvs-displacement" hidden><label for="vvs-x-slider">改变 x</label><input id="vvs-x-slider" type="range" min="-25" max="25" step="1" value="25" aria-label="沿平衡位置坐标的位移"><output id="vvs-x-value">x = +2.5 cm</output></div>
+    <div class="vvs-controls" id="vvs-controls" hidden><button id="vvs-play" type="button">释放</button><button id="vvs-reset" type="button">复位</button><input id="vvs-time-slider" type="range" min="0" max="1000" step="1" value="0" aria-label="振动时间游标"><output id="vvs-time">t/T = 0.000</output></div>
+    <div class="vvs-world" id="vvs-world" hidden><button type="button" data-gravity="9.8" aria-pressed="true">地球</button><button type="button" data-gravity="1.6" aria-pressed="false">月球</button><output id="vvs-period">T = 0.889 s</output><output id="vvs-frequency">ν = 1.125 Hz</output></div>
+    <div class="vvs-forces" id="vvs-forces" hidden><output id="vvs-force-P">P = +1.96 N</output><output id="vvs-force-f">f = −2.21 N</output><output id="vvs-force-net">Fᵣ = −0.25 N</output></div>
+    <p class="vvs-note" id="vvs-note">静伸长由重力与弹力平衡决定；不是振幅。</p>
+  </div>
+  <div class="vvs-foot">教材例 6.2 · 轻弹簧、理想胡克定律 · 向下为正</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷页114–115 例6.2，含式(6.12)(6.13)。质量 m 的物体悬挂于上端固定的轻弹簧 k。静伸长 δ_st=mg/k；以静平衡位置为原点、向下取正，重力 P=mg，弹力 f=−k(δ_st+x)，合力为−kx 而非−k(δ_st+x)。同一位移坐标适用任意恒力导致的平衡位置平移；若弹簧下端固定、上端与物体连接，同理。牛顿第二定律 m ẍ=−kx，ω²=k/m=g/δ_st，ẍ+ω²x=0，向下拉 A 后无初速释放，x=Acos(ωt)。T=2π√(δ_st/g)，ν=(1/2π)√(g/δ_st)；可从静伸长估计固有频率。演示固定 m=.20kg,k=10N/m,A=.025m；地球近似 g=9.8m/s²、月球近似 g=1.6m/s²。静伸长分别19.6cm、3.2cm，ω=√50rad/s，T≈.889s，ν≈1.125Hz；振幅不变且弹簧保持拉伸。力箭头的长度共用同一比例 55px/N；平移力箭头至同一质点高度，便于比较；切换 g 固定 m,k 与相对平衡位置的初态，时间探针保持原相位，非实际将振动装置在运动中搬至月球的过程。模拟播放放慢用于观察，横纵几何均用真实定义。想6.7 单独在后页核对初相及几何；串并联留待例6.3。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
