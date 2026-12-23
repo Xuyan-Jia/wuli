@@ -39,13 +39,19 @@
 - 教学研究：[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 的周期与振幅独立性，[PhET Masses and Springs: Basics](https://phet.colorado.edu/en/simulations/masses-and-springs-basics) 的周期影响因素实验，[MIT 两个不同振幅单摆的演示](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-1-video-pop3/index.html) 启发同步对比（单摆小角度近似，不混作弹簧精确模型），[OpenStax College Physics §16.3](https://openstax.org/books/college-physics-2e/pages/16-3-simple-harmonic-motion-a-special-periodic-motion) 的双尺同时拨动比较。转化为共享时轴的可操控对比实验，不用外部在线依赖。
 - 艺术研究：[Science Museum Group Metronome](https://collection.sciencemuseumgroup.org.uk/objects/co114787/metronome) 的精准节奏标尺，[Marey《Bird in Flight》](https://www.metmuseum.org/art/collection/search/286544) 的连续时刻合成可视化，[MoMA Advent of Cinema](https://www.moma.org/collection/terms/film/advent-of-cinema) 的连续影像时间观。以暗色计时仪器、共享刻度与铜色度量构建图版；轨迹和运动位置完全用数学模型生成。
 
+### P06 从哪里开始计时？
+
+- 教材印刷页111式(6.7)、112页相位、初相和想6.4，参考课件第11页。第一拍由 θ=ωt+φ 决定给定 A、ω 的 x、v、a，θ=π/2 与 3π/2 均 x=0，但 v=−Aω 与 +Aω。第二拍初相 φ 为 t=0 的相位，选 τ 为原来右端释放后的时钟，把当前物理瞬间设为新零点 τ₀；t=τ−τ₀、φ=ωτ₀，x、v、a 与物理波形完全不跳动，只有时钟标记与初相变化，φ 由计时起点状态决定。
+- 第三拍 cos(ωt+φ)=sin(ωt+φ′)，φ′=φ+π/2，分别从向左、向右经过 O 开始计时得到 −A sin(ωt)、+A sin(ωt)，不是不同物理定律。第四拍想6.4，初态 x=−A（v=0），x=−A cos(ωt)，按题目 2T、3.5T、5.25T 各判断 −A、+A、O，点时刻验证。用相位盘标示模2π角度（非物体圆周轨迹）、水平运动标尺和各自归一化速度/加速度箭头、固定物理波形与可重标的 t/T 轴；保留未约化的 θ 和 φ 数值。提供慢放、暂停、原始时刻扫描、选择过零状态、设置/还原计时原点及题目核对。
+- 教学研究：[MIT The Physics of Waves Chapter 1](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=23) 的重设时钟与时间平移，[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 的初始状态和正弦余弦等价形式，[PhET Trig Tour](https://phet.colorado.edu/en/simulations/trig-tour) 的角度与曲线联动，[MIT Harmonic Oscillation Lecture 1](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/part-i-mechanical-vibrations-and-waves/lecture-1/) 的典型实物振动和数学描述。落实为非重复之前的时钟重标实验和单振子概念题。
+- 艺术研究：[Science Museum Group Brass Dial](https://collection.sciencemuseumgroup.org.uk/objects/co1284/brass-dial) 的精雕角度与时间刻度，[Met 星盘科学艺术](https://www.metmuseum.org/ko/learn/educators/lesson-plans/science-and-the-art-of-the-islamic-world) 的可转动圆盘与精密同心纹样。暗色仪器、铜色初相/零点、青色当前相位/物体位置，严格区分数学相位盘与直线物理运动；图形全部原创。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 正弦等价形式(6.7)（页111）、相位、初相、想6.4 与不同初始状态的描述连贯讲解（页112–113）。
-2. 同相/反相与相位差、相位超前滞后（页112–113）。
-3. 初始条件确定振幅与初相、例6.1；学校第六章习题1（页113–114）。
-4. 竖直弹簧、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
-5. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
-6. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
+1. 同相/反相与相位差、相位超前滞后（页112–113）；位移、速度、加速度的相位关系。
+2. 初始条件确定振幅与初相、例6.1；学校第六章习题1（页113–114）。
+3. 竖直弹簧、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
+4. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
+5. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
 ## §6.2 谐振动的合成（待制作）
 
