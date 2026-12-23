@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="./worked-example.css">
 <link rel="stylesheet" href="./four-beats.css">
 <link rel="stylesheet" href="./vertical.css">
+<link rel="stylesheet" href="./lifted.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -977,6 +978,119 @@
   <div class="vvs-foot">教材例 6.2 · 轻弹簧、理想胡克定律 · 向下为正</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷页114–115 例6.2，含式(6.12)(6.13)。质量 m 的物体悬挂于上端固定的轻弹簧 k。静伸长 δ_st=mg/k；以静平衡位置为原点、向下取正，重力 P=mg，弹力 f=−k(δ_st+x)，合力为−kx 而非−k(δ_st+x)。同一位移坐标适用任意恒力导致的平衡位置平移；若弹簧下端固定、上端与物体连接，同理。牛顿第二定律 m ẍ=−kx，ω²=k/m=g/δ_st，ẍ+ω²x=0，向下拉 A 后无初速释放，x=Acos(ωt)。T=2π√(δ_st/g)，ν=(1/2π)√(g/δ_st)；可从静伸长估计固有频率。演示固定 m=.20kg,k=10N/m,A=.025m；地球近似 g=9.8m/s²、月球近似 g=1.6m/s²。静伸长分别19.6cm、3.2cm，ω=√50rad/s，T≈.889s，ν≈1.125Hz；振幅不变且弹簧保持拉伸。力箭头的长度共用同一比例 55px/N；平移力箭头至同一质点高度，便于比较；切换 g 固定 m,k 与相对平衡位置的初态，时间探针保持原相位，非实际将振动装置在运动中搬至月球的过程。模拟播放放慢用于观察，横纵几何均用真实定义。想6.7 单独在后页核对初相及几何；串并联留待例6.3。</aside>
+</section>
+<section id="mk-6-1-12" class="vibration-lifted" data-step="0" data-background-color="#f5f0e5" aria-label="想6.7 从原长静平衡位置与无初速释放点判断振幅与初相">
+  <div class="vlt-copy">
+    <p class="vlt-meta">悟理　/　§6.1　简谐振动　/　12</p>
+    <h1>振幅从哪里量？</h1>
+    <div class="vlt-story">
+      <div>
+        <h2>想 6.7　三点，两段距离。</h2>
+        <p>原长时在 a，静平衡在 b。</p>
+        <div class="vlt-equation">\(ab=\Delta l,\quad ca=\Delta l_1\)</div>
+        <p>由 b 上托至 c，无初速释放。</p>
+        <p class="vlt-highlight">求振幅和初相。<br>哪段才是振幅？</p>
+      </div>
+      <div hidden>
+        <h2>振幅相对于平衡位置。</h2>
+        <p>取 b 为原点，向下为正。</p>
+        <div class="vlt-equation">\(x_0=\Delta l_1-\Delta l\)</div>
+        <div class="vlt-equation">\(v_0=0\)</div>
+        <div class="vlt-equation vlt-highlight">\(A=|x_0|=\Delta l-\Delta l_1\)</div>
+        <p>振幅是 cb，不是剩余伸长 ca。</p>
+      </div>
+      <div hidden>
+        <h2>负端静止，初相在哪？</h2>
+        <p>对于 A &gt; 0：</p>
+        <div class="vlt-equation">\(x_0=-A,\quad v_0=0\)</div>
+        <div class="vlt-equation">\(x_0=A\cos\varphi\)</div>
+        <div class="vlt-equation">\(v_0=-A\omega\sin\varphi\)</div>
+        <p>\(\cos\varphi=-1,\quad\sin\varphi=0\)</p>
+        <p class="vlt-callout">初相取哪个值？</p>
+      </div>
+      <div hidden>
+        <h2>释放点决定第一拍。</h2>
+        <div class="vlt-equation">\(\varphi=\pi\quad(A&gt;0)\)</div>
+        <div class="vlt-equation">\(x=A\cos(\omega t+\pi)\)</div>
+        <div class="vlt-equation vlt-highlight">\(x=-(\Delta l-\Delta l_1)\cos\omega t\)</div>
+        <p>改变上托距离，振幅随之改变。</p>
+        <p>A = 0 时静止，初相无定义。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vlt-lab" data-no-advance>
+    <svg class="vlt-figure" viewBox="0 0 854 532" role="img" aria-label="教材想6.7 三点尺寸图、可调释放点、振幅关系以及实际运动和位移时间曲线">
+      <defs>
+        <pattern id="vlt-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d0cbb2" opacity=".07"/></pattern>
+        <pattern id="vlt-hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2 M0 10L10 0 M8 12L12 8" stroke="#afb8a9" stroke-width="1.2" opacity=".6"/></pattern>
+        <linearGradient id="vlt-metal"><stop stop-color="#b88547"/><stop offset=".48" stop-color="#f3d49b"/><stop offset="1" stop-color="#986136"/></linearGradient>
+      </defs>
+      <rect x="2" y="2" width="850" height="528" rx="4" fill="#223138" stroke="#81908b" stroke-width="2"/>
+      <rect x="9" y="9" width="836" height="514" fill="url(#vlt-grid)"/>
+      <text id="vlt-cap" x="23" y="40" class="vlt-cap">原长、静平衡、释放点</text>
+      <path d="M441 59V496" stroke="#a7b7ab" stroke-opacity=".28"/>
+      <g id="vlt-model">
+        <rect x="161" y="79" width="118" height="12" stroke="#c9c9b3" stroke-width="1.8" fill="url(#vlt-hatch)"/>
+        <path d="M34 206H424" stroke="#c1c9b8" stroke-width="2" stroke-dasharray="4 5" opacity=".7"/>
+        <path id="vlt-c-line" d="" stroke="#e8b47a" stroke-width="2.5" stroke-dasharray="6 5" opacity=".9"/>
+        <path d="M34 350H424" stroke="#89d5d1" stroke-width="2.5" stroke-dasharray="6 5" opacity=".9"/>
+        <g text-anchor="start"><text x="37" y="198" class="vlt-label">a</text><text x="37" y="342" class="vlt-label" fill="#89d5d1">b</text><text x="63" y="198" class="vlt-small">原长</text><text x="63" y="342" class="vlt-small" fill="#89d5d1">平衡</text></g>
+        <path id="vlt-coil" stroke="#e2c494" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="220" cy="350" r="18" fill="#89d5d1" fill-opacity=".13" stroke="#89d5d1" stroke-width="2"/>
+        <circle id="vlt-c-ghost" cx="220" r="18" fill="#e8b47a" fill-opacity=".07" stroke="#e8b47a" stroke-dasharray="4 4" stroke-width="2" visibility="hidden"/>
+        <circle id="vlt-mass" cx="220" r="18" fill="url(#vlt-metal)" stroke="#f2d6aa" stroke-width="1.5"/>
+        <circle id="vlt-center" cx="220" r="3" fill="#2d3230"/>
+        <text id="vlt-c-label" x="248" class="vlt-label" fill="#e8b47a">c</text>
+        <path d="M120 302V423 M115 412L120 423L125 412 M113 350H127" stroke="#c0d0c7" stroke-width="2" fill="none"/>
+        <text x="107" y="375" class="vlt-label" text-anchor="end">O</text><text x="108" y="433" class="vlt-label" text-anchor="end">x</text>
+        <path id="vlt-ab" d="M396 206V350 M389 206H403 M389 350H403" stroke="#c9d4c8" stroke-width="2.6" fill="none"/>
+        <text x="381" y="278" class="vlt-label" text-anchor="end">Δl</text>
+        <path id="vlt-ac" stroke="#e8b47a" stroke-width="2.8" fill="none"/>
+        <text id="vlt-ac-label" x="315" class="vlt-label" text-anchor="end" fill="#e8b47a">Δl₁</text>
+        <path id="vlt-cb" stroke="#89d5d1" stroke-width="2.8" fill="none"/>
+        <text id="vlt-cb-label" x="315" class="vlt-label" text-anchor="end" fill="#89d5d1">?</text>
+        <text id="vlt-model-note" x="231" y="474" class="vlt-small" text-anchor="middle">坐标原点为 b，向下为正</text>
+      </g>
+      <g id="vlt-lengths">
+        <text x="462" y="97" class="vlt-cap">同一长度的分解</text>
+        <rect x="481" y="132" width="328" height="38" rx="2" fill="#d0d9cc" fill-opacity=".12" stroke="#c9d4c8" stroke-width="2"/>
+        <text x="645" y="160" class="vlt-label" text-anchor="middle">Δl</text>
+        <rect id="vlt-part-ac" x="481" y="209" height="47" fill="#e8b47a" fill-opacity=".83"/>
+        <rect id="vlt-part-cb" y="209" height="47" fill="#89d5d1" fill-opacity=".76"/>
+        <path id="vlt-split" d="" stroke="#f1dfb8" stroke-width="2.5" fill="none"/>
+        <g text-anchor="middle" class="vlt-label"><text id="vlt-ac-bar-label" y="240" fill="#233037">Δl₁</text><text id="vlt-cb-bar-label" y="240" fill="#233037">?</text></g>
+        <text x="481" y="291" class="vlt-label" fill="#e8b47a">ac</text><text x="809" y="291" class="vlt-label" fill="#89d5d1" text-anchor="end">cb</text>
+        <path d="M474 316H816" stroke="#9caba5" opacity=".35"/>
+        <text x="478" y="364" class="vlt-label" fill="#e8b47a">Δl₁</text><text id="vlt-right-delta1" x="807" y="364" text-anchor="end" class="vlt-num" fill="#e8b47a">6 cm</text>
+        <text x="478" y="414" class="vlt-label" fill="#89d5d1">A</text><text id="vlt-right-A" x="807" y="414" text-anchor="end" class="vlt-num" fill="#89d5d1">?</text>
+        <text id="vlt-length-note" x="478" y="476" class="vlt-small">示意参数：Δl = 16 cm</text>
+      </g>
+      <g id="vlt-graph" style="display:none">
+        <text x="463" y="97" class="vlt-cap">位移随时间变化</text>
+        <path d="M489 131V430 M489 279H825" stroke="#bccac1" stroke-width="2" fill="none"/>
+        <path d="M484 142L489 131L494 142 M814 274L825 279L814 284" stroke="#bccac1" stroke-width="2" fill="none"/>
+        <g stroke="#a3b8b0" opacity=".27" stroke-width="1"><path d="M489 139H809 M489 209H809 M489 349H809 M489 419H809 M569 139V419 M649 139V419 M729 139V419 M809 139V419"/></g>
+        <g class="vlt-axis" text-anchor="end"><text x="480" y="146">16</text><text x="480" y="216">8</text><text x="480" y="286">0</text><text x="480" y="356">−8</text><text x="480" y="426">−16</text></g>
+        <text x="501" y="130" class="vlt-axis">x/cm</text>
+        <g text-anchor="middle" class="vlt-axis"><text x="489" y="457">0</text><text x="569" y="457">1/4</text><text x="649" y="457">1/2</text><text x="729" y="457">3/4</text><text x="809" y="457">1</text></g>
+        <text x="829" y="265" class="vlt-axis" text-anchor="end">t/T</text>
+        <path id="vlt-wave" fill="none" stroke="#89d5d1" stroke-width="4.2" stroke-linejoin="round"/>
+        <path id="vlt-amp-lines" fill="none" stroke="#e8b47a" stroke-width="1.7" stroke-dasharray="5 5" opacity=".8"/>
+        <path id="vlt-cursor" fill="none" stroke="#e9d6af" stroke-width="1.7" stroke-dasharray="3 5"/>
+        <circle id="vlt-dot" r="7.5" fill="#f5d69a" stroke="#223138" stroke-width="2"/>
+        <text id="vlt-graph-note" x="462" y="491" class="vlt-small">图轴向上，物理 x 向下。</text>
+      </g>
+    </svg>
+    <div class="vlt-amp-choices" id="vlt-amp-choices"><span>振幅：</span><button type="button" data-amp="ab" aria-pressed="false">ab</button><button type="button" data-amp="ca" aria-pressed="false">ca</button><button type="button" data-amp="cb" aria-pressed="false">cb</button><output id="vlt-prediction">先预测</output></div>
+    <div class="vlt-setup" id="vlt-setup" hidden><label for="vlt-lift-slider">ca = Δl₁</label><input id="vlt-lift-slider" type="range" min="0" max="16" step="1" value="6" aria-label="释放点距原长位置的厘米数"><output id="vlt-lift">6 cm</output></div>
+    <div class="vlt-phase-choices" id="vlt-phase-choices" hidden><span>φ：</span><button type="button" data-phase="0" aria-pressed="false">0</button><button type="button" data-phase="1" aria-pressed="false">π/2</button><button type="button" data-phase="2" aria-pressed="false">π</button><button type="button" data-phase="-1" aria-pressed="false">−π/2</button><button id="vlt-phase-reveal" type="button">核对</button></div>
+    <div class="vlt-controls" id="vlt-controls" hidden><button id="vlt-play" type="button">释放</button><button id="vlt-reset" type="button">复位</button><input id="vlt-time-slider" type="range" min="0" max="1000" step="1" value="0" aria-label="振动时间游标"><output id="vlt-time">t/T = 0.000</output></div>
+    <div class="vlt-values" id="vlt-values" hidden><output id="vlt-A">A = 10 cm</output><output id="vlt-x">x₀ = −10 cm</output><output id="vlt-phi" hidden>φ = π</output></div>
+    <p id="vlt-note" class="vlt-note">原题中 c 在 a、b 之间，无初速释放。</p>
+  </div>
+  <div class="vlt-foot">教材想 6.7 · 长度为演示参数 · 理想轻弹簧</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷页113 想6.7：弹簧振子沿竖直方向悬挂，弹簧无变形时质点在 a，伸长 Δl 后平衡于 b，现上托至 c（ca=Δl₁）无初速释放。取 b 为原点，向下正，在原题图示 0&lt;Δl₁&lt;Δl 时 x₀=Δl₁−Δl&lt;0、v₀=0，A=|x₀|=Δl−Δl₁；振幅是 cb 而非原始伸长 ab 或 ca。对 A&gt;0 的余弦式，cosφ=−1、sinφ=0，取 φ=π（或 −π，模2π等价）；x(t)=−(Δl−Δl₁)cosωt，ω=√(k/m)。若反取向上正，则初相取0，描述同一运动；本页正方向始终向下。演示采用 Δl=16 cm、Δl₁ 初始6cm，允许在闭区间[0,16]调节，端点 Δl₁=0 表示 c=a，释放从自然长处开始；Δl₁=16 表示 c=b，A=0 物体静止、初相未定义且播放锁定。运动过程中伸长始终≥0，理想胡克弹簧。最终图纵轴 x/cm 取通常数学正向向上，而 x 的物理方向向下；不可将图形当实际物体的空间轨迹。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

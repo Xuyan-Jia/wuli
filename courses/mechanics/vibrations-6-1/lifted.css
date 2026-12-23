@@ -1,0 +1,38 @@
+/* §6.1 P12 — one annotated measurement, two colored lengths, one motion. */
+.reveal .slides>section.vibration-lifted{width:1600px;height:900px;overflow:hidden;text-align:left;background:#f5f0e5;color:#263e45}
+.vlt-copy{position:absolute;left:72px;top:58px;width:602px;font:40px/1.43 var(--r-main-font)}
+.reveal .vibration-lifted .vlt-meta{font:26px KaTeX_Main,var(--r-main-font);letter-spacing:2.6px;color:#855b3d;margin:0}
+.reveal .vibration-lifted h1{font:400 70px/1.22 'Zhuque Fangsong',serif;letter-spacing:.012em;color:#273b40;margin:30px 0 28px}
+.vlt-story{border-top:2px solid #a49d8f;padding-top:25px}
+.reveal .vibration-lifted h2{font:600 44px/1.3 var(--r-main-font);color:#9a4627;margin:0 0 20px;letter-spacing:normal}
+.reveal .vibration-lifted .vlt-story p{font:40px/1.4 var(--r-main-font);color:#263e45;margin:12px 0;text-wrap:pretty}
+.vlt-equation{font:44px/1.3 KaTeX_Main,var(--r-main-font);white-space:nowrap;margin:11px 0}
+.vlt-equation .katex{font-size:1em}
+.vlt-highlight,.vlt-callout{border-left:6px solid #9a4627;background:#eadfcb;padding:9px 15px;color:#813f2b}
+.vlt-foot{position:absolute;left:72px;bottom:42px;color:#6d675d;font:24px/1.4 var(--r-main-font);letter-spacing:.06em}
+.vlt-lab{position:absolute;left:700px;top:61px;width:854px}
+.vlt-figure{display:block;width:854px;height:532px;font:29px KaTeX_Main,var(--r-main-font);fill:#c8d0cf}
+.vlt-figure .vlt-cap{font:32px var(--r-main-font);fill:#e2d8c1}
+.vlt-figure .vlt-small{font:26px var(--r-main-font)}
+.vlt-figure .vlt-label{font:32px KaTeX_Main,serif}
+.vlt-figure .vlt-num{font:38px KaTeX_Main,serif}
+.vlt-figure .vlt-axis{font:27px KaTeX_Main,serif;fill:#c9d2d0}
+.vlt-amp-choices,.vlt-setup,.vlt-phase-choices,.vlt-controls{display:flex;align-items:center;gap:12px;margin:12px 4px 0;font:30px var(--r-main-font)}
+.vlt-amp-choices button,.vlt-phase-choices button,.vlt-controls button{font:30px/1.25 var(--r-main-font);border:1.5px solid #9e917e;background:#eee3d1;color:#263e45;padding:7px 14px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.vlt-amp-choices button,.vlt-phase-choices button{font:32px KaTeX_Main,serif;min-width:96px}
+.vlt-phase-choices #vlt-phase-reveal{font:30px var(--r-main-font);margin-left:auto;min-width:132px}
+.vlt-amp-choices button[aria-pressed="true"],.vlt-phase-choices button[aria-pressed="true"]{background:#263e45;color:#f6e8ce;border-color:#263e45}
+.vlt-phase-choices button[data-result="yes"]{background:#dceae3;color:#1d6c68;border-color:#1d6c68;font-weight:600}
+.vlt-phase-choices button[data-result="no"][aria-pressed="true"]{background:#f2e2d5;color:#985033;border-color:#985033;text-decoration:line-through}
+.vlt-phase-choices button:disabled,.vlt-controls button:disabled{cursor:default;opacity:.55}
+.vlt-amp-choices output{margin-left:auto;white-space:nowrap;font:28px var(--r-main-font);color:#675e51}
+.vlt-controls button:focus-visible,.vlt-setup input:focus-visible,.vlt-controls input:focus-visible,.vlt-amp-choices button:focus-visible,.vlt-phase-choices button:focus-visible{outline:3px solid #206771;outline-offset:3px}
+.vlt-controls #vlt-play{min-width:137px}.vlt-setup input,.vlt-controls input{flex:1;min-width:100px;height:32px;accent-color:#206771;cursor:pointer}
+.vlt-setup output,.vlt-controls output{font:30px KaTeX_Main,serif;min-width:174px;text-align:right;white-space:nowrap}
+.vlt-values{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 4px 0;padding:8px 4px 0;border-top:1px solid #b7ab97;font:33px KaTeX_Main,serif;white-space:nowrap;font-variant-numeric:tabular-nums;color:#263e45}
+.vlt-values #vlt-A{color:#206771}
+.vlt-note{font:27px/1.25 var(--r-main-font);color:#675e51;margin:9px 4px 0}
+.vibration-lifted [hidden]{display:none!important}
+.vibration-lifted[data-step="2"] .vlt-equation{margin:9px 0;line-height:1.22}
+
+.vlt-phase-choices button[data-result="yes"]:disabled,.vlt-phase-choices button[data-result="no"][aria-pressed="true"]:disabled{opacity:1}
