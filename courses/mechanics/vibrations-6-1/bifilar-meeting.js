@@ -18,7 +18,7 @@ export function initBifilarMeeting(deck){
     set('anchor-l',{cx:al});set('anchor-r',{cx:ar});set('axis',{d:`M${al} 85H${ar}`});
     set('string-l',{d:`M${al} 85L210 ${az}`});set('string-r',{d:`M${ar} 85L210 ${az}`});set('front-A',{cy:az});set('front-A-label',{y:az+8});
     set('R-front',{d:`M210 85V${eq}`});set('R-front-label',{y:(85+eq)/2+8});
-    set('alpha-arc',{d:`M${ar-29} 85A29 29 0 0 0 ${ar-29*Math.cos(rad)} ${85+29*Math.sin(rad)}`});set('alpha-label',{x:ar-53,y:117});
+    set('alpha-arc',{d:`M${ar-29} 85A29 29 0 0 0 ${ar-29*Math.cos(rad)} ${85+29*Math.sin(rad)}`});set('alpha-label',{x:ar-53,y:108+(alpha-30)*.3});
     set('L-label',{x:(ar+210)/2+30,y:(85+az)/2+29});
     set('vertical',{d:`M638 85V${eq+13}`});set('side-rope',{d:`M638 85L${sx} ${az}`});set('side-O',{cy:eq});set('side-A',{cx:sx,cy:az});set('side-A-label',{x:sx+19,y:az+8});
     const q=amplitude*Math.PI/180,rr=scale*s.R,x0=638-rr*Math.sin(q),x1=638+rr*Math.sin(q),aY=85+rr*Math.cos(q);
