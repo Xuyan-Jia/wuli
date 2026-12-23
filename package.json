@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test:slides": "node tools/check-slides.mjs"
+    "test:slides": "node courses/mechanics/kinematics-1-5/check-pace.mjs && node tools/check-slides.mjs"
   },
   "keywords": [],
   "author": "",

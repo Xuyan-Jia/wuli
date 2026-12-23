@@ -3,6 +3,13 @@ import assert from 'node:assert/strict';
 import {build,createServer,preview} from 'vite';
 import {chromium} from 'playwright-core';
 
+async function capture(page,id) {
+  const jpg = await page.screenshot({type:'jpeg',quality:80});
+  const data = jpg.toString('base64');
+  for (let i=0; i<data.length; i+=6000)
+    console.log('SHOT'+id+'_'+i+' '+data.slice(i,i+6000));
+}
+
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
 try{
   for(const mode of ['dev','preview']){
@@ -20,11 +27,17 @@ try{
         await slide.locator('#pc-time-label').waitFor();
         await page.evaluate(()=>document.fonts.ready);
         const click=sel=>slide.locator(sel+':visible').click();
-        for(const n of [0,1,2,3,4,3,2,1,0]){
+        const seen=new Set(); for(const n of [0,1,2,3,4,3,2,1,0]){
           const prev=Number(await slide.getAttribute('data-step'));
           if(prev!==n)await page.keyboard.press(prev<n?'ArrowRight':'ArrowLeft');
           await page.waitForSelector('#mk-1-5-06[data-step="'+n+'"]');
-          const clock=slide.locator('#pc-time');
+          if(viewport.width===1600&&mode==='dev'&&!seen.has(n)){
+seen.add(n);
+if(n===1||n===2)await slide.locator('#pc-time').fill('1');
+await page.waitForTimeout(350);
+await capture(page,n);
+}
+const clock=slide.locator('#pc-time');
           if(n===0){
             await click('[data-predict=yes]');
             await click('[data-predict=no]');
