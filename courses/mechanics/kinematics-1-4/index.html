@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="./loom.css">
 <link rel="stylesheet" href="./strobe.css">
 <link rel="stylesheet" href="./folio.css">
+<link rel="stylesheet" href="./shell.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -657,6 +658,54 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 16 页复习思考题 1.12、1.13。若规定切向正方向总沿速度，负的切向分量确实表示减速。若沿固定轨道取正，则还要知道速度投影的符号。速度为零时不能使用夹角判据。图中按椭圆半轴确定右焦点，P 在左上，Q 在右下。速度沿切线，加速度指向 O。远离 O 时速度与指向 O 的方向成钝角，靠近时成锐角。箭头仅示方向。末步以开普勒椭圆运动作示范，不要求学生解轨道方程。可暂停后拖动进度，在两个端点附近观察夹角变化。</aside>
+</section>
+<section class="shell14" id="mk-1-4-14" data-step="0" data-background-color="#092d34">
+  <svg class="sh14-map" viewBox="0 0 1600 900" role="img" aria-label="质点沿对数螺旋线向外运动。青色为轨道，白色箭头沿切线，金色虚线圆为曲率圆。" data-layout-unit="螺旋轨道与曲率圆"></svg>
+  <div class="sh14-copy">
+    <div class="cv-meta">§ 1.4　 /　复习思考题　　1.14</div>
+    <h1>越往外走，转弯越慢？</h1>
+    <div class="sh14-story">
+      <div>
+        <h2>质点沿平面螺旋线由内向外运动。</h2>
+        <p>沿运动方向取正，弧长坐标与时间<br>成正比，即 \(s=kt\)，\(k&gt;0\)。</p>
+        <p>切向和法向加速度各怎样变化？<br>先判断，质点的速率怎样变？</p>
+        <button data-speed14="up">增大</button><button data-speed14="same">不变</button><button data-speed14="down">减小</button>
+        <p id="sh14-hint" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>相等时间内，走过相等的弧长。</h2>
+        <p>\(v=\dfrac{\mathrm ds}{\mathrm dt}=k\)，速率恒定。</p>
+        <p>\(a_\tau=\dfrac{\mathrm dv}{\mathrm dt}=0\)。</p>
+        <p>白箭头始终等长，方向却在变。<br>匀速率运动也能有加速度。</p>
+        <p>怎样量出轨道在某一点弯得多急？</p>
+      </div>
+      <div hidden>
+        <h2>用一个圆贴合局部轨道</h2>
+        <p>曲率圆在接触点与轨道相切，<br>两者在这里的曲率也相同。</p>
+        <p>切换两点，比较曲率半径 \(\rho\)。</p>
+        <button data-site14="5">内侧 A</button><button data-site14="20">外侧 B</button>
+        <p class="sh14-read"></p>
+        <p>这里取对数螺旋线。越往外走，<br>曲率半径越大，轨道越平缓。</p>
+      </div>
+      <div hidden>
+        <h2>速率相同，哪一点转弯更急？</h2>
+        <p>取 \(v=2\,\mathrm{m/s}\)，由 \(a_n=v^2/\rho\) 得</p>
+        <p class="sh14-values"><span>A 点　\(\dfrac{4}{3}\,\mathrm{m/s^2}\)</span><span>B 点　\(\dfrac{4}{9}\,\mathrm{m/s^2}\)</span></p>
+        <button data-site14="5">内侧 A</button><button data-site14="20">外侧 B</button>
+        <p>法向加速度大小之比为 \(3:1\)。<br>速度方向的转动速率为 \(v/\rho\)，<br>A 点的转动速率也是 B 点的 3 倍。</p>
+      </div>
+      <div hidden>
+        <h2>怎样判断法向加速度的变化？</h2>
+        <p>沿这条螺旋线向外走，\(\rho\) 逐渐增大，<br>所以 \(a_n\) 逐渐减小，\(a_\tau\) 始终为零。</p>
+        <input id="sh14-time" type="range" min="0" max="30" step="0.1" value="5" aria-label="运动时间（秒）">
+        <button id="sh14-play">播放</button><button data-site14="0">回到起点</button>
+        <p class="sh14-read"></p>
+        <p>仅凭 \(s=kt\) 能确定速率恒定。<br>要判断 \(a_n\) 的趋势，还得知道曲率。</p>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 16 页复习思考题 1.14。题目没有指定螺旋线方程。按通常向外越来越平缓的图景作答，再说明向外绕行本身并不保证曲率单调下降。图示选对数螺旋线，起点为弧长零点，速率 2 米每秒，曲率半径为 1 米加弧长的五分之一。A、B 分别对应 5 秒和 20 秒。曲率中心通常不在螺旋极点。法向加速度沿法线指向曲率中心，红箭头按同一比例放大，箭头末端不代表曲率中心。末步可以追问：若局部又出现急弯，速率仍不变，法向加速度如何变化？</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

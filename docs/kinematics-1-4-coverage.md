@@ -10,7 +10,7 @@
 4. 先预测，再缩小圆心角。虚线延长弦的方向。3° 时弧长约 6.2832 m，弦长约 6.2825 m，弦弧比趋于 1。动画只取正向，课堂补问从另一侧逼近时分子和分母的符号。
 5. 在 P 固定切向正方向，切换行驶方向。比较速度与单位切向量，区分有符号的坐标变化率和非负速率。收束问题：若速率不变，速度矢量还会变吗？
 
-后续待讲：复习思考题 1.14–1.16 与配套习题第 3、4 题。角量与线量由 §1.5 展开。
+后续待讲：复习思考题 1.15–1.16 与配套习题第 3、4 题。角量与线量由 §1.5 展开。
 
 ## 素材与取舍
 
@@ -234,3 +234,23 @@
 
 - [PhET 开普勒定律](https://phet.colorado.edu/sims/html/keplers-laws/1.1.4/keplers-laws_zh_TW.html)、[内布拉斯加大学轨道模拟活动](https://astro.unl.edu/naap/pos/naap_pos_sg.pdf)、[GeoGebra 椭圆演示](https://www.geogebra.org/m/EDRSvy2k)、[开普勒定律视频](https://www.youtube.com/watch?v=LjY7PiTFp0c) 和 [Physics Classroom 运动判断练习](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Name-That-Motion/Video/Video-Notes/VideoNotes.pdf) 用于设计轨道拖动、端点定位和方向判断反馈。
 - 参考美国国会图书馆的[教学用太阳系图版](https://www.loc.gov/static/classroom-materials/understanding-the-cosmos-changing-models-of-the-solar-system-and-the-universe/documents/solarSystem.pdf)与[天球平面图](https://www.loc.gov/resource/g3190.ct003802/)，以及[大都会艺术博物馆星盘](https://www.metmuseum.org/art/collection/search/923639)。用细刻线、放射纹与双色方向箭头区分背景和物理量，图形及交互均为原创，可离线使用。
+
+## P14 越往外走，转弯越慢？（mk-1-4-14）
+
+吴百诗上册印刷页 16，复习思考题 1.14。沿运动方向取正，s 为从起点量起的弧长。
+
+1. 先预测速率。若学生认为越往外走路程越长所以速度越大，请他比较相同时间内走过的弧长。
+2. 由 s = kt 得速率为 k，切向加速度为零。每隔 2 秒标一点，沿曲线相邻两点之间的弧长都是 4 米，弦长未必相同。
+3. 比较两个位置的曲率圆。圆心在局部法线上，通常不与螺旋极点重合。曲率半径反映这一点附近的弯曲程度。
+4. 本页示例取速率 2 m/s。内侧 A 点的曲率半径为 3 m，外侧 B 点为 9 m。法向加速度分别为 4/3、4/9 m/s²。红箭头使用同一标度，表示加速度，箭头末端不代表曲率中心。速度方向的转动速率 v/ρ 分别为 2/3、2/9 rad/s。
+5. 播放或拖动验证变化趋势。按题目通常设想，螺旋向外逐渐平缓，ρ 增大，所以法向加速度减小。题目没有给出轨道方程，单凭弧长正比于时间，无法保证任意螺旋线的曲率都单调下降。可追问：若途中又有一段急弯，哪一项加速度会变？
+
+### 演示模型与复核
+
+- 对数螺旋线 r = r₀ exp(bθ)，b = 0.2，r₀ 取 1/√(1+b²) 米。由 ds/dθ = r√(1+b²) 及切向角与极角之差恒定，得 ρ = ds/dθ = 1 m + bs。令 s = 2t（米、秒），得到 ρ = 1 + 0.4t。由 ρ 反求 θ，再按切向、法向绘图。每米 21 个画布单位，播放为两倍速，进度范围 0–30 秒。
+- 运行 `node courses/mechanics/kinematics-1-4/check-shell.mjs`。检验五步往返、等时点数量、A/B 半径及箭长、多个时刻的圆与轨道接触及半径垂直速度、播放暂停、回到起点和前页跳转。
+
+### 素材与设计
+
+- [MathWorld 对数螺旋](https://mathworld.wolfram.com/LogarithmicSpiral.html)、[GeoGebra 等角螺旋](https://www.geogebra.org/m/zsHgCvq7)、[曲率圆视频](https://www.youtube.com/watch?v=d1NSiH-ilcw) 与 [Physics Classroom 圆周运动活动](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Circular-and-Satellite-Motion/Uniform-Circular-Motion/Uniform-Circular-Motion-Exercise/CircMotionActivity.pdf) 用于设计参数模型、移动曲率圆、预判与定点比较。
+- 参考大都会艺术博物馆的[鹦鹉螺杯](https://www.metmuseum.org/art/collection/search/193582)、[贝壳工艺品](https://www.metmuseum.org/art/collection/search/185859) 和[芝加哥艺术博物馆的 Weston 摄影资料](https://archive.artic.edu/edwards/edward-weston/)。用金色细线和青色渐变塑造贝壳内壁，肋纹仅作装饰。轨道为数学模型，未把实物贝壳当作精确曲线。图形和动画均为原创，放映无需联网。

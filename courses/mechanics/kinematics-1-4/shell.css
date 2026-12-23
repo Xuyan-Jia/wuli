@@ -1,0 +1,16 @@
+.reveal .slides>section.shell14{width:1600px;height:900px;overflow:hidden;background:#092d34;color:#fff6df;text-align:left}
+.sh14-map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font:40px KaTeX_Main,var(--r-main-font)}
+.sh14-map text{paint-order:stroke;stroke:#092d34;stroke-width:6px;stroke-linejoin:round}
+.sh14-copy{position:absolute;left:64px;top:58px;width:768px;font:40px/1.42 var(--r-main-font)}
+.shell14 .cv-meta,.shell14 [role=status],.sh14-read{color:#85eed7}
+.reveal .shell14 h1{font:400 66px/1.25 'Zhuque Fangsong',serif;letter-spacing:2px;color:#fff6df;margin:28px 0 24px}
+.sh14-story{border-top:2px solid #86a9a2;padding-top:9px}
+.reveal .shell14 h2{font:600 42px/1.38 var(--r-main-font);color:#ffd185;margin:20px 0}
+.shell14 .sh14-story p{margin:19px 0}
+.shell14 .katex{font-size:1.05em}
+.shell14 button{font:40px KaTeX_Main,var(--r-main-font);padding:9px 18px;border:2px solid #ffd185;color:#ffd185;background:transparent;cursor:pointer;margin-right:18px}
+.shell14 button:hover,.shell14 button[aria-pressed=true]{color:#092d34;background:#ffd185}
+#sh14-time{display:block;width:656px;height:40px;accent-color:#ffd185;cursor:pointer;margin:21px 0}
+.sh14-read{font:40px/1.42 KaTeX_Main,var(--r-main-font)}
+.shell14[data-step="3"] .sh14-story p{margin:13px 0}
+.shell14 .sh14-values{display:flex;gap:64px;white-space:nowrap;padding:12px 0}
