@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="./rail.css">
 <link rel="stylesheet" href="./ramp.css">
 <link rel="stylesheet" href="./launch.css">
+<link rel="stylesheet" href="./stone.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -832,6 +833,65 @@
   <svg class="lc-sky" data-layout-unit="火箭升空演示" viewBox="0 0 600 900" role="img" aria-label="火箭从山谷竖直升空，位置随计算高度变化，火箭尺寸放大示意"></svg>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">学校《习题-上册》第一章第 7 题。按图上标值重绘，不按扫描图的像素量斜率。给的是竖直方向合加速度，不再减 g。初始高度取零。50 秒读燃尽前一瞬，不外推之后的运动。第一段高度为 t³/12。第二段的积分常量由交界处的速度和位置确定。漏掉 100 m/s 会少算 3000 m。点 20 s 定位并暂停，再点继续。图中火箭放大，尾焰为示意，时间压缩五倍。</aside>
+</section>
+<section class="stone" id="mk-1-3-11" data-step="0" data-background-color="#e9f1e8">
+  <svg class="stn-land" viewBox="0 0 1600 900" data-layout-unit="山涧频闪图" role="img" aria-label="从原点向下拍摄，石子的等时位置间距逐渐趋于相等"></svg>
+  <div class="stn-copy">
+    <div class="stn-meta">§ 1.3　 /　第一章习题 1　　线性阻力</div>
+    <h1>石子会越落越快吗？</h1>
+    <p>石子从原点静止下落，取 \(y\) 轴竖直向下。<br>已知 \(a=A-Bv\)，\(A,B\) 为正常量。求 \(v(t)\) 和 \(y(t)\)。</p>
+    <div class="stn-story">
+      <div>
+        <h2>等时间隔拍摄，相邻影像的间距如何变化？</h2>
+        <button data-gap="less">越来越小</button><button data-gap="limit">增大后趋于稳定</button>
+        <p id="stn-hint" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>加速度减小，速度还在增大。</h2>
+        <p>由 \(\dfrac{\mathrm dv}{\mathrm dt}=A-Bv\)，分离变量。</p>
+        <p class="stn-key">\(\displaystyle\int_0^{v(t)}\frac{\mathrm du}{A-Bu}=\int_0^t\mathrm ds=t\)</p>
+      </div>
+      <div hidden>
+        <h2>速度逐渐接近一个上限。</h2>
+        <p>\(\displaystyle\ln\frac{A}{A-Bv}=Bt\quad\Rightarrow\quad A-Bv=Ae^{-Bt}\)</p>
+        <p class="stn-key">\(\displaystyle v(t)=\frac AB(1-e^{-Bt})\quad\xrightarrow{t\to\infty}\quad\frac AB\)</p>
+      </div>
+      <div hidden>
+        <h2>速度曲线下的面积，给出下落距离。</h2>
+        <p>\(\displaystyle y(t)=\int_0^t\frac AB(1-e^{-Bs})\,\mathrm ds\)</p>
+        <p class="stn-key">\(\displaystyle y(t)=\frac AB\,t-\frac A{B^2}(1-e^{-Bt})\)</p>
+      </div>
+      <div hidden>
+        <h2>加速度趋于零，石子仍在下落。</h2>
+        <p>\(a(t)=Ae^{-Bt}>0\)，所以速率始终在增加。</p>
+        <p class="stn-key">当 \(t\to\infty\)，\(a\to0\)，而 \(v\to A/B\)（终极速率）。</p>
+      </div>
+      <div hidden>
+        <h2>把 \(B\) 加倍，终极速率会怎样变？</h2>
+        <p>固定 \(A=10\,\mathrm{m/s^2}\)，在同一时刻比较两次下落。</p>
+        <button data-drag="1">B = 1 s⁻¹</button><button data-drag="2">B = 2 s⁻¹</button>
+      </div>
+    </div>
+  </div>
+  <svg class="stn-chart" viewBox="0 0 550 275" data-layout-unit="速度曲线" role="img" aria-label="速度随时间递增，逐渐接近终极速率">
+    <path d="M68 32V226H525" stroke="#234849" fill="none" stroke-width="3"/>
+    <text x="24" y="40">v</text><text x="514" y="262">t</text><text x="31" y="245">0</text>
+    <path id="stn-fill" fill="#78bbb4" opacity=".48"/>
+    <path id="stn-asym" stroke="#ad421e" stroke-dasharray="9 6" stroke-width="3"/>
+    <text id="stn-cap" x="365" fill="#a43516">A/B</text>
+    <path id="stn-line" fill="none" stroke="#146768" stroke-width="5"/>
+    <circle id="stn-dot" r="9" fill="#ce4d1e"/>
+  </svg>
+  <div class="stn-info">
+    <div id="stn-caption"></div>
+    <div id="stn-lab" hidden>
+      <output id="stn-values"></output>
+      <input type="range" min="0" max="5" step="0.05" value="5" aria-label="下落时刻（秒）">
+      <button id="stn-play">重播</button>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">学校《习题-上册》第一章第 1 题。v 是速率，石子始终向下运动，故与速度分量相同。采用题设线性模型，不把它推广到所有空气阻力。由静止出发，先在 v 小于 A/B 的区间内分离变量，解表明任意有限时刻都满足这个条件。检查 y(0)=0、v(0)=0 及 y′=v。等时残影每秒一次，石子放大示意。演示取 A=10 m/s²、B 初值为 1 s⁻¹，B 加倍后终极速率由 10 降至 5 m/s，特征时间也减半。图中读数四舍五入，有限时间内并未真正达到上限。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

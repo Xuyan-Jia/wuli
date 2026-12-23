@@ -1,3 +1,4 @@
+import {initStone} from "./stone.js";
 import {initLaunch} from "./launch.js";
 import {initRamp} from "./ramp.js";
 import {initRail} from "./rail.js";
@@ -101,6 +102,7 @@ createSlides().then(deck=>{
   initRail(deck);
   initRamp(deck);
   initLaunch(deck);
+  initStone(deck);
   function update(){
     const n=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=n;

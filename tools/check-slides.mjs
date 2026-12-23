@@ -838,6 +838,45 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.keyboard.press('ArrowLeft');
     await ramp.waitFor();
     console.log(mode,viewport.width,'§1.3 P10 staged rocket launch passed');
+    await page.keyboard.press('ArrowRight');
+    await rocketPage.waitFor();
+    for(let i=0;i<6;i++)await page.keyboard.press('ArrowRight');
+    const stonePage=page.locator('#mk-1-3-11.present');
+    await stonePage.waitFor();
+    for(const n of [0,1,2,3,4,5,4,3,2,1,0]){
+      const prev=Number(await stonePage.getAttribute('data-step'));
+      if(n!==prev)await page.keyboard.press(n>prev?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-3-11[data-step="'+n+'"]');
+      assert.equal(await stonePage.locator('.katex-error').count(),0);
+      if(n===0){
+        await stonePage.locator('[data-gap="less"]').click();
+        assert.match(await stonePage.locator('#stn-hint').innerText(),/第二段/);
+        await stonePage.locator('[data-gap="limit"]').click();
+        assert.match(await stonePage.locator('#stn-hint').innerText(),/速率趋于常量/);
+      }
+      if(n===5){
+        const play=stonePage.locator('#stn-play'),slider=stonePage.locator('input');
+        const values=stonePage.locator('#stn-values');
+        assert.match(await values.innerText(),/9.93 m\/s\s+y = 40.07 m/);
+        await slider.fill('1');
+        await slider.blur();
+        assert.match(await values.innerText(),/6.32 m\/s\s+y = 3.68 m/);
+        await stonePage.locator('[data-drag="2"]').click();
+        assert.equal(await slider.inputValue(),'1');
+        assert.match(await values.innerText(),/4.32 m\/s\s+y = 2.84 m/);
+        assert.equal(await stonePage.locator('#stn-cap').textContent(),'5 m/s');
+        await slider.fill('0');
+        await slider.blur();
+        assert.equal(await stonePage.locator('#stn-echo use').count(),0);
+        await play.click();
+        await page.waitForFunction(()=>Number(document.querySelector('.stone.present input').value)>0);
+        await play.click();
+        await play.click();
+      }
+    }
+    await page.keyboard.press('ArrowLeft');
+    await rocketPage.waitFor();
+    console.log(mode,viewport.width,'§1.3 P11 linear drag and replay passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}

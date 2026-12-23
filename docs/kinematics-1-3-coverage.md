@@ -160,9 +160,25 @@
 - [NASA Rocket Modeler](https://www.nasa.gov/aeronautics/aeronautics-stem/bga/rocket-modeler-interactive-simulator/)和 [GeoGebra 运动图像](https://www.geogebra.org/m/yEUnXWRU)。借鉴发射、暂停观察和图形联动，让学生用题设曲线检验两个关键时刻。
 - [Artemis I 发射照片](https://www.flickr.com/photos/ulalaunch/52514502244)、[火箭发动机点火慢镜头](https://www.youtube.com/watch?v=0srs5jZ1qdg)和 [JPL 太空旅行海报](https://www.jpl.nasa.gov/galleries/visions-of-the-future/)。从照片和视频观察亮焰与地面烟团的形态，采用旅行海报的分层山景和日轮构图。所有插图、图像和动画均由本地 SVG 与代码生成，不加载外部媒体。
 
+## P11 石子会越落越快吗？
+
+学校《习题-上册》第一章第 1 题。承接 P10，将已知 a(t) 改为已知 a(v)。按题设以出发点为原点、竖直向下为正，v 为速率。仅讨论题给线性模型，A 的量纲为加速度，B 的量纲为时间的倒数。
+
+1. 等间隔记录位置。先看开始两段，再看末尾两段。等时位移增大，但增量越来越小。
+2. 写出 dv/dt = A − Bv。初值为零，在 v < A/B 区间分离变量，按初值确定积分下限。
+3. 得 v = (A/B)(1 − exp(−Bt))，有限时刻均小于 A/B，故分离变量时分母非零。
+4. 从原点出发，对速度积分得到 y = At/B − A(1 − exp(−Bt))/B²。用初值和导数复核。
+5. a = A exp(−Bt) 始终为正，逐渐趋于零。速率严格增加且有上限。图上曲线与虚线在末端极近，需区分视觉重叠与数学相等。
+6. 演示取 A = 10 m/s²，B 可取 1 或 2 s⁻¹。切换时保持时刻和刻度不变，比较终极速率和等时影像间距。每秒留下一个位置标记，5 s 时自动停下。数字保留两位小数。
+
+### 教学与视觉参考
+
+- [NASA 终端速度互动演示](https://www.nasa.gov/aeronautics/aeronautics-stem/bga/terminal-velocity-interactive/)、[终极速率实验视频](https://www.youtube.com/watch?v=C6vv5J4vhPI)。采用预测、改变单个参数、读图比较的课堂顺序，计算只使用本题给定的线性加速度关系。
+- [卡特博物馆频闪摄影《弹跳的高尔夫球》](https://www.cartermuseum.org/collection/bouncing-golf-ball-p1991326)与[大都会博物馆藏歌川广重《日本桥白雨》](https://www.metmuseum.org/art/collection/search/36977)。借鉴等时曝光、斜向雨线和远近色层，用朱红石子标记下落位置。山涧景物、运动图和交互均为本地原创 SVG 与代码，无外部资源依赖。
+
 ## 本节后续覆盖计划
 
-- 学校《习题-上册》第一章第 6 题用于从运动方程求加速度及轨迹，第 1、2 题用于从加速度反求运动，第 5 题用于约束关系。第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
+- 学校《习题-上册》第一章第 6 题用于从运动方程求加速度及轨迹，第 2 题用于从加速度反求运动，第 5 题用于约束关系。第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
 
 ## 研究与转化
 
