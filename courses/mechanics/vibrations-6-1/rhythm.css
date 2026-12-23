@@ -1,0 +1,35 @@
+/* §6.1 P05 — a comparative rhythm instrument: same scale, two independent oscillators. */
+.reveal .slides>section.vibration-rhythm{width:1600px;height:900px;overflow:hidden;text-align:left;background:#f5f0e5;color:#263e45}
+.vr-copy{position:absolute;left:72px;top:58px;width:602px;font:40px/1.43 var(--r-main-font)}
+.reveal .vibration-rhythm .vr-meta{font:26px KaTeX_Main,var(--r-main-font);letter-spacing:2.6px;color:#855b3d;margin:0}
+.reveal .vibration-rhythm h1{font:400 70px/1.22 'Zhuque Fangsong',serif;letter-spacing:.015em;color:#273b40;margin:30px 0 28px}
+.vr-story{border-top:2px solid #a49d8f;padding-top:25px}
+.reveal .vibration-rhythm h2{font:600 44px/1.3 var(--r-main-font);color:#9a4627;margin:0 0 23px;letter-spacing:normal}
+.reveal .vibration-rhythm .vr-story p{font:40px/1.43 var(--r-main-font);color:#263e45;margin:16px 0;text-wrap:pretty}
+.vr-equation{font:47px/1.45 KaTeX_Main,var(--r-main-font);white-space:nowrap;margin:16px 0}
+.vr-equation .katex{font-size:1em}.vr-small-formula{font-size:43px}
+.vr-highlight{border-left:6px solid #9a4627;background:#eadfcb;padding:10px 16px;color:#813f2b}
+.vr-accent{color:#206771}.vr-foot{position:absolute;left:72px;bottom:42px;color:#6d675d;font:24px/1.4 var(--r-main-font);letter-spacing:.06em}
+.vr-lab{position:absolute;left:700px;top:61px;width:854px}
+.vr-figure{display:block;width:854px;height:550px;font:28px KaTeX_Main,var(--r-main-font);fill:#c8d0cf}
+.vr-figure .vr-small{font:27px var(--r-main-font);fill:#c6d0cb}
+.vr-figure .vr-axis{font:29px KaTeX_Main,serif;fill:#c9d2d0}
+.vr-figure .vr-label{font:italic 35px KaTeX_Main,serif}
+.vr-controls{display:flex;align-items:center;gap:13px;margin-top:14px;padding:0 4px;font:28px var(--r-main-font)}
+.vr-controls button{font:30px/1.25 var(--r-main-font);border:1.5px solid #9e917e;background:#eee3d1;color:#263e45;padding:9px 16px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.vr-controls button:focus-visible,.vr-controls input:focus-visible,.vr-params select:focus-visible{outline:3px solid #206771;outline-offset:3px}
+.vr-controls #vr-play{min-width:151px}.vr-controls input{flex:1;min-width:110px;height:32px;accent-color:#206771;cursor:pointer}
+.vr-controls output{font:30px KaTeX_Main,serif;min-width:132px;text-align:right}
+.vr-params{display:flex;align-items:center;gap:12px;margin:14px 4px 0;font:31px KaTeX_Main,var(--r-main-font)}
+.vr-params select{min-width:145px;font:30px KaTeX_Main,var(--r-main-font);color:#263e45;background:#f4eadd;border:1.5px solid #9e917e;padding:5px 7px;cursor:pointer;border-radius:2px}
+.vr-params select:disabled{opacity:1;color:#6e685e;background:#ede7dc;cursor:default}
+.vr-params .vr-param{display:flex;align-items:center;gap:8px}
+.vr-readouts{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:15px 3px 0;padding:12px 4px 0;border-top:1px solid #b7ab97;font:31px KaTeX_Main,serif;white-space:nowrap;font-variant-numeric:tabular-nums;color:#263e45}
+.vr-readouts #vr-period,.vr-readouts #vr-freq,.vr-readouts #vr-omega{color:#206771}
+.vr-lab-note{font:26px/1.25 var(--r-main-font);color:#6c6456;margin:12px 6px 0}
+.vibration-rhythm [hidden]{display:none!important}
+
+.vibration-rhythm[data-step="2"] .vr-story p{margin:13px 0}
+.vibration-rhythm[data-step="2"] .vr-equation{margin:10px 0;line-height:1.24}
+.vibration-rhythm[data-step="3"] .vr-story p{margin:12px 0}
+.vibration-rhythm[data-step="3"] .vr-equation{margin:12px 0;line-height:1.27}

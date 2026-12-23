@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./law.css">
 <link rel="stylesheet" href="./kinematics.css">
 <link rel="stylesheet" href="./diagnosis.css">
+<link rel="stylesheet" href="./rhythm.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -345,6 +346,87 @@
   <div class="vd-foot">教材想 6.2–6.3 · 质量为常量 · 图为数学模型</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷页111 想6.2、6.3：先用投票或同桌讨论判断八个式子，①、⑦满足动力学形式，质量恒定；②、④、⑥、⑧非线性且平方项不随位移过零变号，③、⑤正比例方向离开平衡点。图为纵轴按各自系数绝对值归一化的示意，等量横轴取无量纲位置。二次判题为想6.3：左图 I 为a−x负斜率直线，右图 III 为v−x椭圆。取A&gt;0、ω&gt;0、φ=0、θ=ωt+φ。由 x/A=cosθ，v/(Aω)=−sinθ 消去时间，得到椭圆方程。分别以 A 和 Aω、Aω² 归一化的坐标不等同真实尺寸；归一化的 v−x 关系在等比例坐标下是单位圆，按屏幕不同横纵标度画为椭圆。时间探针播放时两图的 x 坐标始终相同，v−x 轨迹顺时针。此处逻辑与第一章 §1.3 P12 呼应。播放为慢放。等价正弦表达式留在初相页与不同出发状态合讲。</aside>
+</section>
+<section id="mk-6-1-05" class="vibration-rhythm" data-step="0" data-background-color="#f5f0e5" aria-label="简谐振动的振幅周期频率和角频率">
+  <div class="vr-copy">
+    <p class="vr-meta">悟理　/　§6.1　简谐振动　/　05</p>
+    <h1>振动的尺度与节奏</h1>
+    <div class="vr-story">
+      <div>
+        <h2>振幅 A：振动的尺度。</h2>
+        <div class="vr-equation">\(A=\max|x(t)|\)</div>
+        <p>物体离开平衡位置的最大距离。振幅取正值，由初始条件决定。</p>
+        <p>两端之间的距离为 \(2A\)，不是 A。</p>
+        <p class="vr-highlight">只改变振幅，节奏会改变吗？</p>
+      </div>
+      <div hidden>
+        <h2>周期 T：运动状态重复。</h2>
+        <p>一次完整振动的最短正时间（s）。</p>
+        <p>位置、速度复原，才回到原运动状态。</p>
+        <div class="vr-equation">\(\omega T=2\pi\)</div>
+        <div class="vr-equation vr-highlight">\(\displaystyle T=\frac{2\pi}{\omega}\)</div>
+      </div>
+      <div hidden>
+        <h2>频率 ν 与角频率 ω。</h2>
+        <p>频率：每秒完整振动的次数（Hz，也记作 f）。</p>
+        <div class="vr-equation vr-accent">\(\nu=1/T,\quad\omega=2\pi\nu\)</div>
+        <p>角频率：余弦自变量每秒增加的弧度（rad/s）。</p>
+        <div class="vr-equation vr-small-formula">\(x=A\cos(2\pi t/T+\varphi)\)</div>
+        <div class="vr-equation vr-small-formula">\(\phantom{x}=A\cos(2\pi\nu t+\varphi)\)</div>
+      </div>
+      <div hidden>
+        <h2>弹簧振子的固有节奏。</h2>
+        <div class="vr-equation">\(T=2\pi\sqrt{m/k}\)</div>
+        <div class="vr-equation vr-accent">\(\displaystyle\nu=\frac1{2\pi}\sqrt{k/m}\)</div>
+        <p>固定 k，m 增则变慢；固定 m，k 增则变快。</p>
+        <p>固有周期、频率由 m、k 决定，与振幅无关。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vr-lab" data-no-advance>
+    <svg class="vr-figure" id="vr-svg" data-layout-unit="双振子位置标尺和时间轨迹" viewBox="0 0 854 550" role="img" aria-label="两理想弹簧振子的同步位置标尺和共同时间轴，基准振子固定参数，实验振子可调，图示振幅、周期和一秒时间窗。">
+      <defs><pattern id="vr-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#b0bfbd" stroke-opacity=".09"/></pattern><marker id="vr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#b8c5c4"/></marker></defs>
+      <rect x="2" y="2" width="850" height="546" rx="3" fill="#202b31" stroke="#788b8b" stroke-width="2"/>
+      <rect x="18" y="18" width="818" height="514" fill="url(#vr-grid)"/>
+      <path d="M18 40V18H40M814 18H836V40M18 510V532H40M814 532H836V510" stroke="#bd956f" stroke-width="1.5" fill="none"/>
+      <text x="32" y="37" class="vr-small">基准：A = 0.20 m，k = 20 N/m，m = 1 kg</text>
+      <text x="41" y="83" class="vr-small" fill="#aebdc0">基准</text>
+      <text x="41" y="143" class="vr-small" fill="#8bd5d1">实验</text>
+      <g stroke="#7d9394" stroke-width="1.7" fill="none"><path d="M160 77H794M160 137H794" marker-end="url(#vr-arrow)"/><path d="M477 53V186" stroke-dasharray="5 5" stroke="#c9d2d0"/></g>
+      <line id="vr-rail-base" x1="325" x2="629" y1="77" y2="77" stroke="#b8c5c4" stroke-width="5" opacity=".55"/>
+      <line id="vr-rail-exp" y1="137" y2="137" stroke="#89d5d1" stroke-width="6" opacity=".56"/>
+      <path id="vr-endpoints" fill="none" stroke="#89d5d1" stroke-width="2.5"/>
+      <circle id="vr-base-mass" cy="77" r="12" fill="#b7c6ca" stroke="#202b31" stroke-width="3"/>
+      <circle id="vr-exp-mass" cy="137" r="14" fill="#89d5d1" stroke="#202b31" stroke-width="3"/>
+      <path id="vr-amp-rail" stroke="#efa873" stroke-width="2" fill="none"/><text id="vr-amp-rail-label" y="190" text-anchor="middle" class="vr-label" fill="#efa873">A</text>
+      <text x="477" y="190" text-anchor="middle" class="vr-axis">O</text><text x="795" y="163" text-anchor="end" class="vr-axis">x/m</text>
+      <path d="M28 201H826" stroke="#9aaba8" stroke-opacity=".55"/>
+      <g id="vr-one-sec" visibility="hidden"><rect x="110" y="250" width="111.667" height="250" fill="#cda477" opacity=".13"/><path d="M110 250V500M221.667 250V500" stroke="#cda477" stroke-width="1.6" stroke-dasharray="5 5"/><text x="165.833" y="247" text-anchor="middle" fill="#efa873" class="vr-axis">1 s</text></g>
+      <g id="vr-gridlines" stroke="#9eadaa" stroke-opacity=".24" stroke-dasharray="4 6" fill="none"></g>
+      <path d="M96 375H802" stroke="#bcc8c6" stroke-width="2" fill="none" marker-end="url(#vr-arrow)"/><path d="M110 500V251" stroke="#bcc8c6" stroke-width="2" fill="none" marker-end="url(#vr-arrow)"/>
+      <g id="vr-ticks" class="vr-axis"></g>
+      <text x="35" y="242" class="vr-label">x/m</text><text x="834" y="408" text-anchor="end" class="vr-label">t/s</text>
+      <path id="vr-base-curve" stroke="#b7c6ca" stroke-width="3.8" stroke-dasharray="10 7" fill="none" opacity=".83" stroke-linejoin="round"/>
+      <path id="vr-exp-curve" stroke="#89d5d1" stroke-width="4.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path id="vr-envelopes" stroke="#efa873" stroke-width="1.55" stroke-dasharray="6 6" fill="none" opacity=".74"/>
+      <path id="vr-amp" stroke="#efa873" stroke-width="2.5" fill="none"/><text id="vr-amp-label" x="826" class="vr-label" text-anchor="middle" fill="#efa873">A</text>
+      <g id="vr-period-mark" visibility="hidden"><path id="vr-period-line" fill="none" stroke="#efa873" stroke-width="2.5"/><text id="vr-period-label" y="221" text-anchor="middle" class="vr-label" fill="#efa873">T</text><circle id="vr-period-start" r="6.5" fill="#efa873"/><circle id="vr-period-end" r="6.5" fill="#efa873"/></g>
+      <path id="vr-cursor" stroke="#f0debc" stroke-width="1.8" stroke-dasharray="5 5" fill="none"/>
+      <circle id="vr-base-dot" r="6.5" fill="#b7c6ca" stroke="#202b31" stroke-width="2"/>
+      <circle id="vr-exp-dot" r="7.5" fill="#89d5d1" stroke="#202b31" stroke-width="2"/>
+    </svg>
+    <div class="vr-controls"><button type="button" id="vr-play">播放</button><button type="button" id="vr-reset">复位</button><input id="vr-scrub" type="range" min="0" max="6" step="0.005" value="0.28" aria-label="时刻探针"><output id="vr-time">t = 0.280 s</output></div>
+    <div class="vr-params">
+      <div class="vr-param"><label for="vr-A">A</label><select id="vr-A" aria-label="实验振幅"><option value="0.1">0.10 m</option><option value="0.2">0.20 m</option><option value="0.3" selected>0.30 m</option></select></div>
+      <div class="vr-param"><label for="vr-k">k</label><select id="vr-k" aria-label="实验劲度系数" disabled><option value="10">10 N/m</option><option value="20" selected>20 N/m</option><option value="40">40 N/m</option></select></div>
+      <div class="vr-param"><label for="vr-m">m</label><select id="vr-m" aria-label="实验质量" disabled><option value="1" selected>1 kg</option><option value="2">2 kg</option><option value="4">4 kg</option></select></div>
+    </div>
+    <div class="vr-readouts"><output id="vr-x" aria-label="实验位移">x = +0.096 m</output><output id="vr-v" aria-label="实验速度" hidden>v = 0.00 m/s</output><output id="vr-period" aria-label="实验周期" hidden>T = 1.405 s</output><output id="vr-freq" aria-label="实验频率" hidden>ν = 0.712 Hz</output><output id="vr-omega" aria-label="实验角频率" hidden>ω = 4.47 rad/s</output></div>
+    <p class="vr-lab-note" id="vr-note">同一时间轴，实线为实验，虚线为基准。</p>
+  </div>
+  <div class="vr-foot">理想水平弹簧振子 · 统一坐标标度 · 教学慢放</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷页111–112 振幅、周期、频率、角频率定义，式(6.8)–(6.10)；参考课件9–10页。两个互不耦合的理想振子均取φ=0，从右端静止释放。基准 A=.20m、k=20 N/m、m=1kg；实验 A 可选 .10/.20/.30m，k=10/20/40N/m、m=1/2/4kg，后两项第四拍才可以调整。统一横轴0–6s、纵轴−.30至+.30m；上方标尺共享位移尺度；虚线基准、实线实验。第二拍标记实验曲线上 t=0、T 两个相同状态，v=0、x=A；非零简谐运动状态最短正重复间隔满足 ωT=2π。第三拍阴影显示一个1秒窗口，并用 ν=1/T、ω=2πν 解释频率（循环数率可非整数）与每秒弧度变化率。第四拍 T=2π√(m/k)、ν=(1/2π)√(k/m)，改变 k/m 即可比较固有节奏，与 A 无关。播放6s的模型时间以约12s教学慢放。等价正弦式与想6.4 留待初相页，学校题1在初值例题处理。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
