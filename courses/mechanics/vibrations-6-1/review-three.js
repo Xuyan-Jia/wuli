@@ -11,12 +11,12 @@ export function initReviewThree(deck){
  function create(tag,a,parent){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(a))el.setAttribute(k,v);parent.append(el);return el}
  for(let i=0;i<5;i++){const parent=get('ratio-rows'),y=455+i*31;
   const label=create('text',{x:30,y:y+21,class:'vrev-axis'},parent);label.textContent=names[i];
-  create('rect',{x:290,y,width:440,height:22,fill:'#34494c'},parent);
+  create('rect',{x:290,y,width:360,height:22,fill:'#34494c'},parent);
   create('rect',{id:'vrev-ratio-'+i,x:290,y,width:0,height:22,fill:'#edb77e'},parent);
   const text=create('text',{id:'vrev-ratio-label-'+i,x:824,y:y+21,'text-anchor':'end',class:'vrev-axis'},parent);text.textContent='?';
  }
  function drawRatios(){for(let i=0;i<5;i++){const showAnswer=step===2,n=showAnswer?correct[i]:ratios[i];
-  set('ratio-'+i,{width:110*n,fill:showAnswer?(ratios[i]&&ratios[i]===correct[i]?'#a0d9d1':'#edb77e'):'#8da19b'});
+  set('ratio-'+i,{width:90*n,fill:showAnswer?(ratios[i]&&ratios[i]===correct[i]?'#a0d9d1':'#edb77e'):'#8da19b'});
   const a=get('ratio-label-'+i);a.textContent=n?(showAnswer&&ratios[i]?(ratios[i]===n?'✓ ':'原选 '+ratios[i]+' → '):'')+'×'+n:'?';a.setAttribute('class','vrev-axis '+(showAnswer&&ratios[i]?(ratios[i]===n?'vrev-ok':'vrev-adjust'):'vrev-ratio-choice'));
   slide.dataset['ratio'+i]=String(ratios[i]);
  }get('ratio-title').textContent=step===2?'答案：实际倍数':'预测：变为原来的几倍？'}

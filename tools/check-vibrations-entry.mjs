@@ -1455,8 +1455,8 @@ async function checkP31(page,mode,viewport){
     if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p31-${n}.png`});
   };
   await verify(.125);await capture(0);await seek(.5);await verify(.5);await capture('negative-force');
-  await gotoStep(1);await verify(0);await capture(1);const guesses=[1,2,2,2,4];for(let i=0;i<5;i++){await get('predictions').locator(`select[data-ratio="${i}"]`).selectOption(String(guesses[i]));near(Number(await get('ratio-'+i).getAttribute('width')),110*guesses[i])}
-  await capture('predictions');await gotoStep(2);await verify(0);for(let i=0;i<5;i++){near(Number(await get('ratio-'+i).getAttribute('width')),110*answers[i]);assert.match(await get('ratio-label-'+i).textContent(),new RegExp('×'+answers[i]))}await capture(2);
+  await gotoStep(1);await verify(0);await capture(1);const guesses=[1,2,2,2,4];for(let i=0;i<5;i++){await get('predictions').locator(`select[data-ratio="${i}"]`).selectOption(String(guesses[i]));near(Number(await get('ratio-'+i).getAttribute('width')),90*guesses[i])}
+  await capture('predictions');await gotoStep(2);await verify(0);for(let i=0;i<5;i++){near(Number(await get('ratio-'+i).getAttribute('width')),90*answers[i]);assert.match(await get('ratio-label-'+i).textContent(),new RegExp('×'+answers[i]))}await capture(2);
   await seek(.5);await verify(.5);await capture('amplitude-negative');await gotoStep(3);let s=await verify(0);near(s.right,0);near(s.left,0);await capture(3);for(const q of [.25,.5,.75,1])await seek(q),await verify(q);
   await get('reset').click();await verify(0);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-31').dataset.u)>.04);await get('play').click();const paused=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),paused);
   for(const n of [2,1,0]){await gotoStep(n);await verify(n===0?.125:0)}
