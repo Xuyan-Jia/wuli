@@ -1,0 +1,14 @@
+.reveal .slides>section.ranging{width:1600px;height:900px;overflow:hidden;background:radial-gradient(circle at 75% 43%,#14483f,#062a2b 38%,#061e24 75%);color:#fcf5df;text-align:left}
+.rg-copy{position:absolute;left:63px;top:48px;width:761px;font:40px/1.46 var(--r-main-font)}
+.rg-meta{font:29px KaTeX_Main,var(--r-main-font);color:#a1d9c9;letter-spacing:3px}
+.reveal .ranging h1{font:400 66px/1.25 'Zhuque Fangsong',serif;white-space:nowrap;color:#fff3d7;margin:31px 0 25px}
+.rg-story{padding-top:12px;border-top:1px solid #60948b}
+.reveal .ranging h2{color:#ffcd75;font:600 42px/1.4 var(--r-main-font);margin:16px 0}
+.ranging .rg-copy p{margin:19px 0}
+.ranging .katex{font-size:1.04em}
+.ranging .rg-key,#rg-hint{color:#80f9e0}
+.ranging button{font:40px KaTeX_Main,var(--r-main-font);background:#113938;color:#fff6dc;border:2px solid #85bdab;margin-right:15px;padding:10px 20px;cursor:pointer}
+.ranging button:hover,.ranging button[aria-pressed=true]{background:#ffd37e;color:#112e33;border-color:#ffd37e}
+.rg-controls input{display:block;width:652px;accent-color:#ffca68;height:42px;margin:22px 0;cursor:pointer}
+.rg-art{position:absolute;right:0;top:0;width:800px;height:900px;pointer-events:none;font:32px KaTeX_Main,var(--r-main-font);fill:#e3f6e2}
+#rg-display{position:absolute;right:18px;width:750px;top:740px;text-align:center;white-space:pre;font:40px/1.34 KaTeX_Main,var(--r-main-font);color:#fff2cf}

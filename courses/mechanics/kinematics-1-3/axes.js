@@ -1,3 +1,4 @@
+import {initRadar} from "./radar.js";
 import {initTrace} from "./trace.js";
 import {initDock} from "./dock.js";
 import {initPhase} from "./phase.js";
@@ -109,6 +110,7 @@ createSlides().then(deck=>{
   initPhase(deck);
   initDock(deck);
   initTrace(deck);
+  initRadar(deck);
   function update(){
     const n=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=n;

@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="./phase.css">
 <link rel="stylesheet" href="./dock.css">
 <link rel="stylesheet" href="./trace.css">
+<link rel="stylesheet" href="./radar.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -1068,6 +1069,64 @@
   <div id="xt-caption"></div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">学校《习题-上册》第一章第 6 题。题给 x、纵向速度与 y 初值。a 是常量，带箭头的 a 表示加速度。右图以米为单位，两轴等比例，箭头各自按比例缩放，只比较方向。一般解为 x=aeᵏᵗ、y=be⁻ᵏᵗ，轨迹还受时间范围和参数符号限制。若 k=0，质点静止；若 a 或 b 为零，运动限制在坐标轴上，不能仅用 xy=0 代表整条轨迹。图中虚线示意延长部分，实线仅示范前两秒。面积读数由未舍入的坐标计算。</aside>
+</section>
+<section class="ranging" id="mk-1-3-15" data-step="0" data-background-color="#061f23">
+  <div class="rg-copy">
+    <div class="rg-meta">§ 1.3　 /　复习思考题 1.7、1.8</div>
+    <h1>径向速度为零，就停了？</h1>
+    <div class="rg-story">
+      <div>
+        <p>从原点 \(O\) 测距，记 \(r=|\vec r|\)。<br>质点的位矢为（采用 SI 单位）</p>
+        <p class="rg-key">\(\vec r=2t\,\vec i+(19+2t^2)\,\vec j\)</p>
+        <h2>在 \(t=0\) 时，\(\dot r=0\)。速率是多少？</h2>
+        <button data-rate="0">0 m/s</button><button data-rate="2">2 m/s</button><button data-rate="4">4 m/s</button>
+        <p id="rg-hint" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>先对位矢求导，再取大小。</h2>
+        <p>\(\vec r=2t\,\vec i+(19+2t^2)\,\vec j\)</p>
+        <p>\(\vec v=2\,\vec i+4t\,\vec j,\qquad\vec a=4\,\vec j\)</p>
+        <p class="rg-key">\(r=\sqrt{4t^2+(19+2t^2)^2}\)</p>
+        <p class="rg-key">\(v=\sqrt{4+16t^2},\qquad a=4\)</p>
+        <p>在 \(t=0\) 时，质点正以 \(2\,\mathrm{m/s}\) 向右运动。</p>
+      </div>
+      <div hidden>
+        <h2>测距能读出哪部分速度？</h2>
+        <p>对 \(r^2=x^2+y^2\) 求导，得</p>
+        <p class="rg-key">\(\displaystyle \dot r=\frac{\vec r\cdot\vec v}{r}=v\cos\theta\)</p>
+        <p>\(\theta\) 为位矢与速度的夹角。距离的变化率就是径向速度。</p>
+        <p>\(t=0\) 时两者垂直，故 \(\dot r=0\)。</p>
+        <button data-time="0">0 s</button><button data-time="1">1 s</button>
+      </div>
+      <div hidden>
+        <h2>再求一次导数，能得到加速度大小吗？</h2>
+        <p>对 \(r\dot r=\vec r\cdot\vec v\) 再求导。</p>
+        <p>\(\dot r^2+r\ddot r=v^2+\vec r\cdot\vec a\)</p>
+        <p>代入 \(t=0\) 时的值，得到</p>
+        <p class="rg-key">\(\displaystyle\ddot r=\frac{2^2+19\times4}{19}=\frac{80}{19}\)</p>
+        <p>而 \(|\vec a|=4\,\mathrm{m/s^2}\)。两者不同。</p>
+      </div>
+      <div hidden>
+        <h2>拖动时刻，比较两个读数。</h2>
+        <p>青色箭头表示速度，黄色箭头表示<br>它沿位矢方向的投影。</p>
+        <p class="rg-key">\(|\dot r|\leq|\vec v|\)</p>
+        <p>当速度与位矢共线时，两者大小相等。</p>
+        <div class="rg-controls"><input type="range" min="0" max="2" step="0.01" value="0" aria-label="时刻（秒）"><button id="rg-play">播放</button><button id="rg-reset">回到起点</button></div>
+      </div>
+      <div hidden>
+        <h2>回到例 1.3，田鼠跑得慢吗？</h2>
+        <p>\(t=15\,\mathrm s\) 时，按 SI 单位写出分量。</p>
+        <p>\(\vec r=(66.25,-57)\)<br>\(\vec v=(-2.1,-2.5)\)<br>\(\vec a=(-0.62,0.44)\)</p>
+        <p class="rg-key">\(|\dot r|\approx0.04,\quad|\vec v|\approx3.26\)</p>
+        <p>\(|\ddot r|\approx0.64,\quad|\vec a|\approx0.76\)</p>
+        <p>田鼠几乎沿等距圆的切线奔跑。</p>
+      </div>
+    </div>
+  </div>
+  <svg class="rg-art" viewBox="0 0 800 900" data-layout-unit="测距与速度投影" role="img" aria-label="以原点为中心的等距圆、运动轨迹、速度及其径向投影"></svg>
+  <output id="rg-display"></output>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 12 页复习思考题 1.7、1.8。径向速度即距离的瞬时变化率。等距圆是参照线，白色轨迹是实际路径。r 为到原点的距离，r 大于零时投影公式成立。测距只给出径向速度，垂直于径向的运动也会影响距离的二阶导数。第 3 步切换至 1 秒，观察速度在径向上的正交投影。第 4 步橙色箭头为加速度，与速度用不同标尺。第 6 步切换至田鼠例题，轨迹和标尺改变。由未舍入的分量代入得距离一阶导数约 0.03862 m/s，二阶导数约 −0.63500 m/s²。复习题中先取模再求导的方法一般不成立。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

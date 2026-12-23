@@ -228,7 +228,27 @@
 
 独立测试从仓库根目录运行 `node courses/mechanics/kinematics-1-3/check-trace.mjs`，Chromium 路径与全站测试使用同一环境变量。
 
+## P15 径向速度为零，就停了？
+
+吴百诗上册第 12 页复习思考题 1.7、1.8，结合第 8 页例 1.3。承接上页的分量求导。用同心圆显示与原点的距离，用白色曲线显示轨迹。射线指向当前质点，扇形光带只作视觉提示。
+
+1. 选出 t = 0 的速率。纵向速度为零，横向速度为 2 m/s。此刻位矢与速度垂直，距离的一阶导数为零。
+2. 依次求位矢、速度和加速度的模。数值取 SI 单位，速率为 √(4 + 16t²)，加速度大小为 4。
+3. 从位矢点乘自身出发，推出距离变化率等于速度在径向上的投影（r > 0）。切换 0 s、1 s，观察青色速度与黄色投影。
+4. 再求导得 r r″ = v² + r⃗ · a⃗ − (r′)²。在零时刻，距离二阶导数为 80/19 m/s²，与加速度大小 4 m/s² 不同。
+5. 在 0 至 2 s 内拖动或慢放，观察投影与速率的差异。速度和投影使用同一标尺。取模后再求导一般不能恢复矢量导数的大小。
+6. 切回田鼠的等比例轨迹。15 s 时，距离变化率为 0.03862 m/s，速率为 3.26497 m/s。距离二阶导数为 −0.63500 m/s²，加速度大小为 0.76026 m/s²。田鼠此时主要在横穿视线。
+
+### 教学与视觉参考
+
+- [ESA 径向速度动画](https://www.esa.int/media/detecting-exoplanets-with-radial-velocity)、[径向速度法视频](https://www.youtube.com/watch?v=9NaFu-wou8I)和 [GeoGebra 矢量投影](https://www.geogebra.org/m/scBsXwxq)。将沿视线分量、投影垂线和可调时刻放在一幅图中，数据均使用教材题设。
+- [雷达屏幕图像](https://www.colourbox.com/image/green-radar-screen-with-dots-image-28895114)和 [Physics Classroom 矢量互动练习](https://www.physicsclassroom.com/getContentAsset/e84519e7-a47a-4bb6-b951-111926d58bf9/a7b0f33b-0cd6-405f-bda0-c4264cc9ff84/vectoradditioninteractive)。以环形刻度、发光点和短反馈组织预测与验证。所有图形及动画均由本地 SVG 和脚本生成。
+
+独立测试从仓库根目录运行 `node courses/mechanics/kinematics-1-3/check-radar.mjs`，Chromium 路径变量同全站测试。
+
 ## 本节后续覆盖计划
+
+教材第 12 页复习思考题 1.9–1.11 留给抛体运动的比较与辨析。
 
 - 学校《习题-上册》第一章第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
 
