@@ -208,8 +208,15 @@
 - 教学研究：[Harvard Tuning Forks](https://sciencedemonstrations.fas.harvard.edu/presentations/tuning-forks) 的音叉频率演示，[MIT SHM Problem Solving](https://ocw.mit.edu/courses/res-8-005-vibrations-and-waves-problem-solving-fall-2012/pages/problem-solving-videos/simple-harmonic-motion-and-introduction-to-problem-solving-1/) 的初始条件解题视频，[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 初相与方向，[Science Museum Group Lissajous tuning forks](https://collection.sciencemuseumgroup.org.uk/objects/co5935/tuning-forks-and-stands-for-showing-lissajous-figures) 的音叉科学可视化历史。转化为真实时间标度下的尖端观察、计时起点与波形比较。
 - 艺术科技研究：[Science Museum Group 古典音叉](https://collection.sciencemuseumgroup.org.uk/objects/co77909/tuning-fork-tuning-fork) 的 U 型金属结构，[Met Berenice Abbott《Periodic Straight Waves》](https://www.metmuseum.org/art/collection/search/265861) 的科学摄影节律与光线；用原创铜色器具、极简刻度与周期曲线表达频率和相位之美，不复制原图或藏品影像。
 
+### P30 超前却后到？
+
+- 教材印刷页119例6.7（专用教材 PDF 第11页原题与原图、解答实际渲染核对）。两质点沿 x 轴同方向、同振幅 A、同周期 T=5s；x₁₀=√2A/2、v₁₀<0，x₂₀=−A（v₂₀=0）。ω=2π/5rad/s，φ₁=π/4、φ₂=π，xᵢ=Acos(ωt+φᵢ)。定义 Δφ=φ₂−φ₁=3π/4，2相位超前1且相差恒定。首次过平衡位置：1逆时针到 θ₁=π/2，需转 π/4，t₁=T/8=0.625s（速度负）；2到 θ₂=3π/2，需转 π/2，t₂=T/4=1.25s（速度正）。故质点1先过平衡点，并不与2相位超前矛盾：比较下一次过零而未限定同方向，两个目标相位不同。为 §6.2 同频相位关系铺垫，不提前进行合成。
+- 原创两质点共同计时图版：按 A 归一化两位置标尺、同尺度色彩编码，速度箭头按 Aω 归一化且独立于位移长度。第一拍依据初态预测谁先过 O；第二拍初相几何；第三拍共同旋转矢量与固定内弧相差，两个实际物理秒的位移图，最后一拍从初态到各自第一次过零目标的两段固定外弧、实际横轴首过零的精确标志与两精确时刻按钮。矢量、水平位置、速度、时间探针均由统一 t 计算，两个质点独立、无相互作用，时间图 0–5s，慢放、暂停、拖动、复位及逆序揭示，离页停止。
+- 教学研究：[UNSW Physclips Phasor Addition](https://animations.physics.unsw.edu.au/jw/phasor-addition.html) 同频矢量和固定相差的动画，[OpenStax §16.6](https://openstax.org/books/college-physics/pages/16-6-uniform-circular-motion-and-simple-harmonic-motion) 的圆周投影，[MIT SHM Problem Solving](https://ocw.mit.edu/courses/res-8-005-vibrations-and-waves-problem-solving-fall-2012/pages/problem-solving-videos/simple-harmonic-motion-and-introduction-to-problem-solving-1/) 的模型与解题视频，[Harvard Mazur Peer Instruction](https://mazur.harvard.edu/presentations/turning-your-neighbor-peer-instruction) 的先预测再核对。转化为一次预测、相位不变的共转图、不同的首次事件及可点选精确时间。
+- 艺术科技研究：[MoMA Josef Albers《Graphic Tectonic》](https://www.moma.org/collection/works/65878) 的几何线条与结构，[MoMA《Ascension》](https://www.moma.org/collection/works/65881) 的方向组织，[Science Museum Group harmonograph](https://collection.sciencemuseumgroup.org.uk/objects/co60159/harmonograph-by-newton-1909) 的仪器刻度。用原创圆环计时器、双色相位半径与固定外弧、同一时间轴凸显角差与事件的区别，未复制外图。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 例6.7（页119），以及本节复习题。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
+1. 本节复习思考题 6.1–6.9（页119），逐项核对原题；已覆盖想想看6.1–6.15，按课堂例题与作业妥善分配复习题。
 
 ## §6.2 谐振动的合成（待制作）
 

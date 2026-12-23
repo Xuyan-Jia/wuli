@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="./rotating-shadow.css">
 <link rel="stylesheet" href="./phase-reading.css">
 <link rel="stylesheet" href="./tuning-fork.css">
+<link rel="stylesheet" href="./first-crossing.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -3107,6 +3108,126 @@
   <div class="vfork-foot">教材例 6.6 · 音叉 · 旋转矢量与初始条件</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷页118–119例6.6 原题图与解实际核对。A=1.0mm=0.1cm，ω=6.28×10² rad/s=628rad/s。三个计时起点：①通过平衡位置向 x 正方向，x₀=0、v₀&gt;0，φ=3π/2（或−π/2）；②负侧最远，x₀=−A、v₀=0，φ=π；③正侧距平衡位置 A/2 且向平衡处运动，x₀=A/2、v₀&lt;0，φ=π/3。各运动方程 x=1.0cos(628t+φ) mm，t 用秒；教材写 0.1cos(6.28×10²t+φ) cm 等价。T=2π/628≈10.005 ms、速度最大值 Aω=0.628m/s。模型只分析右叉尖水平简谐振动，两叉尖在基频反相模式作示意镜像运动，固定根部，弯曲形状是示意非弹性梁计算，叉尖位移放大50px/mm，与整体尺寸不同比例。时间图真实毫秒刻度，速度矢量仅独立比例，旋转矢量与尖端位置、速度、曲线和初值同步。播放为慢放；三初态等价于同一理想振动不同计时起点，不是不同频率音叉。四拍可逆。</aside>
+</section>
+<section id="mk-6-1-30" class="vibration-first-crossing" data-step="0" data-background-color="#f4efe5" aria-label="例6.7，两振子相位差与首次经过平衡位置">
+  <div class="vcross-copy">
+    <p class="vcross-meta">悟理　/　§6.1　简谐振动　/　30</p>
+    <h1>超前却后到？</h1>
+    <div class="vcross-story">
+      <div>
+        <h2>例 6.7</h2>
+        <p>两质点沿 \(x\) 轴做同方向、同振幅的简谐振动，周期均为 5 s。</p>
+        <div class="vcross-equation">\(x_{10}=\tfrac{\sqrt2}{2}A,\quad v_{10}&lt;0\)</div>
+        <div class="vcross-equation">\(x_{20}=-A,\quad v_{20}=0\)</div>
+        <p>求初相差及各自第一次经过平衡位置的时刻。</p>
+        <p class="vcross-prompt">先猜一猜：谁先经过 O？</p>
+      </div>
+      <div hidden>
+        <h2>① 初态决定初相</h2>
+        <p>两质点的角频率相同：</p>
+        <div class="vcross-equation">\(\omega=\tfrac{2\pi}{5}\,\mathrm{rad/s}\)</div>
+        <p>质点1在正侧向负向运动，质点2在负端点。</p>
+        <div class="vcross-equation vcross-highlight">\(\varphi_1=\tfrac\pi4,\quad\varphi_2=\pi\)</div>
+        <div class="vcross-equation">\(x_i=A\cos(\omega t+\varphi_i)\)</div>
+      </div>
+      <div hidden>
+        <h2>② 比较两个初相</h2>
+        <div class="vcross-equation">\(\Delta\varphi=\varphi_2-\varphi_1\)</div>
+        <div class="vcross-equation vcross-highlight">\(\displaystyle \Delta\varphi=\pi-\frac\pi4=\frac{3\pi}4\)</div>
+        <p>质点2的相位超前质点1。</p>
+        <p>同角频率，二者相位差不随时间改变。</p>
+        <p class="vcross-prompt">超前的质点，会先经过 O 吗？</p>
+      </div>
+      <div hidden>
+        <h2>③ 看下一次经过 O</h2>
+        <p>到下一条垂直轴：\(t=\Delta\theta/\omega\)。</p>
+        <div class="vcross-equation vcross-gold">\(\Delta\theta_1=\tfrac\pi4\)</div>
+        <div class="vcross-equation vcross-highlight">\(t_1=\tfrac T8=0.625\,\mathrm{s}\)</div>
+        <div class="vcross-equation vcross-teal">\(\Delta\theta_2=\tfrac\pi2\)</div>
+        <div class="vcross-equation vcross-highlight">\(t_2=\tfrac T4=1.25\,\mathrm{s}\)</div>
+        <p>质点1先过 O；两次方向相反。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vcross-lab" data-no-advance>
+    <svg class="vcross-figure" viewBox="0 0 854 625" role="img" aria-label="两质点共享相位圆、位置轨道及位移时间图，比较首次过平衡点">
+      <defs>
+        <pattern id="vcross-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#8da8a2" stroke-opacity=".095" fill="none"/></pattern>
+        <radialGradient id="vcross-dial"><stop stop-color="#40565a"/><stop offset="1" stop-color="#24373e"/></radialGradient>
+        <marker id="vcross-gold-head" viewBox="0 0 10 10" markerWidth="16" markerHeight="16" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#edb77e"/></marker>
+        <marker id="vcross-teal-head" viewBox="0 0 10 10" markerWidth="16" markerHeight="16" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a0d9d1"/></marker>
+        <marker id="vcross-axis-head" viewBox="0 0 10 10" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b6bfb9"/></marker>
+      </defs>
+      <rect width="854" height="625" rx="3" fill="#213139"/><rect width="854" height="625" rx="3" fill="url(#vcross-grid)"/>
+      <text x="30" y="42" class="vcross-cap">同一时钟 · 两个质点</text><text x="824" y="42" class="vcross-small" text-anchor="end">振幅 A 相同　T = 5.00 s</text>
+      <path d="M428 65V348M30 369H824" stroke="#718782" stroke-opacity=".75"/>
+      <g id="vcross-question">
+        <text x="30" y="110" class="vcross-cap">初始状态</text>
+        <text x="30" y="169" class="vcross-small vcross-gold">质点 1</text>
+        <text x="405" y="169" class="vcross-symbol vcross-gold" text-anchor="end">x₁₀ = √2 A/2</text>
+        <text x="405" y="206" class="vcross-symbol vcross-teal" text-anchor="end">v₁₀ &lt; 0</text>
+        <path d="M30 226H405" stroke="#718782"/>
+        <text x="30" y="280" class="vcross-small vcross-teal">质点 2</text><text x="405" y="280" text-anchor="end" class="vcross-symbol vcross-teal">x₂₀ = −A</text>
+        <text x="405" y="318" class="vcross-symbol" text-anchor="end">v₂₀ = 0</text>
+      </g>
+      <g id="vcross-phasor" visibility="hidden">
+        <circle cx="212" cy="210" r="135" fill="url(#vcross-dial)" stroke="#bca989" stroke-width="2.2"/>
+        <path d="M51 210H386" stroke="#b6bfb9" stroke-width="1.5" fill="none" marker-end="url(#vcross-axis-head)"/><path d="M212 353V65" stroke="#a8b6b0" stroke-width="1.4" stroke-dasharray="4 5"/>
+        <text x="388" y="239" class="vcross-axis">x</text><text x="197" y="238" class="vcross-axis" text-anchor="end">O</text>
+        <g id="vcross-omega"><path d="M337 121A154 154 0 0 0 268 66" stroke="#edb77e" stroke-width="2.2" fill="none" marker-end="url(#vcross-gold-head)"/><text x="353" y="100" class="vcross-symbol vcross-gold">ω</text></g>
+        <path id="vcross-start1" stroke="#edb77e" stroke-opacity=".55" stroke-dasharray="5 5" stroke-width="1.5" fill="none"/><path id="vcross-start2" stroke="#a0d9d1" stroke-opacity=".55" stroke-dasharray="5 5" stroke-width="1.5" fill="none"/>
+        <path id="vcross-vector1" stroke="#edb77e" stroke-width="4.6" fill="none" marker-end="url(#vcross-gold-head)"/><path id="vcross-vector2" stroke="#a0d9d1" stroke-width="4.6" fill="none" marker-end="url(#vcross-teal-head)"/>
+        <text id="vcross-label1" class="vcross-axis vcross-gold" text-anchor="middle">1</text><text id="vcross-label2" class="vcross-axis vcross-teal" text-anchor="middle">2</text>
+        <path id="vcross-phase-arc" stroke="#e8d5ab" stroke-width="2.5" fill="none"/>
+        <g id="vcross-cross-arcs" visibility="hidden"><path id="vcross-arc1" stroke="#edb77e" stroke-width="4" fill="none" marker-end="url(#vcross-gold-head)"/><path id="vcross-arc2" stroke="#a0d9d1" stroke-width="4" fill="none" marker-end="url(#vcross-teal-head)"/></g>
+      </g>
+      <text x="454" y="103" class="vcross-small vcross-gold">质点 1</text><text id="vcross-x1" x="824" y="103" text-anchor="end" class="vcross-symbol vcross-gold">x₁/A = +0.707</text>
+      <g stroke="#a1b1ad" stroke-width="1.8" fill="none"><path d="M500 160H800M500 150V170M650 149V171M800 150V170"/></g>
+      <g class="vcross-axis" text-anchor="middle"><text x="500" y="194">−A</text><text x="650" y="194">O</text><text x="800" y="194">+A</text></g>
+      <circle id="vcross-body1" cy="160" r="10" fill="#edb77e" stroke="#f0d6a6" stroke-width="1.2"/>
+      <path id="vcross-velocity1" stroke="#edb77e" stroke-width="4.5" fill="none" marker-end="url(#vcross-gold-head)"/>
+      <text x="454" y="233" class="vcross-small vcross-teal">质点 2</text><text id="vcross-x2" x="824" y="233" text-anchor="end" class="vcross-symbol vcross-teal">x₂/A = −1.000</text>
+      <g stroke="#a1b1ad" stroke-width="1.8" fill="none"><path d="M500 290H800M500 280V300M650 279V301M800 280V300"/></g>
+      <g class="vcross-axis" text-anchor="middle"><text x="500" y="324">−A</text><text x="650" y="324">O</text><text x="800" y="324">+A</text></g>
+      <circle id="vcross-body2" cy="290" r="10" fill="#a0d9d1" stroke="#ceded5" stroke-width="1.2"/>
+      <path id="vcross-velocity2" stroke="#a0d9d1" stroke-width="4.5" fill="none" marker-end="url(#vcross-teal-head)"/>
+      <g id="vcross-phase-info" visibility="hidden">
+        <text x="30" y="418" class="vcross-cap">初相 · 同一正向参考</text>
+        <text x="30" y="476" class="vcross-symbol vcross-gold">φ₁ = π/4</text><text x="450" y="476" class="vcross-symbol vcross-teal">φ₂ = π</text>
+        <text x="30" y="544" class="vcross-small">取余弦表示；逆时针为正。</text>
+        <text x="30" y="594" class="vcross-small">两条水平轨道不是圆周轨迹。</text>
+      </g>
+      <g id="vcross-predict">
+        <text x="30" y="418" class="vcross-cap">谁更快到达 O？</text>
+        <text x="30" y="489" class="vcross-symbol vcross-gold">质点 1：正在向 O 运动</text>
+        <text x="30" y="551" class="vcross-symbol vcross-teal">质点 2：位于负端点</text>
+        <text id="vcross-choice-read" x="823" y="594" class="vcross-small" text-anchor="end">先选择，再比较。</text>
+      </g>
+      <g id="vcross-graph" visibility="hidden">
+        <path d="M30 401H70" stroke="#edb77e" stroke-width="4"/><text x="83" y="410" class="vcross-small vcross-gold">质点1</text>
+        <path d="M216 401H256" stroke="#a0d9d1" stroke-width="4" stroke-dasharray="8 4"/><text x="269" y="410" class="vcross-small vcross-teal">质点2</text>
+        <text x="823" y="410" class="vcross-small" text-anchor="end">同一物理时间 t/s</text>
+        <g stroke="#829795" fill="none" stroke-width="1.5"><path d="M100 430V566H810M100 498H810"/><path d="M100 430H810M100 566H810" stroke-dasharray="4 5"/></g>
+        <g class="vcross-axis" text-anchor="end"><text x="89" y="437">+1</text><text x="89" y="505">0</text><text x="89" y="573">−1</text></g>
+        <text x="30" y="476" class="vcross-axis">x/A</text>
+        <path id="vcross-wave1" stroke="#edb77e" stroke-width="3.7" fill="none"/><path id="vcross-wave2" stroke="#a0d9d1" stroke-width="3.4" stroke-dasharray="8 4" fill="none"/>
+        <g id="vcross-firsts" visibility="hidden">
+          <path id="vcross-firstline1" stroke="#edb77e" stroke-width="1.8" stroke-dasharray="5 5" fill="none"/><path id="vcross-firstline2" stroke="#a0d9d1" stroke-width="1.8" stroke-dasharray="5 5" fill="none"/>
+          <circle id="vcross-firstdot1" r="6" fill="#edb77e" stroke="#213139" stroke-width="1.5"/><circle id="vcross-firstdot2" r="6" fill="#a0d9d1" stroke="#213139" stroke-width="1.5"/>
+          <text id="vcross-firsttext1" y="455" text-anchor="middle" class="vcross-axis vcross-gold">t₁</text><text id="vcross-firsttext2" y="455" text-anchor="middle" class="vcross-axis vcross-teal">t₂</text>
+        </g>
+        <path id="vcross-cursor" stroke="#e1e3d2" stroke-width="1.4" stroke-dasharray="4 5" fill="none"/><circle id="vcross-dot1" r="6" fill="#edb77e" stroke="#213139" stroke-width="1.5"/><circle id="vcross-dot2" r="6" fill="#a0d9d1" stroke="#213139" stroke-width="1.5"/>
+        <g class="vcross-axis" text-anchor="middle"><text x="100" y="603">0</text><text x="242" y="603">1</text><text x="384" y="603">2</text><text x="526" y="603">3</text><text x="668" y="603">4</text><text x="810" y="603">5</text></g><text x="30" y="603" class="vcross-axis">t/s</text>
+      </g>
+    </svg>
+    <div class="vcross-control vcross-choices" id="vcross-choose"><span>预测首次过 O</span><button type="button" data-choice="1">质点1</button><button type="button" data-choice="2">质点2</button><button type="button" data-choice="3">同时</button></div>
+    <div class="vcross-control" id="vcross-time-row" hidden><button type="button" id="vcross-play">播放</button><button type="button" id="vcross-reset">复位</button><input type="range" id="vcross-time" min="0" max="1200" step="1" value="0" aria-label="两质点共同时间"><output id="vcross-time-read">t = 0.000 s</output></div>
+    <div class="vcross-control vcross-choices" id="vcross-first-row" hidden><span>首次过 O</span><button type="button" id="vcross-first1">t₁ = 0.625 s</button><button type="button" id="vcross-first2">t₂ = 1.25 s</button></div>
+    <p id="vcross-note" class="vcross-note">两个位置标尺相同；箭头为归一化速度，分别沿 x 方向。</p>
+  </div>
+  <div class="vcross-foot">教材例 6.7 · 初相差 · 首次经过平衡位置</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷页119例6.7原图题干及解核对。两质点沿 x 轴同方向、同振幅 A、T=5s，初始 x₁₀=√2A/2 且向负向，x₂₀=−A；ω=2π/5rad/s。余弦法 φ₁=π/4、φ₂=π，Δφ=φ₂−φ₁=3π/4，2相位超前1；相差固定，因为同频。第一质点下次过O到 θ₁=π/2，Δθ₁=π/4，t₁=(π/4)/(2π/5)=T/8=0.625s，速度负；第二质点下次过O到 θ₂=3π/2，Δθ₂=π/2，t₂=T/4=1.25s，速度正。2超前1不意味着2先完成下一次不分方向的过零事件，两次过零属于不同方向目标；比较同方向同相位事件才有固定相位领先的时间意义。本图按 A 归一化，两质点独立，不是物体绕圆或相互作用。相位差内弧跟随旋转矢量，外侧两段固定初始路径只标首次到垂直轴所需角位移，矢量和两条位置轨道、实际时间曲线共享 t，播放为慢放，速度矢量独立归一化。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
