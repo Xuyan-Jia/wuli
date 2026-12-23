@@ -1,0 +1,42 @@
+/* §6.1 P26 — rolling constraint and rotational energy. */
+.reveal .slides>section.vibration-rolling-hoop{width:1600px;height:900px;overflow:hidden;text-align:left;background:#f4efe5;color:#263e45}
+.vroll-copy{position:absolute;left:72px;top:58px;width:602px;font:40px/1.4 var(--r-main-font)}
+.reveal .vibration-rolling-hoop .vroll-meta{font:26px KaTeX_Main,var(--r-main-font);letter-spacing:2.6px;color:#855b3d;margin:0}
+.reveal .vibration-rolling-hoop h1{font:400 70px/1.22 'Zhuque Fangsong',serif;letter-spacing:.012em;color:#273b40;margin:30px 0 28px}
+.vroll-story{border-top:2px solid #a49d8f;padding-top:25px}
+.reveal .vibration-rolling-hoop h2{font:600 44px/1.3 var(--r-main-font);color:#9a4627;margin:0 0 20px;letter-spacing:normal}
+.reveal .vibration-rolling-hoop .vroll-story p{font:40px/1.4 var(--r-main-font);color:#263e45;margin:12px 0;text-wrap:pretty}
+.vroll-equation{font:44px/1.3 KaTeX_Main,var(--r-main-font);white-space:nowrap;margin:12px 0}
+.vroll-equation .katex{font-size:1em}
+.vroll-highlight{border-left:6px solid #9a4627;background:#eadfcb;padding:10px 14px;color:#813f2b}
+.vroll-copper{color:#9a4627}.vroll-teal{color:#206771}
+.vroll-foot{position:absolute;left:72px;bottom:42px;color:#6d675d;font:24px/1.4 var(--r-main-font);letter-spacing:.06em}
+.vroll-lab{position:absolute;left:700px;top:61px;width:854px}
+.vroll-figure{display:block;width:854px;height:555px;font:29px KaTeX_Main,var(--r-main-font);fill:#e5ded0}
+.vroll-figure .vroll-cap{font:32px var(--r-main-font);fill:#e2d8c1}
+.vroll-figure .vroll-small{font:26px var(--r-main-font);fill:#d5d0c4}
+.vroll-figure .vroll-axis{font:27px KaTeX_Main,serif;fill:#d9d4c7}
+.vroll-figure .vroll-pot{fill:#edb77e}.vroll-figure .vroll-kin{fill:#a0d9d1}
+.vroll-figure .vroll-symbol{font:32px KaTeX_Main,var(--r-main-font)}
+.vroll-figure .vroll-alert{fill:#f3aa91}
+.vroll-control{display:flex;align-items:center;gap:12px;margin:8px 4px 0;font:30px var(--r-main-font)}
+.vroll-control button{font:30px/1.25 var(--r-main-font);border:1.5px solid #9e917e;background:#eee3d1;color:#263e45;padding:6px 11px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.vroll-control button[aria-pressed="true"]{color:#f5f0e5;background:#206771;border-color:#206771}
+.vroll-control button:disabled{color:#847e74;opacity:.6;cursor:not-allowed}
+.vroll-control input{flex:1;min-width:100px;height:32px;accent-color:#206771;cursor:pointer}
+.vroll-control input:focus-visible,.vroll-control button:focus-visible{outline:3px solid #206771;outline-offset:3px}
+.vroll-control output{font:30px KaTeX_Main,serif;min-width:163px;text-align:right;white-space:nowrap}
+.vroll-read{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 4px 0;padding:5px 4px 0;border-top:1px solid #b7ab97;font:31px KaTeX_Main,var(--r-main-font);white-space:nowrap;font-variant-numeric:tabular-nums;color:#263e45}
+.vroll-note{font:27px/1.3 var(--r-main-font);color:#675e51;margin:9px 4px 0}
+.vibration-rolling-hoop [hidden]{display:none!important}
+
+.vroll-figure .vroll-big{font:48px KaTeX_Main,serif;fill:#edb77e}
+.vroll-figure .vroll-blue{fill:#88b6d3}
+.vroll-prompt{color:#9a4627!important;font-weight:600!important}
+.vroll-read{font-size:29px}
+.vroll-control output{min-width:192px}
+
+.vroll-story{padding-top:22px}
+.reveal .vibration-rolling-hoop h2{margin-bottom:16px}
+.reveal .vibration-rolling-hoop .vroll-story p{margin:10px 0}
+.vroll-equation{margin:9px 0}

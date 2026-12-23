@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="./energy-graph.css">
 <link rel="stylesheet" href="./energy-coefficients.css">
 <link rel="stylesheet" href="./sticking-blocks.css">
+<link rel="stylesheet" href="./rolling-hoop.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -2547,6 +2548,137 @@
   <div class="vstick-foot">学校第六章习题 3 · 静摩擦约束 · 机械能</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">学校《大学物理》习题上册第六章第3题，实际 DOCX 题干和图（砝码 A 质量 m，滑块 B 质量 M，B 左接水平弹簧 k，地面光滑，A、B 无相对滑动；t=0 滑块恰过平衡位置，图示 v 向右）。取 O 为平衡位置，向右为正，初速度 v 是正的常量。整体水平外力仅弹簧： (M+m)ẍ=−kx，ω=√[k/(M+m)]，x(0)=0,ẋ(0)=v ⇒ x=v/ω sinωt，A=v/ω，v(t)=v cosωt。隔离 A：竖直 N=mg，水平唯一力为静摩擦 f_s=mẍ=−mvω sinωt；所需静摩擦最大值 mvω，须不超过 μ_smg，故 μ_s,min=vω/g。静摩擦并非恒为最大；在平衡位置为零、转向点需求最大，方向跟加速度一致而非总与速度反向。在无相对滑动时，静摩擦对两个物体的功大小相等、符号相反，系统总功为零，机械能守恒。E_k=½(M+m)v² cos²ωt，E_p=½kx²=½(M+m)v²sin²ωt，E=½(M+m)v²。原创示意采用 m=1kg,M=2kg,k=12N/m,g=9.8m/s²,v=.50m/s，所以 ω=2rad/s,T=πs,A=.25m，所需最大 |f_s|=1N、μ_min≈.1020408、E=.375J。物块位置真实600px/m，速度箭头和摩擦箭头各自独立比例。μ_s 取 .05–.20，可点临界值；若小于临界值则整周期共同运动假设失效，停止并禁用播放，只保留半透明共同运动试算/所需力曲线，红色区域表示需求超上限，不模拟实际滑动轨迹（未给动摩擦系数等）。时间 t/T 慢放，滑杆可手动取样共同运动试算。末拍回到安全示例，能量条标出 K_A、K_B 与 E_p 三项同一总能量标度。原题示意图未复制到公开仓库。</aside>
+</section>
+<section id="mk-6-1-26" class="vibration-rolling-hoop" data-step="0" data-background-color="#f4efe5" aria-label="滚轮与弹簧的能量法">
+  <div class="vroll-copy">
+    <p class="vroll-meta">悟理　/　§6.1　简谐振动　/　26</p>
+    <h1>滚动慢一拍</h1>
+    <div class="vroll-story">
+      <div>
+        <h2>学校习题 5*（选做）</h2>
+        <p>质量 \(M\)、半径 \(R\) 的轮子，中心连接轻弹簧 \(k\)，绕平衡位置往复纯滚动。</p>
+        <p>辐条质量忽略，\(I=MR^2\)。</p>
+        <p>求：系统总能量与振动角频率。</p>
+        <p class="vroll-prompt">转动会怎样改变振动的节奏？</p>
+      </div>
+      <div hidden>
+        <h2>① 平动与转动相约束。</h2>
+        <p>取向右、顺时针为正。<br>平衡处 \(x=0,\ \theta=0\)。</p>
+        <div class="vroll-equation">\(x=R\theta,\qquad \dot x=R\dot\theta\)</div>
+        <p>接触点相对地面瞬时静止，静摩擦不做功。</p>
+        <div class="vroll-equation vroll-highlight">\(\displaystyle \dot\theta=\frac{\dot x}{R}\)</div>
+      </div>
+      <div hidden>
+        <h2>② 转动也要分享动能。</h2>
+        <div class="vroll-equation">\(\displaystyle E=\tfrac12M\dot x^2+\tfrac12I\dot\theta^2+\tfrac12kx^2\)</div>
+        <div class="vroll-equation">\(\displaystyle I=MR^2,\quad \dot\theta=\frac{\dot x}{R}\)</div>
+        <p>两项动能相等，机械能守恒。</p>
+        <div class="vroll-equation vroll-highlight">\(\displaystyle E=M\dot x^2+\tfrac12kx^2\)</div>
+        <p>等效惯性质量为 \(2M\)。</p>
+      </div>
+      <div hidden>
+        <h2>③ 惯性增加，回复不变。</h2>
+        <div class="vroll-equation">\(\dot E=\dot x(2M\ddot x+kx)=0\)</div>
+        <div class="vroll-equation">\(\displaystyle \ddot x+\frac{k}{2M}x=0\)</div>
+        <div class="vroll-equation vroll-highlight">\(\displaystyle \omega=\sqrt{\frac{k}{2M}}\)</div>
+        <p>较同 \(M,k\) 的平动振子，周期为其 \(\sqrt2\) 倍。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vroll-lab" data-no-advance>
+    <svg class="vroll-figure" viewBox="0 0 854 555" role="img" aria-label="弹簧驱动纯滚动薄轮，轮缘运动、平动转动能量及与同质量平动振子的周期对照">
+      <defs>
+        <pattern id="vroll-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8da8a2" stroke-opacity=".13"/></pattern>
+        <pattern id="vroll-hatch" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#b9b7a6" stroke-opacity=".30" stroke-width="1.3"/></pattern>
+        <linearGradient id="vroll-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d2a0"/><stop offset=".4" stop-color="#b3824d"/><stop offset=".71" stop-color="#eac093"/><stop offset="1" stop-color="#8e6444"/></linearGradient>
+        <marker id="vroll-vel-head" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#a0d9d1"/></marker>
+      </defs>
+      <rect width="854" height="555" rx="3" fill="#213139"/><rect width="854" height="555" rx="3" fill="url(#vroll-grid)"/>
+      <text class="vroll-cap" x="31" y="42">纯滚动振子</text>
+      <text class="vroll-axis" x="823" y="42" text-anchor="end">M = 1 kg　R = 0.15 m　k = 8 N/m</text>
+      <path d="M39 86H65V243H39Z" fill="url(#vroll-hatch)" stroke="#a8b6af"/>
+      <path d="M65 243H823" stroke="#b8bcc0" stroke-width="2.5"/>
+      <path d="M475 65V270" stroke="#a7c2bd" stroke-opacity=".62" stroke-dasharray="5 6"/>
+      <path id="vroll-spring" stroke="#edb77e" stroke-width="4" fill="none" stroke-linejoin="round"/>
+      <g id="vroll-wheel">
+        <circle r="75" fill="#263940" stroke="#5e716f" stroke-width="1.5"/>
+        <circle r="70" fill="none" stroke="url(#vroll-metal)" stroke-width="10"/>
+        <circle r="62" fill="none" stroke="#ecc798" stroke-opacity=".65" stroke-width="1.3"/>
+        <g stroke="#b5a184" stroke-width="2.6"><path d="M-62 0H62M0 -62V62M-43.84 -43.84L43.84 43.84M-43.84 43.84L43.84 -43.84"/></g>
+        <circle r="10" fill="#ead4ad" stroke="#72573c" stroke-width="2"/>
+        <circle cx="0" cy="75" r="6" fill="#edb77e" stroke="#213139" stroke-width="2"/>
+      </g>
+      <path id="vroll-axle-link" stroke="#edb77e" stroke-width="3.7" fill="none"/><circle id="vroll-axle-hub" cy="168" r="7" fill="#ead4ad" stroke="#72573c" stroke-width="1.5"/>
+      <path id="vroll-trace" fill="none" stroke="#edb77e" stroke-width="2.4" stroke-dasharray="4 5" opacity=".72"/>
+      <g id="vroll-contact-group" visibility="hidden">
+        <circle id="vroll-contact" cy="243" r="5.5" fill="#a0d9d1" stroke="#213139" stroke-width="1.5"/>
+        <path id="vroll-vtop" stroke="#a0d9d1" stroke-width="4.5" marker-end="url(#vroll-vel-head)" fill="none"/>
+        <path id="vroll-vcenter" stroke="#a0d9d1" stroke-width="4.5" marker-end="url(#vroll-vel-head)" fill="none"/>
+        <text x="823" y="80" text-anchor="end" class="vroll-small vroll-kin">顶部 2v</text>
+        <text x="823" y="115" text-anchor="end" class="vroll-small vroll-kin">质心 v</text>
+        <text x="823" y="151" text-anchor="end" class="vroll-small vroll-kin">接触点 0</text>
+      </g>
+      <g id="vroll-radius-group">
+        <path id="vroll-radius" stroke="#e4ddd0" stroke-width="1.8" stroke-dasharray="5 3" fill="none"/>
+        <text id="vroll-radius-text" class="vroll-axis">R</text>
+      </g>
+      <text x="112" y="145" class="vroll-symbol vroll-pot">k</text>
+      <g stroke="#a7b3b0" stroke-width="1.7"><path d="M362.5 270H587.5M362.5 262V278M475 262V278M587.5 262V278"/></g>
+      <g class="vroll-axis" text-anchor="middle"><text x="362.5" y="300">−A</text><text x="475" y="300">O</text><text x="587.5" y="300">+A</text></g>
+      <circle id="vroll-position-dot" cy="270" r="5" fill="#edb77e"/>
+      <text class="vroll-axis" x="635" y="278">x</text>
+      <path d="M31 313H823" stroke="#718782" stroke-opacity=".75"/>
+      <g id="vroll-puzzle">
+        <circle cx="149" cy="429" r="69" fill="#263940" stroke="url(#vroll-metal)" stroke-width="9"/>
+        <path d="M149 429L198 380" stroke="#a0d9d1" stroke-width="2.4"/>
+        <text class="vroll-axis vroll-kin" x="171" y="401">R</text>
+        <circle cx="149" cy="429" r="5" fill="#edb77e"/>
+        <text x="264" y="378" class="vroll-cap">质量集中于轮缘</text>
+        <text x="264" y="435" class="vroll-big vroll-pot">I = MR²</text>
+        <text x="264" y="489" class="vroll-small">弹簧接轮轴，地面无相对滑动。</text>
+      </g>
+      <g id="vroll-rolling" visibility="hidden">
+        <text class="vroll-cap" x="31" y="352">有向位移 = 有向弧长</text>
+        <text class="vroll-axis" x="31" y="410">x</text>
+        <text class="vroll-axis" x="31" y="473">Rθ</text>
+        <g stroke="#687d80" stroke-width="2"><path d="M362.5 400H587.5M362.5 463H587.5M475 381V482" stroke-dasharray="4 4"/></g>
+        <path id="vroll-dist" stroke="#edb77e" stroke-width="12" stroke-linecap="round"/>
+        <path id="vroll-arc" stroke="#a0d9d1" stroke-width="12" stroke-linecap="round"/>
+        <circle id="vroll-dist-dot" cy="400" r="6" fill="#edb77e"/><circle id="vroll-arc-dot" cy="463" r="6" fill="#a0d9d1"/>
+        <text id="vroll-dist-val" x="823" y="410" text-anchor="end" class="vroll-symbol vroll-pot">0.159 m</text>
+        <text id="vroll-arc-val" x="823" y="473" text-anchor="end" class="vroll-symbol vroll-kin">0.159 m</text>
+        <g class="vroll-axis" text-anchor="middle"><text x="362.5" y="508">−A</text><text x="475" y="508">O</text><text x="587.5" y="508">+A</text></g>
+        <text class="vroll-small" x="31" y="538">金色虚线：同一轮缘质点相对地面的轨迹。</text>
+      </g>
+      <g id="vroll-energy" visibility="hidden">
+        <text class="vroll-cap" x="31" y="351">总能量不变 · 三项分配</text>
+        <text class="vroll-small" x="823" y="350" text-anchor="end">同一能量标度</text>
+        <g fill="#30484c"><rect x="180" y="366" width="490" height="33"/><rect x="180" y="416" width="490" height="33"/><rect x="180" y="466" width="490" height="33"/></g>
+        <g class="vroll-small"><text x="31" y="391" fill="#edb77e">弹性势能</text><text x="31" y="441" fill="#a0d9d1">平动动能</text><text x="31" y="491" fill="#88b6d3">转动动能</text></g>
+        <rect id="vroll-bar-U" x="180" y="366" height="33" fill="#edb77e"/><rect id="vroll-bar-Kt" x="180" y="416" height="33" fill="#a0d9d1"/><rect id="vroll-bar-Kr" x="180" y="466" height="33" fill="#88b6d3"/>
+        <text id="vroll-U" text-anchor="end" class="vroll-axis vroll-pot" x="823" y="391">0.000 J</text><text id="vroll-Kt" text-anchor="end" class="vroll-axis vroll-kin" x="823" y="441">0.1013 J</text><text id="vroll-Kr" text-anchor="end" class="vroll-axis vroll-blue" x="823" y="491">0.1013 J</text>
+        <text x="180" y="538" class="vroll-axis">0</text><text x="670" y="538" text-anchor="end" class="vroll-axis">E = 0.2025 J</text>
+      </g>
+      <g id="vroll-comparison" visibility="hidden">
+        <path d="M31 350H65" stroke="#edb77e" stroke-width="4"/><text x="76" y="358" class="vroll-small vroll-pot">纯滚动</text>
+        <path d="M246 350H280" stroke="#a0d9d1" stroke-width="3" stroke-dasharray="8 4"/><text x="291" y="358" class="vroll-small vroll-kin">仅平动</text>
+        <text class="vroll-small" x="823" y="358" text-anchor="end">同 M、k、A，同步释放</text>
+        <g stroke="#718782" stroke-width="1.5" fill="none"><path d="M100 380V510H815M100 445H815" stroke-opacity=".8"/><path d="M100 380H815M100 510H815" stroke-dasharray="4 5" stroke-opacity=".55"/></g>
+        <g class="vroll-axis" text-anchor="end"><text x="86" y="385">+1</text><text x="86" y="451">0</text><text x="86" y="516">−1</text></g><text x="31" y="425" class="vroll-axis">x/A</text>
+        <path id="vroll-hoop-curve" stroke="#edb77e" stroke-width="3.8" fill="none"/><path id="vroll-mass-curve" stroke="#a0d9d1" stroke-width="3.2" stroke-dasharray="7 5" fill="none"/>
+        <path id="vroll-time-cursor" stroke="#e8e5d6" stroke-width="1.4" stroke-dasharray="4 5"/><circle id="vroll-hoop-dot" r="6.5" fill="#edb77e" stroke="#213139" stroke-width="1.6"/><circle id="vroll-mass-dot" r="6.5" fill="#a0d9d1" stroke="#213139" stroke-width="1.6"/>
+        <g class="vroll-axis" text-anchor="middle"><text x="100" y="542">0</text><text x="323.44" y="542">1</text><text x="546.88" y="542">2</text><text x="770.31" y="542">3</text></g><text x="31" y="542" class="vroll-axis">t / s</text>
+      </g>
+    </svg>
+    <div class="vroll-control" id="vroll-time-row" hidden><button type="button" id="vroll-play">播放</button><button type="button" id="vroll-reset">复位</button><input type="range" id="vroll-time" min="0" max="1000" step="1" value="0" aria-label="滚轮振动时刻"><output id="vroll-time-read">t = 0.000 s</output></div>
+    <div class="vroll-read" id="vroll-motion-read" hidden><output id="vroll-v-read">v = −0.318 m/s</output><output id="vroll-theta-read">θ = 1.061 rad</output><output id="vroll-rate-read">θ̇ = −2.121 rad/s</output></div>
+    <div class="vroll-read" id="vroll-energy-read" hidden><output id="vroll-total">E = 0.2025 J</output><output id="vroll-kinetic">K = 0.2025 J</output></div>
+    <div class="vroll-read" id="vroll-period-read" hidden><output class="vroll-copper">T<sub>滚</sub> = 3.142 s</output><output class="vroll-teal">T<sub>平</sub> = 2.221 s</output><output>T<sub>滚</sub>/T<sub>平</sub> = √2</output></div>
+    <p id="vroll-note" class="vroll-note">轮子质量集中于轮缘。图示参数仅用于演示。</p>
+  </div>
+  <div class="vroll-foot">学校第六章习题 5* · 纯滚动 · 能量方法</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">学校《大学物理》习题上册第六章习题5*，原图实际核对：轮轴连接左弹簧，轮缘质量 M，半径 R，辐条和弹簧质量忽略，I=MR²，纯滚动。取 x 向右、角 θ 顺时针为正，θ 是相对平衡位置的角位移，x=Rθ；质心速度 ẋ=Rθ̇，地面接触速度为零，理想静摩擦不做功。E=½Mẋ²+½MR²θ̇²+½kx²=Mẋ²+½kx²，平动与转动动能相等。求时间导数有 ẋ(2Mẍ+kx)=0，在非转向点消去 ẋ，并由连续性延拓到转向点，得 ẍ+(k/(2M))x=0，ω=√(k/(2M))，T=2π√(2M/k)，与同质量同弹簧的纯平动振子比较为 √2 倍。不是实心圆盘（I=½MR²），也不是无滚动约束的自由转动。示例 M=1kg,k=8N/m,R=.15m,A=.225m，ω=2rad/s，T=πs；二者从同样的 x=A 静止释放，E=.2025J。实比例 500px/m，轮缘显色点设在 x=0 时正下方，此质点轨迹 x_P=x−Rsin(x/R), y_P=R[1−cos(x/R)]（相对地面向上为正），与瞬时接触点一般不是同一质点。图上弧线为解析轨迹非实摄；顶部与质心箭头各沿水平，长度比例 2:1，接触点为零。各动能条使用同一固定 0–E 尺度，滚轮和参考平动振子共用实际秒时间，播放为慢放。原题图未进入仓库。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

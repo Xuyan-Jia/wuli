@@ -179,9 +179,15 @@
 - 教学研究：[Illinois PHYS211 练习解](https://courses.physics.illinois.edu/phys211/sp2010/Discussion/week12/solutions/disc12_solns.pdf#page=2) 的双物块不滑动阈值，[OpenStax §6.2 Friction](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction) 的静摩擦响应和最大值，[UCLA Simple Harmonic Motion](https://dbauer.physics.ucla.edu/5b/15-simple-harmonic-motion/) 的转向点加速度，[PhET Forces and Motion: Basics](https://phet.colorado.edu/en/simulations/forces-and-motion-basics?locale=en) 的堆叠、摩擦与受力交互。实际转化为整体/隔离、所需力与上限曲线，可变μ及临界验证。
 - 艺术科技研究：[Science Museum Group Graham friction demonstration engine](https://collection.sciencemuseumgroup.org.uk/objects/co1864/friction-demonstration-engine-george-graham) 的弹簧与机械讲演器具，[MoMA Moholy-Nagy Nickel Construction](https://www.moma.org/collection/works/80832?artist_id=4048&page=1&sov_referrer=artist) 的工业材料/动态螺旋，[MoMA Konstruktionen](https://www.moma.org/collection/works/68722) 的几何平面秩序。以青铜块体、铜色弹簧、相同力轴及红色阈值差区构成原创图形，不发布原题图或外部复制图像。
 
+### P26 滚动慢一拍
+
+- 学校《大学物理》习题上册第六章习题5*（选做），实际核对 DOCX 题干及原嵌入图：质量 M、半径 R 的轮子，其轮轴与左侧水平轻弹簧 k 相接，辐条质量忽略，I=MR²（薄轮缘而非实心圆盘），围绕 x=0 纯滚动。向右与顺时针为正，取平衡位置的相对角位移 θ=0，由纯滚动 x=Rθ、ẋ=Rθ̇；相对地面的瞬时接触速度为零，静摩擦不做功。E=½Mẋ²+½Iθ̇²+½kx²=Mẋ²+½kx²；两项动能相等，等效惯性质量为 2M。Ė=ẋ(2Mẍ+kx)=0；非转向点消去 ẋ，连续性延拓至转向点，得 ẍ+(k/2M)x=0，ω=√(k/2M)，T=2π√(2M/k)。与同 M、k 的平动振子相比 T/T₀=√2；R 抵消并不意味着转动没有惯性贡献。题目仅假定纯滚动，并未给动/静摩擦系数，故不另行模拟滑动。
+- 原创实比例图版：M=1kg、R=.15m、k=8N/m、A=.225m，ω=2rad/s、T=πs、E=.2025J，500px/m。两振子同从 x=A 静止释放。轮轴、弹簧长度、轮辐和轮缘点旋转均来自同一状态；平衡处下方的显色轮缘质点轨迹相对地面为 x_P=x−Rsin(x/R)、y_P=R[1−cos(x/R)]，一般不等同于瞬时接触点，顶部/质心箭头同一标度 2:1，接触点速度为零。两条有向位移尺同标度；三能量条同一 0–E 标尺，明确平动与转动动能相等；末拍对照仅平动参考和滚轮在相同物理时间内的归一化位移曲线，而非独立归一化周期。时间可拖动、播放暂停、复位，慢放非物理计时，四拍可逆。
+- 教学研究：[MIT 8.01 Chapter 23 Example 23.3](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter23.pdf#page=19) 的滚动圆柱与弹簧能量方法（本题采用 MR² 而非圆柱惯量）、[MIT 35.5 接触点视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/35-4/)、[OpenStax §11.1](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion) 的纯滚动条件及动能，[UNSW Physclips 滚动动画与实拍](https://animations.physics.unsw.edu.au/jw/rolling.htm)、[Mount Royal University 滚动交互](https://modularphysics.mtroyal.ca/map/Classes/info/refframe/cycloid/showme.html) 的相对运动与轮缘轨迹，实际转化为同一时钟的轮辐旋转、顶部/中心/接触速度和有向弧长、两项动能比较与频率图。
+- 艺术科技研究：[MoMA Marcel Duchamp《Bicycle Wheel》](https://www.moma.org/collection/works/81631/) 的可转动雕塑、[Science Museum Group 黄铜滚动量角器](https://collection.sciencemuseumgroup.org.uk/objects/co60850/semicircular-rolling-protractor-rule) 的机械器件及轨道、[Science Museum Group Epicycloidal levers](https://collection.sciencemuseumgroup.org.uk/objects/co1932/epicycloidal-levers) 的机械几何。以铜质通透轮缘、精确旋转辐条和青色速度矢量、三能量标尺及二重时间轨迹表现滚动的数学之美；全部原创计算图形，不复制馆藏、题图或外部动画。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 学校习题选做5（无滑动滚轮，能量法）。
-2. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
+1. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
 ## §6.2 谐振动的合成（待制作）
 
