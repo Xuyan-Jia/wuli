@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="./vertical.css">
 <link rel="stylesheet" href="./lifted.css">
 <link rel="stylesheet" href="./connections.css">
+<link rel="stylesheet" href="./pendulum.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -1194,6 +1195,125 @@
   <div class="vsc-foot">教材例 6.3 · 理想轻弹簧 · 示意参数</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷页115 例6.3：重为 P 的物体由两根竖直轻弹簧悬挂，求两种情况的固有频率。图(a) 串联 k₁,k₂，同张力 P，δ_s=P/k₁+P/k₂，k_s=k₁k₂/(k₁+k₂)，ν_s=1/(2π)√[gk₁k₂/(P(k₁+k₂))]。图(b) 两相同弹簧 k 并联，静伸长 δ_p=P/(2k)，k_p=2k，ν_p=(1/2π)√(2kg/P)。参考课件15–17页将并联推广至 k₁,k₂：位移同为δ_p但承担力未必相同，P=k₁δ_p+k₂δ_p，k_p=k₁+k₂，ν_p=(1/2π)√[g(k₁+k₂)/P]。横梁假设刚性且仅竖直平动（无摩擦导向保证不发生转动），系列中间连接无质量，忽略弹簧质量、阻尼，理想胡克定律。为了在统一尺度比较伸长，支持点的高度作图示平移让各自无载下端对齐（并不是两构型吊顶实际同高）。可改变 k₁,k₂，模拟 m=.20kg、g=9.8m/s²，P=1.96N。两根自然长相同，画图为70px；长度比例900px/m，力箭头共用45px/N。最后一拍从各自静平衡下拉同一小振幅 A=.02m 后无初速同时释放，x_s=Acos(√(k_s/m)t)、x_p=Acos(√(k_p/m)t)，共享同一 t，展示并联快于串联；演示慢放，可拖动 t，两组初始条件相同，给定范围内弹簧保持拉伸。系列动态总伸长 δ_s+x_s 再按各顺应性分配（质量忽略时张力相同）；并联动态伸长两根相同。</aside>
+</section>
+<section id="mk-6-1-14" class="vibration-pendulum" data-step="0" data-background-color="#f5f0e5" aria-label="例6.4 单摆角运动方程、小角度近似及固有频率">
+  <div class="vpd-copy">
+    <p class="vpd-meta">悟理　/　§6.1　简谐振动　/　14</p>
+    <h1>钟摆的近似等时</h1>
+    <div class="vpd-story">
+      <div>
+        <h2>例 6.4　单摆的精确方程。</h2>
+        <p>轻绳 l、质点 m。θ 从下垂位置量起。</p>
+        <div class="vpd-equation">\(M_O=-mgl\sin\theta\)</div>
+        <div class="vpd-equation">\(ml^2\ddot\theta=M_O\)</div>
+        <div class="vpd-equation vpd-highlight">\(\ddot\theta+(g/l)\sin\theta=0\)</div>
+        <p>张力过 O，不产生力矩。</p>
+      </div>
+      <div hidden>
+        <h2>弧度很小，非线性变线性。</h2>
+        <div class="vpd-equation">\(\sin\theta=\theta-\theta^3/6+\cdots\)</div>
+        <p>用弧度；教材通常取摆角 5° 以内。</p>
+        <div class="vpd-equation vpd-highlight">\(\sin\theta\approx\theta\)</div>
+        <p>回复力矩近似正比于 −θ。</p>
+      </div>
+      <div hidden>
+        <h2>小角度：简谐方程。</h2>
+        <div class="vpd-equation">\(\ddot\theta+(g/l)\theta=0\)</div>
+        <div class="vpd-equation">\(\omega_0=\sqrt{g/l}\)</div>
+        <div class="vpd-equation vpd-highlight">\(T_0=2\pi\sqrt{l/g}\)</div>
+        <div class="vpd-equation">\(\displaystyle\nu_0=\frac{1}{2\pi}\sqrt{g/l}\)</div>
+        <p>周期与质量无关；可测 g。</p>
+      </div>
+      <div hidden>
+        <h2>摆角大时，近似开始失效。</h2>
+        <p>同一摆长，同一初态：对比精确方程与简谐近似。</p>
+        <div class="vpd-equation vpd-gold">\(\ddot\theta+\omega_0^2\sin\theta=0\)</div>
+        <div class="vpd-equation vpd-teal">\(\ddot\theta+\omega_0^2\theta=0\)</div>
+        <p class="vpd-callout">大摆角周期会延长。<br>拖动摆角观察两条曲线。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vpd-lab" data-no-advance>
+    <svg class="vpd-figure" viewBox="0 0 854 532" role="img" aria-label="单摆角度、重力与张力、力矩曲线、小角度线性化与精确轨迹对比">
+      <defs>
+        <pattern id="vpd-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#b9c7bd" opacity=".07" fill="none"/></pattern>
+        <pattern id="vpd-hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2 M0 10L10 0 M8 12L12 8" stroke="#c0c7b3" opacity=".68" stroke-width="1.2"/></pattern>
+        <radialGradient id="vpd-metal" cx=".38" cy=".32" r=".69"><stop stop-color="#f8e0a6"/><stop offset=".55" stop-color="#bb8a4d"/><stop offset="1" stop-color="#8c5834"/></radialGradient>
+        <marker id="vpd-ghead" viewBox="0 0 14 14" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7L1 13Z" fill="#e8bc83"/></marker>
+        <marker id="vpd-thead" viewBox="0 0 14 14" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7L1 13Z" fill="#89d5d1"/></marker>
+        <marker id="vpd-fhead" viewBox="0 0 14 14" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7L1 13Z" fill="#f19e6d"/></marker>
+      </defs>
+      <rect x="2" y="2" width="850" height="528" rx="4" fill="#223139" stroke="#86938c" stroke-width="2"/>
+      <rect x="9" y="9" width="836" height="514" fill="url(#vpd-grid)"/>
+      <path d="M437 57V501" stroke="#a2b6af" opacity=".32"/>
+      <text id="vpd-cap" x="24" y="40" class="vpd-cap">绕 O 点的回复力矩</text>
+      <text x="222" y="76" class="vpd-caption" text-anchor="middle">单摆与角度标尺</text>
+      <rect x="161" y="88" width="122" height="12" fill="url(#vpd-hatch)" stroke="#bac8b7" stroke-width="1.5"/>
+      <path id="vpd-vertical" d="" stroke="#bac8b7" stroke-dasharray="5 5" opacity=".65"/>
+      <g id="vpd-ticks"></g>
+      <path id="vpd-rail" d="" stroke="#a8b8ad" stroke-width="1.6" fill="none" opacity=".6"/>
+      <path id="vpd-angle" d="" stroke="#e7bd80" stroke-width="2.6" fill="none"/>
+      <text id="vpd-angle-label" class="vpd-label" fill="#eed09c">θ</text>
+      <path id="vpd-approx-rod" fill="none" stroke="#89d5d1" stroke-width="2.8" stroke-dasharray="6 5" visibility="hidden"/>
+      <circle id="vpd-approx-bob" r="13" fill="#89d5d1" fill-opacity=".16" stroke="#89d5d1" stroke-width="2.4" visibility="hidden"/>
+      <path id="vpd-rod" fill="none" stroke="#e4cab0" stroke-width="3.2"/>
+      <circle id="vpd-bob" r="15" fill="url(#vpd-metal)" stroke="#f0d5a0" stroke-width="1.6"/>
+      <circle cx="222" cy="103" r="6.5" fill="#e3c48e" stroke="#192830" stroke-width="2"/>
+      <text x="204" y="123" class="vpd-label" text-anchor="end">O</text>
+      <text id="vpd-l-label" class="vpd-label" fill="#e5dac0">l</text>
+      <g id="vpd-forces">
+        <path id="vpd-gravity" stroke="#e8bc83" stroke-width="4" marker-end="url(#vpd-ghead)" fill="none"/>
+        <path id="vpd-tension" stroke="#89d5d1" stroke-width="4" marker-end="url(#vpd-thead)" fill="none"/>
+        <path id="vpd-tangent" stroke="#f19e6d" stroke-width="4" marker-end="url(#vpd-fhead)" fill="none"/>
+        <path id="vpd-radial" stroke="#92c9c3" opacity=".34" stroke-dasharray="5 4" stroke-width="2" fill="none"/>
+        <path id="vpd-parallelogram" stroke="#c3bca7" opacity=".5" stroke-dasharray="5 4" stroke-width="2" fill="none"/>
+        <text id="vpd-g-label" class="vpd-label" fill="#e8bc83">mg</text><text id="vpd-t-label" class="vpd-label" fill="#89d5d1">T</text>
+        <text id="vpd-f-label" class="vpd-label" fill="#f19e6d">Fₜ</text>
+        <text x="24" y="478" class="vpd-small">释放瞬间，T = mg cos θ。</text>
+        <text x="24" y="507" class="vpd-small">重力切向分量产生回复力矩。</text>
+      </g>
+      <text id="vpd-model-note" x="24" y="507" class="vpd-small" visibility="hidden">轻绳、理想质点；向右摆为正。</text>
+      <g id="vpd-moment">
+        <text x="462" y="76" class="vpd-caption">归一化力矩 M/(mgl)</text>
+        <path d="M478 279H819 M650 107V449" stroke="#bcccbd" stroke-width="2" fill="none"/>
+        <path d="M808 274L819 279L808 284 M645 118L650 107L655 118" stroke="#bcccbd" stroke-width="2" fill="none"/>
+        <g stroke="#a0b7ad" stroke-width="1" opacity=".25"><path d="M488 135H812 M488 207H812 M488 351H812 M488 423H812 M488 135V423 M569 135V423 M731 135V423 M812 135V423"/></g>
+        <g class="vpd-axis" text-anchor="end"><text x="640" y="142">1</text><text x="640" y="286">0</text><text x="640" y="430">−1</text></g>
+        <g class="vpd-axis" text-anchor="middle"><text x="488" y="465">−π/3</text><text x="650" y="465">0</text><text x="812" y="465">π/3</text></g>
+        <text x="817" y="252" class="vpd-label" text-anchor="end">θ</text>
+        <path id="vpd-moment-exact" stroke="#e8b67a" stroke-width="4" fill="none"/>
+        <path id="vpd-moment-linear" stroke="#89d5d1" stroke-width="3" stroke-dasharray="7 5" fill="none" visibility="hidden"/>
+        <path id="vpd-moment-indicator" stroke="#c9d4c8" stroke-dasharray="4 5" stroke-width="1.7" fill="none"/>
+        <circle id="vpd-moment-dot" r="7" fill="#f5d69a" stroke="#223139" stroke-width="2"/>
+        <circle id="vpd-linear-dot" r="6.5" fill="#89d5d1" stroke="#223139" stroke-width="2" visibility="hidden"/>
+        <text x="462" y="503" class="vpd-small" fill="#e8b67a">— −sin θ</text><text id="vpd-linear-key" x="646" y="503" class="vpd-small" fill="#89d5d1" visibility="hidden">┄ −θ</text>
+      </g>
+      <g id="vpd-timegraph" style="display:none">
+        <text id="vpd-graph-cap" x="465" y="76" class="vpd-caption">小角度近似的运动</text>
+        <path d="M492 108V431 M492 279H820" stroke="#bcccbd" stroke-width="2" fill="none"/>
+        <path d="M487 119L492 108L497 119 M808 274L820 279L808 284" stroke="#bcccbd" stroke-width="2" fill="none"/>
+        <g stroke="#a0b7ad" stroke-width="1" opacity=".25"><path d="M492 136H812 M492 207H812 M492 351H812 M492 422H812 M599 136V422 M705 136V422 M812 136V422"/></g>
+        <g class="vpd-axis" text-anchor="end"><text id="vpd-y-top" x="484" y="143">5°</text><text x="484" y="286">0</text><text id="vpd-y-bottom" x="484" y="430">−5°</text></g>
+        <text x="506" y="126" class="vpd-axis">θ/°</text>
+        <g class="vpd-axis" text-anchor="middle"><text x="492" y="463">0</text><text x="599" y="463">1</text><text x="705" y="463">2</text><text x="812" y="463">3</text></g>
+        <path id="vpd-trace-exact" stroke="#e8b67a" stroke-width="4.2" fill="none"/>
+        <path id="vpd-trace-linear" stroke="#89d5d1" stroke-width="3" stroke-dasharray="7 5" fill="none"/>
+        <path id="vpd-time-cursor" stroke="#dce0cc" stroke-dasharray="4 5" stroke-width="1.7" fill="none"/>
+        <circle id="vpd-time-exact" r="7" fill="#f5d69a" stroke="#223139" stroke-width="2"/><circle id="vpd-time-linear" r="6.5" fill="#89d5d1" stroke="#223139" stroke-width="2"/>
+        <text id="vpd-exact-key" x="465" y="504" class="vpd-small" fill="#e8b67a">— 精确方程</text><text x="647" y="504" class="vpd-small" fill="#89d5d1">┄ 简谐近似</text>
+      </g>
+    </svg>
+    <div class="vpd-setup"><div id="vpd-angle-row" class="vpd-control"><label for="vpd-angle-slider">摆角 θₘ</label><input id="vpd-angle-slider" type="range" min="1" max="60" step="1" value="35" aria-label="释放摆角度数"><output id="vpd-angle-read">35°</output></div>
+    <div id="vpd-length-row" class="vpd-control" hidden><label for="vpd-length-slider">摆长 l</label><input id="vpd-length-slider" type="range" min="50" max="150" step="10" value="100" aria-label="摆长厘米"><output id="vpd-length-read">1.00 m</output></div>
+    </div>
+    <div id="vpd-force-read" class="vpd-read"><output id="vpd-moment-read">M/(mgl) = −0.574</output><output id="vpd-approx-read" hidden>−θ = −0.611</output><output id="vpd-error-read" hidden>差 6.1%</output></div>
+    <div id="vpd-time-row" class="vpd-control" hidden><button id="vpd-play" type="button">释放</button><button id="vpd-reset" type="button">复位</button><input id="vpd-time-slider" type="range" min="0" max="3000" step="1" value="0" aria-label="共同时间游标"><output id="vpd-time-read">t/T₀ = 0.000</output></div>
+    <div id="vpd-period-read" class="vpd-read" hidden><output id="vpd-T0">T₀ = 2.01 s</output><output id="vpd-T" hidden>T = 2.15 s</output><output id="vpd-period-error" hidden>慢 7.32%</output></div>
+    <p id="vpd-note" class="vpd-note">θ 正向取向右。改变摆角，查看力矩分量。</p>
+  </div>
+  <div class="vpd-foot">教材例 6.4 · 轻绳与质点 · g = 9.8 m/s² · 近似需小角度</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷页115–116 例6.4与式(6.14)–(6.16)。轻绳不可伸长 l，质点质量 m，忽略阻力。角从下垂竖直方向量起，图中向右为正；z轴及右手方向相应取向。张力沿绳通过支点所以关于 O 的力矩为零，重力力矩 M_O=−mgl sinθ，角动量导数 ml²θ̈=M_O（也可沿切线 mlθ̈=−mg sinθ）。精确 θ̈+(g/l)sinθ=0，非线性；弧度展开 sinθ=θ−θ³/6+…，教材通常摆角5°以内，sinθ≈θ，相对误差在5°约0.127%。近似 θ̈+ω₀²θ=0，ω₀²=g/l，T₀=2π√(l/g)、ν₀=1/(2π)√(g/l)，仅小角度时周期近似独立于振幅、质量不影响。由 T₀ 与 l 可测 g。演示释放瞬间角速度0，张力大小 mg cosθ（运动中张力还含向心加速度项，因此时程不显示固定张力）；重力与张力箭长统一 mg 归一化。右图归一化力矩 −sinθ 与近似 −θ，误差按 |sinθ−θ|/|θ| 计。后两拍同时显示共同时间 t/T₀ 内的角度。近似解 θ_lin=θₘcos(2πt/T₀)；精确方程用无量纲时间 τ=ω₀t 的四阶 Runge-Kutta 小步积分，周期用完全椭圆积分 AGM 比值 T/T₀=1/AGM(1,cos(θₘ/2))，仅作数值验证不在课堂要求推导。θₘ=60° 时周期较小角近似长约7.32%，摆动仍周期但并非简谐。θₘ 在1–60°，l=.5–1.5m，g=9.8m/s²；演示慢放。若 l 变化，几何长度和实际秒数 T₀ 随之变化，共同图轴使用 t/T₀。教材想6.8、6.9 和学校习题2另页处理。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

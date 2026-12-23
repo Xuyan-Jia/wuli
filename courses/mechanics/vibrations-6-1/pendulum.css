@@ -1,0 +1,33 @@
+/* §6.1 P14 — graduated brass pendulum and exact/linear moment and time traces. */
+.reveal .slides>section.vibration-pendulum{width:1600px;height:900px;overflow:hidden;text-align:left;background:#f5f0e5;color:#263e45}
+.vpd-copy{position:absolute;left:72px;top:58px;width:602px;font:40px/1.43 var(--r-main-font)}
+.reveal .vibration-pendulum .vpd-meta{font:26px KaTeX_Main,var(--r-main-font);letter-spacing:2.6px;color:#855b3d;margin:0}
+.reveal .vibration-pendulum h1{font:400 70px/1.22 'Zhuque Fangsong',serif;letter-spacing:.012em;color:#273b40;margin:30px 0 28px}
+.vpd-story{border-top:2px solid #a49d8f;padding-top:25px}
+.reveal .vibration-pendulum h2{font:600 44px/1.3 var(--r-main-font);color:#9a4627;margin:0 0 20px;letter-spacing:normal}
+.reveal .vibration-pendulum .vpd-story p{font:40px/1.4 var(--r-main-font);color:#263e45;margin:12px 0;text-wrap:pretty}
+.vpd-equation{font:44px/1.3 KaTeX_Main,var(--r-main-font);white-space:nowrap;margin:10px 0}
+.vpd-equation .katex{font-size:1em}.vpd-gold{color:#9a4627}.vpd-teal{color:#206771}
+.vpd-highlight,.vpd-callout{border-left:6px solid #9a4627;background:#eadfcb;padding:9px 15px;color:#813f2b}
+.vpd-foot{position:absolute;left:72px;bottom:42px;color:#6d675d;font:24px/1.4 var(--r-main-font);letter-spacing:.06em}
+.vpd-lab{position:absolute;left:700px;top:61px;width:854px}
+.vpd-figure{display:block;width:854px;height:532px;font:29px KaTeX_Main,var(--r-main-font);fill:#c8d0cf}
+.vpd-figure .vpd-cap{font:32px var(--r-main-font);fill:#e2d8c1}
+.vpd-figure .vpd-caption{font:29px var(--r-main-font);fill:#e2d8c1}
+.vpd-figure .vpd-small{font:24px var(--r-main-font)}
+.vpd-figure .vpd-label{font:32px KaTeX_Main,serif}
+.vpd-figure .vpd-axis{font:27px KaTeX_Main,serif;fill:#c9d2d0}
+.vpd-control{display:flex;align-items:center;gap:12px;margin:12px 4px 0;font:30px var(--r-main-font)}
+.vpd-control button{font:30px/1.25 var(--r-main-font);border:1.5px solid #9e917e;background:#eee3d1;color:#263e45;padding:7px 14px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.vpd-control #vpd-play{min-width:137px}
+.vpd-control input{flex:1;min-width:100px;height:32px;accent-color:#206771;cursor:pointer}
+.vpd-control button:focus-visible,.vpd-control input:focus-visible{outline:3px solid #206771;outline-offset:3px}
+.vpd-control output{font:30px KaTeX_Main,serif;min-width:174px;text-align:right;white-space:nowrap}
+.vpd-read{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 4px 0;padding:8px 4px 0;border-top:1px solid #b7ab97;font:32px KaTeX_Main,var(--r-main-font);white-space:nowrap;font-variant-numeric:tabular-nums;color:#263e45}
+.vpd-read #vpd-moment-read,.vpd-read #vpd-T{color:#9a4627}.vpd-read #vpd-approx-read,.vpd-read #vpd-T0{color:#206771}
+.vpd-note{font:27px/1.25 var(--r-main-font);color:#675e51;margin:9px 4px 0}
+.vibration-pendulum [hidden]{display:none!important}
+.vibration-pendulum[data-step="2"] .vpd-equation{margin:9px 0;line-height:1.22}
+
+.vibration-pendulum[data-step="3"] .vpd-setup{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vibration-pendulum[data-step="3"] .vpd-setup output{min-width:96px}.vibration-pendulum[data-step="3"] .vpd-setup input{min-width:75px}
