@@ -210,9 +210,27 @@
 
 独立回归测试从仓库根目录运行 `node courses/mechanics/kinematics-1-3/check-dock.mjs`，使用与全站测试相同的 Chromium 路径环境变量。
 
+## P14 质点会画出什么曲线？
+
+学校《习题-上册》第一章第 6 题。核对 MathType 嵌图的字形位置和上下标，题给 x = a exp(kt)、dy/dt = −bk exp(−kt)、y(0) = b。用这一题把分量求导、从速度恢复位置和消去时间串起来。
+
+1. 正参数演示中，先猜宽度变为两倍时高度怎样变。选择一半后，矩形由 1 × 4 变为 2 × 2。
+2. 纵向给的是速度。用初值积分得到 y = b exp(−kt)，再用 t = 0 复核。
+3. 速度分量是 kx、−ky，加速度分量是 k²x、k²y。青色箭头沿切线，橙色箭头沿位置矢量向外，箭头只比较方向。
+4. 正负指数相消得到 xy = ab。图示取 a、b、k 均为正且 t ≥ 0，只走第一象限 x ≥ a 的部分。若 k = 0，质点静止。若 a 或 b 为零，需要回到参数方程判断。
+5. 纵向加速度为正时，纵向速度仍可为负。点按验证，在 x = y 处用点积和直角标记核对速度与加速度垂直。
+6. 演示取 a = 1 m、b = 4 m、k = ln(2) s⁻¹。将两秒运动放慢三倍，矩形面积始终为 4 m²。实线标出这两秒的轨迹，虚线给出延伸方向。
+
+### 教学与视觉参考
+
+- [参数消去讲解](https://www.youtube.com/watch?v=4Sk4V_Vko8c)、[PhET 矢量活动](https://phet.colorado.edu/wo/simulations/vector-addition)。将坐标预测、分量判断和点积验证放在同一张等比例坐标图上。
+- [MoMA 馆藏 Josef Albers《White Monument》](https://www.moma.org/collection/works/80095)及 [Herbert Bayer 展览海报资料](https://www.postersandprints.com.au/blogs/poster-artists/herbert-bayer-visual-communication)。借鉴嵌套色面和几何构图，以矩形外轮廓指示两坐标的乘积。动画、图形与练习由本地代码生成，未嵌入外部资源。
+
+独立测试从仓库根目录运行 `node courses/mechanics/kinematics-1-3/check-trace.mjs`，Chromium 路径与全站测试使用同一环境变量。
+
 ## 本节后续覆盖计划
 
-- 学校《习题-上册》第一章第 6 题用于从运动方程求加速度及轨迹。第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
+- 学校《习题-上册》第一章第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
 
 ## 研究与转化
 

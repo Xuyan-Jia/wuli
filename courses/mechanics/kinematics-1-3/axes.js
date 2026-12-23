@@ -1,3 +1,4 @@
+import {initTrace} from "./trace.js";
 import {initDock} from "./dock.js";
 import {initPhase} from "./phase.js";
 import {initStone} from "./stone.js";
@@ -107,6 +108,7 @@ createSlides().then(deck=>{
   initStone(deck);
   initPhase(deck);
   initDock(deck);
+  initTrace(deck);
   function update(){
     const n=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=n;

@@ -1,0 +1,16 @@
+.reveal .slides>section.xytrace{width:1600px;height:900px;overflow:hidden;background:#faf3dd;color:#172e50;text-align:left}
+.xt-copy{position:absolute;left:60px;top:47px;width:739px;font:40px/1.46 var(--r-main-font)}
+.xt-meta{font:28px KaTeX_Main,var(--r-main-font);color:#264ba1;letter-spacing:3px;border-left:11px solid #e3542f;padding-left:18px}
+.reveal .xytrace h1{font:400 65px/1.25 'Zhuque Fangsong',serif;color:#172e50;white-space:nowrap;margin:29px 0 24px}
+.xytrace .katex{font-size:1.04em}
+.xytrace .xt-copy p{margin:18px 0}
+.xt-story{border-top:2px solid #9a9e98;margin-top:30px;padding-top:26px}
+.reveal .xytrace h2{font:600 43px/1.32 var(--r-main-font);color:#ae3419;margin:0 0 20px}
+.xytrace .xt-key,#xt-hint{color:#1248a0}
+.xytrace button{font:40px KaTeX_Main,var(--r-main-font);border:2px solid #163878;color:#163878;background:transparent;padding:9px 20px;margin-right:13px;cursor:pointer}
+.xytrace button:hover,.xytrace button[aria-pressed=true]{background:#183e99;color:#fff9db}
+.xt-controls input{display:block;width:647px;margin:26px 0;height:34px;accent-color:#cc4225;cursor:pointer}
+.xt-plot{position:absolute;top:0;right:0;width:760px;height:900px;background:#133c97;fill:#fff8dc;font:35px KaTeX_Main,var(--r-main-font);pointer-events:none}
+#xt-caption{position:absolute;top:749px;left:894px;font:40px KaTeX_Main,var(--r-main-font);color:#fff8dc}
+#xt-caption b{font-weight:500;color:#83ffed}
+#xt-caption em{font-style:normal;color:#ffac7d}
