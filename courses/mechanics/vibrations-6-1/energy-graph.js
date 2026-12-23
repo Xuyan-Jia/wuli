@@ -18,7 +18,7 @@ export function initEnergyGraph(deck){
   set('curve-one',{d:path(1,-.25,1.9)});set('curve-two',{d:path(2,0,1.9)});
   for(const [m,ps] of [[1,T1],[2,T2]])for(const [id,t] of Object.entries(ps)){
     const sx=X(t),sy=Y(energyGraphState(m,t).x);set('point-'+id,{cx:sx,cy:sy});
-    const offsets={1:[16,26],2:[23,-9],3:[17,-15],4:[49,20],5:[16,26],6:[23,-9],a:[17,-14],b:[-16,28],c:[16,28],d:[17,-14]};
+    const offsets={1:[16,26],2:[23,-9],3:[17,-15],4:[49,20],5:[16,26],6:[23,-9],a:[17,-14],b:[-16,28],c:[16,28],d:[-22,-14]};
     const [dx,dy]=offsets[id];set('label-'+id,{x:sx+dx,y:sy+dy});
   }
   const sign=z=>z===0?' = 0':z>0?' > 0':' < 0';
