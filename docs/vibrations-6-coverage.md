@@ -67,11 +67,17 @@
 - 教学研究：[OpenStax University Physics §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 的非端点初态及位置、速度、加速度对应，[MIT 8.01SC Chapter 23 Example 23.1](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter23.pdf#page=8) 的相位与振幅实例，[Physlets Oscillations Illustrations](https://phys.libretexts.org/Under_Construction/Physlets_-_Interactive_Illustrations_Explorations_and_Problems_for_Introductory_Physics_%28Christian_and_Belloni%29/03%3A_Waves/3.01%3A_New_Page/3.1.1%3A_Illustrations) 的运动与函数图像同步。将运动预测、等时采样、反向初斜率比较和运动游标实作于本页。
 - 艺术研究：[MoMA, Marey & Demenÿ, Untitled (Sprinter)](https://www.moma.org/collection/works/50087) 的单底片多次曝光将时间序列凝结成运动轨迹，[MoMA摄影档案](https://www.moma.org/documents/moma_catalogue_2200_300062735.pdf#page=125) 中 Marey 与 Muybridge 对时间间隔与运动分析的不同图像方法。落实为金色等时示踪点、青色连续规律与铜色新钟零点的科学底片，所有点、曲线和箭头皆程序原创生成，并非真实照片。
 
+### P10 振动的四拍
+
+- 学校《中国矿业大学（北京）大学物理》习题第六章第1题三问完整覆盖（用户上传原 DOCX，渲染页12/当前分页页码28，实际题号为准）。已知 v_m=0.03 m/s、A=2 cm，t=0 从平衡位置向 x 轴负向运动。第一问 A=.02 m，ω=v_m/A=1.5 rad/s，T=4π/3 s≈4.19 s。第二问 a_m=Aω²=.045 m/s²；加速度大小最大在两端，并非 t=0；首次负端 T/4 处 a=+a_m，先判断再核对。第三问 cosφ=0、sinφ>0，φ=π/2，x=.02cos(1.5t+π/2)=−.02sin(1.5t) m。
+- 时间四拍谱以 0、T/4、T/2、3T/4 等间隔对照 x(cm)、v(m/s)、a(m/s²) 的精确带符号数值及一致比例的小轨道。实际四拍为 (0,−.03,0)、(−.02,0,+.045)、(0,+.03,0)、(+.02,0,−.045)（位移 m）；T 返回首态。按照问题顺序逐次揭露各项，第三拍负端加速度交互判断，核对后展示全表。可选择精确四拍时刻或移动连续探针、播放、暂停、复位；位移轨道为厘米，速度与加速度箭长分别按各自最大幅值归一化，不比较不同量纲。
+- 教学研究：[MIT 8.01L Lecture 21](https://ocw.mit.edu/courses/8-01l-physics-i-classical-mechanics-fall-2005/d53ce3624f3079d55394446e0b704eab_lec21.pdf) 的最大速度与初相，[UC Davis Classical Mechanics §8.1](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Classical_Mechanics/8%3A_Small_Oscillations/8.1%3A_Simple_Harmonic_Motion) 对平衡点最大速度的解释，[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 的速度、加速度矢量关系，[MIT RES.8-005 Problems](https://www.ocw.mit.edu/courses/res-8-005-vibrations-and-waves-problem-solving-fall-2012/pages/problem-solving-videos/simple-harmonic-motion-and-introduction-to-problem-solving-1/problems/) 将周期换算到未直接给出的加速度。实际落地数字迁移、状态对比和正负选择。
+- 艺术研究：[MoMA Josef Müller-Brockmann, Musica Viva](https://www.moma.org/collection/works/4885/) 的音乐节奏与几何组织，[The Architectonic in Graphic Design](https://www.moma.org/collection/works/6704) 的图文结构，[Bartosz Ciechanowski Mechanical Watch](https://ciechanow.ski/mechanical-watch/) 的摆轮节拍、颜色编码与时间拖动。将物理周期组织为四个严格对齐的状态谱，细线、金色位置点与绿铜两色量值、连续探针联动；全部原创计算图形。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 学校第六章习题1，独立迁移练习：由振幅、最大速度及负向过零求周期、最大加速度与运动方程。
-2. 竖直弹簧、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
-3. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
-4. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
+1. 竖直弹簧、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
+2. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
+3. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
 ## §6.2 谐振动的合成（待制作）
 

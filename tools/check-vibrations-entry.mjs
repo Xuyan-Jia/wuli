@@ -38,7 +38,7 @@ try {
           assert.ok(new URL(page.url()).pathname.endsWith(`/vibrations-6-${n+1}/index.html`));
           if(n===0){
             await page.locator('#mk-6-1-01.present').waitFor();
-            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);await checkP07(page,mode,viewport);await checkP08(page,mode,viewport);await checkP09(page,mode,viewport);}
+            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);await checkP07(page,mode,viewport);await checkP08(page,mode,viewport);await checkP09(page,mode,viewport);await checkP10(page,mode,viewport);}
             await page.getByRole('link',{name:/返回章节/}).click();
           }else{
             await page.getByRole('heading',{name:titles[n],exact:true}).waitFor();
@@ -52,7 +52,7 @@ try {
         await page.getByRole('link',{name:'课程首页'}).click();
         await page.getByRole('link',{name:/进入第六章/}).waitFor();
         assert.deepEqual(errors,[]);
-        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P09, pending sections and back routes passed`);
+        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P10, pending sections and back routes passed`);
       }finally{await page.close()}
     }
   }
@@ -87,7 +87,7 @@ async function checkP01(page,mode,viewport){
     if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p01-${n}.png`});
   };
   const slider=slide.locator('#sp-scrub');const seek=async t=>{await slider.evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))},String(t*1000));await verify(t)};
-  assert.equal(await page.locator('.reveal .slides>section').count(),9);
+  assert.equal(await page.locator('.reveal .slides>section').count(),10);
   assert.equal(await slide.locator('#sp-vectors').isVisible(),false);await verify(0);await capture(0);
   await slide.getByRole('button',{name:'会停下'}).click();assert.equal(await slide.getByRole('button',{name:'会停下'}).getAttribute('aria-pressed'),'true');assert.match(await slide.locator('#sp-feedback').textContent(),/记下判断/);await capture('vote');
   await slide.locator('#sp-play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-01').dataset.u)>.025);await slide.locator('#sp-play').click();const paused=(await state()).u;await page.waitForTimeout(120);assert.equal((await state()).u,paused);
@@ -430,4 +430,49 @@ async function checkP09(page,mode,viewport){
   for(const t of [0,.5,5/6,4/3,2])await seek(t);await get('reset').click();await verify(5/6);
   await gotoStep(2);await verify(.5);await gotoStep(1);await verify(0);await gotoStep(0);await verify(0);assert.equal(await get('wrong').getAttribute('visibility'),'visible');await gotoStep(1);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-09').dataset.t)>.03);await gotoStep(0);await verify(0);await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-08.present').waitFor();const stopped=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),stopped);
   console.log(`${mode} ${viewport.width} P09: example 6.1 candidate curves, exact states, two clocks, zero vectors, all reveals and replay passed`);
+}
+
+async function checkP10(page,mode,viewport){
+  for(const pageNo of ['08','09']){
+    const old=page.locator('#mk-6-1-'+pageNo+'.present');await old.waitFor();const prev=Number(await old.getAttribute('data-step'));
+    for(let n=prev+1;n<=3;n++){await page.keyboard.press('ArrowRight');await page.locator(`#mk-6-1-${pageNo}.present[data-step="${n}"]`).waitFor()}
+    await page.keyboard.press('ArrowRight');
+  }
+  const slide=page.locator('#mk-6-1-10.present');await slide.waitFor();await page.evaluate(()=>document.fonts.ready);
+  const get=id=>slide.locator('#vqb-'+id),T=4*Math.PI/3;
+  const state=()=>page.locator('#mk-6-1-10').evaluate(el=>Object.fromEntries(['u','t','x','v','a'].map(k=>[k,Number(el.dataset[k])])));
+  const near=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol,`P10 ${a} != ${b}`);
+  const expectState=u=>{const theta=2*Math.PI*u,x=-.02*Math.sin(theta),v=-.03*Math.cos(theta),a=-2.25*x;return {x,v,a}};
+  const verify=async(u,showA)=>{
+    const s=await state(),e=expectState(u);near(s.u,u);near(s.t,u*T);for(const k of ['x','v','a'])near(s[k],e[k]);
+    const cx=496+252*e.x/.02;near(Number(await get('particle').getAttribute('cx')),cx,1e-3);
+    for(const [key,val,max,show] of [['v',e.v,.03,true],['a',e.a,.045,showA]]){
+      const line=get('vector-'+key),zero=Math.abs(val)<1e-7;
+      assert.equal(await line.getAttribute('visibility'),show&&!zero?'visible':'hidden');assert.equal(await get('zero-'+key).getAttribute('visibility'),show&&zero?'visible':'hidden');
+      const nums=(await line.getAttribute('d')).match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi).map(Number);near(nums[0],cx,1e-3);near(nums[2],cx+84*val/max,1e-3);
+    }
+    assert.equal(await get('a-question').getAttribute('visibility'),showA?'hidden':'visible');
+    return s;
+  };
+  const gotoStep=async n=>{await page.keyboard.press(n>Number(await slide.getAttribute('data-step'))?'ArrowRight':'ArrowLeft');await page.locator(`#mk-6-1-10.present[data-step="${n}"]`).waitFor()};
+  const capture=async n=>{
+    const layout=await slide.evaluate(el=>{const r=el.getBoundingClientRect(),scale=r.width/1600,story=el.querySelector('.vqb-story'),foot=el.querySelector('.vqb-foot'),lab=el.querySelector('.vqb-lab'),head=story.querySelector('div:not([hidden]) h2');const rows=[...el.querySelectorAll('.vqb-controls,.vqb-jumps,.vqb-quiz,.vqb-values')].filter(x=>x.getClientRects().length).map(row=>[...row.children].filter(x=>x.getClientRects().length).map(x=>x.getBoundingClientRect()));return {gap:(foot.getBoundingClientRect().top-story.getBoundingClientRect().bottom)/scale,bottom:(lab.getBoundingClientRect().bottom-r.bottom)/scale,head:parseFloat(getComputedStyle(head).fontSize),paragraphs:[...story.querySelectorAll('p')].filter(x=>x.getClientRects().length).map(x=>parseFloat(getComputedStyle(x).fontSize)),formulas:[...story.querySelectorAll('.katex')].filter(x=>x.getClientRects().length).map(x=>(x.getBoundingClientRect().right-story.getBoundingClientRect().right)/scale),rowGaps:rows.flatMap(row=>row.slice(1).map((x,i)=>(x.left-row[i].right)/scale)),rowRight:rows.flatMap(row=>row.map(x=>(x.right-lab.getBoundingClientRect().right)/scale))}});
+    assert.ok(layout.gap>=8,`${mode} ${viewport.width} P10 ${n} story/footer gap ${layout.gap}`);assert.ok(layout.bottom<-15,`P10 lab bottom ${layout.bottom}`);assert.equal(layout.head,44);assert.ok(layout.paragraphs.every(x=>x>=40));assert.ok(layout.formulas.every(x=>x<=1),`P10 formula overflow ${layout.formulas}`);assert.ok(layout.rowGaps.every(x=>x>=1)&&layout.rowRight.every(x=>x<=1),`P10 controls overflow ${layout.rowGaps},${layout.rowRight}`);assert.equal(await slide.locator('.katex-error').count(),0);
+    if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p10-${n}.png`});
+  };
+  const seek=async(u,showA)=>{await get('scrub').evaluate((el,u)=>{el.value=String(u*1000);el.dispatchEvent(new Event('input',{bubbles:true}))},u);return verify(u,showA)};
+  const jump=async(u,showA)=>{await slide.locator(`[data-beat="${u}"]`).click();return verify(u,showA)};
+  const assertTable=async(showA)=>{for(let i=0;i<4;i++){const e=expectState(i/4),cx=247+i*172;near(Number(await get('p-'+i).getAttribute('cx')),cx+61*e.x/.02,.001);assert.equal(await get('x-'+i).textContent(),['0','−2','0','+2'][i]);assert.equal(await get('v-'+i).textContent(),['−0.030','0','+0.030','0'][i]);assert.equal(await get('a-'+i).textContent(),showA?['0','+0.045','0','−0.045'][i]:'?')}};
+  await verify(0,false);assert.equal(await get('controls').isVisible(),false);assert.equal(await get('p-1').getAttribute('visibility'),'hidden');assert.equal(await get('x-1').textContent(),'—');await capture(0);
+  await gotoStep(1);await verify(0,false);await assertTable(false);await capture(1);
+  for(const u of [.25,.5,.75,1,0])await jump(u,false);await seek(.125,false);await get('reset').click();await verify(0,false);
+  await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-10').dataset.u)>.02);await get('play').click();const paused=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),paused);
+  await gotoStep(2);await verify(.25,false);await assertTable(false);assert.equal(await get('values').isVisible(),false);await capture(2);
+  await slide.locator('[data-sign="-1"]').click();await get('reveal').click();const quarter=await verify(.25,true);near(quarter.a,.045);await assertTable(true);assert.equal(await slide.locator('[data-sign="1"]').getAttribute('data-result'),'yes');assert.equal(await slide.locator('[data-sign="-1"]').getAttribute('data-result'),'no');await capture('quiz');
+  await get('reveal').click();await verify(.25,false);await slide.locator('[data-sign="1"]').click();await get('reveal').click();assert.match(await get('note').textContent(),/正确/);
+  await gotoStep(3);await verify(0,true);await assertTable(true);await capture(3);
+  for(const u of [0,.25,.5,.75,1]){await jump(u,true);await capture('q'+Math.round(u*4))}
+  for(const u of [.125,.375,.625,.875])await seek(u,true);await get('reset').click();await verify(0,true);
+  await gotoStep(2);await verify(.25,false);assert.equal(await get('a-1').textContent(),'?');await gotoStep(1);await verify(0,false);await gotoStep(0);await verify(0,false);await gotoStep(1);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-10').dataset.u)>.02);await gotoStep(0);await verify(0,false);await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-09.present').waitFor();const stopped=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),stopped);
+  console.log(`${mode} ${viewport.width} P10: four quarter-period states, maximum acceleration sign quiz, numerical equation, all reveals and playback passed`);
 }

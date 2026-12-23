@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="./phase-difference.css">
 <link rel="stylesheet" href="./initial-state.css">
 <link rel="stylesheet" href="./worked-example.css">
+<link rel="stylesheet" href="./four-beats.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -797,6 +798,80 @@
   <div class="vex-foot">教材例 6.1 · 坐标以平衡位置为原点 · 模拟示踪点等时采样</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材 p113–114 例6.1。A=12 cm，T=2 s，x₀=6 cm 且 v₀&gt;0。取 O 为坐标原点，向右为正。第(1)问 cosφ=1/2，候选 ±π/3；v₀=−Aωsinφ&gt;0，故 φ=−π/3，与教材 5π/3 等价。先让学生预测哪条曲线，然后揭晓。第(2)问 t=.5 s，θ=π/6（教材 13π/6），x=6√3 cm≈10.4 cm，v=−6π cm/s≈−18.8 cm/s，a=−6√3π² cm/s²≈−103 cm/s²；后两项均为负。图中的等时点为计算采样，非真实照片；物体实际只沿 x 轴运动，v、a 矢量采用各自最大幅值归一化的标示长度，不可比较不同量纲大小。第(3)问第一次负向经过 O 在原 t*=5/6 s（也可选以后相隔整周期的同向过零点），新钟 t′=t−5/6，φ′=π/2；x=12cos(πt′+π/2)=−12sin(πt′) cm。新旧时间刻度共用原曲线而非改变运动。学校题1为下一页独立应用，保留原题数字与单位。</aside>
+</section>
+<section id="mk-6-1-10" class="vibration-four-beats" data-step="0" data-background-color="#f5f0e5" aria-label="学校第六章习题1 由最大速度振幅和初态求周期最大加速度和方程">
+  <div class="vqb-copy">
+    <p class="vqb-meta">悟理　/　§6.1　简谐振动　/　10</p>
+    <h1>振动的四拍</h1>
+    <div class="vqb-story">
+      <div>
+        <h2>学校习题 1</h2>
+        <p>物体作简谐振动，已知</p>
+        <div class="vqb-equation">\(v_m=0.03\,\mathrm{m/s}\)</div>
+        <div class="vqb-equation">\(A=2\,\mathrm{cm}\)</div>
+        <p>t = 0，负向经过平衡位置。</p>
+        <p class="vqb-highlight">求周期 T、最大加速度<br>与振动方程。</p>
+      </div>
+      <div hidden>
+        <h2>第一问　由最大速度求周期。</h2>
+        <div class="vqb-equation">\(A=0.02\,\mathrm m\)</div>
+        <div class="vqb-equation">\(v_m=A\omega\)</div>
+        <div class="vqb-equation">\(\omega=v_m/A=1.5\,\mathrm{rad/s}\)</div>
+        <div class="vqb-equation vqb-highlight">\(\displaystyle T=\frac{2\pi}{\omega}=\frac{4\pi}{3}\,\mathrm s\)</div>
+        <p>一周约 4.19 s，每拍 T/4。</p>
+      </div>
+      <div hidden>
+        <h2>第二问　最大值不在 O 点。</h2>
+        <div class="vqb-equation">\(a=-\omega^2x\)</div>
+        <div class="vqb-equation vqb-highlight">\(a_m=A\omega^2=0.045\,\mathrm{m/s^2}\)</div>
+        <p>t = 0 时 a = 0；两端的加速度大小最大。</p>
+        <p class="vqb-callout">T/4 时，a 的符号是什么？</p>
+      </div>
+      <div hidden>
+        <h2>第三问　初相与方程。</h2>
+        <div class="vqb-equation">\(x_0=0,\quad v_0&lt;0\)</div>
+        <p>cos φ = 0，sin φ &gt; 0。</p>
+        <div class="vqb-equation">\(\varphi=\pi/2\)</div>
+        <div class="vqb-equation">\(x=0.02\cos(1.5t+\pi/2)\)</div>
+        <div class="vqb-equation vqb-highlight">\(x=-0.02\sin(1.5t)\)</div>
+        <p>x 用 m，t 用 s。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vqb-lab" data-no-advance>
+    <svg class="vqb-figure" viewBox="0 0 854 528" role="img" aria-label="等分一周期的四拍状态表，按位置、速度、加速度三个量对比并用实际位置探针验证">
+      <defs>
+        <pattern id="vqb-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#ccd5ce" opacity=".055" fill="none"/></pattern>
+        <marker id="vqb-vhead" viewBox="0 0 14 14" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7L1 13Z" fill="#86d5cf"/></marker>
+        <marker id="vqb-ahead" viewBox="0 0 14 14" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7L1 13Z" fill="#efab76"/></marker>
+      </defs>
+      <rect x="2" y="2" width="850" height="524" rx="4" fill="#223139" stroke="#7d8985" stroke-width="2"/>
+      <rect x="8" y="8" width="838" height="512" fill="url(#vqb-grid)"/>
+      <text id="vqb-cap" x="25" y="40" class="vqb-cap">由已知初态，推知其余三拍</text>
+      <path d="M24 56H830 M24 178H830 M24 230H830 M24 282H830 M24 334H830 M24 344H830" stroke="#a1b3ad" opacity=".3"/>
+      <g class="vqb-axis" fill="#a7beb9"><text x="29" y="90">t</text><text x="29" y="154">位置</text><text x="29" y="213">x/cm</text><text x="29" y="265" fill="#86d5cf">v/(m/s)</text><text x="29" y="318" fill="#efab76">a/(m/s²)</text></g>
+      <g id="vqb-plates"></g>
+      <text x="25" y="379" class="vqb-cap">实时探针</text>
+      <path d="M179 407H819 M809 401L820 407L809 413 M244 398V416 M496 395V419 M748 398V416" stroke="#c3ccc0" stroke-width="2.2" fill="none"/>
+      <g class="vqb-axis" text-anchor="middle"><text x="244" y="435">−2</text><text x="496" y="435">0</text><text x="748" y="435">2</text><text x="816" y="391" text-anchor="end">x/cm</text></g>
+      <path id="vqb-guide" d="" stroke="#edd6a4" stroke-dasharray="3 5" opacity=".4" fill="none"/>
+      <circle id="vqb-particle" cy="407" r="11" fill="#f6d69b" stroke="#223139" stroke-width="2"/>
+      <path d="M180 463H820 M180 499H820" stroke="#8fa6a4" opacity=".35"/>
+      <text x="132" y="473" font-size="34" fill="#86d5cf">v</text><text x="132" y="509" font-size="34" fill="#efab76">a</text>
+      <path id="vqb-vector-v" stroke="#86d5cf" stroke-width="4" marker-end="url(#vqb-vhead)" fill="none"/><path id="vqb-vector-a" stroke="#efab76" stroke-width="4" marker-end="url(#vqb-ahead)" fill="none"/>
+      <circle id="vqb-zero-v" cy="463" r="5" fill="#86d5cf" visibility="hidden"/><circle id="vqb-zero-a" cy="499" r="5" fill="#efab76" visibility="hidden"/>
+      <text id="vqb-zero-v-label" y="473" class="vqb-axis" visibility="hidden" fill="#86d5cf">0</text><text id="vqb-zero-a-label" y="509" class="vqb-axis" visibility="hidden" fill="#efab76">0</text>
+      <text id="vqb-a-question" x="498" y="509" text-anchor="middle" font-size="34" fill="#efab76">?</text>
+    </svg>
+    <div class="vqb-controls" id="vqb-controls" hidden><button id="vqb-play" type="button">播放</button><button id="vqb-reset" type="button">复位</button><input id="vqb-scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="周期时间游标"><output id="vqb-time">t = 0.00 s</output></div>
+    <div class="vqb-jumps" id="vqb-jumps" hidden><button type="button" data-beat="0">0</button><button type="button" data-beat="0.25">T/4</button><button type="button" data-beat="0.5">T/2</button><button type="button" data-beat="0.75">3T/4</button><button type="button" data-beat="1">T</button><output id="vqb-fraction">t/T = 0.000</output></div>
+    <div class="vqb-quiz" id="vqb-quiz" hidden><span>T/4 的 a：</span><button type="button" data-sign="-1" aria-pressed="false">负</button><button type="button" data-sign="0" aria-pressed="false">零</button><button type="button" data-sign="1" aria-pressed="false">正</button><button id="vqb-reveal" type="button">核对</button></div>
+    <div class="vqb-values" id="vqb-values" hidden><output id="vqb-x">x = 0.00 cm</output><output id="vqb-v">v = −0.030 m/s</output><output id="vqb-a">a = 0.000 m/s²</output></div>
+    <p id="vqb-note" class="vqb-note">四拍的空间位置与速度方向，由已知条件决定。</p>
+  </div>
+  <div class="vqb-foot">学校第六章习题 1 · 四拍时隔相等 · 位置轨道共用相同尺度</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">学校《中国矿业大学（北京）大学物理习题》第六章第1题（用户上传的习题-上册.docx 原题）。给定速度最大值 v_m=.03 m/s、A=2 cm；t=0 物体位于平衡位置、沿 x 轴负向运动。第一问：转换 A=.02m，ω=v_m/A=1.5 rad/s，T=2π/ω=4π/3 s≈4.19s。第二问：a_m=Aω²=.045 m/s²，为加速度大小的最大值；t=0 加速度0；负端 x=−A 时 a=+a_m，正端 x=A 时 a=−a_m。先让学生预测 T/4 时加速度符号，再核对。第三问：x₀=0,v₀=−.03 m/s；cosφ=0、sinφ&gt;0，因此 φ=π/2；x(t)=.02cos(1.5t+π/2)=−.02sin(1.5t)m。四个等时状态：t=0 (x,v,a)=(0,−.03,0)；T/4 (−.02,0,+.045)；T/2 (0,+.03,0)；3T/4 (+.02,0,−.045)，T 回到初态。右表 x 使用 cm 便于读数，v、a 使用 SI；探针的实际轨道厘米，箭长分别按各自最大值归一化，不能比较不同量纲；零矢量用点标示。学生能够借助四拍重构函数并区分速度极值与加速度极值。教材 p111 §6.1.1–2 的 x/v/a 公式及 p113 初态确相。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
