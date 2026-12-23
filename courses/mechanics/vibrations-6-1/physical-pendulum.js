@@ -41,7 +41,7 @@ export function initPhysicalPendulum(deck){
     get('same').textContent=h===0?'B 无回复振动':Math.abs(s.T-s.Ta)<1e-6?'等效摆长相等':'周期随转轴改变';
     get('h-slider').value=Math.round(h*60);get('h-read').textContent=h.toFixed(3);get('J-read').textContent=`J/(mL²) = ${s.J.toFixed(3)}`;get('Le-read').textContent=h===0?'lₑ 不定义':`lₑ/L = ${s.Le.toFixed(3)}`;
     get('T-read').textContent=h===0?'无回复振动':`T = ${s.T.toFixed(3)} s`;
-    get('Ta').textContent=`Tₐ = ${s.Ta.toFixed(3)} s`;get('Tb').textContent=h===0?'B 无周期':`Tᵦ = ${s.T.toFixed(3)} s`;
+    get('Ta').innerHTML=`T<sub>A</sub> = ${s.Ta.toFixed(3)} s`;get('Tb').innerHTML=h===0?'B 无周期':`T<sub>B</sub> = ${s.T.toFixed(3)} s`;
     get('time-slider').value=Math.round(t*1000);get('time-read').textContent=`t = ${t.toFixed(3)} s`;get('play').textContent=frame?'暂停':t>=3.3?'重播':t===0?'释放':'继续';
     if(step===3)get('note').textContent=h===0?'B 轴过质心：无回复力矩，静止释放后保持原角度。':s.Le>1.08?'B 等效摆长超出图幅；图外长度仍按公式计算。':'同一物理秒；杆旁虚线表示等效摆长。';
   }
