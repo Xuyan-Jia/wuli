@@ -1,26 +1,110 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>§6.2 谐振动的合成 · 悟理</title>
-  <meta name="description" content="机械振动基础第2节的课件入口。">
-  <link rel="stylesheet" href="../../../shared/themes/home.css">
-  <link rel="stylesheet" href="../../../shared/themes/chapter.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§6.2 谐振动的合成 · 悟理</title>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./superposition.css">
 </head>
-<body class="chapter-page">
-  <a class="skip-link" href="#main">跳至主要内容</a>
-  <header class="page-width chapter-mast">
-    <a class="wordmark" href="../../../index.html" aria-label="悟理首页"><span class="mark" aria-hidden="true">Φ</span><span class="name">悟理<small>WULI</small></span></a>
-    <nav aria-label="页面位置"><a href="../vibrations/index.html">第六章</a><span aria-hidden="true">/</span><span aria-current="page">§6.2</span></nav>
-  </header>
-  <main id="main" class="page-width chapter-main">
-    <div class="chapter-placeholder">
-      <p class="eyebrow">机械振动基础 · §6.2</p>
-      <h1>谐振动的合成</h1>
-      <p class="chapter-deck">这一节的课件尚未发布。</p>
-      <a class="course-action" href="../vibrations/index.html#sections-title"><span aria-hidden="true">←</span> 返回分节目录</a>
-    </div>
-  </main>
-</body>
-</html>
+<body>
+<a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="mk-6-2-01" class="vsum-opening" data-step="0" aria-label="同方向同频率谐振动的合成">
+ <div class="vsum-copy">
+  <p class="vsum-meta">悟理　/　§6.2　谐振动的合成　/　01</p>
+  <h1>两种振动，<br>一种运动。</h1>
+  <div class="vsum-story">
+   <div>
+    <h2>同一质点的两个分振动</h2>
+    <p>两列同频声波沿同一方向传播，在一点相遇。空气质点同时参与两个独立振动。</p>
+    <div class="vsum-equation vsum-copper">\(x_1=A_1\cos(\omega t+\varphi_1)\)</div>
+    <div class="vsum-equation vsum-teal">\(x_2=A_2\cos(\omega t+\varphi_2)\)</div>
+    <p class="vsum-question">合运动还是简谐振动吗？</p>
+   </div>
+   <div hidden>
+    <h2>同一时刻，位移代数相加</h2>
+    <p>沿同一条直线，位移有正有负。</p>
+    <div class="vsum-equation vsum-emphasis">\(x=x_1+x_2\)</div>
+    <p>拖动共同时间，观察两个分位移的和。它不是振幅直接相加！</p>
+   </div>
+   <div hidden>
+    <h2>两个矢量，共同旋转</h2>
+    <div class="vsum-equation vsum-emphasis">\(\vec A=\vec A_1+\vec A_2\)</div>
+    <p>合矢量沿 <span class="vsum-math">x</span> 的投影即合位移。</p>
+    <p>相位差固定，合矢量长度不变、角速度仍为 <span class="vsum-math">ω</span>。</p>
+    <p class="vsum-question">非零合振动仍为同频简谐振动。</p>
+   </div>
+  </div>
+ </div>
+ <div class="vsum-lab" data-no-advance>
+  <svg class="vsum-figure" viewBox="0 0 920 650" role="img" aria-label="两个同频旋转矢量与共同水平轴上的有符号投影，右侧三条位移标尺，下方三个同步位移时间图线。">
+   <defs>
+    <pattern id="vsum-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#9bb7b5" stroke-opacity=".09"/></pattern>
+    <marker id="vsum-head1" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6 0 12Z" fill="#efb976"/></marker>
+    <marker id="vsum-head2" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6 0 12Z" fill="#8ad7d0"/></marker>
+    <marker id="vsum-head3" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6 0 12Z" fill="#fff1cc"/></marker>
+   </defs>
+   <rect width="920" height="650" rx="7" fill="#1d343b"/>
+   <rect x="12" y="12" width="896" height="626" fill="url(#vsum-grid)" stroke="#56716f" stroke-width="1"/>
+   <text x="30" y="46" class="vsum-caption">旋转矢量</text><text x="440" y="46" class="vsum-caption">同一时刻的位移</text>
+   <path d="M413 26V336M30 346H890" stroke="#6b8985" stroke-width="1.4"/>
+   <g fill="none" stroke="#809b96" stroke-width="1.2">
+    <circle cx="208" cy="190" r="112" stroke-dasharray="3 5"/><circle cx="208" cy="190" r="64"/><circle cx="208" cy="190" r="48" stroke-dasharray="4 5"/>
+    <path d="M45 190H372M208 64V306" stroke="#a8bbb4" stroke-width="1.6"/>
+    <path d="M362 185L372 190 362 195" stroke="#a8bbb4"/>
+   </g>
+   <text x="380" y="197" class="vsum-axis">x</text><text x="188" y="214" class="vsum-axis">O</text>
+   <path id="vsum-arc" fill="none" stroke="#a6b9b2" stroke-width="2"/>
+   <path id="vsum-parallelogram" fill="none" stroke="#d4c8a5" stroke-width="2.2" stroke-dasharray="7 6" visibility="hidden"/>
+   <g fill="none" stroke-width="4.8" stroke-linecap="round">
+    <path id="vsum-vector3" stroke="#fff1cc" stroke-width="6.5" marker-end="url(#vsum-head3)" visibility="hidden"/>
+    <path id="vsum-vector1" stroke="#efb976" marker-end="url(#vsum-head1)"/>
+    <path id="vsum-vector2" stroke="#8ad7d0" marker-end="url(#vsum-head2)"/>
+   </g>
+   <g fill="none" stroke-width="1.8" stroke-dasharray="4 4">
+    <path id="vsum-proj1" stroke="#efb976"/><path id="vsum-proj2" stroke="#8ad7d0"/><path id="vsum-proj3" stroke="#fff1cc" visibility="hidden"/>
+   </g>
+   <circle id="vsum-tip3" r="5" fill="#1d343b" stroke="#fff1cc" stroke-width="2.5" visibility="hidden"/>
+   <circle cx="208" cy="190" r="5" fill="#e4ded0"/>
+   <g font-size="28">
+    <rect x="34" y="316" width="12" height="12" fill="#efb976"/><text x="55" y="328" class="vsum-gold">A₁ = 4 cm</text>
+    <rect x="206" y="316" width="12" height="12" fill="#8ad7d0"/><text x="227" y="328" class="vsum-aqua">A₂ = 3 cm</text>
+   </g>
+   <g id="vsum-tracks">
+   </g>
+   <text x="30" y="386" class="vsum-caption">位移随时间的变化</text>
+   <text id="vsum-amplitude" x="890" y="386" font-size="32" class="vsum-ivory" text-anchor="end" visibility="hidden">A = 5.00 cm</text>
+   <g class="vsum-axis" text-anchor="end"><text x="105" y="427">+7</text><text x="105" y="516">0</text><text x="105" y="605">−7</text></g>
+   <text x="32" y="483" class="vsum-axis">x/cm</text>
+   <g stroke="#829b96" fill="none" stroke-width="1.4">
+    <path d="M120 420V598H875M120 509H875"/>
+    <path d="M120 420H875M308.75 420V598M497.5 420V598M686.25 420V598M875 420V598" stroke-dasharray="4 5"/>
+   </g>
+   <g fill="none" stroke-width="4" stroke-linejoin="round">
+    <path id="vsum-wave1" stroke="#efb976"/><path id="vsum-wave2" stroke="#8ad7d0" stroke-dasharray="8 4"/><path id="vsum-wave3" stroke="#fff1cc" stroke-width="5" visibility="hidden"/>
+   </g>
+   <path id="vsum-cursor" stroke="#a6b9b2" stroke-width="1.8" stroke-dasharray="5 5"/>
+   <circle id="vsum-dot1" r="6" fill="#efb976" stroke="#1d343b" stroke-width="2"/><circle id="vsum-dot2" r="6" fill="#8ad7d0" stroke="#1d343b" stroke-width="2"/><circle id="vsum-dot3" r="7" fill="#fff1cc" stroke="#1d343b" stroke-width="2" visibility="hidden"/>
+   <g class="vsum-axis" text-anchor="middle"><text x="120" y="628">0</text><text x="309" y="628">1/4</text><text x="498" y="628">1/2</text><text x="686" y="628">3/4</text><text x="875" y="628">1</text></g>
+   <text x="32" y="628" class="vsum-axis">t/T</text>
+  </svg>
+  <div class="vsum-control">
+   <button id="vsum-play" type="button">播放</button><button id="vsum-reset" type="button">复位</button>
+   <input id="vsum-time" type="range" min="0" max="1200" step="1" value="150" aria-label="共同归一化时间">
+   <output id="vsum-time-read">t/T = 0.125</output>
+  </div>
+  <div class="vsum-control vsum-phase-row">
+   <label for="vsum-phase">相位差</label><input id="vsum-phase" type="range" min="0" max="180" step="5" value="90" aria-label="两个分振动的初相差"><output id="vsum-phase-read">90°</output>
+  </div>
+ </div>
+ <div class="vsum-foot">同方向同频率简谐振动的合成 · 教材 6.2.1</div>
+ <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+ <aside class="notes">教材印刷页120 §6.2.1，参考课件41–43页。线性叠加下同一质点在相同轴上的两个独立分振动。示例4cm、3cm，φ₁=0、φ₂=π/2（可调），同ω，归一化时间u=t/T。分量为 x₁=4cos(2πu)、x₂=3cos(2πu+Δφ)，合位移 x₁+x₂。相位差固定时两个辅助矢量共同逆时针转动；合矢量的 x 投影等于两个投影之和，且其长度及角速度恒定，故非零合振动仍为同频简谐振动。矢量并不是质点真实的二维轨迹。假设线性系统；声波仅引入、不是这里的实测声压。相位差滑块用度，仅改变初相差；下一页推导通式与象限。A₁≠A₂，合振幅不会为零；完全相消留待后续。</aside>
+</section>
+</div></div>
+<p id="failure" hidden role="alert"></p>
+<script type="module" src="./superposition.js"></script>
+</body></html>
