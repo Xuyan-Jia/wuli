@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="./horizontal-pair.css">
 <link rel="stylesheet" href="./pendulum-pair.css">
 <link rel="stylesheet" href="./physical-pendulum.css">
+<link rel="stylesheet" href="./heave.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -1672,6 +1673,136 @@
   <div class="vph-foot">参考课件 §6.1 · 复摆 · 小角度近似</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">参考课件第37页复摆。刚体绕固定水平轴 O 摆动，质心 C，OC=h，转动惯量 J=∫r²dm（r 为到转轴的距离）。稳定平衡在 C 位于 O 正下方时，θ 向右为正；重力作用于 C，关于 O 的力矩为 −mgh sinθ，轴的支持力对 O 无矩，Jθ̈=−mgh sinθ。小角度用弧度 θ，sinθ≈θ，θ̈+ω²θ=0；ω²=mgh/J，T=2π√(J/(mgh))。可与等效单摆 l_e=J/(mh) 比较（h>0）。均匀细杆长 L、质量 m，J_C=mL²/12，平行轴定理 J=m(L²/12+h²)；l_e=h+L²/(12h)，ω²L/g=(h/L)/(1/12+(h/L)²)。图中 h/L 从0至1/2（步长1/60），频率平方的最大值 √3 在 h/L=1/√12；h=0 时重力矩为零，ω=0，任意角度均为中性平衡，无周期振动；不能套用发散的等效摆长。两例 h_A=L/2、h_B=L/6 的 l_e 均 2L/3，周期相同。L=1m、g=9.8m/s²，T≈1.639s。末拍两个独立均匀杆从同一5°静止释放，使用小角度 θ=5°cosωt、共同物理秒；h_B=0 则保持初态。图形真实使用270px/L，质心标记、转轴均为示意，末拍虚线表示在杆旁平移的等效单摆长度（并非另一真实杆；若超出图框即隐去）。第1拍25°为精确力矩几何示意，后续5°才作小角度近似；忽略轴摩擦、空气阻力。课堂可用两根米尺在端点及离质心16.67cm悬挂演示。</aside>
+</section>
+
+<section id="mk-6-1-18" class="vibration-heave" data-step="0" data-background-color="#f5f0e5" aria-label="平底浮船的竖直振动、静水回复力与周期">
+  <div class="vhe-copy">
+    <p class="vhe-meta">悟理　/　§6.1　简谐振动　/　18</p>
+    <h1>水面下的弹簧</h1>
+    <div class="vhe-story">
+      <div>
+        <h2>静止漂浮，先找平衡。</h2>
+        <p>平底船质量 m，水线面积 S，静吃水 h，水密度 ρ。</p>
+        <div class="vhe-equation vhe-highlight">\(\rho gSh=mg\)</div>
+        <p>取竖直向下为正，y 是相对平衡位置的竖直位移。</p>
+      </div>
+      <div hidden>
+        <h2>压下去，浮力变大。</h2>
+        <p>位移 y 后，吃水为 h+y。</p>
+        <div class="vhe-equation vhe-teal">\(F_b=\rho gS(h+y)\)</div>
+        <div class="vhe-equation">\(F_y=mg-F_b\)</div>
+        <div class="vhe-equation vhe-highlight">\(F_y=-\rho gSy\)</div>
+        <p>排水体积的变化是 Sy，合力总指向平衡位置。</p>
+      </div>
+      <div hidden>
+        <h2>浮力提供线性回复力。</h2>
+        <div class="vhe-equation">\(m\ddot y=-\rho gSy\)</div>
+        <div class="vhe-equation vhe-highlight">\(k_{\rm eff}=\rho gS\)</div>
+        <div class="vhe-equation">\(\omega=\sqrt{\rho gS/m}\)</div>
+        <div class="vhe-equation">\(\displaystyle T=2\pi\sqrt{\frac{m}{\rho gS}}\)</div>
+      </div>
+      <div hidden>
+        <h2>周期随静吃水改变。</h2>
+        <div class="vhe-equation">\(m=\rho Sh\)</div>
+        <div class="vhe-equation vhe-highlight">\(\displaystyle T=2\pi\sqrt{h/g}\)</div>
+        <p>同一平底船加重，吃水变深，理想模型的周期变长。</p>
+        <p>忽略水的附加质量和阻力，仅考虑竖直振动。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vhe-lab" data-no-advance>
+    <svg class="vhe-figure" viewBox="0 0 854 558" role="img" aria-label="平底浮船的固定水线、静吃水与位移、排水体积增减、受力及时间曲线">
+      <defs>
+        <pattern id="vhe-grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#cdd5cd" opacity=".05" fill="none"/></pattern>
+        <linearGradient id="vhe-sea" x2="0" y2="1"><stop stop-color="#2d7181"/><stop offset=".45" stop-color="#1c526a"/><stop offset="1" stop-color="#16364b"/></linearGradient>
+        <linearGradient id="vhe-hull-fill" x2="1" y2="0"><stop stop-color="#655d58"/><stop offset=".55" stop-color="#3e4a4e"/><stop offset="1" stop-color="#52616a"/></linearGradient>
+        <pattern id="vhe-displaced" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#f1d2a1" opacity=".55" stroke-width="1"/></pattern>
+      </defs>
+      <rect width="854" height="558" rx="4" fill="#223139"/><rect width="854" height="558" rx="4" fill="url(#vhe-grid)"/>
+      <path d="M474 27V530" stroke="#a6b3a9" stroke-opacity=".45"/>
+      <text x="31" y="43" class="vhe-cap">平底船 · 横剖面</text>
+      <rect x="0" y="270" width="473" height="288" fill="url(#vhe-sea)"/>
+      <g stroke="#b9d6d9" stroke-width="1.2" opacity=".25">
+        <path d="M0 301H473M0 332H473M0 363H473M0 394H473M0 425H473M0 456H473M0 487H473M0 518H473"/>
+      </g>
+      <path d="M0 270H473" stroke="#cae8dc" stroke-width="3"/>
+      <g id="vhe-ship">
+        <g id="vhe-hull"><rect x="120" y="0" width="240" height="240" rx="0" fill="url(#vhe-hull-fill)" stroke="#d4b993" stroke-width="2"/>
+          <path d="M128 12H352M128 228H352M128 12V228M352 12V228" stroke="#bdab89" stroke-opacity=".7" stroke-width="2" fill="none"/>
+          <path d="M143 12V228M337 12V228" stroke="#d8c7a2" stroke-opacity=".25" stroke-width="1.5" fill="none"/>
+          <path d="M108 0H372M108 6H372" stroke="#e2c399" stroke-width="3"/>
+          <path d="M154 -10V0M326 -10V0M154 -10H326" stroke="#c8b18a" stroke-width="1.8" fill="none"/>
+        </g>
+        <rect id="vhe-submerged" x="120" y="270" width="240" height="120" fill="#9fc9c6" fill-opacity=".20"/>
+        <rect id="vhe-delta" x="120" y="390" width="240" height="0" fill="url(#vhe-displaced)" stroke="#f0c88f" stroke-width="1.6"/>
+        <path d="M120 270H360" stroke="#cae8dc" stroke-dasharray="5 4" stroke-width="1.6" fill="none"/>
+        <path id="vhe-outline" stroke="#d4b993" stroke-width="2" fill="none"/>
+        <path id="vhe-equilibrium" d="" stroke="#fbdfaa" stroke-width="1.8" stroke-dasharray="6 6" fill="none"/>
+        <circle id="vhe-P" cx="120" cy="270" r="5.5" fill="#f5d09a" stroke="#223139" stroke-width="1.5"/>
+        <text id="vhe-P-label" x="133" y="258" class="vhe-math" fill="#f5d09a">P</text>
+      </g>
+      <path d="M30 270H54V493l-6 -13m6 13l6 -13" stroke="#d9e8d9" stroke-width="1.8" fill="none"/>
+      <text x="31" y="258" class="vhe-math" text-anchor="middle">O</text><text x="54" y="523" class="vhe-math" text-anchor="middle">y</text>
+      <path id="vhe-y-dim" stroke="#f1ce94" stroke-width="2.5" fill="none"/>
+      <path id="vhe-draft-dim" stroke="#d7eadc" stroke-width="2" fill="none"/>
+      <text id="vhe-draft-label" x="403" y="319" class="vhe-math" text-anchor="start">h</text>
+      <text x="82" y="535" class="vhe-tiny" fill="#e8e2c7">虚线：平衡船底</text>
+      <g id="vhe-force-panel">
+        <text x="490" y="43" class="vhe-cap">水线面积 S</text>
+        <rect x="508" y="67" width="290" height="58" rx="1" fill="#8bbdb9" fill-opacity=".16" stroke="#cde2d5" stroke-width="2"/>
+        <path d="M513 73H793M513 119H793" stroke="#a3c4c0" stroke-opacity=".55"/>
+        <text x="653" y="104" class="vhe-small" text-anchor="middle">俯视 · 20 m²</text>
+        <path d="M490 151H819" stroke="#84938f" stroke-opacity=".55"/>
+        <text x="490" y="185" class="vhe-cap">同一力标度</text>
+        <path d="M499 310H819" stroke="#8daba5" stroke-dasharray="4 6"/>
+        <path id="vhe-b-arrow" stroke="#a4e0d6" stroke-width="5" fill="none"/>
+        <path id="vhe-g-arrow" stroke="#f0c58b" stroke-width="5" fill="none"/>
+        <path id="vhe-net-arrow" stroke="#f1e6b9" stroke-width="5" fill="none"/>
+        <circle id="vhe-net-zero" cx="777" cy="310" r="5" fill="#f1e6b9"/>
+        <circle cx="550" cy="310" r="4" fill="#a4e0d6"/><circle cx="660" cy="310" r="4" fill="#f0c58b"/>
+        <text x="550" y="432" class="vhe-math" fill="#a4e0d6" text-anchor="middle">F<tspan baseline-shift="sub" font-size="22">b</tspan></text>
+        <text x="660" y="432" class="vhe-math" fill="#f0c58b" text-anchor="middle">mg</text>
+        <text x="777" y="432" class="vhe-math" fill="#f1e6b9" text-anchor="middle">F<tspan baseline-shift="sub" font-size="22">y</tspan></text>
+        <path d="M490 453H819" stroke="#84938f" stroke-opacity=".55"/>
+        <text id="vhe-volume-read" x="490" y="501" class="vhe-readout">V = 20.00 m³</text>
+        <text id="vhe-volume-note" x="490" y="535" class="vhe-tiny">平衡时排水体积 Sh</text>
+      </g>
+      <g id="vhe-force-plot" visibility="hidden">
+        <text x="490" y="43" class="vhe-cap">回复力—位移</text><text x="494" y="83" class="vhe-axis">Fᵧ / kN</text>
+        <path d="M540 100V432H810M540 266H810M675 100V432" stroke="#9aaca5" stroke-width="1.5" fill="none"/>
+        <path d="M540 116H810M540 191H810M540 341H810M540 416H810M607.5 100V432M742.5 100V432M810 100V432" stroke="#738882" stroke-opacity=".7" stroke-dasharray="4 6" fill="none"/>
+        <text x="525" y="125" class="vhe-axis" text-anchor="end">50</text><text x="525" y="275" class="vhe-axis" text-anchor="end">0</text><text x="525" y="425" class="vhe-axis" text-anchor="end">−50</text>
+        <text x="540" y="462" class="vhe-axis" text-anchor="middle">−0.25</text><text x="675" y="462" class="vhe-axis" text-anchor="middle">0</text><text x="810" y="462" class="vhe-axis" text-anchor="middle">+0.25</text><text x="813" y="502" class="vhe-axis" text-anchor="end">y / m</text>
+        <path id="vhe-force-line" stroke="#efc18b" stroke-width="4" fill="none"/>
+        <path id="vhe-force-cursor" stroke="#eee8d2" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+        <circle id="vhe-force-dot" r="8" fill="#efc18b" stroke="#223139" stroke-width="2"/>
+        <text x="490" y="537" class="vhe-tiny">斜率 −ρgS，始终为负。</text>
+      </g>
+      <g id="vhe-time-plot" visibility="hidden">
+        <text x="490" y="43" class="vhe-cap">同一时间尺度</text><text x="494" y="83" class="vhe-axis">y / m</text>
+        <path d="M540 100V432H810M540 266H810" stroke="#9aaca5" stroke-width="1.5" fill="none"/>
+        <path d="M540 116H810M540 416H810M594 100V432M648 100V432M702 100V432M756 100V432M810 100V432" stroke="#738882" stroke-opacity=".7" stroke-dasharray="4 6" fill="none"/>
+        <text x="535" y="125" class="vhe-axis" text-anchor="end">.25</text><text x="535" y="275" class="vhe-axis" text-anchor="end">0</text><text x="535" y="425" class="vhe-axis" text-anchor="end">−.25</text>
+        <text x="540" y="462" class="vhe-axis" text-anchor="middle">0</text><text x="648" y="462" class="vhe-axis" text-anchor="middle">2</text><text x="756" y="462" class="vhe-axis" text-anchor="middle">4</text><text x="810" y="462" class="vhe-axis" text-anchor="middle">5</text><text x="813" y="502" class="vhe-axis" text-anchor="end">t / s</text>
+        <path id="vhe-time-curve" stroke="#a4e0d6" stroke-width="4" fill="none"/>
+        <path id="vhe-time-cursor" stroke="#eee8d2" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+        <circle id="vhe-time-dot" r="8" fill="#a4e0d6" stroke="#223139" stroke-width="2"/>
+        <path id="vhe-period-bracket" stroke="#efc18b" stroke-width="2.5" fill="none"/>
+        <text id="vhe-period-label" y="101" class="vhe-axis" text-anchor="middle" fill="#efc18b">T</text>
+        <text x="490" y="537" class="vhe-tiny">静吃水改变，周期随之改变。</text>
+      </g>
+    </svg>
+    <div class="vhe-control"><label for="vhe-h-slider">静吃水 h</label><input id="vhe-h-slider" type="range" min="60" max="140" step="10" value="100" aria-label="静吃水深度厘米"><output id="vhe-h-read">1.00 m</output></div>
+    <div id="vhe-y-row" class="vhe-control" hidden><label for="vhe-y-slider">位移 y</label><input id="vhe-y-slider" type="range" min="-25" max="25" step="5" value="0" aria-label="位移厘米，向下为正"><output id="vhe-y-read">0.00 m</output></div>
+    <div id="vhe-time-row" class="vhe-control" hidden><button id="vhe-play" type="button">释放</button><button id="vhe-reset" type="button">复位</button><input id="vhe-time-slider" type="range" min="0" max="5000" step="1" value="0" aria-label="物理时间，秒"><output id="vhe-time-read">t = 0.000 s</output></div>
+    <div id="vhe-force-read" class="vhe-read"><output id="vhe-mg-read" class="vhe-copper">mg = 196.0 kN</output><output id="vhe-b-read" class="vhe-teal">F<sub>b</sub> = 196.0 kN</output><output id="vhe-net-read">F<sub>y</sub> = 0.0 kN</output></div>
+    <div id="vhe-slope-read" class="vhe-read" hidden><output id="vhe-k-read" class="vhe-copper">k = 196.0 kN/m</output><output id="vhe-f-read" class="vhe-teal">F<sub>y</sub> = −39.2 kN</output></div>
+    <div id="vhe-motion-read" class="vhe-read" hidden><output id="vhe-m-read" class="vhe-copper">m = 20.0 t</output><output id="vhe-d-read">y = +0.25 m</output><output id="vhe-T-read" class="vhe-teal">T = 2.007 s</output></div>
+    <p id="vhe-note" class="vhe-note">ρ = 1000 kg/m³，S = 20 m²；调吃水等于改变载重。</p>
+  </div>
+  <div class="vhe-foot">参考课件 §6.1 · 平底船 · 理想静水回复模型</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">参考课件第38–39页平底船例。假设平底、垂直舷侧模型的水线面积 S 在运动范围内恒定（参考课件平均水平截面积；这里为恒定水线面积，不是湿表面积），质量 m，静吃水 h。静水中平衡浮力 ρgSh=mg。以随船参考点 P 在静平衡时所在水面的 O 为零，y 向下为正；船竖直移动 y 时，吃水 h+y，排水体积 S(h+y)，浮力大小 F_b=ρgS(h+y) 向上，合力沿 y 正向 F_y=mg−F_b=−ρgSy。排水体积增量 ΔV=Sy 带符号。牛顿第二定律 mÿ=−ρgSy，等效劲度系数 ρgS，ω=√(ρgS/m)，T=2π√(m/(ρgS))；平衡 m=ρSh 代入得到 T=2π√(h/g)。该结论只对理想静水回复模型成立：小位移竖直单自由度（不横摇、纵摇），忽略水流惯性或附加质量、阻尼、波浪及波浪辐射；真实船舶垂荡周期还取决于附加质量等。示意 ρ=1000kg/m³，g=9.8m/s²，水线面积 S=20m²（10m×2m矩形），船体高度2m；静吃水 h=.6–1.4m，按 m=ρSh 调载重，质量12–28t。共同几何比例120px/m，y 可从−.25至+.25m，始终未离水且不漫过甲板；正负排水增量以同宽条带展示，非进水。浮力和重力均按0.32px/kN，净力也同标度；坐标零点 P 与 O 平衡重合。第3拍 F_y vs y 斜率 −196kN/m；末拍 A=.25m、静止释放，y=Acos(ωt)，以0–5秒的同一物理尺度比较静吃水不同的周期，T 箭括注一个完整周期。课堂演示为无阻尼模型，不是海况预测。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
