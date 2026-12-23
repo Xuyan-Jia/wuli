@@ -38,7 +38,7 @@ try {
           assert.ok(new URL(page.url()).pathname.endsWith(`/vibrations-6-${n+1}/index.html`));
           if(n===0){
             await page.locator('#mk-6-1-01.present').waitFor();
-            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);await checkP07(page,mode,viewport);await checkP08(page,mode,viewport);await checkP09(page,mode,viewport);await checkP10(page,mode,viewport);await checkP11(page,mode,viewport);await checkP12(page,mode,viewport);await checkP13(page,mode,viewport);await checkP14(page,mode,viewport);await checkP15(page,mode,viewport);await checkP16(page,mode,viewport);await checkP17(page,mode,viewport);await checkP18(page,mode,viewport);}
+            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);await checkP07(page,mode,viewport);await checkP08(page,mode,viewport);await checkP09(page,mode,viewport);await checkP10(page,mode,viewport);await checkP11(page,mode,viewport);await checkP12(page,mode,viewport);await checkP13(page,mode,viewport);await checkP14(page,mode,viewport);await checkP15(page,mode,viewport);await checkP16(page,mode,viewport);await checkP17(page,mode,viewport);await checkP18(page,mode,viewport);await checkP19(page,mode,viewport);}
             await page.getByRole('link',{name:/返回章节/}).click();
           }else{
             await page.getByRole('heading',{name:titles[n],exact:true}).waitFor();
@@ -52,7 +52,7 @@ try {
         await page.getByRole('link',{name:'课程首页'}).click();
         await page.getByRole('link',{name:/进入第六章/}).waitFor();
         assert.deepEqual(errors,[]);
-        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P18, pending sections and back routes passed`);
+        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P19, pending sections and back routes passed`);
       }finally{await page.close()}
     }
   }
@@ -87,7 +87,7 @@ async function checkP01(page,mode,viewport){
     if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p01-${n}.png`});
   };
   const slider=slide.locator('#sp-scrub');const seek=async t=>{await slider.evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))},String(t*1000));await verify(t)};
-  assert.equal(await page.locator('.reveal .slides>section').count(),18);
+  assert.equal(await page.locator('.reveal .slides>section').count(),19);
   assert.equal(await slide.locator('#sp-vectors').isVisible(),false);await verify(0);await capture(0);
   await slide.getByRole('button',{name:'会停下'}).click();assert.equal(await slide.getByRole('button',{name:'会停下'}).getAttribute('aria-pressed'),'true');assert.match(await slide.locator('#sp-feedback').textContent(),/记下判断/);await capture('vote');
   await slide.locator('#sp-play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-01').dataset.u)>.025);await slide.locator('#sp-play').click();const paused=(await state()).u;await page.waitForTimeout(120);assert.equal((await state()).u,paused);
@@ -845,4 +845,47 @@ async function checkP18(page,mode,viewport){
   await get('reset').click();await verify(1,0,0,3);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-18').dataset.t)>.03);await get('play').click();const paused=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),paused);
   await gotoStep(2);await verify(1,.2,0,2);await gotoStep(1);await verify(1,.2,0,1);await gotoStep(0);await verify(1,0,0,0);await gotoStep(1);await gotoStep(2);await gotoStep(3);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-18').dataset.t)>.03);await gotoStep(2);await gotoStep(1);await gotoStep(0);await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-17.present').waitFor();const stopped=await page.evaluate(()=>document.getElementById('mk-6-1-18').dataset.t);await page.waitForTimeout(100);assert.equal(await page.evaluate(()=>document.getElementById('mk-6-1-18').dataset.t),stopped);
   console.log(`${mode} ${viewport.width} P18: fixed waterline and hull geometry, positive buoyancy/weight, signed volume and net force, fixed stiffness, draft-dependent period and shared clock passed`);
+}
+
+async function checkP19(page,mode,viewport){
+  for(const pageNo of ['17','18']){
+    const old=page.locator('#mk-6-1-'+pageNo+'.present');await old.waitFor();const prev=Number(await old.getAttribute('data-step'));
+    for(let n=prev+1;n<=3;n++){await page.keyboard.press('ArrowRight');await page.locator(`#mk-6-1-${pageNo}.present[data-step="${n}"]`).waitFor()}
+    await page.keyboard.press('ArrowRight');
+  }
+  const slide=page.locator('#mk-6-1-19.present');await slide.waitFor();await page.evaluate(()=>document.fonts.ready);
+  const get=id=>slide.locator('#vbm-'+id),state=()=>slide.evaluate(el=>Object.fromEntries(Object.entries(el.dataset).map(([k,v])=>[k,Number(v)])));
+  const near=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol,`P19 ${a} != ${b}`),nums=s=>s.match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi).map(Number);
+  const verify=async(alpha,n,f,direction)=>{
+    const s=await state(),R=Math.sin(alpha*Math.PI/180),half=Math.cos(alpha*Math.PI/180),w=Math.sqrt(9.8/R),T=2*Math.PI/w,tn=n*T/2,h=n*n*Math.PI*Math.PI*R/2,t=f*tn,u=t/T,theta=direction*4*Math.sin(2*Math.PI*u),thetaRad=theta*Math.PI/180,z=R*Math.cos(thetaRad),x=R*Math.sin(thetaRad),fall=.5*9.8*t*t;
+    const expected={alpha,n,f,direction,R,half,w,T,tn,h,t,u,theta,thetaRad,z,x,fall,remaining:Math.max(0,h-fall)};
+    for(const [k,v] of Object.entries(expected))near(s[k],v,1e-5);
+    near(Math.hypot(s.half,s.z,s.x),1);near(Math.hypot(s.z,s.x),R);near(.5*9.8*tn*tn,h);
+    const al=210-165*half,ar=210+165*half,az=85+165*z,sx=638+165*x;
+    for(const [id,p] of [['string-l',al],['string-r',ar]]){const d=nums(await get(id).getAttribute('d'));near(d[0],p,.001);near(d[1],85);near(d[2],210);near(d[3],az,.001)}
+    near(Number(await get('front-A').getAttribute('cy')),az,.001);near(Number(await get('side-A').getAttribute('cx')),sx,.001);near(Number(await get('side-A').getAttribute('cy')),az,.001);
+    const rope=nums(await get('side-rope').getAttribute('d'));near(Math.hypot(rope[2]-638,rope[3]-85),165*R,.001);
+    near(Number(await get('B').getAttribute('cy')),330+183*f*f,.001);near(Number(await get('dot').getAttribute('cx')),410+402*f,.001);near(Number(await get('dot').getAttribute('cy')),430-66*theta/4,.001);
+    const curve=nums(await get('curve').getAttribute('d'));for(const i of [0,60,120,180,240]){const q=i/240;near(curve[2*i],410+402*q,.001);near(curve[2*i+1],430-66*direction*Math.sin(Math.PI*n*q),.001)}
+    assert.equal(await get('tick-labels').locator('text').count(),n+1);
+    if(f===1){near(s.remaining,0);near(s.theta,0);near(s.x,0)}
+    return s;
+  };
+  const gotoStep=async n=>{await page.keyboard.press(n>Number(await slide.getAttribute('data-step'))?'ArrowRight':'ArrowLeft');await page.locator(`#mk-6-1-19.present[data-step="${n}"]`).waitFor()};
+  const capture=async n=>{
+    const layout=await slide.evaluate(el=>{const r=el.getBoundingClientRect(),scale=r.width/1600,story=el.querySelector('.vbm-story'),foot=el.querySelector('.vbm-foot'),lab=el.querySelector('.vbm-lab'),head=story.querySelector('div:not([hidden]) h2');const rows=[...el.querySelectorAll('.vbm-control,.vbm-read')].filter(x=>x.getClientRects().length).map(row=>[...row.children].filter(x=>x.getClientRects().length).map(x=>x.getBoundingClientRect()));const labels=[...el.querySelectorAll('.vbm-figure text')].filter(x=>getComputedStyle(x).visibility==='visible').map(x=>{const b=x.getBBox();return [b.x,b.y,b.x+b.width,b.y+b.height]});return {footRight:(foot.getBoundingClientRect().right-lab.getBoundingClientRect().left)/scale,labels,gap:(foot.getBoundingClientRect().top-story.getBoundingClientRect().bottom)/scale,bottom:(lab.getBoundingClientRect().bottom-r.bottom)/scale,head:parseFloat(getComputedStyle(head).fontSize),paragraphs:[...story.querySelectorAll('p')].filter(x=>x.getClientRects().length).map(x=>parseFloat(getComputedStyle(x).fontSize)),formulas:[...story.querySelectorAll('.katex')].filter(x=>x.getClientRects().length).map(x=>(x.getBoundingClientRect().right-story.getBoundingClientRect().right)/scale),rowGaps:rows.flatMap(row=>row.slice(1).map((x,i)=>(x.left-row[i].right)/scale)),rowRight:rows.flatMap(row=>row.map(x=>(x.right-lab.getBoundingClientRect().right)/scale))}});
+    assert.ok(layout.footRight<-10,`P19 footer crosses lab ${layout.footRight}`);assert.ok(layout.labels.every(b=>b[0]>=-1&&b[1]>=-1&&b[2]<=855&&b[3]<=559),`P19 SVG label outside figure ${JSON.stringify(layout.labels)}`);assert.ok(layout.gap>=8,`${mode} ${viewport.width} P19 ${n} story/footer gap ${layout.gap}`);assert.ok(layout.bottom<-15,`P19 lab bottom ${layout.bottom}`);assert.equal(layout.head,44);assert.ok(layout.paragraphs.every(x=>x>=40));assert.ok(layout.formulas.every(x=>x<=1),`P19 formula overflow ${layout.formulas}`);assert.ok(layout.rowGaps.every(x=>x>=1)&&layout.rowRight.every(x=>x<=1),`P19 controls overflow ${layout.rowGaps},${layout.rowRight}`);assert.equal(await slide.locator('.katex-error').count(),0);
+    if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p19-${n}.png`});
+  };
+  const set=async(id,v)=>get(id).evaluate((el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}))},v);
+  await verify(45,1,0,1);await capture(0);for(const a of [30,60,45]){await set('alpha-slider',a);await verify(a,1,0,1);if(a!==45)await capture('geometry-'+a)}
+  await gotoStep(1);await verify(45,1,0,1);await capture(1);
+  await gotoStep(2);const a=await verify(45,1,1,1);assert.match(await get('note').textContent(),/相遇/);await capture(2);
+  await slide.locator('[data-cross="2"]').click();const b=await verify(45,2,1,1);near(b.h,4*a.h);await set('time-slider',500);const early=await verify(45,2,.5,1);near(early.theta,0);assert.ok(early.remaining>0);await capture('earlier-crossing');
+  await slide.locator('[data-cross="3"]').click();const c=await verify(45,3,1,1);near(c.h,9*a.h);await capture('n3');for(const q of [1/3,2/3]){const f=Math.round(q*1000)/1000;await set('time-slider',1000*f);const s=await verify(45,3,f,1);assert.ok(Math.abs(s.theta)<.03&&s.remaining>0)}
+  await set('alpha-slider',30);await verify(30,3,Math.round(2/3*1000)/1000,1);await set('alpha-slider',60);await verify(60,3,Math.round(2/3*1000)/1000,1);await set('alpha-slider',45);await slide.locator('[data-cross="1"]').click();await verify(45,1,1,1);
+  await gotoStep(3);await verify(45,1,0,1);await capture(3);await set('time-slider',500);const pos=await verify(45,1,.5,1);near(pos.theta,4);await capture('positive');await get('direction').click();await verify(45,1,0,-1);await set('time-slider',500);const neg=await verify(45,1,.5,-1);near(neg.theta,-4);await capture('negative');
+  await get('reset').click();await verify(45,1,0,-1);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-19').dataset.f)>.03);await get('play').click();const paused=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),paused);
+  await gotoStep(2);await verify(45,1,1,-1);await gotoStep(1);await verify(45,1,0,1);await gotoStep(0);await verify(45,1,0,1);await gotoStep(1);await gotoStep(2);await gotoStep(3);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-19').dataset.f)>.03);await gotoStep(2);await gotoStep(1);await gotoStep(0);await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-18.present').waitFor();const stopped=await page.evaluate(()=>document.getElementById('mk-6-1-19').dataset.f);await page.waitForTimeout(100);assert.equal(await page.evaluate(()=>document.getElementById('mk-6-1-19').dataset.f),stopped);
+  console.log(`${mode} ${viewport.width} P19: equal-string 3D projections, effective radius, n² collision heights, prior crossings, signed initial phase and shared clock passed`);
 }
