@@ -95,8 +95,15 @@
 - 教学研究：[MIT RES.8-009 Starter Problems](https://live.ocw.mit.edu/courses/res-8-009-introduction-to-oscillations-and-waves-summer-2017/mitres_8_009su17_starter.pdf#page=2)、[MIT 8.01L Hooke's Law](https://ocw.mit.edu/courses/8-01l-physics-i-classical-mechanics-fall-2005/7ab5ad88c5f1229757ecc4b79358c715_lec11.pdf#page=1) 的等效刚度模型，[UMD Tension in Parallel Springs](https://lecdem.physics.umd.edu/question-of-the-week-archive/127-qotw-009-with-answer.html) 的张力预测与构型比较，[UMD Hooke's Law and SHM](https://lecdem.physics.umd.edu/tools-and-resources/lecdem-blog/624-demo-highlight-hookes-law-and-shm-blog.html) 静伸长与振动周期两种测法；落地为预测、两路弹簧颜色、力几何及同一时钟比较。
 - 艺术研究：[MoMA Alexander Calder Lobster Trap and Fish Tail](https://www.moma.org/collection/works/81621) 的悬挂构造与力的路径、[Spider](https://www.moma.org/collection/works/81431) 的平衡、结构与运动，以及 [Calder exhibition](https://www.moma.org/calendar/exhibitions/5209) 的移动雕塑构成；用两条明确的弹簧色线、共用测量线、质量块和时间让结构关系成为画面主体，全由模型原创构成，无外部图像复制。
 
+### P14 钟摆的近似等时
+
+- 教材印刷页115–116 例6.4与式(6.14)–(6.16)。轻绳不可伸长 l，质点质量 m，忽略阻力，角度 θ 从下垂竖直方向量起，向右摆为正。张力沿绳通过 O 点，关于 O 力矩为零；重力矩 M_O=−mgl sinθ，按角动量矩定理 ml²θ̈=M_O，得到精确非线性方程 θ̈+(g/l)sinθ=0。教材通常取摆角5°以内，弧度展开 sinθ=θ−θ³/6+…，sinθ≈θ，得到 θ̈+ω₀²θ=0，ω₀²=g/l。小角度固有周期 T₀=2π√(l/g)，频率 ν₀=(1/2π)√(g/l)，与质量无关，可用于计时与测 g；仅小角度近似等时。
+- 原创钟摆角度标尺，正弦力矩与线性近似图 y=M/(mgl)；释放瞬间角速度零，张力 mgcosθ，重力切向分量与径向投影由几何精确构造；运动中张力一般不同，后两拍不继续画固定张力。摆角 1–60°、摆长0.5–1.5m可调，各拍内的标尺同一长度比例（末拍为双轨迹留出空间适配比例），力箭头按重力归一化，5°相差约0.127%（以 |θ| 为分母）。对大摆角，用方程无量纲 τ=ω₀t 的 RK4 数值解 θ̈_τ=−sinθ，比对严格同一 t/T₀ 的简谐解 θₘcos(2πt/T₀)；精确周期用完全椭圆积分的 AGM：T/T₀=1/AGM(1,cos(θₘ/2))，60°约长7.32%。数值方法仅用于演示适用条件，非教材要求学生推导的内容。教材想6.8、6.9与学校双绳题2后续专页完成。
+- 教学研究：[OpenStax §15.4 Pendulums](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums)、[MIT ES.1803 Topic 31](https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic31.pdf#page=1) 精确方程及小角度线性化，[MIT 16.07 Dynamics Lecture 24](https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/c0c881f96f4ff4e21f082c88e8b015d6_MIT16_07F09_Lec24.pdf#page=2) 非线性周期及小角度误差，[PhET Pendulum Lab](https://phet.colorado.edu/en/simulations/pendulum-lab) 的摆长、摆角与周期；实际落地为重力分量、正弦与线性双曲线、调节摆长和同一时标的精确与近似动画。
+- 艺术科技研究：[Science Museum Group 1657 Salomon Coster pendulum clock](https://collection.sciencemuseumgroup.org.uk/objects/co1031)（Huygens 注意大弧时周期变长）、[Huygens clock movement](https://collection.sciencemuseumgroup.org.uk/objects/co475/reproduction-of-huygens-clock-movement-pendulum-clock-reconstruction) 的黄铜刻度和计时机构、[Galileo 1659 pendulum clock drawing](https://collection.sciencemuseumgroup.org.uk/objects/co76/drawing-representing-galileos-proposal-for-the-application-of-the-pendulum-to-the-clock-1659-copy) 的力学制图；以铜质摆锤、精确角刻度、同一时间对照组织原创科学图版，无复制藏品图片。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
+1. 教材想6.8（串联/双弹簧）、想6.9（同摆长不同小角振幅单摆），参考课件复摆及浮船等物理模型、学校习题2（页116及参考课件）。
 2. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
 3. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
