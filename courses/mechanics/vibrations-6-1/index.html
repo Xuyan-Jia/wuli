@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="./pendulum.css">
 <link rel="stylesheet" href="./horizontal-pair.css">
 <link rel="stylesheet" href="./pendulum-pair.css">
+<link rel="stylesheet" href="./physical-pendulum.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -1543,6 +1544,134 @@
   <div class="vpp-foot">教材想 6.9 · 等长双摆 · 小角度近似</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷页116 想想看6.9。A、B 两理想单摆等长 l、等质量，分别向左、向右偏小角 θ₀、2θ₀ 后同时由静止释放。以 O 为平衡位置，向右为正，角度以弧度代入公式。本页严格使用小角度线性模型（非精确非线性方程），ω=√(g/l)，共同 T=2π√(l/g)。θ_A(0)=−θ₀、θ_B(0)=2θ₀，θ̇_A(0)=θ̇_B(0)=0，故 θ_A=−θ₀cosωt、θ_B=2θ₀cosωt。相遇 θ_A=θ_B，3θ₀cosωt=0，第一次 ωt=π/2，t=T/4，θ=0，所以在 O。继续运动的理论示意为无相互作用的点质点，可理解为相邻平面投影到同一图；实际小球在同一平面可能碰撞，题目仅问第一次相遇的位置。此刻 v_A=lωθ₀、v_B=−2lωθ₀（切向、有符号），速率比2；两摆切向加速度零，但有指向支点的向心加速度 v²/l。真实非线性周期有约 T/T₀≈1+θₘ²/16 的微小修正，2°和4°约分别长0.0076%、0.0305%，所以题目 O 是教材小角度模型结论，不能宣称有限振幅精确等时。图中两绳真实角度及相同长度310px，质量标记尺寸为示意；右边角坐标尺固定 43.2px/°（不是空间位置），共同时间图固定 ±5°、0至T/2。速度箭显示切向量按 lωθ₀ 归一化，箭头长度统一；只在末拍显示。滑块可将 θ₀ 从0.5°调至2.5°，保证2θ₀≤5°。第一拍预测，第二拍从初态求解，第三拍定位首次相遇，第四拍比较速度。</aside>
+</section>
+
+<section id="mk-6-1-17" class="vibration-physical-pendulum" data-step="0" data-background-color="#f5f0e5" aria-label="复摆的转动惯量、等效摆长及均匀杆周期">
+  <div class="vph-copy">
+    <p class="vph-meta">悟理　/　§6.1　简谐振动　/　17</p>
+    <h1>复摆的节律</h1>
+    <div class="vph-story">
+      <div>
+        <h2>刚体不再是质点。</h2>
+        <p>可绕固定轴摆动的刚体，称为复摆（物理摆）。</p>
+        <p>转轴 O，质心 C，距离 h。</p>
+        <div class="vph-equation">\(J=\int r^2\,\mathrm dm\)</div>
+        <p>J 是关于 O 轴的转动惯量，取决于质量分布和转轴。</p>
+      </div>
+      <div hidden>
+        <h2>重力矩驱动角振动。</h2>
+        <div class="vph-equation">\(J\ddot\theta=-mgh\sin\theta\)</div>
+        <p>小角度，\(\sin\theta\approx\theta\)。</p>
+        <div class="vph-equation">\(\ddot\theta+\omega^2\theta=0\)</div>
+        <div class="vph-equation">\(\omega^2=mgh/J\)</div>
+        <div class="vph-equation vph-highlight">\(\displaystyle T=2\pi\sqrt{\frac{J}{mgh}}\)</div>
+      </div>
+      <div hidden>
+        <h2>一根均匀细杆。</h2>
+        <div class="vph-equation">\(J=m(L^2/12+h^2)\)</div>
+        <p>由平行轴定理，等效单摆摆长：</p>
+        <div class="vph-equation vph-highlight">\(\displaystyle l_e=\frac{J}{mh}=h+\frac{L^2}{12h}\)</div>
+        <p>移近质心不一定更快。h=0 时无重力矩，无回复振动。</p>
+      </div>
+      <div hidden>
+        <h2>两个转轴，同一个周期。</h2>
+        <p>两根等长均匀细杆，分别绕端点及距质心 L/6 的轴摆动。</p>
+        <div class="vph-equation">\(h_A=L/2,\quad h_B=L/6\)</div>
+        <div class="vph-equation vph-highlight">\(l_{eA}=l_{eB}=2L/3\)</div>
+        <p>从同一小角度释放，观察节律。再改变 B 的转轴。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vph-lab" data-no-advance>
+    <svg class="vph-figure" viewBox="0 0 854 558" role="img" aria-label="均匀杆复摆的质心、可调转轴、回复力矩、角频率平方曲线和同周期比较">
+      <defs>
+        <pattern id="vph-grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#cdd5cd" opacity=".055" fill="none"/></pattern>
+        <linearGradient id="vph-brass" x2="1" y2="0"><stop stop-color="#795034"/><stop offset=".35" stop-color="#e4bd86"/><stop offset=".65" stop-color="#b48553"/><stop offset="1" stop-color="#6a4a31"/></linearGradient>
+        <linearGradient id="vph-jade" x2="1" y2="0"><stop stop-color="#3a6665"/><stop offset=".35" stop-color="#bbdbcb"/><stop offset=".65" stop-color="#79a9a0"/><stop offset="1" stop-color="#315d5d"/></linearGradient>
+      </defs>
+      <rect width="854" height="558" rx="4" fill="#223139"/><rect width="854" height="558" rx="4" fill="url(#vph-grid)"/>
+      <path id="vph-divider" d="M375 30V528" stroke="#a6b3a9" stroke-opacity=".4"/>
+      <g id="vph-single">
+        <text x="32" y="43" class="vph-cap">均匀细杆 · 可调转轴</text>
+        <path d="M183 215V505" stroke="#a2b7ac" stroke-dasharray="5 6" stroke-width="1.5"/>
+        <path d="M82 215H183" stroke="#829b92" stroke-width="6" stroke-linecap="round"/>
+        <g id="vph-rod">
+          <g id="vph-body"><rect x="-18" y="0" width="36" height="270" rx="4" fill="url(#vph-brass)" stroke="#e6c68f" stroke-width="2"/>
+            <path d="M-18 27H-4M-18 54H-4M-18 81H-4M-18 108H-4M-18 135H4M-18 162H-4M-18 189H-4M-18 216H-4M-18 243H-4" stroke="#6b4c36" stroke-width="2"/>
+            <circle cx="0" cy="135" r="7.5" fill="#263e45" stroke="#f4dec3" stroke-width="2"/>
+          </g>
+        </g>
+        <circle cx="183" cy="215" r="10" fill="#223139" stroke="#f3d1a1" stroke-width="3"/>
+        <text x="153" y="197" text-anchor="end" class="vph-math">O</text>
+        <text id="vph-c-label" class="vph-math" fill="#f4dec3">C</text>
+        <path id="vph-h-line" stroke="#e8cf9b" stroke-width="2" fill="none"/>
+        <text id="vph-h-label" class="vph-math" text-anchor="middle" fill="#e8cf9b">h</text>
+        <path id="vph-angle-arc" stroke="#e0d1a8" stroke-width="2.5" fill="none"/>
+        <path id="vph-gravity" stroke="#a1e0d7" stroke-width="4" fill="none"/>
+        <text id="vph-gravity-label" class="vph-math" fill="#a1e0d7" text-anchor="end">mg</text>
+        <path id="vph-lever" stroke="#f5d4a3" stroke-width="2.5" stroke-dasharray="4 4" fill="none"/>
+        <text id="vph-single-caption" x="32" y="535" class="vph-small">角度 25° · 精确重力矩</text>
+      </g>
+      <g id="vph-moment">
+        <text x="404" y="43" class="vph-cap">重力的作用几何</text>
+        <text x="404" y="108" class="vph-small">转轴到质心</text>
+        <text id="vph-height-ratio" x="810" y="108" text-anchor="end" class="vph-readout">h/L = 0.500</text>
+        <path d="M412 151H809" stroke="#718981" stroke-width="2"/><path id="vph-h-bar" d="" stroke="#efc18b" stroke-width="7" stroke-linecap="round"/>
+        <text x="412" y="185" class="vph-axis" text-anchor="middle">0</text><text x="809" y="185" class="vph-axis" text-anchor="middle">L/2</text>
+        <text x="404" y="245" class="vph-small">重力力臂 h sinθ</text>
+        <text id="vph-lever-ratio" x="810" y="245" text-anchor="end" class="vph-readout">0.211 L</text>
+        <path d="M412 286H809" stroke="#718981" stroke-width="2"/><path id="vph-arm-bar" d="" stroke="#a0d8cf" stroke-width="7" stroke-linecap="round"/>
+        <text x="412" y="320" class="vph-axis" text-anchor="middle">0</text><text x="809" y="320" class="vph-axis" text-anchor="middle">L/2</text>
+        <path d="M404 358H819" stroke="#84938f" stroke-opacity=".6"/>
+        <text x="404" y="405" class="vph-cap">重力矩 · 归一化</text>
+        <text id="vph-torque-read" x="404" y="465" class="vph-readout">M/(mgL) = −0.211</text>
+        <text x="404" y="530" class="vph-tiny">转轴越近，力臂越短；惯量也改变。</text>
+      </g>
+      <g id="vph-plot" visibility="hidden">
+        <text x="404" y="43" class="vph-cap">转轴位置与角频率</text>
+        <text x="405" y="97" class="vph-axis">ω²L/g</text>
+        <path d="M455 120V447H807M455 447H807" stroke="#9aaca5" stroke-width="1.5" fill="none"/>
+        <path d="M455 365.25H807M455 283.5H807M455 201.75H807M455 120H807M572.333 120V447M689.667 120V447M807 120V447" stroke="#738882" stroke-dasharray="4 6" fill="none"/>
+        <text x="440" y="456" text-anchor="end" class="vph-axis">0</text><text x="440" y="292" text-anchor="end" class="vph-axis">1</text><text x="440" y="129" text-anchor="end" class="vph-axis">2</text>
+        <text x="455" y="480" text-anchor="middle" class="vph-axis">0</text><text x="572.333" y="480" text-anchor="middle" class="vph-axis">⅙</text><text x="689.667" y="480" text-anchor="middle" class="vph-axis">⅓</text><text x="807" y="480" text-anchor="middle" class="vph-axis">½</text>
+        <text x="809" y="510" class="vph-axis" text-anchor="end">h/L</text>
+        <path id="vph-frequency-curve" stroke="#eec28a" stroke-width="4" fill="none"/>
+        <g id="vph-equivalent-marks" visibility="hidden">
+          <path d="M455 201.75H807" stroke="#a0d8cf" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle cx="572.333" cy="201.75" r="8" fill="#223139" stroke="#a0d8cf" stroke-width="3"/>
+          <circle cx="807" cy="201.75" r="8" fill="#223139" stroke="#a0d8cf" stroke-width="3"/>
+          <text x="455" y="187" class="vph-axis" fill="#a0d8cf">1.5</text>
+          <text x="590" y="249" class="vph-small" fill="#a0d8cf">同一频率</text>
+        </g>
+        <path id="vph-plot-cursor" stroke="#e9d9b5" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+        <circle id="vph-plot-dot" r="8" fill="#f2c98e" stroke="#223139" stroke-width="2"/>
+        <text id="vph-plot-note" x="405" y="538" class="vph-tiny">质心处没有回复力矩。</text>
+      </g>
+      <g id="vph-double" visibility="hidden">
+        <text x="32" y="43" class="vph-cap">A · 端点</text><text x="446" y="43" class="vph-cap">B · 可调转轴</text>
+        <path d="M427 105V528" stroke="#a6b3a9" stroke-opacity=".45"/>
+        <path d="M210 215V507M640 215V507" stroke="#a2b7ac" stroke-dasharray="5 6" stroke-width="1.5"/>
+        <path d="M110 215H210M540 215H640" stroke="#829b92" stroke-width="6" stroke-linecap="round"/>
+        <g id="vph-rod-a"><rect x="-18" y="0" width="36" height="270" rx="4" fill="url(#vph-brass)" stroke="#e6c68f" stroke-width="2"/><path d="M-18 27H-4M-18 54H-4M-18 81H-4M-18 108H-4M-18 135H4M-18 162H-4M-18 189H-4M-18 216H-4M-18 243H-4" stroke="#6b4c36" stroke-width="2"/><circle cx="0" cy="135" r="7.5" fill="#263e45" stroke="#f4dec3" stroke-width="2"/></g>
+        <g id="vph-rod-b"><g id="vph-body-b"><rect x="-18" y="0" width="36" height="270" rx="4" fill="url(#vph-jade)" stroke="#b0dace" stroke-width="2"/><path d="M-18 27H-4M-18 54H-4M-18 81H-4M-18 108H-4M-18 135H4M-18 162H-4M-18 189H-4M-18 216H-4M-18 243H-4" stroke="#315d5d" stroke-width="2"/><circle cx="0" cy="135" r="7.5" fill="#263e45" stroke="#c4e5db" stroke-width="2"/></g></g>
+        <circle cx="210" cy="215" r="10" fill="#223139" stroke="#f3d1a1" stroke-width="3"/><circle cx="640" cy="215" r="10" fill="#223139" stroke="#a0d8cf" stroke-width="3"/>
+        <g id="vph-effective-a"><path id="vph-eq-a" stroke="#eec28a" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/><circle id="vph-eq-dot-a" r="5" fill="#efc18b"/></g>
+        <g id="vph-effective-b"><path id="vph-eq-b" stroke="#a0d8cf" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/><circle id="vph-eq-dot-b" r="5" fill="#a0d8cf"/></g>
+        <text x="150" y="190" class="vph-math">O</text><text x="580" y="190" class="vph-math">O</text>
+        <text id="vph-h-a" x="32" y="535" class="vph-readout">h/L = 0.500</text>
+        <text id="vph-h-b" x="446" y="535" class="vph-readout">h/L = 0.167</text>
+        <text x="425" y="83" text-anchor="middle" class="vph-small" id="vph-same">等效摆长相等</text>
+      </g>
+    </svg>
+    <div class="vph-control"><label for="vph-h-slider">转轴 h/L</label><input id="vph-h-slider" type="range" min="0" max="30" step="1" value="30" aria-label="转轴至质心距离与杆长之比"><output id="vph-h-read">0.500</output><button type="button" class="vph-preset" data-pivot="30">端点</button><button type="button" class="vph-preset" data-pivot="10">L/6</button><button type="button" class="vph-preset" data-pivot="0">质心</button></div>
+    <div id="vph-time-row" class="vph-control" hidden><button id="vph-play" type="button">释放</button><button id="vph-reset" type="button">复位</button><input id="vph-time-slider" type="range" min="0" max="3300" step="1" value="0" aria-label="共同物理时间，秒"><output id="vph-time-read">t = 0.000 s</output></div>
+    <div id="vph-properties" class="vph-read"><output id="vph-J-read" class="vph-copper">J/(mL²) = 0.333</output><output id="vph-Le-read" class="vph-teal" hidden>lₑ/L = 0.667</output><output id="vph-T-read" class="vph-teal" hidden>T = 1.639 s</output></div>
+    <div id="vph-periods" class="vph-read" hidden><output id="vph-Ta" class="vph-copper">Tₐ = 1.639 s</output><output id="vph-Tb" class="vph-teal">Tᵦ = 1.639 s</output></div>
+    <p id="vph-note" class="vph-note">L = 1 m，理想均匀杆；拖动转轴观察重力力臂。</p>
+  </div>
+  <div class="vph-foot">参考课件 §6.1 · 复摆 · 小角度近似</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">参考课件第37页复摆。刚体绕固定水平轴 O 摆动，质心 C，OC=h，转动惯量 J=∫r²dm（r 为到转轴的距离）。稳定平衡在 C 位于 O 正下方时，θ 向右为正；重力作用于 C，关于 O 的力矩为 −mgh sinθ，轴的支持力对 O 无矩，Jθ̈=−mgh sinθ。小角度用弧度 θ，sinθ≈θ，θ̈+ω²θ=0；ω²=mgh/J，T=2π√(J/(mgh))。可与等效单摆 l_e=J/(mh) 比较（h>0）。均匀细杆长 L、质量 m，J_C=mL²/12，平行轴定理 J=m(L²/12+h²)；l_e=h+L²/(12h)，ω²L/g=(h/L)/(1/12+(h/L)²)。图中 h/L 从0至1/2（步长1/60），频率平方的最大值 √3 在 h/L=1/√12；h=0 时重力矩为零，ω=0，任意角度均为中性平衡，无周期振动；不能套用发散的等效摆长。两例 h_A=L/2、h_B=L/6 的 l_e 均 2L/3，周期相同。L=1m、g=9.8m/s²，T≈1.639s。末拍两个独立均匀杆从同一5°静止释放，使用小角度 θ=5°cosωt、共同物理秒；h_B=0 则保持初态。图形真实使用270px/L，质心标记、转轴均为示意，末拍虚线表示在杆旁平移的等效单摆长度（并非另一真实杆；若超出图框即隐去）。第1拍25°为精确力矩几何示意，后续5°才作小角度近似；忽略轴摩擦、空气阻力。课堂可用两根米尺在端点及离质心16.67cm悬挂演示。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
