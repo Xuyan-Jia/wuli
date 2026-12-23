@@ -1,3 +1,4 @@
+import {bindLoom} from "./loom.js";
 import {bindPass} from "./pass.js";
 import {bindOrbit} from "./orbit.js";
 import {bindBrass} from "./brass.js";
@@ -141,6 +142,7 @@ createSlides().then(deck=>{
   bindBrass(deck);
   bindOrbit(deck);
   bindPass(deck);
+  bindLoom(deck);
   function update(){
     stop();
     if(deck.getCurrentSlide()!==ink)return;

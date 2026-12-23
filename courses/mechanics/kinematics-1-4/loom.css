@@ -1,0 +1,15 @@
+.reveal .slides>section.loom{width:1600px;height:900px;overflow:hidden;background:#fff4da;color:#242838;text-align:left}
+.lm-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font:40px KaTeX_Main,var(--r-main-font)}
+.lm-scene text{paint-order:stroke;stroke:#fff4da;stroke-width:6px;stroke-linejoin:round}
+.lm-copy{position:absolute;left:65px;top:56px;width:755px;font:40px/1.4 var(--r-main-font)}
+.loom .cv-meta,.loom [role=status],#lm-read{color:#00644e}
+.reveal .loom h1{font:400 71px/1.26 'Zhuque Fangsong',serif;letter-spacing:3px;color:#242838;margin:29px 0 22px}
+.lm-story{border-top:3px solid #242838;padding-top:9px}
+.reveal .loom h2{font:600 42px/1.38 var(--r-main-font);color:#a4311c;margin:19px 0}
+.loom .lm-story p{margin:19px 0}
+.loom .katex{font-size:1.06em}
+.loom button{font:40px KaTeX_Main,var(--r-main-font);padding:9px 18px;border:2px solid #173d9b;color:#173d9b;background:transparent;cursor:pointer;margin-right:18px}
+.loom button:hover,.loom button[aria-pressed=true]{color:#fff4da;background:#173d9b}
+#lm-time{display:block;width:660px;height:40px;accent-color:#173d9b;cursor:pointer;margin:22px 0}
+#lm-read,#lm-normal{font:40px/1.42 KaTeX_Main,var(--r-main-font)}
+.loom[data-step="3"] .lm-story p{margin:14px 0}

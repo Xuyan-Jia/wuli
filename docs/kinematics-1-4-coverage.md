@@ -10,7 +10,7 @@
 4. 先预测，再缩小圆心角。虚线延长弦的方向。3° 时弧长约 6.2832 m，弦长约 6.2825 m，弦弧比趋于 1。动画只取正向，课堂补问从另一侧逼近时分子和分母的符号。
 5. 在 P 固定切向正方向，切换行驶方向。比较速度与单位切向量，区分有符号的坐标变化率和非负速率。收束问题：若速率不变，速度矢量还会变吗？
 
-后续待讲：想想看 1.17–1.18、复习思考题与配套习题第 3、4 题。角量与线量由 §1.5 展开。
+后续待讲：想想看 1.18、复习思考题与配套习题第 3、4 题。角量与线量由 §1.5 展开。
 
 ## 素材与取舍
 
@@ -172,3 +172,19 @@
 - 参考 [GeoGebra 运动图线动画](https://www.geogebra.org/m/gwgqusaw)、[Khan Academy 加速度视频](https://www.khanacademy.org/science/physics/ap-physics-1/ap-one-dimensional-motion/ap-acceleration-tutorial/v/acceleration) 和 [Physics Classroom 图线配对挑战](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Match-That-Graph/Video/Video-Notes/VideoNotes.pdf)。先预测再看图线，通过同一位置的两个时刻辨析速度和速率。
 - [美国国会图书馆 WPA 旅行海报](https://www.loc.gov/collections/works-progress-administration-posters/articles-and-essays/collection-highlights/travel-and-tourism/) 和 [蒙大拿旅行海报](https://www.loc.gov/static/classroom-materials/usa-montana/documents/poster.pdf) 启发了叠色山脊、夕阳和公路剪影。原创 SVG 与交互均可离线放映。
 - 在仓库根目录运行 `node courses/mechanics/kinematics-1-4/check-pass.mjs`。检查五步往返、换向前后、同位置反向、速率折线、播放暂停、窗口边界和跨页返回。
+
+## P11 两套公式，巧合吗？（mk-1-4-11）
+
+教材第 16 页想想看 1.17，回看第 15 页例 1.8 和 P06。圆周起点从右端转至下端，初始切向正方向与直轨道相同。两轨均以起点为坐标原点，沿运动方向为正，运动不折返。
+
+1. 先看第 1 秒末的两条轨迹，预测第 2 秒末的路程。若有人比较弦长和直线距离，请他沿红线数格。
+2. 两种运动都满足 ds/dt = v 和 dv/dt = aτ。在相同的初始条件下，对相同的常量切向分量积分，得到相同的速率和坐标函数。这个推理也适用于一般光滑曲线。直线的坐标增量在这里等于路程，圆弧的弦长一般不等于路程。
+3. 四分之一速度播放。每米 50 像素，圆弧转角 s/R，直轨道平移 s。第 2 秒末路程均为 6 m，速率均为 6 m/s，圆轨道的切线方向已经转过 2 rad。
+4. 第 1 秒末圆轨道切向和法向分量各为 3 m/s²，合加速度大小为 3√2 m/s²。直线的法向分量为零。用此反例区分恒定的切向分量与恒定的加速度矢量。
+5. 第 2 秒末只画法向加速度。半径取 4、3、2 m 时，其大小依次为 9、12、18 m/s²。此步三个半径共用一个箭长标度，与上一步放大的分解图分开比较。
+
+### 素材与复核
+
+- [伊利诺伊大学自然基底动画](https://dynref.engr.illinois.edu/rkt.html)、[MIT 圆周运动视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/10/)、GeoGebra 的[圆周](https://www.geogebra.org/m/U7UC6UaR)与[直线](https://www.geogebra.org/m/KBbfzzbf)演示及 [Physics Classroom 运动判断练习](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Name-That-Motion/Video/Video-Notes/VideoNotes.pdf) 用于设计同步实验、分量比较和先预测再验证的环节。
+- 借鉴 [Herbert Bayer 展览海报设计](https://www.moma.org/collection/works/220977)、[康定斯基《构成第八号》](https://www.guggenheim.org/artwork/1924) 的几何关系与 [Anni Albers 织物样本](https://www.metmuseum.org/art/collection/search/480817) 的交错纹理。原创 SVG，外圈装饰短线与轨道上的米刻度分离，放映无需联网。
+- 在项目根目录执行 `node courses/mechanics/kinematics-1-4/check-loom.mjs`。用浏览器测量两条红线路径及速度箭头，复核分量直角和合加速度方向、半径切换、暂停、翻页与版面边界。
