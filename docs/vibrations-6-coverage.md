@@ -60,8 +60,15 @@
 - 教学研究：[MIT RES.8-009 Oscillations Lectures 2–3](https://ocw.mit.edu/courses/res-8-009-introduction-to-oscillations-and-waves-summer-2017/mitres_8_009su17_lec2_3.pdf#page=8) 从给定初值直接重构余弦正弦系数，[MIT 8.01 Chapter 23](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter23.pdf#page=9) 由系数确定振幅初相，[PhET Trig Tour](https://phet.colorado.edu/en/simulations/trig-tour) 的单位圆符号与读图，[3Blue1Brown 三角函数导数动画与几何](https://www.3blue1brown.com/lessons/derivatives-trig-functions/) 连接相位与导数。落实为相位盘、可调初值几何、切线及题目核对。
 - 艺术研究：[Smithsonian Byrne 的《几何原本》](https://library.si.edu/finding-aid/fun-euclid) 的色彩直接标识几何边、角、证明关系，以及 [Nicholas Rougeux 的交互式重绘](https://www.c82.net/euclid/about/) 对原图精确几何及交互式阅读的尊重。以青色和铜色表示两直角边，淡金色斜边和角弧表示振幅初相，原创图形与程序计算证明关系。
 
+### P09 一段运动的方程
+
+- 教材印刷页113–114 例6.1 三问全部完成。第一拍给出 A=12 cm、T=2 s、x₀=6 cm、v₀>0，预测同初位移、反初速的候选曲线。第二拍 ω=π rad/s、cosφ=1/2、sinφ<0，取 φ=−π/3（与教材5π/3等价），x=12cos(πt−π/3) cm。第三拍 t=.5 s 时 θ=π/6，x=6√3 cm≈10.4 cm、v=−6π cm/s≈−18.8 cm/s、a=−6√3π² cm/s²≈−103 cm/s²，用精确轨迹和当前 x/v/a 读数验证；最后另选首次负向经过 O 的时刻 t*=5/6 s，t′=t−5/6、φ′=π/2，x=12cos(πt′+π/2)=−12sin(πt′) cm。以后每隔整周期的同向过零亦可作为新计时原点；同一轨迹上双时间尺显示物理状态不变。
+- 原创计算时间示踪图：图中每 0.25 s 采样一点，横轴秒、纵轴厘米；实际物体始终沿 x 轴，v、a 箭长各以其独立最大幅值归一化，绝不比较不同量纲。选择候选曲线、分步核对、时间拖动、播放暂停重置与离页停止。学校习题1 保留下一页完整迁移练习，避免把第三问挤入小字。
+- 教学研究：[OpenStax University Physics §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 的非端点初态及位置、速度、加速度对应，[MIT 8.01SC Chapter 23 Example 23.1](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter23.pdf#page=8) 的相位与振幅实例，[Physlets Oscillations Illustrations](https://phys.libretexts.org/Under_Construction/Physlets_-_Interactive_Illustrations_Explorations_and_Problems_for_Introductory_Physics_%28Christian_and_Belloni%29/03%3A_Waves/3.01%3A_New_Page/3.1.1%3A_Illustrations) 的运动与函数图像同步。将运动预测、等时采样、反向初斜率比较和运动游标实作于本页。
+- 艺术研究：[MoMA, Marey & Demenÿ, Untitled (Sprinter)](https://www.moma.org/collection/works/50087) 的单底片多次曝光将时间序列凝结成运动轨迹，[MoMA摄影档案](https://www.moma.org/documents/moma_catalogue_2200_300062735.pdf#page=125) 中 Marey 与 Muybridge 对时间间隔与运动分析的不同图像方法。落实为金色等时示踪点、青色连续规律与铜色新钟零点的科学底片，所有点、曲线和箭头皆程序原创生成，并非真实照片。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 例6.1、学校第六章习题1（页113–114），由初始条件求具体振动方程、状态、改计时原点。
+1. 学校第六章习题1，独立迁移练习：由振幅、最大速度及负向过零求周期、最大加速度与运动方程。
 2. 竖直弹簧、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
 3. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
 4. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
