@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="./energy-coefficients.css">
 <link rel="stylesheet" href="./sticking-blocks.css">
 <link rel="stylesheet" href="./rolling-hoop.css">
+<link rel="stylesheet" href="./rotating-shadow.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -2679,6 +2680,148 @@
   <div class="vroll-foot">学校第六章习题 5* · 纯滚动 · 能量方法</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">学校《大学物理》习题上册第六章习题5*，原图实际核对：轮轴连接左弹簧，轮缘质量 M，半径 R，辐条和弹簧质量忽略，I=MR²，纯滚动。取 x 向右、角 θ 顺时针为正，θ 是相对平衡位置的角位移，x=Rθ；质心速度 ẋ=Rθ̇，地面接触速度为零，理想静摩擦不做功。E=½Mẋ²+½MR²θ̇²+½kx²=Mẋ²+½kx²，平动与转动动能相等。求时间导数有 ẋ(2Mẍ+kx)=0，在非转向点消去 ẋ，并由连续性延拓到转向点，得 ẍ+(k/(2M))x=0，ω=√(k/(2M))，T=2π√(2M/k)，与同质量同弹簧的纯平动振子比较为 √2 倍。不是实心圆盘（I=½MR²），也不是无滚动约束的自由转动。示例 M=1kg,k=8N/m,R=.15m,A=.225m，ω=2rad/s，T=πs；二者从同样的 x=A 静止释放，E=.2025J。实比例 500px/m，轮缘显色点设在 x=0 时正下方，此质点轨迹 x_P=x−Rsin(x/R), y_P=R[1−cos(x/R)]（相对地面向上为正），与瞬时接触点一般不是同一质点。图上弧线为解析轨迹非实摄；顶部与质心箭头各沿水平，长度比例 2:1，接触点为零。各动能条使用同一固定 0–E 尺度，滚轮和参考平动振子共用实际秒时间，播放为慢放。原题图未进入仓库。</aside>
+</section>
+<section id="mk-6-1-27" class="vibration-rotating-shadow" data-step="0" data-background-color="#f4efe5" aria-label="简谐振动的旋转矢量表示法">
+  <div class="vshadow-copy">
+    <p class="vshadow-meta">悟理　/　§6.1　简谐振动　/　27</p>
+    <h1>圆的影子</h1>
+    <div class="vshadow-story">
+      <div>
+        <h2>① 旋转矢量的约定</h2>
+        <p>取一个长度为 \(A\) 的矢量 \(\overrightarrow{OM}\)，绕 \(O\) 点逆时针匀速旋转。</p>
+        <p>旋转角速度为振动角频率 \(\omega\)，初角为初相 \(\varphi\)。</p>
+        <p class="vshadow-prompt">让我们观察它的水平投影。</p>
+        <p>真实振子只沿直线振动，并没有绕圆运动。</p>
+      </div>
+      <div hidden>
+        <h2>② 位移是水平投影</h2>
+        <p>初始时刻：\(\theta(0)=\varphi\)。</p>
+        <p>经过时间 \(t\)，矢量转过 \(\omega t\)。</p>
+        <div class="vshadow-equation">\(\theta(t)=\omega t+\varphi\)</div>
+        <p>向 \(x\) 轴作垂直投影：</p>
+        <div class="vshadow-equation vshadow-highlight">\(x=A\cos(\omega t+\varphi)\)</div>
+        <p>转一圈，投影完成一次往复。</p>
+      </div>
+      <div hidden>
+        <h2>③ 速度超前四分之一周</h2>
+        <div class="vshadow-equation">\(v=\dot x=-A\omega\sin\theta\)</div>
+        <div class="vshadow-equation vshadow-teal">\(=A\omega\cos(\theta+\tfrac{\pi}{2})\)</div>
+        <p>速度矢量长 \(A\omega\)，比位移矢量超前 \(\pi/2\)，以同一 \(\omega\) 旋转。</p>
+        <p class="vshadow-prompt">\(\pi/3\) 和 \(5\pi/3\)：位移相同，速度也相同吗？</p>
+      </div>
+      <div hidden>
+        <h2>④ 加速度超前半周</h2>
+        <div class="vshadow-equation">\(a=\ddot x=-A\omega^2\cos\theta\)</div>
+        <div class="vshadow-equation vshadow-red">\(=A\omega^2\cos(\theta+\pi)\)</div>
+        <p>加速度矢量长 \(A\omega^2\)，比位移矢量超前 \(\pi\)。</p>
+        <div class="vshadow-equation vshadow-highlight">\(a=-\omega^2x\)</div>
+        <p>三个投影，同一个振动。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vshadow-lab" data-no-advance>
+    <svg class="vshadow-figure" viewBox="0 0 854 625" role="img" aria-label="同一逆时针转动的归一化位移、速度与加速度矢量及水平投影，同步时间曲线">
+      <defs>
+        <pattern id="vshadow-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#8da8a2" stroke-opacity=".09" fill="none"/></pattern>
+        <radialGradient id="vshadow-disc"><stop stop-color="#42565b"/><stop offset=".72" stop-color="#273940"/><stop offset="1" stop-color="#233238"/></radialGradient>
+        <linearGradient id="vshadow-illum" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#edb77e" stop-opacity=".28"/><stop offset="1" stop-color="#edb77e" stop-opacity=".03"/></linearGradient>
+        <marker id="vshadow-head-x" viewBox="0 0 10 10" markerWidth="17" markerHeight="17" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#edb77e"/></marker>
+        <marker id="vshadow-head-v" viewBox="0 0 10 10" markerWidth="17" markerHeight="17" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a0d9d1"/></marker>
+        <marker id="vshadow-head-a" viewBox="0 0 10 10" markerWidth="17" markerHeight="17" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#f09580"/></marker>
+        <marker id="vshadow-axis-head" viewBox="0 0 10 10" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#b6bfb9"/></marker>
+      </defs>
+      <rect width="854" height="625" rx="3" fill="#213139"/><rect width="854" height="625" rx="3" fill="url(#vshadow-grid)"/>
+      <path d="M428 21V604" stroke="#6b817f" stroke-opacity=".7"/>
+      <text x="28" y="42" class="vshadow-cap">旋转矢量</text><text x="402" y="42" class="vshadow-small" text-anchor="end">各自归一化</text>
+      <text x="450" y="42" class="vshadow-cap">同一时钟 · 水平投影</text>
+      <circle cx="232" cy="243" r="167" fill="none" stroke="#9d9b86" stroke-opacity=".4" stroke-width="1.5"/>
+      <circle cx="232" cy="243" r="155" fill="url(#vshadow-disc)" stroke="#bca989" stroke-width="2.4"/>
+      <g id="vshadow-ticks" stroke="#b5ad93" stroke-opacity=".68"/>
+      <g stroke="#a9b9b6" stroke-opacity=".65" stroke-width="1.5" fill="none" marker-end="url(#vshadow-axis-head)"><path d="M50 243H414"/><path d="M232 413V73"/></g>
+      <path d="M390.48 151.5A183 183 0 0 0 313.27 79.17" stroke="#edb77e" stroke-width="2.5" fill="none" marker-end="url(#vshadow-head-x)"/>
+      <text x="385" y="102" class="vshadow-symbol vshadow-gold">ω</text><text x="397" y="267" class="vshadow-axis">x</text>
+      <text x="213" y="269" text-anchor="end" class="vshadow-axis">O</text>
+      <path id="vshadow-beam-x" fill="url(#vshadow-illum)" stroke="none"/>
+      <path id="vshadow-line-x" stroke="#edb77e" stroke-opacity=".63" stroke-width="1.9" stroke-dasharray="5 5"/>
+      <g id="vshadow-proj-v" visibility="hidden"><path id="vshadow-line-v" stroke="#a0d9d1" stroke-opacity=".55" stroke-width="1.8" stroke-dasharray="5 5"/></g>
+      <g id="vshadow-proj-a" visibility="hidden"><path id="vshadow-line-a" stroke="#f09580" stroke-opacity=".55" stroke-width="1.8" stroke-dasharray="5 5"/></g>
+      <path id="vshadow-initial" stroke="#cbd2c1" stroke-width="1.8" stroke-dasharray="6 5" fill="none" visibility="hidden"/>
+      <path id="vshadow-phase-arc" stroke="#edb77e" stroke-width="2.4" fill="none" visibility="hidden"/>
+      <path id="vshadow-vector-a" stroke="#f09580" stroke-width="4" marker-end="url(#vshadow-head-a)" fill="none" visibility="hidden"/>
+      <path id="vshadow-vector-v" stroke="#a0d9d1" stroke-width="4" marker-end="url(#vshadow-head-v)" fill="none" visibility="hidden"/>
+      <path id="vshadow-vector-x" stroke="#edb77e" stroke-width="5" marker-end="url(#vshadow-head-x)" fill="none"/>
+      <circle cx="232" cy="243" r="6" fill="#e3d8b3"/>
+      <text id="vshadow-tip-x" class="vshadow-axis vshadow-gold" text-anchor="middle">M</text><text id="vshadow-tip-v" class="vshadow-axis vshadow-teal" text-anchor="middle" visibility="hidden">N</text><text id="vshadow-tip-a" class="vshadow-axis vshadow-red" text-anchor="middle" visibility="hidden">P</text>
+      <circle id="vshadow-diameter-dot" cy="243" r="6" fill="#edb77e" stroke="#213139" stroke-width="1.4"/>
+      <rect x="24" y="413" width="218" height="31" rx="2" fill="#213139"/><text x="30" y="438" class="vshadow-small vshadow-gold">直线振子 · x/A</text>
+      <g stroke="#8fa09a" fill="none" stroke-width="1.9"><path d="M77 466H387M77 456V476M232 456V476M387 456V476"/></g>
+      <rect id="vshadow-oscillator" y="453" width="26" height="26" rx="4" fill="#edb77e" stroke="#eacb9d" stroke-width="2"/>
+      <g class="vshadow-axis" text-anchor="middle"><text x="77" y="503">−1</text><text x="232" y="503">0</text><text x="387" y="503">+1</text></g>
+      <g id="vshadow-projection-v" visibility="hidden">
+        <text x="28" y="543" class="vshadow-axis vshadow-teal">v</text>
+        <g stroke="#849b98" stroke-width="1.8"><path d="M77 537H387M77 530V544M232 528V546M387 530V544"/></g>
+        <path id="vshadow-bar-v" stroke="#a0d9d1" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <circle id="vshadow-dot-v" cy="537" r="5.8" fill="#a0d9d1"/>
+      </g>
+      <g id="vshadow-projection-a" visibility="hidden">
+        <text x="28" y="600" class="vshadow-axis vshadow-red">a</text>
+        <g stroke="#849b98" stroke-width="1.8"><path d="M77 594H387M77 587V601M232 585V603M387 587V601"/></g>
+        <path id="vshadow-bar-a" stroke="#f09580" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <circle id="vshadow-dot-a" cy="594" r="5.8" fill="#f09580"/>
+      </g>
+      <g id="vshadow-graph-x">
+        <text x="450" y="93" class="vshadow-symbol vshadow-gold">x/A</text><text id="vshadow-read-x" x="825" y="93" class="vshadow-symbol vshadow-gold" text-anchor="end">+0.500</text>
+        <g stroke="#799093" stroke-width="1.4" fill="none"><path d="M495 117V217H808M495 167H808"/><path d="M495 117H808M495 217H808" stroke-dasharray="3 5" stroke-opacity=".6"/></g>
+        <g class="vshadow-axis" text-anchor="end"><text x="484" y="123">+1</text><text x="484" y="174">0</text><text x="484" y="224">−1</text></g>
+        <path id="vshadow-wave-x" stroke="#edb77e" stroke-width="3.6" fill="none"/>
+        <path id="vshadow-cursor-x" stroke="#e0ded1" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+        <circle id="vshadow-wave-dot-x" r="6.3" fill="#edb77e" stroke="#213139" stroke-width="1.5"/>
+        <g id="vshadow-axis-x" class="vshadow-axis"><g text-anchor="middle"><text x="495" y="251">0</text><text x="651.5" y="251">1/2</text><text x="808" y="251">1</text></g><text x="442" y="251">t/T</text></g>
+      </g>
+      <g id="vshadow-graph-v" visibility="hidden">
+        <text x="450" y="262" class="vshadow-symbol vshadow-teal">v/(Aω)</text><text id="vshadow-read-v" x="825" y="262" class="vshadow-symbol vshadow-teal" text-anchor="end">−0.866</text>
+        <g stroke="#799093" stroke-width="1.4" fill="none"><path d="M495 286V386H808M495 336H808"/><path d="M495 286H808M495 386H808" stroke-dasharray="3 5" stroke-opacity=".6"/></g>
+        <g class="vshadow-axis" text-anchor="end"><text x="484" y="292">+1</text><text x="484" y="343">0</text><text x="484" y="393">−1</text></g>
+        <path id="vshadow-wave-v" stroke="#a0d9d1" stroke-width="3.6" fill="none"/><path id="vshadow-cursor-v" stroke="#e0ded1" stroke-width="1.5" stroke-dasharray="4 4"/><circle id="vshadow-wave-dot-v" r="6.3" fill="#a0d9d1" stroke="#213139" stroke-width="1.5"/>
+        <g id="vshadow-axis-v" class="vshadow-axis"><g text-anchor="middle"><text x="495" y="420">0</text><text x="651.5" y="420">1/2</text><text x="808" y="420">1</text></g><text x="442" y="420">t/T</text></g>
+      </g>
+      <g id="vshadow-graph-a" visibility="hidden">
+        <text x="450" y="431" class="vshadow-symbol vshadow-red">a/(Aω²)</text><text id="vshadow-read-a" x="825" y="431" class="vshadow-symbol vshadow-red" text-anchor="end">−0.500</text>
+        <g stroke="#799093" stroke-width="1.4" fill="none"><path d="M495 455V555H808M495 505H808"/><path d="M495 455H808M495 555H808" stroke-dasharray="3 5" stroke-opacity=".6"/></g>
+        <g class="vshadow-axis" text-anchor="end"><text x="484" y="461">+1</text><text x="484" y="512">0</text><text x="484" y="562">−1</text></g>
+        <path id="vshadow-wave-a" stroke="#f09580" stroke-width="3.6" fill="none"/><path id="vshadow-cursor-a" stroke="#e0ded1" stroke-width="1.5" stroke-dasharray="4 4"/><circle id="vshadow-wave-dot-a" r="6.3" fill="#f09580" stroke="#213139" stroke-width="1.5"/>
+        <g id="vshadow-axis-a" class="vshadow-axis"><g text-anchor="middle"><text x="495" y="589">0</text><text x="651.5" y="589">1/2</text><text x="808" y="589">1</text></g><text x="442" y="589">t/T</text></g>
+      </g>
+      <g id="vshadow-intro">
+        <path d="M450 277H825" stroke="#718782" stroke-opacity=".6"/>
+        <text x="450" y="330" class="vshadow-small">矢量长度</text><text x="825" y="330" text-anchor="end" class="vshadow-large vshadow-gold">A</text>
+        <text x="450" y="407" class="vshadow-small">旋转角速度</text><text x="825" y="407" text-anchor="end" class="vshadow-large vshadow-gold">ω</text>
+        <text x="450" y="484" class="vshadow-small">初始夹角</text><text id="vshadow-intro-phi" x="825" y="484" text-anchor="end" class="vshadow-symbol vshadow-gold">φ = π/3</text>
+        <text x="450" y="560" class="vshadow-small">圆上的点只是数学辅助。</text>
+      </g>
+      <g id="vshadow-phase-info" visibility="hidden">
+        <path d="M450 277H825" stroke="#718782" stroke-opacity=".6"/>
+        <text x="450" y="329" class="vshadow-small">初相 φ</text><text id="vshadow-phi-read" x="825" y="329" class="vshadow-symbol" text-anchor="end">1.047 rad</text>
+        <text x="450" y="406" class="vshadow-small">转过的相位 ωt</text><text id="vshadow-turn-read" x="825" y="406" class="vshadow-symbol" text-anchor="end">0.000 rad</text>
+        <path d="M450 434H825" stroke="#718782"/>
+        <text x="450" y="489" class="vshadow-small vshadow-gold">当前相位 θ</text><text id="vshadow-theta-read" x="825" y="489" text-anchor="end" class="vshadow-symbol vshadow-gold">1.047 rad</text>
+        <text x="450" y="560" class="vshadow-small">虚线：初始方向；弧线：模 2π。</text>
+      </g>
+      <g id="vshadow-pair-info" visibility="hidden">
+        <path d="M450 449H825" stroke="#718782"/>
+        <text x="450" y="497" class="vshadow-small">同位移，速度方向未必相同。</text>
+        <text x="450" y="548" class="vshadow-symbol vshadow-gold">cos(π/3) = cos(5π/3)</text>
+        <text id="vshadow-pair-v" x="450" y="594" class="vshadow-symbol vshadow-teal">v/(Aω) = −√3/2</text>
+      </g>
+    </svg>
+    <div class="vshadow-control"><button type="button" id="vshadow-play">播放</button><button type="button" id="vshadow-reset">复位</button><input type="range" id="vshadow-time" min="0" max="1200" step="1" value="0" aria-label="旋转矢量振动时刻"><output id="vshadow-time-read">t/T = 0.000</output></div>
+    <div class="vshadow-control vshadow-choices" id="vshadow-phi-row" hidden><span>初相</span><button type="button" data-phi="0">0</button><button type="button" data-phi="1">π/3</button><button type="button" data-phi="-1">−π/3</button><button type="button" data-phi="3">π</button></div>
+    <div class="vshadow-control vshadow-choices" id="vshadow-pair-row" hidden><span>选同位移的相位</span><button id="vshadow-phase-1" type="button">π/3</button><button id="vshadow-phase-5" type="button">5π/3</button></div>
+    <p id="vshadow-note" class="vshadow-note">角度逆时针增大；慢放示意。所有图共用一个时钟。</p>
+  </div>
+  <div class="vshadow-foot">教材 §6.1.5 · 图 6.7 · 旋转矢量表示法</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷页118 §6.1.5 图6.7(a)(b)，参考课件25–27。长 A 的矢量 OM 在 t=0 与 x 轴夹角 φ，以 ω&gt;0 逆时针匀速旋转，t 时相位 θ=ωt+φ；其 x 轴投影 x=A cosθ。v=−Aω sinθ=Aω cos(θ+π/2)，速度矢量长度 Aω、比位移矢量超前 π/2；a=−Aω² cosθ=Aω² cos(θ+π)，加速度矢量长度 Aω²、比位移矢量超前 π。三矢量以同一个 ω 旋转，各自 x 轴投影得到实际的一维物理量。不同量纲不能用相同物理尺度比较：此处各自用 A、Aω、Aω² 归一化后才投影到同一单位半径圆与等宽标尺。下方金色质点只是直线振子的表示，不沿圆周运动；青、红尺为速度和加速度投影值而非另外两个物体。θ 读数未取模，圆内弧线仅显示模2π角；初相选择会重置时钟为零。θ=π/3、5π/3 时 x/A=1/2，速度分别−√3/2、+√3/2（按 Aω 归一化），加速度均−1/2（按 Aω² 归一化）。在同一圈中可用精确预设分别验证，播放为慢放。思考6.14、6.15及例6.6、6.7 后续安排。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

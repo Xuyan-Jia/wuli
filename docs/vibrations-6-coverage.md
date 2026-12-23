@@ -186,8 +186,15 @@
 - 教学研究：[MIT 8.01 Chapter 23 Example 23.3](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter23.pdf#page=19) 的滚动圆柱与弹簧能量方法（本题采用 MR² 而非圆柱惯量）、[MIT 35.5 接触点视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/35-4/)、[OpenStax §11.1](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion) 的纯滚动条件及动能，[UNSW Physclips 滚动动画与实拍](https://animations.physics.unsw.edu.au/jw/rolling.htm)、[Mount Royal University 滚动交互](https://modularphysics.mtroyal.ca/map/Classes/info/refframe/cycloid/showme.html) 的相对运动与轮缘轨迹，实际转化为同一时钟的轮辐旋转、顶部/中心/接触速度和有向弧长、两项动能比较与频率图。
 - 艺术科技研究：[MoMA Marcel Duchamp《Bicycle Wheel》](https://www.moma.org/collection/works/81631/) 的可转动雕塑、[Science Museum Group 黄铜滚动量角器](https://collection.sciencemuseumgroup.org.uk/objects/co60850/semicircular-rolling-protractor-rule) 的机械器件及轨道、[Science Museum Group Epicycloidal levers](https://collection.sciencemuseumgroup.org.uk/objects/co1932/epicycloidal-levers) 的机械几何。以铜质通透轮缘、精确旋转辐条和青色速度矢量、三能量标尺及二重时间轨迹表现滚动的数学之美；全部原创计算图形，不复制馆藏、题图或外部动画。
 
+### P27 圆的影子
+
+- 教材印刷页118 §6.1.5 与图6.7(a)(b)（第六章 PDF 第10页，实际渲染核对）、参考课件25–27。长 A 的辅助矢量 OM 从初角 φ 开始以角速度 ω 逆时针匀速旋转，θ=ωt+φ；其水平投影 x=Acosθ，故长度、转速和初角分别代表振幅、角频率、初相。v=ẋ=−Aωsinθ=Aωcos(θ+π/2) 对应长 Aω、超前 π/2 的同频旋转矢量 ON；a=ẍ=−Aω²cosθ=Aω²cos(θ+π) 对应长 Aω²、超前 π 的同频旋转矢量 OP。三者均为相应的水平投影，真实振子并不沿辅助圆周运动；a=−ω²x。以 θ=π/3 与 5π/3 比较相同位移 x/A=1/2、相反速度 v/(Aω)=∓√3/2、相同加速度 a/(Aω²)=−1/2。区别于前面初相/初值页，本页重点在三个不同物理量各自的旋转矢量与同一投影时钟，为谐振动合成奠定几何基础。
+- 原创光影仪器：圆内各矢量分别用 A、Aω、Aω² 归一化为单位半径155px，不能将不同量纲矢量长度跨量比较；三矢量角差精确固定，中心、矢量端点、垂直投影光束、直线振子滑块、两条有向速度/加速度标尺及三时间曲线由同一 θ 精确计算。初相 φ 可取 0、±π/3、π，改变初相重新选择初态和波形，非改变同一时刻；θ 读数不取模，弧形仅显示模2π。选 π/3、5π/3 精确预设 (t/T=0、2/3，φ=π/3)，两相位速度方向可直接比较。四揭示可逆、慢放播放、拖时刻、暂停/复位、离页停止。三图共享 t/T 轴标刻和固定归一化幅度；不伪装为实摄。
+- 教学研究：[Harvard Circular Motion and Simple Harmonic Motion](https://sciencedemonstrations.fas.harvard.edu/presentations/circular-motion-and-simple-harmonic-motion) 双影投影实验与[Harvard SHM Demonstrator](https://sciencedemonstrations.fas.harvard.edu/presentations/simple-harmonic-motion-demonstrator) 同步装置，[UNSW Physclips SHM](https://www.animations.physics.unsw.edu.au/jw/SHM.htm) 的旋转矢量动画与三个时间图，[OpenStax §16.6](https://openstax.org/books/college-physics/pages/16-6-uniform-circular-motion-and-simple-harmonic-motion) 圆周运动投影公式，[UNSW Phasor Addition](https://animations.physics.unsw.edu.au/jw/phasor-addition.html) 对后续同频合成的矢量表达。转化为三种色彩的共同相位几何、投影光束与真实振子直线轨道，配合可选初相及同位移的两相位验证。
+- 艺术科技研究：[Met Moholy-Nagy《Light Prop for an Electric Stage》](https://www.metmuseum.org/art/collection/search/899299) 光与影的运动装置及 1930 年影片《Light Display in Black and White》视觉方法，将影子本身作为主角；[Science Museum Group 谐振绘图仪](https://collection.sciencemuseumgroup.org.uk/objects/co60159/harmonograph-by-newton-1909) 的精密机械刻线。以深色场、精密圆环、三束同向投影和铜金/青/珊瑚分量展示几何之美，原页图和馆藏不复制。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
+1. 想6.14、6.15 与例6.6、例6.7（页118–119），以及本节复习题。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
 ## §6.2 谐振动的合成（待制作）
 
