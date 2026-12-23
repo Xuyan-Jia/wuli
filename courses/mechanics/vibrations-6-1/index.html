@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./spring.css">
 <link rel="stylesheet" href="./law.css">
 <link rel="stylesheet" href="./kinematics.css">
+<link rel="stylesheet" href="./diagnosis.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -268,6 +269,82 @@
   <div class="vk-foot">理想简谐振动 · 各纵轴独立归一化 · 横轴 t/T</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第111页式(6.5)、(6.6)，图6.3，想6.1；参考第7–8页。取φ=0、A&gt;0、ω&gt;0、T=2π/ω。三图采用独立纵轴 x/A、v/(ωA)、a/(ω²A)，横轴 t/T。切线在相同归一化坐标中按实际导数绘制，学生读符号，不将不同单位的斜率数值直接比较。第一拍观察 x，第二拍 x′=v，第三拍 v′=a，a=−ω²x。第四拍对应教材想6.1，A点 t/T=3/8，B点 t/T=5/8，均在−A与O之间且位置相同，两点均有 a&gt;0，A点 v&lt;0 速率减小，向−A运动；B点 v&gt;0 速率增大，向O运动。可联系第一章§1.3 P12 a=−2x 的同一位置不同速度思想。正弦等价式(6.7)和想6.2–6.3后续独立处理。播放一周为教学慢放，非实际秒数。</aside>
+</section>
+<section id="mk-6-1-04" class="vibration-diagnosis" data-step="0" data-background-color="#f5f0e5" aria-label="辨认简谐振动的动力学特征和关系图">
+  <div class="vd-copy">
+    <p class="vd-meta">悟理　/　§6.1　简谐振动　/　04</p>
+    <h1>负号还不够</h1>
+    <div class="vd-story">
+      <div>
+        <h2>想 6.2　哪几种是简谐？</h2>
+        <p>取平衡位置为原点。右侧八种合力或加速度规律，采用 SI 单位。</p>
+        <p>先独立判断，再和同桌讨论。</p>
+        <p class="vd-highlight">选出满足简谐振动条件的式子。</p>
+      </div>
+      <div hidden>
+        <h2>①、⑦：必须是线性回复。</h2>
+        <div class="vd-equation">\(F_x=-kx,\quad k>0\)</div>
+        <div class="vd-equation vd-answer">\(a=-\omega^2x,\quad\omega>0\)</div>
+        <p>负斜率、过原点，是动力学判据。</p>
+        <p>平方项非线性；正斜率使加速度背离平衡位置。</p>
+      </div>
+      <div hidden>
+        <h2>想 6.3　哪条曲线正确？</h2>
+        <p>改用位移 x 为横轴。</p>
+        <p>左图为 a–x，右图为 v–x；各轴独立归一化。</p>
+        <p class="vd-highlight">各选 I、II 或 III，并说明理由。</p>
+      </div>
+      <div hidden>
+        <h2>直线 I，椭圆 III。</h2>
+        <div class="vd-equation">\(a=-\omega^2x\)</div>
+        <p>令 \(\theta=\omega t+\varphi\)，<br>用 \(\cos^2\theta+\sin^2\theta=1\) 得：</p>
+        <div class="vd-equation vd-ellipse">\(\displaystyle\frac{x^2}{A^2}+\frac{v^2}{A^2\omega^2}=1\)</div>
+        <p>同一 x，同一 a，v 可反向。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vd-lab" data-no-advance>
+    <div id="vd-law-panel">
+      <div class="vd-cards">
+        <div class="vd-column">
+          <h3>合力 <span class="vd-answer">Fₓ</span></h3>
+          <button class="vd-card" type="button" data-law="1" aria-pressed="false"><span class="vd-n">①</span><span class="vd-eq">\(F_x=-7x\)</span><svg aria-hidden="true" viewBox="0 0 108 92"></svg><span class="vd-badge" hidden>线性回复</span></button>
+          <button class="vd-card" type="button" data-law="2" aria-pressed="false"><span class="vd-n">②</span><span class="vd-eq">\(F_x=-200x^2\)</span><svg aria-hidden="true" viewBox="0 0 108 92"></svg><span class="vd-badge" hidden>非线性</span></button>
+          <button class="vd-card" type="button" data-law="3" aria-pressed="false"><span class="vd-n">③</span><span class="vd-eq">\(F_x=8x\)</span><svg aria-hidden="true" viewBox="0 0 108 92"></svg><span class="vd-badge" hidden>正斜率</span></button>
+          <button class="vd-card" type="button" data-law="4" aria-pressed="false"><span class="vd-n">④</span><span class="vd-eq">\(F_x=5x^2\)</span><svg aria-hidden="true" viewBox="0 0 108 92"></svg><span class="vd-badge" hidden>非线性</span></button>
+        </div>
+        <div class="vd-column">
+          <h3>加速度 <span class="vd-answer">a</span></h3>
+          <button class="vd-card" type="button" data-law="5" aria-pressed="false"><span class="vd-n">⑤</span><span class="vd-eq">\(a=0.6x\)</span><svg aria-hidden="true" viewBox="0 0 108 92"></svg><span class="vd-badge" hidden>正斜率</span></button>
+          <button class="vd-card" type="button" data-law="6" aria-pressed="false"><span class="vd-n">⑥</span><span class="vd-eq">\(a=-3x^2\)</span><svg aria-hidden="true" viewBox="0 0 108 92"></svg><span class="vd-badge" hidden>非线性</span></button>
+          <button class="vd-card" type="button" data-law="7" aria-pressed="false"><span class="vd-n">⑦</span><span class="vd-eq">\(a=-10x\)</span><svg aria-hidden="true" viewBox="0 0 108 92"></svg><span class="vd-badge" hidden>线性回复</span></button>
+          <button class="vd-card" type="button" data-law="8" aria-pressed="false"><span class="vd-n">⑧</span><span class="vd-eq">\(a=100x^2\)</span><svg aria-hidden="true" viewBox="0 0 108 92"></svg><span class="vd-badge" hidden>非线性</span></button>
+        </div>
+      </div>
+      <div class="vd-controls"><button id="vd-clear" type="button">清除选择</button><span id="vd-law-note">小图仅示形状，各自标度。</span><output id="vd-count" class="vd-count" aria-live="polite">已选 0 项</output></div>
+    </div>
+    <div id="vd-graph-panel" hidden>
+      <svg id="vd-svg" class="vd-graph" data-layout-unit="加速度与位移、速度与位移的关系图" viewBox="0 0 866 492" role="img" aria-label="左图加速度对位移，右图速度对位移，各有下降直线I、上升直线II、闭合曲线III三种选项。">
+        <defs><pattern id="vd-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#b0bfbd" stroke-opacity=".10"/></pattern><marker id="vd-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#b8c5c4"/></marker></defs>
+        <rect x="2" y="2" width="862" height="488" rx="3" fill="#202b31" stroke="#788b8b" stroke-width="2"/>
+        <rect x="18" y="18" width="830" height="456" fill="url(#vd-grid)"/>
+        <path d="M18 40V18H40M826 18H848V40M18 452V474H40M826 474H848V452" fill="none" stroke="#bd956f" stroke-width="1.5"/>
+        <path d="M433 48V420" stroke="#82918e" stroke-opacity=".5" stroke-width="1.5"/>
+        <g id="vd-plots"></g>
+        <g id="vd-legend" class="vd-legend">
+          <line x1="87" y1="452" x2="134" y2="452" stroke="#efa873" stroke-width="4.6"/><text x="145" y="462">I　下降直线</text>
+          <line x1="344" y1="452" x2="391" y2="452" stroke="#b1bbc2" stroke-width="4.6"/><text x="402" y="462">II　上升直线</text>
+          <line x1="616" y1="452" x2="663" y2="452" stroke="#89d5d1" stroke-width="4.6" stroke-dasharray="9 6"/><text x="674" y="462">III　椭圆</text>
+        </g>
+      </svg>
+      <div class="vd-graph-options"><div><span>左图</span><button type="button" data-plot="a" data-choice="1" aria-pressed="false">I</button><button type="button" data-plot="a" data-choice="2" aria-pressed="false">II</button><button type="button" data-plot="a" data-choice="3" aria-pressed="false">III</button></div><div><span>右图</span><button type="button" data-plot="v" data-choice="1" aria-pressed="false">I</button><button type="button" data-plot="v" data-choice="2" aria-pressed="false">II</button><button type="button" data-plot="v" data-choice="3" aria-pressed="false">III</button></div></div>
+      <div id="vd-probe" class="vd-controls vd-probe" hidden><button id="vd-play" type="button">播放一周</button><button id="vd-reset" type="button">复位</button><input id="vd-scrub" type="range" min="0" max="1000" value="125" step="1" aria-label="时刻探针"><output id="vd-time">t/T = 0.125</output></div>
+      <div id="vd-readouts" class="vd-readouts" hidden><output id="vd-x" aria-label="归一化位移">x/A = +0.707</output><output id="vd-a" aria-label="归一化加速度">a/(ω²A) = −0.707</output><output id="vd-v" aria-label="归一化速度">v/(ωA) = −0.707</output></div>
+    </div>
+  </div>
+  <div class="vd-foot">教材想 6.2–6.3 · 质量为常量 · 图为数学模型</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷页111 想6.2、6.3：先用投票或同桌讨论判断八个式子，①、⑦满足动力学形式，质量恒定；②、④、⑥、⑧非线性且平方项不随位移过零变号，③、⑤正比例方向离开平衡点。图为纵轴按各自系数绝对值归一化的示意，等量横轴取无量纲位置。二次判题为想6.3：左图 I 为a−x负斜率直线，右图 III 为v−x椭圆。取A&gt;0、ω&gt;0、φ=0、θ=ωt+φ。由 x/A=cosθ，v/(Aω)=−sinθ 消去时间，得到椭圆方程。分别以 A 和 Aω、Aω² 归一化的坐标不等同真实尺寸；归一化的 v−x 关系在等比例坐标下是单位圆，按屏幕不同横纵标度画为椭圆。时间探针播放时两图的 x 坐标始终相同，v−x 轨迹顺时针。此处逻辑与第一章 §1.3 P12 呼应。播放为慢放。等价正弦表达式留在初相页与不同出发状态合讲。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

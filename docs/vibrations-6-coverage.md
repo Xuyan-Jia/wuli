@@ -25,8 +25,15 @@
 - 教学研究：[Doughty 2013 博士论文，Chapter 6](https://doras.dcu.ie/19394/1/Final_Version_Leanne_Doughty.pdf#page=199) 以曲线切线与斜率的探究方法连接 x/v/a；[OpenStax College Physics §16.3](https://openstax.org/books/college-physics-2e/pages/16-3-simple-harmonic-motion-a-special-periodic-motion) 三个分立时间图；[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs/about) 的速度和加速度比较；[MIT 振动讲授及演示视频](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/part-i-mechanical-vibrations-and-waves/lecture-1/) 观察典型运动。落实为同步图、斜率探针与预测/核对，不外链依赖。
 - 艺术研究：[Josef Albers, Graphic Tectonic](https://www.moma.org/docs/press_archives/4387/releases/MOMA_1969_July-December_0080_154.pdf#page=1) 的重复精确几何与图版结构；[Bartosz Ciechanowski 的 Mechanical Watch](https://ciechanow.ski/mechanical-watch/) 的可操作精密机械表达，以及[Science Museum Group 示波记录仪](https://collection.sciencemuseumgroup.org.uk/objects/co535182/oscillograph-used-for-electroencephalography)的轨迹记录语言。墨灰仪器面板、三条同轴时间带、黄白/青/铜色变量编码和克制的刻度，让抽象导数关系成为视觉中心；原创数学图形。
 
+### P04 负号还不够
+
+- 教材印刷页111 想6.2、6.3，回顾式(6.1)–(6.6)。第一拍保持教材八个关系式及编号（SI），判断哪些是简谐振动的动力学特征；第二拍揭晓①、⑦，负线性回复才符合条件，平方项非线性，正线性力指离平衡位置。质量恒定，小图分别以系数绝对值归一化显示函数形状，不将不同物理量的比例混为一谈。
+- 第三拍重新绘制想6.3 的两个关系图，在下降直线 I、上升直线 II、椭圆 III 中各选一种。第四拍揭示 a–x 的 I 与 v–x 的 III，由 x/A=cosθ、v/(Aω)=−sinθ 消去时间，获得椭圆方程；边看图边移动共用时刻探针，比较同一 x 的两次经过。图按各自单位归一化，纵横屏幕标度不同；在等比例归一化坐标里是单位圆，在真实变量里一般是椭圆。可播放、暂停、复位，离页停止。选项多选、两图独立单选，按放映步骤揭晓，不作成绩登记。
+- 教学研究：[Eric Mazur 的 Peer Instruction](https://mazur.harvard.edu/presentations/peer-instruction-getting-students-think-class-0) 先独立思考、同伴讨论、再揭示理由；[PhET 胡克定律交互](https://phet.colorado.edu/sims/html/hookes-law/1.2.0/hookes-law_zh_CN.html) 比较力与位移；[MIT 线性回复力](https://www.ocw.mit.edu/ans7870/18/18.013a/textbook/HTML/chapter16/section02.html) 的动力学特征；[MIT 相平面动画讲授](https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/resources/phase-plane-pictures-spirals-and-centers/) 的位置、速度闭合轨迹。应用为可选命题图版、图形预测和联动探针。
+- 艺术研究：[Sol LeWitt《Serial Project, I (ABCD)》](https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/sol-lewitt-serial-project-i-abcd-1966/) 的系统排列、相同网格突出变量差异；[Science Museum Group Donkin 谐振绘图仪](https://collection.sciencemuseumgroup.org.uk/objects/co60268/donkins-harmonograph) 的精密曲线记录。实际采用浅色系列比较图版与深色两联关系图，原创计算图形，不照搬馆藏。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 正弦等价形式(6.7)、思考6.2–6.3（页111）；依据投影容量分别安排，不遗漏。
+1. 正弦等价形式(6.7)（页111），与初相、不同初始状态的描述连贯讲解。
 2. 振幅、周期、频率、角频率、相位、初相、同相/反相与相位差（页112–113）。
 3. 初始条件确定振幅与初相、例6.1；学校第六章习题1（页113–114）。
 4. 竖直弹簧、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
