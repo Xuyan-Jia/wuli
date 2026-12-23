@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./natural.css">
 <link rel="stylesheet" href="./turn.css">
+<link rel="stylesheet" href="./summit.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -112,6 +113,57 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 13–14 页，图 1.13、1.14。沿用半径 120 m 的圆轨道，取行驶方向为正。初速率 12 m/s。速度图中先等长转向，再沿末速度方向变长或变短，这是一种矢量分解，不代表两个过程在时间上分开。有限间隔内两项一般不正交。靠近演示取切向加速度恒定，两个增量用相同的放大倍数显示。末步回到 P，白色为速度，青色为法向加速度，橙色为切向加速度，粉色为合加速度。速度与加速度用不同标尺。下一页由速度三角形推导法向加速度大小。</aside>
+</section>
+<section class="summit" id="mk-1-4-03" data-background-color="#fff2d5" data-step="0">
+  <svg class="sm-art" viewBox="0 0 1600 900" role="img" aria-label="列车过弯、相似三角形、速度图线和加速度分量" data-layout-unit="弯道与加速度图解"></svg>
+  <div class="sm-copy">
+    <div class="cv-meta">§ 1.4　 /　自然坐标　　加速度的两个分量</div>
+    <h1>车速加倍，转弯有何不同？</h1>
+    <div class="sm-story">
+      <div>
+        <p>同一段半径为 \(120\,\mathrm{m}\) 的圆弧，<br>列车先后以两种速率匀速通过。</p>
+        <button data-speed="12">12 m/s</button><button data-speed="24">24 m/s</button><button id="sm-pause">播放</button>
+        <h2>速率加倍，法向加速度变为几倍？</h2>
+        <button data-bet="1">1 倍</button><button data-bet="2">2 倍</button><button data-bet="4">4 倍</button>
+        <p id="sm-hint" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>半径转过多少，切线就转过多少。</h2>
+        <p>画两支大小均为 \(v\) 的速度箭头，<br>分别沿 \(P\)、\(Q\) 处的切线。</p>
+        <p>两个等腰三角形顶角相等，因此相似。</p>
+        <p class="sm-eq">\(\displaystyle\frac{|\Delta\vec v_n|}{v}=\frac{|\Delta\vec r|}{R}\)</p>
+        <p>拖动滑块，看看两条绿色边怎样变化。</p>
+        <input type="range" class="sm-angle" min="12" max="55" value="55" aria-label="圆心角（度）">
+      </div>
+      <div hidden>
+        <h2>一个 \(v\) 来自箭头长度，另一个呢？</h2>
+        <p>用相似比表示转向引起的速度变化。</p>
+        <p class="sm-eq">\(\displaystyle\frac{|\Delta\vec v_n|}{\Delta t}=\frac{v}{R}\frac{|\Delta\vec r|}{\Delta t}\)</p>
+        <p>当 \(Q\) 靠近 \(P\)，平均速度的大小趋于 \(v\)。</p>
+        <p class="sm-eq">\(\displaystyle a_n=\frac{v}{R}\cdot v=\frac{v^2}{R}\)</p>
+        <button id="sm-close">靠近 P</button><button id="sm-apart">拉开</button>
+      </div>
+      <div hidden>
+        <h2>切向分量看速度图线的斜率。</h2>
+        <p>取行驶方向为正。对 \(\vec v=v\vec\tau\) 求导：</p>
+        <p class="sm-eq">\(\displaystyle\vec a=\color{#a4331c}{\frac{\mathrm dv}{\mathrm dt}\vec\tau}\color{#163f41}{+}\color{#00665e}{v\frac{\mathrm d\vec\tau}{\mathrm dt}}\)</p>
+        <p>单位切向量的导数垂直于切线，因此</p>
+        <p class="sm-eq">\(\displaystyle a_\tau=\frac{\mathrm dv}{\mathrm dt}\)</p>
+        <button data-slope="1.6">提速</button><button data-slope="0">匀速</button><button data-slope="-1.6">制动</button>
+      </div>
+      <div hidden>
+        <h2>速率加倍，法向加速度变为四倍。</h2>
+        <p>在 \(P\) 点，切向与法向相互垂直。</p>
+        <p class="sm-eq">\(\displaystyle |\vec a|=\sqrt{a_\tau^2+a_n^2}\)</p>
+        <p>切换速率，验证最初的猜想。</p>
+        <button data-test="12">12 m/s</button><button data-test="24">24 m/s</button>
+        <p>再试试制动。合加速度也变为四倍吗？</p>
+        <button data-brake="0">匀速</button><button data-brake="-1.6">制动</button>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 13–14 页，图 1.13、1.14，式（1.35）至（1.38）。取行驶方向为正，半径 120 m。开场按同一时间比例快放，两次路程相同。图中 Δr 是弦，绿色速度差只计转向，E 对应上一页等长转向后的端点。下图是平移后的速度空间，与位置图用不同的比例尺。令 Δt 从正侧趋于零，速度方向的变化指向圆心。单位切向量模长恒为 1，对其模长平方求导可知导数垂直于自身。若改用固定正向，v 应理解为有符号的 ds/dt。速度图中 t=2 s 时三车均以 12 m/s 经过 P。末步独立比较四种瞬时状态，匀速时合加速度也变为四倍，制动时约从 2.00 增至 5.06 m/s²。追问半径加倍而速率不变会怎样。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
