@@ -38,7 +38,7 @@ try {
           assert.ok(new URL(page.url()).pathname.endsWith(`/vibrations-6-${n+1}/index.html`));
           if(n===0){
             await page.locator('#mk-6-1-01.present').waitFor();
-            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);await checkP07(page,mode,viewport);await checkP08(page,mode,viewport);await checkP09(page,mode,viewport);await checkP10(page,mode,viewport);await checkP11(page,mode,viewport);await checkP12(page,mode,viewport);await checkP13(page,mode,viewport);await checkP14(page,mode,viewport);await checkP15(page,mode,viewport);await checkP16(page,mode,viewport);await checkP17(page,mode,viewport);await checkP18(page,mode,viewport);await checkP19(page,mode,viewport);}
+            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);await checkP07(page,mode,viewport);await checkP08(page,mode,viewport);await checkP09(page,mode,viewport);await checkP10(page,mode,viewport);await checkP11(page,mode,viewport);await checkP12(page,mode,viewport);await checkP13(page,mode,viewport);await checkP14(page,mode,viewport);await checkP15(page,mode,viewport);await checkP16(page,mode,viewport);await checkP17(page,mode,viewport);await checkP18(page,mode,viewport);await checkP19(page,mode,viewport);await checkP20(page,mode,viewport);}
             await page.getByRole('link',{name:/返回章节/}).click();
           }else{
             await page.getByRole('heading',{name:titles[n],exact:true}).waitFor();
@@ -52,7 +52,7 @@ try {
         await page.getByRole('link',{name:'课程首页'}).click();
         await page.getByRole('link',{name:/进入第六章/}).waitFor();
         assert.deepEqual(errors,[]);
-        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P19, pending sections and back routes passed`);
+        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P20, pending sections and back routes passed`);
       }finally{await page.close()}
     }
   }
@@ -87,7 +87,7 @@ async function checkP01(page,mode,viewport){
     if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p01-${n}.png`});
   };
   const slider=slide.locator('#sp-scrub');const seek=async t=>{await slider.evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))},String(t*1000));await verify(t)};
-  assert.equal(await page.locator('.reveal .slides>section').count(),19);
+  assert.equal(await page.locator('.reveal .slides>section').count(),20);
   assert.equal(await slide.locator('#sp-vectors').isVisible(),false);await verify(0);await capture(0);
   await slide.getByRole('button',{name:'会停下'}).click();assert.equal(await slide.getByRole('button',{name:'会停下'}).getAttribute('aria-pressed'),'true');assert.match(await slide.locator('#sp-feedback').textContent(),/记下判断/);await capture('vote');
   await slide.locator('#sp-play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-01').dataset.u)>.025);await slide.locator('#sp-play').click();const paused=(await state()).u;await page.waitForTimeout(120);assert.equal((await state()).u,paused);
@@ -889,4 +889,54 @@ async function checkP19(page,mode,viewport){
   await get('reset').click();await verify(45,1,0,-1);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-19').dataset.f)>.03);await get('play').click();const paused=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),paused);
   await gotoStep(2);await verify(45,1,1,-1);await gotoStep(1);await verify(45,1,0,1);await gotoStep(0);await verify(45,1,0,1);await gotoStep(1);await gotoStep(2);await gotoStep(3);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-19').dataset.f)>.03);await gotoStep(2);await gotoStep(1);await gotoStep(0);await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-18.present').waitFor();const stopped=await page.evaluate(()=>document.getElementById('mk-6-1-19').dataset.f);await page.waitForTimeout(100);assert.equal(await page.evaluate(()=>document.getElementById('mk-6-1-19').dataset.f),stopped);
   console.log(`${mode} ${viewport.width} P19: equal-string 3D projections, effective radius, n² collision heights, prior crossings, signed initial phase and shared clock passed`);
+}
+
+async function checkP20(page,mode,viewport){
+  for(const pageNo of ['18','19']){
+    const prior=page.locator('#mk-6-1-'+pageNo+'.present');await prior.waitFor();const n=Number(await prior.getAttribute('data-step'));
+    for(let i=n+1;i<=3;i++){await page.keyboard.press('ArrowRight');await page.locator(`#mk-6-1-${pageNo}.present[data-step="${i}"]`).waitFor()}
+    await page.keyboard.press('ArrowRight');
+  }
+  const slide=page.locator('#mk-6-1-20.present');await slide.waitFor();await page.evaluate(()=>document.fonts.ready);
+  assert.equal(await page.locator('[id^=ven-]').evaluateAll(els=>new Set(els.map(el=>el.id)).size===els.length),true);
+  const get=id=>slide.locator('#ven-'+id),state=()=>page.locator('#mk-6-1-20').evaluate(el=>Object.fromEntries(Object.entries(el.dataset).map(([k,v])=>[k,Number(v)])));
+  const near=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol,`P20 ${a} != ${b}`),nums=s=>s.match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi).map(Number);
+  const verify=async(A,u)=>{
+    const s=await state(),k=20,m=1,w=Math.sqrt(k/m),T=2*Math.PI/w,theta=2*Math.PI*u,x=A*Math.cos(theta),v=-A*w*Math.sin(theta),Ep=.5*k*x*x,Ek=.5*m*v*v,E=.5*k*A*A;
+    const expected={A,u,theta,x,v,Ep,Ek,E,T,t:u*T,k,m,w};
+    for(const [key,z] of Object.entries(expected))near(s[key],z,1e-6);
+    near(s.Ek+s.Ep,s.E);near(s.Ep/E,Math.cos(theta)**2);near(s.Ek/E,Math.sin(theta)**2);
+    near(nums(await get('mass').getAttribute('transform'))[0],435+820*x,.001);
+    near(Number(await get('probe').getAttribute('cx')),435+820*x,.001);
+    for(const [id,energy] of [['potential-bar',Ep],['kinetic-bar',Ek]])near(Number(await get(id).getAttribute('width')),705*energy/.4,.001);
+    near(Number(await get('kinetic-bar').getAttribute('x')),95+705*Ep/.4,.001);near(Number(await get('budget-end').getAttribute('x1')),95+705*E/.4,.001);
+    for(const [id,z] of [['potential-dot',Ep],['kinetic-dot',Ek]]){near(Number(await get(id).getAttribute('cx')),95+705*u,.001);near(Number(await get(id).getAttribute('cy')),545-202*z/.4,.001)}
+    near(Number(await get('position-dot').getAttribute('cy')),444-101*x/.2,.001);
+    const total=nums(await get('total-line').getAttribute('d'));near(total[1],545-202*E/.4,.001);
+    for(const [id,fn] of [['potential-curve',q=>E*Math.cos(2*Math.PI*q)**2],['kinetic-curve',q=>E*Math.sin(2*Math.PI*q)**2]]){
+      const coords=nums(await get(id).getAttribute('d'));
+      for(const i of [0,30,60,120,180,240]){near(coords[2*i],95+705*i/240,.001);near(coords[2*i+1],545-202*fn(i/240)/.4,.001)}
+    }
+    return s;
+  };
+  const gotoStep=async n=>{await page.keyboard.press(n>Number(await slide.getAttribute('data-step'))?'ArrowRight':'ArrowLeft');await page.locator(`#mk-6-1-20.present[data-step="${n}"]`).waitFor()};
+  const capture=async n=>{
+    const layout=await slide.evaluate(el=>{const r=el.getBoundingClientRect(),scale=r.width/1600,story=el.querySelector('.ven-story'),foot=el.querySelector('.ven-foot'),lab=el.querySelector('.ven-lab'),head=story.querySelector('div:not([hidden]) h2');const rows=[...el.querySelectorAll('.ven-control,.ven-read')].filter(x=>x.getClientRects().length).map(row=>[...row.children].filter(x=>x.getClientRects().length).map(x=>x.getBoundingClientRect()));const labels=[...el.querySelectorAll('.ven-figure text')].filter(x=>getComputedStyle(x).visibility==='visible').map(x=>{const b=x.getBBox(),m=el.querySelector('.ven-figure').getScreenCTM().inverse().multiply(x.getScreenCTM()),q=[new DOMPoint(b.x,b.y).matrixTransform(m),new DOMPoint(b.x+b.width,b.y+b.height).matrixTransform(m)];return[q[0].x,q[0].y,q[1].x,q[1].y]});return {labels,gap:(foot.getBoundingClientRect().top-story.getBoundingClientRect().bottom)/scale,bottom:(lab.getBoundingClientRect().bottom-r.bottom)/scale,head:parseFloat(getComputedStyle(head).fontSize),paragraphs:[...story.querySelectorAll('p')].filter(x=>x.getClientRects().length).map(x=>parseFloat(getComputedStyle(x).fontSize)),formulas:[...story.querySelectorAll('.katex')].filter(x=>x.getClientRects().length).map(x=>(x.getBoundingClientRect().right-story.getBoundingClientRect().right)/scale),rowGaps:rows.flatMap(row=>row.slice(1).map((x,i)=>(x.left-row[i].right)/scale)),rowRight:rows.flatMap(row=>row.map(x=>(x.right-lab.getBoundingClientRect().right)/scale))}});
+    assert.ok(layout.labels.every(b=>b[0]>=-1&&b[1]>=-1&&b[2]<=855&&b[3]<=607),`P20 SVG label outside figure ${JSON.stringify(layout.labels)}`);assert.ok(layout.gap>=8,`${mode} ${viewport.width} P20 ${n} story/footer gap ${layout.gap}`);assert.ok(layout.bottom<-15,`P20 lab bottom ${layout.bottom}`);assert.equal(layout.head,44);assert.ok(layout.paragraphs.every(x=>x>=40));assert.ok(layout.formulas.every(x=>x<=1),`P20 formula overflow ${layout.formulas}`);assert.ok(layout.rowGaps.every(x=>x>=1)&&layout.rowRight.every(x=>x<=1),`P20 controls overflow ${layout.rowGaps},${layout.rowRight}`);assert.equal(await slide.locator('.katex-error').count(),0);
+    if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p20-${n}.png`});
+  };
+  const seek=async q=>{await get('time').evaluate((el,q)=>{el.value=String(q*1000);el.dispatchEvent(new Event('input',{bubbles:true}))},q)};
+  await verify(.2,0);assert.equal(await get('energy-graph').getAttribute('visibility'),'hidden');await capture(0);
+  await seek(.25);let s=await verify(.2,.25);near(s.Ek,s.E);near(s.Ep,0);await capture('equilibrium');
+  await gotoStep(1);s=await verify(.2,.125);near(s.Ep,s.Ek);assert.equal(await get('total').getAttribute('visibility'),'hidden');await capture(1);
+  for(const q of [0,.125,.25,.375,.5,.625,.75,.875,1]){await seek(q);await verify(.2,q)}
+  await gotoStep(2);await verify(.2,.25);assert.equal(await get('total').getAttribute('visibility'),'visible');await capture(2);
+  await seek(.125);const a=await verify(.2,.125);await seek(.625);const b=await verify(.2,.625);near(a.Ep,b.Ep);near(a.Ek,b.Ek);near(a.x,-b.x);near(a.v,-b.v);await capture('half-period');
+  await gotoStep(3);const large=await verify(.2,0);assert.equal(await get('period').getAttribute('visibility'),'visible');await capture(3);
+  await slide.locator('[data-energy-amp=".1"]').click();const small=await verify(.1,0);near(large.E,4*small.E);near(large.T,small.T);await capture('small');
+  await seek(.25);await verify(.1,.25);await capture('small-kinetic');await seek(.125);s=await verify(.1,.125);near(s.Ep,s.Ek);
+  await get('reset').click();await verify(.1,0);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-20').dataset.u)>.03);await get('play').click();const paused=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),paused);
+  for(const i of [2,1,0]){await gotoStep(i);await verify(.2,[0,.125,.25][i]);}
+  await gotoStep(1);await gotoStep(2);await gotoStep(3);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-20').dataset.u)>.03);await gotoStep(2);await gotoStep(1);await gotoStep(0);await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-19.present').waitFor();const stopped=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),stopped);
+  console.log(`${mode} ${viewport.width} P20: energy invariance, fixed physical scales, complementary curves, half-period and amplitude-squared relation passed`);
 }

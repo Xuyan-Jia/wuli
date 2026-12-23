@@ -1,0 +1,35 @@
+/* §6.1 P20 — conservation as an invariant of complementary energy curves. */
+.reveal .slides>section.vibration-energy-exchange{width:1600px;height:900px;overflow:hidden;text-align:left;background:#f4efe5;color:#263e45}
+.ven-copy{position:absolute;left:72px;top:58px;width:602px;font:40px/1.4 var(--r-main-font)}
+.reveal .vibration-energy-exchange .ven-meta{font:26px KaTeX_Main,var(--r-main-font);letter-spacing:2.6px;color:#855b3d;margin:0}
+.reveal .vibration-energy-exchange h1{font:400 70px/1.22 'Zhuque Fangsong',serif;letter-spacing:.012em;color:#273b40;margin:30px 0 28px}
+.ven-story{border-top:2px solid #a49d8f;padding-top:25px}
+.reveal .vibration-energy-exchange h2{font:600 44px/1.3 var(--r-main-font);color:#9a4627;margin:0 0 20px;letter-spacing:normal}
+.reveal .vibration-energy-exchange .ven-story p{font:40px/1.4 var(--r-main-font);color:#263e45;margin:12px 0;text-wrap:pretty}
+.ven-equation{font:44px/1.28 KaTeX_Main,var(--r-main-font);white-space:nowrap;margin:12px 0}
+.ven-equation .katex{font-size:1em}
+.ven-highlight{border-left:6px solid #9a4627;background:#eadfcb;padding:12px 15px;color:#813f2b}
+.ven-copper{color:#9a4627}.ven-teal{color:#206771}
+.ven-foot{position:absolute;left:72px;bottom:42px;color:#6d675d;font:24px/1.4 var(--r-main-font);letter-spacing:.06em}
+.ven-lab{position:absolute;left:700px;top:61px;width:854px}
+.ven-figure{display:block;width:854px;height:606px;font:29px KaTeX_Main,var(--r-main-font);fill:#e5ded0}
+.ven-figure .ven-cap{font:32px var(--r-main-font);fill:#e2d8c1}
+.ven-figure .ven-small{font:28px var(--r-main-font);fill:#d5d0c4}
+.ven-figure .ven-math{font:31px KaTeX_Main,serif}
+.ven-figure .ven-axis{font:26px KaTeX_Main,serif;fill:#d9d4c7}
+.ven-control{display:flex;align-items:center;gap:14px;margin:10px 4px 0;font:30px var(--r-main-font)}
+.ven-control button{font:30px/1.25 var(--r-main-font);border:1.5px solid #9e917e;background:#eee3d1;color:#263e45;padding:7px 12px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.ven-control button[aria-pressed="true"]{color:#f5f0e5;background:#206771;border-color:#206771}
+.ven-control #ven-play{min-width:125px}
+.ven-control input{flex:1;min-width:90px;height:32px;accent-color:#206771;cursor:pointer}
+.ven-control button:focus-visible,.ven-control input:focus-visible{outline:3px solid #206771;outline-offset:3px}
+.ven-control output{font:30px KaTeX_Main,serif;min-width:155px;text-align:right;white-space:nowrap}
+.ven-read{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 4px 0;padding:8px 4px 0;border-top:1px solid #b7ab97;font:32px KaTeX_Main,var(--r-main-font);white-space:nowrap;font-variant-numeric:tabular-nums;color:#263e45}
+.ven-read sub{font-size:.72em}
+.ven-note{font:27px/1.3 var(--r-main-font);color:#675e51;margin:10px 4px 0}
+.vibration-energy-exchange [hidden]{display:none!important}
+.ven-figure .ven-pot{fill:#edb77e}.ven-figure .ven-kin{fill:#a0d9d1}
+.ven-figure .ven-key{font:30px var(--r-main-font)}
+.ven-figure .ven-key tspan{font-family:KaTeX_Main,serif}
+.ven-control .ven-amp{min-width:125px}
+.ven-control .ven-time{margin-left:auto}
