@@ -10,7 +10,7 @@
 4. 先预测，再缩小圆心角。虚线延长弦的方向。3° 时弧长约 6.2832 m，弦长约 6.2825 m，弦弧比趋于 1。动画只取正向，课堂补问从另一侧逼近时分子和分母的符号。
 5. 在 P 固定切向正方向，切换行驶方向。比较速度与单位切向量，区分有符号的坐标变化率和非负速率。收束问题：若速率不变，速度矢量还会变吗？
 
-后续待讲：想想看 1.16–1.18、复习思考题与配套习题第 3、4 题。角量与线量由 §1.5 展开。
+后续待讲：想想看 1.17–1.18、复习思考题与配套习题第 3、4 题。角量与线量由 §1.5 展开。
 
 ## 素材与取舍
 
@@ -154,3 +154,21 @@
 - [MIT 8.01 视频 10.1](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/10/)、[Physics Classroom 圆周动画](https://www.physicsclassroom.com/mmedia/circmot/ucm.cfm)、[课堂探究活动](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Circular-and-Satellite-Motion/Uniform-Circular-Motion/Uniform-Circular-Motion-Exercise/CircMotionActivity.pdf) 和 [GeoGebra 分量演示](https://www.geogebra.org/m/B5avFf98) 分别用于设计分解顺序、随动箭头、预测反馈与分量调节。
 - 参考 [Sonia Delaunay《Colored Rhythm》](https://www.metmuseum.org/art/collection/search/485826) 的色彩节奏和 [El Lissitzky《Proun 1 A》](https://www.moma.org/collection/works/165512) 的几何构成。用断开的色环包围连续的细轨道，箭头以纸色描边。图形、动画及判断题均为本页原创，离线运行。
 - 在根目录运行 `node courses/mechanics/kinematics-1-4/check-orbit.mjs`。验证正反翻页、答题反馈、两个坐标位置、五档合矢量方向、公式渲染和内容边界。
+
+## P10 50 秒后，还在减速吗？（mk-1-4-10）
+
+吴百诗上册印刷页 16 想想看 1.16，回看第 15 页例 1.7 和 P05。假设给定的弧长坐标函数在 50 秒后继续成立。固定沿路向右为正，切向分量的正负相对于此方向。
+
+1. 展示 30 秒时的汽车。先投票预测 50 秒后速率的变化，追问负的切向分量到底意味着什么。
+2. 对 s = 20t − 0.2t² 求导，切向速度投影 vτ = 20 − 0.4t，切向加速度分量恒为 −0.4 m/s²。前 50 秒速度投影为正，速率减小。
+3. 在 49、50、51 秒之间切换，速度投影依次为 0.4、0、−0.4 m/s。50 秒时弧长坐标取最大值 500 m，速度为零，法向分量为零，切向加速度仍然存在。导数变号说明汽车换向。
+4. 切换 30、70 秒。两次位置均为 420 m，速度投影分别为 8、−8 m/s。50 秒后切向加速度与速度同向，汽车反向加速。
+5. 拖动或播放 20–80 秒区间。白色速率图在前半段与绿色速度投影图重合，后半段关于零线对称。速率在换向点不可导。非零速度时，速率变化率的符号与 vτ aτ 一致，因为法向加速度垂直于速度。
+
+图示取半径 330 像素，角位置相对换向点为 (s − 500)/200 弧度。车身放大，车头保持沿正向，回程倒行。两箭头只示方向，不共用标尺。播放为五倍速，滑块步长 0.1 秒。
+
+### 素材与复核
+
+- 参考 [GeoGebra 运动图线动画](https://www.geogebra.org/m/gwgqusaw)、[Khan Academy 加速度视频](https://www.khanacademy.org/science/physics/ap-physics-1/ap-one-dimensional-motion/ap-acceleration-tutorial/v/acceleration) 和 [Physics Classroom 图线配对挑战](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Match-That-Graph/Video/Video-Notes/VideoNotes.pdf)。先预测再看图线，通过同一位置的两个时刻辨析速度和速率。
+- [美国国会图书馆 WPA 旅行海报](https://www.loc.gov/collections/works-progress-administration-posters/articles-and-essays/collection-highlights/travel-and-tourism/) 和 [蒙大拿旅行海报](https://www.loc.gov/static/classroom-materials/usa-montana/documents/poster.pdf) 启发了叠色山脊、夕阳和公路剪影。原创 SVG 与交互均可离线放映。
+- 在仓库根目录运行 `node courses/mechanics/kinematics-1-4/check-pass.mjs`。检查五步往返、换向前后、同位置反向、速率折线、播放暂停、窗口边界和跨页返回。

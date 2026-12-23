@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="./swift.css">
 <link rel="stylesheet" href="./brass.css">
 <link rel="stylesheet" href="./orbit.css">
+<link rel="stylesheet" href="./pass.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -482,6 +483,56 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 14 页。1.14 用半径垂直速度推出 y = 0，再由位置和速度判断转向。i、j 分别沿 x、y 正向。按题目次序比较两个位置，不表示质点依次经过它们。速度与加速度的箭长使用不同标度。1.15 为独立情境，切向正方向改取沿速度方向。先让学生画两种情况再拖动验证。图示的切法分量比只是示例，题目没有给出唯一的合加速度方向角。滑块改变同一瞬间的条件，不模拟时间流逝。切向分量为零只说明此刻速率变化率为零。</aside>
+</section>
+<section class="pass" id="mk-1-4-10" data-step="0" data-background-color="#112c37">
+  <svg class="ps-scene" viewBox="0 0 1600 900" role="img" aria-label="山路上的汽车与切向速度图。弧长坐标向右增大，箭头表示速度和切向加速度。" data-layout-unit="汽车与速度图线"></svg>
+  <div class="ps-copy">
+    <div class="cv-meta">§ 1.4　 /　想想看　　1.16</div>
+    <h1>50 秒后，还在减速吗？</h1>
+    <div class="ps-story">
+      <div>
+        <h2>回到例 1.7 的圆弧公路</h2>
+        <p>半径 \(R=200\,\mathrm m\)，沿路向右为正。<br>弧长坐标随时间变化（米、秒）</p>
+        <p>\(s=20t-0.2t^2\)。</p>
+        <p>切向加速度分量始终为负。<br>按这个规律，50 秒后车速怎样变？</p>
+        <button data-guess="down">减小</button><button data-guess="still">不变</button><button data-guess="up">增大</button>
+        <p id="ps-hint" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>前 50 秒，车向正方向行驶。</h2>
+        <p>速度沿切线正方向的投影为</p>
+        <p>\(v_\tau=\dfrac{\mathrm ds}{\mathrm dt}=20-0.4t\)。</p>
+        <p>\(a_\tau=-0.4\,\mathrm{m/s^2}\)。</p>
+        <p>此时 \(v_\tau>0\)，切向加速度与速度<br>反向，车速逐渐减小。</p>
+      </div>
+      <div hidden>
+        <h2>50 秒时，车停在了哪里？</h2>
+        <p>\(s=500\,\mathrm m\)，\(v_\tau=0\)。</p>
+        <p>法向分量 \(a_n=v_\tau^2/R=0\)，<br>切向分量仍为 \(-0.4\,\mathrm{m/s^2}\)。</p>
+        <p>速度投影由正变负，车在此换向。</p>
+        <button data-time="49">49 s</button><button data-time="50">50 s</button><button data-time="51">51 s</button>
+        <p class="ps-read" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>50 秒后，车反向加速。</h2>
+        <p>\(v_\tau&lt;0\)，\(a_\tau&lt;0\)，两者同号。<br>速度与切向加速度同向，速率增大。</p>
+        <p>比较同一位置的两次经过。</p>
+        <button data-time="30">去程　30 s</button><button data-time="70">回程　70 s</button>
+        <p class="ps-read" role="status"></p>
+        <p>图线越低，速度投影越小。<br>离零线越远，速率越大。</p>
+      </div>
+      <div hidden>
+        <h2>把零线下方的图线翻上来</h2>
+        <p>速率 \(|v_\tau|=|20-0.4t|\)。<br>拖动时间，比较两条图线。</p>
+        <input id="ps-clock" type="range" min="20" max="80" step="0.1" value="30" aria-label="时间（秒）">
+        <button id="ps-play">播放</button><button data-time="50">定位换向点</button>
+        <p class="ps-read" role="status"></p>
+        <p>当 \(v_\tau\ne0\) 时，看 \(v_\tau a_\tau\) 的符号。<br>正值表示加速，负值表示减速。</p>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 16 页想想看 1.16，对照第 15 页例 1.7。假定运动方程在 50 秒后仍成立。固定正向，不随车改变。公路仅画出 20 到 80 秒所需的圆弧，汽车放大，白点为质点，箭头示方向。30 秒与 70 秒均在 420 米处，速度投影分别为正负 8 米每秒。换向瞬间速度为零，加速度非零，速率图有尖点，不用速度和加速度的夹角判断这一瞬间。末步比较速率和速度投影，零线以上二者重合。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

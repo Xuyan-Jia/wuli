@@ -1,3 +1,4 @@
+import {bindPass} from "./pass.js";
 import {bindOrbit} from "./orbit.js";
 import {bindBrass} from "./brass.js";
 import {bindSwift} from "./swift.js";
@@ -139,6 +140,7 @@ createSlides().then(deck=>{
   bindSwift(deck);
   bindBrass(deck);
   bindOrbit(deck);
+  bindPass(deck);
   function update(){
     stop();
     if(deck.getCurrentSlide()!==ink)return;
