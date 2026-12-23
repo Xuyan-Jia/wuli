@@ -48,7 +48,7 @@ export function initPendulumPair(deck){
     stop();step=slide.querySelectorAll('.fragment.visible').length;slide.dataset.step=String(step);panels.forEach((el,i)=>el.hidden=i!==step);
     visible('prompt',step===0);visible('initial-a',step===0);visible('initial-b',step===0);visible('plot',step>0);visible('velocity',step===3);visible('plot-note',step>0&&step<3);
     get('time-row').hidden=step===0;
-    get('note').textContent=['两个单摆独立摆动；θ₀ 可调，最大摆角不超过 5°。','共同时间内，先预测再释放；两个角位移互为 −2 倍。','图中圆环标记首次相遇；拖动共同时间检验。','速度箭表示切向速度，统一标度 lωθ₀。'][step];
+    get('note').textContent=['两个单摆独立摆动；θ₀ 可调，最大摆角不超过 5°。','同一时钟释放；B 的角位移是 A 的 −2 倍。','图中圆环标记首次相遇；拖动共同时间检验。','速度箭表示切向速度，统一标度 lωθ₀。'][step];
     if(step===0){angle=2;choices.forEach(btn=>btn.setAttribute('aria-pressed','false'))}
     u=step>=2?.25:0;draw();
   }
