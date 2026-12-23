@@ -53,6 +53,22 @@ export default defineConfig({
                     new URL('./courses/mechanics/kinematics-1-6/index.html', import.meta.url)
                 ),
 
+                vibrationsChapter: fileURLToPath(
+                    new URL('./courses/mechanics/vibrations/index.html', import.meta.url)
+                ),
+
+                vibrations61: fileURLToPath(
+                    new URL('./courses/mechanics/vibrations-6-1/index.html', import.meta.url)
+                ),
+
+                vibrations62: fileURLToPath(
+                    new URL('./courses/mechanics/vibrations-6-2/index.html', import.meta.url)
+                ),
+
+                vibrations63: fileURLToPath(
+                    new URL('./courses/mechanics/vibrations-6-3/index.html', import.meta.url)
+                ),
+
                 thinFilm: fileURLToPath(
                     new URL(
                         './courses/optics/thin-film/index.html',

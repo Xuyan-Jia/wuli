@@ -1,0 +1,42 @@
+/* A harmonograph is the chapter's artwork, not a courseware slide or a laboratory. */
+.vibration-chapter {
+  --deep:#171920;--ink:#fbf0e5;--muted:#c5b7bd;--gold:#e9bb91;--rule:#6d5557;
+  background:radial-gradient(ellipse at 77% 44%,#25202a 0%,#171920 68%);
+  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+}
+.vibration-chapter .chapter-mast,.vib-main,.vib-footer{width:100%}
+.vib-mast{position:relative;padding-bottom:20px}.vib-mast::after{content:"";position:absolute;left:var(--gutter);right:var(--gutter);bottom:0;height:1px;background:#513e43}
+.vib-main{
+  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.18fr);
+  grid-template-areas:"title figure" "directory figure";column-gap:clamp(38px,5vw,84px);row-gap:clamp(32px,5vh,58px);
+  align-content:center;align-items:start;flex:1;padding-block:clamp(40px,7vh,88px) clamp(30px,5.5vh,64px);
+}
+.vib-title{grid-area:title;align-self:end;min-width:0}
+.vib-kicker{display:flex;align-items:center;gap:17px;flex-wrap:wrap;color:var(--gold);font-size:14px;letter-spacing:.12em;line-height:1.5}
+.vib-en{color:var(--muted);font:500 10px/1.5 var(--sans);letter-spacing:.16em;border-left:1px solid #6d5557;padding-left:17px}
+.vib-title h1{font:600 clamp(40px,5vw,72px)/1.22 var(--serif);letter-spacing:.018em;margin:16px 0 13px;color:var(--ink)}
+.vib-intro{font-size:clamp(16px,1.47vw,21px);line-height:1.75;letter-spacing:.035em;color:var(--muted)}
+.vib-figure{grid-area:figure;align-self:center;min-width:0;margin:0;position:relative}
+.vib-figure img{width:100%;height:auto;display:block;box-shadow:0 24px 78px rgb(0 0 0 / .18)}
+.vib-figure figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:13px;color:var(--muted);font-size:12px;line-height:1.5}
+.vib-figure figcaption>span:first-child{letter-spacing:.06em;color:var(--gold)}
+.vib-figure b{font:400 16px/1 Georgia,serif;color:var(--ink)}
+.vib-directory{grid-area:directory;min-width:0;align-self:start;border-top:1px solid #917069}
+.vib-directory-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);padding:12px 0 8px}
+.vib-directory-head h2{font:600 14px/1.5 var(--sans);letter-spacing:.14em}
+.vib-directory-head>span{font:500 10px/1.5 var(--sans);letter-spacing:.16em}
+.vib-directory .chapter-sections{list-style:none;margin:0;padding:0}
+.vib-directory li{border-bottom:1px solid #493a43}
+.vib-section{display:grid;grid-template-columns:64px minmax(0,1fr) max-content;gap:13px;align-items:baseline;padding:15px 0 16px;min-height:74px}
+.vib-section .chapter-number{color:var(--gold);font:400 23px/1.2 Georgia,'Times New Roman',serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vib-star{font-size:12px;vertical-align:super;margin-left:2px}
+.vib-section-title{color:var(--ink);display:block;font:600 clamp(17px,1.8vw,24px)/1.45 var(--serif);transition:color .18s}
+.vib-phrase{display:inline-block;max-width:100%}.vib-section-info{min-width:0}.vib-section-desc{display:block;margin-top:4px;font-size:13px;line-height:1.5;color:var(--muted)}
+.vib-status{font-size:12px;color:var(--muted);white-space:nowrap;align-self:center}
+.vib-status span{color:var(--gold);display:inline-block;margin-left:4px;transition:transform .18s}
+.vib-section:hover .vib-section-title,.vib-section:focus-visible .vib-section-title{color:var(--gold)}
+.vib-section:hover .vib-status span{transform:translate(2px,-2px)}
+.vib-footer{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-block:15px 22px;color:var(--muted);font-size:11px;letter-spacing:.12em;background:transparent}
+@media(max-width:980px){.vib-main{column-gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vib-section{grid-template-columns:48px minmax(0,1fr) max-content;gap:9px}.vib-section .chapter-number{font-size:20px}.vib-figure figcaption{flex-direction:column;gap:4px}.vib-en{font-size:9px}}
+@media(max-width:760px){.vib-main{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "figure" "directory";row-gap:26px;padding-block:34px 35px}.vib-title h1{font-size:clamp(37px,9.6vw,65px);margin:13px 0 9px}.vib-en{padding-left:12px}.vib-figure figcaption{flex-direction:row;flex-wrap:wrap;gap:8px}.vib-section{grid-template-columns:52px minmax(0,1fr) max-content;gap:9px;padding:14px 0}.vib-section-title{font-size:20px}.vib-footer{padding-top:8px}}
+@media(max-width:380px){.vib-kicker{gap:8px;font-size:13px}.vib-en{border:0;padding-left:0}.vib-section-title{font-size:18px}.vib-section-desc,.vib-status{font-size:12px}.vib-section{grid-template-columns:48px minmax(0,1fr) max-content;gap:6px}}
