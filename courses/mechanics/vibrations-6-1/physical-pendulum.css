@@ -1,0 +1,39 @@
+/* §6.1 P17 — a graduated rigid rod, pivot-dependent frequency and equivalent length. */
+.reveal .slides>section.vibration-physical-pendulum{width:1600px;height:900px;overflow:hidden;text-align:left;background:#f5f0e5;color:#263e45}
+.vph-copy{position:absolute;left:72px;top:58px;width:602px;font:40px/1.4 var(--r-main-font)}
+.reveal .vibration-physical-pendulum .vph-meta{font:26px KaTeX_Main,var(--r-main-font);letter-spacing:2.6px;color:#855b3d;margin:0}
+.reveal .vibration-physical-pendulum h1{font:400 70px/1.22 'Zhuque Fangsong',serif;letter-spacing:.012em;color:#273b40;margin:30px 0 28px}
+.vph-story{border-top:2px solid #a49d8f;padding-top:25px}
+.reveal .vibration-physical-pendulum h2{font:600 44px/1.3 var(--r-main-font);color:#9a4627;margin:0 0 20px;letter-spacing:normal}
+.reveal .vibration-physical-pendulum .vph-story p{font:40px/1.4 var(--r-main-font);color:#263e45;margin:12px 0;text-wrap:pretty}
+.vph-equation{font:44px/1.28 KaTeX_Main,var(--r-main-font);white-space:nowrap;margin:10px 0}
+.vph-equation .katex{font-size:1em}
+.vph-highlight{border-left:6px solid #9a4627;background:#eadfcb;padding:8px 15px;color:#813f2b}
+.vph-copper{color:#9a4627}.vph-teal{color:#206771}
+.vph-foot{position:absolute;left:72px;bottom:42px;color:#6d675d;font:24px/1.4 var(--r-main-font);letter-spacing:.06em}
+.vph-lab{position:absolute;left:700px;top:61px;width:854px}
+.vph-figure{display:block;width:854px;height:558px;font:29px KaTeX_Main,var(--r-main-font);fill:#e5ded0}
+.vph-figure .vph-cap{font:32px var(--r-main-font);fill:#e2d8c1}
+.vph-figure .vph-small{font:30px var(--r-main-font);fill:#d5d0c4}
+.vph-figure .vph-math{font:31px KaTeX_Main,serif}
+.vph-figure .vph-scale{font:26px KaTeX_Main,serif;fill:#d9d4c7}
+.vph-choices,.vph-control{display:flex;align-items:center;gap:14px;margin:10px 4px 0;font:30px var(--r-main-font)}
+.vph-control button,.vph-choices button{font:30px/1.25 var(--r-main-font);border:1.5px solid #9e917e;background:#eee3d1;color:#263e45;padding:8px 15px;border-radius:3px;cursor:pointer;white-space:nowrap}
+.vph-choices{margin:22px 0 0;gap:12px}
+.vph-choices button[aria-pressed="true"]{color:#f5f0e5;background:#206771;border-color:#206771}
+.vph-control #vph-play{min-width:132px}
+.vph-control input{flex:1;min-width:90px;height:32px;accent-color:#206771;cursor:pointer}
+.vph-control button:focus-visible,.vph-control input:focus-visible,.vph-choices button:focus-visible{outline:3px solid #206771;outline-offset:3px}
+.vph-control output{font:30px KaTeX_Main,serif;min-width:150px;text-align:right;white-space:nowrap}
+.vph-read{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 4px 0;padding:8px 4px 0;border-top:1px solid #b7ab97;font:32px KaTeX_Main,var(--r-main-font);white-space:nowrap;font-variant-numeric:tabular-nums;color:#263e45}
+.vph-note{font:27px/1.3 var(--r-main-font);color:#675e51;margin:12px 4px 0}
+.vibration-physical-pendulum [hidden]{display:none!important}
+
+.vph-figure .vph-axis{font:27px KaTeX_Main,serif;fill:#d7d6c9}.vph-figure .vph-tiny{font:24px var(--r-main-font);fill:#bac9c5}
+.vph-read{margin-top:8px}.vph-choices button{padding:8px 12px}
+
+.vph-read sub{font-size:.72em;vertical-align:-.2em}
+
+.vph-control .vph-preset{font-size:27px;padding:6px 10px}.vph-control #vph-h-read{min-width:103px}.vph-control #vph-h-slider{min-width:95px}.vph-figure .vph-readout{font:38px KaTeX_Main,var(--r-main-font);fill:#efd5ab}
+
+.vibration-physical-pendulum[data-step="1"] .vph-equation{margin:6px 0;line-height:1.2}.reveal .vibration-physical-pendulum[data-step="1"] .vph-story p{margin:8px 0}.reveal .vibration-physical-pendulum[data-step="1"] h2{margin-bottom:15px}

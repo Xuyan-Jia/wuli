@@ -116,8 +116,15 @@
 - 教学研究：[MIT 8.03 Two Pendulums with Different Amplitudes](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-1-video-pop3/index.html) 的双摆同步演示，[PhET Pendulum Lab](https://phet.colorado.edu/en/simulations/pendulum-lab/) 的小角度、同摆长变量控制，[OpenStax University Physics §15.4](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) 的周期与近似限制；落地为角位移放大读数、同步时间曲线、初相及速度反向比较。
 - 艺术研究：[Smithsonian Berenice Abbott Pendulum (Small Arc)](https://americanhistory.si.edu/collections/object/nmah_1321952) 通过光迹记录摆动，[Met Georges Demeny Fencer](https://www.metmuseum.org/art/collection/search/291656) 的连续曝光将不可见的动作规律变为清晰图像，[Science Museum Group Henry Sully marine timekeeper](https://collection.sciencemuseumgroup.org.uk/objects/co8558017) 的精密计时仪器和等时问题。以两色细绳、比例标尺和双曲线交点构成原创计算图版，保留实际小摆角而不把夸张几何误作真实角度。
 
+### P17 复摆的节律
+
+- 参考课件第37页复摆；教材印刷页116 指出从研究对象、受力、坐标及动力学方程建立简谐模型。复摆为可绕固定轴摆动的刚体。质心 C、转轴 O、OC=h、对 O 的转动惯量 J=∫r²dm，重力回复力矩 −mgh sinθ，转动定律 Jθ̈=−mgh sinθ。稳定平衡 C 位于轴正下方；小角度用弧度 sinθ≈θ，θ̈+ω²θ=0，ω²=mgh/J、T=2π√(J/(mgh))。均匀细杆长 L，J_C=mL²/12，平行轴定理 J=m(L²/12+h²)，等效单摆长度 l_e=J/(mh)=h+L²/(12h)。h>0 时 ω²L/g=(h/L)/(1/12+(h/L)²)；h=0 时无重力回复力矩、中性平衡，不能作为有周期振动。曲线峰值 h/L=1/√12，对应角频率最大；h=L/2 与 h=L/6 都得到 l_e=2L/3，同 L、g 时周期相同。
+- 原创工程图版：同一杆长270px/L，转轴到质心 h/L 从0到1/2按1/60调节，支持端点、L/6、质心预设。第一拍精确力矩几何25°，以同一标尺表示 h 与力臂 h sinθ；后续仅5°小角度。频率平方图为无量纲 ω²L/g 和 h/L，标注相等频率两个轴位，未将 h=0 误当周期无限长的振动。末拍两根1m杆同时从5°释放，统一物理 t（0–3.3s）、g=9.8m/s²、T_A≈1.639s；B 可调轴，h=0保持释放角度，杆旁虚线为平移绘制的等效摆长（长度过大时隐藏并说明）。图形和数值严格同模，提供暂停、复位、拖动及逆序揭示。
+- 教学素材研究：[Saint Mary’s University Center of Oscillation](https://demos.smu.ca/demos/mechanics/118-center-of-oscillation) 的两米尺端部、距质心16.67cm同周期实验，[Purdue Meterstick Pendulum](https://www-veritas.physics.purdue.edu/demos/display_page.php?item=1S-03) 的端点误判及质心无回复力矩，[OpenStax §15.4 Pendulums](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) 的刚体动力学、[§10.5 Moments of Inertia](https://openstax.org/books/university-physics-volume-1/pages/10-5-calculating-moments-of-inertia) 的平行轴定理。实际落实为同一根可调轴米尺、归一化刚度/惯量曲线和现场可复现的两杆同周期演示。
+- 艺术科技研究：[Science Museum Group Kater’s invariable pendulum 1827](https://collection.sciencemuseumgroup.org.uk/objects/co53863/katers-invariable-pendulum-1827) 的重力测量器件与黄铜精密刻线，[Kater invariable pendulum](https://collection.sciencemuseumgroup.org.uk/objects/co53928) 的可辨器械结构；重构为原创黄铜、青铜色的两根均匀杆及刻线、轴心、重力力臂，结合相同周期的虚线等效长度说明科学关系，未复制博物馆图片。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 参考课件复摆及浮船等物理模型、学校习题2（页116及参考课件）。
+1. 参考课件浮船等物理模型、学校习题2（页116及参考课件）。
 2. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
 3. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
