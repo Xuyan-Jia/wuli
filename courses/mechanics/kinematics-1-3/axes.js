@@ -1,3 +1,4 @@
+import {initKick} from "./kick.js";
 import {initNorm} from "./norm.js";
 import {initLedge} from "./ledge.js";
 import {initRadar} from "./radar.js";
@@ -115,6 +116,7 @@ createSlides().then(deck=>{
   initRadar(deck);
   initLedge(deck);
   initNorm(deck);
+  initKick(deck);
   function update(){
     const n=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=n;

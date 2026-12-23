@@ -1,0 +1,16 @@
+.reveal .slides>section.kick{width:1600px;height:900px;overflow:hidden;background:#071e39;color:#fff8df;text-align:left}
+.kk-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font:36px KaTeX_Main,var(--r-main-font);fill:#fff9df}
+.kk-title,.kk-story{position:absolute;left:62px;top:45px;width:680px;font:40px/1.42 var(--r-main-font)}
+.kk-meta{font:29px KaTeX_Main,var(--r-main-font);letter-spacing:3px;color:#7ae8d4}
+.reveal .kick h1{font:400 74px/1.24 'Zhuque Fangsong',serif;white-space:nowrap;color:#fff9df;margin:20px 0}
+.kk-story{left:766px;top:48px;width:805px}
+.reveal .kick h2{font:600 43px/1.34 var(--r-main-font);color:#ffdb68;margin:0 0 20px}
+.kick .katex{font-size:1.04em}
+.kick p{margin:13px 0}
+.kick button{font:40px KaTeX_Main,var(--r-main-font);border:2px solid #84b8c4;background:#11395a;color:#fff8dd;padding:8px 19px;margin-right:13px;cursor:pointer}
+.kick button:hover,.kick button[aria-pressed=true]{color:#0a2640;background:#ffe17e;border-color:#ffe17e}
+.kk-key,#kk-hint{color:#83f5d8}
+.kk-controls{display:flex;align-items:center;gap:8px;font:40px KaTeX_Main}
+.kk-story input{display:block;width:695px;height:38px;margin-top:14px;accent-color:#ffda6a;cursor:pointer}
+#kk-foot{position:absolute;left:58px;top:823px;font:38px KaTeX_Main,var(--r-main-font);color:#fff9df;white-space:pre}
+#kk-vx{min-width:305px}

@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="./radar.css">
 <link rel="stylesheet" href="./ledge.css">
 <link rel="stylesheet" href="./norm.css">
+<link rel="stylesheet" href="./kick.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -1232,6 +1233,55 @@
   <div class="nd-foot">速度分量图　 /　单位 m/s</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 12 页复习思考题 1.10。题中四个初速度按 i、j 的系数列出。只比较发射瞬间的速率，不讨论地面是否允许向下发射。坐标图表示速度空间，箭头端点绕圆转动用于构造等速率的不同初速度，不能当作火箭轨迹。对应 a、b、c、d 的方向角约为 74°、106°、286°、254°。分量显示保留一位小数，平方和用未舍入值。末步 e 和 f 为自设迁移题，平方和分别为 5300、5200。下一页讨论如何从抛体轨迹比较初速度分量。</aside>
+</section>
+<section class="kick" id="mk-1-3-18" data-step="0" data-background-color="#071e39">
+  <svg class="kk-field" viewBox="0 0 1600 900" data-layout-unit="球场与三条抛物线" role="img" aria-label="三次射门的轨迹从同一位置出发，最高点等高，射程依次增加，落在同一水平面。"></svg>
+  <div class="kk-title">
+    <div class="kk-meta">§ 1.3　 /　复习思考题 1.11</div>
+    <h1>哪一球飞得最久？</h1>
+    <p>三次射门，最高点等高，起落同高。<br>忽略空气阻力，重力加速度恒定。</p>
+  </div>
+  <div class="kk-story">
+    <div>
+      <h2>三球同时踢出，哪一球最后落地？</h2>
+      <button data-ball="1">1 号</button><button data-ball="2">2 号</button><button data-ball="3">3 号</button><button data-ball="all">同时落地</button>
+      <p id="kk-hint" role="status"></p>
+    </div>
+    <div hidden>
+      <h2>看高度，比较初速度的竖直分量。</h2>
+      <p>最高点 \(v_y=0\)，所以 \(v_{0y}=\sqrt{2gH}\)。</p>
+      <p class="kk-key">\(v_{0y,1}=v_{0y,2}=v_{0y,3}\)</p>
+      <p>三球达到最高点的时刻也相同。</p>
+    </div>
+    <div hidden>
+      <h2>同一时刻，三球始终等高。</h2>
+      <p>\(y=v_{0y}t-\tfrac12gt^2,\quad T=2v_{0y}/g\)</p>
+      <div class="kk-controls"><button id="kk-play">同步踢出</button><button id="kk-apex">最高点</button><output id="kk-time"></output></div>
+      <input type="range" min="0" max="4" step="0.01" value="0" aria-label="飞行时间（秒）">
+    </div>
+    <div hidden>
+      <h2>看射程，比较初速度的水平分量。</h2>
+      <p>飞行时间 \(T\) 相同，\(v_{0x}=R/T\)。</p>
+      <p>\(R_3>R_2>R_1\)，所以</p>
+      <p class="kk-key">\(v_{0x,3}>v_{0x,2}>v_{0x,1}\)</p>
+    </div>
+    <div hidden>
+      <h2>哪一球的初速率最大？</h2>
+      <p>\(v_0=\sqrt{v_{0x}^2+v_{0y}^2}\)</p>
+      <p>竖直分量相同，水平分量均为正。</p>
+      <button id="kk-answer">查看排序</button>
+      <p id="kk-speed" class="kk-key" hidden>\(v_{0,3}>v_{0,2}>v_{0,1}\)</p>
+    </div>
+    <div hidden>
+      <h2>踢得更远，一定要在空中待得更久吗？</h2>
+      <p>只调节 3 号球的水平初速度。</p>
+      <div class="kk-controls"><output id="kk-vx"></output><button id="kk-fire">试踢</button></div>
+      <input type="range" min="14" max="21" step="0.5" value="20" aria-label="3 号球的水平初速度（米每秒）">
+    </div>
+  </div>
+  <div id="kk-foot"></div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 12 页复习思考题 1.11。把同一足球的三条可能路径叠加演示，默认向右为正。先判断滞空时间，再按题意比较三个量。竖直初速度相等，水平初速度和初速率均为 3 大于 2 大于 1。数值为演示另设，g=10 m/s²，竖直初速度 20 m/s，水平分量依次为 6、12、20 m/s。高度 20 m，飞行时间 4 s，射程为 24、48、80 m。动画放慢至 1.5 倍时长，按球心表示质点。末步水平速度限制在 14 至 21 m/s，保持原题射程顺序。若落点不等高，不能仅凭最高点等高推断同时落地。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
