@@ -144,8 +144,15 @@
 - 教学研究：[OpenStax §15.2](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion) 的位置与能量图，[MIT 8.03 Lecture 2](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/7d59f030fe17d65ac52e99f715163e98_MIT8_03SCF16_hw_Lec2.pdf#page=2) 的补充曲线、守恒及振幅依赖，[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 的动能势能条，[MIT 水平弹簧实物视频](https://www.ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-1-video-pop2/) 的运动尺度和边界；转化成带固定物理标度的同步原创仪表。
 - 艺术科技研究：[SFMOMA Josef Albers, Homage to the Square](https://www.sfmoma.org/artwork/79.122/) 的色彩在固定边界内相互衬托，[Smithsonian Homage to the Square—Insert](https://www.si.edu/object/saam_1969.47.51) 的有限色块和数学比例，[Bartosz Ciechanowski Mechanical Watch](https://ciechanow.ski/mechanical-watch/) 的能量机制与精密交互。以有界双色能量条和交织曲线表现同一总量的两种形式；无外部复制图像。
 
+### P21 把能量铺平
+
+- 教材印刷页117时间平均定义和周期平均势能、动能，参考课件20。任意时间窗 [t₀,t₀+Δt]（Δt>0），F̄=(1/Δt)∫F(t)dt，即等面积矩形的高度。令 ψ=ωt+φ，E_p=½kA²cos²ψ、E_k=½mω²A²sin²ψ，mω²=k。sin²ψ+cos²ψ=1，两曲线循环平移 T/4 相合，任一完整能量周期 T/2 或振动周期 T 内面积相等；等价于 cos²ψ=(1+cos2ψ)/2、sin²ψ=(1−cos2ψ)/2，完整周期中 cos2ψ 积分为零。由此 Ē_p=Ē_k=¼kA²=E/2。强调平均不是瞬时值相等，任意短窗也不保证相等。
+- 原创双面积图复用 P20 的 m=1kg、k=20N/m、A=.20m、φ=0、E=.40J；横轴 u=t/T∈[0,1.5]、两图固定同一能量标度 0–.4J。选定起点 u₀∈[0,.5] 与窗长 Δu=1/8、1/2 或1，铜色、青色阴影与对应虚线矩形等面积；实际物理积分 I_p=ET[Δu/2+(sin4πu_b−sin4πu_a)/(8π)]，I_k=EΔt−I_p，单位 J·s，平均 I/Δt 单位 J。起点0、短窗 T/8 时，Ē_p≈.3273J、Ē_k≈.0727J；完整周期对任何起点各 .2000J。扫描只移动测量窗而非振子时间播放；四拍揭示可逆、拖动、扫描暂停及复位。
+- 教学研究：[MIT 8.223 Virial theorem worked calculation](https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/mit8_223_iap17_pset3_sol.pdf#page=1) 的完整周期平均，[MIT 18.01 Integrals and Averages 视频](https://www.ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/clip-1-average-value/) 的面积与平均高度，[OpenStax Calculus §5.3](https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus) 的积分平均矩形，[OpenStax University Physics §15.2](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion) 的两类能量曲线。实际运用为移动积分窗口和面积/矩形互证，而非复制视频或图像。
+- 艺术科技研究：[David Rumsey Map Collection 的 Playfair 手工着色面积图](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~341571~90109394%3ATableau-du-commerce-entre-l-Anglete) 的定量色域与共同时间轴，[Playfair 1786 原图公共领域记录](https://commons.wikimedia.org/wiki/File:Playfair_TimeSeries.png) 的克制标尺与雕版线，以及 [Smithsonian Albers 色彩比例](https://www.si.edu/object/saam_1969.47.51) 的颜色和形状关系；以双色同幅曲线、透明面积和白色等面积矩形突出时间平均的数学结构，全部原创计算图形。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 简谐振动能量的周期平均与能量法；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
+1. 简谐振动能量思考题6.10–6.13、能量法；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
 2. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
 ## §6.2 谐振动的合成（待制作）

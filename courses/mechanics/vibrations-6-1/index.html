@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="./heave.css">
 <link rel="stylesheet" href="./bifilar-meeting.css">
 <link rel="stylesheet" href="./energy-exchange.css">
+<link rel="stylesheet" href="./energy-average.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -2029,6 +2030,83 @@
   <div class="ven-foot">教材 6.1.4 · 式 (6.17)–(6.18) · 图 6.6</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷 p116 6.1.4 式(6.17a,b)、(6.18)、图6.6，及 p117 首段振幅平方结论；参考课件19–20。理想轻弹簧、水平光滑轨道，无阻尼、无外驱动；弹性势能以原长 O 为零。x=Acosψ，v=−Aωsinψ，ψ=ωt+φ，ω²=k/m。因此 E_k=½mv²=½kA²sin²ψ、E_p=½kx²=½kA²cos²ψ。利用 sin²+cos²=1 得 E=½kA²；回复力保守，故机械能守恒。E_k、E_p 的周期为 T/2，角频率2ω，能量守恒不等于两种能量分别不变。对给定 k，E∝A²；改变 A 不是同一次自由振动中能量突然变化，而是比较不同初始条件的实验。交互示意 m=1kg、k=20N/m、φ=0，由右端静止释放，A=0.10m、0.20m；T=2π√(m/k)，播放是慢放并以 t/T 显示。滑块、位移和能量曲线、能量条共用模型、固定纵轴0–0.4J；条宽按物理J比例，轨道空间比例820px/m。颜色：铜色弹性势能、青色动能，青色虚线区别于铜色实线；末拍刻意保持同一标度比较振幅加倍。平均能量与能量法、教材思考题留后续页。</aside>
+</section>
+<section id="mk-6-1-21" class="vibration-energy-average" data-step="0" data-background-color="#f4efe5" aria-label="简谐振动周期平均动能与势能">
+  <div class="vavg-copy">
+    <p class="vavg-meta">悟理　/　§6.1　简谐振动　/　21</p>
+    <h1>把能量铺平</h1>
+    <div class="vavg-story">
+      <div>
+        <h2>瞬间与一段时间。</h2>
+        <p>动能和势能不断交换，总能量守恒。</p>
+        <p>只观察释放后的前 \(T/8\)，两种能量的平均值会相等吗？</p>
+        <p>移动时间窗，观察阴影面积的变化。</p>
+      </div>
+      <div hidden>
+        <h2>面积除以时间。</h2>
+        <p>时间平均值，是把一段曲线下面积铺成等面积矩形后的高度。</p>
+        <div class="vavg-equation vavg-highlight">\(\displaystyle \overline F=\frac1{\Delta t}\int_{t_0}^{t_0+\Delta t} F(t)\,\mathrm dt\)</div>
+        <p>图上面积乘 T 得积分（J·s），再除以时长得 J。</p>
+      </div>
+      <div hidden>
+        <h2>取一个完整周期。</h2>
+        <div class="vavg-equation">\(\displaystyle \frac1T\int_0^T\cos^2\psi\,\mathrm dt=\frac12\)</div>
+        <div class="vavg-equation">\(\displaystyle \frac1T\int_0^T\sin^2\psi\,\mathrm dt=\frac12\)</div>
+        <p>两曲线相差 \(T/4\)，整周期内积分相等；平方和恒为 1。</p>
+      </div>
+      <div hidden>
+        <h2>平均各占一半。</h2>
+        <div class="vavg-equation vavg-copper">\(\displaystyle \overline E_p=\tfrac12 kA^2\cdot\tfrac12\)</div>
+        <div class="vavg-equation vavg-teal">\(\displaystyle \overline E_k=\tfrac12 m\omega^2 A^2\cdot\tfrac12\)</div>
+        <div class="vavg-equation vavg-highlight">\(\displaystyle \overline E_p=\overline E_k=\frac E2=\frac14kA^2\)</div>
+        <p>完整周期平均相等，瞬时值或任意短窗却未必相等。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vavg-lab" data-no-advance>
+    <svg class="vavg-figure" viewBox="0 0 854 555" role="img" aria-label="同一时间窗中势能与动能曲线的积分阴影和等面积平均矩形">
+      <defs>
+        <pattern id="vavg-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8da8a2" stroke-opacity=".13"/></pattern>
+        <linearGradient id="vavg-pot-fill" x2="0" y2="1"><stop stop-color="#edb77e" stop-opacity=".70"/><stop offset="1" stop-color="#edb77e" stop-opacity=".25"/></linearGradient>
+        <linearGradient id="vavg-kin-fill" x2="0" y2="1"><stop stop-color="#a0d9d1" stop-opacity=".68"/><stop offset="1" stop-color="#a0d9d1" stop-opacity=".24"/></linearGradient>
+      </defs>
+      <rect width="854" height="555" rx="4" fill="#213139"/><rect width="854" height="555" rx="4" fill="url(#vavg-grid)"/>
+      <rect id="vavg-window" y="76" height="377" fill="#dce5d9" opacity=".065"/>
+      <text x="31" y="40" class="vavg-cap vavg-pot">势能 Eₚ / J</text>
+      <text id="vavg-window-read" x="822" y="40" class="vavg-axis" text-anchor="end">Δt/T = 1/8</text>
+      <path id="vavg-window-bracket" fill="none" stroke="#f3e6c5" stroke-width="2"/>
+      <path d="M100 90V240H805M100 165H805M100 90H805" stroke="#9abbac" stroke-opacity=".65" stroke-width="1.5" fill="none"/>
+      <path d="M217.5 90V240M335 90V240M452.5 90V240M570 90V240M687.5 90V240M805 90V240" stroke="#82a49c" stroke-opacity=".4" stroke-dasharray="4 6" fill="none"/>
+      <g class="vavg-axis" text-anchor="end"><text x="84" y="98">0.4</text><text x="84" y="173">0.2</text><text x="84" y="248">0</text></g>
+      <path id="vavg-area-p" fill="url(#vavg-pot-fill)"/>
+      <path id="vavg-curve-p" stroke="#edb77e" stroke-width="3.6" fill="none"/>
+
+      <text x="100" y="286" class="vavg-cap vavg-kin">动能 Eₖ / J</text>
+      <text id="vavg-guide-key" x="823" y="283" class="vavg-small" text-anchor="end" visibility="hidden">虚线矩形＝等面积</text><g id="vavg-shift" visibility="hidden"><path d="M570 287v-5H687.5v5" stroke="#e8dfc6" stroke-width="1.6" fill="none"/><text x="629" y="277" class="vavg-axis" text-anchor="middle">T/4</text><text x="699" y="281" class="vavg-small">相互平移</text></g>
+      <path d="M100 303V453H805M100 378H805M100 303H805" stroke="#9abbac" stroke-opacity=".65" stroke-width="1.5" fill="none"/>
+      <path d="M217.5 303V453M335 303V453M452.5 303V453M570 303V453M687.5 303V453M805 303V453" stroke="#82a49c" stroke-opacity=".4" stroke-dasharray="4 6" fill="none"/>
+      <g class="vavg-axis" text-anchor="end"><text x="84" y="311">0.4</text><text x="84" y="386">0.2</text><text x="84" y="461">0</text></g>
+      <path id="vavg-area-k" fill="url(#vavg-kin-fill)"/>
+      <path id="vavg-curve-k" stroke="#a0d9d1" stroke-width="3.6" fill="none"/>
+      <g id="vavg-mean-guides" visibility="hidden">
+        <rect id="vavg-rect-p" fill="none" stroke="#f3e6c5" stroke-width="1.4" stroke-dasharray="6 4"/><rect id="vavg-rect-k" fill="none" stroke="#f3e6c5" stroke-width="1.4" stroke-dasharray="6 4"/>
+        <path id="vavg-mean-p" fill="none" stroke="#f3e6c5" stroke-width="2.4" stroke-dasharray="7 4"/><path id="vavg-mean-k" fill="none" stroke="#f3e6c5" stroke-width="2.4" stroke-dasharray="7 4"/>
+      </g>
+      <path id="vavg-edges" stroke="#f3e6c5" stroke-opacity=".70" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <g class="vavg-axis" text-anchor="middle"><text x="100" y="484">0</text><text x="217.5" y="484">1/4</text><text x="335" y="484">1/2</text><text x="452.5" y="484">3/4</text><text x="570" y="484">1</text><text x="687.5" y="484">5/4</text><text x="805" y="484">3/2</text></g>
+      <text x="31" y="484" class="vavg-axis">t/T</text>
+      <path d="M31 512H823" stroke="#a1b6a9" stroke-opacity=".4"/>
+      <text x="31" y="542" class="vavg-axis">m = 1 kg　k = 20 N/m　A = 0.20 m</text><text x="823" y="542" text-anchor="end" class="vavg-axis">E = 0.40 J</text>
+    </svg>
+    <div class="vavg-control"><button type="button" id="vavg-play">扫描</button><button type="button" id="vavg-reset">复位</button><input id="vavg-start" type="range" min="0" max="500" step="1" value="0" aria-label="移动积分区间起点"><output id="vavg-start-read">t₀/T = 0.000</output></div>
+    <div class="vavg-control" id="vavg-lengths" hidden><span>窗长</span><div class="vavg-choice"><button type="button" data-avg-length=".125" aria-pressed="true">T/8</button><button type="button" data-avg-length=".5" aria-pressed="false">T/2</button><button type="button" data-avg-length="1" aria-pressed="false">T</button></div><output id="vavg-total" hidden>Ē = 0.4000 J</output></div>
+    <div class="vavg-read" id="vavg-area-read" hidden><output id="vavg-p-area" class="vavg-copper">I<sub>p</sub> = 0.0000 J·s</output><output id="vavg-k-area" class="vavg-teal">I<sub>k</sub> = 0.0000 J·s</output></div>
+    <div class="vavg-read" id="vavg-mean-read" hidden><output id="vavg-p-mean" class="vavg-copper">Ē<sub>p</sub> = 0.0000 J</output><output id="vavg-k-mean" class="vavg-teal">Ē<sub>k</sub> = 0.0000 J</output></div>
+    <p id="vavg-note" class="vavg-note">阴影：选定时间窗内的曲线下面积。</p>
+  </div>
+  <div class="vavg-foot">教材 6.1.4 · 时间平均 · 机械能守恒</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷页117时间平均定义 F̄=(1/T)∫₀ᵀF(t)dt、两种平均能量相等；参考课件20。扩展为任意 [t₀,t₀+Δt] 的平均，Δt>0。令 ψ=ωt+φ，E_p=½kA²cos²ψ、E_k=½mω²A²sin²ψ，mω²=k。cos²ψ=(1+cos2ψ)/2、sin²ψ=(1−cos2ψ)/2，一个振动周期（或任意完整能量周期 T/2）内 cos2ψ 的积分为0，所以各平均为1/2，得 Ē_p=Ē_k=¼kA²=E/2；也可从两曲线循环平移 T/4 相合、完整周期积分相等、E_p+E_k=E推得。不是瞬时值处处相等，也不保证任意短时间窗平均相等。交互复用 P20 的 m=1kg、k=20N/m、A=.20m、φ=0、E=.40J、T=2π√(m/k)。横轴 u=t/T，实际物理面积 I_p=ET[Δu/2+(sin4πu_b−sin4πu_a)/(8π)]，I_k=EΔt−I_p；虚线矩形高度 I/Δt，宽 Δu，因此与归一化阴影面积相等，积分读数乘 T 后单位 J·s。初始窗口 0→T/8，平均 E_p=.3273J、E_k=.0727J；T/2 或 T 对任意起点均为各 .2000J，短窗也可碰巧相等。扫描仅移动测量窗，不是实际振动播放；允许起点 0–T/2，长度 T/8、T/2、T。下一页安排教材思考题及能量法，不在此页重复前页振动能量推导。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
