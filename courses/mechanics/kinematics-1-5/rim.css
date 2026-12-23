@@ -1,0 +1,19 @@
+.reveal .slides>section.rim{width:1600px;height:900px;overflow:hidden;text-align:left;background:#faf3df;color:#172e35;font:40px/1.37 KaTeX_Main,var(--r-main-font)}
+.rm-copy{position:absolute;left:64px;top:55px;width:760px}
+.rm-meta{font-size:28px;letter-spacing:3px;color:#075f60}
+.reveal .rim h1{font:400 73px/1.25 'Zhuque Fangsong',serif;color:#142f35;margin:13px 0 17px}
+.rim .rm-copy p{margin:11px 0}
+.rm-story{border-top:3px solid #1b3840;margin-top:20px}
+.reveal .rim h2{font:600 45px/1.36 var(--r-main-font);color:#a33217;margin:16px 0}
+.rim[data-step="1"] h2{color:#00685e}
+.rim[data-step="3"] h2{color:#174aaf}
+.rim[data-step="4"] h2{color:#172e35}
+.rim .katex{font-size:1.08em}
+.reveal svg.rm-view{position:absolute;right:0;top:0;width:800px;height:900px;pointer-events:none;font:40px KaTeX_Main,var(--r-main-font)}
+.rim button{font:inherit;padding:7px 20px;border:2px solid #154d52;background:transparent;color:#154d52;margin-right:18px;cursor:pointer}
+.rim button:hover,.rim button[aria-pressed=true]{background:#16454b;color:#fff8e7}
+.rm-controls{display:flex;align-items:center;margin-top:22px}
+#rm-clock{width:355px;accent-color:#ab341c;cursor:pointer;margin-right:24px}
+#rm-reply,#rm-note{color:#006058}
+#rm-vectors g path{paint-order:stroke fill}
+#rm-vectors g path:last-child{stroke:#faf3df;stroke-width:5px;stroke-linejoin:round}

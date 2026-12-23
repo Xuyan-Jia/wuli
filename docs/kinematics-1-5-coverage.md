@@ -33,3 +33,19 @@
 - [MIT 角加速度视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/10-1/)、[GeoGebra 平均变化率与瞬时变化率](https://www.geogebra.org/m/GnaVnqgn)、[Physics Classroom 图像配对活动](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Match-That-Graph/Video/Video-Notes/VideoNotes.pdf) 分别用于组织角量求导、割线逼近和运动与图像互证。
 - 参考[科学博物馆的示波器](https://collection.sciencemuseumgroup.org.uk/objects/co30975)与 [Reid Miles 的唱片封面](https://www.moma.org/collection/works/185422)，以荧光刻度和铜色轮缘衔接上页唱片。图形和交互均为本页自绘，无外部媒体请求。
 - 仓库根目录运行 `node courses/mechanics/kinematics-1-5/check-scope.mjs`。在开发和构建预览中检查两种视口、投票、斜率读数、换向、播放暂停、复位、控件边界和跨页回退。
+
+## P03 加速度指向圆心吗？（mk-1-5-03）
+
+教材第 18 页式（1.48）至（1.50）与例 1.9，参考课件第 92–93 页。沿用 P02 的飞轮，半径 0.20 m，逆时针为正。只选一道方向判断题，按学生的选择提示还应考虑哪一种变化。
+
+1. 第 1 秒末，ω = 2 rad/s、α = −2 rad/s²。分别预测切向、向心、斜向内侧三种方向。
+2. 由带符号的弧坐标变化 Δs = rΔθ 得到 vτ = rω = 0.40 m/s。强调速率取绝对值。
+3. 由 aτ = rα 得到 −0.40 m/s²，红色箭头沿顺时针切向。
+4. 由 an = v²/r = rω² 得到 0.80 m/s²，蓝色箭头指向圆心。
+5. 黑色合矢量大小约 0.89 m/s²。拖动 1–3 s 或半速播放，换向处停留 0.9 秒。左侧保留第 1 秒末的计算，右侧随时间更新。第 2 秒末法向分量消失，红色箭头即合矢量。比较第 1、3 秒末，角位置相同，速度反向，加速度相同。
+
+### 教学与视觉参考
+
+- [MIT 圆周运动加速度视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/10/)、[Physics Classroom 匀速圆周运动动画](https://www.physicsclassroom.com/mmedia/circmot/ucm.cfm)和[课堂互动活动](https://www.physicsclassroom.com/teacher-toolkits/circular-motion/circular-motion-complete-toolkit)。从匀速的向心箭头出发，改为先预测、再逐层显示变速情形，最后用换向时刻检验。
+- [科学博物馆蒸汽机模型](https://collection.sciencemuseumgroup.org.uk/objects/co8559302/model-model-steam-engine)、[El Lissitzky 的 Proun 19D](https://www.moma.org/collection/works/79040/) 和 [Robert Delaunay 的 Windows](https://www.moma.org/collection/works/80024)。用轮辐、偏心色块和分色轮缘识别转动，叠加等比例加速度矢量。SVG 自绘，离线可用。
+- 在根目录运行 `node courses/mechanics/kinematics-1-5/check-rim.mjs`。覆盖两种视口、开发与构建预览、选项反馈、动画、换向点、矢量正交及合成、内容边界、正反翻步和跨页。

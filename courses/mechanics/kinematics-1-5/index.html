@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./vinyl.css">
 <link rel="stylesheet" href="./scope.css">
+<link rel="stylesheet" href="./rim.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -113,6 +114,55 @@
   <div class="sc-bar"><button id="sc-play">播放</button><input type="range" id="sc-time" min="0" max="4" step="0.01" value="0" aria-label="飞轮时间（秒）"><button id="sc-reset">复位</button></div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材式（1.46）至（1.47），改编例 1.9 和想想看 1.19。先猜再播，横向虚线连接起止角位置。第二步橙点固定在第 1 秒末，白点沿曲线靠近，平均角速度依次为 1、1.5、1.9 rad/s。第三步取极限。第四步切换纵轴，指出非零常量 α 对应匀变速圆周运动，α 恒为零且 ω 非零时为匀速圆周运动。末步从换向点播放后半段，再复位观察全程。下一页再讨论半径对线速度的影响。</aside>
+</section>
+<section class="rim" id="mk-1-5-03" data-step="0" data-background-color="#faf3df">
+  <div class="rm-copy">
+    <div class="rm-meta">§ 1.5　 /　角量与线量的关系</div>
+    <h1>加速度指向圆心吗？</h1>
+    <p>观察上一页飞轮的轮缘点 \(M\)。</p>
+    <p>\(r=0.20\,\mathrm{m},\quad\theta=4t-t^2\)　（SI）</p>
+    <p>取逆时针为正，\(\alpha=-2\,\mathrm{rad/s^2}\)。</p>
+    <div class="rm-story">
+      <div>
+        <h2>第 1 秒末，飞轮正在减速</h2>
+        <p>虚线是过 \(M\) 点的切线。</p>
+        <p>你认为 \(M\) 点的加速度沿哪个方向？</p>
+        <button data-guess="n">指向圆心</button><button data-guess="t">沿切线</button><button data-guess="both">斜向内侧</button>
+        <p id="rm-reply" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>从角位移到线速度</h2>
+        <p>沿逆时针方向取弧坐标 \(s\)，角度用弧度。</p>
+        <p>\(\Delta s=r\Delta\theta\)</p>
+        <p>\(v_\tau=\dfrac{\mathrm ds}{\mathrm dt}=r\omega=0.40\,\mathrm{m/s}\)</p>
+        <p>第 1 秒末，速度沿切线，速率为 \(r|\omega|\)。</p>
+      </div>
+      <div hidden>
+        <h2>切向加速度改变速率</h2>
+        <p>半径不变，对切向速度求导。</p>
+        <p>\(a_\tau=\dfrac{\mathrm dv_\tau}{\mathrm dt}=r\alpha\)</p>
+        <p>\(a_\tau=0.20\times(-2)=-0.40\,\mathrm{m/s^2}\)</p>
+        <p>此刻沿顺时针切向，与速度反向。</p>
+      </div>
+      <div hidden>
+        <h2>法向加速度改变速度方向</h2>
+        <p>把速率 \(v=r|\omega|\) 代入法向加速度公式。</p>
+        <p>\(a_n=\dfrac{v^2}{r}=r\omega^2\)</p>
+        <p>\(a_n=0.20\times 2^2=0.80\,\mathrm{m/s^2}\)</p>
+        <p>蓝色箭头指向圆心，与切向分量垂直。</p>
+      </div>
+      <div hidden>
+        <h2>第 1 秒末，合加速度斜向内侧</h2>
+        <p>\(a=\sqrt{a_\tau^2+a_n^2}\approx0.89\,\mathrm{m/s^2}\)</p>
+        <p>拖到第 2 秒末，哪个分量消失了？</p>
+        <div class="rm-controls"><button id="rm-run">播放</button><input id="rm-clock" type="range" min="1" max="3" step="0.01" value="1" aria-label="观察时间，1 到 3 秒"><button id="rm-stop">定位 2 s</button></div>
+        <p id="rm-note"></p>
+      </div>
+    </div>
+  </div>
+  <svg class="rm-view" viewBox="0 0 800 900" role="img" aria-label="飞轮与轮缘 M 点的运动矢量，正角方向为逆时针" data-layout-unit="轮缘运动矢量"></svg>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 18 页式（1.48）至（1.50）与例 1.9，参考课件第 92–93 页。这里用 vτ 表示教材中带符号的速度投影，用 v 表示速率。先固定第 1 秒末，从速度、切向加速度到法向加速度逐层画图。合加速度与顺时针切向夹角约 63.4°。末步拖动，左侧算式保留第 1 秒末，右侧数据随时间变化。第 2 秒末只有切向分量；第 3 秒末回到同一位置，速度反向，加速度相同。可追问哪种条件下合加速度正好指向圆心（ω 非零、α 为零）。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
