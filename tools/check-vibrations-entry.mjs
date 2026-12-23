@@ -892,9 +892,11 @@ async function checkP19(page,mode,viewport){
 }
 
 async function checkP20(page,mode,viewport){
-  const prior=page.locator('#mk-6-1-19.present');await prior.waitFor();const n=Number(await prior.getAttribute('data-step'));
-  for(let i=n+1;i<=3;i++){await page.keyboard.press('ArrowRight');await page.locator(`#mk-6-1-19.present[data-step="${i}"]`).waitFor()}
-  await page.keyboard.press('ArrowRight');
+  for(const pageNo of ['18','19']){
+    const prior=page.locator('#mk-6-1-'+pageNo+'.present');await prior.waitFor();const n=Number(await prior.getAttribute('data-step'));
+    for(let i=n+1;i<=3;i++){await page.keyboard.press('ArrowRight');await page.locator(`#mk-6-1-${pageNo}.present[data-step="${i}"]`).waitFor()}
+    await page.keyboard.press('ArrowRight');
+  }
   const slide=page.locator('#mk-6-1-20.present');await slide.waitFor();await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.locator('[id^=ven-]').evaluateAll(els=>new Set(els.map(el=>el.id)).size===els.length),true);
   const get=id=>slide.locator('#ven-'+id),state=()=>page.locator('#mk-6-1-20').evaluate(el=>Object.fromEntries(Object.entries(el.dataset).map(([k,v])=>[k,Number(v)])));
