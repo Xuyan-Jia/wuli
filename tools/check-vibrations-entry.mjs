@@ -38,7 +38,7 @@ try {
           assert.ok(new URL(page.url()).pathname.endsWith(`/vibrations-6-${n+1}/index.html`));
           if(n===0){
             await page.locator('#mk-6-1-01.present').waitFor();
-            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);}
+            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);await checkP07(page,mode,viewport);}
             await page.getByRole('link',{name:/返回章节/}).click();
           }else{
             await page.getByRole('heading',{name:titles[n],exact:true}).waitFor();
@@ -52,7 +52,7 @@ try {
         await page.getByRole('link',{name:'课程首页'}).click();
         await page.getByRole('link',{name:/进入第六章/}).waitFor();
         assert.deepEqual(errors,[]);
-        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P06, pending sections and back routes passed`);
+        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P07, pending sections and back routes passed`);
       }finally{await page.close()}
     }
   }
@@ -87,7 +87,7 @@ async function checkP01(page,mode,viewport){
     if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p01-${n}.png`});
   };
   const slider=slide.locator('#sp-scrub');const seek=async t=>{await slider.evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))},String(t*1000));await verify(t)};
-  assert.equal(await page.locator('.reveal .slides>section').count(),6);
+  assert.equal(await page.locator('.reveal .slides>section').count(),7);
   assert.equal(await slide.locator('#sp-vectors').isVisible(),false);await verify(0);await capture(0);
   await slide.getByRole('button',{name:'会停下'}).click();assert.equal(await slide.getByRole('button',{name:'会停下'}).getAttribute('aria-pressed'),'true');assert.match(await slide.locator('#sp-feedback').textContent(),/记下判断/);await capture('vote');
   await slide.locator('#sp-play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-01').dataset.u)>.025);await slide.locator('#sp-play').click();const paused=(await state()).u;await page.waitForTimeout(120);assert.equal((await state()).u,paused);
@@ -291,4 +291,48 @@ async function checkP06(page,mode,viewport){
   await get('reset').click();await verify(.5,.5);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-06').dataset.u)>.525);await get('play').click();const paused=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),paused);
   await gotoStep(2);await verify(.25,.25);await gotoStep(1);await verify(.75,0);await gotoStep(0);await verify(.25,0);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-06').dataset.u)>.275);await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-05.present').waitFor();const stopped=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),stopped);
   console.log(`${mode} ${viewport.width} P06: phase, clock reset invariant, sine signs, thought 6.4, playback and reverse passed`);
+}
+
+async function checkP07(page,mode,viewport){
+  for(const pageNo of ['05','06']){
+    const old=page.locator('#mk-6-1-'+pageNo+'.present');await old.waitFor();const prev=Number(await old.getAttribute('data-step'));
+    for(let n=prev+1;n<=3;n++){await page.keyboard.press('ArrowRight');await page.locator(`#mk-6-1-${pageNo}.present[data-step="${n}"]`).waitFor()}
+    await page.keyboard.press('ArrowRight');
+  }
+  const slide=page.locator('#mk-6-1-07.present');await slide.waitFor();await page.evaluate(()=>document.fonts.ready);
+  const get=id=>slide.locator('#vpd-'+id);
+  const state=()=>page.locator('#mk-6-1-07').evaluate(el=>Object.fromEntries(['u','delta','theta1','theta2','x1','x2','v1OverOmega','v2OverOmega','peak1','peak2','dt'].map(k=>[k,Number(el.dataset[k])])));
+  const verify=async(u,delta)=>{
+    const s=await state(),theta1=2*Math.PI*u,theta2=theta1+delta,x1=.2*Math.cos(theta1),x2=.3*Math.cos(theta2);
+    for(const [k,v] of Object.entries({u,delta,theta1,theta2,x1,x2,v1OverOmega:-.2*Math.sin(theta1),v2OverOmega:-.3*Math.sin(theta2),peak1:1,peak2:1-delta/(2*Math.PI),dt:-delta/(2*Math.PI)}))assert.ok(Math.abs(s[k]-v)<1e-5,`P07 ${k}: ${s[k]} vs ${v}`);
+    assert.ok(Math.abs(s.theta2-s.theta1-s.delta)<2e-6);
+    for(const [i,x] of [x1,x2].entries()){const dot=await get('dot-'+(i+1)).evaluate(e=>[Number(e.getAttribute('cx')),Number(e.getAttribute('cy'))]);assert.ok(Math.abs(dot[0]-(135+645*u/2))<1e-3);assert.ok(Math.abs(dot[1]-([131,397][i]-255*x))<1e-3)}
+    const peaks=await Promise.all([1,2].map(i=>get('peak-'+i).evaluate(e=>[Number(e.getAttribute('cx')),Number(e.getAttribute('cy'))])));assert.ok(Math.abs(peaks[0][0]-(135+645/2))<1e-3);assert.ok(Math.abs(peaks[1][0]-(135+645*(1-delta/(2*Math.PI))/2))<1e-3);assert.ok(Math.abs(peaks[0][1]-(131-255*.2))<1e-3);assert.ok(Math.abs(peaks[1][1]-(397-255*.3))<1e-3);
+    const arrow=await get('dt-arrow').evaluate(e=>[Number(e.getAttribute('x1')),Number(e.getAttribute('x2'))]);assert.ok(Math.abs((arrow[1]-arrow[0])-645*s.dt/2)<1e-3);
+    return s;
+  };
+  const gotoStep=async n=>{await page.keyboard.press(n>Number(await slide.getAttribute('data-step'))?'ArrowRight':'ArrowLeft');await page.locator(`#mk-6-1-07.present[data-step="${n}"]`).waitFor()};
+  const capture=async n=>{
+    const layout=await slide.evaluate(el=>{const r=el.getBoundingClientRect(),scale=r.width/1600,story=el.querySelector('.vpd-story'),foot=el.querySelector('.vpd-foot'),lab=el.querySelector('.vpd-lab'),head=story.querySelector('div:not([hidden]) h2');const rows=[...el.querySelectorAll('.vpd-controls,.vpd-choice,.vpd-state,.vpd-phase-state,.vpd-quiz-choice>div,.vpd-quiz-footer')].filter(x=>x.getClientRects().length).map(row=>[...row.children].filter(x=>x.getClientRects().length).map(x=>x.getBoundingClientRect()));return {gap:(foot.getBoundingClientRect().top-story.getBoundingClientRect().bottom)/scale,bottom:(lab.getBoundingClientRect().bottom-r.bottom)/scale,head:parseFloat(getComputedStyle(head).fontSize),paragraphs:[...story.querySelectorAll('p')].filter(x=>x.getClientRects().length).map(x=>parseFloat(getComputedStyle(x).fontSize)),formulas:[...story.querySelectorAll('.katex')].filter(x=>x.getClientRects().length).map(x=>(x.getBoundingClientRect().right-story.getBoundingClientRect().right)/scale),rowGaps:rows.flatMap(row=>row.slice(1).map((x,i)=>(x.left-row[i].right)/scale)),rowRight:rows.map(row=>(row.at(-1).right-lab.getBoundingClientRect().right)/scale)}});
+    assert.ok(layout.gap>=8,`${mode} ${viewport.width} P07 ${n} story/footer gap ${layout.gap}`);assert.ok(layout.bottom<-15,`P07 lab bottom ${layout.bottom}`);assert.equal(layout.head,44);assert.ok(layout.paragraphs.every(x=>x>=40));assert.ok(layout.formulas.every(x=>x<=1),`P07 formula overflow ${layout.formulas}`);assert.ok(layout.rowGaps.every(x=>x>=1)&&layout.rowRight.every(x=>x<=1),`P07 controls overflow ${layout.rowGaps},${layout.rowRight}`);assert.equal(await slide.locator('.katex-error').count(),0);
+    if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p07-${n}.png`});
+  };
+  const seek=async(u,d)=>{await get('scrub').evaluate((e,u)=>{e.value=u;e.dispatchEvent(new Event('input',{bubbles:true}))},String(u));return verify(u,d)};
+  await verify(.25,Math.PI/2);assert.equal(await get('peak-guides').getAttribute('visibility'),'hidden');assert.equal(await get('dt-arrow').getAttribute('visibility'),'hidden');await capture(0);await seek(0,Math.PI/2);await seek(2,Math.PI/2);
+  await gotoStep(1);const same=await verify(1,0);assert.equal(same.x1,.2);assert.equal(same.x2,.3);await capture(1);const sameV=await seek(.25,0);assert.ok(sameV.v1OverOmega<0&&sameV.v2OverOmega<0);await seek(1,0);
+  await get('opp').click();const opp=await verify(1,Math.PI);assert.equal(opp.x2,-.3);await capture('opp');const oppV=await seek(.25,Math.PI);assert.ok(oppV.v1OverOmega<0&&oppV.v2OverOmega>0);
+  await gotoStep(2);const early=await verify(1,Math.PI/2);assert.ok(early.dt<0&&early.peak2<early.peak1);assert.equal(await get('peak-guides').getAttribute('visibility'),'visible');assert.equal(await get('dt-arrow').getAttribute('visibility'),'visible');await capture(2);
+  await get('lag').click();const late=await verify(1,-Math.PI/2);assert.ok(late.dt>0&&late.peak2>late.peak1);await capture('lag');
+  const phase=async n=>{await get('delta-slider').evaluate((e,n)=>{e.value=n;e.dispatchEvent(new Event('input',{bubbles:true}))},String(n));return verify(1,n*Math.PI/4)};
+  await phase(0);assert.equal(await get('dt-arrow').getAttribute('visibility'),'hidden');await capture('zero');await phase(-3);await phase(3);await capture('extreme');
+  await gotoStep(3);assert.equal(await get('experiment').isVisible(),false);assert.equal(await get('quiz').isVisible(),true);
+  // Exact starting states of both textbook graphs, measured from actual plotted paths.
+  for(const [id,y] of [['a-1',273],['a-2',151],['b-1',395],['b-2',273]]){const raw=await get('quiz-'+id).getAttribute('d');assert.ok(Math.abs(Number(raw.slice(1).split(' L')[0].split(' ')[1])-y)<1e-3)}
+  await capture(3);
+  const choice=(q,n)=>slide.locator(`[data-q="${q}"][data-value="${n}"]`);
+  await choice('a',1).click();await choice('b',2).click();assert.equal(await choice('a',1).getAttribute('aria-pressed'),'true');await get('reveal').click();assert.equal(await choice('a',1).getAttribute('data-result'),'yes');assert.equal(await choice('b',-1).getAttribute('data-result'),'yes');assert.equal(await choice('b',2).getAttribute('data-result'),'no');assert.equal(await get('quiz-guide-a').getAttribute('visibility'),'visible');assert.ok(await choice('b',-1).isDisabled());await capture('quiz');await get('reveal').click();assert.equal(await choice('a',1).getAttribute('aria-pressed'),'false');assert.equal(await get('quiz-guide-b').getAttribute('visibility'),'hidden');
+  await gotoStep(2);await verify(1,Math.PI/2);await gotoStep(1);await verify(1,0);await gotoStep(0);await verify(.25,Math.PI/2);
+  await get('reset').click();await verify(0,Math.PI/2);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-07').dataset.u)>.025);await get('play').click();const paused=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),paused);
+  await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-07').dataset.u)>.05);await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-06.present').waitFor();const stopped=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),stopped);
+  console.log(`${mode} ${viewport.width} P07: fixed phase difference, in/anti phase, signed peak shift, thought 6.5, playback and reverse passed`);
 }

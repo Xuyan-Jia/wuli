@@ -46,8 +46,15 @@
 - 教学研究：[MIT The Physics of Waves Chapter 1](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=23) 的重设时钟与时间平移，[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 的初始状态和正弦余弦等价形式，[PhET Trig Tour](https://phet.colorado.edu/en/simulations/trig-tour) 的角度与曲线联动，[MIT Harmonic Oscillation Lecture 1](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/part-i-mechanical-vibrations-and-waves/lecture-1/) 的典型实物振动和数学描述。落实为非重复之前的时钟重标实验和单振子概念题。
 - 艺术研究：[Science Museum Group Brass Dial](https://collection.sciencemuseumgroup.org.uk/objects/co1284/brass-dial) 的精雕角度与时间刻度，[Met 星盘科学艺术](https://www.metmuseum.org/ko/learn/educators/lesson-plans/science-and-the-art-of-the-islamic-world) 的可转动圆盘与精密同心纹样。暗色仪器、铜色初相/零点、青色当前相位/物体位置，严格区分数学相位盘与直线物理运动；图形全部原创。
 
+### P07 振动的步调
+
+- 教材印刷页112–113 图6.4、6.5、想6.5；参考课件12–13页。四拍：两个同频运动 x₁=A₁cos(ωt+φ₁)、x₂=A₂cos(ωt+φ₂) 的相位差为 Δφ₂₁=φ₂−φ₁，任意时刻恒定；同相 Δφ₂₁=2nπ 与反相 Δφ₂₁=(2n+1)π 的对应状态；对代表区间 −π<Δφ₂₁<π 的超前、滞后，用同一个正峰的时间差 Δt=t₂−t₁=−Δφ₂₁/ω 判读（正相位差先到，反之亦然）；最后按教材想6.5 重绘两图并分别判断，(a) Δφ₂₁=+π/2、(b) Δφ₂₁=−π/2，按模2π等价。
+- 同步示波实验中两个独立理想振子的 A₁=.20m，A₂=.30m，φ₁=0，φ₂可切换同相/反相或在±3π/4之间以π/4调节。共有 t/T=0–2、纵轴±.30m，固定角频率。采样、游标、相位数值、正峰及其时间差由同一精确模型计算。δ为0时无方向箭头，±π反相不强行分类为单一超前方向。教材题两图各以共同振幅归一化，独立选择、揭晓和复位，显示同一正峰间距 T/4；未进行振动合成。
+- 教学研究：[MIT Signals and Systems Lecture 2](https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-2-signals-and-systems-part-i/) 的正弦信号时间平移与相位，[Exploratorium Magnetic Pendulums](https://annex.exploratorium.edu/xref/exhibits/magnetic_pendulums.html) 同相反相运动观测，[PhET Trig Tour](https://phet.colorado.edu/en/simulations/trig-tour) 的角度和曲线关系，[OpenStax 波叠加](https://openstax.org/books/college-physics-2e/pages/16-10-superposition-and-interference) 同相/反相两图（合成留待后续）。落实为双通道图与同一相位时间差探针、图形预测选择。
+- 艺术研究：[MoMA 的 John Cage 比例记谱](https://www.moma.org/collection/works/163616?art_term_slug=score&sov_referrer=art_term) 和 [Toshi Ichiyanagi 的 Music for Electric Metronome](https://www.moma.org/collection/works/127398) 的节奏与纸面长度的关联，[Science Museum Group dual-beam oscilloscope](https://collection.sciencemuseumgroup.org.uk/objects/co7632/dual-beam-oscilloscope-type-565-serial-no-000665) 的双通道时间比较。以双条谱线、共同时间尺、峰值联线作为图版美学，曲线全部原创计算。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 同相/反相与相位差、相位超前滞后（页112–113）；位移、速度、加速度的相位关系。
+1. 位移、速度、加速度的相位关系（参考课件14页；自然连接 P07 与初值问题）。
 2. 初始条件确定振幅与初相、例6.1；学校第六章习题1（页113–114）。
 3. 竖直弹簧、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
 4. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
