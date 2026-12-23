@@ -10,7 +10,7 @@
 4. 先预测，再缩小圆心角。虚线延长弦的方向。3° 时弧长约 6.2832 m，弦长约 6.2825 m，弦弧比趋于 1。动画只取正向，课堂补问从另一侧逼近时分子和分母的符号。
 5. 在 P 固定切向正方向，切换行驶方向。比较速度与单位切向量，区分有符号的坐标变化率和非负速率。收束问题：若速率不变，速度矢量还会变吗？
 
-后续待讲：复习思考题 1.15–1.16 与配套习题第 3、4 题。角量与线量由 §1.5 展开。
+后续待讲：复习思考题 1.16 与配套习题第 3、4 题。角量与线量由 §1.5 展开。
 
 ## 素材与取舍
 
@@ -254,3 +254,19 @@
 
 - [MathWorld 对数螺旋](https://mathworld.wolfram.com/LogarithmicSpiral.html)、[GeoGebra 等角螺旋](https://www.geogebra.org/m/zsHgCvq7)、[曲率圆视频](https://www.youtube.com/watch?v=d1NSiH-ilcw) 与 [Physics Classroom 圆周运动活动](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Circular-and-Satellite-Motion/Uniform-Circular-Motion/Uniform-Circular-Motion-Exercise/CircMotionActivity.pdf) 用于设计参数模型、移动曲率圆、预判与定点比较。
 - 参考大都会艺术博物馆的[鹦鹉螺杯](https://www.metmuseum.org/art/collection/search/193582)、[贝壳工艺品](https://www.metmuseum.org/art/collection/search/185859) 和[芝加哥艺术博物馆的 Weston 摄影资料](https://archive.artic.edu/edwards/edward-weston/)。用金色细线和青色渐变塑造贝壳内壁，肋纹仅作装饰。轨道为数学模型，未把实物贝壳当作精确曲线。图形和动画均为原创，放映无需联网。
+
+## P15 速率和方向怎样变？（mk-1-4-15）
+
+吴百诗上册第 16 页复习思考题 1.15，配图见第 17 页。保留原图的三个方向关系，取夹角 90°、35°、145° 作示意。教材未给出具体锐角和钝角的度数。速度均非零，沿速度方向取切向正向。
+
+1. 先投票选出速率增大的图。速度竖直向上，只有 (b) 的加速度有向上的分量。
+2. 青色箭头为平移后的切向分量。由 aτ = |a| cos θ 可知，(a) 的速率变化率为零，(b) 增速，(c) 减速。强调判断的是这个瞬间。
+3. 单独判断方向。作答后显示黄色法向分量，三者均非零且向右。(a) 的加速度全部用于改变速度方向。
+4. 把两个判断合起来。尤其请学生解释为什么 (c) 可以同时向右偏转和减速。仅凭 (a) 这一瞬间的垂直关系不能断言全程匀速率。
+5. 拖动或演示 0° 至 180° 的夹角变化，表示不同瞬时状态的比较。采用相同的加速度长度标度，切向和法向投影分别按余弦和正弦绘制。0° 与 180° 时没有法向分量，90° 时没有切向分量。速度和加速度量纲不同，不能用箭长直接比较二者大小。
+
+### 素材与复核
+
+- 参考 [Physics Classroom 运动辨认练习](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Name-That-Motion/Video/Video-Notes/VideoNotes.pdf)、[GeoGebra 加速度分解动画](https://www.geogebra.org/m/B5avFf98) 与 [MIT 速度转向视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/9-1/)。按预测、分量验证、变角检验的顺序组织问题。
+- [英国科学博物馆航空罗盘](https://collection.sciencemuseumgroup.org.uk/objects/co55516/aero-compass) 和 [Josef Müller-Brockmann 音乐会海报](https://www.moma.org/collection/works/6239) 为刻度、对齐与色彩设计参考。外圈橙弧随夹角变化，细刻度间隔 5°。图形用本地 SVG 绘制，放映不依赖网络。
+- 在仓库根目录执行 `node courses/mechanics/kinematics-1-4/check-bearing.mjs`。核对三组方向、投票反馈、揭晓时机、九个角度的箭长与零分量、暂停续播控制、五步进退和跨页返回。

@@ -1,3 +1,4 @@
+import {bindBearing} from "./bearing.js";
 import {bindShell} from "./shell.js";
 import {bindFolio} from "./folio.js";
 import {bindStrobe} from "./strobe.js";
@@ -149,6 +150,7 @@ createSlides().then(deck=>{
   bindStrobe(deck);
   bindFolio(deck);
   bindShell(deck);
+  bindBearing(deck);
   function update(){
     stop();
     if(deck.getCurrentSlide()!==ink)return;

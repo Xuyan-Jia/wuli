@@ -1,0 +1,16 @@
+.reveal .slides>section.bearing{width:1600px;height:900px;overflow:hidden;background:#f5f0de;color:#162d43;text-align:left}
+.bg15-head{position:absolute;left:65px;top:55px}
+.bearing .cv-meta{color:#006058}
+.reveal .bearing h1{font:400 66px/1.2 'Zhuque Fangsong',serif;letter-spacing:2px;color:#162d43;margin:13px 0}
+.bg15-plate{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font:40px KaTeX_Main,var(--r-main-font)}
+.bg15-story{position:absolute;top:668px;left:65px;width:1470px;border-top:2px solid #73858a;padding-top:15px;font:40px/1.42 var(--r-main-font)}
+.reveal .bearing h2{font:600 42px/1.36 var(--r-main-font);color:#162d43;margin:0 0 15px}
+.bearing .bg15-story p{margin:12px 0}
+.bearing .katex{font-size:1.04em}
+.bearing button{font:40px/1.2 KaTeX_Main,var(--r-main-font);padding:8px 21px;border:2px solid #164683;color:#164683;background:transparent;cursor:pointer;margin-right:17px;min-width:116px}
+.bearing button:hover,.bearing button[aria-pressed=true]{color:#fff9eb;background:#164683}
+.bearing [role=status]{color:#005e58}
+.bearing[data-step="4"] .bg15-story{top:224px;width:766px;padding-top:23px}
+.bearing[data-step="4"] .bg15-story p{margin:24px 0}
+#bg15-angle{display:block;width:680px;height:38px;accent-color:#b13916;margin:24px 0;cursor:pointer}
+#bg15-result{font:40px/1.4 KaTeX_Main,var(--r-main-font)}
