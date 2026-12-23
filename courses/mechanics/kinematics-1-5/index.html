@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./rim.css">
 <link rel="stylesheet" href="./latitude.css">
 <link rel="stylesheet" href="./reel.css">
+<link rel="stylesheet" href="./pace.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -270,6 +271,58 @@
   <div class="rl-bar"><button id="rl-play">播放</button><input type="range" id="rl-time" min="0" max="4" step="0.01" value="0" aria-label="制动时间（秒）"><button id="rl-reset">复位</button></div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 18 页式（1.51）至（1.53），参考课件第 91、97–99 页。用胶片盘作理想定轴转动教具，恒定负角加速度只持续到第一次停止。第 1 步先投票，第 2 步点播放找横截距，第 3 步拖动看面积。此处没有换向，故角位移除以 2π 就是圈数。第 4 步消去时间，类比匀变速直线运动。末步保持初始转速为原来的两倍，依次试三种制动强度，对应 8、4、2 圈。两轴刻度同时扩大一倍，虚线为原实验。若需与课件弧坐标形式对照，取 v₀ = Rω₀、b = R|α|，则 N = v₀²/(4πRb)。</aside>
+</section>
+<section class="pace" id="mk-1-5-06" data-step="0" data-background-color="#f7f1d9">
+  <div class="pc-copy">
+    <div class="pc-meta">§ 1.5　 /　圆周运动 · 课堂判断</div>
+    <h1>平均速率一样吗？</h1>
+    <div class="pc-story">
+      <div>
+        <h2>同一辆模型车，两次试跑</h2>
+        <p>车从同一标线出发，沿半径 \(R=1\,\mathrm m\) 的圆轨道逆时针行驶，全程不换向。</p>
+        <p>两次都用 2 s，速率从 1 增至 3 m/s。</p>
+        <p>仅凭这些条件，能断定平均速率都是 \(2\,\mathrm{m/s}\) 吗？</p>
+        <button data-predict="yes">能</button><button data-predict="no">条件不足</button>
+        <p id="pc-hint" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>第 1 秒末，谁更快？</h2>
+        <p>两次试跑的速率如下（SI）。</p>
+        <p class="pc-a">甲　\(v_A=1+t\)</p>
+        <p class="pc-b">乙　\(v_B=1+\dfrac12t^2\)</p>
+        <p>甲为 \(2\,\mathrm{m/s}\)，乙为 \(1.5\,\mathrm{m/s}\)。</p>
+        <p>拖动时间条，看看哪次跑得更远。</p>
+      </div>
+      <div hidden>
+        <h2>谁的角加速度恒定？</h2>
+        <p>速率图线的斜率给出切向加速度。</p>
+        <p>\(a_\tau=\dfrac{\mathrm dv}{\mathrm dt}=R\alpha\)</p>
+        <p class="pc-a">甲　\(a_\tau=1\,\mathrm{m/s^2}\)，大小不变。</p>
+        <p class="pc-b">乙　\(a_\tau\) 从 \(0\) 增至 \(2\,\mathrm{m/s^2}\)。</p>
+        <p>甲的角加速度恒定，切线方向在变。</p>
+      </div>
+      <div hidden>
+        <h2>图线下的面积就是路程</h2>
+        <p>在 \(0&lt;t&lt;2\,\mathrm s\) 内，甲的速率始终更大。斜纹区表示甲多跑的路程。</p>
+        <p class="pc-a">甲　\(s_A=\displaystyle\int_0^2(1+t)\,\mathrm dt=4\,\mathrm m\)</p>
+        <p class="pc-b">乙　\(s_B=\displaystyle\int_0^2(1+\tfrac12t^2)\,\mathrm dt=\dfrac{10}{3}\,\mathrm m\)</p>
+        <p>末速相同，甲却多跑了 \(\dfrac23\,\mathrm m\)。</p>
+      </div>
+      <div hidden>
+        <h2>什么时候能取首末速率的平均？</h2>
+        <p>平均速率始终等于总路程除以总时间。</p>
+        <p class="pc-a">甲　\(\bar v=4/2=2\,\mathrm{m/s}\)</p>
+        <p class="pc-b">乙　\(\bar v=\dfrac{10}{3}\div2=\dfrac53\,\mathrm{m/s}\)</p>
+        <p>速率随时间线性变化时，由梯形面积得</p>
+        <p>\(\bar v=\dfrac{v_0+v_f}{2}\)。</p>
+        <p>只知道首末速率，不能直接套用。</p>
+      </div>
+    </div>
+  </div>
+  <svg class="pc-scene" viewBox="0 0 800 900" role="img" aria-label="两次试跑的圆轨道俯视图与等时速率记录，标线均在正上方" data-layout-unit="模型车试跑和速率图"></svg>
+  <div class="pc-bar" hidden><button id="pc-run">播放</button><input id="pc-time" type="range" min="0" max="2" step="0.01" value="1" aria-label="两次试跑的时间（秒）"><button id="pc-start">复位</button></div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">改编参考课件第 102 页与第 103 页 c 项。两幅图表示同一辆车在同一轨道的两次试跑，逆时针为正。单位制为 SI，R = 1 m。初始信息只给首末速率和用时，先投票。第 1 秒末两次的速率不同，斜率恰好相同，提醒学生区分函数值和导数。甲的切向加速度分量恒定，但矢量方向改变。乙的角加速度随时间增加。面积对应路程，非位移大小。线性是首末平均公式成立的充分条件，某些非线性函数也可能恰巧满足，不能反推。动画按半速回放。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

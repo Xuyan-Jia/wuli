@@ -82,3 +82,19 @@
 - [OpenStax 恒角加速度转动](https://openstax.org/books/university-physics-volume-1/pages/10-2-rotation-with-constant-angular-acceleration)、[MIT 由角加速度求角位置的视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/10-2/)、[GeoGebra 转动实验](https://www.geogebra.org/m/u3VWRUqy)用于设计公式顺序及联动读数。借鉴 [Stop on the Line](https://phisicos.com/games/motion/stop-on-the-line/) 的定点制动目标，改成限定停止圈数。
 - [胶片盘照片](https://commons.wikimedia.org/wiki/File:Film_reel.jpg)、[美国国会图书馆胶片规格图解](https://blogs.loc.gov/now-see-hear/2023/10/for-your-consideration-all-about-film-formats/)、[Saul Bass 电影海报](https://www.moma.org/collection/works/4824)及[维尔托夫《持摄影机的人》](https://www.moma.org/collection/works/303131)启发了开孔盘面、齿孔胶片、橙黑配色和连续分镜。原生 SVG 自绘，无外部资源请求。
 - 仓库根目录运行 `node courses/mechanics/kinematics-1-5/check-reel.mjs`。测试两种视口和两种运行模式，验证盘面转角、圈数、图形面积、制动选项、播放暂停、复位、版面和往返翻页。
+
+## P06 平均速率一样吗？（mk-1-5-06）
+
+取参考课件第 102 页及第 103 页 c 项，配合教材第 18 页式（1.48）至（1.49）。第 104–106 页的飞轮例题已在 P02–03 讲过。这里只用一道判断题，辨析匀变速圆周运动的条件以及首末速率平均法的适用范围。
+
+1. 同一辆模型车在半径 1 m 的圆轨道上做两次独立试跑。都逆时针前进，2 s 内速率从 1 增至 3 m/s。投票后再给出完整速率图。
+2. 甲的速率为 1 + t，乙为 1 + t²/2（SI）。第 1 秒末，甲速率较大，两条图线的斜率却相等。时间条可在 0–2 s 内拖动，按半速播放。
+3. 取逆时针为正，切向加速度分量等于速率对时间的导数。甲的分量恒定，箭头随切线转动；乙的分量从 0 增至 2 m/s²。两次只有甲的角加速度恒定。
+4. 两条轨迹的累计弧长分别为 t + t²/2、t + t³/6（SI）。图中斜纹面积为 2/3 m，正好等于终点的路程差。
+5. 平均速率分别是 2 和 5/3 m/s。速率随时间线性变化足以保证首末平均公式成立。非线性情形仍需按总路程除以总时间计算，不能仅凭首末值断定。
+
+### 教学与视觉参考
+
+- [OpenStax 匀加速运动](https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration)、[Khan Academy 图像视频](https://www.khanacademy.org/science/physics/one-dimensional-motion/displacement-velocity-time/v/velocity-time-graphs)、[GeoGebra 速度随时间变化](https://www.geogebra.org/m/pe7ucHNr)用于组织端点、斜率和面积的逐步比较。[Physics Classroom Pace Tracer 2](https://www.physicsclassroom.com/Physics-Interactives/1-D-Kinematics/Pace-Tracer-2)启发同步回放和预测反馈。
+- [北京环形试车场影像](https://commons.wikimedia.org/wiki/File%3ACircular_Test_Track%2C_Beijing_-_satellite_image_%281967-09-20%29.jpg)、[MoMA 汽车设计展图录](https://assets.moma.org/documents/moma_catalogue_411_300063104.pdf)、[Formula 1 计时界面](https://www.formula1.com/nl-NL/latest/article/f1-live-timing-bigger-and-better-than-ever.3wTlvar6VFvyDbm8GWnyMM)用于俯视构图、车身简化与双色数据比较。SVG 自绘，离线可用。
+- 从仓库根目录运行 `node courses/mechanics/kinematics-1-5/check-pace.mjs`，检查两种视口、开发和构建预览、投票反馈、五个时刻的角位置与速率图坐标、切向箭头、终点路程、播放暂停、版面边界和跨页往返。
