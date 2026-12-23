@@ -128,9 +128,24 @@
 - [Wesleyan 斜面气垫导轨实验](https://physicsdemos.site.wesleyan.edu/home/mechanics/1g/1g10-13-acceleration-air-glider-on-incline/)、[GeoGebra 速度图互动](https://www.geogebra.org/m/pe7ucHNr)、[直线运动图像教学视频](https://www.youtube.com/watch?v=v9QvnurrGM0)、[Physics Classroom 图像活动](https://www.physicsclassroom.com/getattachment/Teacher-Toolkits/Velocity-Time-Graphs/Velocity-Time-Graphs-Toolkits-To-Go/VelocityTimeGraphsToGo.pdf?disposition=inline&ext=.pdf)。将预测、图像配对与即时反馈改成先选方程，再用位置和图上动点检验。
 - [Poster House 瑞士平面设计展](https://posterhouse.org/wp-content/uploads/2019/10/PH_Exh_Swiss_Archive_interactive_Final.pdf)、[Niesen 铁路旅行海报](https://uniquemaps.eu/products/bernese-oberland-switzerland-travel-poster-niesen)。沿铁路斜线布置远山，红车和图上红点标记同一时刻。图形和动画为原创 SVG 与 JavaScript，无需外部媒体。
 
+## P09 加速度在变，怎么算？
+
+吴百诗《大学物理》上册第 11–12 页，例 1.6。接上页的恒加速度条件，以 SI 数值写 a(t) = 2t，初始速度和位置均为零。
+
+1. 先选 8 或 4 m/s。选 8 时斜线标出把末值当成全程加速度所多算的部分。让学生指出矩形的底和高各代表什么。
+2. 对加速度积分。τ 是积分变量，终点 t 可变。金色竖线表示小时间段对速度变化的贡献，数值按解析式 v(t) = t² 计算。
+3. 以三角形面积复核 2 s 末的速度 4 m/s。此处能用三角形是因为加速度随时间线性变化，且初值为零。
+4. 对速度积分。下图是抛物线，曲线下面积为 x(t) − x₀ = t³/3。小球中心随坐标移动，2 s 末在 8/3 m。
+5. 先看 1 s 的状态，拖动或播放，再揭示分界线。前后两秒的位移分别是 1/3、7/3 m。追问为什么两秒内的平均速度不是首末速度的算术平均值。
+
+### 教学与视觉参考
+
+- [Khan Academy 加速度图像视频](https://www.youtube.com/watch?v=DD58B2siDv0)与[变加速积分例题](https://www.youtube.com/watch?v=p4KK8yLCdfI)。把图像估算和逐次积分安排成交叉验证。
+- [GeoGebra 运动图像](https://www.geogebra.org/m/gwgqusaw)与[Physics Classroom 图像挑战](https://www.physicsclassroom.com/Physics-Interactives/1-D-Kinematics/Graph-That-Motion)。转化为可重试的面积判断和同一时间轴驱动的双图。
+- [杉本博司摄影展](https://www.columbiamuseum.org/hiroshi-sugimoto)与[MoMA 海报集 Word and Image](https://www.moma.org/documents/moma_catalogue_2753_300299007.pdf)。用水平标尺稳定画面，用两组不同方向的排线区分正确面积和多算的部分。图形与动画本地绘制，放映无需联网。
+
 ## 本节后续覆盖计划
 
-- 变加速直线运动。例 1.6。联系参考课件第 43–55 页的积分、消参和方向判断。
 - 学校《习题-上册》第一章第 6 题用于从运动方程求加速度及轨迹，第 1、2、7 题用于从加速度反求运动，第 5 题用于约束关系。第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
 
 ## 研究与转化

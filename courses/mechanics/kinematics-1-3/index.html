@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./winter.css">
 <link rel="stylesheet" href="./harbor.css">
 <link rel="stylesheet" href="./rail.css">
+<link rel="stylesheet" href="./ramp.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -721,6 +722,52 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 11 页，式（1.27）至（1.29），想想看 1.11。把第 ③ 组方程用于斜轨上的理想小车，沿轨道读坐标，黄色三角标记所在位置为质点。红箭头表示速度。斜轨为教学情境，按给定运动方程演示，不讨论动力来源。其余三组的加速度分别为 0、6−24t、12/t⁴−8/t³，第四组 t≠0。速度与加速度同号时速率增大，异号时减小，转向瞬间速度为零但加速度不为零。x₀=0 时可略去初始坐标项。匀速运动是 a=0 的特例。对照 1 s 和 3 s，两次坐标都是 10 m，速度分别为 +4 和 −4 m/s。下一页接例 1.6。</aside>
+</section>
+<section class="ramp" id="mk-1-3-09" data-step="0" data-background-color="#071b31">
+  <div class="rp-copy">
+    <div class="rp-meta">§ 1.3　 /　例 1.6　　变加速直线运动</div>
+    <h1>加速度在变，怎么算？</h1>
+    <p>质点从原点静止出发，沿 \(x\) 轴运动。<br>加速度 \(a(t)=2t\)（采用 SI 单位）。</p>
+    <div class="rp-story">
+      <div>
+        <h2>求 \(2\,\mathrm s\) 末的速度和位置。</h2>
+        <p>先猜一猜，速度是多少？</p>
+        <button data-v="8">8 m/s</button> <button data-v="4">4 m/s</button>
+        <p id="rp-hint" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>速度增加了多少？</h2>
+        <p>由 \(a=\mathrm dv/\mathrm dt\)，累加每一小段<br>时间内的速度变化。</p>
+        <p class="rp-gold">\( \displaystyle v(t)-v_0=\int_0^t 2\tau\,\mathrm d\tau=t^2 \)</p>
+        <p>初速度为零，所以 \(v(t)=t^2\)。</p>
+      </div>
+      <div hidden>
+        <h2>为什么多算了一倍？</h2>
+        <p>把末值 \(4\,\mathrm{m/s^2}\) 当成全程加速度，<br>就会算出整个矩形的面积。</p>
+        <p>速度增量只对应下方的三角形。</p>
+        <p class="rp-gold">\( \displaystyle v(2)=\tfrac12\times2\times4=4\,\mathrm{m/s} \)</p>
+      </div>
+      <div hidden>
+        <h2>速度曲线下的面积就是位移。</h2>
+        <p>由 \(v=\mathrm dx/\mathrm dt\)，且  \(x_0=0\)。</p>
+        <p class="rp-blue">\( \displaystyle x(t)-x_0=\int_0^t \tau^2\,\mathrm d\tau=\frac{t^3}{3} \)</p>
+        <p>\( \displaystyle x(2)=\frac83\,\mathrm m\approx2.67\,\mathrm m \)</p>
+      </div>
+      <div hidden>
+        <h2>比较蓝色面积，哪一秒走得远？</h2>
+        <p class="rp-gold">\(v(t)=t^2,\quad v(2)=4\,\mathrm{m/s}\)</p>
+        <p class="rp-blue">\(x(t)=t^3/3,\quad x(2)=\tfrac83\,\mathrm m\)</p>
+        <button id="rp-reveal" aria-expanded="false">查看答案</button>
+        <p id="rp-answer" hidden>\(\tfrac13\,\mathrm m\) 与 \(\tfrac73\,\mathrm m\)，后段是前段的 \(7\) 倍。</p>
+      </div>
+    </div>
+  </div>
+  <svg class="rp-art" data-layout-unit="运动图与位置标尺" viewBox="0 0 1600 900" role="img" aria-label="加速度直线下的面积为速度增量，速度抛物线下的面积为位移。下方标尺显示质点位置。"></svg>
+  <div class="rp-controls" hidden>
+    <output id="rp-time"></output><input type="range" min="0" max="2" step="0.01" value="1" aria-label="时刻（秒）"><button id="rp-play">播放</button>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗《大学物理》上册第 11–12 页，例 1.6。各式采用 SI 数值，2t 的系数单位是 m/s³。先让学生投票，选 8 时观察虚线矩形。τ 是积分变量，t 是上限。两个面积都是有符号的变化量，本题两个初值恰好都为零。第二幅图纵轴是速度，不能再用三角形面积。末步请先预测，再拖动或播放。圆心指示位置，短刻线每格 0.1 m。追问若只改变 x₀，哪幅图会变？两张时间图都不变，位置标记平移。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

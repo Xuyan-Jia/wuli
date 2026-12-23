@@ -1,3 +1,4 @@
+import {initRamp} from "./ramp.js";
 import {initRail} from "./rail.js";
 import {initHarbor} from "./harbor.js";
 import {initWinter} from "./winter.js";
@@ -97,6 +98,7 @@ createSlides().then(deck=>{
   initWinter(deck);
   initHarbor(deck);
   initRail(deck);
+  initRamp(deck);
   function update(){
     const n=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=n;

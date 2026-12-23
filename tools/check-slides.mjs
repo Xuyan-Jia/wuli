@@ -768,6 +768,40 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.keyboard.press('ArrowLeft');
     await harbor.waitFor();
     console.log(mode,viewport.width,'§1.3 P08 signed area, reversal, quiz and playback passed');
+    await page.keyboard.press('ArrowRight');
+    await rail.waitFor();
+    for(let i=0;i<7;i++)await page.keyboard.press('ArrowRight');
+    const ramp=page.locator('#mk-1-3-09.present');
+    await ramp.waitFor();
+    for(const n of [0,1,2,3,4,3,2,1,0]){
+      const prev=Number(await ramp.getAttribute('data-step'));
+      if(n!==prev)await page.keyboard.press(n>prev?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-3-09[data-step="'+n+'"]');
+      assert.equal(await ramp.locator('.katex-error').count(),0);
+      if(n===0){
+        await ramp.locator('[data-v="8"]').click();
+        assert.ok(await ramp.locator('#rp-excess').isVisible());
+        await ramp.locator('[data-v="4"]').click();
+        assert.match(await ramp.locator('#rp-hint').innerText(),/三角形/);
+      }
+      if(n===4){
+        const slider=ramp.locator('input'), toggle=ramp.locator('#rp-play');
+        await slider.fill('0');
+        await slider.blur();
+        await toggle.click();
+        await page.waitForFunction(()=>Number(document.querySelector('.ramp.present input').value)>0);
+        await toggle.click();
+        await slider.fill('1');
+        await slider.blur();
+        assert.deepEqual(await ramp.locator('.rp-live text').allTextContents(),['Δv = 1.00 m/s','Δx = 0.33 m']);
+        await ramp.locator('#rp-reveal').click();
+        assert.deepEqual(await ramp.locator('.rp-live text').allTextContents(),['Δv = 4.00 m/s','Δx = 2.67 m']);
+        assert.ok(await ramp.locator('#rp-answer').isVisible());
+      }
+    }
+    await page.keyboard.press('ArrowLeft');
+    await rail.waitFor();
+    console.log(mode,viewport.width,'§1.3 P09 double integration and playback passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}
