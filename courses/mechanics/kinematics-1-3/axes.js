@@ -1,3 +1,4 @@
+import {initNorm} from "./norm.js";
 import {initLedge} from "./ledge.js";
 import {initRadar} from "./radar.js";
 import {initTrace} from "./trace.js";
@@ -113,6 +114,7 @@ createSlides().then(deck=>{
   initTrace(deck);
   initRadar(deck);
   initLedge(deck);
+  initNorm(deck);
   function update(){
     const n=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=n;

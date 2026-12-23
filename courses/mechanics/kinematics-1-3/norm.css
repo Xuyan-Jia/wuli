@@ -1,0 +1,17 @@
+.reveal .slides>section.normdial{width:1600px;height:900px;overflow:hidden;background:radial-gradient(circle at 76% 44%,#224267,#0d213e 40%,#0c1830 80%);color:#fff6df;text-align:left}
+.nd-copy{position:absolute;left:66px;top:51px;width:756px;font:40px/1.48 var(--r-main-font)}
+.nd-meta,.nd-foot{font:29px KaTeX_Main,var(--r-main-font);letter-spacing:3px;color:#edcb8c}
+.nd-foot{position:absolute;top:793px;right:53px;width:690px;text-align:center}
+.reveal .normdial h1{font:400 74px/1.23 'Zhuque Fangsong',serif;white-space:nowrap;color:#fff5dc;margin:34px 0 30px}
+.nd-story{border-top:1px solid #b79e75;padding-top:16px}
+.reveal .normdial h2{font:600 43px/1.35 var(--r-main-font);color:#ffd385;margin:21px 0}
+.normdial .nd-copy p{margin:21px 0}
+.normdial .katex{font-size:1.04em}
+.nd-pairs{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;color:#8de7ef}
+.normdial button{font:40px KaTeX_Main,var(--r-main-font);padding:9px 20px;margin-right:15px;cursor:pointer;border:2px solid #d0b584;background:#162e4a;color:#fff5da}
+.normdial button:hover,.normdial button[aria-pressed=true]{color:#112745;background:#ffcf7b}
+.nd-gold{color:#ffda91}
+#nd-hint,#nd-components,#nd-check,#nd-values{color:#8de7ef;font:40px/1.45 KaTeX_Main,var(--r-main-font)}
+#nd-values{display:block;white-space:pre-line;margin-top:20px}
+.nd-controls input{display:block;width:655px;margin:24px 0;height:36px;cursor:pointer;accent-color:#ffcc72}
+.nd-art{position:absolute;top:0;right:0;width:800px;height:900px;pointer-events:none;fill:#fff4cd;font:38px KaTeX_Main,var(--r-main-font)}
