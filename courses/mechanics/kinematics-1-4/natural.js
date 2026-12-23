@@ -1,3 +1,4 @@
+import {bindTurn} from "./turn.js";
 import {createSlides} from '../../../shared/components/slides.js';
 
 const R=120, radius=272, origin=135, P=origin+180/Math.PI;
@@ -123,6 +124,7 @@ choice.forEach(b=>b.onclick=()=>{
 });
 directions.forEach(b=>b.onclick=()=>{b.blur();select(directions,b);draw()});
 createSlides().then(deck=>{
+  bindTurn(deck);
   function update(){
     stop();
     if(deck.getCurrentSlide()!==ink)return;

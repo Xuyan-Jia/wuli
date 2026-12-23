@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./natural.css">
+<link rel="stylesheet" href="./turn.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -62,6 +63,55 @@
   <output id="cv-meter"></output>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 12–13 页，式（1.30）至（1.32）。轨道是已知的平面曲线。车头白点表示质点，示意圆弧半径 120 m。以 O′ 为弧长原点，正向按图示，坐标可以为负。沿轨道量出的路程只有在不折返时才等于自然坐标增量的绝对值。比值按 2 sin(θ/2)/θ 计算，θ 用弧度。靠近时虚线辅助延长弦的方向。若从负侧取点，位移与坐标增量同时反号，商仍趋于切线正向。末步固定 P 比较两种经过方式，白箭头表示单位切向量，黄箭头表示速度，二者标尺不同。</aside>
+</section>
+<section id="mk-1-4-02" class="turn" data-step="0" data-background-color="#092632">
+  <svg class="tn-scene" viewBox="0 0 1600 900" role="img" aria-label="圆弧轨道上两点的切向速度，下方将速度平移到同一起点比较。" data-layout-unit="夜行列车与速度矢量图"></svg>
+  <div class="tn-copy">
+    <div class="cv-meta">§ 1.4　 /　自然坐标　　圆周运动的加速度</div>
+    <h1>匀速过弯，也有加速度吗？</h1>
+    <div class="tn-story">
+      <div>
+        <p>列车以 \(12\,\mathrm{m/s}\) 的速率驶过圆弧。<br>看车头的白箭头，它一直沿着切线。</p>
+        <button id="tn-run">播放过弯</button>
+        <h2>从 \(P\) 到 \(Q\)，速度变了吗？</h2>
+        <button data-guess="no">没变</button><button data-guess="yes">变了</button>
+        <p id="tn-feedback" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>把两个速度的起点对齐。</h2>
+        <p>从初速度的末端指向末速度的末端，<br>就得到速度的变化量。</p>
+        <p class="tn-eq">\(\Delta\vec v=\vec v_Q-\vec v_P\)</p>
+        <p>即使两支箭头等长，只要方向不同，<br>它们的差就不为零。</p>
+        <button data-rate="12">匀速</button><button data-rate="18">提速</button><button data-rate="6">减速</button>
+      </div>
+      <div hidden>
+        <h2>速度的变化可以分两步看。</h2>
+        <p><b>先转向</b>　保持初速率，把初速度转到<br>末速度的方向，箭头尖端落在 \(E\)。</p>
+        <p><em>再变速</em>　沿这个方向改变箭头长度。</p>
+        <p class="tn-eq">\(\Delta\vec v=\color{#69e8df}{\Delta\vec v_n}+\color{#ffbb61}{\Delta\vec v_\tau}\)</p>
+        <button data-rate="18">提速</button><button data-rate="12">匀速</button><button data-rate="6">减速</button>
+        <p>提速时，这两项已经垂直了吗？</p>
+      </div>
+      <div hidden>
+        <h2>让 \(Q\) 沿轨道靠近 \(P\)。</h2>
+        <p>当 \(\Delta t\to0\)，转向项趋向内法线，<br>变速项趋向切线，两者逐渐垂直。</p>
+        <p>把两项分别除以 \(\Delta t\)，再取极限。</p>
+        <p class="tn-eq">\(\vec a=\color{#69e8df}{\vec a_n}+\color{#ffbb61}{\vec a_\tau}\)</p>
+        <input type="range" id="tn-slider" min="0" max="100" value="0" aria-label="Q 靠近 P 的进度">
+        <button id="tn-near">靠近 P</button><button id="tn-reset">重新拉开</button>
+      </div>
+      <div hidden>
+        <h2>匀速过弯，仍有法向加速度。</h2>
+        <p><b>法向加速度</b>　指向圆心，使速度转向。</p>
+        <p><em>切向加速度</em>　沿切线，改变速率。</p>
+        <p class="tn-eq">\(\vec a=\color{#69e8df}{a_n\vec n}+\color{#ffbb61}{a_\tau\vec\tau}\)</p>
+        <p>同一位置、同一速率，若列车制动，<br>合加速度会偏向哪一侧？</p>
+        <button data-drive="0">匀速</button><button data-drive="1">提速</button><button data-drive="-1">制动</button>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 13–14 页，图 1.13、1.14。沿用半径 120 m 的圆轨道，取行驶方向为正。初速率 12 m/s。速度图中先等长转向，再沿末速度方向变长或变短，这是一种矢量分解，不代表两个过程在时间上分开。有限间隔内两项一般不正交。靠近演示取切向加速度恒定，两个增量用相同的放大倍数显示。末步回到 P，白色为速度，青色为法向加速度，橙色为切向加速度，粉色为合加速度。速度与加速度用不同标尺。下一页由速度三角形推导法向加速度大小。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

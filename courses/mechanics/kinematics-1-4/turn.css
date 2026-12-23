@@ -1,0 +1,15 @@
+.reveal .slides>section.turn{width:1600px;height:900px;overflow:hidden;text-align:left;background:#092632;color:#fff3d8}
+.tn-scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font:40px KaTeX_Main,var(--r-main-font);fill:#fff5de}
+.tn-scene text{paint-order:stroke;stroke:#092632;stroke-width:7px;stroke-linejoin:round}
+.tn-copy{position:absolute;left:64px;top:59px;width:755px;font:40px/1.42 var(--r-main-font)}
+.turn .cv-meta,.turn b,#tn-feedback{color:#69e8df}
+.reveal .turn h1{color:#fff1d4;font:400 63px/1.3 'Zhuque Fangsong',serif;margin:33px 0 30px;white-space:nowrap}
+.tn-story{border-top:2px solid #749590;padding-top:10px}
+.reveal .turn h2{color:#ffbb61;font:600 44px/1.4 var(--r-main-font);margin:22px 0}
+.turn .tn-story p{margin:23px 0}
+.turn em{font-style:normal;font-weight:600;color:#ffbb61}
+.turn .katex{font-size:1.04em}
+.turn .tn-eq{font-size:49px}
+.turn button{font:40px KaTeX_Main,var(--r-main-font);padding:10px 20px;border:2px solid #ffce82;color:#ffce82;background:#092632;margin-right:18px;cursor:pointer}
+.turn button:hover,.turn button[aria-pressed=true]{background:#ffce82;color:#092632}
+#tn-slider{display:block;width:635px;height:40px;accent-color:#ffbb61;margin:18px 0;cursor:pointer}
