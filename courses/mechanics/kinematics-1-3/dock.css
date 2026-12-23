@@ -1,0 +1,19 @@
+.reveal .slides>section.dock{width:1600px;height:900px;overflow:hidden;background:#fff3d6;color:#103e49;text-align:left}
+.dk-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:#103e49;font:italic 42px KaTeX_Main}
+.dk-copy{position:absolute;left:64px;top:40px;width:804px;font:40px/1.45 var(--r-main-font)}
+.dk-meta{font:28px KaTeX_Main,var(--r-main-font);letter-spacing:3px;color:#176461}
+.reveal .dock h1{font:400 67px/1.24 'Zhuque Fangsong',serif;white-space:nowrap;color:#103e49;margin:11px 0 16px}
+.reveal .dock h2{font:600 43px/1.3 var(--r-main-font);color:#a33719;margin:11px 0}
+.dock .katex{font-size:1.04em}
+.dock .dk-copy p{margin:11px 0}
+.dock .dk-key{color:#00665e;font-size:43px}
+.dock button{font:40px KaTeX_Main,var(--r-main-font);background:#fff6dd;color:#103e49;border:2px solid #195862;margin-right:16px;padding:8px 21px;cursor:pointer}
+.dock button:hover,.dock button[aria-pressed=true]{color:#fff5d8;background:#105960}
+#dk-hint,#dk-reason{color:#00665e}
+.dk-bar{position:absolute;top:768px;left:62px;display:flex;align-items:center;gap:36px;color:#fffbdf;font:40px KaTeX_Main,var(--r-main-font);white-space:pre}
+#dk-controls:not([hidden]){display:flex;align-items:center;gap:18px}
+#dk-controls input{direction:rtl;accent-color:#ffbf50;width:254px;cursor:pointer;height:48px}
+#dk-controls button{padding:7px 15px}
+.dock .dk-note{font-size:40px}
+#dk-hint:empty,#dk-hint:not(:empty)+#dk-readings{display:none}
+.dock #dk-hint{color:#fff7d8}

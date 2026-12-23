@@ -192,9 +192,27 @@
 - [相图绘制视频](https://www.youtube.com/watch?v=tunQq96hxck)和 [PhET 振子探究活动](https://phet.colorado.edu/ja/activities/3656)。把图上取点、直线运动与方向预测结合，加入相同位置切换速度方向的挑战。
 - [古根海姆馆藏康定斯基《几个圆》](https://www.guggenheim.org/artwork/1992)、[考尔德悬挂雕塑照片](https://roundmuseum.com/node/3403)。用深色背景、透明圆面和细线组织画面。金色和青色两段分别表示正、负速度。所有图形及动画在本地绘制，未嵌入外部图片和播放器。
 
+## P13 匀速收绳，船也匀速吗？
+
+学校《习题-上册》第一章第 5 题。核对原题与随附的勾股关系求导图。绳绷紧且不可伸长，忽略定滑轮半径，系绳点在水面，船沿水平直线运动。离岸距离 s 取离岸方向为正，h、s、收绳速率 v₀ 均为正。
+
+1. 先选速率增大、减小或不变。追问匀速缩短的究竟是哪一段。
+2. 斜绳长 L 满足 L² = s² + h²，L 的一阶导数为 −v₀，二阶导数为零。
+3. 对时间求导，船速 v = −ds/dt = v₀L/s。注意区分坐标变化率与速率。
+4. 几何验证。将船速投影到斜绳方向得 v cos θ = v₀。若误将 v₀ 投影到水平，船速会小于 v₀，与导数结果矛盾。
+5. 再求导得 s d²s/dt² = v₀² − v²。加速度指向岸，大小为 v₀²h²/s³。
+6. 固定 h = 3 m、v₀ = 1 m/s，按绳长匀速减小计算船的位置。距岸 4 m、2 m 的加速度大小分别为 9/64、9/8 m/s²，后者为前者的 8 倍。显示值经过舍入。趋近零距离时模型发散，演示区间为 6 m 到 1.5 m。
+
+### 教学与视觉参考
+
+- [GeoGebra 收绳演示](https://www.geogebra.org/m/EBxvxtvj)和[定滑轮拉船讲解视频](https://www.youtube.com/watch?v=7v_sonMuOEw)。将绳长约束、方向判断、两次求导与可重试的预测题结合，提供定点比较和连续收绳两种操作。
+- [英国铁路 Polperro 港口海报](https://antikbar.co.uk/products/cornwall-british-railways-gyrth-russell-polperro-harbour-pt4175)和[美国国家美术馆 Winslow Homer 教育图册](https://www.nga.gov/content/dam/ngaweb/Education/learning-resources/an-eye-for-art/AnEyeforArt-WinslowHomer.pdf)。借鉴港口分层色面和船体剪影，留出斜绳及水平投影。海港、船只、灯塔与动画均用本地 SVG 和脚本绘制。
+
+独立回归测试从仓库根目录运行 `node courses/mechanics/kinematics-1-3/check-dock.mjs`，使用与全站测试相同的 Chromium 路径环境变量。
+
 ## 本节后续覆盖计划
 
-- 学校《习题-上册》第一章第 6 题用于从运动方程求加速度及轨迹，第 5 题用于约束关系。第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
+- 学校《习题-上册》第一章第 6 题用于从运动方程求加速度及轨迹。第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
 
 ## 研究与转化
 
