@@ -109,8 +109,15 @@
 - 教学研究：[MIT RES.8-009 Problem Set 2 Solutions](https://ocw.mit.edu/courses/res-8-009-introduction-to-oscillations-and-waves-summer-2017/mitres_8_009su17_soln_2.pdf#page=2) 两端固定弹簧回复力加和，[MIT 8.01L Springs](https://ocw.mit.edu/courses/8-01l-physics-i-classical-mechanics-fall-2005/7ab5ad88c5f1229757ecc4b79358c715_lec11.pdf#page=1) 拉压方向与串联刚度，[UMD Elasticity demonstrations](https://lecdem.physics.umd.edu/b/b4.html) 的连接构型预测，[UMD Air Track Gliders](https://lecdem.physics.umd.edu/g/g2/1736-g2-26.html) 的同时释放实验（该研究是耦合多振子，课件是独立单自由度系统）。转化为带符号位移及同一时标的可操作比较实验。
 - 艺术科技研究：[Eadweard Muybridge, MoMA](https://www.moma.org/artists/4192-eadweard-j-muybridge) 的等时序列和横向对照，[Science Museum Group Circular spring balance](https://collection.sciencemuseumgroup.org.uk/objects/co2340/circular-spring-balance-late-18th-century) 的机械形变与标尺，[Cooper Hewitt Branching Out](https://www.cooperhewitt.org/2017/10/04/branching-out/) 的科学几何生成结构。以工程正投影的两条轨道、不同材质色、共有坐标标尺和两条波形在同一时标内交织表达结构与节律，全部计算原创，无复制素材。
 
+### P16 相遇在哪里？
+
+- 教材印刷页116 想6.9，参考课件单摆与初始条件知识。A、B 单摆等长、等质量，从平衡位置 O 分别向左拉小角 θ₀、向右拉 2θ₀，同时无初速释放。向右为正，以小角度模型得 ω=√(g/l)、T=2π√(l/g)，θ_A=−θ₀cosωt、θ_B=2θ₀cosωt。首次相遇条件为 θ_A=θ_B，即 3θ₀cosωt=0，ωt=π/2，t=T/4，θ_A=θ_B=0，故在 O 点。此时切向速度 v_A=lωθ₀、v_B=−2lωθ₀，速率比2、方向相反；切向加速度为零，但向心加速度 v²/l 不为零。初始角度公式取弧度。小角度近似而非有限角度精确等时，2°与4°的周期修正约0.0076%与0.0305%；不夸大微小误差。本题关注第一次相遇，不展开碰撞行为。
+- 双摆图共享支点和摆长310px，按真实几何坐标绘制（点质点的标记大小仅为示意），可理解为独立摆动平面的投影。角度放大标尺为角坐标、非物体空间位置，统一43.2px/°，时间图固定±5°及共同 t/T=0–1/2。θ₀ 从0.5°至2.5°，保证2θ₀≤5°。切向速度统一53px/(lωθ₀)，显示幅值与方向，预测、共同时间释放、拖动、暂停、复位、逆序放映均可操作。
+- 教学研究：[MIT 8.03 Two Pendulums with Different Amplitudes](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-1-video-pop3/index.html) 的双摆同步演示，[PhET Pendulum Lab](https://phet.colorado.edu/en/simulations/pendulum-lab/) 的小角度、同摆长变量控制，[OpenStax University Physics §15.4](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) 的周期与近似限制；落地为角位移放大读数、同步时间曲线、初相及速度反向比较。
+- 艺术研究：[Smithsonian Berenice Abbott Pendulum (Small Arc)](https://americanhistory.si.edu/collections/object/nmah_1321952) 通过光迹记录摆动，[Met Georges Demeny Fencer](https://www.metmuseum.org/art/collection/search/291656) 的连续曝光将不可见的动作规律变为清晰图像，[Science Museum Group Henry Sully marine timekeeper](https://collection.sciencemuseumgroup.org.uk/objects/co8558017) 的精密计时仪器和等时问题。以两色细绳、比例标尺和双曲线交点构成原创计算图版，保留实际小摆角而不把夸张几何误作真实角度。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 教材想6.9（同摆长不同小角振幅单摆），参考课件复摆及浮船等物理模型、学校习题2（页116及参考课件）。
+1. 参考课件复摆及浮船等物理模型、学校习题2（页116及参考课件）。
 2. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
 3. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
