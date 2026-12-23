@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="./energy-exchange.css">
 <link rel="stylesheet" href="./energy-average.css">
 <link rel="stylesheet" href="./energy-position.css">
+<link rel="stylesheet" href="./energy-graph.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -2208,6 +2209,95 @@
   <div class="vposen-foot">教材想 6.10、6.13 · 能量守恒 · 势能曲线</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷117页思考6.10，取水平弹簧原长处 O 为原点，x=2.0cm 时动能3J、弹性势能2J，问①x=0 动能，②x=−A 势能，③x=−2.0cm 势能。无耗散时 E=3+2=5J。①E_p(0)=0，E_k=5J；②端点速度为零，E_p=5J；③E_p=½kx² 为偶函数，E_p(−2.0cm)=E_p(2.0cm)=2J。由给定势能点求 k=2×2/(.02²)=10000N/m（在图上用 x 的厘米数表示 E_p=.5x² J），A=√(2E/k)=.0316228m=√10cm。图中 E_p 随 x 成抛物线，水平 E=5J，E_k=E−E_p 是同一 x 处两线间的竖直距离；铜色段从0到E_p、青色段从E_p到E，灰色斜线区 E_p>E，物块不可达；x=±A 是转向点。图的横轴88.125px/cm、纵轴35px/J；下方弹簧图沿同一 x 尺度绘制，固定壁和质点标记大小为示意，不提供速度方向。探针是位置选择，不是时间演化；同一位置速率固定但方向不定。想6.13：振子按 x=Acos(ωt+φ) 作SHM，何处 E_p=E_k？等于总能量一半，可得 ½kx²=¼kA²，因此 x=±A/√2，两个对称位置，本题 ±√5cm。瞬时等能并非周期平均相等。想6.11、6.12另外用时间图教学。</aside>
+</section>
+<section id="mk-6-1-23" class="vibration-energy-graph" data-step="0" data-background-color="#f4efe5" aria-label="由位移时间图判断动能势能的大小与趋势，教材想6.11、6.12">
+  <div class="vengraph-copy">
+    <p class="vengraph-meta">悟理　/　§6.1　简谐振动　/　23</p>
+    <h1>曲线里的能量</h1>
+    <div class="vengraph-story">
+      <div>
+        <h2>想 6.11：先判断大小。</h2>
+        <p>质点沿 x 轴作简谐振动。</p>
+        <p>图中 1、3、5 点与 2、4、6 点对应的动能、势能，分别是最大、零，还是介于两者之间？</p>
+        <p>注意：曲线高度是位移，切线斜率才是速度。</p>
+      </div>
+      <div hidden>
+        <h2>看高度，也看斜率。</h2>
+        <p>1、3、5：通过平衡位置，位移为零，速率最大。</p>
+        <div class="vengraph-equation vengraph-highlight">\(E_p=0,\quad E_k=E\)</div>
+        <p>2、4、6：位于正负端点，速度为零，位移大小最大。</p>
+        <div class="vengraph-equation">\(E_p=E,\quad E_k=0\)</div>
+      </div>
+      <div hidden>
+        <h2>想 6.12：再判断变化。</h2>
+        <p>图中 a、b 两点所对应的时刻，动能、势能在增大、减小，还是变化率为零？</p>
+        <p>再判断 c、d 两点。</p>
+        <p>质点正在靠近，还是远离平衡位置？</p>
+      </div>
+      <div hidden>
+        <h2>变化由 x 与 v 决定。</h2>
+        <div class="vengraph-equation vengraph-copper">\(\dot E_p=\frac{\mathrm dE_p}{\mathrm dt}=kxv\)</div>
+        <div class="vengraph-equation vengraph-teal">\(\dot E_k=-kxv\)</div>
+        <p>a、c：靠近平衡位置，势能减小，动能增大。</p>
+        <p>b、d：远离平衡位置，势能增大，动能减小。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vengraph-lab" data-no-advance>
+    <svg class="vengraph-figure" viewBox="0 0 854 580" role="img" aria-label="教材想6.11与6.12的位移时间曲线、局部切线、能量大小与变化趋势">
+      <defs>
+        <pattern id="vengraph-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8da8a2" stroke-opacity=".13"/></pattern>
+        <clipPath id="vengraph-clip"><rect x="100" y="58" width="715" height="290"/></clipPath>
+      </defs>
+      <rect width="854" height="580" rx="4" fill="#213139"/><rect width="854" height="580" rx="4" fill="url(#vengraph-grid)"/>
+      <text id="vengraph-title" x="31" y="43" class="vengraph-cap">想 6.11 · 位移—时间图</text>
+      <path d="M529 32H554" stroke="#edb77e" stroke-width="3"/><text x="566" y="41" class="vengraph-small vengraph-pot">位移</text>
+      <path d="M696 32H721" stroke="#a0d9d1" stroke-width="3"/><text x="733" y="41" class="vengraph-small vengraph-kin">切线</text>
+      <text x="31" y="149" class="vengraph-axis">x/A</text>
+      <path d="M100 86H810M100 206H810M100 326H810M182.5 65V346" stroke="#92b0a5" stroke-opacity=".65" stroke-width="1.5" fill="none"/>
+      <path d="M265 86V346M347.5 86V346M430 86V346M512.5 86V346M595 86V346M677.5 86V346M760 86V346" stroke="#85a59c" stroke-opacity=".35" stroke-dasharray="4 6" fill="none"/>
+      <g class="vengraph-axis" text-anchor="end"><text x="85" y="94">1</text><text x="85" y="214">0</text><text x="85" y="334">−1</text></g>
+      <g id="vengraph-group-one">
+        <path id="vengraph-curve-one" stroke="#f3cc98" stroke-width="4" fill="none" clip-path="url(#vengraph-clip)"/>
+        <g fill="#f1c487" stroke="#213139" stroke-width="1.8"><circle id="vengraph-point-1" r="6.8"/><circle id="vengraph-point-2" r="6.8"/><circle id="vengraph-point-3" r="6.8"/><circle id="vengraph-point-4" r="6.8"/><circle id="vengraph-point-5" r="6.8"/><circle id="vengraph-point-6" r="6.8"/></g>
+        <g class="vengraph-axis" text-anchor="middle"><text id="vengraph-label-1">1</text><text id="vengraph-label-2">2</text><text id="vengraph-label-3">3</text><text id="vengraph-label-4">4</text><text id="vengraph-label-5">5</text><text id="vengraph-label-6">6</text></g>
+      </g>
+      <g id="vengraph-group-two" visibility="hidden">
+        <path id="vengraph-curve-two" stroke="#f3cc98" stroke-width="4" fill="none" clip-path="url(#vengraph-clip)"/>
+        <g fill="#f1c487" stroke="#213139" stroke-width="1.8"><circle id="vengraph-point-a" r="6.8"/><circle id="vengraph-point-b" r="6.8"/><circle id="vengraph-point-c" r="6.8"/><circle id="vengraph-point-d" r="6.8"/></g>
+        <g class="vengraph-axis" text-anchor="middle"><text id="vengraph-label-a">a</text><text id="vengraph-label-b">b</text><text id="vengraph-label-c">c</text><text id="vengraph-label-d">d</text></g>
+      </g>
+      <path id="vengraph-guide" stroke="#e5e8d2" stroke-opacity=".52" stroke-dasharray="4 5" stroke-width="1.4" fill="none"/>
+      <path id="vengraph-x-line" stroke="#edb77e" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
+      <path id="vengraph-tangent" stroke="#a0d9d1" stroke-width="4" fill="none" clip-path="url(#vengraph-clip)"/>
+      <circle id="vengraph-probe" r="11" fill="#213139" stroke="#f1e6ca" stroke-width="2.5"/>
+      <g class="vengraph-axis" text-anchor="middle"><text x="182.5" y="370">0</text><text x="347.5" y="370">1/2</text><text x="512.5" y="370">1</text><text x="677.5" y="370">3/2</text></g><text x="822" y="370" text-anchor="end" class="vengraph-axis">t/T</text>
+      <path d="M31 384H823M290 397V551" stroke="#a1b6a9" stroke-opacity=".4"/>
+      <text id="vengraph-selected" x="31" y="423" class="vengraph-cap">点 1</text>
+      <text id="vengraph-x-sign" x="31" y="479" class="vengraph-sign vengraph-pot">x = 0</text>
+      <text id="vengraph-v-sign" x="31" y="529" class="vengraph-sign vengraph-kin">v &gt; 0</text>
+      <g id="vengraph-question">
+        <text x="322" y="450" class="vengraph-cap">动能、势能各有多大？</text>
+        <text x="322" y="507" class="vengraph-small">先读位置与斜率，再作答。</text>
+      </g>
+      <g id="vengraph-answers" visibility="hidden">
+        <text x="320" y="420" class="vengraph-cap vengraph-pot">势能 Eₚ</text><text id="vengraph-p-result" x="822" y="420" text-anchor="end" class="vengraph-indicator vengraph-pot">零</text>
+        <rect x="320" y="436" width="345" height="22" rx="1" fill="#18252c" stroke="#8aa599" stroke-opacity=".8"/>
+        <rect id="vengraph-potential-bar" x="320" y="436" height="22" fill="#edb77e"/>
+        <text x="320" y="493" class="vengraph-cap vengraph-kin">动能 Eₖ</text><text id="vengraph-k-result" x="822" y="493" text-anchor="end" class="vengraph-indicator vengraph-kin">最大</text>
+        <rect x="320" y="509" width="345" height="22" rx="1" fill="#18252c" stroke="#8aa599" stroke-opacity=".8"/>
+        <rect id="vengraph-kinetic-bar" x="320" y="509" height="22" fill="#a0d9d1"/>
+        <text x="320" y="554" class="vengraph-axis">0</text><text x="665" y="554" class="vengraph-axis" text-anchor="end">E</text>
+      </g>
+    </svg>
+    <div class="vengraph-control" id="vengraph-buttons-one"><span>选点</span><button type="button" data-energy-graph-point="1" aria-pressed="true">1</button><button type="button" data-energy-graph-point="2" aria-pressed="false">2</button><button type="button" data-energy-graph-point="3" aria-pressed="false">3</button><button type="button" data-energy-graph-point="4" aria-pressed="false">4</button><button type="button" data-energy-graph-point="5" aria-pressed="false">5</button><button type="button" data-energy-graph-point="6" aria-pressed="false">6</button></div>
+    <div class="vengraph-control" id="vengraph-buttons-two" hidden><span>选点</span><button type="button" data-energy-graph-point="a" aria-pressed="true">a</button><button type="button" data-energy-graph-point="b" aria-pressed="false">b</button><button type="button" data-energy-graph-point="c" aria-pressed="false">c</button><button type="button" data-energy-graph-point="d" aria-pressed="false">d</button></div>
+    <div class="vengraph-control"><label for="vengraph-time">时间探针</label><input id="vengraph-time" type="range" min="0" max="1750" step="1" value="250" aria-label="位移时间图的时刻"><output id="vengraph-time-read">t/T = 0.250</output></div>
+    <p id="vengraph-note" class="vengraph-note">点击题中点，分别读高度和切线斜率。</p>
+  </div>
+  <div class="vengraph-foot">教材想 6.11、6.12 · 读图与能量变化率</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷页117想6.11、6.12，按原图定性重绘。6.11 原图原点 t=0 对应负端点，采用 x/A=−cos(2πu)、v/(Aω)=sin(2πu)，u=t/T。点1、3、5在 u=.25,.75,1.25，过平衡点 x=0，|v|=Aω，动能最大、势能零。点2、4、6在 u=.5,1,1.5，|x|=A，v=0，势能最大、动能零。高度的绝对值反映 |x|，斜率的绝对值反映速率。6.12 原图从平衡位置向正方向出发；重绘 x/A=sin(2πu)、v/(Aω)=cos(2πu)，a,b,c,d 用 u=.38,.61,.89,1.11 代表原图的符号、斜率及顺序，不声称原教材给出了这些数值。a x>0,v<0；b x<0,v<0；c x<0,v>0；d x>0,v>0。由于 E_p=½kx²，dE_p/dt=kxv，机械能守恒 dE_k/dt=−kxv。a,c 向平衡位置靠近，势能减、动能增；b,d 远离，势能增、动能减。若 x=0 或 v=0，瞬时导数为0，并非在一段时间内能量恒定。两题区别在于问瞬时大小与问变化率；两张图统一时间与位移比例，切线为解析导数，竖距反映位置，条宽为 E_p/E、E_k/E 的定性示意（从模型计算，不是原题给定数值）；滑块位置探针在 u=0–1.75，图中无量纲量仅辅助读图。点按钮保持原题编号；四段揭示，先预测再解释。无耗散理想简谐振动，E 非零。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

@@ -158,8 +158,15 @@
 - 教学研究：[OpenStax §15.2](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion) 与 [§8.4](https://openstax.org/books/university-physics-volume-1/pages/8-4-potential-energy-diagrams-and-stability) 的转向点、能量图竖直距离，[MIT 8.01 Reading Potential Energy Diagrams 实验讲解视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-8-potential-energy-and-energy-conservation/25-3-reading-potential-energy-diagrams/) 的能量图阅读，[PhET Energy Skate Park](https://phet.colorado.edu/en/simulations/energy-skate-park) 的位置与能量条互动；转换为定量势能抛物线探针及统一坐标的水平振子。
 - 艺术科技研究：[Met Dürer《测量法》1525](https://www.metmuseum.org/art/collection/search/349058) 的精确构造线和几何秩序，[Smithsonian 黑板抛物线绘图工具](https://americanhistory.si.edu/collections/object/nmah_904427) 的器械曲线与中点，[Bridwell Library Dürer 测量法展](https://bridwell.omeka.net/exhibits/show/durer/lastbooks/underweysungdermessung) 的数学结构与版画几何。原创铜色曲线、青色动能柱、精密刻线与斜纹边界作为统一视觉语言，未复制外部图像。
 
+### P23 曲线里的能量
+
+- 教材印刷页117想6.11、6.12 两张位移时间图和题干实际核对。6.11 图在 t=0 对应负端点；重绘 x/A=−cos(2πu)，v/(Aω)=sin(2πu)，u=t/T。1、3、5 均过平衡位置，|v|=Aω、E_k最大、E_p=0；2、4、6 在正负端点，|x|=A、v=0、E_p最大、E_k=0。区分图像的高度（位置）与切线斜率（速度），能量看绝对值和平方而非正负。想6.12 从原图出发向正方向运动；重绘 x/A=sin(2πu)，v/(Aω)=cos(2πu)，a、b、c、d 取 u=.38、.61、.89、1.11 仅用于定性复现原图点位（原题不提供精确时刻/位移数据）。a:x>0,v<0；b:x<0,v<0；c:x<0,v>0；d:x>0,v>0。dE_p/dt=kxv，dE_k/dt=−kxv，a、c靠近平衡位置所以势能减小、动能增大；b、d远离平衡位置故势能增大、动能减小。过零或转向点瞬时导数为零，不代表某段时间内能量恒定。
+- 原创统一坐标图版：横轴 t/T 330px/单位、纵轴 x/A 120px/单位，两张图实际曲线、同一时刻高度、解析切线与能量条宽（E_p/E、E_k/E）共用归一化理想模型；教材点按钮保持原编号。连续时间探针选 u=0–1.75，按四拍先作答再揭示，分别读瞬时能量大小、变化率符号；能量条示意结合文字明确增减，不把图中示意点数值声称为教材数据。没有叠加不必要的时间播放，允许逆序揭示。
+- 教学研究：[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 速度斜率，[§15.2](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion) 能量与极端，[Doughty 2013 PhD 研究](https://doras.dcu.ie/19394/) 的简谐振动非线性曲线斜率学习困难，[MIT 8.03 SHM 课堂实物视频](https://www.ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-1-video-pop2/)，[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 的能量、速度关联；落实为先选择图上点并解释高度/切线，后看动态大小与变化标签。
+- 艺术科技研究：[Berenice Abbott《Transformation of Energy》Vassar College](https://emuseum.vassar.edu/objects/4881/transformation-of-energy) 频闪记录使能量交换可见、[Cleveland Museum of Art《Focusing Water Waves》](https://www.clevelandart.org/art/2000.80) 用简洁光迹描绘自然节律、[MoMA《Surface and Light》](https://www.moma.org/explore/inside_out/2012/07/12/surface-and-light-liz-deschenes/) 对光学图像的节奏、细线与对比。以铜色曲线、青色切线、细刻度和明亮选点组织图像，无复制外部图像。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 简谐振动能量思考题6.11、6.12、能量法；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
+1. 简谐振动能量法；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
 2. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
 ## §6.2 谐振动的合成（待制作）
