@@ -1,0 +1,26 @@
+.reveal .slides>section.vsum-opening{width:1600px;height:900px;overflow:hidden;text-align:left;background:#f4efe5;color:#243d43}
+.vsum-copy{position:absolute;left:66px;top:54px;width:536px;font:40px/1.4 var(--r-main-font)}
+.reveal .vsum-opening .vsum-meta{font:26px KaTeX_Main,var(--r-main-font);letter-spacing:1.6px;color:#855b3d;margin:0}
+.reveal .vsum-opening h1{font:400 76px/1.09 'Zhuque Fangsong',serif;letter-spacing:.015em;color:#273d42;margin:28px 0 27px}
+.vsum-story{border-top:2px solid #a49d8f;padding-top:22px}
+.reveal .vsum-opening h2{font:600 44px/1.25 var(--r-main-font);color:#9a4627;margin:0 0 16px;letter-spacing:normal}
+.reveal .vsum-opening .vsum-story p{font:40px/1.36 var(--r-main-font);margin:13px 0;text-wrap:pretty}
+.vsum-equation{font:43px/1.35 KaTeX_Main,var(--r-main-font);white-space:nowrap;margin:9px 0}
+.vsum-equation .katex{font-size:1em}
+.vsum-copper{color:#9a4627}.vsum-teal{color:#206771}.vsum-math{font-family:KaTeX_Main,serif}
+.vsum-emphasis{border-left:6px solid #a06036;background:#eadfcb;padding:6px 14px;color:#813f2b}
+.reveal .vsum-opening .vsum-question{color:#873d28;font-weight:600}
+.vsum-foot{position:absolute;left:66px;bottom:37px;color:#6d675d;font:24px/1.4 var(--r-main-font);letter-spacing:.02em}
+.vsum-lab{position:absolute;left:634px;top:57px;width:920px}
+.vsum-figure{width:920px;height:650px;display:block;font:30px KaTeX_Main,var(--r-main-font);fill:#e7e3d6}
+.vsum-caption{font:37px var(--r-main-font);fill:#e8dfca}
+.vsum-axis{font:28px KaTeX_Main,serif;fill:#cdd8d1}
+.vsum-gold{fill:#efb976}.vsum-aqua{fill:#8ad7d0}.vsum-ivory{fill:#fff1cc}
+.vsum-control{display:flex;align-items:center;gap:13px;margin:12px 6px 0;font:30px var(--r-main-font)}
+.vsum-control button{font:33px/1.2 var(--r-main-font);padding:7px 14px;color:#263e45;background:#eee3d1;border:1.5px solid #9e917e;border-radius:3px;cursor:pointer;white-space:nowrap}
+.vsum-control input{flex:1;height:34px;min-width:100px;accent-color:#206771;cursor:pointer}
+.vsum-control output{font:32px KaTeX_Main,serif;min-width:188px;text-align:right;white-space:nowrap}
+.vsum-phase-row label{font-size:32px;white-space:nowrap}
+.vsum-control button:focus-visible,.vsum-control input:focus-visible{outline:3px solid #206771;outline-offset:3px}
+.vsum-opening [hidden]{display:none!important}
+.vsum-phase-row:has(input:disabled){opacity:.45}
