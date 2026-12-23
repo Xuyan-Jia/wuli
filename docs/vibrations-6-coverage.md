@@ -12,8 +12,14 @@
 - 教学素材研究和应用：[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 五个关键位置用于状态分析；[MIT 8.03 空气轨道演示](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-1-video-pop1/index.html) 用水平轨道隔离重力方向；[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 的矢量显示和可操控实验用于轨迹/力/速度联动；[The Physics Classroom 振动质量实验](https://www.physicsclassroom.com/getContentAsset/6b636f34-9dd7-4091-89d6-ffdfa9f4dd5f/a7b0f33b-0cd6-405f-bda0-c4264cc9ff84/massonaspring2.pdf?disposition=inline&language=en) 的时间扫描与读图转换为教师拖动控制。以预测按钮作为游戏化验证，不为了复杂性加入评分。
 - 艺术研究：[Berenice Abbott《Pendulum (Small Arc)》](https://www.americanhistory.si.edu/collections/object/nmah_1321952) 的频闪摄影以时间序列描绘运动；[Science Museum Group 黄铜绘图仪](https://collection.sciencemuseumgroup.org.uk/objects/co60159/harmonograph-by-newton-1909) 的精密机械材料及原始记录图版构成灵感。实际采用石墨黑、黄铜金、青色矢量、细仪器刻线与等时记录。课件图形和动画全为原创代码，无外部在线依赖。
 
+### P02 回复力的负号
+
+- 教材印刷页111 式(6.1)–(6.4)（专用教材 PDF 第3页）、参考课件第6–7页。四拍从准静态位移探针、线性力—位移图（斜率−k）、牛顿第二定律及简谐微分方程到通解并回代验证。固定坐标原点于平衡位置，k>0、m>0，线性弹性范围、无阻尼无驱动。以 k、m 参数选择比较角频率；时间图特例 x(0)=0.20m、v(0)=0，固定时间窗口0–4s并允许探针查值，滑块、矢量与读数严格联动。位移探针为准静态设定位置，不混同于时间运动。后续 P03 处理 x/v/a、正弦等价式和思考6.1–6.3。
+- 教学研究：[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 的力学模型和初始条件；[MIT 8.03 Chapter 1](https://live.ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/d0253416dabaf95ea866e046e63a8e74_MIT8_03SCF16_Text_Ch1.pdf) 的力律→微分方程→独立积分常数逻辑；[PhET Hooke’s Law](https://phet.colorado.edu/en/simulations/hookes-law) 的力、位移、斜率图与参数操控；[MIT 弹簧振子课堂演示](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-1-video-pop2/) 连接实物和典型轨迹。应用到可拖动探针和参数图，非简单嵌入外部模拟。
+- 艺术研究：[MoMA Bauhaus《Punkt und Linie zu Fläche》](https://www.moma.org/collection/works/7355) 的点、线与平面视觉关系及现代主义书籍构图，[MoMA Color Chart](https://www.moma.org/interactives/exhibitions/2008/livingcolor/index.html) 的色彩系统与图形编码。以象牙纸色、铜褐回复力、青色时间轨迹构成连续的实验图版；数学图形为程序实时生成，未复制馆藏作品。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 线性回复力、运动微分方程、简谐振动通解、x/v/a 的关系与图象（页111）。
+1. x/v/a 的关系与图象、正弦等价形式、思考6.1–6.3（页111）。
 2. 振幅、周期、频率、角频率、相位、初相、同相/反相与相位差（页112–113）。
 3. 初始条件确定振幅与初相、例6.1；学校第六章习题1（页113–114）。
 4. 竖直弹簧、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
