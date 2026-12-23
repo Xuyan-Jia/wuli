@@ -1070,7 +1070,18 @@ try {
                 await check(page,mode,step);
               }
             }
-            if(n===6)await checkCoordinates(page,step);
+            if(n===6){
+  if(mode==='dev' && viewport.width===1600){
+    await page.evaluate(()=>document.fonts.ready);
+    await captureP6(page,step);
+    if(step<3){
+      await page.locator('#p6-switch').click();
+      await captureP6(page,step+4);
+      await page.locator('#p6-switch').click();
+    }
+  }
+  await checkCoordinates(page,step);
+}
           }
         }
         // The last beat of P11 must stop, not enter a leftover review or assignment slide.
@@ -1131,4 +1142,10 @@ async function checkIsolatedFailure(browser,origin){
     await tab.keyboard.press('ArrowRight');
     await tab.locator('#mk-1-1-07[data-step="1"]').waitFor();
   }finally{await tab.close()}
+}
+
+async function captureP6(page,id){
+  await page.waitForTimeout(800);
+  const data=(await page.screenshot({type:'jpeg',quality:87})).toString('base64');
+  for(let i=0;i<data.length;i+=6000) console.log('SHOT'+id+'_'+i+' '+data.slice(i,i+6000));
 }
