@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="./dock.css">
 <link rel="stylesheet" href="./trace.css">
 <link rel="stylesheet" href="./radar.css">
+<link rel="stylesheet" href="./ledge.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -1127,6 +1128,55 @@
   <output id="rg-display"></output>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 12 页复习思考题 1.7、1.8。径向速度即距离的瞬时变化率。等距圆是参照线，白色轨迹是实际路径。r 为到原点的距离，r 大于零时投影公式成立。测距只给出径向速度，垂直于径向的运动也会影响距离的二阶导数。第 3 步切换至 1 秒，观察速度在径向上的正交投影。第 4 步橙色箭头为加速度，与速度用不同标尺。第 6 步切换至田鼠例题，轨迹和标尺改变。由未舍入的分量代入得距离一阶导数约 0.03862 m/s，二阶导数约 −0.63500 m/s²。复习题中先取模再求导的方法一般不成立。</aside>
+</section>
+<section class="ledge" id="mk-1-3-16" data-step="0" data-background-color="#fff0ce">
+  <div class="ld-title">
+    <div class="ld-meta">§ 1.3　 /　复习思考题 1.9</div>
+    <h1>落地时，谁最快？</h1>
+    <p>三次抛射的初速度相同。<br>忽略空气阻力，重力加速度恒定。</p>
+    <p class="ld-example">演示高度差依次为 −6、0、6 m。</p>
+  </div>
+  <div class="ld-story">
+    <div>
+      <h2>按落地前一瞬的速率，从大到小排列。</h2>
+      <p>以抛出点为零高度，竖直向上为正。</p>
+      <button data-rank="equal">a = b = c</button><button data-rank="low">a &gt; b &gt; c</button><button data-rank="high">c &gt; b &gt; a</button>
+      <p id="ld-hint" role="status"></p>
+    </div>
+    <div hidden>
+      <h2>同一时刻，空中的小球速度相同。</h2>
+      <p>\(v_x=v_{0x},\qquad v_y=v_{0y}-gt\)</p>
+      <p>三条轨迹在不同高度截止，落地时刻不同。</p>
+      <button id="ld-run">同步抛出</button><span id="ld-clock"></span>
+    </div>
+    <div hidden>
+      <h2>消去时间，直接比较落地速度。</h2>
+      <p>记落点相对抛出点的高度为 \(\Delta y\)。</p>
+      <p>\(v_y^2=v_{0y}^2-2g\Delta y,\qquad v_x=v_{0x}\)</p>
+      <p class="ld-key">\(v^2=v_x^2+v_y^2=v_0^2-2g\Delta y\)</p>
+    </div>
+    <div hidden>
+      <h2>落点越低，落地速率越大。</h2>
+      <p>\(\Delta y_a\lt0,\quad\Delta y_b=0,\quad\Delta y_c>0\)</p>
+      <p class="ld-key">\(v_a>v_b=v_0>v_c\)</p>
+      <p>同高落地，竖直速度反向，速率等于初速率。</p>
+    </div>
+    <div hidden>
+      <h2>只改变抛射角，落地速率会变吗？</h2>
+      <p>固定 \(v_0=17\,\mathrm{m/s}\)，取 \(g=10\,\mathrm{m/s^2}\)。</p>
+      <div class="ld-lab"><output id="ld-angle"></output><input type="range" min="60" max="76" step="1" value="63" aria-label="抛射角（度）"><button id="ld-fire">抛出</button></div>
+      <p>比较同一幅图中飞行时间与落地速率的变化。</p>
+    </div>
+    <div hidden>
+      <h2>速率相同，速度也相同吗？</h2>
+      <p>看图 b。比较出发和落地时的两个箭头。</p>
+      <button id="ld-reveal">对照速度分量</button>
+      <p id="ld-result" hidden>\((8,15)\to(8,-15)\,\mathrm{m/s}\)<br>速率均为 \(17\,\mathrm{m/s}\)，方向不同。</p>
+    </div>
+  </div>
+  <svg class="ld-art" viewBox="0 0 1600 900" data-layout-unit="三种落点高度与抛射轨迹" role="img" aria-label="并排比较三次相同初速度的斜抛。a 落在低处，b 回到同一高度，c 落在高处。"></svg>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 12 页复习思考题 1.9。三幅图互相独立，使用相同的时空标尺。先投票，再同时抛出。球到达落点就停帧，箭头表示碰撞前一瞬的速度。三个初速度分量均为 (8,15) m/s，演示取 g=10 m/s²、高度差 −6、0、6 m，均为另设的示例值。按下降段的时间根计算落点。调角时三次同步改角，速率固定。地形保证在所选范围内小球越过台阶且能到达目标高度。结论要求相同初速率、匀强重力场及无阻力。若遇空气阻力，轨迹长度等因素也会影响末速率。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

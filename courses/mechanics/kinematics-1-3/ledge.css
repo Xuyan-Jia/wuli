@@ -1,0 +1,18 @@
+.reveal .slides>section.ledge{width:1600px;height:900px;overflow:hidden;background:linear-gradient(#fff4d7 24%,#ffcf8f 55%,#f79058);color:#222f46;text-align:left}
+.ld-title,.ld-story{position:absolute;top:45px;left:62px;font:40px/1.36 var(--r-main-font)}
+.ld-title{width:676px}
+.ld-meta{font:29px KaTeX_Main,var(--r-main-font);letter-spacing:3px;color:#974124}
+.reveal .ledge h1{font:400 75px/1.27 'Zhuque Fangsong',serif;white-space:nowrap;color:#232e43;margin:16px 0 12px}
+.ld-story{left:742px;width:822px}
+.reveal .ledge h2{font:600 43px/1.34 var(--r-main-font);margin:0 0 17px;color:#a13720}
+.ledge .katex{font-size:1.04em}
+.ledge p{margin:9px 0}
+.ledge button{font:40px KaTeX_Main,var(--r-main-font);color:#192e47;border:2px solid #26364b;background:#fff6db;cursor:pointer;margin-right:16px;padding:9px 21px}
+.ledge button:hover,.ledge button[aria-pressed=true]{background:#233653;color:#fff6db}
+.ledge .ld-key,#ld-hint{color:#065856}
+.ld-art{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;font:38px KaTeX_Main,var(--r-main-font);fill:#fff4cb}
+.ld-lab{display:flex;gap:26px;align-items:center}
+.ld-lab input{width:342px;accent-color:#a1381b;height:45px;cursor:pointer}
+#ld-angle,#ld-clock{font:42px KaTeX_Main}
+#ld-angle{width:150px}
+.ledge .ld-example{font:40px/1.4 KaTeX_Main,var(--r-main-font);color:#86401d}
