@@ -1,26 +1,70 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>§1.5 圆周运动的角量表示；角量与线量的关系 · 悟理</title>
-  <meta name="description" content="质点运动学的小节入口。">
-  <link rel="stylesheet" href="../../../shared/themes/home.css">
-  <link rel="stylesheet" href="../../../shared/themes/chapter.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§1.5 圆周运动的角量表示；角量与线量的关系 · 悟理</title>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./vinyl.css">
 </head>
-<body class="chapter-page">
-  <a class="skip-link" href="#main">跳至主要内容</a>
-  <header class="page-width chapter-mast">
-    <a class="wordmark" href="../../../index.html" aria-label="悟理首页"><span class="mark" aria-hidden="true">Φ</span><span class="name">悟理<small>WULI</small></span></a>
-    <nav aria-label="页面位置"><a href="../kinematics/index.html">第一章</a><span aria-hidden="true">/</span><span aria-current="page">§1.5</span></nav>
-  </header>
-  <main id="main" class="page-width chapter-main">
-    <div class="chapter-placeholder">
-      <p class="eyebrow">质点运动学 · §1.5</p>
-      <h1>圆周运动的角量表示；角量与线量的关系</h1>
-      <p class="chapter-deck">这一节的课件尚未发布。</p>
-      <a class="course-action" href="../kinematics/index.html#sections-title"><span aria-hidden="true">←</span> 返回分节目录</a>
+<body>
+<a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section class="vinyl" id="mk-1-5-01" data-step="0" data-background-color="#f6eed9">
+  <svg class="vn-scene" viewBox="0 0 1600 900" role="img" aria-label="俯视唱片。A、B 两点固定在同一条半径上，距轴分别为 6 和 12 厘米。向右为角坐标零方向。" data-layout-unit="唱片与角坐标"></svg>
+  <div class="vn-copy">
+    <div class="vn-meta">§ 1.5　 /　圆周运动的角量表示</div>
+    <h1>同一张唱片，谁转得多？</h1>
+    <div class="vn-story">
+      <div>
+        <h2>把两枚标记贴在同一条半径上。</h2>
+        <p>A 距转轴 6 cm，B 距转轴 12 cm。<br>标记从正右方转过四分之一圈。</p>
+        <p>外侧的 B 走得更远。它转过的角度<br>也更大吗？</p>
+        <button data-vote="more">B 更大</button><button data-vote="equal">一样大</button>
+        <p id="vn-hint" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>弧长不同，除以半径后呢？</h2>
+        <p>转过四分之一圈，沿圆弧量得</p>
+        <p>A　\(\dfrac{3\pi\,\mathrm{cm}}{6\,\mathrm{cm}}=\dfrac{\pi}{2}\)</p>
+        <p>B　\(\dfrac{6\pi\,\mathrm{cm}}{12\,\mathrm{cm}}=\dfrac{\pi}{2}\)</p>
+        <p>用弧度量角，两点都转过了<br>\(\pi/2\,\mathrm{rad}\)，也就是 \(90^\circ\)。</p>
+      </div>
+      <div hidden>
+        <h2>从哪儿量起？向哪边算正？</h2>
+        <p>以射线 Ox 为参考，逆时针为正。<br>从 Ox 到标记所在半径的有向角<br>就是角坐标 \(\theta\)。</p>
+        <button data-pos="-90">顺时针 90°</button><button data-pos="0">归零</button><button data-pos="90">逆时针 90°</button>
+        <input id="vn-angle" type="range" min="-180" max="180" step="1" value="90" aria-label="角坐标（度）">
+        <p id="vn-value" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>跨过零方向，转了多少？</h2>
+        <p>从 \(350^\circ\) 逆时针转到 \(10^\circ\) 刻度，<br>点击播放，观察角坐标怎样变化。</p>
+        <button data-cross="bad">−340°</button><button data-cross="ok">+20°</button>
+        <p id="vn-answer" role="status"></p>
+        <div id="vn-proof" hidden>
+          <p>沿运动连续记角，末角为 \(370^\circ\)。</p>
+          <p>\(\Delta\theta=\theta_2-\theta_1=370^\circ-350^\circ\)<br>\(\phantom{\Delta\theta}=20^\circ=\pi/9\,\mathrm{rad}\)。</p>
+        </div>
+      </div>
+      <div hidden>
+        <h2>转过一圈，用时不同会怎样？</h2>
+        <p>从 Ox 出发，逆时针转一圈。<br>位置回到原处，角位移为 \(2\pi\,\mathrm{rad}\)。</p>
+        <p>平均角速度　\(\bar\omega=\dfrac{\Delta\theta}{\Delta t}\)</p>
+        <button data-period="2">用时 2 s</button><button data-period="4">用时 4 s</button>
+        <p id="vn-omega" role="status"></p>
+        <p>同一时段，A、B 的平均角速度相同。</p>
+      </div>
     </div>
-  </main>
-</body>
-</html>
+  </div>
+  <div id="vn-meter" hidden></div>
+  <div class="vn-controls"><button id="vn-play">播放</button><input id="vn-progress" type="range" min="0" max="1000" value="1000" aria-label="演示进度"><button id="vn-home">复位</button></div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 17 页图 1.18、式（1.45），第 18 页图 1.19；参考课件第 89 页。把唱片当作可双向转动的刚体教具，唱臂停放。先问“转得多”指路程还是角度。四分之一圈时两段弧长为 3π、6π 厘米。弧长等于半径时对应 1 rad。连续记录角坐标能保留圈数，−340° 表示另一条顺时针路径。末步比较两次转动，按钮表示完成整圈所用时间，角速度单位 rad/s。追问若转速随时间变，怎样求某一瞬间的角速度？</aside>
+</section>
+</div></div>
+<p id="failure" hidden role="alert"></p>
+<script type="module" src="./vinyl.js"></script>
+</body></html>

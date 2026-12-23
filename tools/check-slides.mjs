@@ -1001,7 +1001,10 @@ try {
       await routes.getByRole("link",{name:/§1[.]4.*打开课件/}).click();
       await routes.locator("#mk-1-4-01.present").getByText(/白点为车头/).waitFor();
       await routes.getByRole("link",{name:/返回章节/}).click();
-      for(const n of [5,6]){
+      await routes.getByRole("link",{name:/§1[.]5.*打开课件/}).click();
+      await routes.locator("#mk-1-5-01.present #vinyl-live circle").first().waitFor();
+      await routes.getByRole("link",{name:/返回章节/}).click();
+      for(const n of [6]){
         await routes.locator('.chapter-sections a').nth(n-1).click();
         await routes.getByText('这一节的课件尚未发布。').waitFor();
         assert.ok(new URL(routes.url()).pathname.endsWith(`/kinematics-1-${n}/index.html`));
