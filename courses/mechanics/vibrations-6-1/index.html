@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./phase-clock.css">
 <link rel="stylesheet" href="./phase-difference.css">
 <link rel="stylesheet" href="./initial-state.css">
+<link rel="stylesheet" href="./worked-example.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -704,6 +705,98 @@
   <div class="vis-foot">给定 ω · 初值决定 A、φ · 几何图不是实际轨迹</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">参考课件14页 x/v/a相位，18页初值；教材p113式(6.11a,b)和想6.6。第一拍 θ=ωt+φ，三量分别以 A、Aω、Aω²归一化，余弦相位为 θ、θ+π/2、θ+π；角度盘上的相位手不是旋转的物体。第二拍给定ω&gt;0，将 t=0 的位移与速度代入；把 q=v₀/ω 用 cm 表示，初值直角坐标是 (x₀,−q)。波形可由 x=x₀cos(ωt)+q sin(ωt)直接生成（与实余弦相位形式等价）。初始切线是 dx/d(t/T)=2πq，非直接比较不同单位的屏幕斜率。第三拍 A=hypot(x₀,q)，φ=atan2(−q,x₀)，用 cos sin 的符号定象限，取(−π,π]，x₀=0 时不用 tan 公式；x₀=q=0 时 A=0、φ未定义、无非零振动。第四拍想6.6图I x₀/A=−1/2，v₀&gt;0，sinφ&lt;0，φ=−2π/3；图II x₀/A=+1/2，v₀&lt;0，sinφ&gt;0，φ=π/3。图形采用原题归一化振幅，切换两图分别选择再核对。其他等价相位可相差2π整数倍。例6.1、想6.7和学校题1后续按页讲。</aside>
+</section>
+<section id="mk-6-1-09" class="vibration-worked" data-step="0" data-background-color="#f5f0e5" aria-label="例6.1 从初始条件写出振动方程并计算状态">
+  <div class="vex-copy">
+    <p class="vex-meta">悟理　/　§6.1　简谐振动　/　09</p>
+    <h1>一段运动的方程</h1>
+    <div class="vex-story">
+      <div>
+        <h2>例 6.1　先选对初相。</h2>
+        <div class="vex-equation">\(A=12\,\mathrm{cm},\quad T=2\,\mathrm{s}\)</div>
+        <div class="vex-equation">\(x_0=6\,\mathrm{cm},\quad v_0>0\)</div>
+        <p>求初相；求 0.5 s 时的 x、v、a。</p>
+        <p>改从负向经过 O 点计时，方程如何变？</p>
+        <p class="vex-callout">哪条曲线满足初始条件？</p>
+      </div>
+      <div hidden>
+        <h2>两组相位，唯有一组符合。</h2>
+        <div class="vex-equation">\(\omega=2\pi/T=\pi\,\mathrm{rad/s}\)</div>
+        <div class="vex-equation">\(\cos\varphi=6/12=1/2\)</div>
+        <p>速度为正，故 \(\sin\varphi&lt;0\)。取初相 −π/3（即 5π/3）。</p>
+        <div class="vex-equation vex-highlight">\(x=12\cos(\pi t-\pi/3)\)</div>
+        <p>此式 x 用 cm，t 用 s。</p>
+      </div>
+      <div hidden>
+        <h2>代入 0.5 s，求三个量。</h2>
+        <div class="vex-equation">\(\theta=\pi\times0.5-\pi/3=\pi/6\)</div>
+        <div class="vex-equation vex-x">\(x=6\sqrt3\,\mathrm{cm}\)</div>
+        <div class="vex-equation vex-v">\(v=-6\pi\,\mathrm{cm/s}\)</div>
+        <div class="vex-equation vex-a">\(a=-6\sqrt3\pi^2\,\mathrm{cm/s^2}\)</div>
+        <p>物体在正侧，向负方向运动；加速度指向平衡位置。</p>
+      </div>
+      <div hidden>
+        <h2>同一运动，另一个零时刻。</h2>
+        <p>首次负向过 O：旧钟 t = 5/6 s。</p>
+        <div class="vex-equation">\(t'=t-5/6,\quad \varphi'=\pi/2\)</div>
+        <div class="vex-equation vex-highlight">\(x=12\cos(\pi t'+\pi/2)\)</div>
+        <div class="vex-equation">\(=-12\sin(\pi t')\)</div>
+        <p>同一事件，两个时间读数。振幅、周期不变。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vex-lab" data-no-advance>
+    <svg id="vex-figure" class="vex-figure" viewBox="0 0 854 557" role="img" aria-label="例6.1 的位移时间曲线、等时采样点、同一时刻的位置速度和加速度方向以及新旧时间标尺">
+      <defs>
+        <pattern id="vex-paper" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d5c8b1" opacity=".08"/></pattern>
+        <linearGradient id="vex-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#283840"/><stop offset="1" stop-color="#1b272e"/></linearGradient>
+        <marker id="vex-vhead" viewBox="0 0 14 14" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7L1 13Z" fill="#87d5ce"/></marker>
+        <marker id="vex-ahead" viewBox="0 0 14 14" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7L1 13Z" fill="#efa873"/></marker>
+      </defs>
+      <rect x="2" y="2" width="850" height="553" rx="4" fill="url(#vex-bg)" stroke="#7a8583" stroke-width="2"/>
+      <rect x="9" y="9" width="836" height="539" fill="url(#vex-paper)"/>
+      <text id="vex-cap" x="24" y="39" class="vex-cap">两条候选曲线 · 同一初始位置</text>
+      <g id="vex-grid" stroke="#8faaa8" stroke-width="1" opacity=".24"></g>
+      <path d="M99 66V329 M99 200H811" fill="none" stroke="#b2bbb5" stroke-width="2"/>
+      <path d="M94 76L99 65L104 76 M800 195L811 200L800 205" fill="none" stroke="#b2bbb5" stroke-width="2"/>
+      <text x="111" y="75" class="vex-label">x/cm</text>
+      <g class="vex-axis" text-anchor="end"><text x="87" y="92">12</text><text x="87" y="207">0</text><text x="87" y="322">−12</text></g>
+      <g id="vex-old-ticks" class="vex-axis" text-anchor="middle"></g>
+      <text x="827" y="183" class="vex-label" text-anchor="end">t/s</text>
+      <path id="vex-wrong" fill="none" stroke="#d09d78" stroke-width="3.4" stroke-dasharray="8 8"/>
+      <path id="vex-wave" fill="none" stroke="#89d5d1" stroke-width="4.2" stroke-linejoin="round"/>
+      <g id="vex-candidate-labels"><text id="vex-label-I" x="227" y="126" class="vex-phase" fill="#89d5d1">I</text><text x="218" y="289" class="vex-phase" fill="#d09d78">II</text></g>
+      <g id="vex-samples"></g>
+      <path id="vex-zero-line" d="" fill="none" stroke="#e7b67b" stroke-width="2.5" stroke-dasharray="7 5" visibility="hidden"/>
+      <g id="vex-new-ticks" class="vex-axis" text-anchor="middle" visibility="hidden"></g>
+      <text id="vex-new-unit" x="826" y="392" class="vex-label" text-anchor="end" fill="#e7b67b" visibility="hidden">t′/s</text>
+      <path id="vex-cursor" d="" stroke="#ecd6aa" stroke-width="2" stroke-dasharray="3 5" fill="none"/>
+      <circle id="vex-dot" r="8" fill="#f5d49a" stroke="#19272e" stroke-width="2.5"/>
+      <path d="M25 405H829" stroke="#abb6b0" opacity=".36"/>
+      <text x="25" y="437" class="vex-cap">实际位置</text>
+      <g class="vex-axis" text-anchor="middle">
+        <text x="197" y="473">−12</text><text x="456" y="473">0</text><text x="715" y="473">12</text><text x="808" y="473">x/cm</text>
+      </g>
+      <path d="M170 446H818 M197 437V455 M456 433V458 M715 437V455 M807 440L818 446L807 452" fill="none" stroke="#c6c9ba" stroke-width="2.2"/>
+      <path id="vex-body-guide" stroke="#edd6a4" opacity=".4" stroke-dasharray="3 4" fill="none"/>
+      <circle id="vex-body" cy="446" r="11" fill="#f5d49a" stroke="#19272e" stroke-width="2.5"/>
+      <g stroke="#74898a" opacity=".45"><path d="M174 493H818 M174 530H818"/></g>
+      <text x="129" y="502" text-anchor="middle" font-size="34" fill="#89d5d1">v</text>
+      <text x="129" y="539" text-anchor="middle" font-size="34" fill="#efa873">a</text>
+      <path id="vex-velocity" stroke="#89d5d1" stroke-width="4" marker-end="url(#vex-vhead)" fill="none"/>
+      <path id="vex-acceleration" stroke="#efa873" stroke-width="4" marker-end="url(#vex-ahead)" fill="none"/>
+      <circle id="vex-vzero" cy="493" r="5" fill="#89d5d1" visibility="hidden"/><circle id="vex-azero" cy="530" r="5" fill="#efa873" visibility="hidden"/>
+      <text id="vex-vzero-text" y="502" class="vex-axis" visibility="hidden" fill="#89d5d1">0</text><text id="vex-azero-text" y="539" class="vex-axis" visibility="hidden" fill="#efa873">0</text>
+    </svg>
+    <div class="vex-choices" id="vex-choices"><button type="button" data-curve="I" aria-pressed="false">曲线 I</button><button type="button" data-curve="II" aria-pressed="false">曲线 II</button><span id="vex-prediction">先根据 v₀ 的方向判断。</span></div>
+    <div class="vex-controls" id="vex-controls" hidden><button id="vex-play" type="button">播放</button><button id="vex-reset" type="button">复位</button><input type="range" min="0" max="1200" value="0" step="1" id="vex-scrub" aria-label="旧计时的时间游标"><output id="vex-time">t = 0.000 s</output></div>
+    <div class="vex-state" id="vex-state" hidden><output id="vex-x">x = +6.0 cm</output><output id="vex-v">v = +32.6 cm/s</output><output id="vex-a">a = −59.2 cm/s²</output></div>
+    <div class="vex-clock" id="vex-clock" hidden><output id="vex-new-time">t′ = 0.000 s</output><span>曲线上铜色虚线：新时钟零点</span></div>
+    <p id="vex-note" class="vex-note">相同初始位置，不同的初始速度方向。</p>
+  </div>
+  <div class="vex-foot">教材例 6.1 · 坐标以平衡位置为原点 · 模拟示踪点等时采样</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材 p113–114 例6.1。A=12 cm，T=2 s，x₀=6 cm 且 v₀&gt;0。取 O 为坐标原点，向右为正。第(1)问 cosφ=1/2，候选 ±π/3；v₀=−Aωsinφ&gt;0，故 φ=−π/3，与教材 5π/3 等价。先让学生预测哪条曲线，然后揭晓。第(2)问 t=.5 s，θ=π/6（教材 13π/6），x=6√3 cm≈10.4 cm，v=−6π cm/s≈−18.8 cm/s，a=−6√3π² cm/s²≈−103 cm/s²；后两项均为负。图中的等时点为计算采样，非真实照片；物体实际只沿 x 轴运动，v、a 矢量采用各自最大幅值归一化的标示长度，不可比较不同量纲大小。第(3)问第一次负向经过 O 在原 t*=5/6 s（也可选以后相隔整周期的同向过零点），新钟 t′=t−5/6，φ′=π/2；x=12cos(πt′+π/2)=−12sin(πt′) cm。新旧时间刻度共用原曲线而非改变运动。学校题1为下一页独立应用，保留原题数字与单位。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
