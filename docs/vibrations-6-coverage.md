@@ -14,12 +14,19 @@
 
 ### P02 回复力的负号
 
-- 教材印刷页111 式(6.1)–(6.4)（专用教材 PDF 第3页）、参考课件第6–7页。四拍从准静态位移探针、线性力—位移图（斜率−k）、牛顿第二定律及简谐微分方程到通解并回代验证。固定坐标原点于平衡位置，k>0、m>0，线性弹性范围、无阻尼无驱动。以 k、m 参数选择比较角频率；时间图特例 x(0)=0.20m、v(0)=0，固定时间窗口0–4s并允许探针查值，滑块、矢量与读数严格联动。位移探针为准静态设定位置，不混同于时间运动。后续 P03 处理 x/v/a、正弦等价式和思考6.1–6.3。
+- 教材印刷页111 式(6.1)–(6.4)（专用教材 PDF 第3页）、参考课件第6–7页。四拍从准静态位移探针、线性力—位移图（斜率−k）、牛顿第二定律及简谐微分方程到通解并回代验证。固定坐标原点于平衡位置，k>0、m>0，线性弹性范围、无阻尼无驱动。以 k、m 参数选择比较角频率；时间图特例 x(0)=0.20m、v(0)=0，固定时间窗口0–4s并允许探针查值，滑块、矢量与读数严格联动。位移探针为准静态设定位置，不混同于时间运动。后续 P03 处理 x/v/a 和思考6.1，正弦等价式和思考6.2–6.3 依教学节奏安排。
 - 教学研究：[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 的力学模型和初始条件；[MIT 8.03 Chapter 1](https://live.ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/d0253416dabaf95ea866e046e63a8e74_MIT8_03SCF16_Text_Ch1.pdf) 的力律→微分方程→独立积分常数逻辑；[PhET Hooke’s Law](https://phet.colorado.edu/en/simulations/hookes-law) 的力、位移、斜率图与参数操控；[MIT 弹簧振子课堂演示](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-1-video-pop2/) 连接实物和典型轨迹。应用到可拖动探针和参数图，非简单嵌入外部模拟。
 - 艺术研究：[MoMA Bauhaus《Punkt und Linie zu Fläche》](https://www.moma.org/collection/works/7355) 的点、线与平面视觉关系及现代主义书籍构图，[MoMA Color Chart](https://www.moma.org/interactives/exhibitions/2008/livingcolor/index.html) 的色彩系统与图形编码。以象牙纸色、铜褐回复力、青色时间轨迹构成连续的实验图版；数学图形为程序实时生成，未复制馆藏作品。
 
+### P03 运动的三种读法
+
+- 教材印刷页111 式(6.5)–(6.6)、图6.3、想6.1，参考课件第7–8页。一拍观察位移时间图和切线，二拍由位移一阶导数得到速度，三拍由速度导数获得加速度与 a=−ω²x，四拍以想6.1 的速度图 A、B 两点作课堂诊断：判断位置、速度符号、速率变化、运动方向。两点 t/T=3/8、5/8 处于同一位置，速度方向相反、加速度相同。可联系第一章§1.3 P12 的质点 a=−2x，不重复椭圆积分。
+- 明确 v_m=Aω、a_m=Aω²，为学校第六章习题1的最大值与初值问题铺垫。三条曲线分别以 A、ωA、ω²A 归一化、共享 t/T；固定 φ=0、T=2π/ω。实际曲线、高亮圆点、共享探针和切线由同一个理想模型计算；切线采用归一化坐标的精确导数。可播放/暂停、拖动、复位、跳转 A/B 和揭晓判断；慢放不是实际物理秒数。
+- 教学研究：[Doughty 2013 博士论文，Chapter 6](https://doras.dcu.ie/19394/1/Final_Version_Leanne_Doughty.pdf#page=199) 以曲线切线与斜率的探究方法连接 x/v/a；[OpenStax College Physics §16.3](https://openstax.org/books/college-physics-2e/pages/16-3-simple-harmonic-motion-a-special-periodic-motion) 三个分立时间图；[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs/about) 的速度和加速度比较；[MIT 振动讲授及演示视频](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/part-i-mechanical-vibrations-and-waves/lecture-1/) 观察典型运动。落实为同步图、斜率探针与预测/核对，不外链依赖。
+- 艺术研究：[Josef Albers, Graphic Tectonic](https://www.moma.org/docs/press_archives/4387/releases/MOMA_1969_July-December_0080_154.pdf#page=1) 的重复精确几何与图版结构；[Bartosz Ciechanowski 的 Mechanical Watch](https://ciechanow.ski/mechanical-watch/) 的可操作精密机械表达，以及[Science Museum Group 示波记录仪](https://collection.sciencemuseumgroup.org.uk/objects/co535182/oscillograph-used-for-electroencephalography)的轨迹记录语言。墨灰仪器面板、三条同轴时间带、黄白/青/铜色变量编码和克制的刻度，让抽象导数关系成为视觉中心；原创数学图形。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. x/v/a 的关系与图象、正弦等价形式、思考6.1–6.3（页111）。
+1. 正弦等价形式(6.7)、思考6.2–6.3（页111）；依据投影容量分别安排，不遗漏。
 2. 振幅、周期、频率、角频率、相位、初相、同相/反相与相位差（页112–113）。
 3. 初始条件确定振幅与初相、例6.1；学校第六章习题1（页113–114）。
 4. 竖直弹簧、串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
