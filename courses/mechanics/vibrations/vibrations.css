@@ -33,6 +33,7 @@
 .vib-section-title{color:var(--ink);display:block;font:600 clamp(17px,1.8vw,24px)/1.45 var(--serif);transition:color .18s}
 .vib-phrase{display:inline-block;max-width:100%}.vib-section-info{min-width:0}.vib-section-desc{display:block;margin-top:4px;font-size:13px;line-height:1.5;color:var(--muted)}
 .vib-status{font-size:12px;color:var(--muted);white-space:nowrap;align-self:center}
+.vib-section.ready .vib-status{color:var(--gold)}
 .vib-status span{color:var(--gold);display:inline-block;margin-left:4px;transition:transform .18s}
 .vib-section:hover .vib-section-title,.vib-section:focus-visible .vib-section-title{color:var(--gold)}
 .vib-section:hover .vib-status span{transform:translate(2px,-2px)}
