@@ -3,6 +3,7 @@ import { emptyLayout, endpoint, fonts, isLayout } from './schema.js';
 
 const idPattern=/^[a-zA-Z_][a-zA-Z0-9_.:-]{0,95}$/;
 const storage={
+  'vibrations-6-1':()=>import('../../courses/mechanics/vibrations-6-1/layout.overrides.json'),
   'kinematics-1-3':()=>import('../../courses/mechanics/kinematics-1-3/layout.overrides.json'),
   'kinematics-1-2':()=>import('../../courses/mechanics/kinematics-1-2/layout.overrides.json'),
   'kinematics-1-1':()=>import('../../courses/mechanics/kinematics-1-1/layout.overrides.json'),
@@ -12,6 +13,7 @@ export const isSVGPart = el => el instanceof SVGElement && !(el instanceof SVGSV
 
 export function findCourse(slides) {
   const id=slides[0]?.id;
+  if(id==='mk-6-1-01') return 'vibrations-6-1';
   if(id==='mk-1-3-01') return 'kinematics-1-3';
   if(id==='mk-1-2-01') return 'kinematics-1-2';
   if(id==='mk-1-1-01') return 'kinematics-1-1';
