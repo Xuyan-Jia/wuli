@@ -6,7 +6,7 @@ export function energyExchangeState(A,u){
   return {A,u,theta,x,v,Ek,Ep,E,T,t:u*T,k,m,w};
 }
 export function initEnergyExchange(deck){
-  const slide=document.getElementById('mk-6-1-20'),get=id=>slide.querySelector('#vex-'+id),panels=slide.querySelectorAll('.vex-story>div'),amps=slide.querySelectorAll('[data-energy-amp]');
+  const slide=document.getElementById('mk-6-1-20'),get=id=>slide.querySelector('#ven-'+id),panels=slide.querySelectorAll('.ven-story>div'),amps=slide.querySelectorAll('[data-energy-amp]');
   let step=0,A=.2,u=0,frame=0;
   const set=(id,a)=>{for(const [k,v] of Object.entries(a))get(id).setAttribute(k,v)};
   const show=(id,v)=>set(id,{visibility:v?'visible':'hidden'});
