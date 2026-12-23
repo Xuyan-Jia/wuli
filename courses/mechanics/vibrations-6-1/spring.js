@@ -3,6 +3,7 @@ import {initHarmonicLaw} from './law.js';
 import {initVibrationKinematics} from './kinematics.js';
 import {initVibrationDiagnosis} from './diagnosis.js';
 import {initVibrationRhythm} from './rhythm.js';
+import {initPhaseClock} from './phase-clock.js';
 
 const slide=document.getElementById('mk-6-1-01');
 const get=id=>slide.querySelector('#sp-'+id);
@@ -72,6 +73,6 @@ export function initSpringOpening(deck){
   for(const event of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(event,update);
   update();
 }
-createSlides().then(deck=>{initSpringOpening(deck);initHarmonicLaw(deck);initVibrationKinematics(deck,springState);initVibrationDiagnosis(deck,springState);initVibrationRhythm(deck)}).catch(error=>{
+createSlides().then(deck=>{initSpringOpening(deck);initHarmonicLaw(deck);initVibrationKinematics(deck,springState);initVibrationDiagnosis(deck,springState);initVibrationRhythm(deck);initPhaseClock(deck)}).catch(error=>{
   const e=document.querySelector('#failure');e.hidden=false;e.textContent='放映启动失败 · '+error.message;console.error(error);
 });
