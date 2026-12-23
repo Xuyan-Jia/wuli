@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="./pass.css">
 <link rel="stylesheet" href="./loom.css">
 <link rel="stylesheet" href="./strobe.css">
+<link rel="stylesheet" href="./folio.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -609,6 +610,53 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 16 页想想看 1.18。每排 11 个点代表连续 10 个相等的时间间隔。前两排速率恒定，后两排示范匀加速率，圆弧具有恒定的非零曲率。沿运动方向为正，曲线上比较沿轨道的弧长。蓝白箭头只代表速度。依教材顺序，切向、法向、合量为零的情况依次是三者都为零、仅切向为零、仅法向为零、三者均非零。结论针对图中条件。一般变速运动在某一瞬间速率变化率可能为零，曲线在拐点曲率也可能为零。点距只直接给出区间平均速率，已知运动规律时再判断瞬时分量。末步按图中四种运动反选，点换题轮换。</aside>
+</section>
+<section class="folio" id="mk-1-4-13" data-step="0" data-background-color="#f8efd8">
+  <svg class="fo-map" viewBox="0 0 1600 900" role="img" aria-label="质点沿椭圆逆时针运动，蓝箭头为速度方向，红箭头为指向右焦点 O 的加速度方向。" data-layout-unit="椭圆轨道和方向夹角"></svg>
+  <div class="fo-copy">
+    <div class="cv-meta">§ 1.4　 /　复习思考题　　1.12 · 1.13</div>
+    <h1>切向分量为负，就减速吗？</h1>
+    <div class="fo-story">
+      <div>
+        <h2>先问一句，哪边是正方向？</h2>
+        <p>在轨道上选定切线正方向。<br>若 \(a_\tau&lt;0\)，能断定质点正在减速吗？</p>
+        <button data-sign-test="yes">一定减速</button><button data-sign-test="no">还不能</button>
+        <p id="fo-hint" role="status"></p>
+        <p>图中质点沿椭圆逆时针运动，<br>加速度始终指向右焦点 O。</p>
+      </div>
+      <div hidden>
+        <h2>只换正方向，运动会变吗？</h2>
+        <p>负号表示切向加速度沿负方向。<br>试着改变 P 点的切线正方向。</p>
+        <button data-axis="along">沿速度取正</button><button data-axis="back">逆速度取正</button>
+        <p id="fo-sign" role="status"></p>
+        <p>\(\boldsymbol v\cdot\boldsymbol a=v_\tau a_\tau\)。<br>两个投影同时变号，乘积不变。<br>沿速度取正时，负号才直接表示减速。</p>
+      </div>
+      <div hidden>
+        <h2>在 P 点，质点正远离焦点。</h2>
+        <p>速度沿切线指向左下方，<br>加速度指向右下方。</p>
+        <p>\(\boldsymbol v\cdot\boldsymbol a=|\boldsymbol v|\,|\boldsymbol a|\cos\theta\)</p>
+        <p>两箭头夹钝角，点积为负。<br>加速度沿速度方向的投影为负，<br>所以质点经过 P 时减速。</p>
+      </div>
+      <div hidden>
+        <h2>到了 Q 点，速率怎样变？</h2>
+        <p>加速度仍指向 O，速度已转向右上方。<br>观察夹角，再作判断。</p>
+        <button data-q-test="slow">减小</button><button data-q-test="same">不变</button><button data-q-test="fast">增大</button>
+        <p id="fo-reply" role="status"></p>
+        <p>当速率非零时，</p>
+        <p>\(\dfrac{\mathrm d|\boldsymbol v|}{\mathrm dt}=\dfrac{\boldsymbol v\cdot\boldsymbol a}{|\boldsymbol v|}\)。</p>
+      </div>
+      <div hidden>
+        <h2>沿椭圆走一圈，哪里最快？</h2>
+        <p>靠近 O 时加速，远离 O 时减速。<br>在长轴两端，速度与加速度垂直。</p>
+        <input type="range" min="0" max="1" step="any" id="fo-time" aria-label="从最近点出发的周期进度">
+        <button id="fo-play">播放</button><button data-stop="near">最近点</button><button data-stop="far">最远点</button>
+        <p id="fo-read"></p>
+        <p>最近点速率最大，最远点速率最小。<br>两处的速率变化率都为零。</p>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 16 页复习思考题 1.12、1.13。若规定切向正方向总沿速度，负的切向分量确实表示减速。若沿固定轨道取正，则还要知道速度投影的符号。速度为零时不能使用夹角判据。图中按椭圆半轴确定右焦点，P 在左上，Q 在右下。速度沿切线，加速度指向 O。远离 O 时速度与指向 O 的方向成钝角，靠近时成锐角。箭头仅示方向。末步以开普勒椭圆运动作示范，不要求学生解轨道方程。可暂停后拖动进度，在两个端点附近观察夹角变化。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

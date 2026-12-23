@@ -10,7 +10,7 @@
 4. 先预测，再缩小圆心角。虚线延长弦的方向。3° 时弧长约 6.2832 m，弦长约 6.2825 m，弦弧比趋于 1。动画只取正向，课堂补问从另一侧逼近时分子和分母的符号。
 5. 在 P 固定切向正方向，切换行驶方向。比较速度与单位切向量，区分有符号的坐标变化率和非负速率。收束问题：若速率不变，速度矢量还会变吗？
 
-后续待讲：复习思考题与配套习题第 3、4 题。角量与线量由 §1.5 展开。
+后续待讲：复习思考题 1.14–1.16 与配套习题第 3、4 题。角量与线量由 §1.5 展开。
 
 ## 素材与取舍
 
@@ -213,3 +213,24 @@
 - [Physics Classroom 运动分类练习](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Name-That-Motion/Video/Video-Notes/VideoNotes.pdf)、[GeoGebra 切法向分解演示](https://www.geogebra.org/m/YNuuAzEj) 和 [MIT 速度转向视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/9-1/) 用于设计先读轨迹、再看箭头、最后反选的顺序。
 - 参考 [马雷的连续摄影](https://www.metmuseum.org/art/collection/search/265892) 与 [Cooper Hewitt 收藏的 1968 年平面设计](https://www.cooperhewitt.org/2016/08/16/1968-logo-gold/)，以深色底和等时亮点记录运动，平行细线区分轨迹。原生 SVG 与交互均离线运行。
 - 仓库根目录运行 `node courses/mechanics/kinematics-1-4/check-strobe.mjs`，检查 12 个判读结果、轨道几何、速度箭头、四轮反选、动画控制、正反翻页与投影边界。
+
+## P13 切向分量为负，就减速吗？（mk-1-4-13）
+
+吴百诗上册第 16 页复习思考题 1.12、1.13。承接 P10 的固定正向与 P12 的分量判断。此处用 vτ 表示有符号的速度投影，用速度矢量的模表示速率。
+
+1. 先问负的切向分量能否独自判断减速。若切线正方向与速度相反，负的切向分量恰好意味着加速。
+2. 翻转 P 点的切线正方向。绿色箭头反向，速度和加速度不变，两个投影同时变号，乘积仍为负。只在沿瞬时速度取正时，切向分量才直接等于速率变化率。
+3. 在题图给出的逆时针绕行中，P 点速度与指向右焦点 O 的加速度成钝角，因此减速。也可沿焦点连线判断，此时质点正在远离 O。
+4. Q 点两矢量成锐角，质点加速。由速度平方对时间求导得速率变化率等于速度和加速度的点积除以速率。速度为零时不能用这一判据。
+5. 同一条椭圆上，最靠近 O 的长轴端点速率最大，最远端速率最小。两处都存在非零加速度，速率变化率为零。可追问：若换成顺时针经过同一点，判断会怎样改变？
+
+### 示意参数与复核
+
+- 椭圆半轴为 240、195 画布单位，焦距的一半为两半轴平方差的平方根。偏近点角 P 取 120°、Q 取 300°。夹角数值来自本页示意参数，教材只要求定性判断。箭长仅用于辨识方向。外圈刻线为装饰。
+- 用平近点角随时间均匀变化的开普勒椭圆演示一周，播放周期 12 秒。用偏近点角的切向导数确定速度方向，加速度指向焦点。解题只用方向信息，无需引入引力公式。
+- 在根目录运行 `node courses/mechanics/kinematics-1-4/check-folio.mjs`。检查投影反号、P 与 Q 的判读、长轴端点、沿轨迹采样的切向与指焦方向、动画暂停、内容边界及跨页往返。
+
+### 教学与视觉参考
+
+- [PhET 开普勒定律](https://phet.colorado.edu/sims/html/keplers-laws/1.1.4/keplers-laws_zh_TW.html)、[内布拉斯加大学轨道模拟活动](https://astro.unl.edu/naap/pos/naap_pos_sg.pdf)、[GeoGebra 椭圆演示](https://www.geogebra.org/m/EDRSvy2k)、[开普勒定律视频](https://www.youtube.com/watch?v=LjY7PiTFp0c) 和 [Physics Classroom 运动判断练习](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Name-That-Motion/Video/Video-Notes/VideoNotes.pdf) 用于设计轨道拖动、端点定位和方向判断反馈。
+- 参考美国国会图书馆的[教学用太阳系图版](https://www.loc.gov/static/classroom-materials/understanding-the-cosmos-changing-models-of-the-solar-system-and-the-universe/documents/solarSystem.pdf)与[天球平面图](https://www.loc.gov/resource/g3190.ct003802/)，以及[大都会艺术博物馆星盘](https://www.metmuseum.org/art/collection/search/923639)。用细刻线、放射纹与双色方向箭头区分背景和物理量，图形及交互均为原创，可离线使用。

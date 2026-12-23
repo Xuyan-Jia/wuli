@@ -1,3 +1,4 @@
+import {bindFolio} from "./folio.js";
 import {bindStrobe} from "./strobe.js";
 import {bindLoom} from "./loom.js";
 import {bindPass} from "./pass.js";
@@ -145,6 +146,7 @@ createSlides().then(deck=>{
   bindPass(deck);
   bindLoom(deck);
   bindStrobe(deck);
+  bindFolio(deck);
   function update(){
     stop();
     if(deck.getCurrentSlide()!==ink)return;
