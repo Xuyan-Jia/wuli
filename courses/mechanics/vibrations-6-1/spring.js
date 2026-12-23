@@ -26,6 +26,7 @@ import {initStickingBlocks} from './sticking-blocks.js';
 import {initRollingHoop} from './rolling-hoop.js';
 import {initRotatingShadow} from './rotating-shadow.js';
 import {initPhaseReading} from './phase-reading.js';
+import {initTuningFork} from './tuning-fork.js';
 
 const slide=document.getElementById('mk-6-1-01');
 const get=id=>slide.querySelector('#sp-'+id);
@@ -95,6 +96,6 @@ export function initSpringOpening(deck){
   for(const event of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(event,update);
   update();
 }
-createSlides().then(deck=>{initSpringOpening(deck);initHarmonicLaw(deck);initVibrationKinematics(deck,springState);initVibrationDiagnosis(deck,springState);initVibrationRhythm(deck);initPhaseClock(deck);initPhaseDifference(deck);initInitialState(deck);initWorkedExample(deck);initFourBeats(deck);initVerticalSpring(deck);initLiftedSpring(deck);initConnections(deck);initPendulum(deck);initHorizontalPair(deck);initPendulumPair(deck);initPhysicalPendulum(deck);initHeave(deck);initBifilarMeeting(deck);initEnergyExchange(deck);initEnergyAverage(deck);initEnergyPosition(deck);initEnergyGraph(deck);initEnergyCoefficients(deck);initStickingBlocks(deck);initRollingHoop(deck);initRotatingShadow(deck);initPhaseReading(deck)}).catch(error=>{
+createSlides().then(deck=>{initSpringOpening(deck);initHarmonicLaw(deck);initVibrationKinematics(deck,springState);initVibrationDiagnosis(deck,springState);initVibrationRhythm(deck);initPhaseClock(deck);initPhaseDifference(deck);initInitialState(deck);initWorkedExample(deck);initFourBeats(deck);initVerticalSpring(deck);initLiftedSpring(deck);initConnections(deck);initPendulum(deck);initHorizontalPair(deck);initPendulumPair(deck);initPhysicalPendulum(deck);initHeave(deck);initBifilarMeeting(deck);initEnergyExchange(deck);initEnergyAverage(deck);initEnergyPosition(deck);initEnergyGraph(deck);initEnergyCoefficients(deck);initStickingBlocks(deck);initRollingHoop(deck);initRotatingShadow(deck);initPhaseReading(deck);initTuningFork(deck)}).catch(error=>{
   const e=document.querySelector('#failure');e.hidden=false;e.textContent='放映启动失败 · '+error.message;console.error(error);
 });
