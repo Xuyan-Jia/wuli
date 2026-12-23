@@ -10,7 +10,7 @@
 4. 先预测，再缩小圆心角。虚线延长弦的方向。3° 时弧长约 6.2832 m，弦长约 6.2825 m，弦弧比趋于 1。动画只取正向，课堂补问从另一侧逼近时分子和分母的符号。
 5. 在 P 固定切向正方向，切换行驶方向。比较速度与单位切向量，区分有符号的坐标变化率和非负速率。收束问题：若速率不变，速度矢量还会变吗？
 
-后续待讲：想想看 1.18、复习思考题与配套习题第 3、4 题。角量与线量由 §1.5 展开。
+后续待讲：复习思考题与配套习题第 3、4 题。角量与线量由 §1.5 展开。
 
 ## 素材与取舍
 
@@ -188,3 +188,28 @@
 - [伊利诺伊大学自然基底动画](https://dynref.engr.illinois.edu/rkt.html)、[MIT 圆周运动视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/10/)、GeoGebra 的[圆周](https://www.geogebra.org/m/U7UC6UaR)与[直线](https://www.geogebra.org/m/KBbfzzbf)演示及 [Physics Classroom 运动判断练习](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Name-That-Motion/Video/Video-Notes/VideoNotes.pdf) 用于设计同步实验、分量比较和先预测再验证的环节。
 - 借鉴 [Herbert Bayer 展览海报设计](https://www.moma.org/collection/works/220977)、[康定斯基《构成第八号》](https://www.guggenheim.org/artwork/1924) 的几何关系与 [Anni Albers 织物样本](https://www.metmuseum.org/art/collection/search/480817) 的交错纹理。原创 SVG，外圈装饰短线与轨道上的米刻度分离，放映无需联网。
 - 在项目根目录执行 `node courses/mechanics/kinematics-1-4/check-loom.mjs`。用浏览器测量两条红线路径及速度箭头，复核分量直角和合加速度方向、半径切换、暂停、翻页与版面边界。
+
+## P12 哪些加速度为零？（mk-1-4-12）
+
+教材第 16 页想想看 1.18。用同一套频闪记录比较四种运动。在图示时间段内，速率不为零，两条曲线取圆弧，两种变速运动的速率持续增大。
+
+| 运动 | 切向分量 | 法向分量 | 合加速度大小 |
+| --- | --- | --- | --- |
+| 匀速直线 | 0 | 0 | 0 |
+| 匀速率曲线 | 0 | 非零 | 非零 |
+| 变速直线 | 非零 | 0 | 非零 |
+| 变速曲线 | 非零 | 非零 | 非零 |
+
+1. 先看四条轨迹。每排十一个点，间隔时间相同。学生任选一个问号，说明理由后点击核对。再点可隐藏。播放或拖动显示白色速度箭头，可暂停、隐藏和复位。
+2. 揭示切向分量。沿轨道量点距，前两排等距，后两排间距逐渐增大。点距直接反映区间平均速率，结合给定运动规律判定瞬时分量。
+3. 揭示法向分量。比较第一、二排，速率相同，第二排速度方向在转动。直线曲率为零，圆弧的曲率为半径的倒数。
+4. 两个分量互相垂直，无法相互抵消。一般情况下，变速运动的速率变化率可在孤立时刻为零，曲线也可有曲率为零的点。不要把这四个例子推广到所有瞬间。
+5. 反选练习。点击左侧运动名称，将该行实际分量与题设比较。换题依次轮换四种组合，选错时分别提示检查速率或方向。
+
+模拟取归一化时间 u ∈ [0,1]，两种弧长函数分别为 500u 和 500(0.4u + 0.6u²) 像素。直线和半径 540 像素的圆弧使用同一长度标度，箭长正比于弧长函数的导数。每次完整播放 6 秒。
+
+### 教学与视觉参考
+
+- [Physics Classroom 运动分类练习](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Name-That-Motion/Video/Video-Notes/VideoNotes.pdf)、[GeoGebra 切法向分解演示](https://www.geogebra.org/m/YNuuAzEj) 和 [MIT 速度转向视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/9-1/) 用于设计先读轨迹、再看箭头、最后反选的顺序。
+- 参考 [马雷的连续摄影](https://www.metmuseum.org/art/collection/search/265892) 与 [Cooper Hewitt 收藏的 1968 年平面设计](https://www.cooperhewitt.org/2016/08/16/1968-logo-gold/)，以深色底和等时亮点记录运动，平行细线区分轨迹。原生 SVG 与交互均离线运行。
+- 仓库根目录运行 `node courses/mechanics/kinematics-1-4/check-strobe.mjs`，检查 12 个判读结果、轨道几何、速度箭头、四轮反选、动画控制、正反翻页与投影边界。

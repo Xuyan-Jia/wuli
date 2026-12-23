@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="./orbit.css">
 <link rel="stylesheet" href="./pass.css">
 <link rel="stylesheet" href="./loom.css">
+<link rel="stylesheet" href="./strobe.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -583,6 +584,31 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 16 页想想看 1.17。例 1.8 取圆的最右端为起点，此处将示意图顺时针旋转 90°，使两条轨道的初始切向正方向相同。比较同一时刻，保持初速率、切向分量和初始弧长坐标相同。运动不折返，弧长坐标等于路程。两次积分分别利用初速度和初始位置。第 1 秒末画加速度分解，第 2 秒末仅画法向箭头。蓝色速度与加速度使用不同标度。追问能否推广到一般光滑曲线，提示用局部曲率半径替换圆半径。</aside>
+</section>
+<section class="strobe" id="mk-1-4-12" data-step="0" data-background-color="#101a33">
+  <div class="sb-head">
+    <div class="cv-meta">§ 1.4　 /　想想看　　1.18</div>
+    <h1>哪些加速度为零？</h1>
+  </div>
+  <div class="sb-guide">
+    <div>每隔相同时间记录一次位置。<br>先判断，再点问号核对。</div>
+    <div hidden>看速率　\(a_\tau=\mathrm dv/\mathrm dt\)<br>沿轨道的点距不变，切向分量为零。</div>
+    <div hidden>看转向　\(a_n=v^2/\rho\)<br>这里速率非零，圆弧上法向分量为正。</div>
+    <div hidden>看合成　\(|\boldsymbol a|=\sqrt{a_\tau^2+a_n^2}\)<br>两个分量都为零，合加速度才为零。</div>
+    <div hidden>根据分量，选出对应的运动。<br><span id="sb-clue"></span></div>
+  </div>
+  <div class="sb-titles"><span>运动类型</span><span>等时频闪　·　从左向右</span><span>切向 \(a_\tau\)</span><span>法向 \(a_n\)</span><span>合量 \(|\boldsymbol a|\)</span></div>
+  <div class="sb-rows" data-layout-unit="四条等时轨迹与判读表"></div>
+  <div class="sb-tools">
+    <button id="sb-run">播放</button>
+    <input id="sb-time" type="range" min="0" max="1" step="0.001" value="0.5" aria-label="四条轨迹的同步进度">
+    <button id="sb-reset">复位</button>
+    <button id="sb-toggle" aria-pressed="false">显示箭头</button>
+    <span role="status" id="sb-note"></span>
+    <button id="sb-next" hidden>换题</button>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 16 页想想看 1.18。每排 11 个点代表连续 10 个相等的时间间隔。前两排速率恒定，后两排示范匀加速率，圆弧具有恒定的非零曲率。沿运动方向为正，曲线上比较沿轨道的弧长。蓝白箭头只代表速度。依教材顺序，切向、法向、合量为零的情况依次是三者都为零、仅切向为零、仅法向为零、三者均非零。结论针对图中条件。一般变速运动在某一瞬间速率变化率可能为零，曲线在拐点曲率也可能为零。点距只直接给出区间平均速率，已知运动规律时再判断瞬时分量。末步按图中四种运动反选，点换题轮换。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
