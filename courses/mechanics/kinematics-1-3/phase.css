@@ -1,0 +1,17 @@
+.reveal .slides>section.phase{width:1600px;height:900px;overflow:hidden;background:radial-gradient(ellipse at 78% 40%,#333064,transparent 53%),#171630;color:#fff4dc;text-align:left}
+.ph-copy{position:absolute;left:67px;top:52px;width:780px;font:40px/1.46 var(--r-main-font)}
+.ph-meta{font:28px KaTeX_Main,var(--r-main-font);letter-spacing:3px;color:#dfd4fa}
+.reveal .phase h1{font:400 66px/1.26 'Zhuque Fangsong',serif;white-space:nowrap;color:#fff4dc;margin:32px 0 26px}
+.reveal .phase h2{font:600 44px/1.34 var(--r-main-font);color:#ffcd68;margin:0 0 20px}
+.ph-story{margin-top:31px;border-top:1px solid #8b80af;padding-top:25px}
+.phase .katex{font-size:1.04em}
+.phase .ph-copy p{margin:16px 0}
+.phase button{font:40px KaTeX_Main,var(--r-main-font);background:#302957;color:#fff4dc;border:2px solid #c1afe6;margin-right:13px;padding:10px 23px;cursor:pointer}
+.phase button:hover,.phase button[aria-pressed=true]{background:#ffce6c;color:#171630;border-color:#ffce6c}
+.phase .ph-law,#ph-hint,#ph-feedback{color:#83eee0}
+.ph-art{position:absolute;right:0;top:0;width:800px;height:900px;pointer-events:none;fill:#f9efd5;font:35px KaTeX_Main,var(--r-main-font)}
+#ph-values{position:absolute;width:742px;right:30px;top:765px;text-align:center;font:40px KaTeX_Main;color:#fff4dc;white-space:pre}
+.ph-controls input{display:block;width:660px;margin:20px 0 24px;height:36px;cursor:pointer;accent-color:#ffce6c}
+.phase:not([data-step="0"]) .ph-copy>p{display:none}
+.phase:not([data-step="0"]) .ph-story p{margin:23px 0}
+.phase .ph-story{width:758px}

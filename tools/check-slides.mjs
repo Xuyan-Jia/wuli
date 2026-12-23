@@ -877,6 +877,47 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.keyboard.press('ArrowLeft');
     await rocketPage.waitFor();
     console.log(mode,viewport.width,'§1.3 P11 linear drag and replay passed');
+    await page.keyboard.press('ArrowRight');
+    await stonePage.waitFor();
+    for(let i=0;i<6;i++)await page.keyboard.press('ArrowRight');
+    const phasePage=page.locator('#mk-1-3-12.present');
+    await phasePage.waitFor();
+    for(const n of [0,1,2,3,4,5,4,3,2,1,0]){
+      const prev=Number(await phasePage.getAttribute('data-step'));
+      if(n!==prev)await page.keyboard.press(n>prev?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-3-12[data-step="'+n+'"]');
+      assert.equal(await phasePage.locator('.katex-error').count(),0);
+      const readout=phasePage.locator('#ph-values');
+      if(n===0){
+        await phasePage.locator('[data-sign="yes"]').click();
+        assert.match(await phasePage.locator('#ph-hint').innerText(),/加速度/);
+        await phasePage.locator('[data-sign="no"]').click();
+        assert.match(await phasePage.locator('#ph-hint').innerText(),/折返/);
+      }
+      if(n===4){
+        for(const [pass,v] of [['back','-2.83'],['out','2.83']]){
+          await phasePage.locator('[data-pass="'+pass+'"]').click();
+          assert.equal(await readout.textContent(),'x = 2.00 m     v = '+v+' m/s');
+        }
+      }
+      if(n===5){
+        const play=phasePage.locator('#ph-play'),slider=phasePage.locator('input');
+        await phasePage.locator('#ph-end').click();
+        assert.equal(await readout.textContent(),'x = 2.83 m     v = 0.00 m/s');
+        await phasePage.locator('#ph-zero').click();
+        assert.equal(await readout.textContent(),'x = 0.00 m     v = -4.00 m/s');
+        await slider.fill('270');
+        await slider.blur();
+        assert.equal(await readout.textContent(),'x = -2.83 m     v = 0.00 m/s');
+        await play.click();
+        await page.waitForFunction(()=>Number(document.querySelector('#mk-1-3-12 input').value)>270);
+        await play.click();
+        await play.click();
+      }
+    }
+    await page.keyboard.press('ArrowLeft');
+    await stonePage.waitFor();
+    console.log(mode,viewport.width,'§1.3 P12 phase ellipse, both directions and turning points passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}

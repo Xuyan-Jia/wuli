@@ -1,3 +1,4 @@
+import {initPhase} from "./phase.js";
 import {initStone} from "./stone.js";
 import {initLaunch} from "./launch.js";
 import {initRamp} from "./ramp.js";
@@ -103,6 +104,7 @@ createSlides().then(deck=>{
   initRamp(deck);
   initLaunch(deck);
   initStone(deck);
+  initPhase(deck);
   function update(){
     const n=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=n;
