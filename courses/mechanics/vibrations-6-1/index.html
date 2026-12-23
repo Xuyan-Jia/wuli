@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./spring.css">
 <link rel="stylesheet" href="./law.css">
+<link rel="stylesheet" href="./kinematics.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -200,6 +201,73 @@
   <div class="hl-foot">线性回复力 · 无阻尼 · 无外部驱动</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷111页式(6.1)–(6.4)，参考课件6–7页。以平衡位置为坐标原点，正方向右，无阻尼无外驱动，k>0、m>0。第一步在固定 k=20 N/m、m=1 kg 下改变 x（探针是准静态定位，不是运动时刻），记录模拟点；第二步揭示 F_x=−kx，斜率−k。第三步 m x''=−kx，引出 ω²=k/m，x''+ω²x=0；改变 k 和 m，强调质量不改变同一 x 下的回复力，只改变加速度和振动角频率。第四步 x=Acos(ωt+φ)，二阶导数回代即满足方程，二阶微分方程需要两个积分常数。右图例 A=0.20 m、φ=0，对应 x(0)=0.20m, v(0)=0；横轴固定0—4s，调节 k 或 m 重绘曲线；时刻探针同步运动位置、力和曲线。ω 大小决定节奏，后续页讨论位移、速度、加速度以及正弦等价形式；A、φ 的物理意义与初值问题随后展开。所有图与读数由理想模型计算，非实验原始数据；弹簧与滑块形状仅示意，水平位置、力方向和坐标数值严格联动。</aside>
+</section>
+<section id="mk-6-1-03" class="vibration-kinematics" data-step="0" data-background-color="#f5f0e5" aria-label="简谐振动的位移速度加速度">
+  <div class="vk-copy">
+    <p class="vk-meta">悟理　/　§6.1　简谐振动　/　03</p>
+    <h1>运动的三种读法</h1>
+    <div class="vk-story">
+      <div>
+        <h2>位移图，读的是位置。</h2>
+        <div class="vk-formula">\(x=A\cos(\omega t+\varphi)\)</div>
+        <p>从右端静止释放，取 <span class="vk-formula">φ = 0</span>。</p>
+        <p>拖动时刻探针。位移图的切线斜率，告诉我们什么？</p>
+      </div>
+      <div hidden>
+        <h2>一次求导，得到速度。</h2>
+        <div class="vk-formula vk-vel">\(v=\dot x=-A\omega\sin(\omega t+\varphi)\)</div>
+        <p>实际 x–t 图的斜率为 v。右图归一化，斜率正负不变。</p>
+        <p>到达两端时 \(v=0\)；经过平衡位置，最大速率 \(v_m=A\omega\)。</p>
+      </div>
+      <div hidden>
+        <h2>再求导，得到加速度。</h2>
+        <div class="vk-formula vk-acc">\(a=\dot v=-A\omega^2\cos(\omega t+\varphi)\)</div>
+        <div class="vk-formula vk-emphasis">\(a=-\omega^2x\)</div>
+        <p>实际 v–t 图的斜率为 a。位移与加速度反号（或同时为零）。</p>
+        <p>最大加速度大小 \(a_m=A\omega^2\)。</p>
+      </div>
+      <div hidden>
+        <h2>同一位置，同一速度吗？</h2>
+        <p>看速度图的 A、B：速度正负？速率增减？位置与运动方向？</p>
+        <button type="button" id="vk-check" class="vk-check" aria-expanded="false" data-no-advance>揭晓判断</button>
+        <div id="vk-answers" class="vk-answers" hidden>
+          <div><strong>A</strong>　v &lt; 0，速率减小，远离 O。</div>
+          <div><strong>B</strong>　v &gt; 0，速率增大，趋近 O。</div>
+          <div>均在 O 左侧，x、a 相同。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="vk-lab" data-no-advance>
+    <svg id="vk-svg" class="vk-figure" data-layout-unit="三条联动时间曲线" viewBox="0 0 854 618" role="img" aria-label="同一周期内，分别以振幅归一化的位移、速度和加速度曲线。垂直探针连接同一时刻，切线显示导数方向。">
+      <defs>
+        <pattern id="vk-grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" stroke="#b9c6c4" stroke-opacity=".08" stroke-width="1" fill="none"/></pattern>
+        <clipPath id="vk-x-clip"><rect x="128" y="26" width="674" height="151"/></clipPath>
+        <clipPath id="vk-v-clip"><rect x="128" y="211" width="674" height="151"/></clipPath>
+      </defs>
+      <rect x="2" y="2" width="850" height="614" rx="3" fill="#202b31" stroke="#788b8b" stroke-width="2"/>
+      <rect x="18" y="18" width="818" height="582" fill="url(#vk-grid)"/>
+      <path d="M18 40V18H40M814 18H836V40M18 578V600H40M814 600H836V578" fill="none" stroke="#bd956f" stroke-width="1.5"/>
+      <g id="vk-rows"></g>
+      <g class="vk-tick" text-anchor="middle">
+        <text x="130" y="577">0</text><text x="297.5" y="577">1/4</text><text x="465" y="577">1/2</text><text x="632.5" y="577">3/4</text><text x="800" y="577">1</text>
+        <text x="465" y="606" text-anchor="middle" class="vk-small">t/T</text>
+      </g>
+      <g id="vk-pairs" visibility="hidden"></g>
+      <line id="vk-cursor" y1="26" y2="552" stroke="#f3dfb7" stroke-width="2" stroke-dasharray="5 5" opacity=".85"/>
+      <g id="vk-active-dots"></g>
+    </svg>
+    <div class="vk-controls">
+      <button id="vk-play" type="button">播放一周</button><button id="vk-reset" type="button">复位</button>
+      <div class="vk-pair" id="vk-pair-controls" hidden><button id="vk-A" type="button" aria-label="选中 A 点">A 点</button><button id="vk-B" type="button" aria-label="选中 B 点">B 点</button></div>
+      <input id="vk-scrub" type="range" min="0" max="1000" step="1" value="125" aria-label="时刻探针">
+      <output id="vk-time" aria-label="时刻">t/T = 0.125</output>
+    </div>
+    <div class="vk-readouts"><output id="vk-x" aria-label="归一化位移">x/A = +0.707</output><output id="vk-v" aria-label="归一化速度" hidden>v/(ωA) = 0.000</output><output id="vk-a" aria-label="归一化加速度" hidden>a/(ω²A) = 0.000</output></div>
+  </div>
+  <div class="vk-foot">理想简谐振动 · 各纵轴独立归一化 · 横轴 t/T</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第111页式(6.5)、(6.6)，图6.3，想6.1；参考第7–8页。取φ=0、A&gt;0、ω&gt;0、T=2π/ω。三图采用独立纵轴 x/A、v/(ωA)、a/(ω²A)，横轴 t/T。切线在相同归一化坐标中按实际导数绘制，学生读符号，不将不同单位的斜率数值直接比较。第一拍观察 x，第二拍 x′=v，第三拍 v′=a，a=−ω²x。第四拍对应教材想6.1，A点 t/T=3/8，B点 t/T=5/8，均在−A与O之间且位置相同，两点均有 a&gt;0，A点 v&lt;0 速率减小，向−A运动；B点 v&gt;0 速率增大，向O运动。可联系第一章§1.3 P12 a=−2x 的同一位置不同速度思想。正弦等价式(6.7)和想6.2–6.3后续独立处理。播放一周为教学慢放，非实际秒数。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
