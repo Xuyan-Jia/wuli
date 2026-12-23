@@ -123,8 +123,15 @@
 - 教学素材研究：[Saint Mary’s University Center of Oscillation](https://demos.smu.ca/demos/mechanics/118-center-of-oscillation) 的两米尺端部、距质心16.67cm同周期实验，[Purdue Meterstick Pendulum](https://www-veritas.physics.purdue.edu/demos/display_page.php?item=1S-03) 的端点误判及质心无回复力矩，[OpenStax §15.4 Pendulums](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) 的刚体动力学、[§10.5 Moments of Inertia](https://openstax.org/books/university-physics-volume-1/pages/10-5-calculating-moments-of-inertia) 的平行轴定理。实际落实为同一根可调轴米尺、归一化刚度/惯量曲线和现场可复现的两杆同周期演示。
 - 艺术科技研究：[Science Museum Group Kater’s invariable pendulum 1827](https://collection.sciencemuseumgroup.org.uk/objects/co53863/katers-invariable-pendulum-1827) 的重力测量器件与黄铜精密刻线，[Kater invariable pendulum](https://collection.sciencemuseumgroup.org.uk/objects/co53928) 的可辨器械结构；重构为原创黄铜、青铜色的两根均匀杆及刻线、轴心、重力力臂，结合相同周期的虚线等效长度说明科学关系，未复制博物馆图片。
 
+### P18 水面下的弹簧
+
+- 参考课件第38–39页平底船例。平底、垂直舷侧，质量 m，静吃水 h，水线面积 S（水面水平截面，不是湿表面积）、水密度 ρ，静平衡 ρgSh=mg。以船上参考点 P 在平衡时的水面 O 为原点，向下正 y。吃水 h+y，排水体积 S(h+y)，带符号增量 Sy；浮力大小 F_b=ρgS(h+y) 向上，重力 mg 向下，净力 F_y=mg−F_b=−ρgSy。mÿ=−ρgSy，k_eff=ρgS，ω=√(ρgS/m)，T=2π√(m/(ρgS))；代入平衡条件 m=ρSh 得 T=2π√(h/g)。限于水线面积恒定的竖直单自由度模型，忽略水的附加质量、波浪和阻力；非垂直舷侧仅可在小运动范围采用水线面积线性化，不能直接套用吃水周期公式。
+- 原创平静水面横剖面，真实量纲几何120px/m，船宽2m、高2m、长10m（水线面积20m²），ρ=1000kg/m³、g=9.8m/s²。固定水线与船上 P 联动，静吃水0.6–1.4m（载重 m=ρSh 随之改变），带符号位移 ±0.25m 保证始终部分浸没。水面不跟船动；虚线为平衡船底，金色条带增减排水截面，表示 Sy；不是内部进水。重力、浮力、合力同一长度标度0.32px/kN，平衡时前两箭非零等长，只有净力箭消失。力图固定 y∈[−.25,.25]m、F∈[−50,50]kN，等效刚度196kN/m 不随载重变。末拍 A=.25m、静止释放，固定物理时窗0–5s，船体和时间轨迹共享 y=Acos(ωt)，周期标记同步。提供载重调节、位移探针、播放、暂停、拖动和复位。
+- 教学研究：[Purdue Phys42200 Lecture 4 p.7](https://www.physics.purdue.edu/~jones105/phys42200_Spring2016/notes/Phys42200_Lecture4_notes.pdf#page=7) 的恒截面浮体推导，[MIT 2.016 Buoyancy and Added Mass](https://ocw.mit.edu/courses/2-016-hydrodynamics-13-012-fall-2005/hw3.pdf#page=3) 的真实流体附加质量，[MIT 2.019 Seakeeping](https://www.ocw.mit.edu/courses/2-019-design-of-ocean-systems-spring-2011/bce4ce5626a30f6868668ac7215c9d50_MIT2_019S11_SK2.pdf#page=9) 的静水回复系数，[OpenNAOE Heave](https://opennaoe.org/books/seakeeping/ch03/) 的水线面积与垂荡边界，[UMD Buoyancy Demo](https://lecdem.physics.umd.edu/tools-and-resources/lecdem-blog/651-demo-highlight-buoyancy-blog.html) 的排水浮力、[ASEE Heaving Homemade Buoys](https://peer.asee.org/heaving-homemade-buoys-a-project-leveraging-smart-phone-movies-and-matlab-basd-image-processing-to-teach-dimensional-analysis-in-an-undergraduate-fluid-mechanics-course) 的可见标记与时间追踪。实际落实为固定水线、动态体积条带、箭头比较和同步时间图；没有把附加质量混为阻力。
+- 艺术科技研究：[Royal Museums Greenwich Ship Plans](https://www.rmg.co.uk/collections/our-collections-ship-plans-collection) 的横剖与水线平面互证，[Weybridge 船模](https://www.rmg.co.uk/collections/objects/rmgc-object-67653) 的透明固定水线分割船体，[Science Museum Group Model of half midship section of cargo vessel](https://collection.sciencemuseumgroup.org.uk/objects/co41393/model-of-half-midship-section-of-cargo-vessel) 的金属截面与框架，[Met Hokusai At Sea off Kazusa](https://www.metmuseum.org/art/collection/search/55571) 的青蓝水平色带。原创海图式截面以宁静水面、黄铜刻度及青色体积层表达回复力，未复制任何藏品图像、也不把波浪加入静水模型。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 参考课件浮船等物理模型、学校习题2（页116及参考课件）。
+1. 学校习题2（页116及参考课件）。
 2. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
 3. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
