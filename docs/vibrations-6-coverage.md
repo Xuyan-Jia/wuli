@@ -88,8 +88,15 @@
 - 教学研究：[UMD Phys260 Vertical Oscillations](https://physics.umd.edu/courses/Phys260/agashe/S09/notes/lecture2.pdf#page=2) 的原长和平衡伸长参照，[OpenStax University Physics §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 的从负端或正端释放与初态，[UMD SHM demo](https://lecdem.physics.umd.edu/demo-highlight-shm.html) 的实物与图像同步，[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 的参照线与振子演示，实际形成尺寸分解预测、可调释放点及运动图像。
 - 艺术研究：[美国国会图书馆 Tar mechanical drawing](https://www.loc.gov/resource/afc1940001.afc1940001_d27701/) 的尺寸引线、正投影与工程标尺，[Mechanical drawing self-taught](https://www.loc.gov/item/06037457/) 由几何约束表达机械结构，以及 [MoMA Josef Albers: Homage to the Square](https://www.moma.org/collection/works/79438/) 的相邻色彩关系。以精确引线与两色相邻长度块强调部分、整体及差值，并在最终拍由色块几何转换至时间曲线；原创科学图形，未复制作品。
 
+### P13 连接改变刚度
+
+- 教材印刷页115 例6.3、参考课件15–17页。重 P=mg 的物体由两根竖直轻弹簧悬挂，求两种情况下固有频率。串联 k₁,k₂ 的张力相同 P，δ_s=P/k₁+P/k₂，k_s=k₁k₂/(k₁+k₂)，ν_s=(1/2π)√[gk₁k₂/(P(k₁+k₂))]。教材图(b) 两相同 k 并联，δ_p=P/(2k)、k_p=2k，ν_p=(1/2π)√(2kg/P)。参考课件推广并联至 k₁,k₂，刚性横梁只竖直平动时两弹簧伸长相等、力相加而非一定相等，k_p=k₁+k₂，ν_p=(1/2π)√[g(k₁+k₂)/P]。用第11页求固有频率关系，连接方式改变等效刚度。
+- 原创悬挂构型图：为比较伸长，将两构型无载下端对齐（上固定点高度示意平移），自然长度与全部形变同一长度比例900px/m，箭长同一力比例45px/N。示意 m=.2kg、g=9.8m/s²、P=1.96N，k₁,k₂ 可15–40 N/m分别调节；串联两段伸长和相同张力，平动并联则同伸长、分担力；在相同初始振幅 A=.02m、同质量、同一时间下对比周期。理想轻弹簧、串联无质量中接、刚性横梁无摩擦导向，给定范围内全程拉伸；两个振子的时钟以统一 t 秒计量，不给各自的 t/T 误导速度。
+- 教学研究：[MIT RES.8-009 Starter Problems](https://live.ocw.mit.edu/courses/res-8-009-introduction-to-oscillations-and-waves-summer-2017/mitres_8_009su17_starter.pdf#page=2)、[MIT 8.01L Hooke's Law](https://ocw.mit.edu/courses/8-01l-physics-i-classical-mechanics-fall-2005/7ab5ad88c5f1229757ecc4b79358c715_lec11.pdf#page=1) 的等效刚度模型，[UMD Tension in Parallel Springs](https://lecdem.physics.umd.edu/question-of-the-week-archive/127-qotw-009-with-answer.html) 的张力预测与构型比较，[UMD Hooke's Law and SHM](https://lecdem.physics.umd.edu/tools-and-resources/lecdem-blog/624-demo-highlight-hookes-law-and-shm-blog.html) 静伸长与振动周期两种测法；落地为预测、两路弹簧颜色、力几何及同一时钟比较。
+- 艺术研究：[MoMA Alexander Calder Lobster Trap and Fish Tail](https://www.moma.org/collection/works/81621) 的悬挂构造与力的路径、[Spider](https://www.moma.org/collection/works/81431) 的平衡、结构与运动，以及 [Calder exhibition](https://www.moma.org/calendar/exhibitions/5209) 的移动雕塑构成；用两条明确的弹簧色线、共用测量线、质量块和时间让结构关系成为画面主体，全由模型原创构成，无外部图像复制。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 串并联弹簧、单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
+1. 单摆小角度近似、参考课件复摆及浮船等物理模型、学校习题2（页114–116）。
 2. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
 3. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
