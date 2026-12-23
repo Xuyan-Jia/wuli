@@ -1,0 +1,22 @@
+.reveal .slides>section.harbor{width:1600px;height:900px;overflow:hidden;color:#103446;background:#fff5df;text-align:left}
+.hb-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hb-art text{font:italic 42px KaTeX_Main,serif;fill:#103446;paint-order:stroke;stroke:#ffebc9;stroke-width:5px}
+.hb-art text.hb-white{fill:white;stroke:#266377}
+.hb-copy{position:absolute;top:62px;left:65px;width:714px}
+.harbor .hb-meta{font:26px KaTeX_Main,var(--r-main-font);letter-spacing:2px;color:#415d62}
+.reveal .harbor h1{font:400 86px/1.2 'Zhuque Fangsong',serif;margin:40px 0 38px}
+.reveal .harbor h2{font:600 44px/1.28 KaTeX_Main,var(--r-main-font);color:#a53419}
+.hb-story{font:40px/1.52 var(--r-main-font)}
+.hb-story p{margin-top:20px}
+.harbor .katex{font-size:1.06em}
+.hb-deck{position:absolute;left:821px;width:727px;top:645px;text-align:center;color:#fffaec;font:40px KaTeX_Main,var(--r-main-font);text-shadow:0 1px 5px #092f43}
+.hb-controls:not([hidden]),.hb-controls label{display:flex;align-items:center;gap:18px}
+.hb-controls{margin-top:37px}
+.hb-controls label,.hb-controls input{flex:1}
+.hb-controls input{height:48px;cursor:pointer;accent-color:#ffd580}
+.hb-controls button{font:40px var(--r-main-font);padding:6px 17px;cursor:pointer;border:2px solid #f9e6ba;background:#103b50;color:#fff7df}
+.hb-controls button:hover{background:#21576c}
+#hb-launch{background:#ffd28a;color:#162e3b}
+#hb-angle{min-width:155px}
+#hb-feedback{display:block;margin-top:27px;color:#9d3016}
+.harbor[data-step="5"] .hb-story p{margin-top:12px}

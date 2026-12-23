@@ -691,6 +691,44 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.keyboard.press('ArrowLeft');
     await sc.waitFor();
     console.log(mode,viewport.width,'§1.3 P06 constant acceleration, direction and quiz passed');
+    await page.keyboard.press('ArrowRight');
+    await winter.waitFor();
+    for(let i=0;i<7;i++)await page.keyboard.press('ArrowRight');
+    const harbor=page.locator('#mk-1-3-07.present');
+    await harbor.waitFor();
+    const launch=harbor.locator('#hb-launch');
+    const angle=harbor.locator('input');
+    for(const n of [0,1,2,3,4,5,6,7,6,5,4,3,2,1,0]){
+      const prev=Number(await harbor.getAttribute('data-step'));
+      if(n!==prev)await page.keyboard.press(n>prev?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-3-07[data-step="'+n+'"]');
+      assert.equal(await harbor.locator('.katex-error').count(),0);
+      assert.equal(await angle.isVisible(),n===7);
+      assert.equal(await harbor.locator('#hb-snap circle').count(),n===2?3:0);
+      if(n===5)assert.ok(Math.abs(Number(await harbor.locator('#hb-ball').getAttribute('cy'))-278)<.001);
+      if(n!==7)continue;
+      const reduced=await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches);
+      for(const deg of reduced?[15,75,45,30,60]:[30,60]){
+        await angle.fill(String(deg));
+        await launch.click();
+        if(!reduced&&deg===30){
+          await launch.click();
+          assert.equal(await launch.textContent(),'继续');
+          await launch.click();
+        }
+        await page.waitForFunction(()=>document.querySelector('#hb-launch').textContent==='再投',null,{timeout:7500});
+        const x=Number(await harbor.locator('#hb-ball').getAttribute('cx'));
+        assert.ok(Math.abs(x-833-640*Math.sin(deg*Math.PI/90))<.001);
+        assert.ok(Math.abs(Number(await harbor.locator('#hb-ball').getAttribute('cy'))-518)<.001);
+      }
+      assert.match(await harbor.locator('output').textContent(),/都命中/);
+      await harbor.locator('#hb-reset').click();
+      assert.equal(await angle.inputValue(),'45');
+      assert.equal(await harbor.locator('output').textContent(),'');
+    }
+    await page.keyboard.press('ArrowLeft');
+    await winter.waitFor();
+    console.log(mode,viewport.width,'§1.3 P07 apex, range, two target hits and reverse passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}

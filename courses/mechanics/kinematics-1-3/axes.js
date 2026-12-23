@@ -1,3 +1,4 @@
+import {initHarbor} from "./harbor.js";
 import {initWinter} from "./winter.js";
 import {initScope} from "./scope.js";
 import {initTangent} from "./tangent.js";
@@ -93,6 +94,7 @@ createSlides().then(deck=>{
   initTangent(deck);
   initScope(deck);
   initWinter(deck);
+  initHarbor(deck);
   function update(){
     const n=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=n;

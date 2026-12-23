@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="./tangent.css">
 <link rel="stylesheet" href="./scope.css">
 <link rel="stylesheet" href="./winter.css">
+<link rel="stylesheet" href="./harbor.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -510,6 +511,107 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 9 页例 1.4、图 1.4 与想想看 1.9，承接例 1.2、1.3。时间用秒，坐标用米。先请学生预测转弯是否一定意味着加速度方向改变。第 15 秒末田鼠在 (66.25,−57) m，速度为 (−2.1,−2.5) m/s。位置图每格 10 m。速度和加速度量纲不同，不能跨量比较箭头长度。方向图将加速度移至原点，数值单位 m/s²，从正 x 轴逆时针计角。淡红箭头保留第 5、15、25 秒的加速度。核对练习后归纳第一类问题的解法，从运动方程求导得到速度、加速度的分量，合成矢量，再求大小与方向。下一步反过来，已知加速度还需要哪些初始条件？</aside>
+</section>
+<section id="mk-1-3-07" class="harbor" data-step="0" data-background-color="#f9efda">
+  <svg class="hb-art" viewBox="0 0 1600 900" data-layout-unit role="img" aria-label="海上抛球实验。抛出点和落点等高，预设浮标位于正前方约 34.64 米处。">
+    <defs>
+      <linearGradient id="hb-sky" x2="0" y2="1"><stop stop-color="#b8dcdc"/><stop offset=".4" stop-color="#ffdfab"/><stop offset="1" stop-color="#ff9567"/></linearGradient>
+      <linearGradient id="hb-sea" x2=".1" y2="1"><stop stop-color="#327e89"/><stop offset="1" stop-color="#0c3347"/></linearGradient>
+      <linearGradient id="hb-fog"><stop stop-color="#fff5df"/><stop offset=".83" stop-color="#fff5df"/><stop offset="1" stop-color="#fff5df" stop-opacity="0"/></linearGradient>
+      <marker id="hb-head" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" refX="23" refY="12" orient="auto"><path d="M0 1L24 12 0 23 4 12Z" fill="#b42612"/></marker>
+      <g id="hb-sail"><path d="M-52 0H43L31 12H-29Z" fill="#0d3548"/><path d="M0 0V-131" stroke="#203a4c" stroke-width="4"/><path d="M-4-119Q-22-52-49-8L-4-15ZM5-99L38-12 5-17Z" fill="#fff0c9"/><path d="M5-99L38-12 23-15Z" fill="#e69866"/></g>
+    </defs>
+    <rect width="1600" height="900" fill="url(#hb-sky)"/>
+    <circle cx="1450" cy="144" r="83" fill="#fff6cf"/>
+    <path d="M1250 174h350M1328 192h245M914 100h259M1027 114h90" stroke="#fff9dd" stroke-width="5" opacity=".7"/>
+    <path d="M660 472L904 454 1000 469 1150 427 1224 461 1311 449 1387 471 1515 431 1600 411V542H660Z" fill="#977878" opacity=".39"/>
+    <path d="M618 500L744 459 913 496 1060 468 1256 506 1403 479 1541 489 1600 451V540H618Z" fill="#447483" opacity=".78"/>
+    <path fill="url(#hb-sea)" d="M0 518H1600V900H0Z"/>
+    <g id="hb-water"/>
+    <use href="#hb-sail" transform="translate(1516 579) scale(.54)"/>
+    
+    <path d="M0 0H830V900H0Z" fill="url(#hb-fog)"/>
+    <use href="#hb-sail" transform="translate(758 728) scale(.89)"/>
+    <path d="M0 780Q263 748 522 790T987 866L1155 900H0Z" fill="#144558"/>
+    <path d="M0 791Q233 771 493 820T914 900H0Z" fill="#082d40"/>
+    <g id="hb-chart">
+      <path d="M833 530V125l-8 15m8-15 8 15M807 518H1535l-15-8m15 8-15 8" fill="none" stroke="#143749" stroke-width="3"/>
+      <text x="792" y="127">y</text><text x="1541" y="502">x</text><text x="791" y="563" class="hb-white">O</text>
+      <g id="hb-buoy" transform="translate(1387.256 518)">
+        <path d="M-19 0H19L10 25H-10Z" fill="#eb4924" stroke="#fff5df" stroke-width="4"/>
+        <path d="M0 0V-60" stroke="#173c45" stroke-width="4"/><path d="M0-60l40 12-40 14Z" fill="#b42d18"/>
+      </g>
+      <path id="hb-memory" fill="none" stroke="#aa5029" stroke-dasharray="9 9" stroke-width="4"/>
+      <path id="hb-path" fill="none" stroke="#163e51" stroke-width="5" stroke-dasharray="4 11" stroke-linecap="round"/>
+      <g id="hb-proj" stroke="#16657b" stroke-width="4" fill="none" stroke-dasharray="9 5"><path id="hb-vxy"/></g>
+      <g id="hb-alpha"><path id="hb-arc" stroke="#a8361a" stroke-width="4" fill="none"/><text x="933" y="482">α</text></g>
+      <g id="hb-snap"/>
+      <path id="hb-v" stroke="#b42612" stroke-width="7" marker-end="url(#hb-head)"/>
+      <circle id="hb-ball" r="12" fill="#ffef89" stroke="#112e45" stroke-width="5"/>
+    </g>
+  </svg>
+  <div class="hb-copy">
+    <p class="hb-meta">悟理　 /　 §1.3　例 1.5　 /　 无阻力抛体运动</p>
+    <h1>球会落在哪里？</h1>
+    <div class="hb-story">
+      <div>
+        <h2>已知加速度，能预测落点吗？</h2>
+        <p>从海面上的 \(O\) 点斜向上抛球。<br>只考虑重力，取 \(y\) 轴竖直向上。</p>
+        <p>\(a_x=0,\quad a_y=-g\)</p>
+        <p>还需要知道哪些初始条件？</p>
+      </div>
+      <div hidden>
+        <h2>把初速度分到两条轴上</h2>
+        <p>在 \(t_0\) 时刻，\(x_0=y_0=0\)。<br>初速大小为 \(v_0\)，仰角为 \(\alpha\)。</p>
+        <p>\(v_{0x}=v_0\cos\alpha\)<br>\(v_{0y}=v_0\sin\alpha\)</p>
+        <p>记飞行时间 \(\tau=t-t_0\)。</p>
+      </div>
+      <div hidden>
+        <h2>第一次积分，求速度</h2>
+        <p>\(\displaystyle v_i=v_{0i}+\int_{t_0}^{t}a_i\,\mathrm dt'\)</p>
+        <p>\(v_x=v_0\cos\alpha\)<br>\(v_y=v_0\sin\alpha-g\tau\)</p>
+        <p>三支速度箭头的水平分量相同。</p>
+      </div>
+      <div hidden>
+        <h2>第二次积分，求位置</h2>
+        <p>\(\displaystyle x=\int_{t_0}^{t}v_x\,\mathrm dt'=v_0\tau\cos\alpha\)</p>
+        <p>\(\displaystyle y=\int_{t_0}^{t}v_y\,\mathrm dt'=v_0\tau\sin\alpha-\frac12g\tau^2\)</p>
+        <p>水平方向匀速，竖直方向匀变速。<br>两者共用同一段时间。</p>
+      </div>
+      <div hidden>
+        <h2>消去时间，得到轨迹</h2>
+        <p>\(\displaystyle\tau=\frac{x}{v_0\cos\alpha}\)</p>
+        <p>\(\displaystyle y=x\tan\alpha-\frac{gx^2}{2v_0^2\cos^2\alpha}\)</p>
+        <p>当 \(0&lt;\alpha&lt;90^\circ\) 时，<br>轨迹是开口向下的抛物线。</p>
+      </div>
+      <div hidden>
+        <h2>想想看 1.10　何时到最高点？</h2>
+        <p>最高点处 \(v_y=0\)，所以</p>
+        <p>\(\displaystyle\tau_{\mathrm{H}}=\frac{v_0\sin\alpha}{g}\)</p>
+        <p>令 \(y=0\)，取非零根，得总用时<br>\(\displaystyle T=\frac{2v_0\sin\alpha}{g}\)。</p>
+      </div>
+      <div hidden>
+        <h2>同高度落地，射程有多远？</h2>
+        <p>\(L=v_x T\)<br>\(\displaystyle\phantom L=\frac{v_0^2\sin 2\alpha}{g}\)</p>
+        <p>初速大小一定，\(45^\circ\) 时射程最大。<br>哪两个角度能落在同一个浮标旁？</p>
+      </div>
+      <div hidden>
+        <h2>用两种角度投中浮标</h2>
+        <p>\(v_0=20\,\mathrm{m/s},\quad g=10\,\mathrm{m/s^2}\)</p>
+        <p>浮标距起点 \(20\sqrt3\,\mathrm m\)。<br>改变仰角，试试高抛与低抛。</p>
+        <output id="hb-feedback" aria-live="polite"></output>
+      </div>
+    </div>
+  </div>
+  <div class="hb-deck">
+    <div id="hb-info"></div>
+    <div class="hb-controls" hidden>
+      <label><span id="hb-angle"></span><input aria-label="抛射仰角" type="range" min="15" max="75" value="45" step="1"></label>
+      <button id="hb-launch">投球</button><button id="hb-reset">重置</button>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 9–11 页例 1.5 和想想看 1.10。忽略空气阻力、风与地球自转，取重力场均匀。海面为同高参考线，风景不按比例。先问相同的加速度为何会有不同落点。i 表示 x 或 y，定积分下限是初始时刻，若 t₀=0 则 τ=t。分量互不耦合依赖本题条件，不能推广到任意阻力模型。竖直上抛时不能除以 cos α。抛出与落地同高，最高点在半程。演示按 20 m/s、10 m/s² 计算，先用 60°，挑战从 45° 开始。30° 与 60° 都能命中，时间分别为 2 s 与 2√3 s。投球时可暂停、继续，拖动滑块中止当前投球，重置清除记录。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

@@ -91,9 +91,29 @@
 - [GeoGebra 抛物线运动](https://www.geogebra.org/m/fdjbuaxx)、[二维运动教学视频](https://www.youtube.com/watch?v=nHeHcrOL5DY)、[大学物理交互动画](https://www.bilibili.com/video/BV1UKRYYJECn/)、[Physics Classroom 运动判断活动](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Name-That-Motion/Video/Video-Notes/VideoNotes.pdf?lang=en-US)。将拖动时刻、比较箭头、按运动类型分类的做法用于教材数据和原题。
 - [田鼠通道照片](https://commons.wikimedia.org/wiki/File%3APatterns_of_vole_runs_-_geograph.org.uk_-_1707918.jpg)、[克利夫兰艺术博物馆藏《增上寺之雪》](https://www.clevelandart.org/print/art/2001.146)、[小多图的比较方法](https://masnick.org/projects/datatips/guidelines/small-multiples/)。用深浅树影和大片雪地衬托轨迹，将三个时刻的加速度放到同一坐标系中对照。插画和互动均为项目内 SVG 与 JavaScript，可离线放映。
 
+## P07 球会落在哪里？
+
+吴百诗《大学物理》上册第 9–11 页例 1.5、想想看 1.10。接例 1.4 反向提问，已知加速度，能否唯一确定运动？在地面附近取恒定重力场，忽略空气阻力、风和地球自转等影响。抛出点与落点等高。海景仅为背景。
+
+1. 仅知加速度不够。让学生补出初位置、初速度和起始时刻。
+2. 在 t₀ 从原点出发。令 τ = t − t₀。初速度分量分别为 v₀ cos α 和 v₀ sin α。
+3. 从初始时刻积分到 t，得速度分量。比较抛出、到顶、落回原高度的箭头，水平分量相同，竖直分量先正后负。
+4. 再积分得位置。取 t₀ = 0 时可直接以 t 替代 τ。水平方向匀速、竖直方向匀变速的独立性依赖当前受力条件。
+5. 消去 τ 得抛物线。竖直上抛不能用除以 cos α 的消元方法。
+6. 最高点满足竖直速度为零。回到原高度取 y = 0 的非零根，T = 2v₀ sin α/g，到顶时间为 T/2。
+7. 射程 L = v₀² sin(2α)/g。请学生说出固定初速大小、同高起落、无阻力等前提，再讨论 45° 最大射程。
+8. 课堂挑战。取 v₀ = 20 m/s、g = 10 m/s²、浮标距离 20√3 m。调节 15° 至 75° 的整数仰角。30° 与 60° 两次都可命中，分别用时 2 s 和 2√3 s。比较轨迹高度，讨论为何射程相同。投球支持暂停、继续、重置，改变仰角会中止当前投球，保留本轮已命中轨迹。减少动态效果时直接显示落点。
+
+坐标比例为 16 逻辑像素每米。动画位置和曲线来自同一运动方程，绘制二次贝塞尔曲线时取起点和终点处切线的交点为控制点。初始示例仰角 60°，挑战从 45° 起步。命中容差 0.01 m。
+
+### 教学与视觉参考
+
+- [PhET 课堂探究](https://phet.colorado.edu/assets/virtual-workshop/Whole_Class_Inquiry.pdf)、[GeoGebra 抛体演示](https://www.geogebra.org/m/kNx2CjFG)、[水平与竖直分运动视频](https://www.youtube.com/watch?v=ld1FLVqJKoU)、[同时落地实验](https://www.youtube.com/watch?v=p-A-T4Wfu6A)。把调整仰角、预测落点和重复试投整合成同一目标的两条路径。
+- [吉田博《帆船·夕》](https://moku-hanga.org/hiroshi-yoshida/artwork/sailing-boats-evening)、[慕尼黑奥运海报](https://www.olympic-museum.de/poster/olympic-games-poster-1972.php)。用远山、平涂海面与水平色带提示同高条件，轨迹和速度箭头使用不同颜色。全部插画与模拟为本地 SVG 和 JavaScript，无需联网。
+
 ## 本节后续覆盖计划
 
-- 加速度应用。例 1.5 斜抛运动。联系参考课件第 43–55 页的积分、消参和方向判断。
+- 直线运动。式（1.27）至（1.29）、想想看 1.11 和例 1.6。联系参考课件第 43–55 页的积分、消参和方向判断。
 - 学校《习题-上册》第一章第 6 题用于从运动方程求加速度及轨迹，第 1、2、7 题用于从加速度反求运动，第 5 题用于约束关系。第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
 
 ## 研究与转化
