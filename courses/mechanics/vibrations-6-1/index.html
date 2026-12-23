@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./rhythm.css">
 <link rel="stylesheet" href="./phase-clock.css">
 <link rel="stylesheet" href="./phase-difference.css">
+<link rel="stylesheet" href="./initial-state.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -595,6 +596,114 @@
   <div class="vpd-foot">同频独立振动 · 共用 t/T · 未进行合成</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷页112–113 图6.4、6.5、想6.5；参考课件12–13页。实验以 φ₁=0、A₁=.20m、A₂=.30m 为例，两个互不耦合的理想振子具有同一ω，非合成运动。Δφ₂₁=φ₂−φ₁=θ₂−θ₁，选择代表区间 (−π,π) 讨论超前/滞后，2nπ同相、(2n+1)π反相；在端点 v=0，“同相运动方向相同”指非转向瞬间。第二拍同相时运动同向、反相时运动反向（振幅可不同）。第三拍对应正峰 t₁/T=1、t₂/T=1−Δφ/(2π)，Δt=t₂−t₁=−Δφ/ω；其他同相位事件可相差整周期，反相的π符号等价，不强行判断唯一超前方向。第四拍原创重画想6.5：(a) φ₁=−π/2、φ₂=0，Δφ₂₁=+π/2；(b) φ₁=π、φ₂=π/2，Δφ₂₁=−π/2；二者均等振幅、同频，答案按模2π等价。通过同一正峰先后判别，不靠曲线绘制颜色。后续专页讨论x/v/a的相位关系（参考14页），再过渡至初始条件。播放为教学慢放，图形均为精确数学模拟。</aside>
+</section>
+<section id="mk-6-1-08" class="vibration-initial-state" data-step="0" data-background-color="#f5f0e5" aria-label="速度加速度相位关系及确定振幅和初相">
+  <div class="vis-copy">
+    <p class="vis-meta">悟理　/　§6.1　简谐振动　/　08</p>
+    <h1>初值决定轨迹</h1>
+    <div class="vis-story">
+      <div>
+        <h2>同一振动，三种相位。</h2>
+        <div class="vis-equation">\(x=A\cos\theta\)</div>
+        <div class="vis-equation vis-accent">\(v=A\omega\cos(\theta+\pi/2)\)</div>
+        <div class="vis-equation vis-copper">\(a=A\omega^2\cos(\theta+\pi)\)</div>
+        <p>\(\theta=\omega t+\varphi\)。速度比位移超前 π/2，加速度与位移反相。</p>
+        <p>已知初始 x、v，能否确定运动？</p>
+      </div>
+      <div hidden>
+        <h2>给定 ω，代入两个初值。</h2>
+        <div class="vis-equation vis-accent">\(x_0=A\cos\varphi\)</div>
+        <div class="vis-equation vis-copper">\(\displaystyle-\frac{v_0}{\omega}=A\sin\varphi\)</div>
+        <p>速度除以角频率，量纲为长度。</p>
+        <p>把 \(x_0\)、\(-v_0/\omega\) 当作两个直角坐标。一个点，代表一组初始条件。</p>
+        <p>改变初值，观察运动如何变化。</p>
+      </div>
+      <div hidden>
+        <h2>勾股给振幅，象限给初相。</h2>
+        <div class="vis-equation vis-highlight">\(\displaystyle A=\sqrt{x_0^2+\left(\frac{v_0}{\omega}\right)^2}\)</div>
+        <div class="vis-equation">\(\tan\varphi=-v_0/(\omega x_0)\)</div>
+        <p>x₀ ≠ 0 时用正切，再由正弦、余弦的符号确定象限。</p>
+        <p>A = 0 时静止，初相无定义。</p>
+      </div>
+      <div hidden>
+        <h2>想 6.6　从曲线读初相。</h2>
+        <p>阅读两个振动在 t = 0 时的位置与速度方向。</p>
+        <p>先判断 cos φ、sin φ 的正负，再确定初相所在象限。</p>
+        <p class="vis-highlight">选择图 I 或图 II，判断 φ（−π &lt; φ ≤ π），再核对。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vis-lab" data-no-advance>
+    <div id="vis-relations">
+      <svg class="vis-figure" id="vis-phase-svg" data-layout-unit="位移速度加速度的相位关系" viewBox="0 0 854 536" role="img" aria-label="三个余弦相位在角度盘上的指针及相应归一化值，非物体轨迹。">
+        <defs><pattern id="vis-phase-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#b0bfbd" stroke-opacity=".09"/></pattern></defs>
+        <rect x="2" y="2" width="850" height="532" rx="3" fill="#202b31" stroke="#788b8b" stroke-width="2"/>
+        <rect x="18" y="18" width="818" height="500" fill="url(#vis-phase-grid)"/>
+        <path d="M18 40V18H40M814 18H836V40M18 496V518H40M814 518H836V496" stroke="#bd956f" stroke-width="1.5" fill="none"/>
+        <text x="37" y="44" class="vis-cap">余弦相位刻度</text>
+        <circle cx="235" cy="269" r="158" stroke="#b99970" stroke-width="2" fill="#28363b"/>
+        <circle cx="235" cy="269" r="117" stroke="#b99970" stroke-width="1" stroke-opacity=".45" fill="none"/>
+        <circle cx="235" cy="269" r="79" stroke="#b99970" stroke-width="1" stroke-opacity=".25" fill="none"/>
+        <g id="vis-phase-ticks"></g>
+        <g class="vis-phase-label" fill="#e8dcbf"><text x="235" y="97" text-anchor="middle">π/2</text><text x="235" y="464" text-anchor="middle">3π/2</text><text x="65" y="281" text-anchor="end">π</text><text x="405" y="281">0</text></g>
+        <path id="vis-arc-v" fill="none" stroke="#89d5d1" stroke-width="4"/>
+        <path id="vis-arc-a" fill="none" stroke="#efa873" stroke-width="4"/>
+        <g id="vis-hands"></g><circle cx="235" cy="269" r="8" fill="#e8dcbf"/>
+        <path d="M440 60V480" stroke="#819494" opacity=".6"/>
+        <g id="vis-bars"></g>
+        <text x="235" y="506" text-anchor="middle" class="vis-small">角度标记，非质点轨迹</text>
+      </svg>
+      <div class="vis-controls"><button id="vis-play" type="button">播放</button><button id="vis-reset" type="button">复位</button><input id="vis-phase-scrub" type="range" min="0" max="1" step=".005" value=".125" aria-label="振动时刻探针"><output id="vis-time">t/T = 0.125</output></div>
+      <div class="vis-state"><output id="vis-phase-x" aria-label="位移相位">θₓ = π/4</output><output id="vis-phase-v" aria-label="速度相位">θᵥ = 3π/4</output><output id="vis-phase-a" aria-label="加速度相位">θₐ = 5π/4</output></div>
+      <p class="vis-note">三指针相对角度不变；各读数按自身最大值归一化。</p>
+    </div>
+    <div id="vis-initial" hidden>
+      <svg id="vis-state-svg" class="vis-figure" data-layout-unit="初值几何构造与对应位移时间曲线" viewBox="0 0 854 536" role="img" aria-label="初值坐标横轴 x0 纵轴负 v0 除以 omega；直角边和斜边确定振幅与初相，右侧是由初值产生的真实位移时间曲线。">
+        <defs><pattern id="vis-state-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#b0bfbd" stroke-opacity=".09"/></pattern><marker id="vis-axis-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#becdc7"/></marker></defs>
+        <rect x="2" y="2" width="850" height="532" rx="3" fill="#202b31" stroke="#788b8b" stroke-width="2"/>
+        <rect x="18" y="18" width="818" height="500" fill="url(#vis-state-grid)"/>
+        <path d="M18 40V18H40M814 18H836V40M18 496V518H40M814 518H836V496" stroke="#bd956f" stroke-width="1.5" fill="none"/>
+        <path d="M445 54V486" stroke="#8fa3a2" stroke-opacity=".64" stroke-width="1.5"/>
+        <text x="31" y="43" class="vis-cap" id="vis-geom-title">初值几何图</text><text x="465" y="43" class="vis-cap" id="vis-wave-title">由初值生成的运动</text>
+        <g id="vis-state-gridlines" stroke="#9caaa6" stroke-opacity=".27" stroke-dasharray="4 6" fill="none"></g>
+        <path d="M39 270H418" stroke="#becdc7" stroke-width="2.2" fill="none" marker-end="url(#vis-axis-arrow)"/><path d="M229 460V76" stroke="#becdc7" stroke-width="2.2" fill="none" marker-end="url(#vis-axis-arrow)"/>
+        <g id="vis-state-ticks" class="vis-axis"></g>
+        <text x="419" y="246" class="vis-label" text-anchor="end" id="vis-axis-x">x₀/cm</text><text x="243" y="92" class="vis-label" id="vis-axis-q">−v₀/(ω cm)</text>
+        <g id="vis-construction">
+          <path id="vis-triangle" fill="#d4ac79" fill-opacity=".09" stroke="none"/>
+          <path id="vis-comp-x" stroke="#89d5d1" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path id="vis-comp-q" stroke="#efa873" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path id="vis-hyp" stroke="#eed9ad" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle id="vis-state-dot" r="8" fill="#eed9ad" stroke="#202b31" stroke-width="2"/>
+          <text id="vis-A-tag" text-anchor="middle" class="vis-label" fill="#eed9ad">A</text>
+          <path id="vis-angle" fill="none" stroke="#eed9ad" stroke-width="3" stroke-linecap="round"/>
+          <text id="vis-phi-tag" class="vis-label" fill="#eed9ad">φ</text>
+        </g>
+        <g id="vis-wave-grid" stroke="#9caaa6" stroke-opacity=".27" fill="none" stroke-dasharray="4 6"></g>
+        <path d="M481 268H820" stroke="#becdc7" stroke-width="2" fill="none" marker-end="url(#vis-axis-arrow)"/><path d="M493 450V86" stroke="#becdc7" stroke-width="2" fill="none" marker-end="url(#vis-axis-arrow)"/>
+        <g id="vis-wave-ticks" class="vis-axis"></g>
+        <text x="506" y="92" class="vis-label" id="vis-wave-unit">x/cm</text><text x="817" y="499" class="vis-label" text-anchor="end">t/T</text>
+        <path id="vis-wave" stroke="#89d5d1" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="vis-tangent" stroke="#efa873" stroke-width="3" stroke-dasharray="7 5" fill="none"/>
+        <circle id="vis-start-point" r="7" fill="#89d5d1" stroke="#202b31" stroke-width="2.5"/>
+        <text id="vis-state-caption" x="229" y="508" text-anchor="middle" class="vis-small">静态初值点，不是运动轨迹</text>
+        <text id="vis-wave-caption" x="654" y="508" text-anchor="middle" class="vis-small">虚线是初始切线</text>
+      </svg>
+      <div class="vis-inputs" id="vis-inputs">
+        <div class="vis-input"><label for="vis-x-slider">x₀</label><input id="vis-x-slider" type="range" min="-6" max="6" step="1" value="3" aria-label="初始位移厘米"><output id="vis-x-val">+3 cm</output></div>
+        <div class="vis-input"><label for="vis-q-slider">v₀/ω</label><input id="vis-q-slider" type="range" min="-6" max="6" step="1" value="4" aria-label="初速度除以角频率厘米"><output id="vis-q-val">+4 cm</output></div>
+      </div>
+      <div class="vis-quiz-buttons" id="vis-quiz-buttons" hidden><button id="vis-case-I" type="button">图 I</button><button id="vis-case-II" type="button">图 II</button><span>读取初始位置和斜率。</span></div>
+      <div class="vis-quiz-choices" id="vis-quiz-choices" hidden>
+        <button type="button" data-angle="-2" aria-pressed="false">−2π/3</button><button type="button" data-angle="2" aria-pressed="false">+2π/3</button><button type="button" data-angle="-1" aria-pressed="false">−π/3</button><button type="button" data-angle="1" aria-pressed="false">+π/3</button><button id="vis-quiz-reveal" type="button">揭晓</button>
+      </div>
+      <div class="vis-values" id="vis-values"><output id="vis-out-x" aria-label="初始位移">x₀ = +3.0 cm</output><output id="vis-out-q" aria-label="负初速度除以角频率">−v₀/ω = −4.0 cm</output><output id="vis-out-A" aria-label="振幅" hidden>A = 5.00 cm</output><output id="vis-out-phi" aria-label="初相" hidden>φ = −0.295π</output></div>
+      <p id="vis-note" class="vis-note">固定 ω；改变初始条件，选择的是另一个运动。</p>
+    </div>
+  </div>
+  <div class="vis-foot">给定 ω · 初值决定 A、φ · 几何图不是实际轨迹</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">参考课件14页 x/v/a相位，18页初值；教材p113式(6.11a,b)和想6.6。第一拍 θ=ωt+φ，三量分别以 A、Aω、Aω²归一化，余弦相位为 θ、θ+π/2、θ+π；角度盘上的相位手不是旋转的物体。第二拍给定ω&gt;0，将 t=0 的位移与速度代入；把 q=v₀/ω 用 cm 表示，初值直角坐标是 (x₀,−q)。波形可由 x=x₀cos(ωt)+q sin(ωt)直接生成（与实余弦相位形式等价）。初始切线是 dx/d(t/T)=2πq，非直接比较不同单位的屏幕斜率。第三拍 A=hypot(x₀,q)，φ=atan2(−q,x₀)，用 cos sin 的符号定象限，取(−π,π]，x₀=0 时不用 tan 公式；x₀=q=0 时 A=0、φ未定义、无非零振动。第四拍想6.6图I x₀/A=−1/2，v₀&gt;0，sinφ&lt;0，φ=−2π/3；图II x₀/A=+1/2，v₀&lt;0，sinφ&gt;0，φ=π/3。图形采用原题归一化振幅，切换两图分别选择再核对。其他等价相位可相差2π整数倍。例6.1、想6.7和学校题1后续按页讲。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
