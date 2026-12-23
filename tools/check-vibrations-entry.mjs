@@ -38,7 +38,7 @@ try {
           assert.ok(new URL(page.url()).pathname.endsWith(`/vibrations-6-${n+1}/index.html`));
           if(n===0){
             await page.locator('#mk-6-1-01.present').waitFor();
-            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);await checkP07(page,mode,viewport);await checkP08(page,mode,viewport);await checkP09(page,mode,viewport);await checkP10(page,mode,viewport);await checkP11(page,mode,viewport);await checkP12(page,mode,viewport);}
+            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);await checkP07(page,mode,viewport);await checkP08(page,mode,viewport);await checkP09(page,mode,viewport);await checkP10(page,mode,viewport);await checkP11(page,mode,viewport);await checkP12(page,mode,viewport);await checkP13(page,mode,viewport);}
             await page.getByRole('link',{name:/返回章节/}).click();
           }else{
             await page.getByRole('heading',{name:titles[n],exact:true}).waitFor();
@@ -52,7 +52,7 @@ try {
         await page.getByRole('link',{name:'课程首页'}).click();
         await page.getByRole('link',{name:/进入第六章/}).waitFor();
         assert.deepEqual(errors,[]);
-        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P12, pending sections and back routes passed`);
+        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P13, pending sections and back routes passed`);
       }finally{await page.close()}
     }
   }
@@ -87,7 +87,7 @@ async function checkP01(page,mode,viewport){
     if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p01-${n}.png`});
   };
   const slider=slide.locator('#sp-scrub');const seek=async t=>{await slider.evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))},String(t*1000));await verify(t)};
-  assert.equal(await page.locator('.reveal .slides>section').count(),12);
+  assert.equal(await page.locator('.reveal .slides>section').count(),13);
   assert.equal(await slide.locator('#sp-vectors').isVisible(),false);await verify(0);await capture(0);
   await slide.getByRole('button',{name:'会停下'}).click();assert.equal(await slide.getByRole('button',{name:'会停下'}).getAttribute('aria-pressed'),'true');assert.match(await slide.locator('#sp-feedback').textContent(),/记下判断/);await capture('vote');
   await slide.locator('#sp-play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-01').dataset.u)>.025);await slide.locator('#sp-play').click();const paused=(await state()).u;await page.waitForTimeout(120);assert.equal((await state()).u,paused);
@@ -563,4 +563,43 @@ async function checkP12(page,mode,viewport){
   await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-12').dataset.u)>.03);await get('play').click();const paused=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),paused);
   await gotoStep(2);await verify(6);await gotoStep(1);await verify(6);await gotoStep(0);await verify(6);await gotoStep(1);await gotoStep(2);await gotoStep(3);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-12').dataset.u)>.03);await gotoStep(2);await verify(6);await gotoStep(1);await gotoStep(0);await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-11.present').waitFor();const stopped=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),stopped);
   console.log(`${mode} ${viewport.width} P12: thought 6.7 length decomposition, phase choice, zero-amplitude state, exact wave and playback passed`);
+}
+
+async function checkP13(page,mode,viewport){
+  for(const pageNo of ['11','12']){
+    const old=page.locator('#mk-6-1-'+pageNo+'.present');await old.waitFor();const prev=Number(await old.getAttribute('data-step'));
+    for(let n=prev+1;n<=3;n++){await page.keyboard.press('ArrowRight');await page.locator(`#mk-6-1-${pageNo}.present[data-step="${n}"]`).waitFor()}
+    await page.keyboard.press('ArrowRight');
+  }
+  const slide=page.locator('#mk-6-1-13.present');await slide.waitFor();await page.evaluate(()=>document.fonts.ready);
+  const get=id=>slide.locator('#vsc-'+id),keys=['k1','k2','t','ks','kp','ds','dp','delta1','delta2','ws','wp','nus','nup','xs','xp','tension','s1','s2','p1','p2'];
+  const state=()=>page.locator('#mk-6-1-13').evaluate((el,keys)=>Object.fromEntries(keys.map(k=>[k,Number(el.dataset[k])])),keys);
+  const near=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol,`P13 ${a} != ${b}`),numbers=s=>s.match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi).map(Number);
+  const verify=async(k1,k2,t=0,moving=false)=>{
+    const P=1.96,ks=k1*k2/(k1+k2),kp=k1+k2,ds=P/ks,dp=P/kp,ws=Math.sqrt(ks/.2),wp=Math.sqrt(kp/.2),xs=moving?.02*Math.cos(ws*t):0,xp=moving?.02*Math.cos(wp*t):0;
+    const tension=ks*(ds+xs),s1=tension/k1,s2=tension/k2,p1=k1*(dp+xp),p2=k2*(dp+xp);
+    const e={k1,k2,t,ks,kp,ds,dp,delta1:P/k1,delta2:P/k2,ws,wp,nus:ws/(2*Math.PI),nup:wp/(2*Math.PI),xs,xp,tension,s1,s2,p1,p2},s=await state();for(const k of keys)near(s[k],e[k]);
+    near(s.s1+s.s2,ds+xs);near(k1*s.s1,k2*s.s2);near(s.p1+s.p2,kp*(dp+xp));assert.ok(s.ds+s.xs>0&&s.dp+s.xp>0);assert.ok(s.nup>s.nus&&s.ks<Math.min(k1,k2)&&s.kp>Math.max(k1,k2));
+    const j=146+900*s1,sy=216+900*(ds+xs),py=216+900*(dp+xp);near(Number(await get('joint').getAttribute('cy')),j,.001);
+    for(const [id,start,end] of [['series1',76,j],['series2',j,sy],['parallel1',146,py],['parallel2',146,py]]){const v=numbers(await get(id).getAttribute('d'));near(v[1],start,.001);near(v.at(-1),end,.001)}
+    near(numbers(await get('s-mass').getAttribute('transform'))[1],sy,.001);near(numbers(await get('p-mass').getAttribute('transform'))[1],py,.001);
+    for(const [id,y,F] of [['s-f1',j,tension],['s-f2',sy,tension],['p-f1',py,p1],['p-f2',py,p2]]){const n=numbers(await get(id).getAttribute('d'));near(n[1],y,.001);near(n[1]-n[2],45*F,.001)}return s;
+  };
+  const gotoStep=async n=>{await page.keyboard.press(n>Number(await slide.getAttribute('data-step'))?'ArrowRight':'ArrowLeft');await page.locator(`#mk-6-1-13.present[data-step="${n}"]`).waitFor()};
+  const capture=async n=>{
+    const layout=await slide.evaluate(el=>{const r=el.getBoundingClientRect(),scale=r.width/1600,story=el.querySelector('.vsc-story'),foot=el.querySelector('.vsc-foot'),lab=el.querySelector('.vsc-lab'),head=story.querySelector('div:not([hidden]) h2');const rows=[...el.querySelectorAll('.vsc-choices,.vsc-input,.vsc-controls,.vsc-read')].filter(x=>x.getClientRects().length).map(row=>[...row.children].filter(x=>x.getClientRects().length).map(x=>x.getBoundingClientRect()));return {gap:(foot.getBoundingClientRect().top-story.getBoundingClientRect().bottom)/scale,bottom:(lab.getBoundingClientRect().bottom-r.bottom)/scale,head:parseFloat(getComputedStyle(head).fontSize),paragraphs:[...story.querySelectorAll('p')].filter(x=>x.getClientRects().length).map(x=>parseFloat(getComputedStyle(x).fontSize)),formulas:[...story.querySelectorAll('.katex')].filter(x=>x.getClientRects().length).map(x=>(x.getBoundingClientRect().right-story.getBoundingClientRect().right)/scale),rowGaps:rows.flatMap(row=>row.slice(1).map((x,i)=>(x.left-row[i].right)/scale)),rowRight:rows.flatMap(row=>row.map(x=>(x.right-lab.getBoundingClientRect().right)/scale))}});
+    assert.ok(layout.gap>=8,`${mode} ${viewport.width} P13 ${n} story/footer gap ${layout.gap}`);assert.ok(layout.bottom<-15,`P13 lab bottom ${layout.bottom}`);assert.equal(layout.head,44);assert.ok(layout.paragraphs.every(x=>x>=40));assert.ok(layout.formulas.every(x=>x<=1),`P13 formula overflow ${layout.formulas}`);assert.ok(layout.rowGaps.every(x=>x>=1)&&layout.rowRight.every(x=>x<=1),`P13 controls overflow ${layout.rowGaps},${layout.rowRight}`);assert.equal(await slide.locator('.katex-error').count(),0);
+    if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p13-${n}.png`});
+  };
+  const set=async(id,v)=>get(id).evaluate((el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}))},v);
+  await verify(20,30);assert.equal(await get('inputs').isVisible(),false);await capture(0);
+  await slide.locator('[data-connect="p"]').click();await gotoStep(1);await verify(20,30);assert.match(await get('note').textContent(),/串联更软/);assert.equal(await get('s-forces').isVisible(),true);assert.equal(await get('p-forces').isVisible(),false);await capture(1);
+  for(const [k1,k2] of [[15,15],[40,15],[15,40],[40,40],[20,30]]){await set('k1',k1);await set('k2',k2);await verify(k1,k2)}await set('k1',15);await set('k2',15);await verify(15,15);await capture('soft');await set('k1',20);await set('k2',30);
+  await gotoStep(2);await verify(20,30);assert.equal(await get('s-forces').isVisible(),false);assert.equal(await get('p-forces').isVisible(),true);assert.notEqual((await state()).p1,(await state()).p2);await capture(2);await set('k2',20);const equal=await verify(20,20);near(equal.p1,equal.p2);near(equal.kp,2*20);await capture('equal');await set('k2',30);
+  await gotoStep(3);await verify(20,30,0,true);assert.equal(await get('s-eq').getAttribute('visibility'),'visible');assert.equal(await get('s-total').getAttribute('visibility'),'hidden');await capture(3);
+  for(const t of [.25,.5,1,1.5,2]){await set('time-slider',t*1000);await verify(20,30,t,true)}await capture('late');
+  await set('k1',15);await set('k2',15);await verify(15,15,0,true);await capture('soft-release');await set('k1',40);await set('k2',40);await verify(40,40,0,true);await capture('stiff-release');await set('k1',20);await set('k2',30);
+  await get('reset').click();await verify(20,30,0,true);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-13').dataset.t)>.03);await get('play').click();const paused=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),paused);
+  await gotoStep(2);await verify(20,30);await gotoStep(1);await verify(20,30);await gotoStep(0);await verify(20,30);await gotoStep(1);await gotoStep(2);await gotoStep(3);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-13').dataset.t)>.03);await gotoStep(2);await verify(20,30);await gotoStep(1);await gotoStep(0);await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-12.present').waitFor();const stopped=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),stopped);
+  console.log(`${mode} ${viewport.width} P13: series equal force, parallel common displacement, stiffness-frequency relations, same-clock playback passed`);
 }

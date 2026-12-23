@@ -10,6 +10,7 @@ import {initWorkedExample} from './worked-example.js';
 import {initFourBeats} from './four-beats.js';
 import {initVerticalSpring} from './vertical.js';
 import {initLiftedSpring} from './lifted.js';
+import {initConnections} from './connections.js';
 
 const slide=document.getElementById('mk-6-1-01');
 const get=id=>slide.querySelector('#sp-'+id);
@@ -79,6 +80,6 @@ export function initSpringOpening(deck){
   for(const event of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(event,update);
   update();
 }
-createSlides().then(deck=>{initSpringOpening(deck);initHarmonicLaw(deck);initVibrationKinematics(deck,springState);initVibrationDiagnosis(deck,springState);initVibrationRhythm(deck);initPhaseClock(deck);initPhaseDifference(deck);initInitialState(deck);initWorkedExample(deck);initFourBeats(deck);initVerticalSpring(deck);initLiftedSpring(deck)}).catch(error=>{
+createSlides().then(deck=>{initSpringOpening(deck);initHarmonicLaw(deck);initVibrationKinematics(deck,springState);initVibrationDiagnosis(deck,springState);initVibrationRhythm(deck);initPhaseClock(deck);initPhaseDifference(deck);initInitialState(deck);initWorkedExample(deck);initFourBeats(deck);initVerticalSpring(deck);initLiftedSpring(deck);initConnections(deck)}).catch(error=>{
   const e=document.querySelector('#failure');e.hidden=false;e.textContent='放映启动失败 · '+error.message;console.error(error);
 });

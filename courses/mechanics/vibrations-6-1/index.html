@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="./four-beats.css">
 <link rel="stylesheet" href="./vertical.css">
 <link rel="stylesheet" href="./lifted.css">
+<link rel="stylesheet" href="./connections.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -1091,6 +1092,108 @@
   <div class="vlt-foot">教材想 6.7 · 长度为演示参数 · 理想轻弹簧</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷页113 想6.7：弹簧振子沿竖直方向悬挂，弹簧无变形时质点在 a，伸长 Δl 后平衡于 b，现上托至 c（ca=Δl₁）无初速释放。取 b 为原点，向下正，在原题图示 0&lt;Δl₁&lt;Δl 时 x₀=Δl₁−Δl&lt;0、v₀=0，A=|x₀|=Δl−Δl₁；振幅是 cb 而非原始伸长 ab 或 ca。对 A&gt;0 的余弦式，cosφ=−1、sinφ=0，取 φ=π（或 −π，模2π等价）；x(t)=−(Δl−Δl₁)cosωt，ω=√(k/m)。若反取向上正，则初相取0，描述同一运动；本页正方向始终向下。演示采用 Δl=16 cm、Δl₁ 初始6cm，允许在闭区间[0,16]调节，端点 Δl₁=0 表示 c=a，释放从自然长处开始；Δl₁=16 表示 c=b，A=0 物体静止、初相未定义且播放锁定。运动过程中伸长始终≥0，理想胡克弹簧。最终图纵轴 x/cm 取通常数学正向向上，而 x 的物理方向向下；不可将图形当实际物体的空间轨迹。</aside>
+</section>
+<section id="mk-6-1-13" class="vibration-connections" data-step="0" data-background-color="#f5f0e5" aria-label="例6.3 弹簧串联和并联的等效刚度及固有频率">
+  <div class="vsc-copy">
+    <p class="vsc-meta">悟理　/　§6.1　简谐振动　/　13</p>
+    <h1>连接改变刚度</h1>
+    <div class="vsc-story">
+      <div>
+        <h2>例 6.3　两种悬挂方式。</h2>
+        <p>同一重物 P，用两根轻弹簧串联或并联竖直悬挂。</p>
+        <p>两组都遵守胡克定律，但力与位移的约束不同。</p>
+        <p class="vsc-highlight">哪一种连接更软？<br>哪一种振动更快？</p>
+      </div>
+      <div hidden>
+        <h2>串联　同受力，伸长相加。</h2>
+        <div class="vsc-equation">\(P=k_1\delta_1=k_2\delta_2\)</div>
+        <div class="vsc-equation">\(\delta_s=\delta_1+\delta_2\)</div>
+        <div class="vsc-equation">\(1/k_s=1/k_1+1/k_2\)</div>
+        <div class="vsc-equation vsc-highlight">\(\displaystyle k_s=\frac{k_1k_2}{k_1+k_2}\)</div>
+        <p>串联比任一根更软。</p>
+      </div>
+      <div hidden>
+        <h2>并联　同伸长，力相加。</h2>
+        <div class="vsc-equation">\(\delta_1=\delta_2=\delta_p\)</div>
+        <div class="vsc-equation">\(P=(k_1+k_2)\delta_p\)</div>
+        <div class="vsc-equation vsc-highlight">\(k_p=k_1+k_2\)</div>
+        <p>两根相同弹簧，kₚ = 2k。</p>
+        <div class="vsc-equation">\(\displaystyle\nu_p=\frac{1}{2\pi}\sqrt{\frac{2kg}{P}}\)</div>
+      </div>
+      <div hidden>
+        <h2>等效刚度决定频率。</h2>
+        <p>由 P = mg，代入频率式。</p>
+        <div class="vsc-equation vsc-series">\(\displaystyle\nu_s=\frac{1}{2\pi}\sqrt{\frac{gk_1k_2}{P(k_1+k_2)}}\)</div>
+        <div class="vsc-equation vsc-parallel">\(\displaystyle\nu_p=\frac{1}{2\pi}\sqrt{\frac{g(k_1+k_2)}{P}}\)</div>
+        <p>并联较硬，频率较高。</p>
+      </div>
+    </div>
+  </div>
+  <div class="vsc-lab" data-no-advance>
+    <svg class="vsc-figure" viewBox="0 0 854 530" role="img" aria-label="两种悬挂的同尺度比较：串联弹簧两段伸长、相等张力、并联同位移与分担重力、共同时间振动">
+      <defs>
+        <pattern id="vsc-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d0cbb2" opacity=".07"/></pattern>
+        <pattern id="vsc-hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2 M0 10L10 0 M8 12L12 8" stroke="#b3bfb2" stroke-width="1.2" opacity=".7"/></pattern>
+        <linearGradient id="vsc-metal"><stop stop-color="#ad7d44"/><stop offset=".5" stop-color="#f3d8a6"/><stop offset="1" stop-color="#976336"/></linearGradient>
+        <marker id="vsc-head1" viewBox="0 0 14 14" markerWidth="13" markerHeight="13" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7L1 13Z" fill="#ebac74"/></marker>
+        <marker id="vsc-head2" viewBox="0 0 14 14" markerWidth="13" markerHeight="13" refX="11" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L12 7L1 13Z" fill="#8bd5ce"/></marker>
+      </defs>
+      <rect x="2" y="2" width="850" height="526" rx="4" fill="#223139" stroke="#87918c" stroke-width="2"/>
+      <rect x="9" y="9" width="836" height="512" fill="url(#vsc-grid)"/>
+      <path d="M427 15V512" stroke="#abbcb1" opacity=".38"/>
+      <g text-anchor="middle"><text x="214" y="41" class="vsc-cap" fill="#e8c397">串联 · 一条受力路径</text><text x="641" y="41" class="vsc-cap" fill="#a6d6ce">并联 · 两条受力路径</text></g>
+      <g fill="url(#vsc-hatch)" stroke="#bfcbb7" stroke-width="1.5"><rect x="162" y="64" width="102" height="12"/><rect x="530" y="134" width="222" height="12"/></g>
+      <path d="M25 216H828" stroke="#d1d9c3" stroke-width="1.7" stroke-dasharray="6 5" opacity=".6"/>
+      <text x="26" y="207" class="vsc-small">无载端</text>
+      <path d="M188 146H278" stroke="#c0cabe" stroke-dasharray="4 5" opacity=".45"/>
+      <g fill="none" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
+        <path id="vsc-series1" stroke="#efa873"/><path id="vsc-series2" stroke="#89d5d1"/>
+        <path id="vsc-parallel1" stroke="#efa873"/><path id="vsc-parallel2" stroke="#89d5d1"/>
+      </g>
+      <circle id="vsc-joint" cx="213" r="5.5" fill="#e6ce9b" stroke="#223139" stroke-width="1.5"/>
+      <text id="vsc-s1-label" x="250" class="vsc-label" fill="#efa873">k₁</text><text id="vsc-s2-label" x="250" class="vsc-label" fill="#89d5d1">k₂</text>
+      <text id="vsc-p1-label" x="532" y="176" class="vsc-label" fill="#efa873" text-anchor="end">k₁</text><text id="vsc-p2-label" x="750" y="176" class="vsc-label" fill="#89d5d1">k₂</text>
+      <path id="vsc-s-d1" fill="none" stroke="#efa873" stroke-width="2.5"/><text id="vsc-s-d1-label" x="304" class="vsc-label" fill="#efa873">δ₁</text>
+      <path id="vsc-s-d2" fill="none" stroke="#89d5d1" stroke-width="2.5"/><text id="vsc-s-d2-label" x="304" class="vsc-label" fill="#89d5d1">δ₂</text>
+      <path id="vsc-s-total" fill="none" stroke="#eddec0" stroke-width="2.5"/><text id="vsc-s-total-label" x="382" class="vsc-label" text-anchor="end">δₛ</text>
+      <path id="vsc-p-total" fill="none" stroke="#eddec0" stroke-width="2.5"/><text id="vsc-p-total-label" x="805" class="vsc-label" text-anchor="end">δₚ</text>
+      <path id="vsc-s-eq" d="" stroke="#eddec0" stroke-dasharray="3 5" opacity=".42" visibility="hidden"/>
+      <path id="vsc-p-eq" d="" stroke="#eddec0" stroke-dasharray="3 5" opacity=".42" visibility="hidden"/>
+      <g id="vsc-s-mass"><rect x="178" y="-9" width="70" height="39" rx="3" fill="url(#vsc-metal)" stroke="#ebd3a0" stroke-width="1.5"/><text x="213" y="19" text-anchor="middle" class="vsc-label" fill="#263038">m</text></g>
+      <g id="vsc-p-mass">
+        <rect x="546" y="-4" width="187" height="10" rx="2" fill="#c8cfbf" stroke="#f0deb7" stroke-width="1.2"/>
+        <rect x="604" y="8" width="70" height="39" rx="3" fill="url(#vsc-metal)" stroke="#ebd3a0" stroke-width="1.5"/><text x="639" y="36" text-anchor="middle" class="vsc-label" fill="#263038">m</text>
+        <rect x="538" y="-8" width="9" height="19" fill="#b9c7bf"/><rect x="733" y="-8" width="9" height="19" fill="#b9c7bf"/>
+      </g>
+      <path d="M538 207V490 M742 207V490" stroke="#b9c7bf" opacity=".28" stroke-width="2.3"/>
+      <g id="vsc-s-forces" style="display:none">
+        <path id="vsc-s-f1" fill="none" stroke="#efa873" stroke-width="4" marker-end="url(#vsc-head1)"/>
+        <path id="vsc-s-f2" fill="none" stroke="#89d5d1" stroke-width="4" marker-end="url(#vsc-head2)"/>
+        <text id="vsc-s-f1-label" x="133" class="vsc-label" fill="#efa873" text-anchor="end">P</text><text id="vsc-s-f2-label" x="133" class="vsc-label" fill="#89d5d1" text-anchor="end">P</text>
+      </g>
+      <g id="vsc-p-forces" style="display:none">
+        <path id="vsc-p-f1" fill="none" stroke="#efa873" stroke-width="4" marker-end="url(#vsc-head1)"/>
+        <path id="vsc-p-f2" fill="none" stroke="#89d5d1" stroke-width="4" marker-end="url(#vsc-head2)"/>
+        <text id="vsc-p-f1-label" x="507" class="vsc-label" fill="#efa873" text-anchor="end">F₁</text><text id="vsc-p-f2-label" x="781" text-anchor="start" class="vsc-label" fill="#89d5d1">F₂</text>
+      </g>
+      <text id="vsc-s-caption" x="27" y="508" class="vsc-small">等重 P，比较静伸长。</text>
+      <text id="vsc-p-caption" x="452" y="508" class="vsc-small">横梁仅沿导向竖直平动。</text>
+    </svg>
+    <div id="vsc-choices" class="vsc-choices"><span>预测更软：</span><button data-connect="s" type="button" aria-pressed="false">串联</button><button data-connect="p" type="button" aria-pressed="false">并联</button><output id="vsc-prediction">先选择</output></div>
+    <div id="vsc-inputs" class="vsc-inputs" hidden>
+      <div class="vsc-input"><label for="vsc-k1">k₁</label><input id="vsc-k1" type="range" min="15" max="40" step="5" value="20" aria-label="第一根弹簧的劲度系数"><output id="vsc-k1-val">20 N/m</output></div>
+      <div class="vsc-input"><label for="vsc-k2">k₂</label><input id="vsc-k2" type="range" min="15" max="40" step="5" value="30" aria-label="第二根弹簧的劲度系数"><output id="vsc-k2-val">30 N/m</output></div>
+    </div>
+    <div class="vsc-read" id="vsc-static" hidden><output id="vsc-ds">δₛ = 16.3 cm</output><output id="vsc-dp">δₚ = 3.9 cm</output></div>
+    <div class="vsc-read" id="vsc-stiffness" hidden><output id="vsc-ks">kₛ = 12.0 N/m</output><output id="vsc-kp">kₚ = 50.0 N/m</output></div>
+    <div class="vsc-read" id="vsc-components" hidden><output id="vsc-component1">δ₁ = 9.8 cm</output><output id="vsc-component2">δ₂ = 6.5 cm</output></div>
+    <div class="vsc-controls" id="vsc-controls" hidden><button id="vsc-play" type="button">释放</button><button id="vsc-reset" type="button">复位</button><input id="vsc-time-slider" type="range" min="0" max="2000" step="1" value="0" aria-label="两振子共享时间"><output id="vsc-time">t = 0.000 s</output></div>
+    <div class="vsc-read" id="vsc-frequency" hidden><output id="vsc-nus">νₛ = 1.23 Hz</output><output id="vsc-nup">νₚ = 2.52 Hz</output></div>
+    <p id="vsc-note" class="vsc-note">示意：两重物质量均为 0.20 kg，g = 9.8 m/s²。</p>
+  </div>
+  <div class="vsc-foot">教材例 6.3 · 理想轻弹簧 · 示意参数</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷页115 例6.3：重为 P 的物体由两根竖直轻弹簧悬挂，求两种情况的固有频率。图(a) 串联 k₁,k₂，同张力 P，δ_s=P/k₁+P/k₂，k_s=k₁k₂/(k₁+k₂)，ν_s=1/(2π)√[gk₁k₂/(P(k₁+k₂))]。图(b) 两相同弹簧 k 并联，静伸长 δ_p=P/(2k)，k_p=2k，ν_p=(1/2π)√(2kg/P)。参考课件15–17页将并联推广至 k₁,k₂：位移同为δ_p但承担力未必相同，P=k₁δ_p+k₂δ_p，k_p=k₁+k₂，ν_p=(1/2π)√[g(k₁+k₂)/P]。横梁假设刚性且仅竖直平动（无摩擦导向保证不发生转动），系列中间连接无质量，忽略弹簧质量、阻尼，理想胡克定律。为了在统一尺度比较伸长，支持点的高度作图示平移让各自无载下端对齐（并不是两构型吊顶实际同高）。可改变 k₁,k₂，模拟 m=.20kg、g=9.8m/s²，P=1.96N。两根自然长相同，画图为70px；长度比例900px/m，力箭头共用45px/N。最后一拍从各自静平衡下拉同一小振幅 A=.02m 后无初速同时释放，x_s=Acos(√(k_s/m)t)、x_p=Acos(√(k_p/m)t)，共享同一 t，展示并联快于串联；演示慢放，可拖动 t，两组初始条件相同，给定范围内弹簧保持拉伸。系列动态总伸长 δ_s+x_s 再按各顺应性分配（质量忽略时张力相同）；并联动态伸长两根相同。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
