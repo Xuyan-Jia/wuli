@@ -1,0 +1,28 @@
+/* §6.1 P24 — one angular coordinate, two energy coefficients. */
+.reveal .slides>section.vibration-energy-coefficients{width:1600px;height:900px;overflow:hidden;text-align:left;background:#f4efe5;color:#263e45}
+.vcoef-copy{position:absolute;left:72px;top:58px;width:602px;font:40px/1.4 var(--r-main-font)}
+.reveal .vibration-energy-coefficients .vcoef-meta{font:26px KaTeX_Main,var(--r-main-font);letter-spacing:2.6px;color:#855b3d;margin:0}
+.reveal .vibration-energy-coefficients h1{font:400 70px/1.22 'Zhuque Fangsong',serif;letter-spacing:.012em;color:#273b40;margin:30px 0 28px}
+.vcoef-story{border-top:2px solid #a49d8f;padding-top:25px}
+.reveal .vibration-energy-coefficients h2{font:600 44px/1.3 var(--r-main-font);color:#9a4627;margin:0 0 20px;letter-spacing:normal}
+.reveal .vibration-energy-coefficients .vcoef-story p{font:40px/1.4 var(--r-main-font);color:#263e45;margin:12px 0;text-wrap:pretty}
+.vcoef-equation{font:44px/1.3 KaTeX_Main,var(--r-main-font);white-space:nowrap;margin:12px 0}
+.vcoef-equation .katex{font-size:1em}
+.vcoef-highlight{border-left:6px solid #9a4627;background:#eadfcb;padding:10px 14px;color:#813f2b}
+.vcoef-copper{color:#9a4627}.vcoef-teal{color:#206771}
+.vcoef-foot{position:absolute;left:72px;bottom:42px;color:#6d675d;font:24px/1.4 var(--r-main-font);letter-spacing:.06em}
+.vcoef-lab{position:absolute;left:700px;top:61px;width:854px}
+.vcoef-figure{display:block;width:854px;height:590px;font:29px KaTeX_Main,var(--r-main-font);fill:#e5ded0}
+.vcoef-figure .vcoef-cap{font:32px var(--r-main-font);fill:#e2d8c1}
+.vcoef-figure .vcoef-small{font:26px var(--r-main-font);fill:#d5d0c4}
+.vcoef-figure .vcoef-axis{font:27px KaTeX_Main,serif;fill:#d9d4c7}
+.vcoef-figure .vcoef-pot{fill:#edb77e}.vcoef-figure .vcoef-kin{fill:#a0d9d1}
+.vcoef-figure .vcoef-symbol{font:34px KaTeX_Main,serif}
+.vcoef-figure .vcoef-num{font:35px KaTeX_Main,serif;fill:#f3e5c7}
+.vcoef-control{display:flex;align-items:center;gap:14px;margin:10px 4px 0;font:30px var(--r-main-font)}
+.vcoef-control input{flex:1;min-width:100px;height:32px;accent-color:#206771;cursor:pointer}
+.vcoef-control input:focus-visible{outline:3px solid #206771;outline-offset:3px}
+.vcoef-control output{font:30px KaTeX_Main,serif;min-width:155px;text-align:right;white-space:nowrap}
+.vcoef-read{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 4px 0;padding:8px 4px 0;border-top:1px solid #b7ab97;font:32px KaTeX_Main,var(--r-main-font);white-space:nowrap;font-variant-numeric:tabular-nums;color:#263e45}
+.vcoef-note{font:27px/1.3 var(--r-main-font);color:#675e51;margin:10px 4px 0}
+.vibration-energy-coefficients [hidden]{display:none!important}

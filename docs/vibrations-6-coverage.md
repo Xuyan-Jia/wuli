@@ -165,8 +165,15 @@
 - 教学研究：[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion) 速度斜率，[§15.2](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion) 能量与极端，[Doughty 2013 PhD 研究](https://doras.dcu.ie/19394/) 的简谐振动非线性曲线斜率学习困难，[MIT 8.03 SHM 课堂实物视频](https://www.ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-1-video-pop2/)，[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 的能量、速度关联；落实为先选择图上点并解释高度/切线，后看动态大小与变化标签。
 - 艺术科技研究：[Berenice Abbott《Transformation of Energy》Vassar College](https://emuseum.vassar.edu/objects/4881/transformation-of-energy) 频闪记录使能量交换可见、[Cleveland Museum of Art《Focusing Water Waves》](https://www.clevelandart.org/art/2000.80) 用简洁光迹描绘自然节律、[MoMA《Surface and Light》](https://www.moma.org/explore/inside_out/2012/07/12/surface-and-light-liz-deschenes/) 对光学图像的节奏、细线与对比。以铜色曲线、青色切线、细刻度和明亮选点组织图像，无复制外部图像。
 
+### P24 从能量读频率
+
+- 教材印刷页117例6.5实际原图与原解。轻杆 OA 长 l，O 处铰链，末端点质体 m，距 O 为 a 处接两根水平轻弹簧，各 k，竖直时均无变形。小角度 θ 用弧度。取 MN 水平面及弹簧原长为势能零点。最低点 E₁=½ml²|θ̇|max²；转向点速度为零，Δh=l(1−cosθ_m)≈lθ_m²/2；连接点水平位移 a sinθ_m≈aθ_m，竖直位移 O(θ²)，水平固定锚点两簧伸长/压缩一阶分别±aθ_m，弹簧二阶势能为2×½k(aθ_m)²。故 E₂≈½(mgl+2ka²)θ_m²；机械能守恒及 |θ̇|max=2πνθ_m 给出 ν=(1/2π)√[(mgl+2ka²)/(ml²)]。推广角坐标下 E≈½Cθ̇²+½Dθ²，C=ml²、D=mgl+2ka²，ω²=D/C（s⁻²）；改用位移坐标时两系数须同时换算。局部稳定平衡、恒定惯性与二次势能才支持小角 SHM，不能仅从守恒得出。
+- 原创同一摆的两个快照：主图严格共享284px/m，示例 l=1m、m=1kg、k=12N/m、g=9.8m/s²、θ_m=5°，a/l∈[.2,.8] 可调。固定弹簧锚点与真实杆连接点、斜度由几何计算；最低点弹簧均原长，右图转向点微小升高。独立放大明确标注横移×4、升高×40，实际尺寸读数与主图一致；画面数值频率来自二次近似，不是有限摆角精确周期。末拍两个系数并列，D 的重力与弹性贡献按共同 0–25.16J 标尺，C 不随连接点改变，D 及 ν 增加、T 缩短。四拍揭示可逆，位置滑杆比较不同结构，未把两快照当作两个独立振子。
+- 教学研究：[MIT 8.01 §23.7 Potential Energy and Small Oscillations](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter23.pdf#page=39) 的局部二次曲率，[OpenStax §15.4](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) 摆的小角近似和角坐标惯性，[MIT 23.4 Potential Energy of a Spring 视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/23-3/) 的弹簧能量，[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 的劲度与周期关系。转化为端点能量比较、实际小角几何及可调杠杆臂，不套用扭摆刚度。
+- 艺术科技研究：[Science Museum Group Vulliamy regulator clock](https://collection.sciencemuseumgroup.org.uk/objects/co122/regulator-clock-made-by-vulliamy-for-king-george-iii) 的精密机械计时构型，[Kullberg 调速钟](https://collection.sciencemuseumgroup.org.uk/objects/co8558149/longcase-clock-regulator-by-kullberg) 的金属器件与标尺，[Dürer 测量法](https://www.metmuseum.org/art/collection/search/349058) 的几何构造语言；原创双视图用铜色弹簧、青色惯性与回复系数条、虚线参考面和放大标尺突出频率的物理来源，无复制外部图像。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 简谐振动能量法；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
+1. 简谐振动能量法的学校习题3与选做5（参考课件附例）。
 2. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
 ## §6.2 谐振动的合成（待制作）
