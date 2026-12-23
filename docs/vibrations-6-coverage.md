@@ -102,8 +102,15 @@
 - 教学研究：[OpenStax §15.4 Pendulums](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums)、[MIT ES.1803 Topic 31](https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic31.pdf#page=1) 精确方程及小角度线性化，[MIT 16.07 Dynamics Lecture 24](https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/c0c881f96f4ff4e21f082c88e8b015d6_MIT16_07F09_Lec24.pdf#page=2) 非线性周期及小角度误差，[PhET Pendulum Lab](https://phet.colorado.edu/en/simulations/pendulum-lab) 的摆长、摆角与周期；实际落地为重力分量、正弦与线性双曲线、调节摆长和同一时标的精确与近似动画。
 - 艺术科技研究：[Science Museum Group 1657 Salomon Coster pendulum clock](https://collection.sciencemuseumgroup.org.uk/objects/co1031)（Huygens 注意大弧时周期变长）、[Huygens clock movement](https://collection.sciencemuseumgroup.org.uk/objects/co475/reproduction-of-huygens-clock-movement-pendulum-clock-reconstruction) 的黄铜刻度和计时机构、[Galileo 1659 pendulum clock drawing](https://collection.sciencemuseumgroup.org.uk/objects/co76/drawing-representing-galileos-proposal-for-the-application-of-the-pendulum-to-the-clock-1659-copy) 的力学制图；以铜质摆锤、精确角刻度、同一时间对照组织原创科学图版，无复制藏品图片。
 
+### P15 连接决定频率
+
+- 教材印刷页116 想6.8。两种光滑水平弹簧系统的每根理想轻弹簧均为 k、滑块质量均为 m。a 串联，中接点无质量，两簧轴向力相等，形变量均 x/2，滑块回复力 F_a=−kx/2，k_a=k/2，ν_a=(1/(2π))√(k/(2m))；b 两端固定，向右位移 x 时左簧伸长、右簧压缩，两个回复力均为 −kx，F_b=−2kx，k_b=2k，ν_b=(1/(2π))√(2k/m)，ν_b/ν_a=2、T_b/T_a=1/2。向左时力均反向；零位移两力为零。本图为无预紧且能承受拉压的理想弹簧；若平衡时已有相同预紧，净增量结论相同。
+- 原创双构型仪器图版，弹簧自然长度均276px，同一位移标度64px/A；用拖动同一带符号位移显示串联平分形变、两端固定力同向叠加。力箭统一84px/(kA)，b 的实线与虚线分别对应左/右簧力；同一时钟 u=t/T_a 中两滑块初态 x=A、v=0，x_a/A=cos(2πu)，x_b/A=cos(4πu)。波形一周期内 b 恰好完成两周；提供预测、放映前后退、暂停、时间拖动与复位。
+- 教学研究：[MIT RES.8-009 Problem Set 2 Solutions](https://ocw.mit.edu/courses/res-8-009-introduction-to-oscillations-and-waves-summer-2017/mitres_8_009su17_soln_2.pdf#page=2) 两端固定弹簧回复力加和，[MIT 8.01L Springs](https://ocw.mit.edu/courses/8-01l-physics-i-classical-mechanics-fall-2005/7ab5ad88c5f1229757ecc4b79358c715_lec11.pdf#page=1) 拉压方向与串联刚度，[UMD Elasticity demonstrations](https://lecdem.physics.umd.edu/b/b4.html) 的连接构型预测，[UMD Air Track Gliders](https://lecdem.physics.umd.edu/g/g2/1736-g2-26.html) 的同时释放实验（该研究是耦合多振子，课件是独立单自由度系统）。转化为带符号位移及同一时标的可操作比较实验。
+- 艺术科技研究：[Eadweard Muybridge, MoMA](https://www.moma.org/artists/4192-eadweard-j-muybridge) 的等时序列和横向对照，[Science Museum Group Circular spring balance](https://collection.sciencemuseumgroup.org.uk/objects/co2340/circular-spring-balance-late-18th-century) 的机械形变与标尺，[Cooper Hewitt Branching Out](https://www.cooperhewitt.org/2017/10/04/branching-out/) 的科学几何生成结构。以工程正投影的两条轨道、不同材质色、共有坐标标尺和两条波形在同一时标内交织表达结构与节律，全部计算原创，无复制素材。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 教材想6.8（串联/双弹簧）、想6.9（同摆长不同小角振幅单摆），参考课件复摆及浮船等物理模型、学校习题2（页116及参考课件）。
+1. 教材想6.9（同摆长不同小角振幅单摆），参考课件复摆及浮船等物理模型、学校习题2（页116及参考课件）。
 2. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
 3. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
