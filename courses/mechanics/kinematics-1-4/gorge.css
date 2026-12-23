@@ -1,0 +1,15 @@
+.reveal .slides>section.gorge{width:1600px;height:900px;overflow:hidden;text-align:left;background:#eaf3ed;color:#163f41}
+.kg-map{position:absolute;inset:0;width:100%;height:100%;font:40px KaTeX_Main,var(--r-main-font);pointer-events:none}
+.kg-map text{paint-order:stroke;stroke-linejoin:round;stroke-width:6px}
+.kg-copy{position:absolute;left:63px;top:56px;width:798px;font:40px/1.44 var(--r-main-font)}
+.reveal .gorge h1{font:400 60px/1.28 'Zhuque Fangsong',serif;color:#163f41;white-space:nowrap;margin:32px 0 29px}
+.kg-story{border-top:2px solid #819c8e;padding-top:6px}
+.reveal .gorge h2{font:600 43px/1.4 var(--r-main-font);color:#a4331c;margin:22px 0}
+.gorge .kg-story p{margin:22px 0}
+.gorge .katex{font-size:1.04em}
+.gorge .kg-eq{font-size:44px;color:#00665e}
+.gorge button{font:40px KaTeX_Main,var(--r-main-font);color:#105457;background:#fff9e6;border:2px solid #105457;padding:9px 20px;margin-right:18px;cursor:pointer}
+.gorge button:hover,.gorge button[aria-pressed=true]{color:#fff5dc;background:#105457}
+#kg-pos{display:block;width:660px;height:40px;margin:18px 0;accent-color:#a4331c;cursor:pointer}
+.kg-story [role=status]{color:#00665e}
+.gorge[data-step="4"] .kg-story p{margin:16px 0}

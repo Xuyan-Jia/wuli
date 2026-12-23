@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./natural.css">
 <link rel="stylesheet" href="./turn.css">
 <link rel="stylesheet" href="./summit.css">
+<link rel="stylesheet" href="./gorge.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -164,6 +165,54 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 13–14 页，图 1.13、1.14，式（1.35）至（1.38）。取行驶方向为正，半径 120 m。开场按同一时间比例快放，两次路程相同。图中 Δr 是弦，绿色速度差只计转向，E 对应上一页等长转向后的端点。下图是平移后的速度空间，与位置图用不同的比例尺。令 Δt 从正侧趋于零，速度方向的变化指向圆心。单位切向量模长恒为 1，对其模长平方求导可知导数垂直于自身。若改用固定正向，v 应理解为有符号的 ds/dt。速度图中 t=2 s 时三车均以 12 m/s 经过 P。末步独立比较四种瞬时状态，匀速时合加速度也变为四倍，制动时约从 2.00 增至 5.06 m/s²。追问半径加倍而速率不变会怎样。</aside>
+</section>
+<section id="mk-1-4-04" class="gorge" data-step="0" data-background-color="#eaf3ed">
+  <svg class="kg-map" role="img" aria-label="俯视雪谷铁路，比较速度与加速度的夹角，再沿抛物线轨道移动曲率圆" viewBox="0 0 1600 900" data-layout-unit="雪谷弯道与曲率圆"></svg>
+  <div class="kg-copy">
+    <div class="cv-meta">§ 1.4　 /　自然坐标　　加速度方向与曲率半径</div>
+    <h1>弯道上，箭头告诉我们什么？</h1>
+    <div class="kg-story">
+      <div>
+        <p>列车向右通过 \(P\) 点。白箭头表示速度，<br>黄箭头表示合加速度。</p>
+        <h2>此刻，列车的速率怎样变化？</h2>
+        <button data-vote="up">增大</button><button data-vote="even">不变</button><button data-vote="down">减小</button>
+        <p id="kg-feedback" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>看加速度沿速度方向的投影。</h2>
+        <p>取行驶方向为正，令 \(\theta\) 为 \(\vec v\) 与 \(\vec a\) 的夹角。</p>
+        <p class="kg-eq">\(a_\tau=|\vec a|\cos\theta\)</p>
+        <p>锐角时提速，钝角时减速。<br>直角时，速率的瞬时变化率为零。</p>
+        <button data-mode="1.6">提速</button><button data-mode="0">匀速</button><button data-mode="-1.6">制动</button>
+        <p>\(\displaystyle\tan\theta=\frac{a_n}{a_\tau}\quad(a_\tau\ne0)\)</p>
+      </div>
+      <div hidden>
+        <h2>轨道不再是圆弧，半径怎么取？</h2>
+        <p>这段轨道是一条抛物线。三个圆都在<br>\(P\) 点与轨道相切。</p>
+        <p>试一试，哪个圆在 \(P\) 附近最贴合轨道？</p>
+        <button data-fit="60">60 m</button><button data-fit="120">120 m</button><button data-fit="180">180 m</button>
+        <p id="kg-match" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>沿轨道移动，曲率圆也会变。</h2>
+        <p>与轨道在 \(P\) 点相切且弯曲程度相同的<br>圆叫作曲率圆。它的半径记作 \(\rho\)。</p>
+        <p class="kg-eq">\(\displaystyle a_n=\frac{v^2}{\rho}\)</p>
+        <p>拖动滑块。哪一点弯得最急？</p>
+        <input type="range" min="-100" max="100" value="0" id="kg-pos" aria-label="沿轨道移动 P 点">
+        <button data-place="-100">左侧</button><button data-place="0">顶点</button><button data-place="100">右侧</button>
+      </div>
+      <div hidden>
+        <h2>同样的速率，哪里会超限？</h2>
+        <p>若要求法向加速度不超过 \(1.2\,\mathrm{m/s^2}\)，<br>列车能否以 \(18\,\mathrm{m/s}\) 通过整段弯道？</p>
+        <button data-limit="100">右侧</button><button data-limit="0">顶点</button>
+        <p class="kg-eq">\(\displaystyle v_{\max}=\sqrt{a_{n,\max}\,\rho}\)</p>
+        <button id="kg-solve">查看整段限速</button>
+        <p id="kg-answer" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 14–15 页，式（1.39）至（1.42）。俯视示意，向右为正。前两步用半径 120 m 的圆弧，速率 12 m/s，法向分量 1.2 m/s²。夹角取 0° 至 180°，由切向投影的符号选象限。速度和加速度的标尺不同。随后改为 y=x²/(2p)，p=120 m。令 u=x/p，曲率半径为 p(1+u²)^(3/2)，曲率中心为 (−pu³,p+3pu²/2)。与轨道弯曲方向相同的相切圆中，只有曲率圆还匹配曲率。直线段曲率为零，可把半径理解为趋于无穷。末题只给定法向加速度上限，按匀速通过计算，属于课堂模型。弯道顶点限制最严，整段匀速通过的最大速率为 12 m/s。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

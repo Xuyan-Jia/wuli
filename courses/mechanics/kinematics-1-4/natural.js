@@ -1,3 +1,4 @@
+import {bindGorge} from "./gorge.js";
 import {bindSummit} from "./summit.js";
 import {bindTurn} from "./turn.js";
 import {createSlides} from '../../../shared/components/slides.js';
@@ -127,6 +128,7 @@ directions.forEach(b=>b.onclick=()=>{b.blur();select(directions,b);draw()});
 createSlides().then(deck=>{
   bindTurn(deck);
   bindSummit(deck);
+  bindGorge(deck);
   function update(){
     stop();
     if(deck.getCurrentSlide()!==ink)return;

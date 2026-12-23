@@ -10,7 +10,7 @@
 4. 先预测，再缩小圆心角。虚线延长弦的方向。3° 时弧长约 6.2832 m，弦长约 6.2825 m，弦弧比趋于 1。动画只取正向，课堂补问从另一侧逼近时分子和分母的符号。
 5. 在 P 固定切向正方向，切换行驶方向。比较速度与单位切向量，区分有符号的坐标变化率和非负速率。收束问题：若速率不变，速度矢量还会变吗？
 
-后续待讲：加速度方向角、曲率半径、圆周运动、想想看 1.12–1.13 及配套习题第 3、4 题。
+后续待讲：教材例 1.7、1.8，角量与线量，想想看 1.12–1.15 及配套习题第 3、4 题。
 
 ## 素材与取舍
 
@@ -55,3 +55,20 @@
 - [UCSD 圆周运动模拟](https://ptsai.physics.ucsd.edu/Phys1_Sim_1A_CircularMotionBasic_SimCode01.html) 与 [The Physics Classroom 活动单](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Circular-and-Satellite-Motion/Uniform-Circular-Motion/Uniform-Circular-Motion-Exercise/CircMotionActivity.pdf?lang=en-US) 用于设计猜倍数、改变单一条件、再检验的互动。
 - [布鲁西奥螺旋高架桥](https://www.myswitzerland.com/en-ch/experiences/circling-trains-in-brusio/)、[雷蒂亚铁路海报](https://plakatarchiv.com/verkehr/GR_Raethische_Bahn/documents/doc1/pdf/full.pdf#page=11) 和 [LACMA 收藏的 Herbert Bayer 作品](https://collections.lacma.org/object/74114) 是弧线构图与几何色块的视觉参考。日出、山谷和高架桥均用本页 SVG 绘制，轨道是教学示意，无外部媒体依赖。
 - 运行 `node courses/mechanics/kinematics-1-4/check-summit.mjs` 验证开发与构建预览、两种视口、播放控制、对应边比值、斜率、四组加速度读数和跨页返回。另运行同目录的 check-turn.mjs 和 check-natural.mjs 复核前两页。
+
+## P04 弯道上，箭头告诉我们什么？（mk-1-4-04）
+
+吴百诗上册第 14–15 页图 1.15、式（1.39）至（1.42），原课件自然坐标系下的加速度。把 P03 的分量合成用于判读方向，再推广到一般平面曲线。
+
+1. 只给出速度和合加速度。先投票，再说出黄箭头沿白箭头方向的投影是正还是负。
+2. 行驶方向为切向正向。固定法向分量 1.2 m/s²，切向分量分别为 +1.6、0、−1.6 m/s²。对应夹角 36.9°、90°、143.1°。先用余弦判断投影符号，避免用反正切误取象限。某一瞬间相互垂直只能推出该瞬间速率导数为零。
+3. 换成抛物线轨道。比较三个相切且圆心在同侧的圆。半径 60 m 的圆弯得过急，180 m 的过缓。顶点处与轨道曲率相同的圆半径为 120 m。
+4. 沿轨道移动 P。设 p = 120 m，横坐标 x = pu，纵坐标 y = pu²/2。圆心为 (−pu³, p + 3pu²/2)，半径 ρ = p(1 + u²)^(3/2)。虚线沿法线，圆心随位置变化。以 12 m/s 通过，顶点法向加速度为 1.20 m/s²，两侧 u = ±1 时约为 0.42 m/s²。白箭头为速度，黄箭头为法向加速度，采用不同标尺。
+5. 给定法向加速度上限 1.2 m/s²，以 18 m/s 匀速试算。右侧读数约为 0.95 m/s²，顶点达到 2.70 m/s²。全段的最小曲率半径决定可用的最大恒定速率，为 12 m/s。这是课堂设定的单一约束，实际铁路设计还涉及多项条件。
+
+### 设计参考与复核
+
+- [伊利诺伊大学切向与法向基底](https://dynref.engr.illinois.edu/rkt.html)、[GeoGebra 抛物线与渐屈线](https://www.geogebra.org/m/yw7nqc2e) 和 [抛物线的曲率圆视频](https://www.youtube.com/watch?v=-HEMsQoFXzE) 用于设计沿轨道移动的点、法线和曲率中心。课堂先试放相切圆，再揭示曲率半径。
+- [The Physics Classroom 运动判断活动](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Name-That-Motion/Video/Video-Notes/VideoNotes.pdf?lang=en-US) 启发了开场的三选一判断和分项反馈。
+- [兰德瓦瑟高架桥](https://www.myswitzerland.com/en-ch/experiences/rhaetian-railways-landwasser-viaduct/) 与大都会艺术博物馆藏歌川广重的 [Snowy Gorge](https://www.metmuseum.org/art/collection/search/56683) 和 [Twilight Moon at Ryōgoku Bridge](https://www.metmuseum.org/art/collection/search/45294) 提供雪谷色调、河流与桥梁构图参考。俯视地形、列车和科学示意均为本地 SVG，无外部媒体依赖。
+- 运行 `node courses/mechanics/kinematics-1-4/check-gorge.mjs`。检查两种视口、开发版与构建预览、分步往返、夹角象限、候选圆、五个位置的圆心距离与法线正交性、超限判断和跨页返回。
