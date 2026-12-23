@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./vinyl.css">
+<link rel="stylesheet" href="./scope.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -63,6 +64,55 @@
   <div class="vn-controls"><button id="vn-play">播放</button><input id="vn-progress" type="range" min="0" max="1000" value="1000" aria-label="演示进度"><button id="vn-home">复位</button></div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 17 页图 1.18、式（1.45），第 18 页图 1.19；参考课件第 89 页。把唱片当作可双向转动的刚体教具，唱臂停放。先问“转得多”指路程还是角度。四分之一圈时两段弧长为 3π、6π 厘米。弧长等于半径时对应 1 rad。连续记录角坐标能保留圈数，−340° 表示另一条顺时针路径。末步比较两次转动，按钮表示完成整圈所用时间，角速度单位 rad/s。追问若转速随时间变，怎样求某一瞬间的角速度？</aside>
+</section>
+<section class="scope" id="mk-1-5-02" data-step="0" data-background-color="#071f2a">
+  <div class="sc-copy">
+    <div class="sc-meta">§ 1.5　 /　圆周运动的角量表示</div>
+    <h1>飞轮何时换向？</h1>
+    <p>规定逆时针为正，飞轮的角坐标为</p>
+    <p>\(\theta(t)=4t-t^2\)　（\(t\) 用 s，\(\theta\) 用 rad）</p>
+    <div class="sc-story">
+      <div>
+        <h2>先看这四秒</h2>
+        <p>\(\theta(0)=\theta(4)=0\)</p>
+        <p>平均角速度为零，飞轮一直没动吗？</p>
+        <button data-still="yes">一直没动</button><button data-still="no">中途转过</button>
+        <p id="sc-reply" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>缩短测量时间</h2>
+        <p>从 \(t=1\,\mathrm{s}\) 开始，取不同的 \(\Delta t\)。</p>
+        <button data-dt="1">1 s</button><button data-dt="0.5">0.5 s</button><button data-dt="0.1">0.1 s</button>
+        <p>\(\bar\omega=\dfrac{\Delta\theta}{\Delta t}=\) <span id="sc-avg"></span></p>
+        <p>两点靠近时，割线的斜率趋近于多少？</p>
+      </div>
+      <div hidden>
+        <h2>瞬时角速度　ω</h2>
+        <p>\(\omega=\lim\limits_{\Delta t\to0}\dfrac{\Delta\theta}{\Delta t}=\dfrac{\mathrm d\theta}{\mathrm dt}\)</p>
+        <p>角坐标曲线的切线斜率给出角速度。</p>
+        <p>\(\omega(t)=4-2t\quad(\mathrm{rad/s})\)</p>
+        <p>在第 1 秒末，\(\omega=2\,\mathrm{rad/s}\)，逆时针。</p>
+      </div>
+      <div hidden>
+        <h2>角加速度　α</h2>
+        <p>\(\alpha=\dfrac{\mathrm d\omega}{\mathrm dt}=\dfrac{\mathrm d^2\theta}{\mathrm dt^2}\)</p>
+        <p>角速度图线的斜率恒定，故</p>
+        <p>\(\alpha=-2\,\mathrm{rad/s^2}\)</p>
+        <p>角速度一直减小，转速也一直减小吗？</p>
+      </div>
+      <div hidden>
+        <h2>在第 2 秒末换向</h2>
+        <p>\(\omega=0\)，但 \(\alpha=-2\,\mathrm{rad/s^2}\)。</p>
+        <p>换向前，\(\omega>0\)，逆时针减速。<br>换向后，\(\omega&lt;0\)，顺时针加速。</p>
+        <p>转速取决于 \(|\omega|\)。</p>
+        <button id="sc-turn">定位到 2 s</button>
+      </div>
+    </div>
+  </div>
+  <svg class="sc-view" viewBox="0 0 800 900" role="img" aria-label="飞轮标记与下方运动图线同步，向右为零角方向" data-layout-unit="飞轮与运动图线"></svg>
+  <div class="sc-bar"><button id="sc-play">播放</button><input type="range" id="sc-time" min="0" max="4" step="0.01" value="0" aria-label="飞轮时间（秒）"><button id="sc-reset">复位</button></div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材式（1.46）至（1.47），改编例 1.9 和想想看 1.19。先猜再播，横向虚线连接起止角位置。第二步橙点固定在第 1 秒末，白点沿曲线靠近，平均角速度依次为 1、1.5、1.9 rad/s。第三步取极限。第四步切换纵轴，指出非零常量 α 对应匀变速圆周运动，α 恒为零且 ω 非零时为匀速圆周运动。末步从换向点播放后半段，再复位观察全程。下一页再讨论半径对线速度的影响。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

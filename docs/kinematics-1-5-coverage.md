@@ -17,3 +17,19 @@
 - [GeoGebra 弧度和弧长动画](https://www.geogebra.org/m/m4QYJGch)、[MIT 角速度视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/8-2/) 与 [Physics Classroom 圆周运动活动](https://www.physicsclassroom.com/teacher-toolkits/circular-motion/circular-motion-complete-toolkit) 用于设计同盘双点比较、角度滑块、跨零判断和整圈计时。
 - 参考 [英国科学博物馆唱机](https://collection.sciencemuseumgroup.org.uk/objects/co8405044/record-player)、[Dieter Rams 的 PS 2](https://www.moma.org/collection/works/1164) 和 [Reid Miles 的 Blue Note 唱片封面](https://www.moma.org/collection/works/185718)。用朱红机身、金属边缘、唱片刻纹和双色标点区分机械结构与物理标注。原创 SVG，无网络依赖。
 - 仓库根目录运行 `node courses/mechanics/kinematics-1-5/check-vinyl.mjs`。检查目录进入和返回、编辑器开关、弧长比例、标记角位置、跨零、两种用时、暂停复位、正反翻步和显示边界。
+
+## P02 飞轮何时换向？（mk-1-5-02）
+
+教材第 17–18 页式（1.46）至（1.47），参考课件第 89–90 页。取例 1.9 的角坐标方程 θ = 4t − t²（SI），结合想想看 1.19，选取 0 至 4 秒。只做这一个情境，半径和轮缘线量留到后续。
+
+1. 先看两端，再投票。平均角速度为零，但中间角坐标达到 4 rad，飞轮转过再返回。可拖动时间条比对 1 s 和 3 s 的相同角位置。
+2. 固定 t = 1 s，取右侧间隔 1、0.5、0.1 s。割线斜率分别为 1、1.5、1.9 rad/s。
+3. 取极限得到切线斜率，ω = 4 − 2t，第 1 秒末为 2 rad/s。
+4. 纵坐标改为 ω，直线斜率 α = −2 rad/s²。问转速是否一直减小。
+5. 定位到 2 s，角速度为零，角加速度仍为负。向前、向后拖动，观察箭头和 |ω|，辨认逆时针减速与顺时针加速。
+
+### 教学与视觉参考
+
+- [MIT 角加速度视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/10-1/)、[GeoGebra 平均变化率与瞬时变化率](https://www.geogebra.org/m/GnaVnqgn)、[Physics Classroom 图像配对活动](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Match-That-Graph/Video/Video-Notes/VideoNotes.pdf) 分别用于组织角量求导、割线逼近和运动与图像互证。
+- 参考[科学博物馆的示波器](https://collection.sciencemuseumgroup.org.uk/objects/co30975)与 [Reid Miles 的唱片封面](https://www.moma.org/collection/works/185422)，以荧光刻度和铜色轮缘衔接上页唱片。图形和交互均为本页自绘，无外部媒体请求。
+- 仓库根目录运行 `node courses/mechanics/kinematics-1-5/check-scope.mjs`。在开发和构建预览中检查两种视口、投票、斜率读数、换向、播放暂停、复位、控件边界和跨页回退。

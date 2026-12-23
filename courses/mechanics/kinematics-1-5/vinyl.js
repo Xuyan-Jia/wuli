@@ -1,3 +1,4 @@
+import {bindScope} from "./scope.js";
 import {createSlides} from '../../../shared/components/slides.js';
 
 const cream='#fff7db',amber='#ffca56',mint='#70f5e2',dark='#151d25';
@@ -113,6 +114,7 @@ el.addEventListener('click',ev=>{
   if(d.period){period=Number(d.period);f=0;draw();start(0)}
 });
 createSlides().then(deck=>{
+  bindScope(deck);
   function update(){
     stop();
     if(deck.getCurrentSlide()!==el)return;

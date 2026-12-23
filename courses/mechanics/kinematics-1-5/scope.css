@@ -1,0 +1,16 @@
+.reveal .slides>section.scope{width:1600px;height:900px;overflow:hidden;text-align:left;background:#071f2a;color:#fbf3de;font:40px/1.42 KaTeX_Main,var(--r-main-font)}
+.sc-copy{position:absolute;left:64px;top:56px;width:732px}
+.sc-meta{font-size:28px;letter-spacing:3px;color:#77e8d8}
+.reveal .scope h1{font:400 76px/1.25 'Zhuque Fangsong',serif;color:#fff3d5;margin:12px 0}
+.scope .sc-copy p{margin:13px 0}
+.sc-story{border-top:2px solid #518183;margin-top:20px}
+.reveal .scope h2{font:600 44px/1.35 var(--r-main-font);color:#ffae71;margin:13px 0}
+.scope .katex{font-size:1.08em}
+.sc-view{position:absolute;right:0;top:0;width:800px;height:900px;pointer-events:none;font:38px KaTeX_Main,var(--r-main-font)}
+.scope button{font:inherit;font-size:38px;background:#0b3541;border:2px solid #6ccdc3;color:#aefff1;padding:6px 20px;margin-right:18px;cursor:pointer}
+.scope button:hover,.scope button[aria-pressed=true]{background:#87f7dc;color:#092530}
+.sc-bar{position:absolute;left:64px;bottom:54px;align-items:center;gap:12px}
+.sc-bar:not([hidden]){display:flex}
+#sc-time{width:380px;accent-color:#ffad6a;cursor:pointer;margin-right:24px}
+#sc-reply,#sc-avg{color:#86f5df}
+.scope[data-step="4"] .sc-story>div:not([hidden]) p:last-of-type{display:inline-block;margin-right:24px}
