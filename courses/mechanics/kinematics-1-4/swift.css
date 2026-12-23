@@ -1,0 +1,19 @@
+.reveal .slides>section.swift{width:1600px;height:900px;overflow:hidden;text-align:left;background:#fff2d9;color:#163f41}
+.sw-map{position:absolute;inset:0;width:100%;height:100%;font:40px KaTeX_Main,var(--r-main-font);pointer-events:none}
+.sw-map text{paint-order:stroke;stroke-linejoin:round;stroke-width:6px}
+.sw-copy{position:absolute;left:63px;top:56px;width:798px;font:40px/1.44 var(--r-main-font)}
+.reveal .swift h1{font:400 58px/1.28 'Zhuque Fangsong',serif;color:#163f41;white-space:nowrap;margin:32px 0 29px}
+.sw-story{border-top:2px solid #819c8e;padding-top:6px}
+.reveal .swift h2{font:600 42px/1.4 var(--r-main-font);color:#a4331c;margin:18px 0}
+.swift .sw-story p{margin:18px 0}
+.swift .katex{font-size:1.04em}
+.swift .sw-eq{font-size:44px;color:#00665e}
+.swift button{font:40px KaTeX_Main,var(--r-main-font);color:#105457;background:#fff9e6;border:2px solid #105457;padding:9px 20px;margin-right:18px;cursor:pointer}
+.swift button:hover,.swift button[aria-pressed=true]{color:#fff5dc;background:#105457}
+#sw-time{display:block;width:658px;height:40px;margin:18px 0;accent-color:#a4331c;cursor:pointer}
+.sw-story [role=status]{color:#00665e}
+.swift[data-step="4"] .sw-story p{margin:16px 0}
+.swift button[data-bird]{min-width:102px}
+.swift .sw-controls{margin-top:24px}
+.swift .sw-story [hidden],.swift .sw-controls[hidden]{display:none}
+.swift[data-step="0"] .sw-flock{display:none}

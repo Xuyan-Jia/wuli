@@ -10,7 +10,7 @@
 4. 先预测，再缩小圆心角。虚线延长弦的方向。3° 时弧长约 6.2832 m，弦长约 6.2825 m，弦弧比趋于 1。动画只取正向，课堂补问从另一侧逼近时分子和分母的符号。
 5. 在 P 固定切向正方向，切换行驶方向。比较速度与单位切向量，区分有符号的坐标变化率和非负速率。收束问题：若速率不变，速度矢量还会变吗？
 
-后续待讲：角量与线量，想想看 1.12–1.15 及配套习题第 3、4 题。
+后续待讲：想想看 1.12–1.18、复习思考题与配套习题第 3、4 题。角量与线量由 §1.5 展开。
 
 ## 素材与取舍
 
@@ -104,3 +104,21 @@
 - [OpenStax 非匀速圆周运动](https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-and-nonuniform-circular-motion)、[圆周运动加速度视频](https://www.youtube.com/watch?v=_0PrwAbgoMA) 与 [GeoGebra 速度图](https://www.geogebra.org/m/pe7ucHNr) 用于组织切向箭头、加速度分解与速率图演示。[Physics Aviary 读图挑战](https://www.thephysicsaviary.com/Physics/APPrograms/FindingDistanceFromVelocityGraph/) 启发了时间区间选择题。
 - 视觉参考包括 [NASA 星轨照片](https://science.nasa.gov/image-article/apod-1996-december-01-star-trails-in-northern-skies/)、[康定斯基《几个圆》](https://www.guggenheim.org/artwork/1992) 与 [索尼娅·德洛内《色彩节奏》](https://www.moma.org/collection/works/38198)。外围星轨和内圈色块作背景，白色刻度圆为质点轨迹。图形与动画由本页 SVG 绘制，不依赖远程媒体。
 - 运行 `node courses/mechanics/kinematics-1-4/check-dial.mjs`。检查开发和构建预览、两种视口、暂停续播、五步往返、相邻页跳转、分量正交与矢量和。取五个时刻，分别从 SVG 读取质点位置和着色多边形面积，与弧长方程对照。
+
+## P07 转弯，一定会变快或变慢吗？（mk-1-4-07）
+
+吴百诗上册第 16 页，图 1.16、1.17，式（1.43）、（1.44），配合原课件第 79–81 页的四类运动讨论。方向角沿用 P04 从速度正向量起的约定，本页侧重分量与运动类型的关系。
+
+1. 每半秒记录一次，四只鸟都在 4 s 内飞过 8 m。请先猜哪条轨迹对应匀速率曲线运动。曲线上的路程按弧长比较。有限的采样点提供线索，后面的连续模型用于验证。
+2. A 是匀速直线运动，B 是加速直线运动。两者的法向分量始终为零。切换到第 2 秒末，两者瞬时速率都是 2 m/s，但切向分量不同。
+3. C 以 2 m/s 沿抛物线飞行。切向分量为零，法向分量随曲率变化。拖至 1.5 s，观察最低点处的法向分量。强调只在某一瞬间切向分量为零，不能说明整段运动速率恒定。
+4. D 沿同一条曲线加速，两个分量都不为零。白色是速度，红色是切向加速度，蓝色是法向加速度，黄色是两者的矢量和。速度和加速度分用不同标尺。轨迹中的白点记录质点，鸟形是方向示意。
+5. 反求曲率半径。D 在 t = 2 s 到达最低点，速率为 2 m/s，加速度大小 1.3 m/s²，切向分量 0.5 m/s²。利用正交关系得到法向分量 1.2 m/s²，再求得 ρ = 10/3 m。若法向分量为零，不能用此式求有限半径。
+
+### 计算与复核
+
+取 SI 单位。A、C 的弧长 s = 2t，B、D 的弧长 s = t + t²/4。曲线 y = x²/(2k)，k = 10/3 m，顶点在 s = 3 m。给定 s 由弧长积分反求 x，再用切向量和曲率半径 k[1 + (x/k)²]^(3/2) 计算矢量。该模拟只描述质点运动，不涉及真实飞行动力学。
+
+- [伊利诺伊大学切向和法向基底](https://dynref.engr.illinois.edu/rkt.html)、[曲线运动加速度视频](https://www.youtube.com/watch?v=BdtzuJG97AY) 与 [GeoGebra 法向加速度演示](https://www.geogebra.org/m/nH6FNTu5) 用来对照随动矢量与曲率关系。[The Physics Classroom 运动判断活动](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Name-That-Motion/Video/Video-Notes/VideoNotes.pdf?lang=en-US) 启发了开场的四选一判断。
+- [马雷的飞鸟连续摄影](https://www.metmuseum.org/art/collection/search/286544) 与 [埃杰顿的高尔夫挥杆频闪摄影](https://www.moma.org/collection/works/52027) 启发了等时取样的构图。飞鸟、日落、山脊和轨迹均由本页 SVG 绘制，离线呈现。
+- 运行 `node courses/mechanics/kinematics-1-4/check-swift.mjs` 检查开发版与构建预览、两种视口、36 个采样点、矢量长度与方向、分量合成、箭头边界、暂停复位和前后翻页。

@@ -1,3 +1,4 @@
+import {bindSwift} from "./swift.js";
 import {bindDial} from "./dial.js";
 import {bindCoast} from "./coast.js";
 import {bindGorge} from "./gorge.js";
@@ -133,6 +134,7 @@ createSlides().then(deck=>{
   bindGorge(deck);
   bindCoast(deck);
   bindDial(deck);
+  bindSwift(deck);
   function update(){
     stop();
     if(deck.getCurrentSlide()!==ink)return;
