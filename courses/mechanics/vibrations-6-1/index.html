@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="./phase-reading.css">
 <link rel="stylesheet" href="./tuning-fork.css">
 <link rel="stylesheet" href="./first-crossing.css">
+<link rel="stylesheet" href="./review-three.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -3228,6 +3229,57 @@
   <div class="vcross-foot">教材例 6.7 · 初相差 · 首次经过平衡位置</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材印刷页119例6.7原图题干及解核对。两质点沿 x 轴同方向、同振幅 A、T=5s，初始 x₁₀=√2A/2 且向负向，x₂₀=−A；ω=2π/5rad/s。余弦法 φ₁=π/4、φ₂=π，Δφ=φ₂−φ₁=3π/4，2相位超前1；相差固定，因为同频。第一质点下次过O到 θ₁=π/2，Δθ₁=π/4，t₁=(π/4)/(2π/5)=T/8=0.625s，速度负；第二质点下次过O到 θ₂=3π/2，Δθ₂=π/2，t₂=T/4=1.25s，速度正。2超前1不意味着2先完成下一次不分方向的过零事件，两次过零属于不同方向目标；比较同方向同相位事件才有固定相位领先的时间意义。本图按 A 归一化，两质点独立，不是物体绕圆或相互作用。相位差内弧跟随旋转矢量，外侧两段固定初始路径只标首次到垂直轴所需角位移，矢量和两条位置轨道、实际时间曲线共享 t，播放为慢放，速度矢量独立归一化。</aside>
+</section>
+<section id="mk-6-1-31" class="vibration-review-three" data-step="0" data-background-color="#f4efe5" aria-label="复习思考题6.1至6.3">
+ <div class="vrev-copy">
+  <p class="vrev-meta">悟理　/　§6.1　简谐振动　/　31</p><h1>简谐振动的三问</h1>
+  <div class="vrev-story">
+   <div><h2>复习思考题 6.1</h2><p>什么是简谐振动？</p><p>运动学上，位移按余弦或正弦规律变化。</p><div class="vrev-equation">\(x=A\cos(\omega t+\varphi)\)</div><p>动力学上，合力与相对平衡位置的位移成正比、反向。</p><div class="vrev-equation vrev-highlight">\(F=-kx,\quad a=-\omega^2x\)</div></div>
+   <div hidden><h2>复习思考题 6.2</h2><p>对于同一个弹簧振子，将振幅增大一倍，即 \(A\to2A\)。</p><p>以下物理量各变为原来的几倍？</p><p>劲度系数、频率、总机械能、最大速度、最大加速度。</p><p class="vrev-prompt">先独立判断，再用公式检验。</p></div>
+   <div hidden><h2>6.2　由公式看倍数</h2><div class="vrev-equation">\(k\ \text{不变},\quad \nu=\tfrac{1}{2\pi}\sqrt{\tfrac{k}{m}}\)</div><div class="vrev-equation">\(E=\tfrac12kA^2\)</div><div class="vrev-equation">\(v_m=\omega A,\quad a_m=\omega^2A\)</div><div class="vrev-equation vrev-highlight">\(1,\quad1,\quad4,\quad2,\quad2\)</div><p>振幅不决定理想弹簧振子的频率。</p></div>
+   <div hidden><h2>复习思考题 6.3</h2><p>同一个振子，分别在向右、向左经过 O 时开始计时。</p><div class="vrev-equation">\(\varphi_{\text{右}}=\tfrac{3\pi}2,\quad\varphi_{\text{左}}=\tfrac\pi2\)</div><div class="vrev-equation vrev-highlight">\(\Delta\varphi=\pi\;(\bmod\,2\pi)\)</div><p>两个计时起点相隔半周期。运动规律相同，初相不同。</p></div>
+  </div>
+ </div>
+ <div class="vrev-lab" data-no-advance>
+  <svg class="vrev-figure" viewBox="0 0 854 625" role="img" aria-label="简谐振动动力学与运动学图、振幅倍增的五种比率和两个计时起点">
+   <defs><pattern id="vrev-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#8da8a2" stroke-opacity=".1" fill="none"/></pattern><marker id="vrev-gold-head" viewBox="0 0 10 10" markerWidth="16" markerHeight="16" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#edb77e"/></marker><marker id="vrev-teal-head" viewBox="0 0 10 10" markerWidth="16" markerHeight="16" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#a0d9d1"/></marker><linearGradient id="vrev-metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e6c49a"/><stop offset="1" stop-color="#a2734a"/></linearGradient></defs>
+   <rect width="854" height="625" rx="3" fill="#213139"/><rect width="854" height="625" rx="3" fill="url(#vrev-grid)"/>
+   <text x="30" y="42" class="vrev-cap">简谐振动 · 统一模型</text><text x="824" y="42" text-anchor="end" class="vrev-small">理想弹簧　m、k 固定</text>
+   <g id="vrev-springs">
+    <g id="vrev-lane1"><text x="30" y="92" class="vrev-small vrev-gold">振幅 A</text><path d="M42 105V205M42 205H824" stroke="#a7b5ae" stroke-width="2" fill="none"/><path id="vrev-spring1" stroke="#edb77e" stroke-width="3.4" fill="none"/><rect id="vrev-mass1" y="149" height="56" width="56" rx="3" fill="url(#vrev-metal)"/><path id="vrev-force1" stroke="#edb77e" stroke-width="4.5" marker-end="url(#vrev-gold-head)" fill="none"/><path d="M410 219H610M410 211V227M510 211V227M610 211V227" stroke="#9eada5" stroke-width="1.7"/><g class="vrev-axis" text-anchor="middle"><text x="410" y="250">−A</text><text x="510" y="250">O</text><text x="610" y="250">+A</text></g><circle id="vrev-pos1" cy="219" r="5.5" fill="#edb77e"/></g>
+    <g id="vrev-lane2" visibility="hidden"><text x="30" y="273" class="vrev-small vrev-teal">振幅 2A</text><path d="M42 282V351M42 351H824" stroke="#a7b5ae" stroke-width="2" fill="none"/><path id="vrev-spring2" stroke="#a0d9d1" stroke-width="3.4" fill="none"/><rect id="vrev-mass2" y="295" height="56" width="56" rx="3" fill="#7aa6a0" stroke="#b4c9c1"/><path d="M310 363H710M310 355V371M510 355V371M710 355V371" stroke="#9eada5" stroke-width="1.7"/><g class="vrev-axis" text-anchor="middle"><text x="310" y="390">−2A</text><text x="510" y="390">O</text><text x="710" y="390">+2A</text></g><circle id="vrev-pos2" cy="363" r="5.5" fill="#a0d9d1"/></g>
+    <g id="vrev-def-note"><text x="30" y="296" class="vrev-small">水平回复力 F 与位移 x 反向</text><text id="vrev-x" x="824" y="296" text-anchor="end" class="vrev-symbol vrev-gold">x/A = +0.707</text></g>
+   </g>
+   <g id="vrev-definition">
+    <path d="M30 323H824M428 348V607" stroke="#718782" stroke-opacity=".8"/>
+    <text x="30" y="365" class="vrev-cap">运动学</text><text x="405" y="365" text-anchor="end" class="vrev-symbol vrev-gold">x/A</text>
+    <g stroke="#829795" stroke-width="1.5" fill="none"><path d="M83 392V557H405M83 474.5H405"/><path d="M83 392H405M83 557H405" stroke-dasharray="4 5"/></g>
+    <g class="vrev-axis" text-anchor="end"><text x="72" y="399">+1</text><text x="72" y="481">0</text><text x="72" y="564">−1</text></g>
+    <path id="vrev-defwave" stroke="#edb77e" stroke-width="3.7" fill="none"/><path id="vrev-defcursor" stroke="#e1e3d2" stroke-width="1.5" stroke-dasharray="4 5"/><circle id="vrev-defdot" r="6" fill="#edb77e" stroke="#213139" stroke-width="1.4"/>
+    <g class="vrev-axis" text-anchor="middle"><text x="83" y="595">0</text><text x="244" y="595">1/2</text><text x="405" y="595">1</text></g><text x="30" y="595" class="vrev-axis">t/T</text>
+    <text x="451" y="365" class="vrev-cap">动力学</text><text x="824" y="365" class="vrev-symbol vrev-teal" text-anchor="end">F/(kA)</text>
+    <g stroke="#829795" stroke-width="1.5" fill="none"><path d="M480 474.5H810M645 391V558"/><path d="M480 392H810V557H480Z" stroke-dasharray="4 5"/></g>
+    <g class="vrev-axis" text-anchor="end"><text x="469" y="399">+1</text><text x="469" y="481">0</text><text x="469" y="564">−1</text></g><g class="vrev-axis" text-anchor="middle"><text x="480" y="595">−1</text><text x="645" y="595">0</text><text x="810" y="595">+1</text></g><text x="445" y="618" style="font:20px KaTeX_Main,serif;fill:#d9d4c7">x/A</text>
+    <path d="M480 392L810 557" stroke="#a0d9d1" stroke-width="3.6" fill="none"/><circle id="vrev-forcedot" r="6.5" fill="#a0d9d1" stroke="#213139" stroke-width="1.4"/>
+   </g>
+   <g id="vrev-ratios" visibility="hidden"><path d="M30 408H824" stroke="#718782"/><text id="vrev-ratio-title" x="30" y="442" class="vrev-cap">预测：变为原来的几倍？</text><text x="824" y="442" class="vrev-small" text-anchor="end">倍数同一标度</text><g id="vrev-ratio-rows"/></g>
+   <g id="vrev-clocks" visibility="hidden">
+    <g id="vrev-clock1"><text x="213" y="88" text-anchor="middle" class="vrev-symbol vrev-gold">向右过 O 为 t = 0</text><circle cx="213" cy="198" r="82" fill="#2c4148" stroke="#bca989" stroke-width="2"/><path d="M111 198H315" stroke="#a8b6b0" stroke-width="1.5"/><text x="318" y="221" class="vrev-axis">x</text><path d="M285 139A93 93 0 0 0 246 111" stroke="#edb77e" stroke-width="2.2" marker-end="url(#vrev-gold-head)" fill="none"/><path id="vrev-phi1" stroke="#edb77e" stroke-width="4" marker-end="url(#vrev-gold-head)" fill="none"/><text x="213" y="322" text-anchor="middle" class="vrev-symbol vrev-gold">φ = 3π/2</text></g>
+    <g id="vrev-clock2"><text x="640" y="88" text-anchor="middle" class="vrev-symbol vrev-teal">向左过 O 为 t = 0</text><circle cx="640" cy="198" r="82" fill="#2c4148" stroke="#bca989" stroke-width="2"/><path d="M538 198H742" stroke="#a8b6b0" stroke-width="1.5"/><text x="745" y="221" class="vrev-axis">x</text><path d="M712 139A93 93 0 0 0 673 111" stroke="#a0d9d1" stroke-width="2.2" marker-end="url(#vrev-teal-head)" fill="none"/><path id="vrev-phi2" stroke="#a0d9d1" stroke-width="4" marker-end="url(#vrev-teal-head)" fill="none"/><text x="640" y="322" text-anchor="middle" class="vrev-symbol vrev-teal">φ = π/2</text></g>
+    <path d="M30 350H824" stroke="#718782"/><text x="30" y="390" class="vrev-small vrev-gold">右：+sin(ωt)</text><text x="315" y="390" class="vrev-small vrev-teal">左：−sin(ωt)</text><text x="824" y="390" text-anchor="end" class="vrev-small">重新计时的两条曲线</text>
+    <g stroke="#829795" stroke-width="1.5" fill="none"><path d="M100 417V559H810M100 488H810"/><path d="M100 417H810M100 559H810" stroke-dasharray="4 5"/></g><g class="vrev-axis" text-anchor="end"><text x="89" y="424">+1</text><text x="89" y="495">0</text><text x="89" y="566">−1</text></g><text x="30" y="466" class="vrev-axis">x/A</text>
+    <path id="vrev-clockwave1" stroke="#edb77e" stroke-width="3.7" fill="none"/><path id="vrev-clockwave2" stroke="#a0d9d1" stroke-width="3.3" stroke-dasharray="8 4" fill="none"/>
+    <path id="vrev-clockcursor" stroke="#e1e3d2" stroke-dasharray="4 5" stroke-width="1.5"/><circle id="vrev-clockdot1" r="6.2" fill="#edb77e" stroke="#213139" stroke-width="1.4"/><circle id="vrev-clockdot2" r="6.2" fill="#a0d9d1" stroke="#213139" stroke-width="1.4"/>
+    <g class="vrev-axis" text-anchor="middle"><text x="100" y="598">0</text><text x="277.5" y="598">1/4</text><text x="455" y="598">1/2</text><text x="632.5" y="598">3/4</text><text x="810" y="598">1</text></g><text x="30" y="598" class="vrev-axis">t/T</text>
+   </g>
+  </svg>
+  <div class="vrev-control"><button type="button" id="vrev-play">播放</button><button type="button" id="vrev-reset">复位</button><input type="range" id="vrev-time" min="0" max="1200" step="1" value="0" aria-label="简谐振动共同归一化时间"><output id="vrev-time-read">t/T = 0.000</output></div>
+  <div class="vrev-control vrev-choices" id="vrev-predictions" hidden><span>倍数</span><label>k <select data-ratio="0" aria-label="劲度系数倍数"><option value="0">?</option><option>1</option><option>2</option><option>4</option></select></label><label>ν <select data-ratio="1" aria-label="频率倍数"><option value="0">?</option><option>1</option><option>2</option><option>4</option></select></label><label>E <select data-ratio="2" aria-label="总机械能倍数"><option value="0">?</option><option>1</option><option>2</option><option>4</option></select></label><label>vₘ <select data-ratio="3" aria-label="最大速度倍数"><option value="0">?</option><option>1</option><option>2</option><option>4</option></select></label><label>aₘ <select data-ratio="4" aria-label="最大加速度倍数"><option value="0">?</option><option>1</option><option>2</option><option>4</option></select></label></div>
+  <p id="vrev-note" class="vrev-note">两图共用时钟；金色箭头为相对回复力。理想模型，慢放示意。</p>
+ </div>
+ <div class="vrev-foot">教材复习思考题 6.1–6.3 · 定义 · 振幅 · 初相</div>
+ <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+ <aside class="notes">教材印刷页119复习思考题6.1、6.2、6.3原题实际渲染核对（与前面的想想看题编号区分）。6.1 运动学 x=Acos(ωt+φ)，加速度 a=−ω²x；动力学为相对平衡位置的线性反向合力 F=−kx，k&gt;0、质量恒定。6.2 给定理想弹簧振子 m、k不变，振幅增大一倍即2A；k及ν=(1/2π)√(k/m)不变，总机械能½kA²变4倍，v_m=ωA和a_m=ω²A均变2倍。画面两个同参数振子从各自正端点释放，同一个物理时钟，同一位移标度，每 A=100px；五个条为无量纲倍数，不能直接比较不同量纲物理量。6.3 同一振子向右过O开始 φ=3π/2或−π/2，x=A sinωt；向左过O开始 φ=π/2，x=−A sinωt；两者初相相差π模2π，计时起点相隔半周期，不是两个物理振子。两辅助矢量同时显示各自重新计时的角度。按课上步骤讨论和验证，非成绩登记。播放为慢放，离页停止。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

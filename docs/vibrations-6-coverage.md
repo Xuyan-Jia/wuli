@@ -215,8 +215,14 @@
 - 教学研究：[UNSW Physclips Phasor Addition](https://animations.physics.unsw.edu.au/jw/phasor-addition.html) 同频矢量和固定相差的动画，[OpenStax §16.6](https://openstax.org/books/college-physics/pages/16-6-uniform-circular-motion-and-simple-harmonic-motion) 的圆周投影，[MIT SHM Problem Solving](https://ocw.mit.edu/courses/res-8-005-vibrations-and-waves-problem-solving-fall-2012/pages/problem-solving-videos/simple-harmonic-motion-and-introduction-to-problem-solving-1/) 的模型与解题视频，[Harvard Mazur Peer Instruction](https://mazur.harvard.edu/presentations/turning-your-neighbor-peer-instruction) 的先预测再核对。转化为一次预测、相位不变的共转图、不同的首次事件及可点选精确时间。
 - 艺术科技研究：[MoMA Josef Albers《Graphic Tectonic》](https://www.moma.org/collection/works/65878) 的几何线条与结构，[MoMA《Ascension》](https://www.moma.org/collection/works/65881) 的方向组织，[Science Museum Group harmonograph](https://collection.sciencemuseumgroup.org.uk/objects/co60159/harmonograph-by-newton-1909) 的仪器刻度。用原创圆环计时器、双色相位半径与固定外弧、同一时间轴凸显角差与事件的区别，未复制外图。
 
+### P31 简谐振动的三问
+
+- 教材印刷页119复习思考题6.1–6.3（并非前面想想看同编号题；实际核对原页左栏）。6.1 运动学上 x=Acos(ωt+φ)（或等价正弦式），动力学上相对平衡位置的回复合力 F=−kx、a=−ω²x，k>0、质量恒定，分别以同一时钟的 x(t) 波形、F-x 直线验证。6.2 给定理想弹簧振子、m 与 k 不变、A→2A，k 不变，ν=(1/2π)√(k/m) 不变，E=½kA²×4，v_m=ωA×2，a_m=ω²A×2；原题五个量严格按原顺序。6.3 同一个振子向右过平衡位置时设 t=0，φ=3π/2 或−π/2，x=A sinωt；向左过平衡位置时设 t=0，φ=π/2，x=−A sinωt；初相不同，差 π（模2π），零点相隔半周期，不是两个实际振子。
+- 原创复习图版：统一弹簧与同一归一化时钟；左/右运动学及动力学两图的探针和箭头与实际状态相同，第二/三拍两同参数弹簧振幅 A、2A 共用100px/A的真实位移标度，五项比值采用同一0–4无量纲标度；分别选择倍数、最终揭示保留原选与纠正（不计分）；第四拍两个重新计时的辅助圆与两条曲线同物理周期、初相相反，说明相位依赖计时起点。四拍可逆，慢放、复位、拖动、离页停止。
+- 教学研究：[OpenStax §15.1](https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion)、[§15.2](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion)、[概念习题](https://openstax.org/books/university-physics-volume-1/pages/15-conceptual-questions)，[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 的参数实验与[Harvard Mazur Peer Instruction](https://mazur.harvard.edu/presentations/peer-instruction-getting-students-think-class-2) 的预测/讨论/核对步骤。艺术科技参考：[Science Museum Group 圆形弹簧秤](https://collection.sciencemuseumgroup.org.uk/objects/co2340/circular-spring-balance-late-18th-century)、[David Rumsey Playfair《Commercial and Political Atlas》](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~354715~90121670) 的共同标度比较与统计图，[Met Kandinsky《Punkt und Linie zu Fläche》](https://collectionapi.metmuseum.org/art/collection/search/818895) 的线与几何关系。原创铜/青振子、线性与周期曲线、无量纲倍数条，没有复制馆藏及教材图。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 本节复习思考题 6.1–6.9（页119），逐项核对原题；已覆盖想想看6.1–6.15，按课堂例题与作业妥善分配复习题。
+1. 本节复习思考题 6.4–6.9（页119），逐项核对原题；已覆盖想想看6.1–6.15及复习6.1–6.3。
 
 ## §6.2 谐振动的合成（待制作）
 
