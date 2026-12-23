@@ -16,7 +16,9 @@ try {
   prod=await preview({logLevel:'error',preview:{host:'127.0.0.1',port:0}});
   browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
   if(shots)await mkdir(shots,{recursive:true});
-  for(const [mode,server] of [['dev',dev],['preview',prod]]){
+  const selectedMode=process.env.VIBRATIONS_TEST_MODE;
+  if(selectedMode&&!['dev','preview'].includes(selectedMode))throw new Error('Unknown VIBRATIONS_TEST_MODE: '+selectedMode);
+  for(const [mode,server] of [['dev',dev],['preview',prod]].filter(([m])=>!selectedMode||m===selectedMode)){
     const origin=server.resolvedUrls.local[0].replace(/\/$/,'');
     for(const viewport of views){
       const page=await browser.newPage({viewport,reducedMotion:'reduce'});const errors=[];
@@ -38,7 +40,7 @@ try {
           assert.ok(new URL(page.url()).pathname.endsWith(`/vibrations-6-${n+1}/index.html`));
           if(n===0){
             await page.locator('#mk-6-1-01.present').waitFor();
-            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);await checkP07(page,mode,viewport);await checkP08(page,mode,viewport);await checkP09(page,mode,viewport);await checkP10(page,mode,viewport);await checkP11(page,mode,viewport);await checkP12(page,mode,viewport);await checkP13(page,mode,viewport);await checkP14(page,mode,viewport);await checkP15(page,mode,viewport);await checkP16(page,mode,viewport);await checkP17(page,mode,viewport);await checkP18(page,mode,viewport);await checkP19(page,mode,viewport);await checkP20(page,mode,viewport);await checkP21(page,mode,viewport);await checkP22(page,mode,viewport);await checkP23(page,mode,viewport);await checkP24(page,mode,viewport);await checkP25(page,mode,viewport);await checkP26(page,mode,viewport);await checkP27(page,mode,viewport);await checkP28(page,mode,viewport);await checkP29(page,mode,viewport);await checkP30(page,mode,viewport);await checkP31(page,mode,viewport);}
+            if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);await checkP07(page,mode,viewport);await checkP08(page,mode,viewport);await checkP09(page,mode,viewport);await checkP10(page,mode,viewport);await checkP11(page,mode,viewport);await checkP12(page,mode,viewport);await checkP13(page,mode,viewport);await checkP14(page,mode,viewport);await checkP15(page,mode,viewport);await checkP16(page,mode,viewport);await checkP17(page,mode,viewport);await checkP18(page,mode,viewport);await checkP19(page,mode,viewport);await checkP20(page,mode,viewport);await checkP21(page,mode,viewport);await checkP22(page,mode,viewport);await checkP23(page,mode,viewport);await checkP24(page,mode,viewport);await checkP25(page,mode,viewport);await checkP26(page,mode,viewport);await checkP27(page,mode,viewport);await checkP28(page,mode,viewport);await checkP29(page,mode,viewport);await checkP30(page,mode,viewport);await checkP31(page,mode,viewport);await checkP32(page,mode,viewport);}
             await page.getByRole('link',{name:/返回章节/}).click();
           }else{
             await page.getByRole('heading',{name:titles[n],exact:true}).waitFor();
@@ -52,7 +54,7 @@ try {
         await page.getByRole('link',{name:'课程首页'}).click();
         await page.getByRole('link',{name:/进入第六章/}).waitFor();
         assert.deepEqual(errors,[]);
-        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P31, pending sections and back routes passed`);
+        console.log(`${mode} ${viewport.width}×${viewport.height}: home entry, chapter artwork, P01–P32, pending sections and back routes passed`);
       }finally{await page.close()}
     }
   }
@@ -87,7 +89,7 @@ async function checkP01(page,mode,viewport){
     if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p01-${n}.png`});
   };
   const slider=slide.locator('#sp-scrub');const seek=async t=>{await slider.evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))},String(t*1000));await verify(t)};
-  assert.equal(await page.locator('.reveal .slides>section').count(),31);
+  assert.equal(await page.locator('.reveal .slides>section').count(),32);
   assert.equal(await slide.locator('#sp-vectors').isVisible(),false);await verify(0);await capture(0);
   await slide.getByRole('button',{name:'会停下'}).click();assert.equal(await slide.getByRole('button',{name:'会停下'}).getAttribute('aria-pressed'),'true');assert.match(await slide.locator('#sp-feedback').textContent(),/记下判断/);await capture('vote');
   await slide.locator('#sp-play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-01').dataset.u)>.025);await slide.locator('#sp-play').click();const paused=(await state()).u;await page.waitForTimeout(120);assert.equal((await state()).u,paused);
@@ -1462,4 +1464,28 @@ async function checkP31(page,mode,viewport){
   for(const n of [2,1,0]){await gotoStep(n);await verify(n===0?.125:0)}
   await gotoStep(1);assert.equal(await get('predictions').locator('select[data-ratio="2"]').inputValue(),'2');await gotoStep(2);await gotoStep(3);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-31').dataset.u)>.04);await gotoStep(2);await gotoStep(1);await gotoStep(0);await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-30.present').waitFor();const stopped=await page.locator('#mk-6-1-31').evaluate(el=>el.dataset.u);await page.waitForTimeout(100);assert.equal(await page.locator('#mk-6-1-31').evaluate(el=>el.dataset.u),stopped);
   console.log(`${mode} ${viewport.width} P31: kinematic/dynamic graphs, doubled amplitude five ratios, opposite clock phases, prediction and reverse passed`);
+}
+
+async function checkP32(page,mode,viewport){
+  for(const pageNo of ['30','31']){
+    const prior=page.locator('#mk-6-1-'+pageNo+'.present');await prior.waitFor();const n=Number(await prior.getAttribute('data-step'));
+    for(let i=n+1;i<=3;i++){await page.keyboard.press('ArrowRight');await page.locator(`#mk-6-1-${pageNo}.present[data-step="${i}"]`).waitFor()}
+    await page.keyboard.press('ArrowRight');
+  }
+  const slide=page.locator('#mk-6-1-32.present');await slide.waitFor();await page.evaluate(()=>document.fonts.ready);
+  const get=id=>slide.locator('#vacc-'+id),state=()=>slide.evaluate(el=>Object.fromEntries(Object.entries(el.dataset).map(([k,v])=>[k,Number(v)])));
+  const near=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol,`P32 ${a} != ${b}`),nums=s=>s.match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi).map(Number),tau=2*Math.PI,phi=Math.PI/4,max=1.375;
+  const verify=async u=>{const theta=tau*u+phi,a=Math.sin(theta),x=-a,v=-Math.cos(theta),s=await state();for(const [k,z] of Object.entries({u,theta,a,x,v,slope:-v*tau}))near(s[k],z);
+    near(Number(await get('x-dot').getAttribute('cx')),425+175*x,.001);near(Number(await get('v-dot').getAttribute('cx')),425+175*v,.001);const bar=nums(await get('v-bar').getAttribute('d'));near(bar.at(-1),425+175*v,.001);
+    const tangent=nums(await get('tangent').getAttribute('d'));near((tangent[3]-tangent[1])/(tangent[2]-tangent[0]),-123*(-v*tau)/(700/max),.001);
+    for(let i=0;i<8;i++){const q=i/8;near(Number(await get('point-'+i).getAttribute('cx')),118+700*q/max,.001);near(Number(await get('point-'+i).getAttribute('cy')),203-123*Math.sin(tau*q+phi),.001)}
+    return s};
+  const gotoStep=async n=>{await page.keyboard.press(n>Number(await slide.getAttribute('data-step'))?'ArrowRight':'ArrowLeft');await page.locator(`#mk-6-1-32.present[data-step="${n}"]`).waitFor()};
+  const choose=async i=>{await get('points-row').locator(`button[data-point="${i}"]`).click();assert.equal(await get('points-row').locator(`button[data-point="${i}"]`).getAttribute('aria-pressed'),'true');return verify((i-1)/8)};
+  const capture=async n=>{const layout=await slide.evaluate(el=>{const r=el.getBoundingClientRect(),scale=r.width/1600,story=el.querySelector('.vacc-story'),foot=el.querySelector('.vacc-foot'),lab=el.querySelector('.vacc-lab'),head=story.querySelector('div:not([hidden]) h2');const rows=[...el.querySelectorAll('.vacc-control')].filter(x=>x.getClientRects().length).map(row=>[...row.children].filter(x=>x.getClientRects().length).map(x=>x.getBoundingClientRect()));const labels=[...el.querySelectorAll('.vacc-figure text')].filter(x=>getComputedStyle(x).visibility==='visible').map(x=>{const b=x.getBBox(),m=el.querySelector('.vacc-figure').getScreenCTM().inverse().multiply(x.getScreenCTM()),q=[new DOMPoint(b.x,b.y).matrixTransform(m),new DOMPoint(b.x+b.width,b.y+b.height).matrixTransform(m)];return[q[0].x,q[0].y,q[1].x,q[1].y]});return {labels,gap:(foot.getBoundingClientRect().top-story.getBoundingClientRect().bottom)/scale,bottom:(lab.getBoundingClientRect().bottom-r.bottom)/scale,head:parseFloat(getComputedStyle(head).fontSize),paragraphs:[...story.querySelectorAll('p')].filter(x=>x.getClientRects().length).map(x=>parseFloat(getComputedStyle(x).fontSize)),formulas:[...story.querySelectorAll('.katex')].filter(x=>x.getClientRects().length).map(x=>(x.getBoundingClientRect().right-story.getBoundingClientRect().right)/scale),rowRight:rows.flatMap(row=>row.map(x=>(x.right-lab.getBoundingClientRect().right)/scale))}});assert.ok(layout.labels.every(b=>b[0]>=-1&&b[1]>=-1&&b[2]<=855&&b[3]<=626),`P32 label outside ${JSON.stringify(layout.labels.filter(b=>b[2]>855||b[3]>626))}`);assert.ok(layout.gap>=24,`P32 ${n} gap ${layout.gap}`);assert.ok(layout.bottom<-15);assert.equal(layout.head,44);assert.ok(layout.paragraphs.every(x=>x>=40));assert.ok(layout.formulas.every(x=>x<=1));assert.ok(layout.rowRight.every(x=>x<=1));assert.equal(await slide.locator('.katex-error').count(),0);if(shots)await slide.screenshot({path:`${shots}/${mode}-${viewport.width}-p32-${n}.png`})};
+  await verify(0);await capture(0);await choose(8);await gotoStep(1);let s=await verify(1/8);near(s.x,-1);near(s.a,1);await capture(1);await choose(6);await gotoStep(2);s=await verify(3/8);near(s.x,0);near(s.v,1);await capture(2);
+  await choose(8);await gotoStep(3);s=await verify(.5);assert.ok(s.x>0&&s.x<1);await capture(3);for(let i=1;i<=8;i++)await choose(i);
+  await get('reset').click();await verify(.5);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-32').dataset.u)>.53);await get('play').click();const paused=await state();await page.waitForTimeout(100);assert.deepEqual(await state(),paused);
+  for(const n of [2,1,0]){await gotoStep(n);await verify([0,1/8,3/8,.5][n])}await gotoStep(1);await gotoStep(2);await gotoStep(3);await get('play').click();await page.waitForFunction(()=>Number(document.getElementById('mk-6-1-32').dataset.u)>.53);await gotoStep(2);await gotoStep(1);await gotoStep(0);await page.keyboard.press('ArrowLeft');await page.locator('#mk-6-1-31.present').waitFor();
+  console.log(`${mode} ${viewport.width} P32: source point order, opposite x, negative slope to positive v, position interval and reverse passed`);
 }
