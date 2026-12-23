@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./scope.css">
 <link rel="stylesheet" href="./winter.css">
 <link rel="stylesheet" href="./harbor.css">
+<link rel="stylesheet" href="./rail.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -612,6 +613,114 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 9–11 页例 1.5 和想想看 1.10。忽略空气阻力、风与地球自转，取重力场均匀。海面为同高参考线，风景不按比例。先问相同的加速度为何会有不同落点。i 表示 x 或 y，定积分下限是初始时刻，若 t₀=0 则 τ=t。分量互不耦合依赖本题条件，不能推广到任意阻力模型。竖直上抛时不能除以 cos α。抛出与落地同高，最高点在半程。演示按 20 m/s、10 m/s² 计算，先用 60°，挑战从 45° 开始。30° 与 60° 都能命中，时间分别为 2 s 与 2√3 s。投球时可暂停、继续，拖动滑块中止当前投球，重置清除记录。</aside>
+</section>
+<section id="mk-1-3-08" class="rail" data-step="0" data-background-color="#f8f1db">
+  <svg class="rl-scene" data-layout-unit viewBox="0 0 1600 900" role="img" aria-label="雪山斜轨小车。沿轨道向右上方为正，刻度单位为米。">
+    <defs>
+      <linearGradient id="rl-sky" x2="0" y2="1"><stop stop-color="#b6dce6"/><stop offset=".65" stop-color="#fff4da"/></linearGradient>
+      <linearGradient id="rl-mist"><stop offset="0" stop-color="#f9f3df"/><stop offset=".44" stop-color="#f9f3df"/><stop offset=".58" stop-color="#f9f3df" stop-opacity="0"/></linearGradient>
+      <g id="rl-tree"><path d="M0-109L-14-62L-7-66L-22-34L-11-38L-30-4L-3-9V0H4V-9L27-4L10-38L21-34L7-66L13-62Z" fill="currentColor"/></g>
+    </defs>
+    <rect width="1600" height="900" fill="url(#rl-sky)"/>
+    <circle cx="831" cy="505" r="71" fill="#f5895c" id="rl-sun"/>
+    <path d="M720 718L895 540 959 587 1142 385 1189 418 1231 392 1465 570 1600 402V900H720" fill="#8eb4c9"/>
+    <path d="M895 540L854 634 901 607 924 621 930 576 958 587ZM1142 385L1075 516 1136 473 1153 520 1189 418 1231 392 1262 480 1285 451 1372 505 1231 392 1189 418Z" fill="#fffdf2"/>
+    <path d="M620 753L830 625 878 649 1040 506 1120 571 1272 453 1378 541 1544 345 1600 390V890Z" fill="#497c9c"/>
+    <path d="M1040 506L984 599 1043 557 1080 606 1120 571ZM1544 345L1469 504 1520 451 1577 518 1565 419 1600 420 1600 390Z" fill="#e6f3f6"/>
+    <path d="M0 846L718 719 942 686 1100 626 1295 598 1600 440V900H0Z" fill="#215674"/>
+    <rect width="910" height="900" fill="url(#rl-mist)" transform="scale(1.55 1)"/>
+    <g id="rl-pines"/>
+    <path d="M0 781Q420 700 766 813L1600 450V900H0Z" fill="#13374d"/>
+    <path d="M0 781Q420 700 766 813L1600 450" fill="none" stroke="#fffcf0" stroke-width="13"/>
+    <g id="rl-line" transform="translate(765 805) rotate(-23.578178)">
+      <path d="M-76 0H928" stroke="#142d3b" stroke-width="13"/>
+      <path d="M0 4H913l-17-8m17 8-17 8" stroke="#ffdb86" fill="none" stroke-width="4"/>
+      <g id="rl-ticks"/>
+      <g id="rl-car">
+        <path d="M-65-17V-73Q-65-88-49-88H42Q54-88 59-77L75-41V-17Z" fill="#d14125" stroke="#672b20" stroke-width="3"/>
+        <path d="M-55-77H-21V-44H-55ZM-12-77H22V-44H-12ZM31-77H48L64-44H31Z" fill="#162f42"/>
+        <path d="M-62-33H73M-55-90H46" stroke="#fff3ce" stroke-width="7"/>
+        <g fill="#112e41" stroke="#e2ddca" stroke-width="4"><circle cx="-41" cy="-13" r="11"/><circle cx="44" cy="-13" r="11"/></g>
+        <path d="M-8-18H8L0 0Z" fill="#ffe861"/>
+        <path id="rl-arrow" fill="#bc3218" stroke="#fff9e5" stroke-width="2"/>
+      </g>
+    </g>
+  </svg>
+  <div class="rl-copy">
+    <p class="rl-meta">悟理　 /　 §1.3　直线运动　 /　 想想看 1.11</p>
+    <h1>加速度为负，就减速吗？</h1>
+    <div class="rl-story">
+      <div>
+        <h2>哪辆车做匀变速直线运动？</h2>
+        <p>沿斜轨向右上方为正。<br>各式中 \(x\) 用米，\(t\) 用秒。</p>
+        <p>选出加速度为非零常量的一组。</p>
+        <output aria-live="polite"></output>
+      </div>
+      <div hidden>
+        <h2>第 ③ 组，先看两个符号</h2>
+        <p>\(x=-2t^2+8t+4\)　（SI）<br>\(v=8-4t,\quad a=-4\)</p>
+        <p>在 \(t=3\,\mathrm s\) 时，\(v=-4\,\mathrm{m/s}\)，<br>\(a=-4\,\mathrm{m/s^2}\)。</p>
+        <p>速度与加速度同向，速率增大。</p>
+      </div>
+      <div hidden>
+        <h2>恒定的加速度，恒定的斜率</h2>
+        <p>取 \(t=0\) 时的速度为 \(v_0\)。</p>
+        <p>\(\displaystyle \int_{v_0}^{v}\mathrm dv'=\int_0^t a\,\mathrm dt'\)</p>
+        <p class="rl-law">\(v=v_0+at\)</p>
+        <p>图线穿过时间轴时，小车反向。</p>
+      </div>
+      <div hidden>
+        <h2>用有符号面积求位移</h2>
+        <p>取初始坐标 \(x_0\)，由 \(v=\mathrm dx/\mathrm dt\)，</p>
+        <p>\(\displaystyle x-x_0=\int_0^t (v_0+at')\,\mathrm dt'\)</p>
+        <p class="rl-law">\(\displaystyle x=x_0+v_0t+\frac12at^2\)</p>
+        <p>轴上方的面积取正，下方取负。</p>
+      </div>
+      <div hidden>
+        <h2>消去时间，联系速度与位置</h2>
+        <p>由 \(\mathrm dv=a\,\mathrm dt\) 和 \(\mathrm dx=v\,\mathrm dt\)，得 \(v\,\mathrm dv=a\,\mathrm dx\)。</p>
+        <p>\(\displaystyle\int_{v_0}^v v'\,\mathrm dv'=\int_{x_0}^x a\,\mathrm dx'\)</p>
+        <p class="rl-law">\(v^2=v_0^2+2a(x-x_0)\)</p>
+        <p>同一位置，速度可正可负。</p>
+      </div>
+      <div hidden>
+        <h2>同一个位置，两次经过</h2>
+        <p>比较第 1 秒末和第 3 秒末，<br>小车的位置和速度有什么不同？</p>
+        <div class="rl-jump"><button>1 s</button><button>2 s</button><button>3 s</button><button>4 s</button></div>
+        <p>回到出发点时，位移和路程各多少？</p>
+      </div>
+      <div hidden>
+        <h2>回到原处，走了多少米？</h2>
+        <p>前两秒上行 \(8\,\mathrm m\)，<br>后两秒下行 \(8\,\mathrm m\)。</p>
+        <p>\(\Delta x=8-8=0\,\mathrm m\)<br>\(s=8+8=16\,\mathrm m\)</p>
+        <p>三条公式都要求加速度恒定。</p>
+      </div>
+    </div>
+  </div>
+  <div class="rl-quiz">
+    <button>①　\(x=4t-3\)</button>
+    <button>②　\(x=-4t^3+3t^2+6\)</button>
+    <button>③　\(x=-2t^2+8t+4\)</button>
+    <button>④　\(\displaystyle x=\frac{2}{t^2}-\frac4t\)</button>
+  </div>
+  <svg class="rl-graph" viewBox="0 0 1600 900" data-layout-unit role="img" aria-label="速度时间图，从零秒的每秒八米线性下降至四秒的每秒负八米">
+    <rect x="901" y="41" width="627" height="401" rx="6" fill="#fffaf0" opacity=".94"/>
+    <g stroke="#96adad" stroke-width="1.5" fill="none"><path d="M1010 109H1430V389H1010M1010 179H1430M1010 319H1430M1115 109V389M1220 109V389M1325 109V389"/></g>
+    <path id="rl-pos" fill="#58bbab" opacity=".72"/><path id="rl-neg" fill="#f79862" opacity=".85"/>
+    <path d="M1010 411V84l-7 12m7-12 7 12M987 249H1463l-13-7m13 7-13 7" fill="none" stroke="#173749" stroke-width="3"/>
+    <text x="1031" y="83">v / (m·s⁻¹)</text><text x="1450" y="297">t / s</text>
+    <g text-anchor="end"><text x="988" y="121">8</text><text x="988" y="260">0</text><text x="988" y="399">−8</text></g>
+    <g text-anchor="middle"><text x="1115" y="289">1</text><text x="1220" y="289">2</text><text x="1325" y="233">3</text><text x="1430" y="233">4</text></g>
+    <path d="M1010 109L1430 389" stroke="#154567" stroke-width="6"/>
+    <path id="rl-guide" fill="none" stroke="#af3922" stroke-width="3" stroke-dasharray="7 6"/>
+    <circle id="rl-dot" r="10" fill="#cc391c" stroke="#fffbef" stroke-width="3"/>
+  </svg>
+  <div class="rl-meter" hidden>
+    <span id="rl-data"></span>
+    <label><span id="rl-time"></span><input aria-label="运动时刻（秒）" type="range" min="0" max="4" step="0.1" value="1"></label><button id="rl-play">播放</button>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 11 页，式（1.27）至（1.29），想想看 1.11。把第 ③ 组方程用于斜轨上的理想小车，沿轨道读坐标，黄色三角标记所在位置为质点。红箭头表示速度。斜轨为教学情境，按给定运动方程演示，不讨论动力来源。其余三组的加速度分别为 0、6−24t、12/t⁴−8/t³，第四组 t≠0。速度与加速度同号时速率增大，异号时减小，转向瞬间速度为零但加速度不为零。x₀=0 时可略去初始坐标项。匀速运动是 a=0 的特例。对照 1 s 和 3 s，两次坐标都是 10 m，速度分别为 +4 和 −4 m/s。下一页接例 1.6。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

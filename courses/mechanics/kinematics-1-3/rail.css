@@ -1,0 +1,29 @@
+.reveal .slides>section.rail{width:1600px;height:900px;overflow:hidden;background:#f8f1db;color:#132f43;text-align:left}
+.rl-scene,.rl-graph{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rl-copy{position:absolute;top:48px;left:66px;width:807px}
+.rail .rl-meta{font:27px KaTeX_Main,var(--r-main-font);letter-spacing:2px;color:#3d5961}
+.reveal .rail h1{font:400 69px/1.2 'Zhuque Fangsong',serif;margin:36px 0 36px;white-space:nowrap}
+.reveal .rail h2{font:600 46px/1.28 var(--r-main-font);color:#a8361b}
+.rl-story{font:40px/1.45 var(--r-main-font)}
+.rail .katex{font-size:1.06em}
+.rl-story p{margin-top:16px}
+.rail .rl-law{color:#135778;font-size:44px}
+.rail button{color:#12364b;background:#fffcedef;border:2px solid #34668a;padding:13px 24px;font:40px KaTeX_Main,var(--r-main-font);cursor:pointer}
+.rl-quiz{position:absolute;top:63px;left:925px;width:605px}
+.rl-quiz button{display:block;width:100%;margin-bottom:15px;text-align:left}
+.rail button:hover,.rail button[aria-pressed=true]{color:#fff7d8;background:#154b6b}
+.rl-story output{display:block;margin-top:26px;color:#ab361e}
+.rl-jump{margin-top:25px}
+.rl-graph text{font:38px KaTeX_Main,serif;fill:#14374d;paint-order:stroke;stroke:#fffaef;stroke-width:4}
+#rl-ticks text{font:36px KaTeX_Main,serif;fill:#fff7d9;text-anchor:middle}
+.rail[data-step="0"] .rl-graph,.rail:not([data-step="0"]) .rl-quiz{display:none}
+.rl-meter{position:absolute;bottom:52px;right:53px;color:#fffaf0;font:40px KaTeX_Main,var(--r-main-font);width:531px;text-align:center}
+.rl-meter label{margin-right:122px;display:flex;align-items:center;gap:20px;margin-top:17px}
+.rl-meter input{min-width:0;flex:1;accent-color:#ffd377;height:39px;cursor:pointer}
+#rl-time{min-width:170px}
+.rl-graph{transform-origin:1210px 0;transform:translateY(-9px) scale(.895)}
+.rl-quiz{top:37px}
+.rl-quiz button{padding:9px 24px;margin-bottom:12px}
+#rl-data{display:block;text-align:right}
+.rail #rl-play{position:absolute;right:0;bottom:-7px;font:36px var(--r-main-font);background:transparent;color:#fff6cf;border-color:#fff6cf;padding:4px 12px}
+.rail #rl-play:hover{background:#305976}

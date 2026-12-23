@@ -111,9 +111,26 @@
 - [PhET 课堂探究](https://phet.colorado.edu/assets/virtual-workshop/Whole_Class_Inquiry.pdf)、[GeoGebra 抛体演示](https://www.geogebra.org/m/kNx2CjFG)、[水平与竖直分运动视频](https://www.youtube.com/watch?v=ld1FLVqJKoU)、[同时落地实验](https://www.youtube.com/watch?v=p-A-T4Wfu6A)。把调整仰角、预测落点和重复试投整合成同一目标的两条路径。
 - [吉田博《帆船·夕》](https://moku-hanga.org/hiroshi-yoshida/artwork/sailing-boats-evening)、[慕尼黑奥运海报](https://www.olympic-museum.de/poster/olympic-games-poster-1972.php)。用远山、平涂海面与水平色带提示同高条件，轨迹和速度箭头使用不同颜色。全部插画与模拟为本地 SVG 和 JavaScript，无需联网。
 
+## P08 加速度为负，就减速吗？
+
+吴百诗上册第 11 页，图 1.11、式（1.27）至（1.29）、想想看 1.11。对照参考课件第 43、44、53 页。将题中第 ③ 组方程放到雪山斜轨上，斜轨是自设情境，直接采用给定运动方程。黄色三角尖端标出位置，沿斜轨向右上方为正。红箭头表示速度。
+
+1. 判断四个方程。加速度分别为 0、6−24t、−4、12/t⁴−8/t³（SI，第四式 t≠0）。题目按匀变速指非零恒加速度处理。加速度为零时三条公式仍有效。
+2. 在第 ③ 组中 x₀ = 4 m，v₀ = 8 m/s。第 3 秒末速度为 −4 m/s，加速度为 −4 m/s²。二者同向，速率增大。
+3. 对常量 a 积分，得到 v = v₀ + at。轨道上的运动方向由速度正负决定。2 s 时速度为零，速率先减后增。
+4. 对速度积分，得到 x = x₀ + v₀t + at²/2。绿色和橙色区域对位移的贡献分别为正和负。3 s 时两部分是 +8 m 和 −2 m。
+5. 联立 dv = a dt 与 dx = v dt，无须除以速度。积分得 v² = v₀² + 2a(x − x₀)。该式不能单独确定速度方向。
+6. 分别跳到 1、2、3、4 s，或拖动滑块，播放、暂停。位置依次为 10、12、10、4 m。1 s 与 3 s 速度大小相等，方向相反。滑块按 0.1 s 采样，播放结束后可从零重新开始。
+7. 回到起点，两块三角形面积相等。位移为零，路程为 16 m。追问若斜率不恒定，哪些积分关系仍成立？接例 1.6。
+
+### 教学与视觉参考
+
+- [Wesleyan 斜面气垫导轨实验](https://physicsdemos.site.wesleyan.edu/home/mechanics/1g/1g10-13-acceleration-air-glider-on-incline/)、[GeoGebra 速度图互动](https://www.geogebra.org/m/pe7ucHNr)、[直线运动图像教学视频](https://www.youtube.com/watch?v=v9QvnurrGM0)、[Physics Classroom 图像活动](https://www.physicsclassroom.com/getattachment/Teacher-Toolkits/Velocity-Time-Graphs/Velocity-Time-Graphs-Toolkits-To-Go/VelocityTimeGraphsToGo.pdf?disposition=inline&ext=.pdf)。将预测、图像配对与即时反馈改成先选方程，再用位置和图上动点检验。
+- [Poster House 瑞士平面设计展](https://posterhouse.org/wp-content/uploads/2019/10/PH_Exh_Swiss_Archive_interactive_Final.pdf)、[Niesen 铁路旅行海报](https://uniquemaps.eu/products/bernese-oberland-switzerland-travel-poster-niesen)。沿铁路斜线布置远山，红车和图上红点标记同一时刻。图形和动画为原创 SVG 与 JavaScript，无需外部媒体。
+
 ## 本节后续覆盖计划
 
-- 直线运动。式（1.27）至（1.29）、想想看 1.11 和例 1.6。联系参考课件第 43–55 页的积分、消参和方向判断。
+- 变加速直线运动。例 1.6。联系参考课件第 43–55 页的积分、消参和方向判断。
 - 学校《习题-上册》第一章第 6 题用于从运动方程求加速度及轨迹，第 1、2、7 题用于从加速度反求运动，第 5 题用于约束关系。第 3、4 题留给自然坐标和圆周运动，第 8 题留给相对运动。正式编题时复核嵌入公式和图。
 
 ## 研究与转化

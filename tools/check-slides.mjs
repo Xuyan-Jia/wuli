@@ -729,6 +729,45 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
     await page.keyboard.press('ArrowLeft');
     await winter.waitFor();
     console.log(mode,viewport.width,'§1.3 P07 apex, range, two target hits and reverse passed');
+    await page.keyboard.press('ArrowRight');
+    await harbor.waitFor();
+    for(let i=0;i<8;i++)await page.keyboard.press('ArrowRight');
+    const rail=page.locator('#mk-1-3-08.present');
+    await rail.waitFor();
+    const rlRange=rail.locator('input');
+    for(const n of [0,1,2,3,4,5,6,5,4,3,2,1,0]){
+      const prev=Number(await rail.getAttribute('data-step'));
+      if(n!==prev)await page.keyboard.press(n>prev?'ArrowRight':'ArrowLeft');
+      await page.waitForSelector('#mk-1-3-08[data-step="'+n+'"]');
+      assert.equal(await rail.locator('.katex-error').count(),0);
+      assert.equal(await rlRange.isVisible(),n===5);
+      assert.equal(await rail.locator('#rl-play').textContent(),'播放');
+      if(n===0)for(const [i,hint] of [[0,'为零'],[1,'24t'],[3,'负幂'],[2,'正确']]){
+        await rail.locator('.rl-quiz button').nth(i).click();
+        assert.ok((await rail.locator('output').textContent()).includes(hint));
+      }
+      if(n===5){
+        for(const t of [0,1,1.9,2,2.1,3,4]){
+          if(t>0&&Number.isInteger(t))await rail.locator('.rl-jump button').nth(t-1).click();
+          else await rlRange.fill(String(t));
+          const x=4+8*t-2*t*t,v=8-4*t;
+          const pos=await rail.locator('#rl-car').evaluate(el=>el.transform.baseVal.consolidate().matrix.e);
+          assert.ok(Math.abs(pos-x*56)<.001);
+          assert.equal(Number(await rail.locator('#rl-dot').getAttribute('cy')),249-17.5*v);
+          assert.equal(await rail.locator('#rl-arrow').isVisible(),t!==2);
+          assert.equal(await rail.locator('#rl-neg').isVisible(),t>2);
+        }
+        const play=rail.locator('#rl-play');
+        await play.click();
+        await page.waitForFunction(()=>{const t=document.querySelector('#mk-1-3-08 input').valueAsNumber;return t>0&&t<4});
+        await play.click();
+        assert.equal(await play.textContent(),'播放');
+        await play.click();
+      }
+    }
+    await page.keyboard.press('ArrowLeft');
+    await harbor.waitFor();
+    console.log(mode,viewport.width,'§1.3 P08 signed area, reversal, quiz and playback passed');
     assert.deepEqual(errors,[]);
     console.log(`${mode} ${viewport.width}×${viewport.height}: P02 beats, three routes, origin invariance passed`);
   }finally{await page.close();}
