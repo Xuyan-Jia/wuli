@@ -861,10 +861,11 @@ async function checkP19(page,mode,viewport){
     const expected={alpha,n,f,direction,R,half,w,T,tn,h,t,u,theta,thetaRad,z,x,fall,remaining:Math.max(0,h-fall)};
     for(const [k,v] of Object.entries(expected))near(s[k],v,1e-5);
     near(Math.hypot(s.half,s.z,s.x),1);near(Math.hypot(s.z,s.x),R);near(.5*9.8*tn*tn,h);
-    const al=210-165*half,ar=210+165*half,az=85+165*z,sx=638+165*x;
+    const al=210-140*half,ar=210+140*half,az=85+140*z,sx=638+140*x;
     for(const [id,p] of [['string-l',al],['string-r',ar]]){const d=nums(await get(id).getAttribute('d'));near(d[0],p,.001);near(d[1],85);near(d[2],210);near(d[3],az,.001)}
+    assert.ok(az+19<=226,'P19 geometry must clear captions at all parameter extremes');
     near(Number(await get('front-A').getAttribute('cy')),az,.001);near(Number(await get('side-A').getAttribute('cx')),sx,.001);near(Number(await get('side-A').getAttribute('cy')),az,.001);
-    const rope=nums(await get('side-rope').getAttribute('d'));near(Math.hypot(rope[2]-638,rope[3]-85),165*R,.001);
+    const rope=nums(await get('side-rope').getAttribute('d'));near(Math.hypot(rope[2]-638,rope[3]-85),140*R,.001);
     near(Number(await get('B').getAttribute('cy')),330+183*f*f,.001);near(Number(await get('dot').getAttribute('cx')),410+402*f,.001);near(Number(await get('dot').getAttribute('cy')),430-66*theta/4,.001);
     const curve=nums(await get('curve').getAttribute('d'));for(const i of [0,60,120,180,240]){const q=i/240;near(curve[2*i],410+402*q,.001);near(curve[2*i+1],430-66*direction*Math.sin(Math.PI*n*q),.001)}
     assert.equal(await get('tick-labels').locator('text').count(),n+1);
