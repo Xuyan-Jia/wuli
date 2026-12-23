@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./vinyl.css">
 <link rel="stylesheet" href="./scope.css">
 <link rel="stylesheet" href="./rim.css">
+<link rel="stylesheet" href="./latitude.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -163,6 +164,60 @@
   <svg class="rm-view" viewBox="0 0 800 900" role="img" aria-label="飞轮与轮缘 M 点的运动矢量，正角方向为逆时针" data-layout-unit="轮缘运动矢量"></svg>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 18 页式（1.48）至（1.50）与例 1.9，参考课件第 92–93 页。这里用 vτ 表示教材中带符号的速度投影，用 v 表示速率。先固定第 1 秒末，从速度、切向加速度到法向加速度逐层画图。合加速度与顺时针切向夹角约 63.4°。末步拖动，左侧算式保留第 1 秒末，右侧数据随时间变化。第 2 秒末只有切向分量；第 3 秒末回到同一位置，速度反向，加速度相同。可追问哪种条件下合加速度正好指向圆心（ω 非零、α 为零）。</aside>
+</section>
+<section id="mk-1-5-04" class="latitude" data-step="0" data-background-color="#06192f">
+  <div class="lt-copy">
+    <div class="lt-meta">§ 1.5　 /　地球自转与纬度</div>
+    <h1>哪座城市转得更快？</h1>
+    <div class="lt-story">
+      <div>
+        <h2>北京、上海、广州</h2>
+        <p>三地随地球自转一周，用时相同。</p>
+        <p>在地心非旋转参考系中，哪座城市的自转线速度最大？</p>
+        <button data-city="40">北京</button><button data-city="31">上海</button><button data-city="23">广州</button><button data-city="same">一样快</button>
+        <p id="lt-reply" role="status"></p>
+      </div>
+      <div hidden>
+        <h2>先找圆心，再找半径</h2>
+        <p>把地球看作半径为 \(R\) 的球体。地面点 \(P\) 的纬度为 \(\varphi\)。</p>
+        <p>过 \(P\) 向地轴作垂线，垂足 \(C\) 就是纬线圆的圆心。</p>
+        <p>\(r=CP=R\cos\varphi\)</p>
+        <p>以北京为例，取 \(\varphi=40^\circ\)，<br>自转半径约为地球半径的 \(77\%\)。</p>
+      </div>
+      <div hidden>
+        <h2>角速度相同，线速度不同</h2>
+        <p>取 \(R=6370\,\mathrm{km}\)，\(T\approx24\,\mathrm{h}\)。</p>
+        <p>\(\omega=\dfrac{2\pi}{T}\approx7.27\times10^{-5}\,\mathrm{rad/s}\)</p>
+        <p>\(v=\omega R\cos\varphi\)</p>
+        <p>纬度越低，纬线圆越大，速率越大。</p>
+        <p>北京 \(355\)　上海 \(397\)　广州 \(426\)　m/s</p>
+        <p>三地的速度均指向当地正东。</p>
+      </div>
+      <div hidden>
+        <h2>向心加速度指向哪里？</h2>
+        <p>在北京，速度大小不变，方向不断改变。</p>
+        <p>\(a_n=\omega^2 r=\omega^2 R\cos\varphi\)</p>
+        <p>\(a_n\approx 0.0258\,\mathrm{m/s^2}\)</p>
+        <p>从 \(P\) 指向 \(C\)，平行于赤道平面。</p>
+        <p>只有在赤道上，\(C\) 才与地心 \(O\) 重合。</p>
+      </div>
+      <div hidden>
+        <h2>把观测点移到北纬 60°</h2>
+        <p>和赤道相比，这里的速率是多少？</p>
+        <p>\(v=\omega R\cos\varphi\quad a_n=\omega^2R\cos\varphi\)</p>
+        <div class="lt-options"><button data-lat="0">赤道</button><button data-lat="30">30° N</button><button data-lat="60">60° N</button><button data-lat="90">北极</button></div>
+        <label class="lt-range">北纬 <input id="lt-lat" type="range" min="0" max="90" value="0" aria-label="北纬度数"><output id="lt-deg" for="lt-lat">0°</output></label>
+        <p id="lt-note"></p>
+        <button id="lt-play">演示自转</button><button id="lt-home">复位</button>
+      </div>
+    </div>
+  </div>
+  <div class="lt-map" data-layout-unit="地球自转与纬线圆">
+    <canvas width="640" height="640" aria-hidden="true"></canvas>
+    <svg viewBox="0 0 800 900" role="img" aria-label="正视地球，地轴竖直。纬线圆投影为水平线段。"></svg>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">改编参考课件第 94–96 页和教材复习思考题 1.18 的自转部分。取球形地球、地心非旋转系，忽略公转，24 小时是课堂近似。三地分别取北纬 40°、31°、23°，用未舍入角速度计算。图从赤道平面看，剖面选过观测点与地轴的平面，纬线圆侧投影为水平线段。正东向的速度与剖面垂直。动画压缩时间，背面的标记隐藏。北极随地球同转但位于轴上，自转线速度及向心加速度均为零。可追问为什么低纬度发射场有利于向东发射。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

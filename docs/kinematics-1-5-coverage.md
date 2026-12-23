@@ -49,3 +49,20 @@
 - [MIT 圆周运动加速度视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/10/)、[Physics Classroom 匀速圆周运动动画](https://www.physicsclassroom.com/mmedia/circmot/ucm.cfm)和[课堂互动活动](https://www.physicsclassroom.com/teacher-toolkits/circular-motion/circular-motion-complete-toolkit)。从匀速的向心箭头出发，改为先预测、再逐层显示变速情形，最后用换向时刻检验。
 - [科学博物馆蒸汽机模型](https://collection.sciencemuseumgroup.org.uk/objects/co8559302/model-model-steam-engine)、[El Lissitzky 的 Proun 19D](https://www.moma.org/collection/works/79040/) 和 [Robert Delaunay 的 Windows](https://www.moma.org/collection/works/80024)。用轮辐、偏心色块和分色轮缘识别转动，叠加等比例加速度矢量。SVG 自绘，离线可用。
 - 在根目录运行 `node courses/mechanics/kinematics-1-5/check-rim.mjs`。覆盖两种视口、开发与构建预览、选项反馈、动画、换向点、矢量正交及合成、内容边界、正反翻步和跨页。
+
+## P04 哪座城市转得更快？（mk-1-5-04）
+
+参考课件第 94–96 页，联系教材第 18 页式（1.48）、（1.50）与复习思考题 1.18。只比较自转，不展开重力修正。把地球近似为球体，在地心非旋转系中研究地面点。三城纬度取整，R = 6370 km，T ≈ 86400 s，按未舍入的 2π/T 计算，和原课件的近似值略有差别。
+
+1. 投票选择北京、上海、广州或一样快，区分相同的角速度和不同的路程。
+2. 经线剖面内从北京向地轴作垂线，垂足 C 是纬线圆圆心。纬线圆侧视呈线段，r = R cos φ。
+3. 比较北京（40°）、上海（31°）、广州（23°），自转速率约为 355、397、426 m/s，速度均指向当地正东。
+4. 北京的向心加速度约 0.0258 m/s²，沿 PC 指向地轴。仅在赤道上 C 和地心重合。
+5. 先预测再拖动。北纬 60° 的速率和向心加速度大小均为赤道的一半。北极处二者为零。时间压缩至每 12 秒一转，金色点绕入背面时会被遮挡，纬线始终显示。经纬网是固定的观察参照。
+
+### 教学与视觉参考
+
+- [GeoGebra 角速度和线速度](https://www.geogebra.org/m/ns8c4cpw)、[NASA 地球影像竞猜](https://science.nasa.gov/earth/earth-observatory/where-on-earth-misr-mystery-image-quiz-12-3051/) 用于构思地图选择与即时反馈。[NASA 发射轨道教学](https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/) 用于教师追问低纬度向东发射的初速度优势。
+- [NASA Rotating Blue Marble 动画](https://svs.gsfc.nasa.gov/3639) 和 [MoMA 地理设计展 Airways to Peace](https://assets.moma.org/documents/moma_catalogue_3138_300174104.pdf) 启发了球面投影、地表明暗与剖面叠绘。
+- 地表陆地取自 [Natural Earth 1:110m Land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/)，经 world-atlas 2.0.2、topojson-client 和 d3-geo 离线投影成 1440 × 720 等距圆柱路径。land.js 保留许可。浏览器端以正射投影反算经纬度，绘制球面，未添加项目依赖或外部请求。
+- 仓库根目录运行 `node courses/mechanics/kinematics-1-5/check-latitude.mjs`，检查开发和构建预览、两种视口、答题、六处纬度、动画暂停复位、布局边界、跨页回退。
