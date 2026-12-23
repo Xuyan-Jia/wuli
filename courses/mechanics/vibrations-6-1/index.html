@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="./physical-pendulum.css">
 <link rel="stylesheet" href="./heave.css">
 <link rel="stylesheet" href="./bifilar-meeting.css">
+<link rel="stylesheet" href="./energy-exchange.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html#sections-title">← 返回章节</a>
@@ -1929,6 +1930,105 @@
   <div class="vbm-foot">学校习题 2 · 双绳约束 · 小角度近似</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">学校《大学物理》习题上册第六章第2题：等长细绳 L，相对水平夹角 α；A 在垂直纸面的平面内作小于5°摆动，最大摆角 θ₀；t=0 从平衡点通过，B 从 A 正上方距离 h 处由静止自由下落，求 h 与 L、α 关系，及 A 振动方程。两条绷紧等长绳限制 A 到两支点距离均为 L，两个球面的交线为圆，圆心 O 是支点连线中点，圆面垂直该连线，R=Lsinα，圆半径恒定。沿圆的切向重力 −mg sinθ，两绳张力均无切向分量，所以 Rθ̈=−g sinθ。小角度下 ω=√(g/R)，T=2π√(R/g)。B 沿 A 平衡点正上方的竖直线下落；在 A 的小幅圆弧上，只有平衡点在这条线上。第一次之后的过平衡点时刻 t_n=nT/2（n=1,2,…），B 落距 h_n=½gt_n²=n²π²R/2=n²π²Lsinα/2；原题未指明次数，通常首次相遇的答案为 n=1，亦为最小高度，其余自然数也是理想质点模型的解。A 初相未给方向，若选初始速度为 θ 正向，则 θ=θ₀sin(ωt)，反向取正为 −θ₀sin(ωt)，等价余弦相位分别 −π/2、+π/2。弧长位移 s=Rθ，纸面垂直方向直线位移 x=Rsinθ≈s。图例 L=1m、α=30–60°、θ₀=4°（满足题设小角度）、g=9.8m/s²；两正交投影共同165px/m，B 的高度尺独立按 h 归一化（实际 h 远大于 R），同一物理时钟 t∈[0,nT/2]，可选 n=1–3 供检验一般公式。B 在高度尺上的下落分数 (t/t_n)²，等时样点、摆角曲线、两个投影由同一时钟计算；相遇后停止，不模拟碰撞。初速方向可切换。教学中不将双绳摆误作刚体扭摆。</aside>
+</section>
+<section id="mk-6-1-20" class="vibration-energy-exchange" data-step="0" data-background-color="#f4efe5" aria-label="简谐振动中的能量交换和机械能守恒">
+  <div class="vex-copy">
+    <p class="vex-meta">悟理　/　§6.1　简谐振动　/　20</p>
+    <h1>能量的往复</h1>
+    <div class="vex-story">
+      <div>
+        <h2>能量去了哪里？</h2>
+        <p>水平弹簧振子，从右端由静止释放。</p>
+        <p>到达平衡位置时，弹簧恢复原长，滑块的速度却最大。</p>
+        <p>弹簧失去的弹性势能，去了哪里？</p>
+      </div>
+      <div hidden>
+        <h2>从位移、速度到能量。</h2>
+        <p>取弹簧原长为势能零点。</p>
+        <div class="vex-equation">\(\psi=\omega t+\varphi,\quad m\omega^2=k\)</div>
+        <div class="vex-equation vex-teal">\(E_k=\tfrac12 mv^2=\tfrac12 kA^2\sin^2\psi\)</div>
+        <div class="vex-equation vex-copper">\(E_p=\tfrac12 kx^2=\tfrac12 kA^2\cos^2\psi\)</div>
+        <p>两种能量都随相位周期变化。</p>
+      </div>
+      <div hidden>
+        <h2>形式互换，总量不变。</h2>
+        <div class="vex-equation">\(E=E_k+E_p\)</div>
+        <div class="vex-equation">\(=\tfrac12 kA^2(\sin^2\psi+\cos^2\psi)\)</div>
+        <div class="vex-equation vex-highlight">\(\displaystyle E=\frac12 kA^2\)</div>
+        <p>弹性回复力是保守力，无耗散时，机械能守恒。</p>
+      </div>
+      <div hidden>
+        <h2>能量有自己的节拍。</h2>
+        <p>每半个振动周期，两种能量各重复一次。</p>
+        <div class="vex-equation">\(T_{E_k}=T_{E_p}=\frac{T}{2}\)</div>
+        <p>对同一振子，振幅加倍，总能量变为四倍。</p>
+        <div class="vex-equation vex-highlight">\(E\propto A^2\)</div>
+      </div>
+    </div>
+  </div>
+  <div class="vex-lab" data-no-advance>
+    <svg class="vex-figure" viewBox="0 0 854 606" role="img" aria-label="同一物理时钟上的水平弹簧、位移曲线、两种能量条与能量时间曲线">
+      <defs>
+        <pattern id="vex-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8da8a2" stroke-opacity=".13"/></pattern>
+        <pattern id="vex-hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="#b7bbb3" stroke-width="1" opacity=".4"/></pattern>
+        <linearGradient id="vex-block" x2="0" y2="1"><stop stop-color="#f1d3a4"/><stop offset=".43" stop-color="#d1a173"/><stop offset="1" stop-color="#996d49"/></linearGradient>
+        <linearGradient id="vex-wash" x2="0" y2="1"><stop stop-color="#edb77e" stop-opacity=".25"/><stop offset="1" stop-color="#edb77e" stop-opacity=".03"/></linearGradient>
+        <marker id="vex-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#a0d9d1"/></marker>
+      </defs>
+      <rect width="854" height="606" rx="4" fill="#213139"/><rect width="854" height="606" rx="4" fill="url(#vex-grid)"/>
+      <text x="31" y="43" class="vex-cap">水平弹簧振子</text><text x="822" y="43" class="vex-axis" text-anchor="end">m = 1 kg　k = 20 N/m</text>
+      <path d="M58 74H85V137H58Z" fill="url(#vex-hatch)" stroke="#9ba8a2"/>
+      <path d="M85 74V137M56 137H819" stroke="#bbc7bc" stroke-width="2" fill="none"/>
+      <path id="vex-coil" stroke="#edb77e" stroke-width="3" stroke-linejoin="round" fill="none"/>
+      <path d="M435 68V173" stroke="#9ab5ad" stroke-dasharray="5 6" stroke-width="1.5"/>
+      <g id="vex-mass"><rect x="-43" y="76" width="86" height="61" rx="4" fill="url(#vex-block)" stroke="#f0cc99" stroke-width="2"/><text x="0" y="115" font-size="28" fill="#29383d" text-anchor="middle">m</text></g>
+      <path id="vex-vel" stroke="#a0d9d1" stroke-width="3" marker-end="url(#vex-arrow)" fill="none"/>
+      <path d="M209 172H661l-10 -5m10 5l-10 5" stroke="#aabbb0" stroke-width="1.5" fill="none"/>
+      <line id="vex-limit-l" y1="164" y2="180" stroke="#d4bf9b" stroke-width="2"/><line id="vex-limit-r" y1="164" y2="180" stroke="#d4bf9b" stroke-width="2"/>
+      <text id="vex-limit-l-text" y="205" class="vex-math" text-anchor="middle">−A</text><text id="vex-limit-r-text" y="205" class="vex-math" text-anchor="middle">+A</text>
+      <circle id="vex-probe" cy="172" r="6" fill="#edb77e" stroke="#213139" stroke-width="1.5"/><text x="435" y="205" class="vex-math" text-anchor="middle">O</text><text x="679" y="181" class="vex-axis">x</text>
+      <path d="M30 218H824M30 291H824" stroke="#9ab5ad" stroke-opacity=".45" fill="none"/>
+      <g id="vex-energy-blank"><text x="95" y="262" class="vex-small">观察位移：一个周期，回到同一运动状态。</text></g>
+      <g id="vex-energy-bars" visibility="hidden">
+        <rect x="95" y="238" width="705" height="25" rx="1" fill="#18252c" stroke="#89aaa1"/>
+        <rect id="vex-potential-bar" x="95" y="238" height="25" fill="#edb77e"/><rect id="vex-kinetic-bar" y="238" height="25" fill="#a0d9d1"/>
+        <line id="vex-budget-end" y1="230" y2="272" stroke="#f4e3bc" stroke-width="2"/>
+        <text x="95" y="283" class="vex-axis">0 J</text><text x="800" y="283" class="vex-axis" text-anchor="end">0.4 J</text>
+      </g>
+      <g id="vex-position-graph">
+        <text x="31" y="327" class="vex-cap">位移随时间</text>
+        <path d="M95 343V545H800M95 444H800" stroke="#8ca99f" stroke-width="1.5" fill="none"/>
+        <text x="80" y="351" class="vex-axis" text-anchor="end">0.2</text><text x="80" y="452" class="vex-axis" text-anchor="end">0</text><text x="80" y="553" class="vex-axis" text-anchor="end">−0.2</text><text x="800" y="327" class="vex-axis" text-anchor="end">x / m</text>
+        <path id="vex-position-curve" stroke="#edb77e" stroke-width="4" fill="none"/>
+        <circle id="vex-position-dot" r="7" fill="#edb77e" stroke="#213139" stroke-width="2"/>
+      </g>
+      <g id="vex-energy-graph" visibility="hidden">
+        <text x="31" y="327" class="vex-cap">能量随时间</text>
+        <text x="390" y="327" class="vex-axis" text-anchor="end">E / J</text>
+        <path d="M95 343V545H800M95 444H800" stroke="#8ca99f" stroke-width="1.5" fill="none"/>
+        <text x="80" y="351" class="vex-axis" text-anchor="end">0.4</text><text x="80" y="452" class="vex-axis" text-anchor="end">0.2</text><text x="80" y="553" class="vex-axis" text-anchor="end">0</text>
+        <path id="vex-potential-area" fill="url(#vex-wash)"/>
+        <path id="vex-potential-curve" stroke="#edb77e" stroke-width="4" fill="none"/>
+        <path id="vex-kinetic-curve" stroke="#a0d9d1" stroke-width="4" stroke-dasharray="9 5" fill="none"/>
+        <g id="vex-total" visibility="hidden"><path id="vex-total-line" stroke="#f4e3b8" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/><text id="vex-total-label" x="828" class="vex-axis" text-anchor="end" fill="#f4e3b8">E</text></g>
+        <circle id="vex-potential-dot" r="7.5" fill="#edb77e" stroke="#213139" stroke-width="2"/>
+        <circle id="vex-kinetic-dot" r="5" fill="#a0d9d1" stroke="#213139" stroke-width="1.5"/>
+        <g id="vex-period" visibility="hidden"><path id="vex-period-bracket" stroke="#d3c6a8" stroke-width="1.5" fill="none"/><text x="624" y="317" class="vex-axis" text-anchor="middle">T/2</text></g>
+      </g>
+      <path d="M271.25 343V545M447.5 343V545M623.75 343V545M800 343V545" stroke="#86a69c" stroke-opacity=".45" stroke-dasharray="4 6" fill="none"/>
+      <path id="vex-cursor" stroke="#e4e3cc" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+      <g class="vex-axis" text-anchor="middle"><text x="95" y="577">0</text><text x="271.25" y="577">1/4</text><text x="447.5" y="577">1/2</text><text x="623.75" y="577">3/4</text><text x="800" y="577">1</text></g>
+      <text x="824" y="598" class="vex-axis" text-anchor="end">t / T</text>
+    </svg>
+    <div class="vex-control"><button type="button" id="vex-play">释放</button><button type="button" id="vex-reset">复位</button><input id="vex-time" type="range" min="0" max="1000" step="1" value="0" aria-label="振动周期内的时刻"><output id="vex-time-read">t/T = 0.000</output></div>
+    <div class="vex-read" id="vex-position-read"><output id="vex-x-read">x = 0.200 m</output><span>\(\varphi=0\)</span></div>
+    <div class="vex-read" id="vex-energy-read" hidden><output id="vex-Ep-read" class="vex-copper">E<sub>p</sub> = 0.400 J</output><output id="vex-Ek-read" class="vex-teal">E<sub>k</sub> = 0.000 J</output><output id="vex-E-read" hidden>E = 0.400 J</output></div>
+    <p id="vex-note" class="vex-note">光滑水平面，轻弹簧；由右端静止释放。</p>
+    <div id="vex-amp-row" class="vex-control" hidden><span>振幅 A</span><button type="button" class="vex-amp" data-energy-amp=".1" aria-pressed="false">0.10 m</button><button type="button" class="vex-amp" data-energy-amp=".2" aria-pressed="true">0.20 m</button><span>同一能量标度</span></div>
+  </div>
+  <div class="vex-foot">教材 6.1.4 · 式 (6.17)–(6.18) · 图 6.6</div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材印刷 p116 6.1.4 式(6.17a,b)、(6.18)、图6.6，及 p117 首段振幅平方结论；参考课件19–20。理想轻弹簧、水平光滑轨道，无阻尼、无外驱动；弹性势能以原长 O 为零。x=Acosψ，v=−Aωsinψ，ψ=ωt+φ，ω²=k/m。因此 E_k=½mv²=½kA²sin²ψ、E_p=½kx²=½kA²cos²ψ。利用 sin²+cos²=1 得 E=½kA²；回复力保守，故机械能守恒。E_k、E_p 的周期为 T/2，角频率2ω，能量守恒不等于两种能量分别不变。对给定 k，E∝A²；改变 A 不是同一次自由振动中能量突然变化，而是比较不同初始条件的实验。交互示意 m=1kg、k=20N/m、φ=0，由右端静止释放，A=0.10m、0.20m；T=2π√(m/k)，播放是慢放并以 t/T 显示。滑块、位移和能量曲线、能量条共用模型、固定纵轴0–0.4J；条宽按物理J比例，轨道空间比例820px/m。颜色：铜色弹性势能、青色动能，青色虚线区别于铜色实线；末拍刻意保持同一标度比较振幅加倍。平均能量与能量法、教材思考题留后续页。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

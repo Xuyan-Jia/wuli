@@ -137,8 +137,15 @@
 - 教学素材研究：[UCSB Pendulums of Different Lengths and Masses](https://www.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/40.21.html) 和 [OpenStax §15.4 Pendulums](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) 小角度周期取摆长，[OpenStax §3.5 Free Fall](https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall) 的共同物理时刻与静止下落位移，[OpenStax §3.4 Constant Acceleration](https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration) 的相遇条件。落实为正交投影、真实几何、小角度角方程、同步时钟与等时下落标记，不引入扭摆公式。
 - 艺术科技研究：[MIT Harold Edgerton](https://lemelson.mit.edu/resources/harold-edgerton) 的频闪时间序列，[Met Drop of Milk](https://www.metmuseum.org/art/collection/search/265359) 的静止影像呈现不可察觉时间尺度，[Science Museum Group Foucault Pendulum apparatus and divided arc](https://collection.sciencemuseumgroup.org.uk/objects/co56297/foucault-pendulum-for-demonstrating-the-earths-rotation-with-stand-divided-arc-lapse-clock-storage-box-demonstration-models-foucault-pendulum-demonstrations) 的悬点与精密角尺；以原创金属线、支点、正交投影和双色等时读数组织不同运动的相遇，不复制外部图像。
 
+### P20 能量的往复
+
+- 教材印刷页116 6.1.4 式(6.17a,b)、(6.18)、图6.6，及页117首段；参考课件19–20。光滑水平面、轻弹簧、无阻尼或外驱动，以弹簧原长为势能零点；令 ψ=ωt+φ，x=Acosψ，v=−Aωsinψ，mω²=k，得到 E_k=½mv²=½kA²sin²ψ，E_p=½kx²=½kA²cos²ψ；相加后 E=½kA²，弹性回复力为保守力，机械能守恒。两种能量仍周期交换，各自周期 T/2、角频率2ω；固定 k 时总能量与振幅平方成正比。改变 A 是比较不同初始条件下的运动，而非一次自由振动中能量跳变。周期平均和能量法留下一页及教材例题。
+- 原创能量仪表与水平弹簧：m=1kg、k=20N/m、φ=0，从右端静止释放；A=0.10、0.20m，滑块位移固定820px/m；动能和势能条宽及时间图固定同一 0–0.4J 标度，铜色势能实线、青色动能虚线。位移图先展示一个完整周期，再揭示两条能量曲线、总量水平线和 T/2 括尺；在同一时间点同步显示运动状态、速度方向、读数与互补能量。两次初始条件对比时振幅减半，总能量为四分之一，周期不变。四段揭示可逆、播放/暂停/拖动/复位、离页停止。
+- 教学研究：[OpenStax §15.2](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion) 的位置与能量图，[MIT 8.03 Lecture 2](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/7d59f030fe17d65ac52e99f715163e98_MIT8_03SCF16_hw_Lec2.pdf#page=2) 的补充曲线、守恒及振幅依赖，[PhET Masses and Springs](https://phet.colorado.edu/en/simulations/masses-and-springs) 的动能势能条，[MIT 水平弹簧实物视频](https://www.ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/resources/lecture-1-video-pop2/) 的运动尺度和边界；转化成带固定物理标度的同步原创仪表。
+- 艺术科技研究：[SFMOMA Josef Albers, Homage to the Square](https://www.sfmoma.org/artwork/79.122/) 的色彩在固定边界内相互衬托，[Smithsonian Homage to the Square—Insert](https://www.si.edu/object/saam_1969.47.51) 的有限色块和数学比例，[Bartosz Ciechanowski Mechanical Watch](https://ciechanow.ski/mechanical-watch/) 的能量机制与精密交互。以有界双色能量条和交织曲线表现同一总量的两种形式；无外部复制图像。
+
 ### 待覆盖（按教材顺序组织，逐页完成）
-1. 简谐振动能量，能量法与周期平均；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
+1. 简谐振动能量的周期平均与能量法；例6.5、学校习题3与选做5（页116–117，参考课件附例）。
 2. 旋转矢量表示，例6.6、例6.7 与复习思考题（页118–119）。覆盖思考题6.1–6.15及复习1–9，按课堂例题和作业妥善分配。
 
 ## §6.2 谐振动的合成（待制作）
