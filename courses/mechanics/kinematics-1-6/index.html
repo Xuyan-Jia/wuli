@@ -1,26 +1,62 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>§1.6 不同坐标系中的速度和加速度变换定理简介 · 悟理</title>
-  <meta name="description" content="质点运动学的小节入口。">
-  <link rel="stylesheet" href="../../../shared/themes/home.css">
-  <link rel="stylesheet" href="../../../shared/themes/chapter.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§1.6 不同坐标系中的速度和加速度变换定理简介 · 悟理</title>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./summit.css">
 </head>
-<body class="chapter-page">
-  <a class="skip-link" href="#main">跳至主要内容</a>
-  <header class="page-width chapter-mast">
-    <a class="wordmark" href="../../../index.html" aria-label="悟理首页"><span class="mark" aria-hidden="true">Φ</span><span class="name">悟理<small>WULI</small></span></a>
-    <nav aria-label="页面位置"><a href="../kinematics/index.html">第一章</a><span aria-hidden="true">/</span><span aria-current="page">§1.6</span></nav>
-  </header>
-  <main id="main" class="page-width chapter-main">
-    <div class="chapter-placeholder">
-      <p class="eyebrow">质点运动学 · §1.6</p>
-      <h1>不同坐标系中的速度和加速度变换定理简介</h1>
-      <p class="chapter-deck">这一节的课件尚未发布。</p>
-      <a class="course-action" href="../kinematics/index.html#sections-title"><span aria-hidden="true">←</span> 返回分节目录</a>
+<body>
+<a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="mk-1-6-01" class="summit" data-step="0" data-background-color="#102631">
+  <header>§ 1.6　不同坐标系中的速度和加速度变换定理简介<span>01　 /　 列车实验</span></header>
+  <h1>车往前开，球会落在后面吗？</h1>
+  <canvas width="2400" height="660" aria-label="列车向右匀速行驶，车上的发射筒竖直向上发球。可切换观察位置并逐帧查看轨迹。"></canvas>
+  <div class="sm-frames"><button>随车看</button><button>站台看</button></div>
+  <div class="sm-story">
+    <div>
+      <h2>先猜落点</h2>
+      <p>列车向右匀速直行。发射筒相对车厢竖直向上发球，忽略空气阻力。</p>
+      <p>球落回筒口高度时，在筒口的哪里？</p>
     </div>
-  </main>
-</body>
-</html>
+    <div hidden>
+      <h2>随车看，球沿原路返回</h2>
+      <p>球相对车厢没有水平初速度，也没有水平加速度。</p>
+      <p>它竖直上升再下降，最终落回筒口。</p>
+    </div>
+    <div hidden>
+      <h2>站台看，球沿抛物线前进</h2>
+      <p>离筒后，球的水平速度仍等于车速，都是 4 m/s。</p>
+      <p>飞行 1 秒，球和筒口都向右移动了 4 米。</p>
+    </div>
+    <div hidden>
+      <h2>到最高点，球静止了吗？</h2>
+      <p>竖直速度为零。切换视角，比较此刻的水平速度。</p>
+      <p class="sm-answer"></p>
+    </div>
+    <div hidden>
+      <h2>描述速度，先说相对谁</h2>
+      <p>\(\vec v_{\text{球/地}}=\vec v_{\text{球/车}}+\vec v_{\text{车/地}}\)</p>
+      <p>列车匀速直行，两边测得的小球加速度相同，都等于重力加速度 \(\vec g\)。</p>
+    </div>
+  </div>
+  <div class="sm-panel">
+    <div class="sm-vote"><button>后方</button><button>正好落回</button><button>前方</button></div>
+    <div class="sm-note" aria-live="polite">选一个落点，再看两次回放。</div>
+    <div class="sm-lab" hidden>
+      <div class="sm-row"><button class="sm-play">回放</button><input aria-label="飞行时间（百分之一秒）" type="range" min="0" max="100" value="50"><output></output></div>
+      <div class="sm-row sm-speed"><span></span><span></span></div>
+      <div class="sm-caption">初始竖直速度 5 m/s　 ·　取 g = 10 m/s²</div>
+    </div>
+  </div>
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <aside class="notes">对应吴百诗《大学物理》上册 §1.6、原课件第 115–118 页。先投票，再用同一次发射对比两种记录。经典力学模型，两轴平行，列车不转动。取发射时筒口为共同原点，向右、向上为正。车上 x′=0，地面 x=4t，均有 y=5t−5t²，0≤t≤1 s。小点间隔 0.1 s，整条曲线是本次实验记录，空心圈标发射位置。慢放用时 4 秒。最高点相对车厢瞬时静止，重力仍在。最后一步把时间拖到任意位置，核对速度分量。景深采用分层视差，轨迹、球与发射筒按同一比例绘制。实验与交互参考 https://www.youtube.com/watch?v=5GiCJ5Bjupw 、https://www.newtonsplayground.com/relative-motion 、https://www.youtube.com/watch?v=08LS9CEB9qI 。原创山地铁道场景参考 https://old.eguide.ch/en/objekt/zermatt/ 、https://commons.wikimedia.org/wiki/File:Gründjitobelbrücke_mit_Zug.jpg 和 https://www.youtube.com/watch?v=KyFq8reF5vc 。</aside>
+</section>
+</div></div>
+<p id="failure" hidden role="alert"></p>
+<script type="module" src="./summit.js"></script>
+</body></html>
