@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./spindle.css">
   <link rel="stylesheet" href="./bearing.css">
   <link rel="stylesheet" href="./slope.css">
+  <link rel="stylesheet" href="./reversal.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -539,6 +540,58 @@
   </div>
   <div class="rb7-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">承接上页的正方向。从 z 轴正端看向原点。先只读两端，再播放这一段，观察中间发生的反转。淡影是等时间隔的指针位置，示意取样而非额外指针。例中 t 以秒计，θ 以弧度计。第二步的滑块向右推进时，时间窗从 2 s 缩至 0，表示缩小测量区间，不是时间倒流的实际运动。割线斜率为 1−Δt/2（以国际单位制代入数值），极限为 1 rad/s。终点显示导数，不把 0 除以 0。第三步先判断，再对照 ω=2−t。两个等高点的切线斜率分别为 +1 和 −1，最高点为零。沿同一固定轴转动的刚体只有一个角速度，正负表示转向，大小表示转动快慢。</aside>
+</section>
+<section class="cover" id="rb-5-1-08" data-background-color="#081d2c" data-step="0">
+  <p id="rb8-folio">第五章　 /　 § 5.1　刚体和刚体的基本运动</p>
+  <div class="rb8-intro">
+    <h2 id="rb8-title">反转的那一刻</h2>
+    <p id="rb8-start">沿用上一页的运动，<br>取逆时针为正。</p>
+    <p id="rb8-law">\(\theta=2t-\tfrac12t^2\)<br>\(\omega=2-t\)　<span>（国际单位制）</span></p>
+    <p id="rb8-question">在 \(t=2\,\mathrm{s}\) 时，角速度为零。<br><b>角加速度也为零吗？</b></p>
+    <div id="rb8-single" class="rb8-clock"></div>
+    <p id="rb8-read"></p>
+  </div>
+  <div class="rb8-proof">
+    <h2 id="rb8-title2">角加速度</h2>
+    <p id="rb8-def">角速度随时间的变化率，<br>就是<b>角加速度</b>。</p>
+    <p id="rb8-formula">\(\alpha=\dfrac{\mathrm d\omega}{\mathrm dt}=\dfrac{\mathrm d^2\theta}{\mathrm dt^2}\)</p>
+    <p id="rb8-line">角速度过零，图线斜率不变。</p>
+    <p id="rb8-result">\(\alpha=\dfrac{-1-1}{3-1}=-1\,\mathrm{rad/s^2}\)</p>
+    <svg id="rb8-plot" viewBox="0 0 800 670" role="img" aria-label="角速度从每秒正二弧度匀速降到每秒负二弧度，第二秒末过零，斜率始终为负一弧度每二次方秒。">
+      <path d="M104 108H680V576H104 M104 225H680M104 459H680M248 108V576M392 108V576M536 108V576" stroke="#416175" stroke-width="2" fill="none"/>
+      <path d="M104 605V66M88 342H746" stroke="#fff1ce" stroke-width="4"/>
+      <path d="M104 46L94 69H114ZM766 342L741 332V352Z" fill="#fff1ce"/>
+      <text x="260" y="49">ω / (rad·s⁻¹)</text><text x="744" y="308">t / s</text>
+      <text x="61" y="121">2</text><text x="61" y="239">1</text><text x="61" y="356">0</text><text x="61" y="473">−1</text><text x="61" y="590">−2</text>
+      <text x="248" y="390">1</text><text x="392" y="406">2</text><text x="680" y="390">4</text>
+      <path d="M248 225H536V459Z" fill="#eeb75f" fill-opacity=".12"/>
+      <path d="M248 225H536V459" stroke="#ffd089" stroke-dasharray="10 8" stroke-width="4" fill="none"/>
+      <text x="392" y="193" class="rb8-gold">Δt = 2 s</text>
+      <text x="652" y="189" class="rb8-gold">Δω = −2</text><text x="652" y="235" class="rb8-gold">rad/s</text>
+      <path d="M104 108L392 342" stroke="#7de1d3" stroke-width="9"/>
+      <path d="M392 342L680 576" stroke="#ff9874" stroke-width="9"/>
+      <g fill="#ffdc92" stroke="#0c2434" stroke-width="4"><circle cx="248" cy="225" r="11"/><circle cx="536" cy="459" r="11"/><circle cx="392" cy="342" r="14"/></g>
+      <text x="536" y="391" stroke="#103042" stroke-width="10" paint-order="stroke">3</text>
+    </svg>
+    <p id="rb8-at">\(t=2\,\mathrm{s}\) 时，\(\omega=0\)，\(\alpha\ne 0\)。</p>
+  </div>
+  <div class="rb8-pair">
+    <h2 id="rb8-title3">角加速度为负，<br>就一定减速吗？</h2>
+    <p id="rb8-compare">同一转盘，反转前后各两秒。<br>两段的 \(\alpha\) 都是 \(-1\,\mathrm{rad/s^2}\)。</p>
+    <p id="rb8-ask">哪一段越转越快？</p>
+    <div id="rb8-quiz" data-no-advance><button>反转前</button><button>反转后</button><button>都减速</button></div>
+    <p id="rb8-answer" aria-live="polite">外弧越长，转得越快。</p>
+    <p id="rb8-before">反转前</p><p id="rb8-after">反转后</p>
+    <div id="rb8-left" class="rb8-clock"></div><div id="rb8-right" class="rb8-clock"></div>
+    <p id="rb8-readL"></p><p id="rb8-readR"></p>
+  </div>
+  <div id="rb8-controls" data-no-advance>
+    <button type="button" id="rb8-play">播放</button>
+    <input type="range" id="rb8-progress" min="0" max="200" value="100" aria-label="转动进度">
+    <button type="button" id="rb8-reset">复位</button>
+  </div>
+  <div class="rb8-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">第一步从反转时刻开始，复位后看完整过程。外弧的方向表示转向，张角按角速率缩放。第二步从 1 s 与 3 s 两点读斜率。直线的割线和切线重合，故此例中平均角加速度等于任一时刻的瞬时角加速度。第三步两个画面是同一刚体不同时段的回放，点击复位后从各自片段起点播放。角速度不为零时，ω 与 α 同号则角速率增大，异号则减小。零点需比较前后，角速度为零本身不足以判定反转。定轴转动时整个刚体共用一个角速度和一个角加速度。</aside>
 </section>
 </div></div>
 <script type="module" src="./wheel.js"></script>

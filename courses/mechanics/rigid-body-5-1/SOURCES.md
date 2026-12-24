@@ -70,3 +70,11 @@
 - [GeoGebra · Tangent Line as Limiting Position of Secant Lines](https://www.geogebra.org/m/WSEQNNJW) 启发了固定左端、收缩取样区间的操作。零间隔时用解析导数绘制切线。
 - [Kinematic Graph Matching](https://www.youtube.com/watch?v=NRbtR1OcHwg) 启发了先判断符号、再让表针和图线联动验证的练习。
 - [Science Museum Group · Chronophotographic Camera](https://collection.sciencemuseumgroup.org.uk/objects/co18358/chronophotographic-camera) 启发了等时取样的淡影。表盘与曲线以原创 SVG 绘制，未嵌入第三方素材。
+
+## P08 · 反转的那一刻
+
+吴百诗《大学物理》上册第 85–86 页式（5.6）及第五章课件第 20 页。沿用 P07 的运动，θ = 2t − t²/2，ω = 2 − t，α = −1 rad/s²（按国际单位制代入）。ω 在 2 s 时为零，直线斜率仍为 −1。左右转盘回放的是同一刚体的两个时间窗，每段 2 s，等倍率慢放。弧箭头表示转向，弧长随角速率变化，红色表示顺时针，青色表示逆时针。
+
+- [OpenStax · University Physics, Vol. 1](https://upload.wikimedia.org/wikiversity/en/4/4e/Openstax_University_Physics_Volume_1-LR.pdf#page=507) 与 [Physics 11 · Angular Velocity and Angular Acceleration](https://www.youtube.com/watch?v=3lp7fyqNlu8) 用于比较有符号角速度与角加速度的教学表达。
+- [PhET · Ladybug Revolution](https://clixplatform.tiss.ac.in/softwares/DOER/PhET/en/simulation/rotation.html) 启发了同时操纵转盘、显示读数的练习，本页将同一次反转分段同步回放。
+- [Allen Memorial Art Museum · Rotoreliefs](https://allenartcollection.oberlin.edu/objects/12999/rotoreliefs-optical-discs) 启发了对旋转图案的研究。盘内曲线由原创贝塞尔曲线旋转排布，另加偏心金点标记实际朝向。全页未嵌入外部素材。

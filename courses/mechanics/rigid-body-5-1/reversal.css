@@ -1,0 +1,38 @@
+#rb-5-1-08{--type:'Zhuque Fangsong','Noto Serif CJK SC',serif;color:#fff4dc;overflow:hidden;background:radial-gradient(ellipse at 72% 40%,#123549,#081d2c 66%);font:44px/1.5 var(--type)}
+#rb-5-1-08 p,#rb-5-1-08 h2,#rb8-quiz,#rb8-controls,.rb8-clock,#rb8-plot{position:absolute;left:82px}
+#rb8-folio{top:60px;font-size:26px;color:#bdd8d9;letter-spacing:2px}
+#rb-5-1-08 h2{top:139px;font:600 73px/1.23 var(--type)}
+#rb8-start,#rb8-def{top:285px}
+#rb8-law{top:453px}
+#rb8-question{top:652px}
+#rb-5-1-08 b,#rb8-formula,#rb8-ask{color:#ffd089}
+#rb8-formula{top:456px;font-size:49px}
+#rb8-line{top:611px}
+#rb8-result{top:709px;color:#ffac88}
+#rb8-plot{left:756px;top:80px;width:800px;height:670px}
+#rb8-plot text{font:42px KaTeX_Main,serif;text-anchor:middle;fill:#fff4dc}
+#rb8-plot .rb8-gold{fill:#ffd089}
+#rb-5-1-08 #rb8-at{left:895px;top:747px}
+#rb8-compare{top:364px}
+#rb8-ask{top:538px}
+#rb8-quiz{top:622px}
+#rb8-answer{top:732px;font-size:42px;color:#ffe0ac}
+#rb8-single{left:875px;top:65px;width:550px}
+.rb8-clock svg{display:block;width:100%;height:auto}
+#rb-5-1-08 #rb8-read{left:800px;width:700px;top:638px;text-align:center;font:49px KaTeX_Main,serif}
+#rb8-left,#rb8-right{top:227px;width:383px}
+#rb-5-1-08 :is(#rb8-before,#rb8-after,#rb8-readL,#rb8-readR){width:383px;text-align:center;top:147px}
+#rb-5-1-08 :is(#rb8-left,#rb8-before,#rb8-readL){left:761px;color:#7de1d3}
+#rb-5-1-08 :is(#rb8-right,#rb8-after,#rb8-readR){left:1162px;color:#ff9874}
+#rb-5-1-08 :is(#rb8-readL,#rb8-readR){top:611px;font:41px/1.38 KaTeX_Main,serif;white-space:pre-line}
+#rb8-quiz,#rb8-controls{display:flex;gap:23px;align-items:center}
+#rb-5-1-08 #rb8-controls{left:863px;top:764px}
+#rb8-progress{width:343px;accent-color:#ffca80;height:40px;cursor:pointer}
+#rb-5-1-08 button{font:40px var(--type);color:#ffe1a7;background:#0f2838;border:2px solid #d0ac74;padding:6px 18px;border-radius:5px;cursor:pointer}
+#rb-5-1-08 button[aria-pressed=true]{background:#ffd089;color:#081d2c}
+#rb-5-1-08 :focus-visible{outline:4px solid #96e9de;outline-offset:4px}
+.rb8-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-1-08:not([data-step="0"]) .rb8-intro,
+#rb-5-1-08:not([data-step="1"]) .rb8-proof,
+#rb-5-1-08:not([data-step="2"]) .rb8-pair,
+#rb-5-1-08[data-step="1"] #rb8-controls{display:none}
