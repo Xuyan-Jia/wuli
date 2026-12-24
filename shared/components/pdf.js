@@ -53,6 +53,14 @@ async function snapshot(container, slide, pages) {
     const root = doc.importNode(container, false);
     const slides = doc.importNode(container.querySelector('.slides'), false);
     const copy = doc.importNode(slide, true);
+    // Some PDF readers reject the interference bands' 300-segment shading.
+    // Keep extrema and endpoints while sampling the same three periods.
+    for (const gradient of copy.querySelectorAll('linearGradient')) {
+        const stops = gradient.querySelectorAll('stop');
+        if (stops.length === 301 && gradient.id.endsWith('-gradient')) {
+            stops.forEach((stop, i) => { if (i % 5) stop.remove(); });
+        }
+    }
     slides.append(copy);
     root.append(slides);
     doc.body.append(root);

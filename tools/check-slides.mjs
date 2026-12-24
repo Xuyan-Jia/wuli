@@ -26,7 +26,7 @@ console.log(msg);
 assert(msg.startsWith('已生成'));
 const file=await download;
 console.log(execFileSync('python',['-c',`
-import fitz,sys,base64
+import pymupdf as fitz,sys,base64
 d=fitz.open(sys.argv[1],filetype='pdf')
 print(len(d),d[0].rect)
 assert len(d)==int(sys.argv[2])
@@ -36,7 +36,7 @@ for i,p in enumerate(d):
  im=p.get_pixmap(matrix=fitz.Matrix(.25,.25))
  for x,y in [(0,0),(0,im.height-1),(im.width-1,0),(im.width-1,im.height-1)]:
   if im.pixel(x,y)==(255,255,255): print('white',i,x,y)
- if len(d)==60 and i in [0] and sys.argv[3]=='true':
+ if len(d)==60 and i in [32,42] and sys.argv[3]=='true':
   print('SHOT',base64.b64encode(p.get_pixmap(matrix=fitz.Matrix(.5,.5)).tobytes('jpg',jpg_quality=70)).decode())
 `,await file.path(),String(count),String(dev)]).toString());
 }}
