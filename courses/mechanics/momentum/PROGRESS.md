@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P05，§4.3 与 §4.4 待发布，§4.4 是选学。下一页衔接原课件第 28 页，研究匀加速提起柔软链条的问题。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P06，§4.3 与 §4.4 待发布，§4.4 是选学。下一页衔接原课件第 30、33 页，研究下落链条对地面的作用力。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -175,3 +175,16 @@
 
 - [IIT Guwahati 变质量讲义](https://fac.iitg.ac.in/saurabh/ph101/Lecture6.pdf)、[接雨车教学视频](https://www.youtube.com/watch?v=7fIVL8yHMXU)、[雨落车厢练习](https://www.youtube.com/watch?v=xBaTbUYm7p8)、[SimPHY 变质量模拟](https://www.simphy.org/simulation/variable-mass-systems-jets-rockets-and-falling-chains)供核对推导、设问和参数实验。
 - [歌川广重《大桥安宅骤雨》](https://www.metmuseum.org/art/collection/search/55433)启发层叠远景与线状雨幕，[卡桑德尔《北方快车》](https://www.moma.org/collection/works/105963/)启发几何车身和轮轨构图。画面由本节 SVG 原创绘制，无外部媒体依赖。
+
+## §4.2 P06　提起一条柔软的链条（选讲）
+
+参考课件第 28、29、31–32 页。保留匀速演示中的物理情形作为第 4 步的追问。教材印刷页 70 式（4.10）用于整条链，印刷页 68–69 例 4.2 留给下一页比较。校习题第四章未另列链条题。
+
+先让学生判断为什么不能只写 F = λx(g+a)。在理想柔链模型中，地面上的链节初速为零，无额外竖直冲量。系统质量恒定，竖直动量为 λxv。乘积求导保留两项，已运动部分加速贡献 λxa，新加入链节的动量变化率为 λv²。由静止匀加速时两项之比为 1∶2。若已进入匀速上提阶段，后者仍在，不能把 a=0 直接代入从静止匀加速的结果。真实链条的刚度和堆叠方式可能改变拾取处受力。
+
+慢放和末步使用同一参数。长度 4 m，线密度 1 kg/m，加速度 2 m/s²，取 g=10 m/s²。计时从 0 到 1.90 s，每格 0.01 s，悬起高度按 100 绘图单位每米表示。底部链堆仅为示意。为防止跨过完全离地的时刻，时间轴止于 2 s 之前。末步各项用同一比例绘制。t=1.50 s 时提力 36 N，其中 22.5 N 平衡重力，4.5 N 对应悬起段加速，9 N 对应新链节加入。
+
+### 教学与美术参考
+
+- [SimPHY 变质量模拟](https://www.simphy.org/simulation/variable-mass-systems-jets-rockets-and-falling-chains)、[OSP 链条模型](https://www.compadre.org/OSP/items/detail.cfm?ID=11056)启发逐时观察与复位。[链条喷泉视频](https://www.youtube.com/watch?v=S5a8wUu1YjQ)作为讨论真实链节与理想柔链差别的延伸，勿把喷泉的支承条件套入本题。
+- [大都会博物馆藏链条](https://www.metmuseum.org/art/collection/search/471614)、[理查德·塞拉《Equal》](https://www.moma.org/collection/works/193590)、[赫伯特·拜耶的平面设计](https://www.moma.org/collection/works/7437)分别启发金属环的侧向交替、深色背景里的重量感和按比例排列的色条。图形由本节 SVG 绘制，不引用外部媒体。
