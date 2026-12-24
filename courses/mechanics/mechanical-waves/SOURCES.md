@@ -22,3 +22,13 @@
 - 参考[马雷的连续摄影](https://www.metmuseum.org/art/collection/search/265094)在同一空间记录先后位置的方式。白绳为当前时刻，淡青线为较早时刻的轮廓。
 
 绳与标记均由程序原创绘制。模型为无色散理想长绳上的单个升余弦脉冲，忽略反射。复位恢复当前讲解步骤的观察时刻。
+
+## §7.1 P02　振动怎样传到远处？
+
+吴百诗《大学物理》彩色版修订本 B 上册第 132 页 §7.1.1，参考课件第 5 页。用同一驱动端运动比较两个独立实验。课堂问题为原创：预测 A、B 谁先达到第一个位移峰值。
+
+- [Exploratorium · Wave Machine](https://annex.exploratorium.edu/texnet/exhibits/motion/wave_machine/) 与 [Bell Labs 演示录像](https://www.youtube.com/watch?v=YQHbRw_hyz4)提示把相邻单元间的弹性联系直接呈现出来。原装置是扭转波动机，本页另用张紧轻绳上的小球。
+- [Berry College · Coupled Oscillators](https://osp.berry.edu/CoupledOscillatorsThreeSprings.html)、[Desmos 脉冲挑战](https://www.desmos.com/calculator/nzqrbmw6tu)用于设计控制变量和暂停比对。
+- [Calder · Black Clouds](https://www.metmuseum.org/art/collection/search/499547)与 [Cooper Hewitt · A Harmony of Contrasts](https://www.cooperhewitt.org/2018/08/05/aharmonyofcontrasts/)启发了细线与实体、暖色单点与冷色序列的对照。画面和算法均原创。
+
+用相邻绳段张力的竖直合力作小振幅近似，时间单位为 √(ma/T)，中央差分步长 1/60。初始各球静止，源端施加一次平滑脉冲。仅展示长链前段。灰色竖线为位置参考，不是悬线。控件用于切换同一时间的实验结果，不模拟动态接绳或剪绳。

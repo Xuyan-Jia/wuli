@@ -1,3 +1,4 @@
+import {bindChain} from './chain.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 const slide = document.getElementById('mw-7-1-01');
@@ -125,5 +126,6 @@ createSlides().then(deck=>{
   }
   for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
   sync();
+  bindChain(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }).catch(error=>{document.documentElement.dataset.wuliStartup='error';console.error(error)});
