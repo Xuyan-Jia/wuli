@@ -1,0 +1,29 @@
+#th-8-4-01{--rx-book:"Songti SC","Noto Serif CJK SC",serif;background:#fbf6eb;color:#163746;font:40px/1.5 var(--rx-book)}
+#rx-tag,#rx-title,#rx-plot,#rx-tube,#rx-nav,#rx-copy,#rx-foot,#rx-status{position:absolute;left:86px}
+#rx-tag{top:58px;color:#9e4121;font-size:28px;letter-spacing:3px}
+#th-8-4-01 h1{top:110px;font:600 68px/1.3 var(--rx-book)}
+#rx-plot{top:216px;left:55px;width:800px;display:block}
+#rx-copy{left:893px;top:236px;width:685px}
+#th-8-4-01 h2{font:600 46px/1.42 var(--rx-book);color:#a23d1d}
+#rx-copy p{margin-top:24px}
+#th-8-4-01 #rx-slow h2,#rx-copy .rx-note{color:#006972}
+#th-8-4-01 #rx-tube{top:314px;left:893px;width:610px}
+#rx-copy #rx-fast p:first-of-type,#rx-copy #rx-slow p:first-of-type{margin-top:192px}
+#rx-copy .rx-note{margin-top:14px}
+#rx-vote,#rx-times,#rx-nav{display:flex;gap:16px;margin-top:32px}
+#rx-nav{left:127px;top:686px;margin:0}
+#th-8-4-01 button{border:1px solid #547275;border-radius:5px;font:28px/1.4 system-ui;color:#163746;background:none;padding:6px 18px;cursor:pointer}
+#th-8-4-01 #rx-copy button{font:40px/1.45 var(--rx-book);padding:6px 31px}
+#th-8-4-01 #rx-times button{font-family:KaTeX_Main,serif}
+#th-8-4-01 button[aria-pressed=true]{background:#114451;color:#fffbf0}
+#th-8-4-01 button:hover{outline:2px solid #b45a30;outline-offset:3px}
+#th-8-4-01 #rx-status{left:auto;right:86px;top:55px;color:#006972;font-size:34px}
+#rx-foot{top:758px;right:86px;border-top:2px solid #96a9a4;padding-top:21px}
+#rx-foot strong,#rx-ratio{color:#a53c1b}
+#rx-steps,#rx-copy>div,#rx-foot p,#rx-tube,#rx-curve,#rx-band,#rx-missing{display:none}
+#th-8-4-01[data-relax="0"] :is(#rx-start,#rx-missing,#rx-foot p:first-child),
+#th-8-4-01[data-relax="1"] :is(#rx-fast,#rx-tube,#rx-foot p:nth-child(2)),
+#th-8-4-01[data-relax="2"] :is(#rx-slow,#rx-tube,#rx-foot p:nth-child(3)),
+#th-8-4-01[data-relax="3"] :is(#rx-clock,#rx-foot p:last-child),
+#th-8-4-01[data-path="slow"] #rx-curve,#th-8-4-01[data-path="fast"] #rx-band{display:block}
+#th-8-4-01[data-relax="0"] #rx-mark{display:none}
