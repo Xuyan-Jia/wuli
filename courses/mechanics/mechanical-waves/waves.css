@@ -1,0 +1,51 @@
+body{background:#081d2b;color:#f6f2e7;--gold:#ffd08b;--muted:#b0cad2}
+.mw-shell{width:min(88%,1376px);margin:auto}
+.mw-bar,.mw-controls,figcaption,.book-section-info,h2{display:flex;align-items:center;justify-content:space-between}
+.mw-bar{height:86px;border-bottom:1px solid #31505e;font-size:15px}
+.mw-hero{display:grid;grid-template-columns:35% 65%;align-items:center;padding:clamp(40px,5vw,90px) 0}
+.mw-kicker{font:15px/1.6 Georgia,var(--serif);letter-spacing:.13em;color:var(--gold)}
+.mw-hero h1,.mw-pending h1{font:600 clamp(70px,7.3vw,118px)/1.3 var(--serif);letter-spacing:.04em;margin:20px 0 32px}
+.mw-question{font:400 clamp(25px,2.3vw,38px)/1.65 var(--serif);color:#e0f2f0}
+.mw-jump{display:inline-block;margin-top:clamp(30px,4vw,72px);border-bottom:1px solid;padding-bottom:5px;color:var(--gold);font-size:18px}
+.mw-stage{overflow:hidden;aspect-ratio:16/9}
+.mw-stage :is(img,svg){width:100%;height:auto}
+figcaption{color:#c1e1e7;font-size:16px;border-bottom:1px solid #31505e;padding:10px 0 17px}
+figcaption span:before{content:'●';color:var(--gold);margin-right:10px}
+.mw-controls{gap:20px;padding-top:17px}
+.mw-controls[hidden]{display:none}
+.mw-controls button{background:none;border:1px solid #547786;border-radius:24px;padding:7px 20px;color:inherit;cursor:pointer;white-space:nowrap}
+.mw-controls button:hover{background:#174458}
+.mw-controls input{min-width:0;flex:1;accent-color:var(--gold);cursor:pointer;height:32px}
+.mw-controls output{font:italic 19px Georgia,serif;color:var(--gold);width:62px;white-space:nowrap}
+#sections{background:#f4f1e9;color:#102d3b;padding:48px 0 90px;--muted:#506670;--gold:#85612a}
+h2{font:600 36px/1.5 var(--serif);margin-bottom:26px}
+h2 small,.book-status{font:16px/1.5 var(--sans);color:var(--muted)}
+.chapter-sections{list-style:none;padding:0;margin:0;border-top:1px solid #789298}
+.book-section{align-items:center;gap:clamp(20px,5vw,90px);border-bottom:1px solid #b6c4c2;font-size:clamp(21px,2.1vw,32px);padding:24px 0}
+.book-section .chapter-number{font-size:22px;width:54px}
+.book-section-info{flex:1;gap:10px}
+.mw-pending{padding:12vh 0}
+.mw-pending h1{font-size:clamp(36px,5vw,84px)}
+.mw-pending .mw-question{max-width:25em}
+@media(max-width:920px){
+ .mw-hero{grid-template-columns:1fr;gap:20px}
+ .mw-hero h1{margin:8px 0 14px}
+ .mw-question br{display:none}
+ .mw-jump{font-size:16px;margin-top:20px}
+ .mw-kicker{font-size:13px}
+}
+@media(max-width:570px){
+ .mw-bar{height:68px;font-size:13px}
+ .mw-hero{padding:36px 0}
+ .mw-hero h1{font-size:58px}
+ .mw-question{font-size:21px}
+ .mw-controls{gap:9px;font-size:14px}
+ .mw-controls button{padding:8px 13px}
+ .mw-controls output{font-size:16px;width:50px}
+ figcaption{font-size:13px;flex-wrap:wrap}
+ #sections{padding:32px 0 50px}
+ h2{font-size:26px;margin-bottom:18px}
+ .book-section{gap:8px;padding:18px 0;font-size:19px}
+ .book-section .chapter-number{font-size:16px;width:40px}
+ h2 small,.book-status{font-size:13px}
+}

@@ -41,3 +41,6 @@ else for(const target of active) {
 // Preserve the original detailed kinematics tests and the existing screenshot
 // injection path.
 if(framework||active.has('1')||active.has('thin-film'))run('tools/check-slides.mjs');
+
+// QA branch only: capture chapter 7 directory.
+await import('../courses/mechanics/mechanical-waves/qa.mjs');
