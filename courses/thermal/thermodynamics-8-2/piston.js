@@ -1,3 +1,4 @@
+import {bindPV} from './pv.js';
 import {bindScale} from './scale.js';
 import {bindBalance} from './balance.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -45,3 +46,5 @@ sync();
 bindBalance(deck);
 
 bindScale(deck);
+
+bindPV(deck);

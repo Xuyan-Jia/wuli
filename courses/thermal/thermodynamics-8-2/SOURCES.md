@@ -18,3 +18,9 @@ P01　吴百诗上册印刷第160–161页，原课件气体状态参量和平�
 - [NIST 温度单位](https://www.nist.gov/pml/owm/si-units-temperature) 核查零点和温差。
 - [SimPHY 温标比较](https://www.simphy.org/simulation/comparing-temperature-scales)、[Kelvin Scale 教学视频](https://www.liacoseducationalmedia.com/shedding-light-on-heat-episode-4-the-kelvin-scale) 与 [PhET 气体性质](https://phet.colorado.edu/zh_CN/simulations/gas-properties) 启发切换标尺、固定体积预测与回看。
 - [科学博物馆旅行温度计](https://collection.sciencemuseumgroup.org.uk/objects/co2951/travelling-thermometer-by-carpenter-westley)、[Poster House 瑞士网格展](https://swissgrid.posterhouse.org/) 参考刻线层级与共基线排版。
+
+## P04　理想气体状态方程
+吴百诗上册第162页，原课件8–9页。以无量纲坐标生成两条等温线，面积只表示状态量乘积。为学校习题第4题的两条路径预备读图，原题的热量与功留待第一定律后。原创矢量图和交互。
+- [LearnChemE](https://learncheme.com/simulations/thermodynamics/thermo-1/ideal-gas-law/) 和 [PhET](https://phet.colorado.edu/zh_CN/simulations/gas-properties) 借鉴固定一个量、对照其余量。
+- [玻意耳实验演示](https://spademos.umn.edu/4E20.25) 与 [实验视频](https://www.youtube.com/watch?v=Jl6xNZuFQN4) 启发体积倍变的预测。
+- [瓦特示功器](https://collection.sciencemuseumgroup.org.uk/objects/co51439) 参考记录纸的刻线层级，用冷暖两条双曲线组织画面。

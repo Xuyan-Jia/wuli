@@ -7,7 +7,8 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./piston.css">
 <link rel="stylesheet" href="./balance.css">
-<link rel="stylesheet" href="./scale.css"></head>
+<link rel="stylesheet" href="./scale.css">
+<link rel="stylesheet" href="./pv.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-2-01" data-phase="0">
@@ -157,6 +158,61 @@
 </div>
 <div id="tk-beats" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">吴百诗上册第162页想想看8.3。先投票或直接翻步。横条表示相对于所选零点的温度读数，非气体长度。每一步两条共用同一比例，不跨步比长度。第二步的细竖线标出摄氏零度；第三步等分虚线指示假想的翻倍目标，实际末态不变。温差数值相同，温度比必须用热力学温度。T 为热力学温度，t 为摄氏温度。K 不加度号。最后一步借用理想气体定容关系，下一页回到状态方程。可追问降温到 0 ℃ 时压强是否为零。</aside>
+</section>
+<section id="th-8-2-04" class="cover" data-pv="0">
+<div id="pv-tag">§ 8.2　理想气体状态方程</div>
+<h1 id="pv-heading">三个状态量，能任意指定吗？</h1>
+<svg id="pv-chart" viewBox="0 0 850 515" role="img" aria-label="一定量理想气体的压强体积图。A 与 B 等温，B 与 C 等容，A 与 C 等压。">
+<defs><pattern id="pv-grid" width="60" height="35" x="110" y="65" patternUnits="userSpaceOnUse"><path d="M60 0H0V35" fill="none" stroke="#7096a9" opacity=".36"/></pattern>
+<linearGradient id="pv-wash" x2="0" y2="1"><stop stop-color="#70e9df" stop-opacity=".25"/><stop offset="1" stop-color="#70e9df" stop-opacity=".02"/></linearGradient></defs>
+<rect x="110" y="30" width="660" height="420" fill="url(#pv-grid)"/>
+<rect id="pv-area" x="110" y="310" width="240" height="140" fill="url(#pv-wash)"/>
+<path d="M110 16V450H799M100 34L110 16 120 34M781 440L799 450 781 460" stroke="#f6efdc" stroke-width="3" fill="none"/>
+<path d="M350 450v-10M590 450v-10M110 310h10M110 170h10" stroke="#f6efdc" stroke-width="3"/>
+<g font-family="KaTeX_Main,serif" font-size="39" fill="#f6efdc" text-anchor="middle">
+<g font-style="italic"><text x="67" y="43">p</text><text x="823" y="466">V</text><text x="75" y="492">O</text></g>
+<text x="350" y="498">V<tspan font-size="28" dy="9">0</tspan></text><text x="590" y="498">2V<tspan font-size="28" dy="9">0</tspan></text><text x="62" y="318">p<tspan font-size="28" dy="9">0</tspan></text><text x="58" y="180">2p<tspan font-size="28" dy="9">0</tspan></text>
+<text class="pv-later" x="52" y="391">½p<tspan font-size="28" dy="9">0</tspan></text></g>
+<path d="M350 450V310H110" stroke="#b0c8ca" stroke-width="2" stroke-dasharray="8 7" fill="none"/>
+<g class="pv-later"><path d="M110 380H590V450" stroke="#b0c8ca" stroke-width="2" stroke-dasharray="8 7" fill="none"/><path id="pv-cold" fill="none" stroke="#65dfcf" stroke-width="5"/></g>
+<g class="pv-hot"><path d="M350 310H590V380" stroke="#ffcb8e" stroke-width="3" stroke-dasharray="9 7" fill="none"/><path id="pv-warm" fill="none" stroke="#ffac65" stroke-width="5"/></g>
+<g font-family="KaTeX_Main,serif" font-size="43" fill="#80f5e0">
+<circle cx="350" cy="310" r="10"/><text x="369" y="292">A</text>
+<g class="pv-later"><circle cx="590" cy="380" r="10"/><text x="608" y="364">B</text><text x="753" y="407">T<tspan font-size="28" dy="9">0</tspan></text></g>
+<g class="pv-hot" fill="#ffbd81"><circle cx="590" cy="310" r="10"/><text x="608" y="291">C</text><text x="738" y="331">2T<tspan font-size="28" dy="9">0</tspan></text></g></g>
+<circle id="pv-ring" cx="350" cy="310" r="18" stroke="#fff6dd" stroke-width="3" fill="none"/>
+</svg>
+<div id="pv-text">
+<div id="pv-intro"><h2>一定量的理想气体</h2>
+<p class="pv-main">\(pV=\nu RT\)</p>
+<p>给定压强和体积，<br>平衡态的温度也就确定了。</p>
+<p class="pv-math">\(\displaystyle T_0=\frac{p_0V_0}{\nu R}\)</p></div>
+<div id="pv-expand"><h2>等温膨胀　A → B</h2>
+<p>体积增至两倍，<br>压强减至原来的一半。</p>
+<p class="pv-math">\(p_0 V_0=p_\mathrm{B}\cdot 2V_0\)</p>
+<p class="pv-main">\(\displaystyle p_\mathrm{B}=\frac{p_0}{2}\)</p></div>
+<div id="pv-heat"><h2>等容升温　B → C</h2>
+<p>热力学温度增至两倍，<br>压强也增至两倍。</p>
+<p class="pv-math">\(\displaystyle\frac{p_\mathrm C}{p_\mathrm B}=\frac{2T_0}{T_0}=2\)</p>
+<p class="pv-main">\(p_\mathrm C=p_0\)</p></div>
+<div id="pv-link"><h2>比较三个平衡态</h2>
+<p class="pv-math">\(\displaystyle\frac{pV}{T}=\nu R\)</p>
+<div id="pv-pick" data-no-advance><button>A</button><button>B</button><button>C</button></div>
+<div id="pv-values" aria-live="polite">
+<p>\(p_0\qquad V_0\qquad T_0\)<br><strong>\(pV=p_0V_0\)</strong></p>
+<p>\(\tfrac12 p_0\qquad 2V_0\qquad T_0\)<br><strong>\(pV=p_0V_0\)</strong></p>
+<p>\(p_0\qquad 2V_0\qquad 2T_0\)<br><strong>\(pV=2p_0V_0\)</strong></p>
+</div></div>
+</div>
+<div id="pv-nav" data-no-advance><button>状态方程</button><button>等温膨胀</button><button>等容升温</button><button>对照读图</button></div>
+<div id="pv-foot">
+<p>\(\nu=m/M\) 为物质的量，\(M\) 为摩尔质量，\(R\approx 8.314\,\mathrm{J/(mol\cdot K)}\)。</p>
+<p>同一条等温线上，压强与体积的乘积不变。A、B 对应的矩形面积相等。</p>
+<p>比较 A 和 C，压强相同，体积增至两倍，热力学温度也增至两倍。</p>
+<p>点选 A、B、C。矩形面积与热力学温度的比值只取决于气体的物质的量。</p>
+</div>
+<div id="pv-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材第162页式（8.2），原课件8–9页。一般状态方程写作 f(p,V,T)=0。这里采用克拉伯龙方程，p 是绝对压强，T 用 K，V 用立方米，p 用 Pa。实际气体在低密度、远离液化时常可近似。图中按平衡态或准静态过程讨论；阴影是该点的 pV，不是过程功。先让学生预测，再翻步。A 与 B 同温、B 与 C 等容、A 与 C 等压；从 A 等压到 C 与经 B 到 C 终态相同。为习题第4题读图做准备，此处温度比例与原题不同。</aside>
 </section>
 </div></div>
 <script type="module" src="./piston.js"></script></body></html>
