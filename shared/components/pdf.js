@@ -23,7 +23,9 @@ async function settle(root) {
 async function snapshot(container, slide, pages) {
     const frame = document.createElement('iframe');
     frame.title = '第 ' + (pages.children.length + 1) + ' 页';
-    pages.append(frame);
+    const sheet = document.createElement('div');
+    sheet.append(frame);
+    pages.append(sheet);
     const doc = frame.contentDocument;
     doc.documentElement.lang = document.documentElement.lang;
     doc.documentElement.className = document.documentElement.className;
@@ -64,54 +66,39 @@ async function snapshot(container, slide, pages) {
 export async function preparePDF(deck, container) {
     const pages = document.createElement('main');
     pages.id = 'pdf-pages';
-    const panel = document.createElement('div');
-    panel.id = 'pdf-panel';
-    panel.setAttribute('role', 'status');
-    panel.textContent = '正在准备整节课件…';
-    document.body.append(panel, pages);
+    document.body.append(pages);
+    // Whole inches give Chromium an exact 1152 × 648 pt MediaBox. Scale the
+    // original 1600 × 900 viewport uniformly without reflowing the lesson.
     style(document, `
-        #pdf-panel { position:fixed; inset:0; z-index:2147483647; background:#102b36;
-            color:white; font:18px system-ui; display:grid; place-content:center; gap:24px; text-align:center }
-        #pdf-panel button { font:inherit; padding:10px; cursor:pointer }
-        #pdf-pages { position:absolute; left:-2000px; top:0; width:1600px }
-        #pdf-pages iframe { display:block; width:1600px; height:900px; border:0; break-after:page }
-        #pdf-pages iframe:last-child { break-after:auto }
-        @page { size:1600px 900px; margin:0 }
+        #pdf-pages { position:absolute; left:-2000px; top:0; width:16in }
+        #pdf-pages > div { width:16in; height:9in; overflow:hidden; break-after:page }
+        #pdf-pages > div:last-child { break-after:auto }
+        #pdf-pages iframe { display:block; width:1600px; height:900px; border:0;
+            transform-origin:top left; transform:scale(.96) }
+        @page { size:16in 9in; margin:0 }
         @media print {
             html, body { display:block!important; margin:0!important; padding:0!important;
-                height:auto!important; overflow:visible!important; width:1600px!important }
+                height:auto!important; overflow:visible!important; width:16in!important }
             body > :not(#pdf-pages) { display:none!important }
             #pdf-pages { position:static }
         }
     `);
     document.head.lastElementChild.dataset.pdfUi = '';
-    try {
-        // The first lesson loads its interactive modules asynchronously.
-        const deadline = Date.now() + 30000;
-        while (document.documentElement.hasAttribute('data-wuli-startup')) {
-            if (Date.now() > deadline || document.documentElement.dataset.wuliStartup === 'error')
-                throw new Error('课件未能初始化，请刷新重试。');
-            await tick();
-        }
+    // The first lesson loads its interactive modules asynchronously.
+    const deadline = Date.now() + 30000;
+    while (document.documentElement.hasAttribute('data-wuli-startup')) {
+        if (Date.now() > deadline || document.documentElement.dataset.wuliStartup === 'error')
+            throw new Error('课件未能初始化，请刷新重试。');
         await tick();
-        const slides = deck.getSlides();
-        for (const [index, slide] of slides.entries()) {
-            const {h, v} = deck.getIndices(slide);
-            deck.slide(h, v, -1);
-            do {
-                panel.textContent = `正在导出第 ${index + 1} / ${slides.length} 张幻灯片 · PDF 第 ${pages.children.length + 1} 页`;
-                await settle(slide);
-                await snapshot(container, slide, pages);
-            } while (deck.nextFragment());
-        }
-        panel.textContent = `共 ${pages.children.length} 页 · 请在打印窗口选择“另存为 PDF”`;
-        const button = document.createElement('button');
-        button.textContent = '重新打开打印窗口';
-        button.onclick = () => window.print();
-        panel.append(button);
-        window.print();
-    } catch (error) {
-        console.error(error);
-        panel.textContent = '导出失败 · ' + error.message;
     }
+    await tick();
+    for (const slide of deck.getSlides()) {
+        const {h, v} = deck.getIndices(slide);
+        deck.slide(h, v, -1);
+        do {
+            await settle(slide);
+            await snapshot(container, slide, pages);
+        } while (deck.nextFragment());
+    }
+    return pages.children.length;
 }
