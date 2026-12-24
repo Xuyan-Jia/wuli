@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P08 已制作。下一页回到原课件第 14 页，比较位移、速度、加速度的相位。后续结合初始条件推导振幅公式，安排教材想想看 6.4 和学校习题第 1 题。
+§6.1 P01–P09 已制作。下一页衔接原课件第 15 页两弹簧固有频率例题。后续结合初始条件推导振幅公式，安排教材想想看 6.4 和学校习题第 1 题。
 
 ## 对照资料
 
@@ -81,3 +81,11 @@ node --test duet.test.mjs 检查九档相差的峰时刻、周期等价与同反
 参考[图像匹配演示](https://www.youtube.com/watch?v=NRbtR1OcHwg)、[相位差读图](https://www.youtube.com/watch?v=v_oujF9RHK8)与[正弦信号相移](https://www.youtube.com/watch?v=n1oxwZEbxxM)的观察与检验方法。借鉴[瑞士海报](https://eshop.museum-gestaltung.ch/grqirjifcoiirq.html?id=9284&op=product)的网格和[阿尔伯斯色彩实验](https://www.library.unsw.edu.au/about-unsw-library/exhibitions-program/experiential-learning-program/interaction-of-color)的并列对照。图形自绘，无外部素材请求。
 
 node --test readout.test.mjs 核验峰位、相位符号、平移中点与终点。浏览器检查分步、选择、平移、回退。
+
+## §6.1 P09　位移、速度与加速度的相位关系
+
+教材图 6.3，原课件第 14 页。对照第 4 页有量纲的曲线，改用三个等长相位指针。三条水平投影分别除以 A、Aω、Aω²。固定 ω>0，连续求导两次，按正振幅余弦形式比较相位。最后从 θ=π 起按两次前进 T/4，依次核对加速度、速度、位移的正峰值。
+
+参考 [SHM 模拟](https://www.drhanburyphysics.com/labs/shm-resonance.html)、[UPV 教学视频](https://www.youtube.com/watch?v=gKw5FJqeD_M)、[Sahyun 相位挑战](https://sahyun.net/physics/html5/sinsinadd.htm) 的预测与检验方法。视觉参考 [Calder 动态雕塑](https://collections.lacma.org/object/131262) 与[康定斯基圆形构图](https://commons.wikimedia.org/wiki/File:Wassily_Kandinsky_Circles_in_a_Circle.jpg)。本页图形自行计算绘制，无外部媒体请求。
+
+node --test trio.test.mjs 检查 361 个角度的归一化读数、导数及峰值顺序。浏览器复核四步、两次步进、播放暂停、复位、4:3 回退。
