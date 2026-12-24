@@ -1,3 +1,4 @@
+import {bindShelter} from './shelter.js';
 import {bindStrobe} from './strobe.js';
 import {bindRain} from './drizzle.js';
 import {bindMap} from './railmap.js';
@@ -193,6 +194,6 @@ function bind(deck){
   for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,update);
   update();
 }
-createSlides().then(deck=>{bind(deck);bindMap(deck);bindRain(deck);bindStrobe(deck)}).catch(e=>{
+createSlides().then(deck=>{bind(deck);bindMap(deck);bindRain(deck);bindStrobe(deck);bindShelter(deck)}).catch(e=>{
   const node=document.querySelector('#failure');node.hidden=false;node.textContent=e.message;console.error(e);
 });
