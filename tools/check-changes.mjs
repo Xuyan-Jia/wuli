@@ -41,3 +41,5 @@ else for(const target of active) {
 // Preserve the original detailed kinematics tests and the existing screenshot
 // injection path.
 if(framework||active.has('1')||active.has('thin-film'))run('tools/check-slides.mjs');
+
+await import('../courses/thermal/thermodynamics/qa.mjs');
