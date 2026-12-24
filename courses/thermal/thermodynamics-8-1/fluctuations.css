@@ -1,0 +1,22 @@
+#th-8-1-03{background:radial-gradient(ellipse at 22% 47%,#133641,#081b25 64%);color:#f8f1de;--honey:#ffca80;--foam:#90e8e4;--book:"Songti SC","Noto Serif CJK SC",serif;font-variant-numeric:tabular-nums}
+#th-8-1-03 .fl-kicker{position:absolute;top:63px;left:86px;font:27px var(--book);letter-spacing:3px;color:var(--honey)}
+#th-8-1-03 h1{position:absolute;left:82px;top:117px;font:600 67px/1.3 var(--book);letter-spacing:2px}
+#fl-condition{position:absolute;left:86px;top:228px;font-size:30px;color:#c5dadc}
+.fl-count{position:absolute;left:86px;top:290px;display:flex;width:720px;justify-content:space-between;font:40px/1.25 Georgia,var(--book)}
+#fl-l{color:var(--honey)}#fl-r{color:var(--foam)}
+#fl-box{position:absolute;left:86px;top:354px;width:720px;height:320px;background:linear-gradient(90deg,#ffc46b0b 50%,#59dddf09 50%);border:1.5px solid #86a7ad;box-sizing:border-box}
+.fl-tools{position:absolute;top:698px;left:86px;display:flex;gap:22px}
+#th-8-1-03 button{background:#11313a;border:1px solid #729399;color:#dcf3f4;font:28px/1.3 system-ui;padding:8px 27px;border-radius:5px;cursor:pointer}
+#th-8-1-03 #fl-again{background:#ffd396;color:#122732;border-color:#ffd396}
+#th-8-1-03 button:hover{outline:2px solid #fff;outline-offset:3px}
+#th-8-1-03 .fl-data{position:absolute;top:244px;left:864px;width:650px}
+#th-8-1-03 h2{font:500 40px/1.35 var(--book)}
+#fl-value{font:normal 65px/1.2 Georgia,serif;color:var(--honey);margin-top:10px;letter-spacing:1px}
+#th-8-1-03 .fl-single p{font-size:41px;line-height:1.65;margin-top:49px}
+#fl-chart{width:650px;height:300px;display:block;margin-top:12px}
+.fl-legend{color:#bed6d9;font-size:24px;margin-top:9px}
+#th-8-1-03 .fl-footer{position:absolute;left:86px;right:86px;top:774px;border-top:1px solid #54737c;padding-top:20px}
+#th-8-1-03 .fl-footer p{display:none;font:500 40px/1.45 var(--book)}
+.fl-footer strong{color:var(--honey)}
+#th-8-1-03[data-phase="0"] :is(.fl-results,#fl-batch),#th-8-1-03:not([data-phase="0"]) .fl-single,.fl-beats{display:none}
+#th-8-1-03[data-phase="0"] .fl-a,#th-8-1-03[data-phase="1"] .fl-b,#th-8-1-03[data-phase="2"] .fl-c,#th-8-1-03[data-phase="3"] .fl-d{display:block}
