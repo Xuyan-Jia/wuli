@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./incline.css">
   <link rel="stylesheet" href="./train.css">
   <link rel="stylesheet" href="./balance.css">
+  <link rel="stylesheet" href="./flight.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -248,6 +249,75 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+  <section id="dyn-2-1-05" data-background-color="#06182c" aria-label="牛顿第二定律与平抛运动">
+    <div class="fall-study" data-step="0">
+      <p id="fall-kicker">§ 2.1　牛顿运动三定律</p>
+      <h2 id="fall-title">牛顿第二定律</h2>
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <div class="fall-text">
+        <div class="fall-part">
+          <p id="fall-task">从崖边水平抛出小球。<br>忽略空气阻力，只考虑重力。</p>
+          <h3 id="fall-question">合力竖直向下，<br>小球为何向右飞？</h3>
+          <p id="fall-hint">慢放时，观察速度方向的变化。</p>
+        </div>
+        <div class="fall-part">
+          <p id="fall-def">质量与速度的乘积叫作动量。</p>
+          <div class="fall-eq" id="fall-p">\(\vec p=m\vec v\)</div>
+          <p id="fall-align">把初、末动量移到同一起点。</p>
+          <div class="fall-eq" id="fall-delta">\(\Delta\vec p=\vec p_1-\vec p_0\)</div>
+          <p id="fall-observe">动量的水平分量不变，<br>动量的变化量竖直向下。</p>
+        </div>
+        <div class="fall-part">
+          <p id="fall-law">在惯性系中，质点所受的合力<br>等于其动量对时间的变化率。</p>
+          <div class="fall-eq" id="fall-rate">\(\displaystyle\vec R=\sum_i\vec F_i=\frac{\mathrm d\vec p}{\mathrm dt}\)</div>
+          <p id="fall-direction">合力与动量的瞬时变化率同向，<br>未必与速度同向。</p>
+        </div>
+        <div class="fall-part">
+          <p id="fall-const">当质点的质量 \(m\) 不变时，</p>
+          <div class="fall-eq" id="fall-derive">\(\displaystyle\vec R=\frac{\mathrm d(m\vec v)}{\mathrm dt}=m\frac{\mathrm d\vec v}{\mathrm dt}\)</div>
+          <div class="fall-eq" id="fall-ma">\(\vec R=m\vec a\)</div>
+          <p id="fall-result">加速度与合力同向。<br>小球向右的速度分量保持不变。</p>
+        </div>
+      </div>
+      <div class="fall-graphic" role="img" aria-label="平抛轨迹与矢量">
+        <svg viewBox="0 0 1600 900" aria-hidden="true">
+          <defs>
+            <radialGradient id="fall-sphere" cx=".3" cy=".22" r=".8">
+              <stop stop-color="#ffffd2"/><stop offset=".3" stop-color="#ffcb71"/>
+              <stop offset=".7" stop-color="#ee682f"/><stop offset="1" stop-color="#ae3019"/>
+            </radialGradient>
+            <radialGradient id="fall-flare"><stop stop-color="#ffd18a" stop-opacity=".67"/><stop offset="1" stop-color="#ffaa61" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g class="fall-flight">
+            <path id="fall-curve" fill="none" stroke="#fff1c9" stroke-width="3" stroke-dasharray="6 9"/>
+            <g id="fall-trace"></g>
+            <g id="fall-marker">
+              <circle r="52" fill="url(#fall-flare)"/>
+              <circle r="20" fill="url(#fall-sphere)" stroke="#ffdb91" stroke-width="2"/>
+            </g>
+          </g>
+          <g id="fall-tangent" fill="#8bfff1"><path/><polygon/></g>
+          <g id="fall-vertical" fill="#ffd076"><path/><polygon/></g>
+          <g id="fall-initial" fill="#c1d7f4"><path/><polygon/></g>
+        </svg>
+        <span id="fall-vlabel">\(\vec v\)</span>
+        <span id="fall-rlabel">\(\vec R\)</span>
+        <span id="fall-alabel">\(\vec a\)</span>
+        <span id="fall-p0label">\(\vec p_0\)</span>
+        <span id="fall-p1label">\(\vec p_1\)</span>
+        <span id="fall-dplabel">\(\Delta\vec p\)</span>
+      </div>
+      <div class="fall-panel" data-no-advance>
+        <button id="fall-play" type="button">播放</button>
+        <input id="fall-clock" type="range" min="0" max="100" value="60" aria-label="抛出后的时间">
+        <output id="fall-t" for="fall-clock">0.60 s</output>
+        <button id="fall-reset" type="button">复位</button>
+      </div>
+      <p id="fall-legend">动量矢量图　·　前 <span>1.00 s</span></p>
     </div>
   </section>
 </div></div>

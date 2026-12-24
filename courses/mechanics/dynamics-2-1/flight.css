@@ -1,0 +1,39 @@
+.fall-study {
+  position:absolute;inset:0;overflow:hidden;
+  background:#06182c url('./ridge.svg') center/cover;
+  color:#fff8e8;font-size:41px;line-height:1.56;
+  --fall-song:"Songti SC","Noto Serif CJK SC","STSong",serif;
+  --fall-gold:#ffd076;
+}
+.fall-study>p,.fall-study>h2,.fall-text,.fall-panel {position:absolute;left:92px}
+#fall-kicker {top:66px;font-size:26px;letter-spacing:3px;color:#a8d7de}
+.reveal #fall-title {top:126px;font:700 78px/1.3 var(--fall-song);letter-spacing:4px}
+.fall-text {top:284px;width:705px}
+.fall-part,#fall-legend,.fall-graphic span[id],#fall-initial {display:none}
+.fall-study[data-step="0"] .fall-part:nth-child(1),
+.fall-study[data-step="1"] .fall-part:nth-child(2),
+.fall-study[data-step="2"] .fall-part:nth-child(3),
+.fall-study[data-step="3"] .fall-part:nth-child(4),
+.fall-study[data-step="1"] :is(#fall-legend,#fall-initial,#fall-p0label,#fall-p1label,#fall-dplabel),
+.fall-study:not([data-step="1"]) #fall-vlabel,
+.fall-study:is([data-step="0"],[data-step="2"]) #fall-rlabel,
+.fall-study[data-step="3"] #fall-alabel {display:block}
+.fall-study[data-step="1"] :is(.fall-flight,.fall-panel) {display:none}
+.reveal #fall-question {font:600 56px/1.48 var(--fall-song);color:var(--fall-gold);margin:44px 0 27px}
+.fall-eq {font-size:49px;margin:21px 0;color:var(--fall-gold)}
+#fall-ma {font-size:55px}
+#fall-rate {margin:26px 0}
+#fall-p,#fall-delta {margin:12px 0}
+#fall-legend {top:784px;font-size:40px;color:#a9dedf}
+.fall-graphic,.fall-graphic svg {position:absolute;inset:0;pointer-events:none;width:1600px;height:900px}
+.fall-graphic span[id] {position:absolute;font-size:45px;transform:translate(-50%,-50%);color:#8bfff1;text-shadow:0 2px 6px #08213b}
+.fall-graphic :is(#fall-rlabel,#fall-dplabel,#fall-alabel) {color:var(--fall-gold)}
+#fall-p0label {left:1160px;top:190px;color:#c1d7f4}
+#fall-p1label {left:1090px;top:470px}
+#fall-dplabel {left:1444px;top:435px}
+.fall-panel {top:764px;display:flex;gap:23px;align-items:center;font-size:40px;width:725px}
+.fall-panel button {font:inherit;line-height:1.35;border:2px solid #83a6af;border-radius:7px;background:#092139;color:#fff5df;padding:3px 17px 6px;cursor:pointer}
+.fall-panel button:hover {color:var(--fall-gold);border-color:currentColor}
+.fall-panel input {flex:1;min-width:0;height:48px;accent-color:var(--fall-gold);cursor:ew-resize}
+#fall-t,#fall-legend span {font:44px Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+#fall-t {width:125px;text-align:center}
