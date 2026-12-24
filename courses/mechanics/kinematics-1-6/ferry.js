@@ -57,7 +57,7 @@ export function bindFerry(deck){
   function boat(a,color){
     const {dx,minutes}=crossing(a),f=Math.min(1,time/minutes);
     const x=X+dx*H/4000*f,y=Y-f*H;
-    line(X,Y,x,y,color,5);
+    if(step!==1&&step!==2)line(X,Y,x,y,color,5);
     c.save();c.translate(x,y);c.rotate(-a*rad);
     for(const k of [-1,1]){
       line(0,0,27*k,14,'#ffdb91',3);line(21*k,11,31*k,17,'#d58746',6);
@@ -71,7 +71,7 @@ export function bindFerry(deck){
     c.drawImage(base,0,0,850,550);
     const {dx,minutes}=crossing(angle),end=X+dx*H/4000;
     for(let i=0;i<45;i++){
-      const x=(i*313+time*60*.55*H/4000)%950-90,y=122+i*97%310;
+      const x=(i*313+Math.sin(i*23)*125+time*60*.55*H/4000+950)%950-90,y=122+i*97%310;
       line(x,y,x+42,y,'#c3fff678',2);
     }
     arrow(639,155,789,155,mint);label('水流  0.55 m/s',713,124,mint,24);
@@ -105,12 +105,16 @@ export function bindFerry(deck){
     }
     boat(angle,ivory);
     get('.fr-status').textContent='用时 '+time.toFixed(1)+' 分钟　'+
-      (step===3?(time>=crossing(0).minutes?'C 已靠岸　'+(time>=minutes?'B 已靠岸':'B 仍在途中'):'两船同步计时'):
+      (step===3?(time>=crossing(0).minutes?'C 已靠岸　'+(time>=minutes?'B 已靠岸':'距 B 还差 '+Math.round(4000*(1-time/minutes))+' m'):'两船同步计时'):
       step===0&&time<minutes?'船头朝正对岸':(Math.abs(dx)<.01?'正对岸 B':(dx>0?'下游 ':'上游 ')+Math.round(Math.abs(dx))+' m')+'　全程 '+minutes.toFixed(1)+' 分钟');
   }
   function stop(){cancelAnimationFrame(frame);frame=0;play.textContent=time>=crossing(angle).minutes?'重播':time?'继续':'开船'}
   function tick(now){
-    time=Math.min(crossing(angle).minutes,time+Math.min(80,now-last)/100);last=now;draw();
+    const next=time+Math.min(80,now-last)/100,first=crossing(0).minutes;
+    if(step===3&&time<first&&next>=first){
+      time=first;draw();stop();return;
+    }
+    time=Math.min(crossing(angle).minutes,next);last=now;draw();
     if(time>=crossing(angle).minutes)stop();else frame=requestAnimationFrame(tick);
   }
   function reset(){time=0;stop();draw()}
