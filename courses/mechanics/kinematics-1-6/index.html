@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="./ferry.css">
 <link rel="stylesheet" href="./drift.css">
 <link rel="stylesheet" href="./bearing.css">
+<link rel="stylesheet" href="./sonic.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -501,6 +502,60 @@
   </div>
   <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
   <aside class="notes">《习题-上册》第一章第 8 题。前四步回答原题，位置仅为示意。末步的初始条件是为讨论最近距离另加的设定。北向始终向上，船形表示船头方向，发光轨迹表示在当前参考系内的位置变化。第 10 秒末相对位置与相对速度垂直。教学参考 https://sciencesims.com/simdocs/reference-frame-linear-V 、https://www.youtube.com/watch?v=siY3Td5aJDY 、https://ialacolreg.com/en/navigation/radar-simulator 。图形参考 https://maritimesafetyinnovationlab.org/wp-content/uploads/2015/01/1310-radar-and-mo-board-manual.pdf 、https://www.museumwaalsdorp.nl/en/museum-waalsdorp-2/digital_technologies/digital-technologies-radar-image-processing-leok/ 、https://production-gcp.moma.org/interactives/objectphoto/assets/essays/Bajac.pdf 。</aside>
+</section>
+<section class="sonic" id="mk-1-6-10" data-background-color="#f4eedc">
+  <header>§ 1.6　相对运动　 /　 教材习题 1.28<span>10　 /　 声波与观察者</span></header>
+  <h1>都说“垂直”，声速为何不同？</h1>
+  <div class="so-lab">
+    <canvas width="1700" height="1100" aria-label="声脉冲在静止空气中向四周扩展。金色表示人速，青色表示声对空气速度，白色表示声对人的相对速度。"></canvas>
+    <div class="so-controls"><button class="so-play">播放</button><label for="so-range">时间</label><input type="range" id="so-range" min="0" max="100" value="100"><output for="so-range"></output><button class="so-reset">复位</button></div>
+    <div class="so-status"></div>
+  </div>
+  <div class="so-story">
+    <div>
+      <h2>从同一点出发，一秒后看距离</h2>
+      <p>静止声源发出一个声脉冲。声速为 340 m/s，观察者同时从声源处以 20 m/s 向右匀速运动。空气静止。</p>
+      <p>沿着观察者前进的方向，声脉冲每秒领先他多少米？</p>
+      <div class="so-vote"><button>320 m</button><button>340 m</button><button>360 m</button></div>
+      <small>拖动时间轴，看圆心、观察者和波前的相对位置。</small>
+    </div>
+    <div hidden>
+      <h2>同向和反向，先定正负</h2>
+      <p>向右为正。记声对空气速度为 \(\vec c\)，人速为 \(\vec u\)，声对人速度为 \(\vec w\)。</p>
+      <strong>\(\vec w=\vec c-\vec u\)</strong>
+      <p>同向传播，波前向右远离观察者。</p>
+      <strong>\(w_x=340-20=320\,\mathrm{m/s}\)</strong>
+      <p>反向传播，波前向左远离观察者。</p>
+      <strong>\(w_x=-340-20=-360\,\mathrm{m/s}\)</strong>
+    </div>
+    <div hidden>
+      <h2>第 3 问，空气中看着垂直</h2>
+      <p>声线在空气中竖直向上，人向右运动。从人速箭头的末端指向声速箭头的末端，得到相对速度。</p>
+      <strong>\(\vec c\perp\vec u,\quad\vec w=(-20,340)\)</strong>
+      <p>白色的相对速度是斜边。</p>
+      <strong>\(w=\sqrt{340^2+20^2}\)</strong>
+      <strong>\(\approx340.59\,\mathrm{m/s}\)</strong>
+    </div>
+    <div hidden>
+      <h2>第 4 问，观察者看着垂直</h2>
+      <p>现在竖直向上的是白色箭头。声线在空气中必须向右倾斜，水平分量恰好抵消人速。</p>
+      <strong>\(\vec w\perp\vec u,\quad c_x=20\,\mathrm{m/s}\)</strong>
+      <p>青色的声对空气速度才是斜边。</p>
+      <strong>\(w=\sqrt{340^2-20^2}\)</strong>
+      <strong>\(\approx339.41\,\mathrm{m/s}\)</strong>
+    </div>
+    <div hidden>
+      <h2>把两个直角放在一起看</h2>
+      <p>保持空气中的声速不变，增大观察者的速度。两种情况下的相对速率会怎样变化？</p>
+      <strong>\(w_3=\sqrt{c^2+u^2}\quad w_4=\sqrt{c^2-u^2}\)</strong>
+      <div class="so-live" aria-live="polite"></div>
+      <button class="so-check" aria-expanded="false">什么时候相等？</button>
+      <div class="so-proof" hidden>只有 \(u=0\) 时，两式都等于 \(c\)。此时两个速度箭头重合，速度三角形退化为一条线段。</div>
+      <small>这里比较的是声脉冲相对观察者的运动速率。声速相对于空气始终为 340 m/s。</small>
+    </div>
+  </div>
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <aside class="notes">吴百诗《大学物理》上册第 24 页习题 1.28。依次覆盖四问。图中波前为球面截面。为比较速度，把观察者起点放在声源处，追踪沿指定声线传播的脉冲，不讨论频率、听感或空气质点振动速度。第 4 问选相对传播方向向上，向下速率相同。第 3、4 步横向放大以分辨小夹角，末步使用等比例图。教学参考 https://www.youtube.com/watch?v=2TTu0TvB6N0 、https://dopplereffect.io/ 、https://alandotchin.com/projects/simulations/physics/waves-and-sound/doppler-effect-simulator/index.html 。波纹明暗与几何构图参考 https://www.youtube.com/watch?v=XpNbyfxxkWE 、https://assets.moma.org/documents/moma_master-checklist_326660.pdf 。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

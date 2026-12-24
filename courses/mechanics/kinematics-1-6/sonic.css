@@ -1,0 +1,36 @@
+.reveal .slides .sonic{background:#f4eedc;color:#103547;text-align:left;font:34px/1.52 "PingFang SC","Noto Sans CJK SC",sans-serif}
+.sonic *{box-sizing:border-box}
+.sonic [hidden]{display:none!important}
+.sonic header{position:absolute;top:33px;left:62px;right:62px;border-bottom:2px solid #163849;padding-bottom:13px;font-size:24px;letter-spacing:3px}
+.sonic header span{float:right}
+.reveal .sonic h1{position:absolute;top:93px;left:55px;font:600 76px/1.3 "Zhuque Fangsong","Songti SC",serif;letter-spacing:2px}
+.so-lab{position:absolute;left:58px;top:202px;width:850px}
+.sonic canvas{display:block;width:850px;height:550px;border-radius:8px}
+.so-controls,.so-vote{display:flex;align-items:center;gap:18px;margin-top:20px}
+.so-controls input{flex:1;accent-color:#ae431c;cursor:ew-resize}
+.so-status{font-size:27px;text-align:center;margin-top:13px;color:#125551}
+.so-story>div:last-child{font-size:31px}
+.so-story>div:last-child :is(small,.so-live,.so-proof,strong,p){margin:15px 0}
+.so-story>div:last-child h2{margin-bottom:15px}
+.sonic button{font:500 28px/1.4 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#fff7e2;background:#153b4b;border:0;padding:8px 19px;border-radius:5px;cursor:pointer}
+.sonic button:hover,.sonic button[aria-pressed=true]{background:#ab371d}
+.so-story{position:absolute;left:951px;top:212px;width:592px}
+.reveal .sonic h2{font:600 37px/1.43 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#a2351e;margin:0 0 27px}
+.reveal .sonic p{font:inherit;margin:20px 0}
+.sonic strong{display:block;font:500 36px/1.47 serif;color:#006258;margin:23px 0}
+.sonic .katex{font-size:1.05em}
+.sonic small,.so-proof,.so-live{display:block;font:29px/1.5 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#385865;margin:21px 0}
+.so-live,.sonic b{color:#a2351e}
+.so-vote button{min-width:135px}
+
+.so-story .so-live{font-weight:600}
+
+.so-controls input{min-width:0}
+.so-story>div:nth-child(3) strong{font-size:34px}
+.so-story>div:nth-child(5) strong{font-size:32px}
+
+.so-controls label,.so-controls output{font-size:27px}
+.so-controls output{width:138px;text-align:right}
+.so-story>div:nth-child(2) :is(p,strong){margin:16px 0}
+.so-story>div:nth-child(2) strong{font-size:34px}
+.so-lab .so-status{font-size:26px}
