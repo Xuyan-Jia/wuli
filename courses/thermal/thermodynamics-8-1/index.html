@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./water.css"></head>
+<link rel="stylesheet" href="./water.css"><link rel="stylesheet" href="./gas.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section class="cover" id="th-8-1-01" data-step="0">
@@ -40,5 +40,58 @@
 </div>
 <div class="beats" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">吴百诗上册第160页。水与环境热平衡，忽略蒸发。先请学生区分杯中水整体无宏观流动与分子静止。动画用二维球棍符号表示液态水的局部重排，非实测轨迹，未模拟氢键或真实时空尺度。暂停只冻结画面。强调大量微观粒子的集体行为呈现稳定的宏观规律，单个分子的速度不能代表温度。追问标准大气压下纯冰与液态水共存时的熔化，温度不变并不排除热现象。下一页讨论两种研究方法。</aside>
-</section></div></div>
+</section>
+<section id="th-8-1-02" data-view="0">
+<div class="gas-label" id="g-topic">§ 8.1　热学的研究对象和研究方法</div>
+<h1 id="g-title">同一瓶气体，两种研究方法</h1>
+<div class="gas-figure">
+<img src="./instrument.svg" alt="绝对压强表与密闭刚性球形容器相连，刻度范围零至二百千帕">
+<svg class="g-pointer" viewBox="0 0 800 510" aria-hidden="true">
+<g id="gas-hand" transform="rotate(0 221 214)"><path fill="#bb401d" d="M221 54l-7 17h14Z M219 124h4l5 106 4 16h-22l4-16Z"/><circle cx="221" cy="214" r="17" fill="#152e33"/><circle cx="221" cy="214" r="9" fill="#eab677"/></g>
+<text x="221" y="319" id="g-reading" fill="#142f39" text-anchor="middle" font-family="Georgia,serif" font-size="40">100 kPa</text>
+</svg>
+<canvas id="g-atoms" width="680" height="680" aria-label="分子运动二维示意，亮点表示刚发生的撞壁"></canvas>
+</div>
+<div class="g-inputs" data-no-advance>
+<div id="g-temperatures" role="group" aria-label="比较两个平衡态的温度">
+<button data-temp="300" aria-pressed="true">300 K</button><button data-temp="450" aria-pressed="false">450 K</button>
+</div>
+<div class="g-movie">
+<button id="gas-run">播放</button><input type="range" aria-label="回看分子运动" min="0" max="1200" value="0"><button id="gas-rewind">复位</button>
+</div>
+<span class="g-hint">定容气体实验示意</span>
+</div>
+<span class="g-model">撞壁示意 · 金色闪光表示碰撞</span>
+<div class="g-main">
+<div class="g-stage g-a">
+<h2 id="g-ask">升温后，指针往哪边转？</h2>
+<p id="g-fixed">刚性容器密闭，里面装有<br>一定量的理想气体。</p>
+<p id="g-condition">从 300 K 加热到 450 K，<br>待气体重新达到平衡。</p>
+</div>
+<div class="g-stage g-b">
+<h2 id="g-macro">热力学的宏观方法</h2>
+<p id="g-observe">测量温度、压强等宏观量，<br>从观察和实验中归纳规律。</p>
+<p id="g-deduce">依据基本定律，通过逻辑推理<br>研究热现象。</p>
+</div>
+<div class="g-stage g-c">
+<h2 id="g-micro">统计物理学的微观方法</h2>
+<p id="g-mechanics">从单个分子的质量、速度出发，<br>用力学规律分析每次碰撞。</p>
+<p id="g-stat">统计大量分子撞壁传递的动量，<br>求出单位面积上的平均作用力。</p>
+</div>
+<div class="g-stage g-d">
+<h2 id="g-link">两种方法如何互补？</h2>
+<p id="g-predict">微观模型解释宏观规律，<br>也能作出可检验的预言。</p>
+<p id="g-check">把预言与实验结果比较，<br>检验模型是否适用。</p>
+</div>
+</div>
+<div class="g-bottom">
+<p class="g-stage g-a" id="g-think">能否只看压力表，就知道某一个分子此刻的速度？</p>
+<p class="g-stage g-b" id="g-law">一定量的理想气体，体积不变时，压强与热力学温度成正比。</p>
+<p class="g-stage g-c" id="g-impact">压强来自分子撞壁。升温后，撞壁更频繁，平均冲量也更大。</p>
+<p class="g-stage g-d" id="g-conclude">压强反映大量分子的集体行为，不能由它确定某个分子的速度。</p>
+</div>
+<div class="g-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材印刷第160页、参考课件第2页。先让学生预测，再切换两种温度。这里是同一份理想气体在两个平衡态的模型读数，表盘为绝对压强，两点不足以证明正比关系。热力学无需追踪分子。统计物理学从粒子运动与相互作用出发，研究大量偶然事件中表现出的统计规律。理想气体近似下忽略分子间作用，分子与静止器壁弹性碰撞，壁面法向冲量除以时间和面积得到平均压强。比较相同时间内的撞壁。动画是二维示意，亮点为撞壁，速度按热力学温度平方根同比缩放，表针按状态方程标定，不是有限个粒子的实时测量。实际检验需要独立实验。再问能否由某个分子的瞬时速度确定整瓶气体的温度。</aside>
+</section>
+</div></div>
 <script type="module" src="./water.js"></script></body></html>
