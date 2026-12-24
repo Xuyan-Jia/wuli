@@ -104,3 +104,16 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 模型为光滑水平轨道上的一维正碰。质量 1、2 kg，初速度 +2、−1 m/s，质心静止。弹簧劲度系数 24 N/m，约化质量 2/3 kg，相对运动角频率 6 rad/s。接触时长 T = π/6 s。压缩量为 0.5 sin(πt/T) m，两车位移为压缩量的 2/3 和 −1/3，按每米 300 像素绘图。力峰值为 12 N。首步箭头表示初速度，其余步骤箭头表示弹力。一次慢放历时 5 秒。
 
 参考 [PASCO 双车测力演示](https://www.youtube.com/watch?v=9YQJYU7luOA)、[第三定律演示](https://www.youtube.com/watch?v=1-Es7v8J06o) 的同步对照与 [PhET 碰撞实验室](https://phet.colorado.edu/en/simulations/collision-lab) 的时间控制。借鉴 [MoMA 的 Calder 动态雕塑赏析](https://www.moma.org/momaorg/shared/pdfs/docs/learn/ArtCard_MOVEMENT_CALDER.pdf) 中左右悬置形体的视觉关系，用镜像曲线和不等位移表现同一对力。全部图形和动画由本节代码绘制，无外部运行依赖新增。
+
+### P08 电梯里的小球
+
+据吴百诗《大学物理》上册第 28 页“想想看 2.2”改编，衔接原课件的平衡力与作用力、反作用力辨析。为便于口算，补设球质量 2 kg，取 g = 10 m/s²。桌面水平，球始终与桌面相对静止，忽略空气作用和高度变化对重力的影响。
+
+1. 匀速上升时先投票。若选重力，请学生逐一指出两个力的受力物体。
+2. 以地面为近似惯性系，单独研究小球。两力平衡，不能仅凭大小和方向判定相互作用力。
+3. 交换施力者和受力者，分别找出接触力和引力的另一方。球也吸引地球。让学生预测加速上升时哪一对力增大。
+4. 向上为正，支持力大小 N = m(g+a)。滑块每档 0.5 m/s²，复位到匀速。支持力和压力从 20 N 同步增至 30 N，引力大小仍为 20 N。受力图按质点模型从球心绘制，每牛顿对应 10 个画布像素，窗景不表示运动速度。
+
+参考 [OpenStax 电梯受力分析](https://openstax.org/books/college-physics-2e/pages/4-7-further-applications-of-newtons-laws-of-motion)、[电梯测力视频](https://www.youtube.com/watch?v=-s6s5SaArLE) 与 [Elevator Mini Lab](https://www.physicsphunhouse.com/physics/ElevatorMiniLabhonors.pdf) 的预测和读数比较，将秤的读数转成可调的力箭头。构图参考[广重版画](https://www.metmuseum.org/art/collection/search/56411)的远近层次与[美国国会图书馆摩天楼影像](https://www.loc.gov/item/today-in-history/may-01/)的竖向节奏。窗景、轿厢、球和交互均由本节代码绘制，无外部资源依赖。
+
+下一页建议用教材例 2.1 相邻两物块衔接整体与隔离法，交代选轴和投影，继续补足第二定律的应用。
