@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./front.css">
 <link rel="stylesheet" href="./far.css">
 <link rel="stylesheet" href="./section-view.css">
+<link rel="stylesheet" href="./wavelength.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -183,6 +184,28 @@
   </div>
   <div class="cv-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">参考课件第 8、11 页，补充柱面波。先给学生看两条圆形截线，让他们各自设想一种波面，再转动视角。金线是截线，旋转后在屏幕上的投影是椭圆，侧视时投影为线段。左侧截面过球心，右侧截面垂直于源轴。第三步看向外的波线，点源沿半径发散，理想无限长、均匀同相的直线波源沿垂直于源轴的径向发散。每条箭头都是波线的一段，不表示质点位移。右图只取圆柱侧面的一段，不含端盖。追问若用经过源轴的平面截圆柱面，得到什么？侧视时两条外轮廓线提示答案，即两条平行直线。实际有限长声源有端部效应。</aside>
+</section>
+<section id="mw-7-1-08" data-step="0" data-background-color="#061725">
+  <header><p>§7.1　机械波的产生和传播</p><p>简谐横波　 /　 同一时刻的波形</p></header>
+  <h2>哪一点与 A 相距一个波长？</h2>
+  <h2>从哪里量一个波长？</h2>
+  <p class="wl-dir">传播方向　⟶</p>
+  <svg viewBox="0 0 1600 470" role="img" aria-label="向右传播的正弦波。A、B、C、D、E 从左至右依次过平衡位置，A 处波形斜率为负。"></svg>
+  <div class="wl-pick" data-no-advance>选择质点
+    <button type="button">B</button><button type="button">C</button><button type="button">D</button><button type="button">E</button>
+  </div>
+  <p class="wl-key">竖直箭头表示质点此刻的<strong>振动速度方向</strong>。</p>
+  <div class="wl-rule" data-no-advance><label for="wl-from">移动量尺</label>
+    <input id="wl-from" type="range" min="0" max="600" value="0" step="1">
+    <button type="button" data-from="450">波峰</button><button type="button" data-from="150">波谷</button><button type="button" data-from="0">复位</button>
+  </div>
+  <div class="wl-text" aria-live="polite">
+    <p>五个质点的位移都为零。它们的<strong>振动方向</strong>也相同吗？</p>
+    <p>A、C、E 同相。沿传播方向，<strong>C</strong> 是离 A 最近的同相点。</p>
+    <p>同一条波线上，相位相差 <strong>2π</strong> 的两点间的距离叫作<strong>波长 λ</strong>。</p>
+  </div>
+  <div class="wl-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">先让学生独立判断，点击字母可比较所选点与 A 的振动方向。波向右传播，想象把波形略向右平移，A 将向上，B 将向下。五点均在平衡位置，此刻速率相同。B、D 与 A 反相，C、E 都与 A 同相，但 AE 跨两个完整周期，对应相位差大小 4π。这里的相位差按沿波线连续累计的大小计算。第三步量尺从 A 到 C，金色区间是一段完整的空间周期。移动量尺，验证任意起点均可，尤其比较相邻波峰和相邻波谷。量的是沿传播方向的距离，不能沿弯曲的绳子量。追问若一个波峰恰好走到下一个波峰原来的位置，一个质点完成了几次振动？</aside>
 </section>
 </div></div>
 <script type="module" src="./pulse.js"></script>
