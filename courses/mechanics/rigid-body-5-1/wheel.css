@@ -1,0 +1,38 @@
+#rb-5-1-01 {
+  --serif:'Zhuque Fangsong','Noto Serif CJK SC',serif;
+  background:radial-gradient(ellipse at 72% 48%,#1c4853 0%,#102e39 27%,#081923 65%);
+  color:#fff3de;overflow:hidden;
+}
+#rb-5-1-01:not([data-step="0"]){background:radial-gradient(ellipse at 50% 50%,#153946,#081923 76%)}
+#rb-5-1-01 i{font-family:KaTeX_Main,serif;font-weight:400}
+#rb1-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rb1-running,#rb1-index{position:absolute;top:60px;font:26px var(--serif);letter-spacing:2px;color:#bdd2d0}
+#rb1-running{left:90px}
+#rb1-index{right:86px;color:#ffcf86;font:32px KaTeX_Main,serif}
+#rb1-title{position:absolute;left:86px;top:205px;font:600 101px/1.22 var(--serif);letter-spacing:4px}
+#rb1-title span{color:#ffd08b;font-size:123px;letter-spacing:12px}
+#rb1-situation,#rb1-ask{position:absolute;left:92px;font:44px/1.45 var(--serif)}
+#rb1-situation{top:544px;color:#b5dfdf}
+#rb1-ask{top:623px;font-size:48px}
+#rb1-question{position:absolute;top:115px;left:86px;font:600 62px/1.4 var(--serif)}
+#rb1-legend{position:absolute;top:140px;right:86px;display:flex;gap:42px;font:40px var(--serif);color:#90efdf}
+#rb1-legend span+span{color:#ffc779}
+#rb1-lab{position:absolute;left:220px;right:220px;top:645px;display:flex;gap:32px;align-items:center}
+#rb1-lab button{font:34px var(--serif);color:#ffdc9c;background:#142f3b;border:1px solid #bca072;padding:7px 22px;border-radius:7px;cursor:pointer}
+#rb1-lab button:hover{background:#234656}
+#rb1-lab input{flex:1;accent-color:#ffc475;cursor:pointer;height:42px}
+#rb1-value{width:104px;text-align:center;color:#ffd08b;font:40px KaTeX_Main,serif}
+#rb1-observe,#rb1-answer{position:absolute;text-align:center;left:60px;right:60px;top:756px;font:44px/1.5 var(--serif)}
+#rb1-answer{top:655px}
+#rb1-model{margin-top:20px;font-size:42px}
+#rb1-model b{color:#ffd08b;font-weight:600}
+#rb1-distance{color:#a3ede2}
+.rb1-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-1-01:not([data-step="0"]) .rb1-opening,
+#rb-5-1-01[data-step="0"] .rb1-study,
+#rb-5-1-01:not([data-step="1"]) :is(#rb1-lab,#rb1-observe),
+#rb-5-1-01:not([data-step="2"]) #rb1-answer{display:none}
+#rb1-ask i:first-child{color:#90efdf}
+#rb1-ask i:last-child{color:#ffc779}
+#rb-5-1-01:not([data-step="0"]) #rb1-spokes{opacity:.53}
+#rb1-trail,#rb1-axis,#rb1-radius{filter:drop-shadow(0 0 3px #091820)}
