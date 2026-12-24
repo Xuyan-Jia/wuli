@@ -17,7 +17,7 @@ try{for(const mode of ['dev','preview']){
  await p.goto('http://127.0.0.1:'+s.httpServer.address().port+'/courses/thermal/thermodynamics/index.html');
  await p.locator('.chapter-sections a').first().click();
  const root=p.locator('#th-8-1-01.present');
- await root.waitFor();await root.locator('img').evaluate(i=>i.decode());await p.evaluate(()=>document.fonts.ready);
+ await root.waitFor();await root.locator('img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())));await p.evaluate(()=>document.fonts.ready);
  const range=root.locator('input'),val=async()=>Number(await range.inputValue());
  for(let i=0;i<4;i++){
  if(i)await p.keyboard.press('ArrowRight');
