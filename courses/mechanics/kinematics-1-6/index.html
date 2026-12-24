@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./wind.css">
 <link rel="stylesheet" href="./ferry.css">
 <link rel="stylesheet" href="./drift.css">
+<link rel="stylesheet" href="./bearing.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -446,6 +447,60 @@
   </div>
   <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
   <aside class="notes">据《第一章 质点运动学》第 137–138 页改编。取均匀水流、平行直岸、恒定航向，忽略启停。为突出几何关系另设数值。偏角 θ 从横渡方向向上游量，和原课件从顺流方向量的角相差 90°。速度以 m/s 计，漂移 x=300(u−sinθ)/cosθ，导数为 300(u sinθ−1)/cos²θ，与切线法一致。滑块展示 0 至 60°，圆表示全部航向。末步 53° 是整度最优值。教学参考 https://phisicos.com/games/river-crossing/ 、https://sciencesimulations.com/en/simulations/physical-sciences/interactive-boat-river-crossing-simulation/ 、https://www.youtube.com/watch?v=vEWHjabmfzE 。水纹与几何构图参考 https://www.metmuseum.org/art/collection/search/53783 、https://www.moma.org/documents/moma_catalogue_2073_300297028.pdf 。</aside>
+</section>
+<section class="bearing" id="mk-1-6-09" data-background-color="#f4eedc">
+  <header>§ 1.6　相对运动　 /　 习题册第一章第 8 题<span>09　 /　 两船互观</span></header>
+  <h1>站在乙船上，甲船往哪儿开？</h1>
+  <div class="br-lab">
+    <canvas width="1700" height="1100" aria-label="北朝上的航迹图，甲船为金色，乙船为青色。速度图用白箭头表示相对速度。"></canvas>
+    <div class="br-controls"><button class="br-play">播放</button><input type="range" id="br-time" aria-label="航行时间（秒）" min="0" max="20" step=".1" value="0"><output for="br-time"></output>
+      <div class="br-frames"><button>岸上</button><button>乙船</button><button>甲船</button></div>
+    </div>
+    <div class="br-status"></div>
+  </div>
+  <div class="br-story">
+    <div>
+      <h2>一艘向东，一艘向南</h2>
+      <p>两船同时匀速直线航行。岸上测得甲船以 10 m/s 向东，乙船以 5 m/s 向南。</p>
+      <p>乙船上的人看甲船，它向哪个方向运动？换到甲船看乙船呢？</p>
+      <div class="br-vote"><button>东偏南</button><button>正东</button><button>东偏北</button></div>
+      <small>先选出甲相对乙的运动方向。播放时切换观察位置，比较同一段航迹。</small>
+    </div>
+    <div hidden>
+      <h2>跟着乙船走，看这 10 秒</h2>
+      <p>乙船向南走了 50 m。把它放回画面中心，整幅图就要向北平移 50 m。</p>
+      <p>甲船原本向东走了 100 m。现在看它的位移，向东和向北的分量分别为</p>
+      <strong>\(\Delta\vec r_{\text{甲/乙}}=(100,50)\,\mathrm m\)</strong>
+      <small>看金色轨迹。第 10 秒末，甲在乙的西北方，却正向东偏北运动。位置和运动方向可以不同。</small>
+    </div>
+    <div hidden>
+      <h2>从乙的箭头末端指向甲的末端</h2>
+      <p>取东为 \(x\) 正向，北为 \(y\) 正向。两船速度从同一点画起，单位为 m/s。</p>
+      <strong>\(\vec v_{\text{甲/乙}}=\vec v_{\text{甲}}-\vec v_{\text{乙}}\)</strong>
+      <strong>\(=(10,0)-(0,-5)=(10,5)\)</strong>
+      <strong>\(v_{\text{甲/乙}}=\sqrt{10^2+5^2}=5\sqrt5\,\mathrm{m/s}\)</strong>
+      <p>从正东向北量，\(\theta=\arctan(5/10)\)，即<b>东偏北 26.6°</b>。</p>
+    </div>
+    <div hidden>
+      <h2>换到甲船，谁在动？</h2>
+      <p>甲船在图中央静止。乙船本来向南运动，现在又多了向西的速度分量。</p>
+      <strong>\(\vec v_{\text{乙/甲}}=-\vec v_{\text{甲/乙}}\)</strong>
+      <strong>\(=(-10,-5)\,\mathrm{m/s}\)</strong>
+      <p>乙相对甲向<b>西偏南 26.6°</b> 运动。两人测得的相对速率相同，都是约 11.18 m/s。</p>
+      <small>保持时刻不变，在甲、乙两船之间切换。两条相对航迹关于中心对称。</small>
+    </div>
+    <div hidden>
+      <h2>加问，两船何时离得最近？</h2>
+      <p>补充初始位置。起航时，甲在乙以西 150 m、以北 50 m 处。两船沿原航向继续行驶。</p>
+      <strong>\(\vec r_{\text{甲/乙}}=(-150+10t,50+5t)\)</strong>
+      <small>时间用秒，位置用米。拖动时间轴，找出两船距离最小的时刻。</small>
+      <div class="br-live"></div>
+      <button class="br-check" aria-expanded="false">查看推理</button>
+      <div class="br-proof" hidden>\(d^2=125(t-10)^2+12500\)。第 10 秒末两船最近，相距 \(50\sqrt5\) 米。相对航迹不经过原点，两船不会相遇。</div>
+    </div>
+  </div>
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <aside class="notes">《习题-上册》第一章第 8 题。前四步回答原题，位置仅为示意。末步的初始条件是为讨论最近距离另加的设定。北向始终向上，船形表示船头方向，发光轨迹表示在当前参考系内的位置变化。第 10 秒末相对位置与相对速度垂直。教学参考 https://sciencesims.com/simdocs/reference-frame-linear-V 、https://www.youtube.com/watch?v=siY3Td5aJDY 、https://ialacolreg.com/en/navigation/radar-simulator 。图形参考 https://maritimesafetyinnovationlab.org/wp-content/uploads/2015/01/1310-radar-and-mo-board-manual.pdf 、https://www.museumwaalsdorp.nl/en/museum-waalsdorp-2/digital_technologies/digital-technologies-radar-image-processing-leok/ 、https://production-gcp.moma.org/interactives/objectphoto/assets/essays/Bajac.pdf 。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
