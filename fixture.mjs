@@ -1,0 +1,45 @@
+import {execFileSync} from 'node:child_process';
+import {mkdirSync,writeFileSync,copyFileSync,readFileSync,rmSync} from 'node:fs';
+import {chromium} from 'playwright-core';
+import {createServer} from 'vite';
+import assert from 'node:assert/strict';
+const run=(...args)=>execFileSync(process.execPath,['tools/new-course.mjs',...args]);
+run('chapter','testing','test-book','99','测试章');
+run('lesson','testing','test-book','99','1','临时课件');
+const dir='shared/fonts/temp-mono';
+mkdirSync(dir,{recursive:true});
+copyFileSync('node_modules/katex/LICENSE',dir+'/LICENSE');
+copyFileSync('node_modules/katex/dist/fonts/KaTeX_Typewriter-Regular.woff2',dir+'/regular.woff2');
+writeFileSync(dir+'/font.json',JSON.stringify({label:'测试等宽',category:'数字',faces:[{file:'regular.woff2'}]}));
+const server=await createServer();
+await server.listen();
+const browser=await chromium.launch();
+const p=await browser.newPage({viewport:{width:1500,height:950}});
+p.on('pageerror',e=>console.log(e.message));
+p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,240))});
+p.setDefaultTimeout(8000);
+const url=server.resolvedUrls.local[0];
+try {
+await p.goto(url+'courses/testing/test-book-99-1/');
+await p.locator('.we-entry').click();
+await p.locator('section.present h1').click();
+await p.locator('[data-we=search]').fill('测试');
+await p.locator('[data-we=font]').selectOption('temp-mono');
+await p.evaluate(()=>document.fonts.ready);
+assert(await p.evaluate(()=>document.fonts.check('20px "Wuli-temp-mono"','123')));
+await p.locator('[data-we=save]').click();
+await p.waitForFunction(()=>document.querySelector('[data-we=status]').textContent.includes('已保存：'));
+assert(readFileSync('courses/testing/test-book-99-1/layout.overrides.json','utf8').includes('temp-mono'));
+await p.reload();
+await p.locator('.we-entry').waitFor();
+assert.match(await p.locator('section.present h1').evaluate(el=>getComputedStyle(el).fontFamily),/Wuli-temp-mono/);
+await p.goto(url+'courses/mechanics/kinematics-1-1/');
+await p.locator('.we-entry').click();
+await p.locator('section.present h1').first().click();
+assert.equal(await p.locator('option[value=temp-mono]').count(),1);
+console.log('SHOT '+(await p.locator('.we-panel').screenshot({type:'jpeg',quality:66})).toString('base64'));
+console.log('TESTED FONT SAVE RELOAD AND CROSS-CHAPTER');
+} finally {
+await browser.close();await server.close();
+rmSync('courses/testing',{recursive:true});rmSync(dir,{recursive:true});
+}
