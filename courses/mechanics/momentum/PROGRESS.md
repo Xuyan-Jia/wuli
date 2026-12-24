@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P05，§4.2 至 §4.4 待发布，§4.4 是选学。下一页研究帆使气流转向时的动量变化。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 至 §4.4 待发布，§4.4 是选学。原课件 §4.1 已讲至第 16 页，下一页转入 §4.2 质点系的动量定理。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -92,3 +92,19 @@
 
 - [GeoGebra 自由落体](https://www.geogebra.org/m/v4ewvbcz) 与 [Egg Drop](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Momentum-and-Collisions/Egg-Drop/Egg-Drop-Exercise/EggDropInteractive.pdf?lang=en-US) 启发分开操作下落进度和接触时长。[OpenStax 第八章](https://openstax.org/books/physics/pages/8-section-summary) 供对照平均合力与冲量。
 - [科学博物馆锻锤藏品](https://collection.sciencemuseumgroup.org.uk/objects/co46229/nasmyths-steam-hammer) 和 [锻造工业影片](https://www.youtube.com/watch?v=A7ayuF4v_EU) 提供构图与设备形态参考。只取竖直导向结构，模型无蒸汽驱动力。[约瑟夫·赖特的铁匠铺](https://shop.artuk.org/the-blacksmiths-shop-61206.html) 启发用工件照亮锤底。插图、时间线和动画由本节代码绘制，无远程依赖。
+
+## §4.1 P06　逆风行舟
+
+原课件第 16 页。把风对帆的冲量、船的受力和对岸航线分开讲。固定真风，静水，普通单体帆船。海图不是操作指南，角度只作几何示例。
+
+1. 先在岸系看灯塔和真风。请学生预测上风目标能否到达，指出普通帆船不能正迎风持续直驶。
+2. 选一段向左上方的匀速直航，改用船系，船头朝上。取右、前为正。举例让真风在船轴坐标中的分量为 (−3,−3)，船速为 (0,1)，相对来流即 (−3,−4)。理想化为等速转向至 (0,−5)。忽略周围空气等的其他水平冲量。切换显示动量差，注意箭头从初动量端点指向末动量端点。
+3. 空气的动量增量与 (3,−1) 同向，空气给帆的冲量与 (−3,1) 同向。力的时间平均取同一相互作用时段。此处仅为等效气束模型，不预测真实帆面压力或流场。
+4. 分解风对帆的力，再点击显示水的侧向力。匀速直航时，总横向水动力平衡横向分力，航行阻力平衡前向分力。实际产生水动力常伴有少量侧滑，图中略去侧滑角和力矩。
+5. 返回岸系。先给完整航线，点“分段试航”，任选一侧起步，交替换舷三次。每段横移 90 图示单位，向上风推进 90 单位。忽略转弯半径与转弯期间的变速。可追问把船和空气合看时哪些冲量成为内力冲量，衔接 §4.2。
+
+### 教学与美术参考
+
+- [新南威尔士大学帆船物理](https://phys.unsw.edu.au/~jw/sailing.html) 和 [Physics Today](https://physicstoday.aip.org/features/the-physics-of-sailing) 用于校核相对风、龙骨与阻力的关系。
+- [换舷动画](https://www.youtube.com/watch?v=-RONAnidOlA) 和 [American Sailing 航行挑战](https://americansailing.com/apps/sailing-challenge-app/) 启发把选择首段方向和逐段换舷做成课堂操作。
+- [美国国会图书馆航海图](https://guides.loc.gov/nautical-charts/portolan-charts)、[广重的琵琶湖帆船版画](https://www.metmuseum.org/art/collection/search/36534) 和 [霍默的水彩](https://archive.artic.edu/homer_exhb/artwork/16831) 启发罗盘刻线、海面留白与帆面色调。图形均由本节代码原创绘制，无远程依赖。
