@@ -1,3 +1,4 @@
+import {bindModel} from "./model.js";
 import {createSlides} from '../../../shared/components/slides.js';
 
 const slide = document.getElementById('rb-5-1-01');
@@ -78,3 +79,4 @@ function sync(){
 }
 for(const event of ['fragmentshown','fragmenthidden','slidechanged']) deck.on(event,sync);
 sync();
+bindModel(deck);
