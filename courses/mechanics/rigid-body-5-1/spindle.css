@@ -1,0 +1,30 @@
+#rb-5-1-05{--type:'Zhuque Fangsong','Noto Serif CJK SC',serif;color:#fff4db;overflow:hidden;background:radial-gradient(ellipse at 72% 45%,#173b49,#091927 58%);font:44px/1.5 var(--type)}
+#rb-5-1-05 p,#rb-5-1-05 h2,#rb5-controls,#rb5-options{position:absolute;left:86px}
+#rb5-folio{top:60px;font-size:26px;color:#bdd8d9;letter-spacing:2px}
+#rb-5-1-05 h2{top:148px;font:600 74px/1.27 var(--type)}
+#rb5-start{top:394px}
+#rb5-watch{top:578px}
+#rb5-watch,#rb-5-1-05 b,#rb5-ask{color:#ffca81}
+#rb5-axis{top:306px}
+#rb5-circles{top:509px}
+#rb5-ratio{top:278px}
+#rb5-ask{top:513px}
+#rb5-options,#rb5-controls{display:flex;gap:24px;align-items:center}
+#rb5-options{top:609px}
+#rb5-note{top:716px;color:#96e9de;font-size:42px}
+#rb5-controls{left:870px;top:768px}
+#rb5-progress{width:335px;accent-color:#ffd58f;cursor:pointer;height:42px}
+#rb-5-1-05 button{font:40px var(--type);background:#102939;border:2px solid #d0ac74;border-radius:6px;padding:5px 17px;color:#ffe1a7;cursor:pointer}
+#rb-5-1-05 button[aria-pressed=true]{background:#ffca81;color:#091927}
+#rb-5-1-05 :focus-visible{outline:4px solid #96e9de;outline-offset:4px}
+#rb5-machine{position:absolute;left:718px;top:39px;width:860px;height:735px}
+#rb5-machine text{font:44px var(--type);text-anchor:middle;fill:#fff4db;stroke:#091927;stroke-width:5px;paint-order:stroke}
+#rb5-machine .rb5-letter{font:italic 50px KaTeX_Main,serif}
+#rb5-machine #rb5-angle{font:50px KaTeX_Main,serif}
+.rb5-a{stroke:#7ff1e5}
+.rb5-b{stroke:#ff9855}
+.rb5-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-1-05:not([data-step="0"]) .rb5-first,
+#rb-5-1-05:not([data-step="1"]) .rb5-second,
+#rb-5-1-05:not([data-step="2"]) .rb5-third,
+#rb-5-1-05[data-step="2"] #rb5-side{display:none}
