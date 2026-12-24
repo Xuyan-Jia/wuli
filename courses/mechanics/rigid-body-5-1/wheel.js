@@ -1,3 +1,4 @@
+import {bindFlywheel} from "./flywheel.js";
 import {bindArea} from "./area.js";
 import {bindComponents} from "./components.js";
 import {bindRecord} from "./record.js";
@@ -98,3 +99,4 @@ bindReversal(deck);
 bindRecord(deck);
 bindComponents(deck);
 bindArea(deck);
+bindFlywheel(deck);

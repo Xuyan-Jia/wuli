@@ -102,3 +102,9 @@
 - [OpenStax · Chapter 10 Key Equations](https://openstax.org/books/university-physics-volume-1/pages/10-key-equations) 用于对照恒角加速度公式及适用条件。
 - [Angular Displacement vs Time and Angular Velocity vs Time](https://www.youtube.com/watch?v=-EIvABclXfA) 与 [oPhysics 交互图像](https://ophysics.com/k4b.html) 启发了移动时间截线、同步显示累积量的练习。
 - [IMMA · Josef Albers, Homage to the Square](https://imma.ie/collection/homage-to-the-square/) 用于研究相邻色块与底色的关系。几何图由本页函数实时计算，未使用第三方图像、音视频或程序代码。
+
+## P12 · 飞轮转了多少圈？
+
+- 吴百诗《大学物理》上册，第 86 页例 5.1。沿用原题数据，加入按初、末转速估算圈数的选择题和中途读数。
+- [Rotational Motion: Constant Angular Acceleration](https://www.youtube.com/watch?v=f839QLMo8EQ) 和 [Rotational Motion of a Rigid Body](https://joe-mccullough.com/physics/Physics/Rotation_Rigid_Body.html) 用于对照转动例题和匀加速演示。读数与阴影面积按同一时间计算。
+- [Peterson Instrument Co · Design and Print](https://petersoninstrumentco.com/design-and-print/) 用于研究仪表分度、数字排列与指针的层次。表盘、动画和图线均为本页原创，无外部媒体依赖。
