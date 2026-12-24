@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第四章　冲量和动量 · 悟理</title>
+<link rel="stylesheet" href="./chapter.css">
+</head>
+<body>
+<header class="wrap"><a href="../../../index.html#courses">←　悟理 <small>WULI</small></a><span>大学物理　 /　 力学</span></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="title">
+  <div class="copy">
+    <p class="label">第 四 章　 /　 <span lang="en">IMPULSE &amp; MOMENTUM</span></p>
+    <h1 id="title">冲量和动量</h1>
+    <p class="question">碰撞改变了两只圆盘的速度。<br>它们的质心也会转弯吗？</p>
+    <p id="answer" hidden>两盘质量相等，质心就在连心线的中点。系统所受合外力为零，质心保持匀速直线运动。</p>
+  </div>
+  <figure>
+    <div id="scene" role="img" aria-label="等质量光滑圆盘斜碰，白盘向右入射，橙盘起初静止。浅色残影按相等时间间隔记录盘心位置。"></div>
+    <figcaption>等质量圆盘 · 弹性碰撞模拟　／　等时曝光</figcaption>
+  </figure>
+  <div class="controls">
+    <button id="play" type="button">▶　重播</button>
+    <input type="range" id="time" min="-6" max="6" step=".01" list="moments" value="6" aria-label="碰撞时间轴">
+    <datalist id="moments"><option value="0"></option></datalist><output for="time">碰后</output>
+    <button id="center" type="button" aria-pressed="false" aria-controls="answer">显示质心</button>
+  </div>
+</section>
+<nav aria-labelledby="sections">
+  <h2 id="sections">分节目录</h2>
+  <ol class="chapter-sections"><!-- wuli:sections --></ol>
+</nav>
+</main>
+<script type="module" src="./impact.js"></script>
+<script type="module" src="../../../shared/components/section-export.js"></script>
+</body></html>
