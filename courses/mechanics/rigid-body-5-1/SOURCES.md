@@ -45,3 +45,11 @@
 - [Purdue · Dynamics Lecture 6](https://web.ics.purdue.edu/~ibilion/www.zabaras.com/Courses/Dynamics/LECTURES/Lec6.pdf#page=8) 和 [Curvilinear Motion 教学视频](https://www.youtube.com/watch?v=yISFzyBEz9I) 用于对照相对位置矢量与曲线平动的演示。
 - [PhET · Ladybug Motion 2D](https://phet.colorado.edu/en/simulations/ladybug-motion-2d) 启发了分步叠加速度和加速度箭头、暂停后拖动比较的交互。
 - [MoMA · El Lissitzky, Untitled from Proun](https://www.moma.org/collection/works/86779) 启发了以几何形体、纸色和有限色彩组织图面。两套刻度、刚性板及矢量均为原创 SVG，未嵌入第三方资源。
+
+## P05 · 定轴转动
+
+吴百诗《大学物理》上册第 84–85 页图 5.4 及第五章课件第 15、16、19、20 页。用两个固连盘替换不规则刚体，斜视观察两个轨迹平面，俯视比较同一时间内的转角和弧长。半径取 1∶2，轴上点静止。俯视图叠加轨迹，不表示上盘遮挡下盘的实际光学效果。
+
+- [Rotation of Rigid Bodies Around Fixed Axes](https://www.youtube.com/watch?v=6YyCb0qVfPA) 与 [GeoGebra · The axis of a rotation](https://www.geogebra.org/m/tGm9nNZE) 用于比较转轴、转角和观察方向的表达。
+- [PhET · Ladybug Revolution](https://clixplatform.tiss.ac.in/softwares/DOER/PhET/en/simulation/rotation.html) 启发了选取不同半径的标记点、同步操纵角度的互动练习。
+- [休斯敦美术馆 · Light Space Modulator](https://emuseum.mfah.org/objects/5891/light-space-modulator) 启发了分层金属构件与光线的处理。转盘、刻度及盘面曲线均为原创矢量图，离线运行。
