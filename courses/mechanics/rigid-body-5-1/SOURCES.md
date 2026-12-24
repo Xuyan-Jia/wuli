@@ -29,3 +29,11 @@
 - [大都会艺术博物馆 · 歌川广重《Snowy Gorge》](https://www.metmuseum.org/art/collection/search/56683) 用于研究远近层次和留白。桥景、轮辋及轮胎均为原创 SVG，未嵌入外部图像或视频。
 
 局部模型将半径 R 的圆形外轮廓在离圆心 R − δ 处截平，接地段长为 2√(2Rδ − δ²)。这是放大形变的几何示意，不能作为真实充气轮胎的定量预测。桥梁题假定桥墩固定、正常通车且形变很小。
+
+## P03 · 曲线平动
+
+吴百诗《大学物理》上册第 84 页 §5.1.2 图 5.2 与第五章课件第 4 页。先比较轮架和座舱，再迁移到平行四边形机构。座舱理想化为相对地面保持姿态，忽略起停引起的摆动。虚线标出不同时刻的舱底和舱底中点的轨迹。空间中仅观察一条直线不能充分判定平动，定义要求任意一条直线。
+
+- [Purdue · Dynamics Lecture 6](https://web.ics.purdue.edu/~ibilion/www.zabaras.com/Courses/Dynamics/LECTURES/Lec6.pdf#page=3) 与 [Curvilinear Translation 视频](https://www.youtube.com/watch?v=B_oEl0ibd_c) 用于比较轨迹与姿态的教学顺序。
+- [GeoGebra 四杆机构](https://www.geogebra.org/m/napabhky)、[平行四杆动画](https://commons.wikimedia.org/wiki/File:Parallel_4-bar_Linkage_2.gif) 与 [Linkage](https://xymuactive.com/en/app/linkage/) 启发了可拖动的判别题。两侧杆相对竖直方向同步摆动，避开共线位置。
+- [美国国会图书馆摩天轮历史影像](https://www.loc.gov/item/2022654085/) 用于研究轮架和辐条结构。夜景、座舱及机构均以原创 SVG 绘制，离线运行，无外部素材依赖。
