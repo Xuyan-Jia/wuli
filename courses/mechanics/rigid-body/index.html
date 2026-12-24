@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第五章 刚体力学基础　动量矩 · 悟理</title>
+<link rel="stylesheet" href="../../../shared/themes/home.css">
+<link rel="stylesheet" href="./rotation.css">
+</head>
+<body>
+<a class="skip-link" href="#sections-title">跳至分节目录</a>
+<header><a class="brand" href="../../../index.html#courses"><span>Φ</span> 悟理 <small>WULI</small></a>
+<a href="../../../index.html#courses">←　课程首页</a></header>
+<main>
+  <section class="contents" aria-labelledby="title">
+    <p class="kicker">力学　 /　 第五章</p>
+    <h1 id="title">刚体力学基础<br><em>动量矩</em></h1>
+    <h2 id="sections-title">分节目录</h2>
+    <ol class="chapter-sections"><!-- wuli:sections --></ol>
+  </section>
+  <section class="lab" aria-labelledby="question">
+    <div id="instrument" role="img" aria-label="俯视转盘，两个配重始终关于竖直转轴对称"></div>
+    <h2 id="question">配重向轴心靠拢，转速怎样变？</h2>
+    <p>系统所受外力对转轴的合力矩为零。</p>
+    <div class="controls">
+      <button id="play" type="button">播放</button>
+      <label for="radius">配重到轴的距离 <output id="distance" for="radius">30 cm</output></label>
+      <input id="radius" type="range" min="15" max="30" value="30" step="1">
+      <div class="readout">角速度 <output id="speed" for="radius">1.00 rad/s</output></div>
+      <button id="reset" type="button">复位</button>
+    </div>
+    <details><summary>查看模型与计算</summary>
+      <p>转盘和导轨对中心轴的转动惯量 J₀ 合计为 0.045 kg·m²。两个配重各为 0.50 kg，视为质点，与转盘一起转动，由内部机构沿导轨同步移动。</p>
+      <p>设每个配重到轴的距离为 r，质量为 m。系统对轴的动量矩 L = (J₀ + 2mr²)ω 保持为 0.135 kg·m²/s。配重内移时，转动惯量减小，角速度增大。内力可以做功，转动动能随之改变。</p>
+    </details>
+  </section>
+</main>
+<script type="module" src="./rotation.js"></script>
+<script type="module" src="../../../shared/components/section-export.js"></script>
+</body></html>

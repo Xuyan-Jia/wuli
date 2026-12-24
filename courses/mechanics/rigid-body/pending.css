@@ -1,0 +1,5 @@
+body{background:#081720;display:grid;align-items:center;min-height:100vh}
+main{width:100%;padding-block:60px}
+h1{font:700 clamp(28px,5vw,80px)/1.4 var(--serif);margin:22px 0}
+h1 span{display:block}
+p:not(.eyebrow){color:#c4d8d6;font-size:clamp(18px,2vw,32px);max-width:28em}
