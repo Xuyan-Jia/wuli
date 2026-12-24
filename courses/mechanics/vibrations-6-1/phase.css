@@ -1,0 +1,22 @@
+#mv-6-1-06{--song:"Songti SC","Noto Serif CJK SC",serif;background:radial-gradient(ellipse at 25% 47%,#14334b,#091728 68%);color:#f9f3df;font-family:Georgia,"Times New Roman",var(--song)}
+#mv-6-1-06 header{position:absolute;left:855px;top:65px;font-size:30px;color:#abc9d5}
+#mv-6-1-06 h1{position:absolute;left:850px;top:119px;font:600 76px/1.25 var(--song);letter-spacing:6px}
+#mv-6-1-06 .ph-dial{position:absolute;left:35px;top:40px;width:760px;height:810px;font:italic 39px Georgia,serif}
+#mv-6-1-06 .ph-copy{position:absolute;left:855px;top:250px;width:677px;font-size:38px;line-height:1.65}
+#mv-6-1-06 .ph-theta{color:#ffda92;font-size:43px;margin:18px 0 38px}
+#mv-6-1-06 .ph-steps{border-top:2px solid #527180;padding-top:30px}
+#mv-6-1-06 .ph-steps h2{font:600 43px/1.5 var(--song);color:#87ecdb;margin-bottom:15px}
+#mv-6-1-06 .ph-steps>div,#mv-6-1-06 .ph-live,#mv-6-1-06[data-beat="0"] #ph-arrow{display:none}
+#mv-6-1-06[data-beat="0"] .ph-steps>div:nth-child(1){display:block}
+#mv-6-1-06[data-beat="1"] .ph-steps>div:nth-child(2){display:block}
+#mv-6-1-06[data-beat="2"] .ph-steps>div:nth-child(3){display:block}
+#mv-6-1-06[data-beat="3"] .ph-steps>div:nth-child(4){display:block}
+#mv-6-1-06[data-beat="3"] .ph-live{display:block;margin-top:22px;color:#ffda92}
+#mv-6-1-06 .ph-live div{display:flex;align-items:center;gap:24px}
+#mv-6-1-06 button{background:none;border:0;padding:0;color:#fff2da;font:34px/1.6 var(--song);cursor:pointer}
+#mv-6-1-06 button:hover{color:#70ecd9}
+#ph-time{flex:1;accent-color:#ffd58a;cursor:pointer}
+#ph-read{font:37px Georgia,serif;white-space:pre}
+#ph-time{appearance:none;background:transparent;height:34px}
+#ph-time::-webkit-slider-runnable-track{background:#789aaa;height:6px;border-radius:4px}
+#ph-time::-webkit-slider-thumb{appearance:none;width:24px;height:24px;background:#ffda92;border-radius:50%;margin-top:-9px}

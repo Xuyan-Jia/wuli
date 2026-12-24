@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./force.css">
   <link rel="stylesheet" href="./traces.css">
   <link rel="stylesheet" href="./measure.css">
+  <link rel="stylesheet" href="./phase.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -320,6 +321,48 @@
   </footer>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">独立读图例。每次从正端点静止释放。原振动 x=4 cos(πt) cm，t 以秒计。先问 8 cm 是什么距离，再量振幅。第二步先预测，再按振幅减半，比较峰间距。第三步数四秒内的两次全振动，区分 Hz 和 rad/s。第四步用 ω²=k/m 推导，点击质量变为四倍验证。虚线为原振动。改变释放位置改变振幅，理想线性振子的固有频率只由 m、k 决定。追问，若同时让振幅减半且质量变为四倍呢？</aside>
+</section>
+<section id="mv-6-1-06" data-background-color="#091728" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　 06</header>
+  <h1>相位与初相</h1>
+  <svg class="ph-dial" viewBox="0 0 760 810" role="img" aria-label="从右侧起逆时针量相位。圆周上的辅助点向下投影，得到振子在水平轴上的位置。">
+    <defs>
+      <linearGradient id="ph-glass" x2="0" y2="1"><stop stop-color="#1b666e"/><stop offset=".5" stop-color="#102940"/><stop offset="1" stop-color="#58364d"/></linearGradient>
+      <radialGradient id="ph-light"><stop stop-color="#ffdb8c" stop-opacity=".5"/><stop offset="1" stop-color="#ffdb8c" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="375" cy="350" r="256" fill="url(#ph-glass)" stroke="#89afbc" stroke-width="2"/>
+    <g id="ph-marks"></g>
+    <path d="M119 350H631M375 94V606M119 350V712M631 350V712" stroke="#b1cad3" opacity=".56" stroke-dasharray="6 7" stroke-width="2"/>
+    <path d="M594 219A256 256 0 0 0 501 127l17 2m-17-2 9 16" fill="none" stroke="#e9ddbd" stroke-width="4"/>
+    <g text-anchor="middle" fill="#f4eddc">
+      <text x="375" y="46">π/2</text><text x="54" y="362">π</text><text x="375" y="680">3π/2</text><text x="695" y="362">0</text>
+      <text x="119" y="787">−A</text><text x="375" y="787">0</text><text x="631" y="787">+A</text><text x="723" y="754">x</text>
+    </g>
+    <path id="ph-sector" fill="#ffcf7c" opacity=".16"/>
+    <path id="ph-project" stroke="#fff1c1" stroke-dasharray="10 8" stroke-width="3" opacity=".8"/>
+    <path id="ph-hand" stroke="#ffd58a" stroke-width="5"/>
+    <circle cx="375" cy="350" r="8" fill="#f7e5bb"/>
+    <g id="ph-star"><circle r="53" fill="url(#ph-light)"/><circle r="14" fill="#ffdc8e" stroke="#fffae5" stroke-width="3"/></g>
+    <path d="M59 728H705l-17-8m17 8-17 8M119 716v24M375 716v24M631 716v24" fill="none" stroke="#aac2ce" stroke-width="3"/>
+    <path id="ph-arrow" fill="#70ecd9"/>
+    <circle id="ph-body" cy="728" r="17" fill="#70ecd9" stroke="#081a29" stroke-width="4"/>
+  </svg>
+  <div class="ph-copy">
+    <p class="ph-eq">\(x=A\cos\theta\)　\(v=-A\omega\sin\theta\)</p>
+    <p class="ph-theta">相位　\(\theta=\omega t+\varphi\)</p>
+    <div class="ph-steps">
+      <div><h2>同样在原点，往哪边走？</h2><p>从右端起，逆时针量出相位角。<br>光点继续转动，投影将移向哪边？</p></div>
+      <div><h2>\(\theta=\pi/2\)　向左过零</h2><p>光点经过最高点，投影向左。<br>\(x=0,\quad v=-A\omega\)</p></div>
+      <div><h2>\(\theta=3\pi/2\)　向右过零</h2><p>半个周期后，位移相同，速度反向。<br>\(x=0,\quad v=+A\omega\)</p></div>
+      <div><h2>把向右过零定为计时起点</h2><p>初相就是 \(t=0\) 时的相位。<br>\(\varphi=3\pi/2\equiv-\pi/2\pmod{2\pi}\)</p></div>
+    </div>
+    <div class="ph-live" data-no-advance>
+      <output id="ph-read"></output>
+      <div><button id="ph-run">播放</button><input id="ph-time" type="range" min="0" max="400" step="1" value="0" aria-label="从计时起点经过的时间，单位为四百分之一周期"><button id="ph-reset">复位</button></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">固定 A、ω 为正，取向右为正。先遮住速度箭头，请学生根据逆时针转动预测。上、下两点的横坐标都为零，投影的运动方向相反。给定 A、ω，相位决定运动状态，相差 2π 的整数倍对应同一状态。末步把原来的 3T/4 时刻重新记为零，转盘只显示一圈内的方向，读数保留累计相位。慢放一周用 8 秒。追问四分之一周期后在哪里？θ=2π，x=A，v=0，a=−ω²A。用 ω=2π/T=2πν 可将位移写成教材式（6.10）的两种形式。</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>
