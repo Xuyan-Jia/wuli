@@ -1,3 +1,4 @@
+import {bindCycle} from './cycle.js';
 import {bindFirstLaw} from './first-law.js';
 import {createSlides} from '../../../shared/components/slides.js';
 const root=document.getElementById('th-8-3-01');
@@ -21,3 +22,5 @@ for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(eve
 sync();
 
 bindFirstLaw(deck);
+
+bindCycle(deck);

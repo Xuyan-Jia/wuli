@@ -6,7 +6,8 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./joule.css">
-<link rel="stylesheet" href="./first-law.css"></head>
+<link rel="stylesheet" href="./first-law.css">
+<link rel="stylesheet" href="./cycle.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section class="cover" id="th-8-3-01" data-mode="0">
@@ -143,6 +144,71 @@
 </div>
 <div id="fl-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">教材第164页（8.6）、（8.7）及原课件15–16页。封闭系统，初末平衡，忽略系统整体动能和外势能的变化。虚线表示边界，带宽按传递能量的绝对值之比3∶5绘制，不代表速率。以系统为参照，吸热 Q 正，放热 Q 负；系统对外做功 A 正，外界对系统做功 A 负。先让学生口算再投票。第三步只比较收支方向相反的另一过程，不要求原过程可逆。自由实验可单独改变方向，观察 ±40 J、±160 J。教材中热量和功的微小量在这里用 δ 区分于状态函数的全微分。第一定律也排除循环后无任何能量输入而持续输出功的第一类永动机。</aside>
+</section>
+<section id="th-8-3-03" class="cover" data-cycle="0">
+<div id="cy-tag">§ 8.3　热力学第一定律　·　第一类永动机</div>
+<h1 id="cy-title">转轮转了一圈，机器就复原了吗？</h1>
+<svg id="cy-machine" viewBox="0 0 855 485" role="img" aria-label="发条驱动卷筒，经定滑轮提升两千克砝码。左侧为发条剖面，右侧为提升高度。">
+<defs>
+<linearGradient id="cy-brass" x2=".8" y2="1"><stop stop-color="#72472d"/><stop offset=".18" stop-color="#ffd487"/><stop offset=".38" stop-color="#bd783b"/><stop offset=".62" stop-color="#754328"/><stop offset=".82" stop-color="#ffce81"/><stop offset="1" stop-color="#9e642c"/></linearGradient>
+<linearGradient id="cy-steel"><stop stop-color="#567680"/><stop offset=".23" stop-color="#d4eff1"/><stop offset=".44" stop-color="#577986"/><stop offset=".8" stop-color="#244555"/><stop offset="1" stop-color="#9bbab7"/></linearGradient>
+<radialGradient id="cy-face"><stop stop-color="#1b4450"/><stop offset=".91" stop-color="#102735"/><stop offset="1" stop-color="#030d15"/></radialGradient>
+<g id="cy-pulley"><circle r="34" fill="url(#cy-brass)" stroke="#ffcf87" stroke-width="2"/><circle r="25" fill="#152837" stroke="#82502d" stroke-width="3"/><circle r="10" fill="url(#cy-brass)"/></g>
+<g id="cy-load">
+<path d="M0 -43v5m-12 12a12 12 0 1 1 24 0" stroke="#efc883" stroke-width="5" fill="none"/>
+<path d="M-27-31H27L58-5V53H-58V-5Z" fill="url(#cy-steel)" stroke="#a8c5c7" stroke-width="2"/>
+<rect x="-57" y="-3" width="114" height="49" fill="#132d3b" opacity=".87"/>
+<text text-anchor="middle" y="34" font-size="40" font-family="KaTeX_Main,serif" fill="#fff5da">2 kg</text>
+</g>
+</defs>
+<path d="M35 450H532M82 447L214 207H346L480 447" stroke="#8a6746" fill="none" stroke-width="9"/>
+<g transform="translate(280 227)">
+<circle r="204" fill="#071620" stroke="url(#cy-brass)" stroke-width="14"/>
+<circle r="191" fill="url(#cy-face)" stroke="#ffd489" stroke-width="2"/>
+<circle r="177" fill="none" stroke="#ca9457" stroke-width="15" stroke-dasharray="2.2 7.068"/>
+<circle r="163" stroke="#8f6b43" fill="none"/>
+<path id="cy-coil" stroke="url(#cy-brass)" stroke-width="10" fill="none" stroke-linecap="round"/>
+<g id="cy-plate" fill="url(#cy-brass)"></g>
+<circle r="41" fill="url(#cy-brass)"/><circle r="30" fill="#0d2630" stroke="#f6d191" stroke-width="2"/>
+<circle r="11.14" fill="url(#cy-steel)"/>
+<path d="M-12-211H12L0-185Z" fill="#a2f8ec"/>
+</g>
+<path d="M280 215.86H578A34 34 0 0 0 612 181.86V55A34 34 0 0 1 680 55" stroke="#ffe1a4" stroke-width="4" fill="none"/>
+<use href="#cy-pulley" x="578" y="181.86"/><use href="#cy-pulley" x="646" y="55"/>
+<path id="cy-cord" d="M680 55V328" stroke="#ffe1a4" stroke-width="4" fill="none"/>
+<path d="M752 153V403" stroke="#e5c695" stroke-width="2"/><g id="cy-scale" fill="#f7e9ce" font-size="34" font-family="KaTeX_Main,serif" text-anchor="start"></g>
+<use id="cy-weight" href="#cy-load" x="680" y="383"/>
+</svg>
+<div id="cy-copy">
+<div id="cy-intro"><h2>一台绝热起重机</h2>
+<p>发条可释放 60 J 能量。<br>卷筒每转一圈，<br>就把砝码提升 1 m。</p>
+<p>不再上紧发条，最多转几圈？</p>
+<div id="cy-vote" data-no-advance><button>3 圈</button><button>6 圈</button><button>无限圈</button></div></div>
+<div id="cy-run"><h2>每圈对外做功 20 J</h2>
+<p class="cy-eq">\(A=mgh=20\,\mathrm J\)</p>
+<p>发条剩余可释放的能量</p>
+<div id="cy-level" aria-live="polite"><i></i><i></i><i></i><span id="cy-joules"></span></div>
+<div id="cy-controls" data-no-advance><button>再转一圈</button><button>回到首圈</button></div>
+</div>
+<div id="cy-reset"><h2>让发条也回到初态</h2>
+<p>三圈共输出 60 J。<br>若要让机器完全复原，<br>外界还得对机器做功 60 J。</p>
+<p class="cy-eq">\(A_{\text{净}}=(60-60)\,\mathrm J=0\)</p>
+<div id="cy-compare" data-no-advance><button>下降前</button><button>下降后</button></div></div>
+<div id="cy-proof"><h2>第一类永动机不可能实现</h2>
+<p>机器完成一个循环，</p>
+<p class="cy-eq">\(\Delta E=0,\quad A_{\text{净}}=Q_{\text{净}}\)</p>
+<p>绝热时，\(Q_{\text{净}}=0\)，<br>所以净输出功也为零。</p></div>
+</div>
+<div id="cy-status" aria-live="polite"></div>
+<div id="cy-nav" data-no-advance><button>预测</button><button>提升砝码</button><button>恢复初态</button><button>检验循环</button></div>
+<div id="cy-foot">
+<p>以起重机为系统，砝码在系统外。忽略摩擦，每圈始末静止，取 \(g=10\,\mathrm{m/s^2}\)。</p>
+<p>卷筒的角度复原了，发条的储能却减少了。机器的状态发生了变化。</p>
+<p>砝码下降 3 m，带动卷筒反转，发条就能收回先前释放的能量。</p>
+<p>一台机器不从外界获取能量，却能循环不断地对外输出净功，这违反能量守恒。</p>
+</div>
+<div id="cy-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材第164页，第一类永动机。理想思想实验，不按实物比例。系统含发条、卷筒与理想传动，砝码和地球在外。装置固定，绝热，绳轻且不可伸长，卷筒周长1 m，两只定滑轮改变方向。假定可控无损驱动，每圈始末静止，发条释能20 J。图中发条为定性剖面，能量块每格20 J。先预测，再逐次提升至第三圈。恢复步骤先按三圈末态计算，随后让砝码下降3 m，反向做功60 J。循环中发条弹性势能也须复原。一般封闭系统完成循环时净功等于净吸热量；不做功的无损空转与持续输出净功有别。可追问有摩擦时还能否由同一砝码自行完全复原。</aside>
 </section>
 </div></div>
 <script type="module" src="./joule.js"></script></body></html>
