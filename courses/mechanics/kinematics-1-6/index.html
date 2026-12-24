@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./shelter.css">
 <link rel="stylesheet" href="./wind.css">
 <link rel="stylesheet" href="./ferry.css">
+<link rel="stylesheet" href="./drift.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -392,7 +393,61 @@
   </div>
   <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
   <aside class="notes">据《第一章 质点运动学》原课件第 132–135 页。假设水流均匀、船首沿船对水速度方向、每次航向固定。原题的 60° 从上游方向量起，本页从 AB 量起，故为 30°。图上虚线是预报航迹，实线为已走航程。速度箭头单独按比例绘制。末步为拓展，x 随角度递减，因为其导数与 0.5 sinθ − 1 同号。教学参考 https://www.physicsclassroom.com/getattachment/Physics-Interactives/Vectors-and-Projectiles/Riverboat-Simulator/Riverboat-Simulator-Exercise-2/RiverBoat2.pdf 、https://phisicos.com/games/river-crossing/ 、https://www.youtube.com/watch?v=N_BxG7nW_2c 。河岸层次与水纹取意歌川广重《六乡川渡舟》 https://www.metmuseum.org/art/collection/search/36924 。图形及动画为原创。</aside>
-</section></div></div>
+</section>
+<section class="drift" id="mk-1-6-08" data-background-color="#f4eedc">
+  <header>§ 1.6　相对运动　 /　 速度的合成<span>08　 /　 急流渡河</span></header>
+  <h1>船头越偏向上游，漂得越近吗？</h1>
+  <div class="dr-lab">
+    <canvas width="1700" height="1100" aria-label="河水向右流。航迹图显示下游漂移量，速度图中船对岸速度的终点沿圆移动。"></canvas>
+    <div class="dr-controls"><button class="dr-play">开船</button><button class="dr-reset">复位</button>
+      <div class="dr-speed"><label for="dr-angle">向上游偏</label><input id="dr-angle" type="range" min="0" max="60" step="1" value="0"><output></output></div>
+    </div>
+    <div class="dr-status" aria-live="polite"></div>
+  </div>
+  <div class="dr-story">
+    <div>
+      <h2>这次，水流比船快</h2>
+      <p>河宽 300 m，水流向右，流速为 2 m/s。船对水的速率只有 1 m/s，航向保持不变。</p>
+      <p>从正对岸方向向上游偏转船头。偏角从 30° 增至 60°，落点会怎样变化？</p>
+      <div class="dr-vote"><button>更近</button><button>不变</button><button>更远</button></div>
+      <small>以正对岸 B 为起点量漂移距离。先预测，再调节偏角试航。</small>
+    </div>
+    <div hidden>
+      <h2>把所有航向画在一个圆上</h2>
+      <p>水流速度 \(\overrightarrow{OC}\) 固定。船对水的速度 \(\overrightarrow{CP}\) 长度不变，方向可调。</p>
+      <strong>\(\overrightarrow{OP}=\overrightarrow{OC}+\overrightarrow{CP}\)</strong>
+      <p>船对岸速度的终点 P 在圆上。圆心 C 到 O 的距离大于半径，整个圆都在 O 的右侧。</p>
+      <small>所以船总会向下游漂。拖动滑块，观察白色箭头的倾角怎样变化。</small>
+    </div>
+    <div hidden>
+      <h2>哪一条射线最陡？</h2>
+      <p>航迹与水流的夹角为 \(\alpha\)。河宽固定，\(\alpha\) 越大，下游漂移量越小。</p>
+      <strong>\(x=300\cot\alpha\)</strong>
+      <p>从 O 看，最陡的射线恰好与圆相切。再抬高一点，射线就碰不到圆了。</p>
+      <strong>\(OP\perp CP,\quad\sin\alpha_{\max}=\dfrac{1}{2}\)</strong>
+      <small>此时船头与实际航迹垂直。改变偏角，比较白色箭头与虚线。</small>
+    </div>
+    <div hidden>
+      <h2>最短航程也要漂移 519.6 米</h2>
+      <p>切点处，航迹与水流夹角为 30°。船头垂直于航迹，所以从 AB 向上游也偏 30°。</p>
+      <strong>\(x_{\min}=300\cot30^\circ\)</strong>
+      <strong>\(=300\sqrt3\,\mathrm m\approx519.6\,\mathrm m\)</strong>
+      <p>继续偏转，船向下游的速度虽小了，横渡时间却变长了。</p>
+      <small>比较 30° 和 60°。固定河宽时，漂移最小的航线也最短。</small>
+    </div>
+    <div hidden>
+      <h2>换一条缓一些的河</h2>
+      <p>水流降到 1.25 m/s，河宽和船速不变。要在 B 下游 230 m 以内靠岸，船头该偏多少度？</p>
+      <small>先调到能靠岸，再找漂移最小的航向。可在航迹和速度圆之间切换。</small>
+      <div class="dr-live"></div>
+      <button class="dr-check" aria-expanded="false">查看最优解</button>
+      <div class="dr-proof" hidden>切线条件给出 \(\sin\alpha=1/1.25=0.8\)。船头向上游偏约 53.13°，最小漂移为 \(300\times0.6/0.8=225\,\mathrm m\)。</div>
+    </div>
+  </div>
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <aside class="notes">据《第一章 质点运动学》第 137–138 页改编。取均匀水流、平行直岸、恒定航向，忽略启停。为突出几何关系另设数值。偏角 θ 从横渡方向向上游量，和原课件从顺流方向量的角相差 90°。速度以 m/s 计，漂移 x=300(u−sinθ)/cosθ，导数为 300(u sinθ−1)/cos²θ，与切线法一致。滑块展示 0 至 60°，圆表示全部航向。末步 53° 是整度最优值。教学参考 https://phisicos.com/games/river-crossing/ 、https://sciencesimulations.com/en/simulations/physical-sciences/interactive-boat-river-crossing-simulation/ 、https://www.youtube.com/watch?v=vEWHjabmfzE 。水纹与几何构图参考 https://www.metmuseum.org/art/collection/search/53783 、https://www.moma.org/documents/moma_catalogue_2073_300297028.pdf 。</aside>
+</section>
+</div></div>
 <p id="failure" hidden role="alert"></p>
 <script type="module" src="./summit.js"></script>
 </body></html>
