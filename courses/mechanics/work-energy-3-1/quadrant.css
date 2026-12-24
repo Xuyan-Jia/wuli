@@ -1,0 +1,32 @@
+#we-3-1-04{background:#fbf4e4;color:#123843;font:40px/1.46 "Noto Serif CJK SC","Songti SC",serif}
+#we-3-1-04 *{box-sizing:border-box}
+#we-3-1-04 .quad-art{position:absolute;inset:0 auto 0 0;width:832px}
+#we-3-1-04 svg{width:832px;height:900px;max-width:none;max-height:none;display:block;margin:0}
+#we-3-1-04 svg text{font:italic 46px Georgia,serif;fill:#ffdfa5;stroke:#102f40;stroke-width:6px;paint-order:stroke;stroke-linejoin:round}
+#we-3-1-04 svg .q-radius{font:43px Georgia,serif}
+#we-3-1-04 svg .q-arrow{fill:#ffad8d}
+#we-3-1-04 svg .q-displacement{fill:#92f6ee}
+#we-3-1-04 .q-key{position:absolute;bottom:66px;left:58px;right:48px;display:flex;justify-content:space-around;color:#ffe1ac;font-size:40px}
+#we-3-1-04 .q-key span:before{content:"";display:inline-block;width:33px;height:5px;vertical-align:middle;background:currentColor;margin-right:13px}
+#we-3-1-04 .q-key span:nth-child(2){color:#92f6ee}
+#we-3-1-04 .q-key span:last-child{color:#ffad8d}
+#we-3-1-04 .q-page{position:absolute;left:890px;top:58px;width:650px}
+#q-top{display:flex;justify-content:space-between;border-bottom:1px solid #a3ad9f;font:27px/1.35 "Noto Sans CJK SC",sans-serif;padding-bottom:15px;letter-spacing:2px;color:#486260}
+#we-3-1-04 .q-part{display:none}
+#we-3-1-04[data-cut="0"] .q0,#we-3-1-04[data-cut="1"] .q1,#we-3-1-04[data-cut="2"] .q2,#we-3-1-04[data-cut="3"] .q3{display:block}
+#we-3-1-04 h1{font-size:66px;line-height:1.3;margin:36px 0 30px}
+#we-3-1-04 p{margin:20px 0;text-wrap:pretty}
+#we-3-1-04 .katex{font-size:1.05em}
+#we-3-1-04 .q-eq{font-size:46px;color:#9a391d;margin:26px 0}
+#we-3-1-04 .q-bottom{border-top:1px solid #a3ad9f;padding-top:20px;margin-top:30px;color:#115d5a}
+#we-3-1-04 .q-bottom p{margin:0 0 12px}
+#we-3-1-04 #q-diff{font-size:42px}
+#we-3-1-04 .q-dial>div{display:flex;justify-content:space-between;font:46px Georgia,serif;align-items:center;margin:24px 0}
+#q-total{color:#115d5a;font-weight:bold;font-variant-numeric:tabular-nums}
+#q-presets button{width:95px;font:41px/1.55 Georgia,serif;color:#103945;background:none;cursor:pointer;border:1px solid #7e9895;border-radius:4px}
+#q-presets button:is(:hover,[aria-pressed=true]){background:#134956;color:#fff3dc}
+#q-presets button:focus-visible{outline:4px solid #a74e33;outline-offset:2px}
+
+#we-3-1-04 .q3 .q-eq{margin:19px 0}
+#we-3-1-04 .q3 .q-bottom{margin-top:24px;padding-top:14px}
+#we-3-1-04 #q-exact{margin:10px 0 0}

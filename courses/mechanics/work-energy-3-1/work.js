@@ -1,3 +1,4 @@
+import { mountQuadrant } from './quadrant.js';
 import { mountLift } from './lift.js';
 import { mountProjection } from './projection.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -47,3 +48,5 @@ for (const name of ['fragmentshown','fragmenthidden','slidechanged']) deck.on(na
 mountProjection(deck);
 
 mountLift(deck);
+
+mountQuadrant(deck);

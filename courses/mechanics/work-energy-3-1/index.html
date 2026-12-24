@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./work.css">
 <link rel="stylesheet" href="./projection.css">
 <link rel="stylesheet" href="./lift.css">
+<link rel="stylesheet" href="./quadrant.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -259,6 +260,78 @@
       <button type="button" data-speed="0">地面</button>
       <button type="button" data-speed="2">货梯</button>
       <button type="button" data-speed="4">快梯</button>
+    </div>
+  </div>
+</section>
+<section id="we-3-1-04" data-cut="0" aria-label="变力做功与微元法">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="quad-art" data-layout-unit>
+    <svg viewBox="0 0 832 900" aria-label="从 a 到 b 的四分之一圆弧，金色为路径，青色为位移，朱红色为切向力" role="img">
+      <defs>
+        <radialGradient id="q-night" cx=".57" cy=".54" r=".65"><stop stop-color="#154657"/><stop offset=".8" stop-color="#092537"/><stop offset="1" stop-color="#091e2c"/></radialGradient>
+        <radialGradient id="q-brass"><stop stop-color="#ffe8a2"/><stop offset=".45" stop-color="#b07135"/><stop offset=".85" stop-color="#724424"/><stop offset="1" stop-color="#ebbd70"/></radialGradient>
+        <pattern id="q-etch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(37)"><path stroke="#ffdc92" opacity=".4" d="M0 0V7"/></pattern>
+        <marker id="q-coral" markerUnits="userSpaceOnUse" orient="auto" refX="23" refY="12" markerWidth="25" markerHeight="24"><path fill="#ff916e" d="M0 0L24 12L0 24L6 12Z"/></marker>
+        <marker id="q-mint" markerUnits="userSpaceOnUse" orient="auto" refX="23" refY="12" markerWidth="25" markerHeight="24"><path fill="#89f3e6" d="M0 0L24 12L0 24L6 12Z"/></marker>
+      </defs>
+      <rect width="832" height="900" fill="url(#q-night)"/>
+      <g id="q-stars"></g>
+      <g id="q-engraving" transform="translate(630 650)">
+        <path d="M-527 0A527 527 0 0 1 0 -527V-503A503 503 0 0 0 -503 0Z" fill="url(#q-etch)"/>
+        <g id="q-grid" fill="none" stroke="#e6c58d"></g>
+        <path stroke="#e6c58d" stroke-width="2" stroke-dasharray="9 8" d="M-559 0H86M0 -559V70" opacity=".7"/>
+        <path fill="none" stroke="#e6c58d" d="M-55 0v-55h55"/>
+        <circle r="34" fill="#0b2636" stroke="#cf9a55" stroke-width="2"/>
+        <path fill="#efc480" d="M0 -56L9 -9L56 0L9 9L0 56L-9 9L-56 0L-9 -9Z"/>
+        <circle r="13" fill="url(#q-brass)"/>
+      </g>
+      <path d="M200 650A430 430 0 0 1 630 220" fill="none" stroke="#ffc974" stroke-width="9"/>
+      <g id="q-motion"></g>
+      <g class="q-letter">
+        <text x="183" y="711">a</text><text x="653" y="177">b</text><text x="672" y="706">O</text>
+      </g>
+      <text class="q-radius" x="391" y="707" text-anchor="middle">R = 4 m</text>
+    </svg>
+    <div class="q-key"><span>圆弧路径</span><span>位移</span><span>切向力</span></div>
+  </div>
+  <div class="q-page">
+    <header id="q-top">第三章　功和能　 /　 § 3.1　功 <span>04</span></header>
+    <div class="q-part q0">
+      <h1 id="q-title">力的大小没变，<br>能按恒力算吗？</h1>
+      <p id="q-model">质点沿四分之一圆弧从 \(a\) 到 \(b\)。某力大小恒为 \(2\,\mathrm N\)，始终沿运动方向。</p>
+      <p id="q-guess">若用起点的力乘上总位移在该力方向上的投影，得到</p>
+      <p class="q-eq" id="q-first">\(\boldsymbol F_a\cdot\Delta\boldsymbol r=8\,\mathrm J\)</p>
+      <p class="q-bottom" id="q-question">这个结果会不会偏小？</p>
+    </div>
+    <div class="q-part q1">
+      <h1 id="q-local">把圆弧分成小段</h1>
+      <p id="q-chord">用弦表示每段的位移，用段首的力近似代替这一段的变力。</p>
+      <p class="q-eq" id="q-piece">\(\Delta A_i\approx\boldsymbol F_i\cdot\Delta\boldsymbol r_i\)</p>
+      <p id="q-distinguish">弧长 \(\Delta s_i\) 是路程，弦长 \(|\Delta\boldsymbol r_i|\) 是位移的大小。</p>
+      <p class="q-bottom" id="q-why">分段越细，弧与弦越接近，段内力的方向变化也越小。</p>
+    </div>
+    <div class="q-part q2">
+      <h1 id="q-sum-title">逐段求和</h1>
+      <p id="q-task">等分为 \(n\) 段，取各段起点处的力。图中最多画出四支力箭头。</p>
+      <p class="q-eq" id="q-sum">\(A_n=\displaystyle\sum_{i=1}^{n}\boldsymbol F_i\cdot\Delta\boldsymbol r_i\)</p>
+      <div class="q-dial" data-no-advance>
+        <div><output id="q-count"></output><output id="q-total" aria-live="polite"></output></div>
+        <div id="q-presets" aria-label="等分段数">
+          <button type="button">1</button><button type="button">2</button><button type="button">4</button><button type="button">8</button><button type="button">16</button><button type="button">32</button>
+        </div>
+      </div>
+      <p class="q-bottom" id="q-limit-ask">段数加倍，近似值趋向多少？</p>
+    </div>
+    <div class="q-part q3">
+      <h1 id="q-limit">从求和到积分</h1>
+      <p id="q-refine">让最长一段的弧长趋于零。</p>
+      <p class="q-eq" id="q-diff">\(\mathrm dA=\boldsymbol F\cdot\mathrm d\boldsymbol r=F\cos\theta\,\mathrm ds\)</p>
+      <p id="q-theta">\(\theta\) 是力与元位移的夹角。</p>
+      <p class="q-eq" id="q-integral">\(A=\displaystyle\int_{a(L)}^b\boldsymbol F\cdot\mathrm d\boldsymbol r\)</p>
+      <div class="q-bottom">
+        <p id="q-tangent">本例中，\(\theta=0\)，故 \(A=F\cdot\frac{\pi R}{2}\)。</p>
+        <p class="q-eq" id="q-exact">\(A=4\pi\,\mathrm J\approx12.566\,\mathrm J\)</p>
+      </div>
     </div>
   </div>
 </section>
