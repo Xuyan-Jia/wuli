@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./railmap.css">
 <link rel="stylesheet" href="./drizzle.css">
 <link rel="stylesheet" href="./strobe.css">
+<link rel="stylesheet" href="./shelter.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -226,6 +227,61 @@
   </div>
   <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
   <aside class="notes">吴百诗《大学物理》上册第 19 页式（1.57），原课件第 125–126 页。与 P01 对照。地面系 x=4t，车厢系 x′=−At²/2，均有 y=5t−5t²。两图横向构图起点不同，比例一致。标点为等时间间隔的历史位置，斜向下箭头为合加速度，非速度或力。第三步可停在最高点，此时车上看球仍有向左的速度。A=0 只意味着两参考系测得的加速度相同。推导适用于任意平移，算例才要求 A 恒定。末题取回到发射高度的瞬间为终点，目标是标记，不模拟碰撞。演示参考 Rutgers https://demos.physics.rutgers.edu/index.php?d=99 、MIT 频闪实验 https://www.youtube.com/watch?v=SmEevo_PL7k 、靶标互动 https://www.geogebra.org/m/kNx2CjFG 。原创画面参考 Ivo Pannaggi《飞驰的列车》及 Herbert Bayer 的海报 https://www.moma.org/collection/works/6566 。</aside>
+</section>
+<section class="shelter" id="mk-1-6-05" data-step="0" data-background-color="#0e252e">
+  <header>§ 1.6　相对运动　 /　 速度变换的应用<span>05　 /　 挡雨实验</span></header>
+  <h1>车开得越快，木板越不容易淋雨？</h1>
+  <div class="sh-lab">
+    <canvas width="1760" height="1040" aria-label="货车向右行驶，水平木板紧贴前方挡板。车上看雨线向左下倾斜，虚线标记擦过挡板顶端的边界。"></canvas>
+    <div class="sh-row"><button class="sh-run">播放</button><label for="sh-u">车速</label><input id="sh-u" type="range" min="0" max="9" step=".5" value="3"><output></output><button class="sh-reset">复位</button></div>
+    <div class="sh-read"><span></span><span></span></div>
+  </div>
+  <div class="sh-story">
+    <div>
+      <h2>先猜哪一端会先淋雨</h2>
+      <p>雨相对地面以 5 m/s 竖直下落。货车向右匀速行驶，长 1 m 的木板平放在车厢里，紧靠前挡板。</p>
+      <p>挡板顶端高出板面 1 m。如果从能遮住整块板的高速逐档降低车速，哪一端先淋雨？</p>
+      <div class="sh-vote"><button>左端</button><button>同时</button><button>右端</button></div>
+      <small aria-live="polite">只考虑直达板面的雨滴，忽略气流扰动和飞溅。</small>
+    </div>
+    <div hidden>
+      <h2>站在货车上看雨</h2>
+      <p>取向右、向上为正。货车以速率 \(u\) 向右行驶，速度单位为 m/s。</p>
+      <strong>\(\vec v_{\text{雨/车}}=\vec v_{\text{雨/地}}-\vec v_{\text{车/地}}\)</strong>
+      <strong>\((0,-5)-(u,0)=(-u,-5)\)</strong>
+      <p>沿着擦过挡板顶端的雨线往下看。它与挡板之间，是雨滴到不了的区域。</p>
+      <small>拖动车速，观察这条边界在板面高度处的位置。</small>
+    </div>
+    <div hidden>
+      <h2>雨滴下落 1 米，要多久？</h2>
+      <p>在车上看，雨滴的竖直分速度大小仍为 5 m/s。下落高度 \(h=1\,\mathrm m\) 需要</p>
+      <strong>\(\displaystyle \Delta t=\frac{h}{v_{\text{雨}}}=0.20\,\mathrm s\)</strong>
+      <p>同一段时间里，雨滴向左移动</p>
+      <strong>\(d=u\,\Delta t\)</strong>
+      <div class="sh-calc"></div>
+      <small>比较遮雨长度 \(d\) 和木板长度 \(\ell\)。</small>
+    </div>
+    <div hidden>
+      <h2>刚好遮到木板左端</h2>
+      <p>要遮住整个上表面，边界必须落在左端或更远处。</p>
+      <strong>\(\displaystyle d=\frac{uh}{v_{\text{雨}}}\ge\ell\)</strong>
+      <strong>\(\displaystyle u\ge\frac{\ell}{h}v_{\text{雨}}=5\,\mathrm{m/s}\)</strong>
+      <p>临界时 \(d=h\)，雨线与竖直方向成 \(45^\circ\)。</p>
+      <small>理想模型中，5 m/s 刚好遮住。再快一些，遮雨区才会超过木板左端。</small>
+    </div>
+    <div hidden>
+      <h2>换一块更长的木板</h2>
+      <p>挡板高度和雨速不变，木板加长到 1.4 m。调节车速，找出刚好遮住整块木板的最小值。</p>
+      <div class="sh-hint" aria-live="polite"></div>
+      <button class="sh-check" aria-expanded="false">查看推导</button>
+      <div class="sh-proof" hidden>
+        <strong>\(\displaystyle u_{\min}=\frac{1.4}{1}\times5=7\,\mathrm{m/s}\)</strong>
+        <small>下落时间仍是 0.20 s。木板长了 40%，临界车速也要提高 40%。</small>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <aside class="notes">选自《第一章 质点运动学》课件第 127 页，呼应 §1.6 P03 和吴百诗《大学物理》上册式（1.55）。每一档表示独立的匀速稳态。挡板足够宽，点状雨滴等速，碰到挡板即被截住。虚线为极限轨迹，恰好经过顶端的雨滴被挡住。d 为几何遮雨长度，可超过木板长度。蓝色段表示当前能直接淋到雨的范围，不追踪积水。末步为变式。课堂模型不作为实际驾驶建议。原创绘图和交互，教学参考 https://www.construct.net/en/free-online-games/rain-man-problemrelative-65331/play 和 https://www.youtube.com/watch?v=65--5xP1zYE 。车辆造型参考 https://commons.wikimedia.org/wiki/File:GMC_W4500_dblcab.jpg ，夜雨配色参考川濑巴水《新大桥》 https://collections.lacma.org/object/88120 。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

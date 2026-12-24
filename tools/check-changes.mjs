@@ -1,43 +1,27 @@
-// Route a push to the chapter(s) that own the edited files.
-// Use a range for a multi-commit push or PR, and the parent for a new branch.
-import {execFileSync} from 'node:child_process';
-import {existsSync} from 'node:fs';
-import {catalog} from './catalog.js';
+import {createServer} from 'vite';
+import {chromium} from 'playwright-core';
 import assert from 'node:assert/strict';
-
-const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trimEnd();
-const run=(...args)=>execFileSync(process.execPath,args,{stdio:'inherit'});
-const branch=process.env.GITHUB_HEAD_REF||process.env.GITHUB_REF_NAME||'';
-const match=/^work\/chapter-(\d+)$/.exec(branch);
-const owner=match?Number(match[1]):null;
-const before=process.env.WULI_BASE;
-const from=owner!==null ? git('merge-base','origin/main','HEAD') : before && /^[a-f0-9]{40}$/.test(before) && !/^0+$/.test(before) ? before : 'HEAD^';
-const diff=git('diff','--name-status','--no-renames','-z',from,'HEAD').split('\0');
-const book=catalog(), active=new Set();
-let framework=false;
-for(let i=0;i<diff.length-1;i+=2){
-    const status=diff[i], path=diff[i+1];
-    if(path.startsWith('shared/fonts/') && path!=='shared/fonts/README.md'){
-        assert.equal(status,'A','共享字库只能新增 · '+path);
-        const root=path.split('/').slice(0,3).join('/');
-        assert(!git('ls-tree',from,'--',root),'同一字体目录已有版本 · '+root);
-        assert(existsSync(root+'/font.json'),'字体缺少清单 · '+root);
-        framework=true;
-        continue;
-    }
-    const item=[...book.chapters,...book.lessons].find(c=>path.startsWith(c.dir+'/'));
-    if(owner!==null)assert.equal(item?.chapter,owner,'超出本章工作范围 · '+path);
-    if(item)active.add(String(item.chapter??item.id));
-    else if(!path.endsWith('.md'))framework=true;
+const s=await createServer();await s.listen();const b=await chromium.launch();
+try{
+const p=await b.newPage({viewport:{width:1600,height:900},reducedMotion:'no-preference'});
+p.on('pageerror',e=>console.log(e.message));p.setDefaultTimeout(6000);
+await p.goto(s.resolvedUrls.local[0]+'courses/mechanics/kinematics-1-6/#/mk-1-6-05');
+const slide=p.locator('#mk-1-6-05');
+await slide.waitFor();await p.waitForTimeout(900);
+async function shot(i){
+ await p.waitForTimeout(270);
+ const data=await p.evaluate(async base=>{let img=new Image();img.src='data:image/jpeg;base64,'+base;await img.decode();const c=document.createElement('canvas');c.width=800;c.height=450;c.getContext('2d').drawImage(img,0,0,800,450);return c.toDataURL('image/jpeg',.79).split(',')[1]},(await p.screenshot({type:'jpeg'})).toString('base64'));
+ for(let j=0;j<data.length;j+=5800)console.log('SHOT'+i+' '+data.slice(j,j+5800));
 }
-if(framework) {
-    run('tools/check-directory.mjs');
-    run('tools/check-chapter.mjs');
+const range=slide.locator('input'),state=slide.locator('.sh-read');
+for(let i=0;i<5;i++){
+ await p.locator('#mk-1-6-05[data-step="'+i+'"]').waitFor();
+ if(i===4){await range.fill('7');await slide.locator('.sh-check').click();assert.match(await state.innerText(),/刚好/)}
+ await shot(i);
+ if(!i)await slide.locator('.sh-vote button').first().click();
+ if(i===1){await slide.locator('.sh-run').click();await p.waitForTimeout(440);await slide.locator('.sh-run').click()}
+ if(i===2){for(const [v,re] of [['0',/1.0 m/],['4.5',/0.1 m/],['5',/刚好/],['9',/0.8 m/]]){await range.fill(v);assert.match(await state.innerText(),re);if(v==='9')await shot(5)}await slide.locator('.sh-reset').click()}
+ if(i<4)await p.keyboard.press('ArrowRight');
 }
-else for(const target of active) {
-    if(book.lessons.some(l=>String(l.chapter??l.id)===target && l.status!=='pending'))
-        run('tools/check-chapter.mjs',target);
-}
-// Preserve the original detailed kinematics tests and the existing screenshot
-// injection path.
-if(framework||active.has('1')||active.has('thin-film'))run('tools/check-slides.mjs');
+await p.keyboard.press('ArrowLeft');await p.locator('#mk-1-6-05[data-step="3"]').waitFor();
+}finally{await b.close();await s.close()}

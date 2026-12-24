@@ -1,0 +1,24 @@
+.reveal .slides .shelter{background:radial-gradient(ellipse at 26% 42%,#1c4148,#0e252e 67%);color:#fff5df;text-align:left;font:33px/1.54 "PingFang SC","Noto Sans CJK SC",sans-serif}
+.shelter *{box-sizing:border-box}
+.shelter [hidden]{display:none!important}
+.shelter header{position:absolute;top:34px;left:62px;right:62px;border-bottom:1px solid #547179;padding-bottom:13px;color:#bad6d6;font-size:24px;letter-spacing:3px}
+.shelter header span{float:right}
+.reveal .shelter h1{position:absolute;top:96px;left:57px;font:600 73px/1.36 "Zhuque Fangsong","Songti SC",serif;letter-spacing:2px}
+.sh-lab{position:absolute;left:53px;top:212px;width:880px}
+.shelter canvas{display:block;width:880px;height:520px;border-radius:13px;outline:1px solid #557984}
+.sh-row,.sh-read,.sh-vote{display:flex;gap:18px;align-items:center}
+.sh-row,.sh-read{font-size:27px;margin-top:19px;justify-content:space-between;font-variant-numeric:tabular-nums}
+.sh-read{color:#bce4e1;margin-top:11px}
+.sh-read span+span{color:#ffd385}
+.shelter button{font:500 27px/1.4 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#fff2d6;cursor:pointer;background:#1c414a;border:1px solid #839da2;padding:7px 20px;border-radius:6px}
+.shelter button:hover,.shelter button[aria-pressed=true]{background:#ffca78;color:#0c2732}
+.sh-row input{flex:1;accent-color:#ffcb73;cursor:ew-resize}
+.sh-row output{width:128px;color:#ffdc99}
+.sh-story{position:absolute;left:976px;top:221px;width:572px}
+.reveal .shelter h2{font:600 39px/1.4 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#88ecdc;margin:0 0 26px}
+.reveal .shelter p{font:inherit;margin:20px 0}
+.shelter strong{display:block;font:500 38px/1.45 serif;color:#ffcf84;margin:25px 0}
+.shelter .katex{font-size:1.04em}
+.shelter small,.sh-hint,.sh-calc{display:block;color:#c1dcdf;font:29px/1.54 "PingFang SC","Noto Sans CJK SC",sans-serif;margin:23px 0}
+.sh-calc,.sh-hint{color:#8eeedf;font-size:31px}
+.sh-vote button{min-width:142px;font-size:30px}
