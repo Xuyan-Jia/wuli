@@ -1,0 +1,26 @@
+#th-8-1-02{color:#102e37;background:radial-gradient(ellipse at 28% 52%,#fffefa,#f7f2e8 72%);--rust:#994016;--song:"Songti SC","Noto Serif CJK SC",serif}
+#th-8-1-02 .gas-label{position:absolute;left:86px;top:58px;font:27px var(--song);letter-spacing:3px;color:var(--rust)}
+#th-8-1-02 h1{position:absolute;left:82px;top:109px;font:600 68px/1.25 var(--song);letter-spacing:2px}
+.gas-figure{position:absolute;top:195px;left:44px;width:800px;height:510px}
+#th-8-1-02 .gas-figure :is(img,svg){position:absolute;inset:0;width:100%;height:100%;margin:0;max-width:none;max-height:none}
+#g-atoms{position:absolute;left:442px;top:91px;width:340px;height:340px;border-radius:50%;visibility:hidden}
+#th-8-1-02 .g-main{position:absolute;left:885px;top:263px;width:686px}
+#th-8-1-02 h2{font:600 51px/1.35 var(--song);color:var(--rust)}
+#th-8-1-02 .g-main p{font-size:41px;line-height:1.62;margin-top:32px}
+#th-8-1-02 .g-bottom{position:absolute;top:739px;left:84px;right:84px;border-top:2px solid #a3afa9;padding-top:28px}
+#th-8-1-02 .g-bottom p{font:600 40px/1.5 var(--song)}
+#th-8-1-02 .g-stage,.g-steps{display:none}
+#th-8-1-02[data-view="0"] .g-a,#th-8-1-02[data-view="1"] .g-b,#th-8-1-02[data-view="2"] .g-c,#th-8-1-02[data-view="3"] .g-d{display:block}
+.g-inputs{position:absolute;top:658px;left:102px;display:flex;gap:31px;align-items:center}
+#g-temperatures,.g-movie{display:flex;gap:12px;align-items:center}
+#th-8-1-02 button{font:29px/1.25 system-ui;color:#1a4148;border:1.5px solid #587175;background:transparent;border-radius:7px;padding:9px 17px;cursor:pointer}
+#th-8-1-02 button[aria-pressed=true]{color:#fff9e8;background:#103b43}
+#th-8-1-02 button:hover{border-color:#be5019;box-shadow:0 0 0 2px #be5019}
+#th-8-1-02 input{width:142px;accent-color:#a7451b}
+#th-8-1-02 .g-hint{font-size:26px;color:#475f62}
+#th-8-1-02[data-view="0"] #g-temperatures{display:none}
+#th-8-1-02[data-view="0"] .g-inputs{left:310px}
+#th-8-1-02:is([data-view="0"],[data-view="1"]) .g-movie,#th-8-1-02:is([data-view="2"],[data-view="3"]) .g-hint{display:none}
+#th-8-1-02:is([data-view="2"],[data-view="3"]) #g-atoms{visibility:visible}
+.g-model{display:none;position:absolute;top:229px;left:504px;color:#344f58;font-size:22px}
+#th-8-1-02:is([data-view="2"],[data-view="3"]) .g-model{display:block}

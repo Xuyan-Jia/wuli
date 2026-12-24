@@ -83,3 +83,5 @@ function sync(){
 for(const name of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(name,sync);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 sync();
+import {bindGas} from './gas.js';
+bindGas(deck);
