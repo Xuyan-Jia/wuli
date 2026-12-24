@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./cart.css">
   <link rel="stylesheet" href="./pair.css">
   <link rel="stylesheet" href="./lift.css">
+  <link rel="stylesheet" href="./blocks.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -545,6 +546,74 @@
           <p id="lift-pressure">支持力与压力各为 <output id="lift-n"></output>。</p>
           <p id="lift-attract">球与地球间的引力各为 20 N。</p>
           <p id="lift-result">每对相互作用力始终等大反向。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-1-09" data-background-color="#f7efdd" aria-label="例 2.1 相邻物块的接触力">
+    <div class="blocks-lab" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <p id="blocks-head">§ 2.1　牛顿运动三定律　 /　例 2.1</p>
+      <h2 id="blocks-title">两物块之间的推力有多大？</h2>
+      <p id="blocks-given">两物块紧靠在光滑水平面上，水平推力 \(F=10\,\mathrm{N}\)。</p>
+      <svg class="blocks-art" viewBox="0 0 1600 350" role="img" aria-label="从左侧推 A，A 与 B 紧靠">
+        <defs>
+          <pattern id="blocks-hatch" width="18" height="18" patternUnits="userSpaceOnUse">
+            <path d="M0 18L18 0" stroke="#8c8979" stroke-width="2"/>
+          </pattern>
+        </defs>
+        <path d="M80 290H1520v22H80Z" fill="url(#blocks-hatch)"/>
+        <path d="M80 290H1520" stroke="#122f43" stroke-width="5"/>
+        <g class="blocks-split">
+          <rect x="762" y="282" width="166" height="34" fill="#f7efdd"/>
+          <path d="M845 106V310" stroke="#776e5e" stroke-width="2" stroke-dasharray="8 9"/>
+        </g>
+        <g id="blocks-border" fill="none" stroke="#284e6f" stroke-width="4" stroke-dasharray="13 9">
+          <rect x="475" y="24" width="650" height="304" rx="12"/>
+        </g>
+        <g id="blocks-a">
+          <rect width="360" height="240" fill="#9f301c"/>
+          <path fill="#cd4322" d="M15 16H345V232H15Z"/>
+          <path fill="#f26c27" d="M33 40H327V222H33Z"/>
+          <path fill="#ffaf51" d="M52 65H308V212H52Z"/>
+          <text x="180" y="138">A</text><text x="180" y="192">6 kg</text>
+        </g>
+        <g id="blocks-b">
+          <rect width="240" height="200" fill="#102e53"/>
+          <path fill="#13528b" d="M12 12H228V194H12Z"/>
+          <path fill="#147d9c" d="M24 26H216V186H24Z"/>
+          <path fill="#77d4d6" d="M36 44H204V179H36Z"/>
+          <text x="120" y="108">B</text><text x="120" y="161">4 kg</text>
+        </g>
+        <g id="blocks-push"><path/><text/></g>
+        <g id="blocks-on-a" fill="#085774"><path/><text/></g>
+        <g id="blocks-on-b" fill="#a93418"><path/><text/></g>
+      </svg>
+      <p id="blocks-label" class="blocks-split">水平受力图</p>
+      <div class="blocks-notes">
+        <div>
+          <h3 id="blocks-q">向右推 A，求两物块的加速度和 A 对 B 的推力。</h3>
+          <p id="blocks-vote">先猜一猜，A 会把全部 10 N 都传给 B 吗？</p>
+        </div>
+        <div>
+          <h3 id="blocks-system">取 A、B 为整体，向右为正</h3>
+          <p id="blocks-sum">竖直方向受力平衡。水平方向上，两物块间的内力相互抵消。</p>
+          <p id="blocks-acc">\(F=(m_A+m_B)a\qquad a=\dfrac{10}{6+4}\,\mathrm{m/s^2}=1\,\mathrm{m/s^2}\)</p>
+        </div>
+        <div>
+          <h3 id="blocks-separate">单独研究 B，求接触力</h3>
+          <p id="blocks-contact">\(F_{A\to B}=m_Ba=4\,\mathrm N\)　　 方向向右，反作用力向左。</p>
+          <p id="blocks-check">再看 A，向右的合力为 \(10\,\mathrm N-4\,\mathrm N=6\,\mathrm N=m_Aa\)。</p>
+        </div>
+        <div>
+          <div class="blocks-toggle" data-no-advance>
+            <h3 id="blocks-swap">换一侧推，接触力会变吗？</h3>
+            <button type="button">向右推 A</button><button type="button">向左推 B</button>
+          </div>
+          <output id="blocks-answer" aria-live="polite"></output>
+          <p id="blocks-rule">加速度大小不变。只靠接触力加速的物块质量越大，接触力就越大。</p>
         </div>
       </div>
     </div>

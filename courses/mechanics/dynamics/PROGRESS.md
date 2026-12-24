@@ -117,3 +117,16 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 参考 [OpenStax 电梯受力分析](https://openstax.org/books/college-physics-2e/pages/4-7-further-applications-of-newtons-laws-of-motion)、[电梯测力视频](https://www.youtube.com/watch?v=-s6s5SaArLE) 与 [Elevator Mini Lab](https://www.physicsphunhouse.com/physics/ElevatorMiniLabhonors.pdf) 的预测和读数比较，将秤的读数转成可调的力箭头。构图参考[广重版画](https://www.metmuseum.org/art/collection/search/56411)的远近层次与[美国国会图书馆摩天楼影像](https://www.loc.gov/item/today-in-history/may-01/)的竖向节奏。窗景、轿厢、球和交互均由本节代码绘制，无外部资源依赖。
 
 下一页建议用教材例 2.1 相邻两物块衔接整体与隔离法，交代选轴和投影，继续补足第二定律的应用。
+
+### P09 两物块之间的推力有多大？
+
+吴百诗《大学物理》上册第 28 页例 2.1 与想想看 2.3。假定地面为惯性系，两物块按质点平动处理，保持接触。图中只画水平力，每牛顿 24 个逻辑像素。橙色表示 A 施加的接触力，蓝色表示 B 施加的接触力。
+
+1. 先预测 10 N 会不会全部传给 B。若学生认为会，追问 A 的合力是多少。
+2. 向右为正。两物块有共同加速度，取整体列式，内力相消，得到 1 m/s²，方向向右。
+3. 图上断开地面，分列两个受力图，实际物块仍接触。单独看 B 得到 A 对 B 的推力为 4 N。交换施力和受力物体，回到 A 检查合力。
+4. 先预测再切换施力侧。向左推 B 时加速度为 −1 m/s²，靠接触力加速的是 6 kg 的 A，接触力为 6 N。两次比较保持总质量和推力大小不变。可追问为什么两个物块的接触力方向都没有改变。
+
+参考 [Forces Between 2 Blocks](https://www.youtube.com/watch?v=hFkcCUzau38) 的两物块问题、[PhET 力与运动基础](https://phet.colorado.edu/en/simulations/forces-and-motion-basics) 的可控施力思路，以及 [MoMA 馆藏 Josef Albers《Joy》](https://www.moma.org/collection/works/90996) 的嵌套色面。图形和交互为本页原创，无需联网。
+
+后续核对第 29 页过渡内容、原课件与学校习题，检查 §2.1 余下知识点再开新节。

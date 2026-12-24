@@ -1,0 +1,26 @@
+.blocks-lab {position:absolute;inset:0;color:#132f44;background:#f7efdd;font-size:40px;line-height:1.5}
+.blocks-lab>p,.reveal #blocks-title,.blocks-notes {position:absolute;left:90px;right:80px}
+#blocks-head {top:46px;letter-spacing:3px;color:#665443;font-size:26px}
+.reveal #blocks-title {top:91px;font:700 68px/1.35 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:3px}
+#blocks-given {top:192px}
+.blocks-art {position:absolute;left:0;top:257px;width:1600px;height:350px;fill:#112d44;pointer-events:none}
+.blocks-art text {text-anchor:middle;font:44px Georgia,"Times New Roman",serif}
+.blocks-art text:first-of-type:is(#blocks-a *,#blocks-b *) {font:italic 700 75px Georgia,serif}
+.blocks-lab:not([data-step="1"]) #blocks-border,.blocks-notes>div {display:none}
+.blocks-notes {top:605px}
+.blocks-notes h3 {font:700 46px/1.35 "Noto Serif CJK SC","Songti SC",serif;color:#973718}
+.blocks-notes p,.blocks-notes output {display:block;margin-top:14px}
+.blocks-lab[data-step="0"] .blocks-notes>div:first-child,
+.blocks-lab[data-step="1"] .blocks-notes>div:nth-child(2),
+.blocks-lab[data-step="2"] .blocks-notes>div:nth-child(3),
+.blocks-lab[data-step="3"] .blocks-notes>div:last-child {display:block}
+#blocks-vote {margin-top:32px;font-size:46px}
+#blocks-acc,#blocks-answer {color:#075770;font-size:42px}
+.blocks-toggle {display:flex;gap:20px;align-items:center}
+.blocks-toggle h3 {margin-right:45px}
+.blocks-toggle button {font:inherit;color:#12344b;border:2px solid;background:transparent;padding:2px 24px;cursor:pointer}
+.blocks-toggle button[aria-pressed=true] {background:#153a53;color:#fff3d9;border-color:#153a53}
+.blocks-toggle button:hover {outline:3px solid #ad401c;outline-offset:3px}
+.blocks-lab:is([data-step="0"],[data-step="1"]) .blocks-split {display:none}
+#blocks-label {top:295px;left:695px;width:300px;text-align:center;color:#65503b;letter-spacing:4px;font-size:35px}
+#blocks-answer {font-size:40px}
