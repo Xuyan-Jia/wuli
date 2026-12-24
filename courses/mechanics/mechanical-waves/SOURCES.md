@@ -98,3 +98,12 @@
 - 参考 [GeoGebra 的 WaveGraphs](https://www.geogebra.org/m/j6d56jNM) 和 [波速推导演示视频](https://www.youtube.com/watch?v=O9cRDGsDKwU)，把读图设计成半周期预测与同步验证。
 - [PhET 绳波](https://phet.colorado.edu/en/simulations/wave-on-a-string)启发定点观测、慢放与逐时刻回看。教师可在四分之一周期暂停，先猜方向再拖动检查。
 - 参考[马雷的连续摄影](https://www.metmuseum.org/art/collection/search/265094)与 [Len Lye 的彩色实验电影](https://www.moma.org/collection/works/303601)，在深色底上以初始虚影、等时刻痕迹和色彩区分两种运动。图形与程序原创，不加载外部媒体。
+
+## §7.1 P10　频率加倍，波也跑得更快吗？
+
+结合精简版第 12–14 页，先比较同一时间的波前，再用理想柔弦的波速解释。第三步由学生找出等波长、不同波速的条件。模型参照 [OpenStax §16.3](https://openstax.org/books/university-physics-volume-1/pages/16-3-wave-speed-on-a-stretched-string)。
+
+- [PhET 绳波实验](https://phet.colorado.edu/en/simulations/wave-on-a-string)与 [Wave Speed Demo: Rope](https://www.youtube.com/watch?v=klN2-bCzJb4)启发同时起振、共用时钟和慢放比对。两根弦放在同一标尺下，保留全程可回看的对照。
+- 从 [Berenice Abbott 的周期性直波照片](https://www.metmuseum.org/art/collection/search/265861)借鉴亮纹与暗场的对比，从 [Gego 的线雕塑](https://www.moma.org/collection/works/132803)借鉴金属丝的细部光泽。图形和程序原创，不嵌入外部媒体。
+
+两根半无限长理想柔弦，线密度均为 0.010 kg/m。u = √(F/μ)，τ = t − x/u。τ < 0 时位移为零，之后位移为 A sin(2πντ)。纵向绘图放大，横向每米 130 逻辑像素。每次改变参数重算整个实验，不模拟突然改变张力或频率的瞬态。

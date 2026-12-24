@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="./section-view.css">
 <link rel="stylesheet" href="./wavelength.css">
 <link rel="stylesheet" href="./cycle.css">
+<link rel="stylesheet" href="./strings.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -229,6 +230,34 @@
   </div>
   <div class="wc-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">先问白点会不会跟着金环走。左图横轴是位置，右图横轴是时间，两个白点是同一质点的两种记录。蓝灰虚线是初始波形，金环始终跟随原来的那个波峰。慢放或拖到四分之一周期，请学生预测下一段白点的运动。半周期时 P 在波谷，金环走过半个波长。再过半周期，P 完成一次全振动，波形与初始重合。周期 T 是完成一次全振动所需的时间，频率 ν 是单位时间内全振动的次数，单位 Hz，稳定受迫振动时由波源决定。波速 u 是给定相位沿波线传播的速率，不能与质点竖直振动的速度混淆。追问若 T = 0.50 s、λ = 3.0 m，则 ν = 2.0 Hz，u = 6.0 m/s；此时 P 刚回到最高点，瞬时速度为零。</aside>
+</section>
+<section id="mw-7-1-10" data-step="0" data-background-color="#061725">
+  <header><p>§7.1　机械波的产生和传播</p><p>理想柔弦　 /　 位移放大　 /　 白环标记波前</p></header>
+  <h2>频率加倍，波也跑得更快吗？</h2>
+  <h2>张力变为四倍，波速怎样变？</h2>
+  <h2>波速不同，波长能相同吗？</h2>
+  <p class="sr-density">线密度 \(\mu=10\,\mathrm{g/m}\)</p>
+  <div class="sr-row sr-top"><span>甲</span><p>5 Hz<br>4 N</p></div>
+  <div class="sr-row sr-low" data-no-advance><span>乙</span><div>
+    <button type="button" id="sr-frequency" aria-label="切换乙弦的驱动频率"></button>
+    <button type="button" id="sr-force" aria-label="切换乙弦的张力"></button>
+  </div></div>
+  <canvas width="2400" height="840" role="img" aria-label="两根弦从左端同时起振，白环标出各自的波前。两行共用水平距离刻度。"></canvas>
+  <div class="sr-ctrl" data-no-advance>
+    <button type="button" id="sr-play">重播</button>
+    <input id="sr-time" type="range" min="0" max="200" value="200" aria-label="起振后的时间，毫秒">
+    <output for="sr-time"></output>
+    <button type="button" id="sr-reset">复位</button>
+  </div>
+  <div class="sr-copy" aria-live="polite">
+    <p>两弦的频率和张力都相同。试着改变乙弦的一个条件。</p>
+    <p>两列波的<strong>波前齐头并进</strong>。乙的频率加倍，波长减半。</p>
+    <p>乙的张力是甲的四倍，<strong>波速加倍</strong>。<span>弦上横波　\(u=\sqrt{F/\mu}\)</span></p>
+    <p>两列波的波长都是 <strong>4 m</strong>，波速分别为 <strong>20 m/s</strong> 和 <strong>40 m/s</strong>。</p>
+    <p>保持乙的张力为 <strong>16 N</strong>。点选乙的频率，让两列波的波长相同。</p>
+  </div>
+  <div class="sr-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">接上页 u = νλ。先提问，若只把乙的驱动频率加倍，两列波谁先到达 4 m？重播或拖动时间，白环是最先受到扰动的位置，不是同一个质点。两根弦均匀、足够长，做小振幅横振动。线密度取张紧后的质量除以长度，均为 0.010 kg/m。每次切换参数都从起振时刻重算，表示另一次独立实验。第一步同张力，波速均为 20 m/s，0.20 s 内同走 4 m，分别有 1 个和 2 个波长。第二步频率同为 5 Hz，乙张力变为 16 N，波速 40 m/s，波长 8 m。说明 F 为弦的张力，μ 为线密度；固定张力，若线密度加倍，波速变为原来的 1/√2。第三步点乙的频率切换到 10 Hz，或前进至第四步，得出同波长不同波速。理想柔弦模型忽略弯曲刚度和色散，不能将频率与波速无关推广到所有介质。慢放时屏幕时间不等于实验时间。</aside>
 </section>
 </div></div>
 <script type="module" src="./pulse.js"></script>

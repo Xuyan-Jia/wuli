@@ -1,3 +1,4 @@
+import {bindStrings} from './strings.js';
 import {bindCycle} from './cycle.js';
 import {bindWavelength} from './wavelength.js';
 import {bindSectionView} from './section-view.js';
@@ -141,5 +142,6 @@ createSlides().then(deck=>{
   bindSectionView(deck);
   bindWavelength(deck);
   bindCycle(deck);
+  bindStrings(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }).catch(error=>{document.documentElement.dataset.wuliStartup='error';console.error(error)});
