@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="./quadrant.css">
 <link rel="stylesheet" href="./trace.css">
 <link rel="stylesheet" href="./snow.css">
+<link rel="stylesheet" href="./power.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -504,6 +505,82 @@
         <output aria-live="polite" id="sn-sum"></output>
       </div>
       <p id="sn-balance"></p>
+    </article>
+  </div>
+</section>
+<section id="we-3-1-07" data-power="0" aria-label="平均功率与瞬时功率">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="pw-screen" data-layout-unit>
+    <svg viewBox="0 0 840 900" role="img" aria-label="合力的累计功随时间变化的曲线。割线的斜率为平均功率，切线的斜率为瞬时功率。">
+      <defs>
+        <pattern id="pw-minor" x="146" y="162" width="30" height="24" patternUnits="userSpaceOnUse">
+          <path d="M0 24V0H30" fill="none" stroke="#72acb0" stroke-opacity=".23" stroke-width="1.5"/>
+        </pattern>
+        <pattern id="pw-major" x="146" y="162" width="150" height="120" patternUnits="userSpaceOnUse">
+          <rect width="150" height="120" fill="url(#pw-minor)"/>
+          <path d="M0 120V0H150" fill="none" stroke="#83b7ae" stroke-opacity=".55" stroke-width="2"/>
+          <path d="M70 60H80M75 55V65" stroke="#85c5be" stroke-width="2" opacity=".5"/>
+        </pattern>
+        <linearGradient id="pw-fill" x2="0" y2="1"><stop stop-color="#7bffe1" stop-opacity=".26"/><stop offset="1" stop-color="#7bffe1" stop-opacity=".025"/></linearGradient>
+        <clipPath id="pw-window"><rect x="146" y="122" width="636" height="520"/></clipPath>
+      </defs>
+      <rect x="146" y="162" width="600" height="480" fill="url(#pw-major)" stroke="#658d8e"/>
+      <path d="M146 120V642H792M135 140L146 119L157 140M771 631L792 642L771 653" fill="none" stroke="#b7d7d0" stroke-width="3"/>
+      <g text-anchor="end"><text x="121" y="655">0</text><text x="121" y="535">300</text><text x="121" y="415">600</text><text x="121" y="295">900</text><text x="121" y="175">1200</text></g>
+      <g text-anchor="middle"><text x="146" y="696">1.00</text><text x="296" y="696">1.25</text><text x="446" y="696">1.50</text><text x="596" y="696">1.75</text><text x="746" y="696">2.00</text></g>
+      <text x="101" y="97">A / J</text><text x="737" y="611">t / s</text>
+      <path id="pw-area" fill="url(#pw-fill)"/>
+      <path id="pw-curve" stroke="#79f9d5" stroke-width="8" fill="none"/>
+      <g id="pw-rays"></g>
+      <path d="M310 80H383" stroke="#79f9d5" stroke-width="7"/>
+      <path d="M565 80H638" stroke="#ffd087" stroke-width="6" stroke-dasharray="15 7" id="pw-sample"/>
+    </svg>
+    <div class="pw-key">累计功</div><div class="pw-key" id="pw-kind"></div>
+    <div class="pw-reading" id="pw-read" aria-live="polite"></div>
+  </div>
+  <div class="pw-notes">
+    <header>第三章　功和能　 /　 § 3.1　功 <span>07</span></header>
+    <article class="pw0">
+      <h1 id="pw-title">功率</h1>
+      <p id="pw-recall">回到曲线运动的例题。从 \(1\,\mathrm s\) 到 \(2\,\mathrm s\)，合力做了 \(1200\,\mathrm J\) 的功。</p>
+      <p id="pw-definition">功率表示做功的快慢。图中割线的斜率就是这段时间的平均功率。</p>
+      <p class="pw-eq" id="pw-average">\(\overline P=\dfrac{\Delta A}{\Delta t}=1200\,\mathrm W\)</p>
+      <p id="pw-unit">\(1\,\mathrm W=1\,\mathrm{J/s}\)　（瓦特）</p>
+      <p class="pw-question" id="pw-ask">前后两个半秒，做功一样快吗？</p>
+    </article>
+    <article class="pw1">
+      <h1 id="pw-slope">比较两条割线</h1>
+      <p id="pw-function">从 \(t=1\,\mathrm s\) 开始累计，合力做的功为 \(A=80(t^4-1)\)（用国际单位制）。</p>
+      <p id="pw-mid">两段做功分别为 \(325\,\mathrm J\) 和 \(875\,\mathrm J\)。</p>
+      <p class="pw-eq" id="pw-first">\(\overline P_1=\dfrac{325}{0.5}\,\mathrm W=650\,\mathrm W\)</p>
+      <p class="pw-eq" id="pw-last">\(\overline P_2=\dfrac{875}{0.5}\,\mathrm W=1750\,\mathrm W\)</p>
+      <p class="pw-question" id="pw-when">恰在 \(1.50\,\mathrm s\) 时，功率是多少？</p>
+    </article>
+    <article class="pw2">
+      <h1 id="pw-tangent">从割线到切线</h1>
+      <p id="pw-interval">从 \(1.50\,\mathrm s\) 起，缩短取样间隔 \(\Delta t\)（秒）。</p>
+      <div class="pw-buttons" data-no-advance aria-label="时间间隔，单位秒">
+        <button type="button" data-dt=".5">0.50</button>
+        <button type="button" data-dt=".2">0.20</button>
+        <button type="button" data-dt=".05">0.05</button>
+        <button type="button" data-dt=".01">0.01</button>
+        <button type="button" data-dt="0">极限</button>
+      </div>
+      <p id="pw-limit">割线趋近切线，平均功率趋近这一时刻的瞬时功率。</p>
+      <p class="pw-eq" id="pw-instant">\(P=\displaystyle\lim_{\Delta t\to0}\dfrac{\Delta A}{\Delta t}=\dfrac{\mathrm dA}{\mathrm dt}\)</p>
+      <p class="pw-question" id="pw-deriv">对累计功求导，得 \(P=320t^3\)。</p>
+    </article>
+    <article class="pw3">
+      <h1 id="pw-vector">用力和速度验算</h1>
+      <p id="pw-dot">\(\mathrm dA=\boldsymbol F\cdot\mathrm d\boldsymbol r\)，两边同除以 \(\mathrm dt\)。</p>
+      <p class="pw-eq" id="pw-law">\(P=\boldsymbol F\cdot\boldsymbol v=Fv\cos\theta\)</p>
+      <p id="pw-example">\(\theta\) 为力与速度的夹角。<br>本例中 \(F_y=0\)，故 \(P=F_xv_x\)。</p>
+      <div class="pw-controls" data-no-advance>
+        <label for="pw-clock">时刻 <output id="pw-time"></output></label>
+        <input id="pw-clock" type="range" min="100" max="200" value="150" aria-label="时刻，单位为百分之一秒">
+        <div id="pw-components"></div>
+      </div>
+      <p class="pw-question" id="pw-check">力与速度垂直时，功率是多少？</p>
     </article>
   </div>
 </section>

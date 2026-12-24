@@ -1,0 +1,27 @@
+#we-3-1-07{background:#fbf5e7;color:#123843;font:40px/1.48 "Noto Serif CJK SC","Songti SC",serif}
+#we-3-1-07 .pw-screen{position:absolute;inset:0 auto 0 0;width:840px;background:radial-gradient(ellipse at 54% 43%,#15494b,#092630 75%);color:#ffe4ab}
+#we-3-1-07 svg{display:block;width:840px;height:900px;max-width:none;max-height:none;margin:0}
+#we-3-1-07 svg text{fill:#cce6d9;font:37px Georgia,serif}
+#we-3-1-07 .pw-key{position:absolute;top:49px;left:400px;color:#79f9d5}
+#we-3-1-07 #pw-kind{left:657px;color:#ffd087}
+#we-3-1-07 .pw-reading{position:absolute;top:748px;left:55px;width:730px;text-align:center;font:46px/1.6 Georgia,"Noto Serif CJK SC",serif;border-top:1px solid #60827f;padding-top:14px}
+#we-3-1-07 .pw-notes{position:absolute;left:895px;top:58px;width:650px}
+#we-3-1-07 header{display:flex;justify-content:space-between;border-bottom:1px solid #95aa99;font:27px/1.35 "Noto Sans CJK SC",sans-serif;padding-bottom:15px;letter-spacing:2px;color:#486260}
+#we-3-1-07 article{display:none}
+#we-3-1-07[data-power="0"] .pw0,#we-3-1-07[data-power="1"] .pw1,#we-3-1-07[data-power="2"] .pw2,#we-3-1-07[data-power="3"] .pw3{display:block}
+#we-3-1-07 h1{font-size:66px;line-height:1.3;margin:34px 0 28px}
+#we-3-1-07 p{margin:20px 0;text-wrap:pretty}
+#we-3-1-07 .katex{font-size:1.06em}
+#we-3-1-07 .pw-eq{color:#a03920;font-size:45px;margin:27px 0}
+#we-3-1-07 .pw-question{border-top:1px solid #95aa99;padding-top:19px;margin-top:25px;color:#125c5a}
+#we-3-1-07 .pw-buttons{display:flex;justify-content:space-between;margin:27px 0}
+#we-3-1-07 .pw-buttons button{font:40px/1.6 Georgia,"Noto Serif CJK SC",serif;width:119px;border-radius:4px;border:1px solid #527876;background:none;color:#184f52;cursor:pointer}
+#we-3-1-07 .pw-buttons button:is([aria-pressed=true],:hover){background:#145653;color:#fff4d3}
+#we-3-1-07 .pw-controls{color:#134d53;font:42px/1.5 Georgia,"Noto Serif CJK SC",serif}
+#pw-clock{display:block;margin:0;width:100%;height:46px;cursor:ew-resize;accent-color:#14615c}
+
+#we-3-1-07 h1{margin:29px 0 22px}
+#we-3-1-07 .pw-eq{margin:21px 0}
+#we-3-1-07 #pw-first{color:#894b10}
+#we-3-1-07 .pw1 .pw-eq{margin:18px 0}
+#we-3-1-07 #pw-deriv{margin-top:16px}

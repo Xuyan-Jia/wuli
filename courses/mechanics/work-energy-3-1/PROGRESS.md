@@ -90,3 +90,17 @@ P01 对应教材印刷第 44 页 §3.1.1 式（3.1）、（3.2）及参考课件
 
 - [OpenStax 第七章习题](https://openstax.org/books/university-physics-volume-1/pages/7-problems) 与 [Khan Academy 摩擦功例题视频](https://www.youtube.com/watch?v=YvacYWgygaA) 提供分力功与总功对照的参考。[PhET 力与运动](https://phet.colorado.edu/en/simulations/forces-and-motion-basics?locale=en) 启发保持其余条件不变时切换摩擦力。
 - [极地雪橇影像](https://www.freezeframe.ac.uk/collection/photos-british-antarctic-expedition-1910-13-ponting-collection/p2005-5-1287)、[Rockwell Kent 的格陵兰峡湾作品](https://www.clevelandart.org/art/1960.203) 为雪橇结构、山脊和明暗关系提供参考。雪原全景与矢量图为原创，无第三方媒体嵌入。
+
+## P07 · 平均功率与瞬时功率
+
+原课件第 10 页第 4 点。接 P06 的做功快慢问题，回到 P05 的质点，复用 trace.js 的 stateAt。地面参考系，所有式子按国际单位制取数值。纵轴为从 t = 1 s 起合力累计的功，不是功率。
+
+1. 先认坐标。全段的割线斜率为 1200 W。强调 1 W = 1 J/s，瓦特是功率单位。
+2. 读出中点的累计功 325 J，后半秒的增量为 1200 − 325 = 875 J。两段平均功率为 650 W 和 1750 W。追问中间时刻的功率是否必等于全段的平均功率。
+3. 保持左端不动，依次选择 0.50、0.20、0.05、0.01 秒。尖标指向相邻取样点；选“极限”换成实线切线。图中演示从右侧逼近，函数可微。极限为 1080 W。不能直接把零代入分母。
+4. 在 1.50 s 处独立检验：120 N × 9 m/s = 1080 W。拖动时刻，比较速度水平分量与切线斜率。力和速度指向成锐角、直角、钝角时，功率依次为正、零、负。回扣 P06 的摩擦力。下一节 §3.2 转向重力做功。
+
+### 素材与设计
+
+- [OpenStax · Power](https://openstax.org/books/college-physics/pages/7-7-power)、[Flipping Physics · Power and Calculus](https://www.flippingphysics.com/power-calculus.html)、[GeoGebra · 割线和切线](https://www.geogebra.org/m/WSEQNNJW) 与 [Power Simulator](https://physicsfundamentalsinfo.com/labs/power-simulator) 为功率定义、取样间隔和读数联动提供参考。
+- [Tektronix 历史资料](https://vintagetek.org/wp-content/uploads/2021/05/75-Historic-Pages-Commemorating-Tek-75th.pdf) 和 [MoMA 信息设计展](https://www.moma.org/calendar/exhibitions/5926) 启发刻度网格、荧光色曲线及图文对读。曲线与取样图形均由原题函数生成，无第三方媒体依赖。
