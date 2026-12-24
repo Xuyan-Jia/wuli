@@ -1,3 +1,4 @@
+import {bindRain} from "./rain.js";
 import {bindPulley} from "./pulley.js";
 import {bindBeam} from './beam.js';
 import {bindTug} from './tug.js';
@@ -113,6 +114,7 @@ createSlides().then(deck=>{
   bindTug(deck);
   bindBeam(deck);
   bindPulley(deck);
+  bindRain(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;
