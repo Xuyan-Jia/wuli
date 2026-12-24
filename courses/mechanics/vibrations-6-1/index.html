@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./traces.css">
   <link rel="stylesheet" href="./measure.css">
   <link rel="stylesheet" href="./phase.css">
+  <link rel="stylesheet" href="./duet.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -363,6 +364,49 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">固定 A、ω 为正，取向右为正。先遮住速度箭头，请学生根据逆时针转动预测。上、下两点的横坐标都为零，投影的运动方向相反。给定 A、ω，相位决定运动状态，相差 2π 的整数倍对应同一状态。末步把原来的 3T/4 时刻重新记为零，转盘只显示一圈内的方向，读数保留累计相位。慢放一周用 8 秒。追问四分之一周期后在哪里？θ=2π，x=A，v=0，a=−ω²A。用 ω=2π/T=2πν 可将位移写成教材式（6.10）的两种形式。</aside>
+</section>
+<section id="mv-6-1-07" data-background-color="#091b2d" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　 07</header>
+  <h1>两个同频振动的相位差</h1>
+  <div class="du-law"><span>\(x_1=A_1\cos(\omega t+\varphi_1)\)</span><span>\(x_2=A_2\cos(\omega t+\varphi_2)\)</span></div>
+  <svg class="du-plot" viewBox="0 0 990 490" role="img" aria-label="同一时间轴上的位移图。振动一用青色实线，振动二用橙色虚线。">
+    <defs>
+      <pattern id="du-paper" x="60" y="90" width="65" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H65" fill="none" stroke="#30495a" stroke-width="1.5"/></pattern>
+    </defs>
+    <rect x="60" y="90" width="845" height="320" fill="url(#du-paper)"/>
+    <path d="M190 90V410M320 90V410M450 90V410M580 90V410M710 90V410M840 90V410" stroke="#597282" stroke-width="1.5"/>
+    <path d="M60 426V45l-7 15m7-15 7 15M60 250H940l-16-7m16 7-16 7" fill="none" stroke="#ccdde3" stroke-width="2.5"/>
+    <g text-anchor="middle" fill="#e6e6da"><text x="30" y="50">x</text><text x="963" y="262">t</text>
+      <text x="60" y="468">0</text><text x="190" y="468">T/4</text><text x="320" y="468">T/2</text><text x="450" y="468">3T/4</text><text x="580" y="468">T</text><text x="710" y="468">5T/4</text><text x="840" y="468">3T/2</text>
+    </g>
+    <path id="du-one" stroke="#74ead9" stroke-width="7" fill="none"/>
+    <path id="du-two" stroke="#ffb575" stroke-width="7" stroke-dasharray="19 7" fill="none"/>
+    <g id="du-peaks">
+      <path id="du-gap" stroke="#ffecb0" stroke-width="3" fill="none"/>
+      <text id="du-distance" y="32" text-anchor="middle" fill="#ffecb0"/>
+      <circle cx="580" cy="90" r="11" fill="#74ead9" stroke="#091b2d" stroke-width="3"/>
+      <circle id="du-dot" cy="138" r="11" fill="#ffb575" stroke="#091b2d" stroke-width="3"/>
+    </g>
+  </svg>
+  <div class="du-control" data-no-advance>
+    <p>青色实线为振动 1，橙色虚线为振动 2。</p>
+    <label for="du-shift">改变相位差</label><input type="range" id="du-shift" min="-4" max="4" step="1" value="2"><output id="du-read"></output><button id="du-reset">复位</button>
+  </div>
+  <div class="du-panel">
+    <h2>以振动 1 为参照</h2>
+    <p>\(\Delta\varphi=\theta_2-\theta_1\)</p>
+    <p>\(\phantom{\Delta\varphi}=\varphi_2-\varphi_1\)</p>
+    <p>同频时，相位差恒定。</p>
+    <div class="du-result">
+      <div><h3>谁先到达波峰？</h3><p>在 \(t=T\) 附近，找出两条曲线各自的波峰。</p><p>哪一个更靠左？</p></div>
+      <div><h3>振动 2 超前</h3><p>橙色波峰提前了 \(T/4\)。</p><p>\(\Delta\varphi=\omega\,\dfrac{T}{4}=\dfrac{\pi}{2}\)</p></div>
+      <div><h3>同相</h3><p>同时到达各自的正端点，<br>振幅可以不同。</p><p>\(\Delta\varphi=2k\pi,\ k\in\mathbb Z\)</p></div>
+      <div><h3>反相</h3><p>一个到达正端点，<br>另一个同时到达负端点。</p><p>\(\Delta\varphi=(2k+1)\pi\)<br>\(k\in\mathbb Z\)</p></div>
+      <div><h3 id="du-title"></h3><p id="du-text"></p><p>\(\lvert\Delta\varphi\rvert=\omega\lvert\Delta t\rvert\)</p></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材图 6.4、6.5，原课件第 12–13 页。重绘时取 φ₁=0，A₂=0.7A₁，保留图 6.4 的起始相位。只比较最近的对应峰，Δt=t₁峰−t₂峰。约去共同的 ωt，Δφ=ωΔt（模 2π）。取差值在 −π 和 π 之间时，正为 2 超前，负为 2 落后。±π 均表示反相，此时两侧峰等距。k 为任意整数。过零时看速度，同相方向相同，反相方向相反。追问把相差 π/2 改成 −π/2，橙峰将移到何处？</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>

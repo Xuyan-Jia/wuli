@@ -1,3 +1,4 @@
+import {mountDuet} from './duet.js';
 import {mountPhase} from './phase.js';
 import {mountMeasure} from './measure.js';
 import {mountTraces} from './traces.js';
@@ -84,4 +85,5 @@ mountForce(deck);
 mountTraces(deck);
 mountMeasure(deck);
 mountPhase(deck);
+mountDuet(deck);
 document.documentElement.removeAttribute('data-wuli-startup');
