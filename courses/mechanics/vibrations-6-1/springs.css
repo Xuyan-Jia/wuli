@@ -1,0 +1,28 @@
+#mv-6-1-10{--song:"Songti SC","Noto Serif CJK SC",serif;background:radial-gradient(ellipse at 26% 45%,#1a4050,#091a25 64%);color:#fff6dd;font:38px/1.55 Georgia,"Times New Roman",var(--song)}
+#mv-6-1-10 header{position:absolute;top:47px;left:65px;color:#c1d9df;font-size:29px}
+#mv-6-1-10 h1{position:absolute;top:98px;left:60px;font:600 54px/1.4 var(--song)}
+#mv-6-1-10 .sp-rig{position:absolute;left:32px;top:190px;width:800px;height:570px;font-size:38px}
+#mv-6-1-10 #sp-note{font-size:30px}
+#mv-6-1-10 .sp-page{position:absolute;left:865px;top:0;right:0;bottom:0;padding:85px 45px 30px 52px;background:#f8f2e3;color:#16393d}
+#mv-6-1-10 h2{font:600 49px/1.5 var(--song);padding-bottom:20px;border-bottom:2px solid #8ba19a;color:#006259}
+#mv-6-1-10 .sp-page p{margin:39px 0}
+#mv-6-1-10 .sp-eq{color:#a33a18;font-size:44px}
+#mv-6-1-10 .sp-bottom,#mv-6-1-10 .sp-controls{position:absolute;left:62px;top:782px;width:738px;border-top:2px solid #688995;padding-top:16px;font-size:31px}
+#mv-6-1-10 .sp-controls{align-items:center;gap:24px}
+#mv-6-1-10 button{color:#ffcf82;font:34px/1.5 var(--song);border:0;background:none;cursor:pointer;padding:0}
+#mv-6-1-10 #sp-show{color:#973a18;border:2px solid;padding:5px 22px}
+#sp-clock{width:270px;appearance:none;background:transparent;height:40px;cursor:pointer}
+#sp-clock::-webkit-slider-runnable-track{height:6px;background:#b5cfce;border-radius:4px}
+#sp-clock::-webkit-slider-thumb{appearance:none;width:24px;height:24px;background:#ffcf82;border-radius:50%;margin-top:-9px}
+#sp-time{width:205px;font-size:34px}
+#mv-6-1-10 .sp-page>div,#mv-6-1-10 .sp-controls,#mv-6-1-10[data-beat="3"] .sp-bottom,#mv-6-1-10 [hidden]{display:none}
+#mv-6-1-10[data-beat="3"] .sp-controls{display:flex}
+#mv-6-1-10[data-beat="0"] .sp-page>div:nth-child(1){display:block}
+#mv-6-1-10[data-beat="1"] .sp-page>div:nth-child(2){display:block}
+#mv-6-1-10[data-beat="2"] .sp-page>div:nth-child(3){display:block}
+#mv-6-1-10[data-beat="3"] .sp-page>div:nth-child(4){display:block}
+#sp-count{display:none;font-size:32px}
+#mv-6-1-10[data-beat="3"] #sp-count{display:block}
+#mv-6-1-10[data-beat="3"] #sp-note{display:none}
+#mv-6-1-10[data-beat="3"] .sp-page p{margin:25px 0}
+#mv-6-1-10 #sp-general{font-size:35px}
