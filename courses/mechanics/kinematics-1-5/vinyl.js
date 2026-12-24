@@ -1,3 +1,4 @@
+import {bindDisc} from './disc.js';
 import {bindPace} from "./pace.js";
 import {bindReel} from "./reel.js";
 import {bindLatitude} from "./latitude.js";
@@ -123,6 +124,7 @@ createSlides().then(deck=>{
   bindLatitude(deck);
   bindReel(deck);
   bindPace(deck);
+  bindDisc(deck);
   function update(){
     stop();
     if(deck.getCurrentSlide()!==el)return;
