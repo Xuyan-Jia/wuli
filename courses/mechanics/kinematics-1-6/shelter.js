@@ -109,7 +109,9 @@ function render(c,p,scene,step,u,length,travel,fall){
     circle(edge,Y,7,cream);
   }
   text('木板  '+length+' m',X-L/2,354,cream,24);
-  text('挡板',599,178);text('1 m',599,215,gold);
+  const bracket=[[543,top],[558,top],[558,Y],[543,Y]];
+  path(bracket,ink,7);path(bracket,gold,3);
+  text('h = 1 m',624,213,gold);
   text('车厢视角',100,36);
   text('车头方向  →',762,45);
 }
