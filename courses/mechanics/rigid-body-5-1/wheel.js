@@ -1,3 +1,4 @@
+import {bindBearing} from "./bearing.js";
 import {bindSpindle} from "./spindle.js";
 import {bindPair} from "./pair.js";
 import {bindTranslation} from "./translation.js";
@@ -86,3 +87,4 @@ bindModel(deck);
 bindTranslation(deck);
 bindPair(deck);
 bindSpindle(deck);
+bindBearing(deck);

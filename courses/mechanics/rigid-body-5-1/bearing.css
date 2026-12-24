@@ -1,0 +1,31 @@
+#rb-5-1-06{--type:'Zhuque Fangsong','Noto Serif CJK SC',serif;color:#fff4dc;overflow:hidden;background:radial-gradient(ellipse at 72% 45%,#17404b,#081e29 65%);font:44px/1.5 var(--type)}
+#rb-5-1-06 p,#rb-5-1-06 h2,#rb6-routes,#rb6-controls{position:absolute;left:83px}
+#rb6-folio{top:60px;font-size:26px;color:#bdd8d9;letter-spacing:2px}
+#rb-5-1-06 h2{top:144px;font:600 73px/1.26 var(--type)}
+#rb6-reference,#rb6-given{top:290px}
+#rb6-positive{top:531px}
+#rb6-initial{top:719px}
+#rb-5-1-06 b,#rb6-rule{color:#ffd683}
+#rb6-initial,#rb6-rad,#rb6-readout{color:#91eee0}
+#rb6-def{top:460px}
+#rb6-minus{top:553px}
+#rb-5-1-06 #rb6-calc{top:631px;left:178px}
+#rb6-rad{top:730px}
+#rb6-target{top:375px}
+#rb6-routes{top:483px}
+#rb6-readout{top:589px;font:49px/1.4 KaTeX_Main,serif}
+#rb6-rule{top:704px}
+#rb6-controls,#rb6-routes{display:flex;gap:19px;align-items:center}
+#rb-5-1-06 #rb6-controls{left:885px;top:762px}
+#rb6-progress{width:330px;accent-color:#ffda8a;cursor:pointer;height:42px}
+#rb-5-1-06 button{font:40px var(--type);background:#102939;border:2px solid #d0ac74;border-radius:6px;padding:6px 15px;color:#ffe1a7;cursor:pointer}
+#rb-5-1-06 button[aria-pressed=true]{background:#ffca81;color:#091927}
+#rb-5-1-06 :focus-visible{outline:4px solid #96e9de;outline-offset:4px}
+#rb6-dial{position:absolute;left:767px;top:19px;width:780px;height:730px}
+#rb6-dial text{font:43px KaTeX_Main,serif;text-anchor:middle;fill:#ffebbc}
+#rb6-dial #rb6-value{font:48px KaTeX_Main,serif;fill:#fff9e3;stroke:#0e3040;stroke-width:6px;paint-order:stroke}
+.rb6-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-1-06:not([data-step="0"]) .rb6-start,
+#rb-5-1-06:not([data-step="1"]) .rb6-change,
+#rb-5-1-06:not([data-step="2"]) .rb6-compare,
+#rb-5-1-06[data-step="0"] :is(#rb6-controls,#rb6-origin){display:none}

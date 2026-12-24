@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./translation.css">
   <link rel="stylesheet" href="./pair.css">
   <link rel="stylesheet" href="./spindle.css">
+  <link rel="stylesheet" href="./bearing.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -417,6 +418,67 @@
   </div>
   <div class="rb5-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">相对地面观察。先追问上一页的两个圆心在哪里，再播放。金色指针改变方向，故不满足平动的定义。轴是空间中的直线，轴杆本身随盘转动，只有轴线上的点静止。斜视图中的椭圆表示圆的投影。俯视时隐藏盘面，只画轨迹。两点初始方位相同是为了方便对照。一般情况下初始方位可以不同，同一段时间内转角仍相同。沿同一方向转动时，弧长等于半径乘以转角的绝对值，角度用弧度表示。若轴随物体移动，例如在地面上滚动的车轮，相对地面就不是绕轮心轴的定轴转动。</aside>
+</section>
+<section class="cover" id="rb-5-1-06" data-background-color="#081e29" data-step="0">
+  <p id="rb6-folio">第五章　 /　 § 5.1　刚体和刚体的基本运动</p>
+  <div class="rb6-start">
+    <h2 id="rb6-first">怎样记录转动？</h2>
+    <p id="rb6-reference">让指针随刚体一起转动。<br>从右侧零刻线量起，<br>用<b>角坐标 \(\theta\)</b> 描述它的位置。</p>
+    <p id="rb6-positive">从 \(z\) 轴正端看向原点，<br>取逆时针为正，顺时针为负。</p>
+    <p id="rb6-initial">初始角坐标　\(\theta_1=30^\circ\)</p>
+  </div>
+  <div class="rb6-change">
+    <h2 id="rb6-second">指针转过了多少？</h2>
+    <p id="rb6-given">从 \(30^\circ\) 出发，沿逆时针方向<br>第一次到达 \(90^\circ\) 刻线。</p>
+    <p id="rb6-def"><b>角位移</b>是角坐标的变化量。</p>
+    <p id="rb6-minus">\(\Delta\theta=\theta_2-\theta_1\)</p>
+    <p id="rb6-calc">\(=90^\circ-30^\circ=+60^\circ\)</p>
+    <p id="rb6-rad">换成弧度　\(\Delta\theta=+\dfrac{\pi}{3}\,\mathrm{rad}\)</p>
+  </div>
+  <div class="rb6-compare">
+    <h2 id="rb6-third">终点相同，<br>角位移也相同吗？</h2>
+    <p id="rb6-target">从 \(30^\circ\) 刻线转到 \(90^\circ\) 刻线。</p>
+    <div id="rb6-routes" data-no-advance>
+      <button type="button">逆时针</button><button type="button">顺时针</button><button type="button">逆时针多一圈</button>
+    </div>
+    <p id="rb6-readout" aria-live="polite"></p>
+    <p id="rb6-rule">指向相同，角位移可以不同。<br>记录角坐标时要保留圈数。</p>
+  </div>
+  <svg id="rb6-dial" viewBox="-390 -365 780 730" role="img" aria-label="从正轴看向原点。水平向右为零方向，虚线表示初始方向，实线指针随刚体转动。">
+    <defs>
+      <linearGradient id="rb6-brass" x2="1" y2="1">
+        <stop stop-color="#e1a553"/><stop offset=".32" stop-color="#ffe3a0"/><stop offset=".6" stop-color="#9f6734"/><stop offset=".86" stop-color="#f7ce7f"/><stop offset="1" stop-color="#b58249"/>
+      </linearGradient>
+      <radialGradient id="rb6-lacquer"><stop stop-color="#194859"/><stop offset="1" stop-color="#0a2b39"/></radialGradient>
+      <marker id="rb6-arrow" markerUnits="userSpaceOnUse" markerWidth="23" markerHeight="24" refX="22" refY="12" orient="auto"><path d="M0 0L23 12 0 24 5 12Z" fill="context-stroke"/></marker>
+    </defs>
+    <circle r="294" fill="url(#rb6-lacquer)" stroke="url(#rb6-brass)" stroke-width="11"/>
+    <circle r="280" fill="none" stroke="#d9b16c" stroke-width="2"/>
+    <g id="rb6-ticks" stroke="#f7d38c"></g>
+    <circle r="244" fill="none" stroke="#bfa46c" stroke-width="2"/>
+    <g id="rb6-rose" fill="#305663" stroke="#61808a" stroke-width="1.3"></g>
+    <path d="M-244 0H0M0 -244V244" stroke="#87a9ae" stroke-width="2" stroke-dasharray="4 9"/>
+    <path d="M0 0H295" stroke="#fff2cb" stroke-width="4"/>
+    <g class="rb6-labels"><text x="339" y="15">0°</text><text y="-314">90°</text><text x="-342" y="15">180°</text><text y="351">270°</text></g>
+    <path id="rb6-origin" d="M0 0L252 0" transform="rotate(-30)" stroke="#fff5dc" stroke-width="5" stroke-dasharray="10 9"/>
+    <path id="rb6-lap" fill="none" stroke-width="9"/>
+    <path id="rb6-path" fill="none" stroke-width="9"/>
+    <g id="rb6-pointer">
+      <path d="M-73 0L-42 -13 0 -7 35 -13 279 0 35 13 0 7 -42 13Z" fill="url(#rb6-brass)" stroke="#ffe5a2" stroke-width="2"/>
+      <path d="M26 0H245L35 10Z" fill="#915628"/>
+      <circle cx="-46" r="6" fill="#163446"/>
+    </g>
+    <circle r="23" fill="#0c2733" stroke="#ffe7a8" stroke-width="5"/>
+    <circle r="7" fill="#ffe7a8"/>
+    <text id="rb6-value" y="107"></text>
+  </svg>
+  <div id="rb6-controls" data-no-advance>
+    <button type="button" id="rb6-play">重放</button>
+    <input type="range" min="0" max="1000" value="1000" id="rb6-progress" aria-label="转动进度">
+    <button type="button" id="rb6-reset">复位</button>
+  </div>
+  <div class="rb6-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">承接上页俯视图。中心圆点表示 z 轴正向朝向观察者。固定零方向和随体指针分别对应教材图 5.4 的固定平面与动平面。第一步弧线表示角坐标，后两步表示从 30° 起算的角位移。第二步等式描述完整过程，拖动只改变图中当前时刻。第三步先让学生猜测，再切换路径。刻度只显示一圈内的方位，连续角坐标 θ(t) 保留圈数。三条路径的终值分别是 90°、−270°、450°，角位移是 +60°、−300°、+420°。多一圈时用两条不同半径的弧分层记录，指针长度没有变化。追问若中途折返，角位移是否等于累计转过的角度大小？</aside>
 </section>
 </div></div>
 <script type="module" src="./wheel.js"></script>

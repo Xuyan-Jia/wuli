@@ -53,3 +53,11 @@
 - [Rotation of Rigid Bodies Around Fixed Axes](https://www.youtube.com/watch?v=6YyCb0qVfPA) 与 [GeoGebra · The axis of a rotation](https://www.geogebra.org/m/tGm9nNZE) 用于比较转轴、转角和观察方向的表达。
 - [PhET · Ladybug Revolution](https://clixplatform.tiss.ac.in/softwares/DOER/PhET/en/simulation/rotation.html) 启发了选取不同半径的标记点、同步操纵角度的互动练习。
 - [休斯敦美术馆 · Light Space Modulator](https://emuseum.mfah.org/objects/5891/light-space-modulator) 启发了分层金属构件与光线的处理。转盘、刻度及盘面曲线均为原创矢量图，离线运行。
+
+## P06 · 角坐标与角位移
+
+吴百诗《大学物理》上册第 85 页图 5.4 及式（5.3）。把固定平面与随体平面在垂直于轴的截面内分别画成固定零方向与随体指针。从正轴看向原点，逆时针为正。连续角坐标不截断到一圈之内。练习设置相同起止指向及三种转动过程，逐一比较末角坐标与角位移。
+
+- [Rotational Motion and the Angular Description](https://www.youtube.com/watch?v=9DzYWB3XbGE) 用于对照角位置与角位移的引入顺序。
+- [Estimating Angles Challenge](https://mrwalkermrwalker.com/apps/estimating-angles/) 启发了从目标刻线出发、先估计后操作的练习。
+- [Smithsonian · Persian Planispheric Astrolabe](https://americanhistory.si.edu/collections/object/nmah_997140) 启发了黄铜环、层级刻度和中央指针的造型。表盘为原创矢量图，未使用馆藏图片。两层弧线分别表示第一圈与余角，只编码转角，不以弧长表示路程。
