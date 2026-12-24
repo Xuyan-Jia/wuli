@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./train.css">
   <link rel="stylesheet" href="./balance.css">
   <link rel="stylesheet" href="./flight.css">
+  <link rel="stylesheet" href="./cart.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -318,6 +319,52 @@
         <button id="fall-reset" type="button">复位</button>
       </div>
       <p id="fall-legend">动量矢量图　·　前 <span>1.00 s</span></p>
+    </div>
+  </section>
+  <section id="dyn-2-1-06" data-background-color="#f7f2e5" aria-label="惯性质量与加速度">
+    <div class="cart-lab" data-stage="0">
+      <p id="cart-kicker">§ 2.1　牛顿运动三定律</p>
+      <h2 id="cart-title">质量与惯性</h2>
+      <p id="cart-setting">两车同时从静止出发，合力恒定且向右。</p>
+      <p id="cart-key">箭头表示合力，圆点每隔 0.5 s 记录一次车的位置。</p>
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <div class="cart-run" data-no-advance>
+        <button type="button" id="cart-replay">重演</button>
+        <output id="cart-time">2.00 s</output>
+      </div>
+      <svg class="cart-plot" viewBox="0 0 1600 900" role="img" aria-label="甲乙两车在同一距离标尺上的位置">
+        <defs>
+          <linearGradient id="cart-metal" x2="0" y2="1">
+            <stop stop-color="#fffdf2"/><stop offset=".25" stop-color="#ced9d5"/>
+            <stop offset=".68" stop-color="#99aaa8"/><stop offset="1" stop-color="#536974"/>
+          </linearGradient>
+          <g id="cart-wheel">
+            <circle r="17" fill="#142e38"/><circle r="11" fill="url(#cart-metal)"/>
+            <circle r="5" fill="#274551"/>
+          </g>
+          <g id="cart-car">
+            <path d="M-95 -53H70L94 -31V-17H-95Z" fill="currentColor"/>
+            <path d="M-95 -25H94V-15H-95Z" fill="#172f3a"/>
+            <path d="M-95 -51H68L73 -46H-95Z" fill="white" opacity=".45"/>
+            <path d="M-86 -39H-46M-86 -33H-54" stroke="#fff6e1" stroke-width="3"/>
+            <use href="#cart-wheel" x="-62" y="-17"/><use href="#cart-wheel" x="59" y="-17"/>
+            <path d="M-9 -19H9L0 -4Z" fill="#fff9e8"/>
+          </g>
+        </defs>
+        <g class="cart-grid"></g>
+        <g class="cart-lane" transform="translate(470 400)"></g>
+        <g class="cart-lane" transform="translate(470 610)"></g>
+      </svg>
+      <div class="cart-data" id="cart-a"><b>甲</b><span>1 kg</span><span>1 N</span><output></output></div>
+      <div class="cart-data" id="cart-b"><b>乙</b><span>2 kg</span><span>2 N</span><output></output></div>
+      <div class="cart-caption">
+        <div><h3 id="cart-q">乙车的质量和合力都是甲车的两倍。</h3><p id="cart-ask">两秒后，哪辆车走得更远？</p></div>
+        <div><h3 id="cart-m">合力相同，质量加倍，加速度减半。</h3><p id="cart-inertia">要使速度改变相同的量，乙车需要两倍的时间。</p><aside id="cart-math-m">\(a_{\text{乙}}=\dfrac12 a_{\text{甲}}\)</aside></div>
+        <div><h3 id="cart-f">质量相同，合力加倍，加速度加倍。</h3><p id="cart-tip">相同时间内，乙车的速度增量是甲车的两倍。</p><aside id="cart-math-f">\(a_{\text{乙}}=2a_{\text{甲}}\)</aside></div>
+        <div><h3 id="cart-same">合力与质量同时加倍，两车始终并排。</h3><p id="cart-end">质量是物体惯性大小的量度。</p><aside id="cart-math-end">\(a=\dfrac{R}{m}\)</aside></div>
+      </div>
     </div>
   </section>
 </div></div>

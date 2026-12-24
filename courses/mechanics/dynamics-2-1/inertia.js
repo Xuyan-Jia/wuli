@@ -1,3 +1,4 @@
+import {bindCart} from './cart.js';
 import {bindFlight} from './flight.js';
 import {bindBalance} from './balance.js';
 import {bindTrain} from './train.js';
@@ -75,6 +76,7 @@ try {
   bindTrain(deck);
   bindBalance(deck);
   bindFlight(deck);
+  bindCart(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 } catch (error) {
   document.documentElement.dataset.wuliStartup = 'error';

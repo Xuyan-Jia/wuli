@@ -76,3 +76,18 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 参考 [PhET 抛体运动](https://phet.colorado.edu/en/simulations/projectile-motion) 的慢放观察、[平抛演示](https://www.youtube.com/watch?v=dyrTl07pLoQ) 与 [Physics Classroom 抛体探究](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Vectors-and-Projectiles/Projectile-Simulator/Projectile-Simulator-Exercise-1/ProjectileSimDirns.pdf) 的分量问题。山脊的切面与冷暖分层借鉴 [Herbert Matter 的海报构图](https://www.moma.org/calendar/exhibitions/340) 和[葛饰北斋《凯风快晴》](https://www.metmuseum.org/art/collection/search/55736)。插画与交互均为原创，离线运行。
 
 下一页建议用可控的合力和质量做定量比较，检验加速度与二者的关系。
+
+### P06 质量与惯性
+
+衔接原课件第 20 页的惯性质量。两辆车均视为质点，地面近似为惯性系，每次试验中各车质量保持不变。图中给出含配重的总质量和水平合力，竖直方向受力平衡。甲车始终为 1 kg、1 N。每组都从同一位置静止出发。加速度由第二定律计算，仿真用于比较推论，不能代替实测验证。
+
+1. 乙车为 2 kg、2 N。请学生预测哪辆车在前，说明理由。
+2. 先让两车合力相同。乙车为 2 kg、1 N。两秒内甲走 2 m、乙走 1 m。请比较达到同一速度所需的时间。
+3. 再让两车质量相同。乙车为 1 kg、2 N。两秒内甲走 2 m、乙走 4 m。追问等时间隔内的点距为什么逐渐增大。
+4. 回到原题。两车的合力与质量之比相同，初始条件也相同，因而始终并排。追问若两车初速度不同，加速度相同还够吗？
+
+后三步默认保留两秒末的画面，按重演同步运动。每米 210 个逻辑像素，每牛顿 80 个逻辑像素。白色三角尖端指示位置，圆点记录每半秒的车身中心横坐标。
+
+教学设计参考 [PhET 力和运动](https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_zh_TW.html)、[牛顿第二定律小车实验视频](https://www.youtube.com/watch?v=FOFvcNH6IR0) 和 [Physics Classroom 教学活动](https://direct.physicsclassroom.com/getattachment/Teacher-Toolkits/Newtons-Second-Law/Newtons-Second-Law-PDF-Version/ForceFBDs.pdf)。等时留点借鉴 [Edgerton 频闪摄影](https://ocw.mit.edu/courses/ec-050-recreate-experiments-from-history-inform-the-future-from-the-past-galileo-january-iap-2010/3cb4bd1fdb1a2429a1024722922dd3f0_MITEC_050IAP10_lec01.pdf)，共用标尺与色块分层参考 [Müller-Brockmann 展览海报](https://www.moma.org/collection/works/5650)。小车与轨道均为原创 SVG。
+
+下一页建议在运动中撤去合力，辨析加速度的瞬时改变和速度的连续性。
