@@ -1,0 +1,28 @@
+#imp-4-1-02{background:radial-gradient(ellipse at 75% 53%,#123646 0%,#071c28 49%)}
+.turn{inset:52px 76px 58px;display:block;font-size:40px;line-height:1.5}
+#imp-4-1-02 .turn h1{font:700 68px/1.35 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:1px;margin:18px 0 0}
+.turn .part,.turn-bar>div,.turn .net{display:none}
+.turn-copy{position:absolute;top:181px;left:0;width:744px;height:465px}
+.turn-copy .part{flex-direction:column;justify-content:space-evenly;height:100%;font:42px/1.53 "Zhuque Fangsong","Noto Serif CJK SC",serif;color:#e7f2ef}
+.turn .eq{color:#7fe8e2;font-size:48px;line-height:1.2}
+.turn .eq .katex{font-size:1em}
+.turn .hot,.turn .net{color:#ffc173}
+.turn .dial{position:absolute;top:91px;right:0;width:725px;height:570px}
+.turn .dial svg{display:block;width:100%;height:100%}
+.turn .dial > span{position:absolute;color:#89eeea;font-size:40px;line-height:1}
+.turn .dial .p1{left:365px;top:480px}
+.turn .dial .p2{left:117px;top:242px}
+.turn .dial .net{left:313px;top:294px;color:#ffbe6c}
+.turn-bar{position:absolute;inset:auto 0 0;border-top:1px solid #63818b;height:121px}
+.turn-bar>div{height:100%;align-items:center;justify-content:space-between}
+.turn-bar p:first-child{color:#ffda97}
+.turn button{font:inherit;color:#fbf8ea;padding:5px 24px 8px;line-height:1.25;background:none;border:1.5px solid #729ba4;border-radius:8px;cursor:pointer}
+.turn button:hover,.turn button[aria-pressed="true"]{background:#ffd18a;color:#102532;border-color:#ffd18a}
+.turn :focus-visible{outline:3px solid #ffe5a8;outline-offset:4px}
+.turn .scrub,.tr-parts{display:flex;align-items:center;gap:22px}
+.turn .scrub button{font-size:34px}
+#tr-angle{accent-color:#ffb761;width:350px;height:35px;cursor:ew-resize}
+#tr-value{min-width:83px;text-align:center;font-size:44px}
+.tr-parts button{min-width:130px}
+#imp-4-1-02[data-step="0"] .q0,#imp-4-1-02[data-step="1"] .q1,
+#imp-4-1-02[data-step="2"] .q2,#imp-4-1-02[data-step="3"] .q3{display:flex}

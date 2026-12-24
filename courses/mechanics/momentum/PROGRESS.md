@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01，§4.2 至 §4.4 待发布，§4.4 是选学。下一页从合力的元冲量推导质点动量定理。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01、P02，§4.2 至 §4.4 待发布，§4.4 是选学。下一页以分量形式处理变号的力和带符号面积。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -33,3 +33,17 @@
 - [验证动量定理（变力）](https://enjoyphysics.cn/Article3047) 与 [Vernier 实验视频](https://www.vernier.com/video/impulse-and-momentum-with-guided-inquiry/) 提供传感器图线、选区积分和先预测再验证的思路。
 - [Impulse Lab](https://thephysicsaviary.com/Physics/Programs/Labs/ImpulseLab/index.html) 与 [Egg Drop](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Momentum-and-Collisions/Egg-Drop/Egg-Drop-Exercise/EggDropInteractive.pdf?lang=en-US) 启发将峰值与作用时长分开观察。[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse) 供对照冲量与动量变化。
 - [科学博物馆的示波器摄影装置](https://collection.sciencemuseumgroup.org.uk/objects/co8776604/oscilloscope-camera) 和 [杉本博司摄影展](https://hirshhorn.si.edu/exhibitions/hiroshi-sugimoto/) 启发双迹光线与统一水平基准的构图。未复制第三方素材。
+
+## §4.1 P02　速率不变，冲量就为零吗？
+
+教材第 66 页式（4.1）至（4.3），原课件第 2、4–7 页。把圆周运动简化为匀速转过四分之一圈，单独考察方向变化。
+
+1. 先让学生判断。圆弧是动量矢量端点的轨迹，原点是动量零点。请学生用手比出从初动量端点到末动量端点的方向。
+2. 拖动白色动量箭头的角度，观察橙色切向箭头。橙色只标合力方向，不能用它的长度读力值。
+3. 依次选 2、4、8 段。每条弦对应一段时间的准确冲量。追问为什么增加分段数也不改变总冲量，引导学生指出相邻两段共享的中间动量在求和时抵消。
+4. 显示总冲量。初末动量垂直，故大小为 √2 mv。追问若转过完整一圈，合力始终不为零，总冲量又是多少？末动量回到初动量，总冲量为零。
+
+### 教学与美术参考
+
+- [MIT 经典力学课程](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/15/) 与 [OpenStax §9.2](https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions) 供对照矢量积分。[PhET 矢量加法](https://phet.colorado.edu/en/simulations/vector-addition) 启发把首尾相接的操作与合矢量的显示分开。
+- [莫霍利－纳吉](https://www.guggenheim.org/artwork/2983) 的几何构图和 [加博的雕塑](https://www.moma.org/documents/moma_catalogue_3228_300062058.pdf) 启发用细线形成半透明扇面，让弧、弦和切线各有用途。图形和动画均由本节代码绘制，无远程素材依赖。

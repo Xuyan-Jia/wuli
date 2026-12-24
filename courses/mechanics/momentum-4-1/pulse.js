@@ -1,3 +1,4 @@
+import {bindTurn} from './turn.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 const root = document.querySelector('#imp-4-1-01');
@@ -93,6 +94,7 @@ votes.forEach(button=>button.onclick=()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('pagehide',pause);
 createSlides().then(deck=>{
+  bindTurn(deck);
   function sync(){
     pause();
     if(deck.getCurrentSlide()!==root)return;
