@@ -27,3 +27,17 @@
 
 - [OpenStax §13.3](https://openstax.org/books/university-physics-volume-1/pages/13-3-gravitational-potential-energy-and-total-energy)、[Path Independence – Gravity](https://www.youtube.com/watch?v=fLuyZ7ayDog) 和 [PhET Gravity and Orbits](https://phet.colorado.edu/en/simulations/gravity-and-orbits) 提供径向投影、力矢量及参数对照参考。
 - [NASA 木星云带](https://science.nasa.gov/photojournal/jupiters-bands/)、[旅行者金唱片](https://science.nasa.gov/resource/voyager-golden-record/) 与 [约翰斯·霍普金斯大学手绘星图集](https://sterncenter.library.jhu.edu/early-book-collections/hand-colored-celestial-atlases/) 提供球面条纹和刻度参考。图形与交互为原创，运行时无需外部资源。
+
+## P03 弹性力的功
+
+原课件第 18–19 页。引入跨越原长位置的例题，沿用课件的轻弹簧模型，水平面光滑，整个区间满足胡克定律。滑块可从压缩 10 cm 处由静止释放。本页按位置取样，拖动用于选取向右行程的终点，往回拖是回看，不代表一次新的反向运动。
+
+1. 先问弹力方向。这里画的是弹簧对滑块的力，不能用外力的符号。位置刻度 25 px/cm，原点对应弹簧原长，向右为正。
+2. 回到原长的过程中弹力逐渐减小到零。图上横轴为厘米，积分换成米。面积为 1 J。此刻弹力为零，累计功却最大。
+3. 直接拖动图中滑块，或用右侧控件取样。绿色实心表示正功，橙红斜线表示负功。两种符号对应本题向右运动；若反向积分，功也反号。到 +6 cm 时，1.00 − 0.36 = 0.64 J。到 +10 cm 时，位移为 20 cm，弹力总功为零。
+4. 推广至任意始末位置。联系重力和万有引力，说明保守力沿闭合路径做功为零。反问反过来是否成立：一次做功为零并不要求路径闭合。下一页比较滑动摩擦力。
+
+### 素材与设计
+
+- [OpenStax §7.1](https://openstax.org/books/university-physics-volume-1/pages/7-1-work)、[Khan Academy 面积法视频](https://www.youtube.com/watch?v=z01om-Qk2xM)、[PhET Hooke’s Law](https://phet.colorado.edu/en/simulations/hookes-law) 和 [GeoGebra Work Diagram](https://www.geogebra.org/m/KJDZXzVt) 提供弹力方向、面积法和拖动终点的教学参考。
+- [Cooper Hewitt · Braun 唱臂秤](https://www.cooperhewitt.org/2018/02/28/pleasing-the-eye-and-the-ear/)、[Science Museum Group · 弹簧秤](https://collection.sciencemuseumgroup.org.uk/objects/co58041/fishermans-spring-balance-no-15-to-weigh-up-to-40lb-by-1-2lb) 提供仪器、指针与刻度设计参考。滑块、弹簧和图线均为原创 SVG，无外部媒体依赖。

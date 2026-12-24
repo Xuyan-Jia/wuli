@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./valley.css">
 <link rel="stylesheet" href="./orbit.css">
+<link rel="stylesheet" href="./spring.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -148,6 +149,93 @@
       </div>
       <p class="orb-eq" id="orb-scale">\(A_{ab}=\dfrac{G_0Mm}{R}\left(\dfrac{R}{r_b}-\dfrac12\right)\)</p>
       <p class="orb-ask" id="orb-challenge">选 \(2R\) 再绕远。引力在每一小段上做的功也都为零吗？</p>
+    </article>
+  </div>
+</section>
+<section id="we-3-2-03" data-spring="0" aria-label="弹性力的功">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="sp-lab" data-layout-unit>
+    <svg viewBox="0 0 860 900" role="img" aria-label="弹簧与弹力图共用水平位置刻度。滑块从压缩状态向右移动，弹力从向右变为向左。">
+      <defs>
+        <linearGradient id="sp-steel" x2="0" y2="1">
+          <stop stop-color="#47646c"/><stop offset=".16" stop-color="#f6f5dd"/><stop offset=".31" stop-color="#81adb0"/><stop offset=".75" stop-color="#25505b"/><stop offset="1" stop-color="#bed5c9"/>
+        </linearGradient>
+        <linearGradient id="sp-copper" x2="0" y2="1">
+          <stop stop-color="#fda054"/><stop offset=".15" stop-color="#ffdc8f"/><stop offset=".4" stop-color="#ee853d"/><stop offset="1" stop-color="#a53d20"/>
+        </linearGradient>
+        <pattern id="sp-dots" x="444" y="572" width="25" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="12.5" cy="10" r="1.4" fill="#679196" opacity=".68"/>
+        </pattern>
+        <pattern id="sp-hatch" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+          <path d="M0 0V15" stroke="#ff947b" stroke-width="5"/>
+        </pattern>
+      </defs>
+      <path d="M444 81V780" stroke="#e9deae" opacity=".6" stroke-dasharray="8 9" stroke-width="2"/>
+      <rect x="54" y="211" width="752" height="20" rx="4" fill="url(#sp-steel)"/>
+      <rect x="26" y="104" width="34" height="107" rx="4" fill="url(#sp-steel)"/>
+      <g fill="#112e36" stroke="#f9ebca" stroke-width="1"><circle cx="43" cy="123" r="6"/><circle cx="43" cy="195" r="6"/></g>
+      <g id="sp-coils"></g>
+      <g id="sp-block" data-no-advance>
+        <rect x="-48" y="114" width="96" height="96" rx="8" fill="url(#sp-copper)" stroke="#ffc78e" stroke-width="2"/>
+        <path d="M-36 126H36V198H-36Z" fill="none" stroke="#753d2b" stroke-width="2"/>
+        <circle cy="162" r="8" fill="#392d22" stroke="#ffdfa6" stroke-width="3"/>
+        <path d="M0 199V228" stroke="#fff3dd" stroke-width="4"/>
+      </g>
+      <g id="sp-vector"></g>
+      <g id="sp-ruler"></g>
+      <rect x="144" y="352" width="600" height="440" fill="url(#sp-dots)"/>
+      <path d="M194 372H694M194 772H694M194 372V772M694 372V772" stroke="#749698" stroke-width="2" stroke-dasharray="6 7" opacity=".66"/>
+      <g id="sp-fill"></g>
+      <path d="M130 572H790m-20 -11 20 11 -20 11M444 792V331m-11 20 11 -20 11 20" fill="none" stroke="#d0eae4" stroke-width="3"/>
+      <path d="M179 360L709 784" fill="none" stroke="#ffdb92" stroke-width="7"/>
+      <g text-anchor="end">
+        <text x="166" y="385">20</text><text x="166" y="785">−20</text>
+      </g>
+      <text x="470" y="370">Fₓ / N</text>
+      <text x="718" y="492">x / cm</text>
+      <text x="404" y="621">0</text>
+      <text x="194" text-anchor="middle" y="623">−10</text>
+      <g id="sp-marker"></g>
+      <path d="M694 563v18M194 563v18" stroke="#deece1" stroke-width="3"/>
+      <text x="694" text-anchor="middle" y="550">10</text>
+    </svg>
+    <div id="sp-caption" aria-live="polite"></div>
+  </div>
+  <div class="sp-copy">
+    <header id="sp-head">§ 3.2　几种常见力的功 <span>03</span></header>
+    <article class="p0">
+      <h1 id="sp-title">弹性力的功</h1>
+      <p id="sp-model">水平轻弹簧一端固定，另一端连接滑块。弹簧处于原长时，滑块位于原点。向右为正。</p>
+      <p class="sp-eq" id="sp-hooke">\(F_x=-kx\)</p>
+      <p id="sp-given">取 \(k=200\,\mathrm{N/m}\)。滑块从压缩 \(10\,\mathrm{cm}\) 处向右运动，直到弹簧伸长 \(10\,\mathrm{cm}\)。</p>
+      <p class="sp-ask" id="sp-guess">位移向右，弹力始终做正功吗？</p>
+    </article>
+    <article class="p1">
+      <h1 id="sp-area">先算回到原长的功</h1>
+      <p id="sp-area-law">滑块向右，\(\mathrm dx>0\)。弹力也向右，\(F_x>0\)。图中绿色三角形的面积给出这段功。</p>
+      <p class="sp-eq" id="sp-piece">\(\mathrm dA=F_x\,\mathrm dx\)</p>
+      <p class="sp-eq" id="sp-triangle">\(A_1=\dfrac12\times20\,\mathrm N\times0.10\,\mathrm m\)</p>
+      <p class="sp-eq" id="sp-one">\(=1.00\,\mathrm J\)</p>
+      <p class="sp-ask" id="sp-cross">继续向右，弹力方向会怎样变？</p>
+    </article>
+    <article class="p2">
+      <h1 id="sp-change">越过原长位置</h1>
+      <p id="sp-drag">向右拖动滑块。横轴上方的面积计正，下方计负。</p>
+      <div class="sp-control" data-no-advance>
+        <label for="sp-range">当前位置 <output id="sp-x"></output></label>
+        <input id="sp-range" type="range" min="-10" max="10" step="1" value="6" aria-label="滑块位置，单位厘米">
+        <div>压缩区做功 <output id="sp-pos"></output></div>
+        <div>伸长区做功 <output id="sp-neg"></output></div>
+      </div>
+      <p class="sp-ask" id="sp-compare">弹力总功为零，始末位置一定相同吗？</p>
+    </article>
+    <article class="p3">
+      <h1 id="sp-integrate">只看始末形变</h1>
+      <p id="sp-general">从 \(x_a\) 到 \(x_b\)，由胡克定律得</p>
+      <p class="sp-eq" id="sp-integral">\(A_{ab}=\displaystyle\int_{x_a}^{x_b}(-kx)\,\mathrm dx\)</p>
+      <p class="sp-eq" id="sp-result">\(=\dfrac12 kx_a^2-\dfrac12 kx_b^2\)</p>
+      <p id="sp-even">本例 \(x_a=-x_b\)，正负功恰好抵消。</p>
+      <p class="sp-ask" id="sp-conservative">理想弹簧的弹力做功与路径无关，属于保守力。</p>
     </article>
   </div>
 </section>
