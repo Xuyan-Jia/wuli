@@ -1,0 +1,26 @@
+#rb-5-1-04{--type:'Zhuque Fangsong','Noto Serif CJK SC',serif;background:#f7f2df;color:#162f42;overflow:hidden;font:44px/1.48 var(--type)}
+#rb-5-1-04 p,#rb4-title,#rb4-controls,#rb4-plot,#rb4-key{position:absolute;left:86px}
+#rb4-folio{top:60px;font-size:26px;letter-spacing:2px;color:#455b5e}
+#rb-5-1-04 h2{top:132px;font:600 79px/1.24 var(--type)}
+#rb4-start,#rb4-fixed{top:279px}
+#rb4-question{top:530px;color:#9e381e;font-size:50px}
+#rb4-position{top:445px}
+#rb4-velocity{top:548px;color:#00679b}
+#rb4-accel{top:648px;color:#af361b}
+#rb4-result{top:743px;font-weight:600}
+#rb4-plot{width:900px;height:540px;left:675px;top:131px}
+#rb4-key,#rb4-controls{left:820px;width:610px;display:flex;align-items:center;justify-content:center;gap:28px}
+#rb4-key{top:651px;font-size:36px}
+#rb4-blue{color:#00679b}
+#rb4-red{color:#af361b}
+#rb4-controls{top:747px}
+#rb4-controls button{background:#162f42;color:#fff8df;font:34px var(--type);border:0;padding:8px 19px;border-radius:5px;cursor:pointer}
+#rb4-progress{width:312px;accent-color:#a6391c;height:40px;cursor:pointer}
+#rb-5-1-04 :focus-visible{outline:4px solid #00679b;outline-offset:4px}
+.rb4-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-1-04:not([data-step="0"]) .rb4-ask,
+#rb-5-1-04[data-step="0"] :is(.rb4-proof,#rb4-dir,#rb4-head),
+#rb-5-1-04:is([data-step="0"],[data-step="1"]) :is(#rb4-v,#rb4-blue),
+#rb-5-1-04[data-step="1"] #rb4-velocity,
+#rb-5-1-04:not([data-step="3"]) :is(#rb4-accel,#rb4-result,#rb4-red,#rb4-a),
+#rb-5-1-04:not([data-step="1"]) :is(#rb4-dir,#rb4-head){display:none}

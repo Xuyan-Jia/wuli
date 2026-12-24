@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./wheel.css">
   <link rel="stylesheet" href="./model.css">
   <link rel="stylesheet" href="./translation.css">
+  <link rel="stylesheet" href="./pair.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -283,6 +284,61 @@
   </div>
   <div class="rb3-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">相对地面讨论。先播放，让学生用手比画轮架上一根辐条和红舱底边的方向，再揭示定义。座舱在竖直平面内运动，忽略摆动和偏航，图中淡影是同一座舱在不同时刻的位置。比较沿平直道路行驶且不颠簸的车厢，它做直线平动。空间中只看一条直线不足以判定平动。最后用教材图 5.2 的机构验证：AB 始终平行于固定底边，两个端点分别沿等半径圆弧运动。下一页可由两点相对位置不变推出速度和加速度关系。</aside>
+</section>
+<section class="cover" id="rb-5-1-04" data-background-color="#f7f2df" data-step="0">
+  <p id="rb4-folio">第五章　 /　 § 5.1　刚体和刚体的基本运动</p>
+  <h2 id="rb4-title">平动中的两点</h2>
+  <div class="rb4-ask">
+    <p id="rb4-start">刚性板始终保持水平，<br>两端分别沿不同的圆<br>做匀速圆周运动。</p>
+    <p id="rb4-question">同一时刻，两端的速度<br>大小相等，方向呢？</p>
+  </div>
+  <div class="rb4-proof">
+    <p id="rb4-fixed">平动时，任取两点 \(A\)、\(B\)，<br>连线的长度和方向都不变。</p>
+    <p id="rb4-position">\(\vec r_B-\vec r_A=\overrightarrow{AB}=\) 常矢量</p>
+    <p id="rb4-velocity">对时间求导　\(\vec v_B=\vec v_A\)</p>
+    <p id="rb4-accel">再求一次导　\(\vec a_B=\vec a_A\)</p>
+  </div>
+  <p id="rb4-result">研究刚体的平动，只需跟踪一点。</p>
+  <svg id="rb4-plot" viewBox="0 0 900 540" role="img" aria-label="两端分别绕各自的圆心同步运动。蓝箭头表示速度，朱红箭头表示加速度。">
+    <defs>
+      <pattern id="rb4-hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(32)">
+        <path d="M1 0V8" stroke="#b49c65" stroke-width="1.6"/>
+      </pattern>
+      <g id="rb4-dial">
+        <circle r="178" fill="url(#rb4-hatch)"/>
+        <circle r="165" fill="#f7f2df" stroke="#948465" stroke-width="6" stroke-dasharray="1.7 6.94"/>
+        <circle r="148" stroke="#183b4a" stroke-width="3" fill="#e2e7d9"/>
+        <path d="M-155 0H155M0 -155V155" stroke="#9ca99e" stroke-width="1.6"/>
+        <circle r="7" fill="#172f41"/>
+      </g>
+      <g id="rb4-pair">
+        <circle r="30" fill="#162f42"/><circle cx="410" r="30" fill="#162f42"/>
+        <text y="14" fill="#fff8df" text-anchor="middle" style="font:italic 40px KaTeX_Main,serif">A</text><text x="410" y="14" fill="#fff8df" text-anchor="middle" style="font:italic 40px KaTeX_Main,serif">B</text>
+      </g>
+      <g id="rb4-speed" fill="#00679b"><path d="M27 -5H132V-16L162 0 132 16V5H27Z"/></g>
+      <g id="rb4-inward" fill="#bf3f20"><path d="M27 -5H118V-16L148 0 118 16V5H27Z"/></g>
+    </defs>
+    <use href="#rb4-dial" x="245" y="270"/><use href="#rb4-dial" x="655" y="270"/>
+    <g id="rb4-motion">
+      <rect x="-31" y="-23" width="472" height="46" rx="23" fill="#e6a939" stroke="#162f42" stroke-width="3"/>
+      <path d="M56 0H354" stroke="#9c641d" stroke-width="3"/>
+      <path id="rb4-dir" d="M34 0H345" stroke="#162f42" stroke-width="6"/>
+      <path id="rb4-head" d="M342 -13L376 0 342 13Z" fill="#162f42"/>
+      <g id="rb4-vectors" stroke="#f7f2df" stroke-width="2.5">
+        <g id="rb4-v"><use href="#rb4-speed"/><use href="#rb4-speed" x="410"/></g>
+        <g id="rb4-a"><use href="#rb4-inward"/><use href="#rb4-inward" x="410"/></g>
+      </g>
+      <use href="#rb4-pair"/>
+    </g>
+  </svg>
+  <div id="rb4-key"><span>匀速圆周运动</span><b id="rb4-blue">速度</b><b id="rb4-red">加速度</b></div>
+  <div id="rb4-controls" data-no-advance>
+    <button type="button" id="rb4-play">播放</button>
+    <input type="range" id="rb4-progress" min="0" max="1000" value="0" aria-label="沿圆周移动刚性板">
+    <button type="button" id="rb4-reset">复位</button>
+  </div>
+  <div class="rb4-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">接上一页的平行四边形连杆，单独取出水平连杆，拓展为一块在竖直平面内平动的板。相对地面观察。先请学生用双手比出两端的速度方向。仅凭刚性只能保证距离不变，平动还保证方向不变。任意两点的位置矢量取同一原点，两式相减后再求导。等式表示同一时刻的矢量相等，不同时刻可以改变。图中速度和加速度分别按各自标度绘出。追问：若板沿圆周加速，红箭头还指向圆心吗？还会有切向分量，但两端的加速度仍然相同。已知初始姿态时，任一点的运动就能确定整个平动。</aside>
 </section>
 </div></div>
 <script type="module" src="./wheel.js"></script>
