@@ -37,3 +37,11 @@
 - [Purdue · Dynamics Lecture 6](https://web.ics.purdue.edu/~ibilion/www.zabaras.com/Courses/Dynamics/LECTURES/Lec6.pdf#page=3) 与 [Curvilinear Translation 视频](https://www.youtube.com/watch?v=B_oEl0ibd_c) 用于比较轨迹与姿态的教学顺序。
 - [GeoGebra 四杆机构](https://www.geogebra.org/m/napabhky)、[平行四杆动画](https://commons.wikimedia.org/wiki/File:Parallel_4-bar_Linkage_2.gif) 与 [Linkage](https://xymuactive.com/en/app/linkage/) 启发了可拖动的判别题。两侧杆相对竖直方向同步摆动，避开共线位置。
 - [美国国会图书馆摩天轮历史影像](https://www.loc.gov/item/2022654085/) 用于研究轮架和辐条结构。夜景、座舱及机构均以原创 SVG 绘制，离线运行，无外部素材依赖。
+
+## P04 · 平动中的两点
+
+吴百诗《大学物理》上册 §5.1.2、第五章课件第 5–14 页。把分帧平动演示改为两点同步扫过各自的圆。图中取匀速圆周运动，推导只用两点间矢量不变。图示为平面运动，速度与加速度箭头分别缩放。
+
+- [Purdue · Dynamics Lecture 6](https://web.ics.purdue.edu/~ibilion/www.zabaras.com/Courses/Dynamics/LECTURES/Lec6.pdf#page=8) 和 [Curvilinear Motion 教学视频](https://www.youtube.com/watch?v=yISFzyBEz9I) 用于对照相对位置矢量与曲线平动的演示。
+- [PhET · Ladybug Motion 2D](https://phet.colorado.edu/en/simulations/ladybug-motion-2d) 启发了分步叠加速度和加速度箭头、暂停后拖动比较的交互。
+- [MoMA · El Lissitzky, Untitled from Proun](https://www.moma.org/collection/works/86779) 启发了以几何形体、纸色和有限色彩组织图面。两套刻度、刚性板及矢量均为原创 SVG，未嵌入第三方资源。
