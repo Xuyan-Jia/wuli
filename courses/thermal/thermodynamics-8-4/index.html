@@ -1,10 +1,79 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§8.4 准静态过程中功和热量的计算 · 悟理</title>
-<link rel="stylesheet" href="../thermodynamics/thermal.css"></head>
-<body class="pending"><article>
-<a class="back" href="../thermodynamics/index.html">←　热力学　/　章节目录</a>
-<p>§8.4　准静态过程中功和热量的计算</p>
-<h1>起点和终点相同，气体对外做的功一定相同吗？</h1><div class="thought">在压强与体积关系图上，从同一起点走到同一终点。先升压再膨胀，与先膨胀再升压，哪条路径下的面积更大？</div>
-<footer>课前思考　·　课件待发布</footer>
-</article></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./relax.css"></head>
+<body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="th-8-4-01" data-relax="0">
+<div id="rx-tag">§ 8.4　准静态过程中功和热量的计算</div>
+<h1 id="rx-title">只知初态和末态，能画出过程线吗？</h1>
+<svg id="rx-plot" viewBox="0 0 820 475" role="img" aria-label="压强体积图，初态 A 的体积是末态 B 的两倍，压强是末态的一半。仅在准静态等温压缩示例中绘出路径。">
+<defs>
+<pattern id="rx-grid" width="28" height="32" x="114" y="20" patternUnits="userSpaceOnUse"><path d="M28 0H0V32" stroke="#547880" opacity=".25" fill="none"/></pattern>
+<linearGradient id="rx-dye"><stop stop-color="#ac431f"/><stop offset="1" stop-color="#007780"/></linearGradient>
+</defs>
+<rect x="114" y="20" width="644" height="384" fill="url(#rx-grid)"/>
+<path d="M114 9V404H781M105 28L114 9 123 28M762 395L781 404 762 413" stroke="#163945" stroke-width="3" fill="none"/>
+<path d="M114 84H394V404M114 244H674V404" stroke="#698588" stroke-dasharray="8 7" stroke-width="2.3" fill="none"/>
+<g text-anchor="middle" font-family="KaTeX_Main,serif" font-size="40" fill="#153846">
+<g font-style="italic"><text x="77" y="33">p</text><text x="794" y="445">V</text><text x="79" y="449">O</text></g>
+<text x="57" y="93">2p<tspan dy="8" font-size="27">0</tspan></text>
+<text x="67" y="253">p<tspan dy="8" font-size="27">0</tspan></text>
+<text x="394" y="453">V<tspan dy="8" font-size="27">0</tspan><tspan dy="-8">/2</tspan></text>
+<text x="674" y="453">V<tspan dy="8" font-size="27">0</tspan></text>
+<g id="rx-curve">
+<path id="rx-isotherm" stroke="url(#rx-dye)" stroke-width="6" fill="none"/>
+<g id="rx-points"></g><circle cx="534" cy="190.667" r="10" fill="#a43c1d" stroke="#fff7e4" stroke-width="2"/>
+<path d="M451 118L438 127.46 451 137" transform="rotate(40.48 438 127.46)" stroke="#923d1d" fill="none" stroke-width="5"/>
+<text x="587" y="109" font-style="italic">pV = p<tspan dy="8" font-size="27">0</tspan><tspan dy="-8">V</tspan><tspan dy="8" font-size="27">0</tspan></text>
+</g>
+<g id="rx-missing" fill="#a33e1b"><text x="536" y="188" font-size="84">?</text></g>
+<g id="rx-mark" fill="#9e4121"><path d="M523 385H545L534 403Z"/><text x="534" y="453">3V<tspan dy="8" font-size="27">0</tspan><tspan dy="-8">/4</tspan></text></g><g id="rx-band"><text x="534" y="321" fill="#ab421e" stroke="#fbf6eb" stroke-width="14" paint-order="stroke">p = ?</text></g>
+<g fill="#006b72"><circle cx="674" cy="244" r="12"/><text x="712" y="226" font-size="48">A</text></g>
+<g fill="#a23d1d"><circle cx="394" cy="84" r="12"/><text x="358" y="62" font-size="48">B</text></g>
+</g></svg>
+<div id="rx-copy">
+<div id="rx-start"><h2>把气体压到原体积的一半</h2>
+<p>一定量的理想气体，<br>初、末平衡态的温度相同。</p>
+<p>中途的温度也一定不变吗？</p>
+<div id="rx-vote" data-no-advance><button>一定</button><button>未必</button></div></div>
+<div id="rx-fast"><h2>快速压缩的一个瞬间</h2>
+<p>活塞附近的压强较高，<br>远端的气体还来不及响应。</p>
+<p class="rx-note">体积已知，却没有统一的压强。</p></div>
+<div id="rx-slow"><h2>缓慢压缩，始终保持等温</h2>
+<p>气体随时都近似处于平衡态，<br>每一刻都能在图上标出一点。</p>
+<p class="rx-note">中间的实心点对应此刻。</p></div>
+<div id="rx-clock"><h2>多慢才算足够慢？</h2>
+<p>设弛豫时间 \(\tau=1\,\mathrm{ms}\)。<br>试着改变压缩用时。</p>
+<div id="rx-times" data-no-advance><button>0.1 ms</button><button>1 ms</button><button>1 s</button></div>
+<p id="rx-ratio" aria-live="polite"></p>
+<p id="rx-reply"></p></div>
+</div>
+<svg id="rx-tube" viewBox="0 0 620 170" role="img" aria-label="活塞向左，快速压缩时右侧气体更密，准静态等温压缩时密度近似均匀。">
+<defs>
+<linearGradient id="rx-metal" x2="0" y2="1"><stop stop-color="#284448"/><stop offset=".28" stop-color="#c7d9d7"/><stop offset=".7" stop-color="#517177"/><stop offset="1" stop-color="#203c46"/></linearGradient>
+<linearGradient id="rx-shock"><stop offset=".46" stop-color="#113943"/><stop offset=".58" stop-color="#8b421b"/></linearGradient>
+</defs>
+<path d="M585 16H16V154H585" stroke="#26454b" stroke-width="11" fill="none"/>
+<rect id="rx-gas" x="22" y="22" width="390" height="126" fill="#113943"/>
+<g id="rx-atoms"></g><rect x="430" y="74" width="175" height="22" fill="url(#rx-metal)"/>
+<rect x="412" y="22" width="30" height="126" fill="#cc8041" stroke="#81401e" stroke-width="2"/>
+<path d="M420 22V148M434 22V148" stroke="#ffda90" stroke-width="3"/>
+<path d="M578 49H477l15-12m-15 12 15 12" stroke="#a44220" stroke-width="5" fill="none"/>
+</svg>
+<div id="rx-status" aria-live="polite"></div>
+<div id="rx-nav" data-no-advance><button>初态与末态</button><button>快速压缩</button><button>准静态压缩</button><button>比较时间</button></div>
+<div id="rx-foot">
+<p>从一个平衡态到另一个平衡态，系统在中间经历了哪些状态？</p>
+<p>气体受到扰动后，重新接近平衡所需的特征时间，称为<strong>弛豫时间</strong>。</p>
+<p>过程中的每个中间态都无限接近平衡态，这样的理想过程称为<strong>准静态过程</strong>。</p>
+<p>宏观变化的特征时间远大于相关弛豫时间时，才可把过程近似看作准静态过程。</p>
+</div>
+<div id="rx-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">吴百诗上册第165页8.4.1，原课件17–19页。端点等温不保证全程等温。忽略重力，活塞无摩擦，容器与恒温热源接触。快压时取压缩扰动未传遍全缸的快照，末态待其与热源重新平衡后取得。两幅气缸均在体积为初值的四分之三时截取。图中点数守恒，疏密只示意局部密度，并非压强测量。慢压时热交换也充分，pV 为常量。各点等体积间隔。时间比较采用同一行程平稳驱动、忽略启动和停机瞬态，假定最慢相关弛豫时间为1 ms；该数值非普适常量。三角标记给出两幅气缸图的共同体积。准静态不自动意味着可逆。下页再问同样的端点沿不同路径做功是否相同。</aside>
+</section></div></div>
+<script type="module" src="./relax.js"></script></body></html>
