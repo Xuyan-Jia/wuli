@@ -73,7 +73,7 @@ function chart(c,p,u,data,step){
     c.save();c.translate(x,y);c.rotate(-alpha);
     line(-23,0,-23,23,paper);line(-23,23,0,23,paper);c.restore();
   }
-  label('O',X-24,Y+18);label('C',C+9,Y+34,jade);label('P',x-6,y-31);
+  label('O',X-24,Y+18);label('C',C+9,Y+34,jade);label('P',x-18,y-31);
   label('速度空间　/　m/s',152,47,paper,25);
   for(const [i,s] of ['船对岸','船对水','水对岸'].entries()){
     const color=[paper,gold,jade][i];line(661,401+i*47,704,401+i*47,color,6);label(s,767,401+i*47,color,25);
@@ -89,7 +89,10 @@ function mapView(c,p,u,data,step,f){
   line(X,Y,X,140,paper,2,[7,6]);label('300 m',56,274,paper,24);
   label('A',X,465,paper,32);label('B',X,92,paper,32);
   if(step===4){line(X,140,X+207,140,jade,13);label('靠岸区',211,108,jade,24)}
-  if(step===3)line(X,Y,X+.9*300*Math.sqrt(3),140,gold,4,[8,7]);
+  if(step===3&&Math.abs(a-30*rad)>.001){
+    line(X,Y,X+.9*300*Math.sqrt(3),140,gold,4,[8,7]);
+    label('30° 航迹',414,177,gold,24);
+  }
   line(X,Y,end,140,paper,3,[12,8]);
   const bx=X+(end-X)*f,by=Y-H*f;
   line(X,Y,bx,by,paper,5);
@@ -139,6 +142,8 @@ export function bindDrift(deck){
     reset();
   };
   slider.oninput=reset;
+  slider.onpointerup=()=>slider.blur();
+  slider.onkeydown=e=>{if(e.key==='Escape'||e.key==='Enter')slider.blur()};
   function explain(open){proof.hidden=!open;check.textContent=open?'收起解答':'查看最优解';check.setAttribute('aria-expanded',String(open))}
   check.onclick=()=>explain(proof.hidden);
   votes.forEach((b,i)=>b.onclick=()=>{

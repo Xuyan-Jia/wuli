@@ -18,7 +18,7 @@ for(let i=0;i<5;i++){
  await p.locator('#mk-1-6-08[data-step="'+i+'"]').waitFor();
  await shot(i);
  if(!i){await slide.locator('.dr-vote button').last().click();await play.click();await p.waitForTimeout(850);await play.click();await shot(5)}
- if(i===3){await range.fill('60');assert.match(await status.innerText(),/680.4/);await shot(6)}
+ if(i===3){await range.fill('60');assert.match(await status.innerText(),/680.4/);await shot(6);await range.press('Escape')}
  if(i===4){await range.fill('53');assert.match(await status.innerText(),/225.0/);await slide.locator('.dr-check').click();await slide.locator('.dr-reset').click();await shot(7);await play.click();await play.click();await play.filter({hasText:'重播'}).waitFor({timeout:13000});await shot(8)}
  if(i<4)await p.keyboard.press('ArrowRight');
 }
