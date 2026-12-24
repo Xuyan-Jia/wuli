@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./phase.css">
   <link rel="stylesheet" href="./duet.css">
   <link rel="stylesheet" href="./readout.css">
+  <link rel="stylesheet" href="./trio.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -432,6 +433,43 @@
   </footer>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗《大学物理》上册第 113 页，想想看 6.5。两图分别选方向，可改选。按最近的同类峰取相位差的主值。设 t₁、t₂ 是这对峰的时刻，则 Δφ₂₁=ω(t₁−t₂)（模 2π）。图 a 选 T 与 5T/4 处的峰，Ⅰ 从原点向上，Ⅱ 从正端点出发。图 b 选 T/2 与 3T/4 处的峰，Ⅰ 从负端点出发，Ⅱ 从原点向下。最后一步把虚线向实线平移，淡线保留原图，答案始终针对原图。问为什么超前要向右移才能重合？</aside>
+</section>
+<section id="mv-6-1-09" data-background-color="#08192b" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　 09 <span>位移相位　\(\theta=\omega t+\varphi\)　　\(\omega>0\)</span></header>
+  <h1>位移、速度与加速度的相位关系</h1>
+  <svg class="tri-dial" viewBox="-335 -308 670 616" role="img" aria-label="三根指针以同一角速度逆时针旋转，水平投影分别给出归一化位移、速度和加速度。">
+    <defs><radialGradient id="tri-disc"><stop stop-color="#0d1d33"/><stop offset="1" stop-color="#19394e"/></radialGradient></defs>
+    <circle r="226" fill="url(#tri-disc)" stroke="#8babb7" stroke-width="2"/>
+    <g id="tri-marks"></g>
+    <path d="M0 -226V226M-226 0H226" stroke="#96afbd" stroke-width="2" stroke-dasharray="5 7"/>
+    <path d="M179 -187A259 259 0 0 0 62 -251l16 -4m-16 4 12 12" fill="none" stroke="#f2dfb9" stroke-width="4"/>
+    <g id="tri-fan">
+      <g class="tri-v"><path d="M0 0H226A226 226 0 0 0 0 -226Z" fill="currentColor" opacity=".15"/><path d="M52 0V-52H0" fill="none" stroke="currentColor" stroke-width="3"/></g>
+      <g class="tri-a"><path d="M0 0V-226A226 226 0 0 0 -226 0Z" fill="currentColor" opacity=".19"/><path d="M-52 0V-52H0" fill="none" stroke="currentColor" stroke-width="3"/></g>
+    </g>
+    <g id="tri-hands"></g>
+    <circle r="10" fill="#fff6da"/>
+  </svg>
+  <div class="tri-copy">
+    <p>水平投影　·　各量除以各自的振幅</p>
+    <div class="tri-x">\(x=A\cos\theta\)<div class="tri-scale"><span>\(x/A\)</span><i></i><output></output></div></div>
+    <div class="tri-v">\(v=\dot x=A\omega\cos(\theta+\pi/2)\)<div class="tri-scale"><span>\(v/(A\omega)\)</span><i></i><output></output></div></div>
+    <div class="tri-a">\(a=\dot v=A\omega^2\cos(\theta+\pi)\)<div class="tri-scale"><span>\(a/(A\omega^2)\)</span><i></i><output></output></div></div>
+    <div class="tri-question">位移对时间求一次导数，<br>相位会怎样变？</div>
+    <div class="tri-next">再求一次导数呢？</div>
+  </div>
+  <div class="tri-tools" data-no-advance>
+    <button id="tri-run">播放</button><input id="tri-clock" type="range" min="0" max="360" step="1" aria-label="位移相位，单位为度"><output id="tri-angle"></output>
+    <button id="tri-quarter">前进 T/4</button><button id="tri-reset">复位</button>
+  </div>
+  <footer>
+    <p>从正水平轴起，逆时针读角度。指针的水平投影给出 \(\cos\theta\)。</p>
+    <p>\(-\sin\theta=\cos(\theta+\pi/2)\)　速度比位移超前 \(\pi/2\)，提前 \(T/4\) 到达正峰值。</p>
+    <p>加速度再超前 \(\pi/2\)，与位移反相。　\(a=-\omega^2x\)</p>
+    <p><span id="tri-prompt">从加速度的正峰值出发，前进 \(T/4\)。哪一个量先到达正峰值？</span><span id="tri-feedback"></span></p>
+  </footer>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">原课件第 14 页，教材图 6.3。A、ω 均为正。用余弦统一表示，求导使振幅乘以 ω，相位增加 π/2。指针是相位示意，长度都取 1，不代表空间中的三个物理矢量。水平投影条以中线为零。末步从 θ=π 开始，先预测再按两次前进 T/4，依次见 a、v、x 取得正最大值。相位按整圈折回，播放一圈用八秒。追问在负端点速度为零时，加速度为什么最大？</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>
