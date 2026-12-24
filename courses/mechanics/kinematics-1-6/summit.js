@@ -113,14 +113,27 @@ function render(c,layers,step,time,train){
     for(let i=0;i<=10;i++){const [a,b]=at(i/10);dot(a,b,7,ink);dot(a,b,4,ivory)}
     dot(580,265,12,ink);dot(580,265,8,ivory);
   }
+  if(step===0){
+    // Mark the direction of travel without revealing the ball's trajectory.
+    rect(600,139,280,55,ink);
+    c.fillStyle=ivory;c.font='bold 27px sans-serif';c.fillText('列车匀速',620,176);
+    path([[752,166],[846,166]],ivory,5);
+    path([[861,166],[837,154],[837,178]],ivory);
+  }
   if(step>=3){
     const arrow=(dx,dy,color)=>{
-      const endX=x+dx,endY=y+dy;
       const ux=Math.sign(dx),uy=Math.sign(dy);
-      path([[x,y],[endX,endY]],ink,11);path([[x,y],[endX,endY]],color,6);
-      path([[endX+ux*12,endY+uy*12],[endX-ux*12-uy*12,endY-uy*12+ux*12],[endX-ux*12+uy*12,endY-uy*12-ux*12]],color);
+      // Start just outside the ball; use the same length scale on both axes.
+      const length=Math.hypot(dx,dy),head=Math.min(23,length*.7);
+      const sx=x+ux*17,sy=y+uy*17,tx=sx+dx,ty=sy+dy;
+      const bx=tx-ux*head,by=ty-uy*head;
+      c.lineJoin='round';c.lineCap='round';
+      path([[sx,sy],[bx,by]],ink,12);path([[sx,sy],[bx,by]],color,6);
+      const tri=[[tx,ty],[bx-uy*head*.55,by+ux*head*.55],[bx+uy*head*.55,by-ux*head*.55],[tx,ty]];
+      path(tri,ink,6);path(tri,color);
+      c.lineCap='butt';c.lineJoin='miter';
     };
-    if(!train)arrow(108,0,'#ffcc5e');
+    if(!train)arrow(92,0,'#ffcc5e');
     if(step===4&&Math.abs(5-10*time)>.01)arrow(0,-(5-10*time)*23,'#76ffe2');
   }
   dot(x,y,17,ink);dot(x,y,13,'#ff5833');dot(x-4,y-5,5,'#fff0bc');
@@ -172,7 +185,7 @@ function bind(deck){
     votes.forEach(b=>b.removeAttribute('aria-pressed'));
     note.textContent='选一个落点，再看两次回放。';
     train=step===1||step===3;slider.value=[0,100,100,50,25][step];
-    play.textContent=step===4?'继续':'回放';draw();
+    play.textContent=step===4?'播放':'回放';draw();
   }
   for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,update);
   update();

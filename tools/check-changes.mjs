@@ -20,6 +20,7 @@ for(let i=0;i<5;i++){
  if(i===0)await slide.getByText('正好落回',{exact:true}).click();
  if(i===1||i===2){let btn=slide.locator('.sm-play');await btn.click();await p.waitForTimeout(1150);await btn.click();await shot(4+i);assert.match(await slide.locator('output').innerText(),/^0\./)}
  if(i===3){await slide.getByText('站台看',{exact:true}).click();await shot(7);assert.match(await slide.locator('.sm-speed').innerText(),/4 m/);assert.equal(await slide.locator('output').innerText(),'0.50 s')}
+ if(i===4){await slide.locator('input').fill('49');await shot(8);await slide.locator('input').fill('100');await shot(9);await slide.locator('input').blur();continue}
  if(i<4)await p.keyboard.press('ArrowRight');
 }
 await p.keyboard.press('ArrowLeft');await p.locator('#mk-1-6-01[data-step="3"]').waitFor();

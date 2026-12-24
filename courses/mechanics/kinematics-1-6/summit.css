@@ -26,3 +26,4 @@
 .sm-frames button:disabled[aria-pressed=false]{display:none}
 .sm-frames button:disabled{cursor:default}
 .sm-story .katex{font-size:1.05em}
+.summit[data-step="4"] .sm-story p:first-of-type{font-size:40px;color:#a2f2e0}
