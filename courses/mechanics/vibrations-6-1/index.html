@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./duet.css">
   <link rel="stylesheet" href="./readout.css">
   <link rel="stylesheet" href="./trio.css">
+  <link rel="stylesheet" href="./springs.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -470,6 +471,65 @@
   </footer>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">原课件第 14 页，教材图 6.3。A、ω 均为正。用余弦统一表示，求导使振幅乘以 ω，相位增加 π/2。指针是相位示意，长度都取 1，不代表空间中的三个物理矢量。水平投影条以中线为零。末步从 θ=π 开始，先预测再按两次前进 T/4，依次见 a、v、x 取得正最大值。相位按整圈折回，播放一圈用八秒。追问在负端点速度为零时，加速度为什么最大？</aside>
+</section>
+<section id="mv-6-1-10" data-background-color="#102631" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　 10　　例题</header>
+  <h1>两根弹簧，哪种接法振得快？</h1>
+  <svg class="sp-rig" viewBox="0 0 800 570" role="img" aria-label="相同质量的物块分别悬在串联和并联弹簧下。虚线标记各自平衡时物块上沿。">
+    <defs>
+      <linearGradient id="sp-brass"><stop stop-color="#885028"/><stop offset=".16" stop-color="#efae59"/><stop offset=".31" stop-color="#ffe6a2"/><stop offset=".68" stop-color="#e9a454"/><stop offset="1" stop-color="#985428"/></linearGradient>
+      <linearGradient id="sp-steel"><stop stop-color="#54727b"/><stop offset=".3" stop-color="#d0ddd9"/><stop offset="1" stop-color="#597785"/></linearGradient>
+      <pattern id="sp-hatch" patternUnits="userSpaceOnUse" width="14" height="14"><path d="M0 14L14 0" stroke="#779599" stroke-width="3"/></pattern>
+    </defs>
+    <g text-anchor="middle" fill="#f9f1da"><text x="203" y="39">串联</text><text x="596" y="39">并联</text></g>
+    <path d="M45 57H753V78H45Z" fill="url(#sp-hatch)"/><path d="M45 78H753" stroke="url(#sp-steel)" stroke-width="8"/>
+    <path d="M42 458H364M428 233H764" stroke="#e8e2be" stroke-width="2.5" stroke-dasharray="10 7"/>
+    <g id="sp-wire"></g>
+    <g text-anchor="middle" font-style="italic">
+      <g fill="#8ae7d8"><text x="119" y="181">k₁</text><text x="474" y="164">k₁</text></g>
+      <g fill="#c8b7fe"><text x="119" y="366">k₂</text><text x="719" y="164">k₂</text></g>
+    </g>
+    <g id="sp-link"><circle r="8" fill="#ffda8e"/></g>
+    <g id="sp-masses"></g>
+    <g id="sp-note" text-anchor="middle" fill="#bad3db"><text x="596" y="418">虚线标出平衡时</text><text x="596" y="468">物块的上沿</text></g>
+    <g id="sp-count" fill="#ffe0a5" text-anchor="middle"><text x="596" y="400">已完成的全振动</text><text id="sp-tally" x="596" y="459"></text></g>
+  </svg>
+  <div class="sp-bottom">轻弹簧　·　无阻尼　·　只沿竖直方向平动</div>
+  <div class="sp-controls" data-no-advance><button id="sp-run">释放</button><input id="sp-clock" type="range" min="0" max="100" step=".1" value="0" aria-label="串联振动周期百分比"><output id="sp-time"></output><button id="sp-reset">复位</button></div>
+  <div class="sp-page">
+    <div>
+      <h2>求两种连接的固有频率</h2>
+      <p>物块质量均为 \(m\)，两根弹簧的劲度系数分别为 \(k_1,\ k_2\)。</p>
+      <p>从平衡位置向下拉开 \(x\)，<br>回复力为 \(F=-Kx\)。</p>
+      <p class="sp-eq">\(\nu=\dfrac{1}{2\pi}\sqrt{\dfrac{K}{m}}\)</p>
+      <p>怎样求等效劲度系数 \(K\)？</p>
+    </div>
+    <div>
+      <h2>串联　拉力相同</h2>
+      <p>两段伸长量相加。静止时，<br>每根弹簧的拉力都是 \(mg\)。</p>
+      <p>\(\dfrac{mg}{K}=\dfrac{mg}{k_1}+\dfrac{mg}{k_2}\)</p>
+      <p>\(K=\dfrac{k_1k_2}{k_1+k_2}\)</p>
+      <p class="sp-eq">\(\nu_{\rm s}=\dfrac{1}{2\pi}\sqrt{\dfrac{k_1k_2}{m(k_1+k_2)}}\)</p>
+    </div>
+    <div>
+      <h2>并联　伸长相同</h2>
+      <p>两根弹簧原长相同。静止时，<br>两根弹簧的拉力之和为 \(mg\)。</p>
+      <p>\(K\Delta l=k_1\Delta l+k_2\Delta l\)</p>
+      <p>\(K=k_1+k_2\)</p>
+      <p class="sp-eq">\(\nu_{\rm p}=\dfrac{1}{2\pi}\sqrt{\dfrac{k_1+k_2}{m}}\)</p>
+    </div>
+    <div>
+      <h2>换成两根相同的弹簧</h2>
+      <p>\(k_1=k_2=k\)　<br>向下拉开相同距离，再同时释放。</p>
+      <p>\(K_{\rm s}=k/2\)　　 \(K_{\rm p}=2k\)</p>
+      <p>串联振动一次，并联振动几次？</p>
+      <p class="sp-eq" id="sp-proof">\(\dfrac{\nu_{\rm p}}{\nu_{\rm s}}=\sqrt{\dfrac{2k}{k/2}}=2\)</p>
+      <p id="sp-general">一般地，\(\dfrac{\nu_{\rm p}}{\nu_{\rm s}}=\dfrac{k_1+k_2}{\sqrt{k_1k_2}}\ge 2\)</p>
+      <button id="sp-show" data-no-advance>揭示频率比</button>
+    </div>
+  </div>
+  <aside class="notes">原课件第 15–17 页。取竖直向下为正。理想线性轻弹簧，串联接点无质量；并联下端固定在不转动的刚性物块上。先求静伸长，重力由平衡拉力抵消，所以 mẍ=−Kx。补充比较，νp/νs=(k₁+k₂)/√(k₁k₂)≥2，等号仅在两劲度相等时成立。图中采用等劲度示例，虚线对应各自静平衡。演示将串联周期慢放为八秒。中点暂停时注意并联已回到出发点，串联刚到另一端点。</aside>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>

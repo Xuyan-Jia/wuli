@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P09 已制作。下一页衔接原课件第 15 页两弹簧固有频率例题。后续结合初始条件推导振幅公式，安排教材想想看 6.4 和学校习题第 1 题。
+§6.1 P01–P10 已制作。下一页从原课件第 18 页与教材 6.1.3 进入振幅和初相的确定。后续安排教材想想看 6.4 和学校习题第 1 题。
 
 ## 对照资料
 
@@ -89,3 +89,11 @@ node --test readout.test.mjs 核验峰位、相位符号、平移中点与终点
 参考 [SHM 模拟](https://www.drhanburyphysics.com/labs/shm-resonance.html)、[UPV 教学视频](https://www.youtube.com/watch?v=gKw5FJqeD_M)、[Sahyun 相位挑战](https://sahyun.net/physics/html5/sinsinadd.htm) 的预测与检验方法。视觉参考 [Calder 动态雕塑](https://collections.lacma.org/object/131262) 与[康定斯基圆形构图](https://commons.wikimedia.org/wiki/File:Wassily_Kandinsky_Circles_in_a_Circle.jpg)。本页图形自行计算绘制，无外部媒体请求。
 
 node --test trio.test.mjs 检查 361 个角度的归一化读数、导数及峰值顺序。浏览器复核四步、两次步进、播放暂停、复位、4:3 回退。
+
+## §6.1 P10　两根弹簧的固有频率
+
+原课件第 15–17 页。将静伸长与平衡位置附近的增量区分开，串联用等拉力、并联用等伸长。两个装置用相同质量，假设轻弹簧、无阻尼、无转动。最后一步采用等劲度弹簧，比较一个串联周期内各自完成的全振动次数。两装置均向下拉开同样距离，图中单根原长 120，mg/k 为 70，振幅 31，串联接点随物块移动一半。一般频率比不小于 2，等号仅在两劲度相等时成立。
+
+参考 [MIT 弹簧演示](https://www.youtube.com/watch?v=ekd2MeDBV8s)、[PhET 胡克定律](https://demo-clix.tiss.ac.in/softwares/DOER/PhET/en/simulation/hookes-law.html) 和[宾州州立大学振动动画](https://www.acs.psu.edu/drussell/Demos/2-dof-coupled/2-dof.html)。借鉴 [Cooper Hewitt 的工业设计展](https://www.cooperhewitt.org/wp-content/uploads/2026/02/Large-Print-Labels-_-Art-of-Noise-_-Cooper-Hewitt-Smithsonian-Design-Museum.pdf#page=95) 的仪器面板布局。全部装置以 SVG 自绘，无外部媒体依赖。
+
+node --test springs.test.mjs 验证一般公式及等劲度演示的运动。浏览器检查串并联推导、释放暂停、半周期与整周期、揭示答案、4:3 回退。
