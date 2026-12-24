@@ -112,13 +112,13 @@ function plot(c,p,step,u,time){
   for(let i=0;i<3;i++){
     const t=(time*.55+i/3)%1;
     const yy=Y+16+t*(end-Y-40);
-    circle(A+(P-A)*(yy-Y)/(Q-Y),yy,4,sea);
+    circle(A+(P-A)*(yy-Y)/(Q-Y),yy,4.5,white);
   }
-  circle(X,Y,6,white);circle(A,Y,6,gold);
+  circle(X,Y,6,white);if(u)circle(A,Y,6,gold);
   if(step>=2){circle(P,Q,9,white);circle(P,Q,4,sea);text('P',P+32,Q+28,white)}
   if(step>=3){
-    text('风对地',X+51,Q-88,white,25);
-    text('风对人',(P+A)/2+83,Y+117,mint,25);
+    if(u)text('风对地',X+51,Q-88,white,25);
+    text(u?'风对人':'风对人、风对地重合',(P+A)/2+(u?83:174),Y+117,mint,25);
   }
   text(step===1?'第一次观测':step===2?'第二次观测':'人速  '+u+' km/h',682,491,gold,25);
 }
