@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P05 已制作。下一页进入相位与初相。后续结合初始条件推导振幅公式，安排教材想想看 6.4 和学校习题第 1 题。
+§6.1 P01–P06 已制作。下一页比较同频振动的相位差，结合教材图 6.4、6.5。后续结合初始条件推导振幅公式，安排教材想想看 6.4 和学校习题第 1 题。
 
 ## 对照资料
 
@@ -57,3 +57,11 @@
 借鉴 [PhET 实验活动](https://www.crashwhite.com/apphysics/materials/assignments/lab/activity-simple_harmonic_motion-phet.pdf) 的控制变量、[Khan Academy 教学视频](https://www.youtube.com/watch?v=tLOWcfeJ-74) 的读图方法与前页配图游戏的预测环节。版式参考[包豪斯档案馆海报](https://www.bauhaus.de/en/discover/article/our-history-part-4-a-statement-with-a-message-the-poster-collection/)，朱红标尺与墨绿曲线均由本地 SVG 绘制，无外部媒体依赖。
 
 node --test *.test.mjs 检查模型、周期性与坐标。WebKit 实拍四步、对照切换、播放暂停及 4:3 回退。
+
+## §6.1 P06　相位与初相
+
+教材印刷第 112 页，原课件第 10–11 页。逆时针量角，用圆周运动的水平投影判别两次过零。最后把向右过零重新设为计时起点。相位盘显示模 2π 的方向，读数显示连续累积相位。速度箭头示意方向，接近端点时隐藏过短箭头。界面按周期归一化，慢放一周八秒。
+
+[Math Insight 相位交互](https://www.mathinsight.org/applet/oscillator_phase)、[圆周运动投影视频](https://www.youtube.com/watch?v=9r0HexjGRE4)启发先猜方向再看箭头的演示。[德劳内的圆形构图](https://www.centrepompidou.fr/en/ressources/oeuvre/uxnaOhy)与[莫霍利-纳吉的透明材料实验](https://www.guggenheim.org/artwork/2987)启发色盘和透明扇形。全部几何由本节自行绘制，无外部媒体请求。
+
+node --test phase.test.mjs 验证特殊相位、速度导数、重新计时和整周等价。WebKit 实拍检查四步、播放暂停、四分之一周期、复位与回退。
