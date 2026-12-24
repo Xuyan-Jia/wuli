@@ -1,0 +1,24 @@
+#sys-4-2-05{background:#f7f3e8;color:#132f3c}
+.rain{inset:50px 80px 54px;display:block;font:42px/1.48 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.rain .pair-folio{font:25px/1.45 "Noto Sans CJK SC",sans-serif}
+#sys-4-2-05 h1{font:700 68px/1.32 "Noto Serif CJK SC",serif;letter-spacing:1px;margin:9px 0}
+.rn-art{position:absolute;left:0;top:148px;width:600px;background:#244856}
+.rn-art svg{display:block;width:100%;font:44px KaTeX_Main,"Noto Sans CJK SC",sans-serif}
+.rn-copy{position:absolute;inset:142px 0 105px 651px}
+.rn-copy>div,.rn-bar>div{display:none;height:100%}
+.rn-copy>div{flex-direction:column;justify-content:space-evenly}
+.rn-bar{position:absolute;inset:auto 0 0;height:94px;border-top:2px solid #9baaa7}
+.rn-bar>div{align-items:center;justify-content:space-between}
+.rain .katex{font-size:1.04em}
+.rain .rn-red,.rain .rn-red .katex{color:#a23414;font-size:47px}
+.rain .rn-teal,.rain .rn-teal .katex{color:#00645f}
+.rain button{font:40px/1.38 "Noto Sans CJK SC",sans-serif;border:2px solid #547775;color:#153944;background:#fffdf7;padding:3px 18px 7px;border-radius:5px;cursor:pointer}
+.rain [data-pick]{margin-left:22px;min-width:164px}
+.rain button:hover,.rain button[aria-pressed=true]{background:#115259;color:white}
+.rain :focus-visible{outline:4px solid #b04417;outline-offset:3px}
+#rn-wind{width:368px;accent-color:#00645f;cursor:ew-resize;height:44px}
+#rn-speed{width:160px;font:42px KaTeX_Main,serif;text-align:center}
+#rn-result{font:42px KaTeX_Main,"Noto Sans CJK SC",sans-serif}
+#sys-4-2-05[data-step="0"] .r0,#sys-4-2-05[data-step="1"] .r1,
+#sys-4-2-05[data-step="2"] .r2,#sys-4-2-05[data-step="3"] .r3,
+#sys-4-2-05[data-step="4"] .r4{display:flex}
