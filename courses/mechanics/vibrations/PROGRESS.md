@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P06 已制作。下一页比较同频振动的相位差，结合教材图 6.4、6.5。后续结合初始条件推导振幅公式，安排教材想想看 6.4 和学校习题第 1 题。
+§6.1 P01–P07 已制作。下一页用教材想想看 6.5 练习读图。后续结合初始条件推导振幅公式，安排教材想想看 6.4 和学校习题第 1 题。
 
 ## 对照资料
 
@@ -65,3 +65,11 @@ node --test *.test.mjs 检查模型、周期性与坐标。WebKit 实拍四步�
 [Math Insight 相位交互](https://www.mathinsight.org/applet/oscillator_phase)、[圆周运动投影视频](https://www.youtube.com/watch?v=9r0HexjGRE4)启发先猜方向再看箭头的演示。[德劳内的圆形构图](https://www.centrepompidou.fr/en/ressources/oeuvre/uxnaOhy)与[莫霍利-纳吉的透明材料实验](https://www.guggenheim.org/artwork/2987)启发色盘和透明扇形。全部几何由本节自行绘制，无外部媒体请求。
 
 node --test phase.test.mjs 验证特殊相位、速度导数、重新计时和整周等价。WebKit 实拍检查四步、播放暂停、四分之一周期、复位与回退。
+
+## §6.1 P07　两个同频振动的相位差
+
+教材印刷第 112–113 页图 6.4、6.5，原课件第 12–13 页。保留图 6.4 的起始相位，把两条曲线叠在共同时间轴上，故意设置不同振幅。先定位最近的对应峰，量出时间差，再看同相与反相。滑杆每格 π/4。反相时两个最近峰等距，±π 等价。
+
+参考 [oPhysics 相移模拟](https://ophysics.com/w4a.html)、[Desmos 参数作图](https://www.desmos.com/calculator/dbjvd5imrg) 和[读图视频](https://www.youtube.com/watch?v=BT6TuQxy0BI)。借鉴 [Bridget Riley 的版画](https://www.clevelandart.org/art/1982.174)与[麦克拉伦的双人舞](https://collection.nfb.ca/film/pas_de_deux_en)的并置与错位，使用不同线型保留交叉处的辨识度。图形由本节函数计算，无外部媒体依赖。
+
+node --test duet.test.mjs 检查九档相差的峰时刻、周期等价与同反相。放映检查提问、超前、同相、反相、落后、复位、回退。

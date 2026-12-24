@@ -1,0 +1,26 @@
+#mv-6-1-07{--song:"Songti SC","Noto Serif CJK SC",serif;background:radial-gradient(ellipse at 37% 48%,#15334a,#081927 68%);color:#fff7e5;font:38px/1.5 Georgia,"Times New Roman",var(--song)}
+#mv-6-1-07 header{position:absolute;left:68px;top:48px;color:#bed3df;font-size:29px}
+#mv-6-1-07 h1{position:absolute;left:64px;top:93px;font:600 65px/1.3 var(--song)}
+#mv-6-1-07 .du-law{position:absolute;left:66px;top:202px;display:flex;gap:51px;color:#74ead9;font-size:37px}
+#mv-6-1-07 .du-law>span+span{color:#ffb575}
+#mv-6-1-07 .du-plot{position:absolute;width:990px;height:490px;left:44px;top:281px;font:italic 34px Georgia,serif}
+#mv-6-1-07 .du-control{position:absolute;left:68px;top:786px;width:932px;display:flex;align-items:center;gap:22px;font-size:33px}
+#du-shift{width:310px;accent-color:#ffb575;cursor:pointer}
+#du-read{flex:1;font:38px Georgia,serif;color:#ffcf94;white-space:nowrap}
+#du-reset{font:33px var(--song);color:#fff7e5;background:none;border:none;cursor:pointer}
+#mv-6-1-07[data-beat="0"] :is(.du-control>:not(p),#du-peaks),#mv-6-1-07:not([data-beat="0"]) .du-control p{display:none}
+#mv-6-1-07 .du-panel{position:absolute;right:0;top:0;width:540px;height:900px;box-sizing:border-box;padding:86px 46px;background:#faf3e3;color:#102c40}
+#mv-6-1-07 h2,#mv-6-1-07 h3{font:600 46px/1.5 var(--song);color:#00655f;margin-bottom:21px}
+#mv-6-1-07 .du-panel>p:last-of-type{margin-top:22px}
+#mv-6-1-07 .du-result{border-top:2px solid #acb5a6;padding-top:34px;margin-top:43px}
+#mv-6-1-07 .du-result h3,#mv-6-1-07 .du-result p+p{color:#a33916}
+#mv-6-1-07 .du-result p+p{margin-top:32px}
+#mv-6-1-07 .du-result>div{display:none}
+#mv-6-1-07[data-result="0"] .du-result>div:nth-child(1){display:block}
+#mv-6-1-07[data-result="1"] .du-result>div:nth-child(2){display:block}
+#mv-6-1-07[data-result="2"] .du-result>div:nth-child(3){display:block}
+#mv-6-1-07[data-result="3"] .du-result>div:nth-child(4){display:block}
+#mv-6-1-07[data-result="4"] .du-result>div:nth-child(5){display:block}
+#du-shift{appearance:none;background:transparent;height:34px}
+#du-shift::-webkit-slider-runnable-track{height:6px;background:#8cabb8;border-radius:4px}
+#du-shift::-webkit-slider-thumb{appearance:none;width:25px;height:25px;background:#ffbf87;border-radius:50%;margin-top:-10px}
