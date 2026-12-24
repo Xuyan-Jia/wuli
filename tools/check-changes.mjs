@@ -17,7 +17,7 @@ const range=slide.locator('input'),play=slide.locator('.so-play'),live=slide.loc
 for(let i=0;i<5;i++){
  await p.locator('#mk-1-6-10[data-step="'+i+'"]').waitFor();
  await shot(i);
- if(!i){await slide.locator('.so-vote button').first().click();await play.click();await play.filter({hasText:'重播'}).waitFor();await shot(5)}
+ if(!i){await slide.locator('.so-vote button').first().click();await slide.locator(".so-reset").click();await play.click();await play.filter({hasText:'重播'}).waitFor();await shot(5)}
  if(i===4){await range.fill('200');await shot(6);await range.fill('0');assert.match(await live.innerText(),/相等/);await slide.locator('.so-check').click();await shot(7);await slide.locator('.so-reset').click();assert.equal(await range.inputValue(),'20')}
  if(i<4)await p.keyboard.press('ArrowRight');
 }

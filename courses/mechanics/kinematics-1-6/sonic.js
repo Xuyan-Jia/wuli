@@ -48,7 +48,7 @@ function pulse(c,p,t,both){
   }
   line(38,y,810,y,'#9acdc789',2,[7,6]);
   line(x,y-77,x,y+87,'#94dbce',2,[5,5]);
-  ring(x,y,6,air,5);ring(a,y,8,person,6);
+  ring(x,y,4,air,4);ring(a,y,6,person,4);
   line(x,y+12,x-50,y+78,air,2);label('声源',x-72,y+100,air);
   line(a,y-12,a+53,y-86,person,2);label('观察者',a+76,y-108,person);
   arrow(331,72,520,72,person);label('人速 20 m/s',425,40,person,25);
@@ -56,7 +56,7 @@ function pulse(c,p,t,both){
     arrow(a+12,y,x+r,y,relative);
     if(both)arrow(a-12,y,x-r,y,relative);
   }
-  if(t>.45){
+  if(t>.65){
     label((320*t).toFixed(1)+' m',a+160*t,y+42);
     if(both)label((360*t).toFixed(1)+' m',a-180*t,y-43);
   }
@@ -65,9 +65,9 @@ function pulse(c,p,t,both){
 }
 function triangle(p,third,u,small){
   const {line,label,arrow}=p;
-  const scale=small ? .78 : 1, x=small?(third?130:531):325,y=small?409:445;
+  const scale=small ? .78 : 1, x=small?(third?211:635)-u*scale/2:325,y=small?409:445;
   const b=x+u*scale*(small?1:8),top=y-scale*(third?340:Math.sqrt(340**2-u**2)),end=third?x:b;
-  if(small)label(third?'③　声对空气 ⟂ 人速':'④　声对人 ⟂ 人速',third?211:635,58,relative,25);
+  if(small)label(third?'③ 声对空气速度垂直于人速':'④ 声对人速度垂直于人速',third?211:635,58,relative,24);
   else {
     label('速度图　/　m/s',144,48,relative,25);
     label('横向放大 8 倍',704,503,person,24);
@@ -75,6 +75,7 @@ function triangle(p,third,u,small){
   }
   arrow(x,y,end,top,air);
   if(u)arrow(b,y,end,top,relative);
+  else label('两箭头重合',x+93,280,relative,23);
   arrow(x,y,b,y,person);
   if(u){
     const h=Math.min(25,(b-x)*.35),s=third?1:-1;
@@ -142,7 +143,7 @@ export function bindSonic(deck){
     get('.so-status').textContent=step<2?'青色　圆形波前　　　金色　观察者':step===4?'青色　声对空气　　白色　声对人　　金色　人速':'O 为共同起点　　A 为人速终点　　P 为声速终点';
     choices.forEach(b=>b.removeAttribute('aria-pressed'));explain(false);
     get('.so-story small').textContent='拖动时间轴，看圆心、观察者和波前的相对位置。';
-    value=[42,100,0,0,20][step];stop();draw();
+    value=[60,100,0,0,20][step];stop();draw();
   }
   for(const name of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(name,update);
   update();
