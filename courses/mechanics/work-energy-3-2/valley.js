@@ -1,3 +1,4 @@
+import {mountFriction} from './friction.js';
 import {mountSpring} from './spring.js';
 import {mountOrbit} from './orbit.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -52,3 +53,5 @@ for(const e of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(e,updat
 mountOrbit(deck);
 
 mountSpring(deck);
+
+mountFriction(deck);

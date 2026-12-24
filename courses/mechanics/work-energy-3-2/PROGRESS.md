@@ -41,3 +41,17 @@
 
 - [OpenStax §7.1](https://openstax.org/books/university-physics-volume-1/pages/7-1-work)、[Khan Academy 面积法视频](https://www.youtube.com/watch?v=z01om-Qk2xM)、[PhET Hooke’s Law](https://phet.colorado.edu/en/simulations/hookes-law) 和 [GeoGebra Work Diagram](https://www.geogebra.org/m/KJDZXzVt) 提供弹力方向、面积法和拖动终点的教学参考。
 - [Cooper Hewitt · Braun 唱臂秤](https://www.cooperhewitt.org/2018/02/28/pleasing-the-eye-and-the-ear/)、[Science Museum Group · 弹簧秤](https://collection.sciencemuseumgroup.org.uk/objects/co58041/fishermans-spring-balance-no-15-to-weigh-up-to-40lb-by-1-2lb) 提供仪器、指针与刻度设计参考。滑块、弹簧和图线均为原创 SVG，无外部媒体依赖。
+
+## P04 滑动摩擦力的功
+
+对应原课件第 20 页。区分固定地面上的路径问题和运动接触面上的功的符号。前三步俯视，货箱按质点处理，外力引导货箱沿指定路线滑行，保证途中有速率，接触面的滑动摩擦力大小恒为 2 N。仅求摩擦力做的功。两段交界可停下后再出发，不计转向过程的额外路程。
+
+1. 直线和半圆弧都从 a 到 b。先预测，再区分路程和位移。
+2. 地面固定，每一段摩擦力都与速度反向。路程元 ds 为正，沿路累加负功。
+3. 直道长 6 m，半圆弧长 3π m。直道反向时摩擦力也反向，功仍为 −12 J。沿闭合路线一周摩擦力做功为 −(6π + 12) J，承接上一页的保守力。
+4. 换成侧视图，在地面参考系比较两次独立实验。上带瞬间只作为水平运动的初态。在 0 到 1 s 内箱速始终向右，两个带速设置下均未达到共速。切换带速会在同一时刻对照两个实验，拖动时间查看每次实验。速度箭头同尺度，红色为货箱所受摩擦力。带面静止时，箱速从 2 降到 1 m/s，位移 1.5 m，功 −3 J；带面向右 4 m/s 时，箱速从 2 升到 3 m/s，位移 2.5 m，功 +5 J。可追问这两个功与货箱速度变化的关系，引出 §3.3 动能定理。
+
+### 素材与设计
+
+- [OpenStax 非保守力](https://openstax.org/books/college-physics-2e/pages/7-5-nonconservative-forces)、[PhET 力与运动](https://phet.colorado.edu/en/simulations/forces-and-motion-basics) 及[传送带功的例题视频](https://www.youtube.com/watch?v=hBPUELSzEJ4) 提供路径比较、控制变量和参考系问题的设计线索。
+- [MoMA · Kauffer 交通海报](https://www.moma.org/collection/works/6554)、[美国国会图书馆 · 装运货箱照片](https://www.loc.gov/item/2017743799/) 用于路线配色与包装结构参考。货箱、路线、传送带与数据联动均为原创，无外部媒体依赖。

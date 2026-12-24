@@ -1,0 +1,29 @@
+#we-3-2-04{background:#faf4e4;color:#143f42;font:40px/1.5 "Noto Serif CJK SC","Songti SC",serif}
+#we-3-2-04 .fr-plate{position:absolute;inset:0 auto 0 0;width:850px;background:radial-gradient(ellipse at center,#204c52,#0b2631 80%);color:#ffdf9b}
+#we-3-2-04 svg{width:850px;height:900px;display:block;max-width:none;max-height:none;margin:0}
+#we-3-2-04 svg text{font:44px Georgia,"Noto Serif CJK SC",serif;fill:#e3f1df;paint-order:stroke;stroke:#13353c;stroke-width:7px;stroke-linejoin:round}
+#we-3-2-04 svg .fr-italic{font:italic 54px Georgia,serif}
+#we-3-2-04 svg .fr-red{fill:#ff9177}
+#we-3-2-04 svg .fr-green{fill:#7eecd9}
+#we-3-2-04 svg .fr-gold{fill:#ffc168}
+#fr-view,#fr-caption{position:absolute;left:50px;right:50px;text-align:center}
+#fr-view{top:34px;color:#badbd1;letter-spacing:4px}
+#fr-caption{bottom:51px;border-top:1px solid #75968e;padding-top:26px;font:43px/1.5 Georgia,"Noto Serif CJK SC",serif}
+#we-3-2-04 .fr-copy{position:absolute;top:60px;left:907px;width:638px}
+#fr-head{display:flex;justify-content:space-between;border-bottom:1px solid #8fa59a;padding-bottom:17px;font:29px/1.4 "Noto Sans CJK SC",sans-serif;letter-spacing:2px}
+#we-3-2-04 h1{font-size:63px;line-height:1.3;margin:28px 0 22px}
+#we-3-2-04 #fr-loop{font-size:56px}
+#we-3-2-04 p{margin:24px 0;text-wrap:pretty}
+#we-3-2-04 .katex{font-size:1.04em}
+#we-3-2-04 .fr-eq{color:#97331e;font-size:46px;margin:26px 0}
+#we-3-2-04 .fr-ask{border-top:1px solid #8fa59a;padding-top:17px;margin-top:24px;color:#116055}
+#we-3-2-04 article,#we-3-2-04:not([data-fr="3"]) .fr-belt,#we-3-2-04[data-fr="3"] .fr-map,#we-3-2-04[data-fr="2"] .fr-cargo,#we-3-2-04:not([data-fr="2"]) .fr-route-label{display:none}
+#we-3-2-04[data-fr="0"] .fr0,#we-3-2-04[data-fr="1"] .fr1,#we-3-2-04[data-fr="2"] .fr2,#we-3-2-04[data-fr="3"] .fr3{display:block}
+#we-3-2-04 .fr-control>div,#we-3-2-04 label{display:flex;gap:18px;justify-content:space-between;margin:16px 0 0}
+#we-3-2-04 button{flex:1;background:transparent;border:1px solid #487572;border-radius:5px;color:#144e4a;font:40px/1.7 Georgia,"Noto Serif CJK SC",serif;cursor:pointer}
+#we-3-2-04 button:is([aria-pressed=true],:hover){background:#124c49;color:#fff0cb}
+#fr-time{margin:0;width:100%;height:42px;accent-color:#145653;cursor:ew-resize}
+#fr-seconds{font:44px/1.4 Georgia,serif}
+
+#we-3-2-04 .fr3 p{margin:16px 0}
+#we-3-2-04 #fr-arrows text{font-size:40px}

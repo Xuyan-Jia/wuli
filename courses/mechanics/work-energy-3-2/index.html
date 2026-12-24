@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./valley.css">
 <link rel="stylesheet" href="./orbit.css">
 <link rel="stylesheet" href="./spring.css">
+<link rel="stylesheet" href="./friction.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -236,6 +237,98 @@
       <p class="sp-eq" id="sp-result">\(=\dfrac12 kx_a^2-\dfrac12 kx_b^2\)</p>
       <p id="sp-even">本例 \(x_a=-x_b\)，正负功恰好抵消。</p>
       <p class="sp-ask" id="sp-conservative">理想弹簧的弹力做功与路径无关，属于保守力。</p>
+    </article>
+  </div>
+</section>
+<section id="we-3-2-04" data-fr="0" aria-label="滑动摩擦力的功">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="fr-plate" data-layout-unit>
+    <svg viewBox="0 0 850 900" role="img" aria-label="前三步俯视固定地面上的两条路线，末步侧视传送带上的货箱。">
+      <defs>
+        <pattern id="fr-grid" width="57" height="57" x="140" y="545" patternUnits="userSpaceOnUse">
+          <path d="M0 57V0H57" stroke="#8cbeba" opacity=".23" fill="none" stroke-width="1.7"/>
+          <circle r="2.5" fill="#96c5bd"/>
+        </pattern>
+        <pattern id="fr-stripe" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+          <rect width="14" height="32" fill="#f3b660"/>
+        </pattern>
+        <g id="fr-box">
+          <rect x="-58" y="-58" width="116" height="116" rx="5" fill="#cb672a" stroke="#ffcf80" stroke-width="4"/>
+          <path d="M-50 -49H49V49H-50Z" stroke="#843c21" stroke-width="4" fill="#f6b456"/>
+          <path d="M-47 -32H47M-47 0H47M-47 32H47" stroke="#b9682c" stroke-width="3"/>
+          <path d="M-32 -58V58M31 -58V58" stroke="#392d2c" stroke-width="11"/>
+          <path d="M-32 -58V58M31 -58V58" stroke="#ffe1a2" stroke-width="5"/>
+          <path d="M-15 10V-9L-20 -5L-12 -15L-4 -5L-9 -9V10ZM6 10V-9L1 -5L9 -15L17 -5L12 -9V10ZM-19 14H18V18H-19Z" fill="#522f26"/>
+        </g>
+        <clipPath id="fr-clip"><rect x="102" y="450" width="646" height="16" rx="3"/></clipPath>
+      </defs>
+      <rect x="48" y="96" width="754" height="606" fill="url(#fr-grid)"/>
+      <g class="fr-map">
+        <path d="M140 545A285 285 0 0 1 710 545Z" fill="none" stroke="#0a202c" stroke-width="49" stroke-linejoin="round"/>
+        <path d="M140 545A285 285 0 0 1 710 545" fill="none" stroke="#ffc168" stroke-width="17"/>
+        <path d="M140 545H710" stroke="#7eecd9" stroke-width="17"/>
+        <path d="M0 -19L24 0L0 19L5 0Z" transform="translate(212 356) rotate(-48.45)" fill="#ffe4a6" stroke="#112f39" stroke-width="3"/>
+        <path d="M0 -19L24 0L0 19L5 0Z" transform="translate(638 356) rotate(48.45)" fill="#ffe4a6" stroke="#112f39" stroke-width="3"/>
+        <path id="fr-return" d="M-15 -19L15 0L-15 19L-9 0Z" fill="#8cfff0" stroke="#112f39" stroke-width="3"/>
+        <g fill="#fff3cd" stroke="#0a202c" stroke-width="6"><circle cx="140" cy="545" r="17"/><circle cx="710" cy="545" r="17"/></g>
+        <text x="86" y="560" class="fr-italic">a</text><text x="746" y="560" class="fr-italic">b</text>
+        <path d="M140 591V652M710 591V652M140 624H344M506 624H710M162 614L140 624L162 634M688 614L710 624L688 634" fill="none" stroke="#a3c8c7" stroke-width="3"/>
+        <text x="425" y="641" text-anchor="middle">6 m</text>
+        <g class="fr-cargo">
+          <use href="#fr-box" x="425" y="260"/>
+          <path d="M348 260H210m22 -13 -22 13 22 13" stroke="#ff9177" fill="none" stroke-width="8"/>
+          <path d="M502 260H640m-22 -13 22 13 -22 13" stroke="#7eecd9" fill="none" stroke-width="8"/>
+          <text x="258" y="225" class="fr-red fr-italic">f</text><text x="564" y="225" class="fr-green fr-italic">v</text>
+          <text x="425" y="432" text-anchor="middle">R = 3 m</text>
+        </g>
+        <g class="fr-route-label" text-anchor="middle">
+          <text x="425" y="202" class="fr-gold">−6π J</text>
+          <text x="425" y="494" class="fr-green">−12 J</text>
+        </g>
+      </g>
+      <g class="fr-belt">
+        <rect x="48" y="450" width="754" height="118" rx="59" fill="#13252c" stroke="#90bab4" stroke-width="4"/>
+        <g id="fr-rollers"></g>
+        <g clip-path="url(#fr-clip)"><rect id="fr-tread" x="-600" y="450" width="1500" height="16" fill="url(#fr-stripe)"/></g>
+        <use href="#fr-box" id="fr-moving" y="390"/>
+        <g id="fr-arrows"></g>
+      </g>
+    </svg>
+    <div id="fr-view"></div>
+    <div id="fr-caption" aria-live="polite"></div>
+  </div>
+  <div class="fr-copy">
+    <header id="fr-head">§ 3.2　几种常见力的功 <span>04</span></header>
+    <article class="fr0">
+      <h1 id="fr-title">滑动摩擦力的功</h1>
+      <p id="fr-case">在固定的粗糙水平面上，货箱沿直线或半圆弧从 \(a\) 滑到 \(b\)。把货箱看作质点。</p>
+      <p id="fr-given">两条路线上，滑动摩擦力大小都为 \(2\,\mathrm N\)，方向始终与货箱相对地面的速度相反。</p>
+      <p class="fr-ask" id="fr-predict">起点和终点相同，摩擦力做的功也相同吗？</p>
+    </article>
+    <article class="fr1">
+      <h1 id="fr-element">每一小段都做负功</h1>
+      <p id="fr-tangent">在固定地面上，每一小段位移都与摩擦力反向。</p>
+      <p class="fr-eq" id="fr-diff">\(\mathrm dA_f=-f\,\mathrm ds\)</p>
+      <p class="fr-eq" id="fr-int">\(A_f=-\displaystyle\int_L f\,\mathrm ds=-fs\)</p>
+      <p id="fr-length">\(f\) 恒定，\(s\) 为滑行路程。</p>
+      <p class="fr-ask" id="fr-arc">直道长 \(6\,\mathrm m\)，半圆道长多少？</p>
+    </article>
+    <article class="fr2">
+      <h1 id="fr-loop">回到起点，功归零吗？</h1>
+      <p id="fr-both">沿半圆道从 \(a\) 到 \(b\)，再沿直道返回。摩擦力在两段都做负功。</p>
+      <p class="fr-eq" id="fr-arcwork">\(A_{ab}=-2\times3\pi\,\mathrm J=-6\pi\,\mathrm J\)</p>
+      <p class="fr-eq" id="fr-back">\(A_{ba}=-2\times6\,\mathrm J=-12\,\mathrm J\)</p>
+      <p class="fr-ask" id="fr-non">滑动摩擦力做功与路径有关，绕一周做功不为零。它是非保守力。</p>
+    </article>
+    <article class="fr3">
+      <h1 id="fr-counter">摩擦力也能做正功</h1>
+      <p id="fr-setup">以地面为参考系。货箱质量 \(2\,\mathrm{kg}\)，向右初速 \(2\,\mathrm{m/s}\)，水平只受 \(2\,\mathrm N\) 的滑动摩擦力。</p>
+      <div class="fr-control" data-no-advance>
+        <div><button type="button" data-belt="0">带面静止</button><button type="button" data-belt="4">向右 4 m/s</button></div>
+        <label for="fr-time">滑动时间 <output id="fr-seconds"></output></label>
+        <input id="fr-time" type="range" min="0" max="100" value="100" aria-label="滑动时间，单位百分之一秒">
+      </div>
+      <p class="fr-ask" id="fr-rule">摩擦力阻碍相对滑动。若它与货箱对地位移同向，就做正功。</p>
     </article>
   </div>
 </section>
