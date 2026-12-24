@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540">
+  <title>等质量圆盘的斜碰 · 等时曝光模拟</title>
+  <defs>
+    <radialGradient id="air">
+      <stop stop-color="#206371" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#103245" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pearl" cx=".32" cy=".22" r=".83">
+      <stop stop-color="#fff"/><stop offset=".38" stop-color="#eefcfa"/>
+      <stop offset=".75" stop-color="#96d4dc"/><stop offset=".96" stop-color="#427b91"/><stop offset="1" stop-color="#c9faff"/>
+    </radialGradient>
+    <radialGradient id="amber" cx=".3" cy=".22" r=".84">
+      <stop stop-color="#fff3bf"/><stop offset=".38" stop-color="#ffb650"/>
+      <stop offset=".76" stop-color="#ff6429"/><stop offset=".96" stop-color="#bc371b"/><stop offset="1" stop-color="#ffba67"/>
+    </radialGradient>
+    <g id="ice"><circle r="39" fill="url(#pearl)"/><circle r="36" fill="none" stroke="white" opacity=".54"/></g>
+    <g id="fire"><circle r="39" fill="url(#amber)"/><circle r="36" fill="none" stroke="#fff7ce" opacity=".53"/></g>
+    <pattern id="field" width="30" height="30" patternUnits="userSpaceOnUse" x="15" y="27">
+      <circle r="1.5" cx="1.5" cy="1.5" fill="#97dace" opacity=".25"/>
+    </pattern>
+    <radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+    <mask id="edge"><rect width="1000" height="540" fill="url(#fade)"/></mask>
+  </defs>
+  <path fill="#081c27" d="M0 0h1000v540H0z"/>
+  <ellipse cx="523" cy="270" rx="490" ry="310" fill="url(#air)"/>
+  <g mask="url(#edge)">
+    <rect width="1000" height="540" fill="url(#field)"/>
+    <g fill="none" stroke="#9bd4d6" opacity=".36" transform="translate(522.5772 269.4228)">
+      <circle r="141"/><circle r="210" stroke-dasharray="2 6"/><circle r="285"/><circle r="293" stroke-width="9" stroke-dasharray="1 9"/>
+      <path d="M-440 0H440M0-270V270M-340 340L340-340M-340-340L340 340" opacity=".55"/>
+    </g>
+  </g>
+  <g fill="none" stroke-width="1.6">
+    <path d="M42 297H495L735 537" stroke="#b3eafa" opacity=".7"/>
+    <path d="M550.1543 241.8457L792 0" stroke="#ff9847" opacity=".85"/>
+    <path d="M495 297L550.1543 241.8457" stroke="#ffdfa6" stroke-dasharray="4 5"/>
+  </g>
+  <g id="exposures">
+    <use href="#ice" x="135" y="297" opacity="0.100" data-t="-6"/>
+    <use href="#ice" x="195" y="297" opacity="0.132" data-t="-5"/>
+    <use href="#ice" x="255" y="297" opacity="0.164" data-t="-4"/>
+    <use href="#ice" x="315" y="297" opacity="0.196" data-t="-3"/>
+    <use href="#ice" x="375" y="297" opacity="0.228" data-t="-2"/>
+    <use href="#ice" x="435" y="297" opacity="0.260" data-t="-1"/>
+    <use href="#ice" x="495" y="297" opacity="0.292" data-t="0"/>
+    <use href="#fire" x="550.1543" y="241.8457" opacity="0.22" data-t="0"/>
+    <use href="#ice" x="525" y="327" opacity="0.324" data-t="1"/>
+    <use href="#fire" x="580.1543" y="211.8457" opacity="0.27" data-t="1"/>
+    <use href="#ice" x="555" y="357" opacity="0.356" data-t="2"/>
+    <use href="#fire" x="610.1543" y="181.8457" opacity="0.32" data-t="2"/>
+    <use href="#ice" x="585" y="387" opacity="0.388" data-t="3"/>
+    <use href="#fire" x="640.1543" y="151.8457" opacity="0.37" data-t="3"/>
+    <use href="#ice" x="615" y="417" opacity="0.420" data-t="4"/>
+    <use href="#fire" x="670.1543" y="121.8457" opacity="0.42" data-t="4"/>
+    <use href="#ice" x="645" y="447" opacity="0.452" data-t="5"/>
+    <use href="#fire" x="700.1543" y="91.8457" opacity="0.47" data-t="5"/>
+  </g>
+  <use id="a" href="#ice" x="675" y="477"/>
+  <use id="b" href="#fire" x="730.1543" y="61.8457"/>
+  <g id="guide" visibility="hidden">
+    <path d="M342.5772 269.4228h360" stroke="#fff3b9" stroke-width="2" stroke-dasharray="7 6"/>
+    <line id="join" stroke="#fcf7dc" stroke-width="2"/>
+    <g id="mid"><circle r="10" stroke="#081c27" fill="#fff6b2" stroke-width="4"/>
+      <path d="M-11 -7L-150 -95h-79" fill="none" stroke="#fff6b2" stroke-width="2"/><text x="-224" y="-107" font-size="34" stroke="#081c27" stroke-width="5" paint-order="stroke" fill="#fff6b2">质心</text>
+    </g>
+  </g>
+</svg>
