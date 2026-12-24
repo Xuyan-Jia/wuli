@@ -1,0 +1,32 @@
+.cart-lab {
+  position:absolute;inset:0;background:#f7f2e5;color:#122f3b;
+  --orange:#b13b19;--blue:#00696c;
+}
+.cart-lab>p,.reveal #cart-title,.cart-caption {position:absolute;left:92px}
+#cart-kicker {top:61px;font-size:26px;letter-spacing:3px;color:#45606a}
+.reveal #cart-title {top:102px;font:700 72px/1.32 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:2px}
+#cart-setting {top:207px;font-size:38px}
+.cart-plot {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cart-plot text,.cart-data span,.cart-data output,#cart-time {font:42px Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+.cart-plot text {fill:#354f56;font-size:36px}
+.cart-data {position:absolute;left:92px;display:grid;grid-template-columns:76px 115px 105px;align-items:center}
+.cart-data b {font-size:46px}
+.cart-data output {grid-column:2/4}
+#cart-a {top:292px;color:var(--blue)}
+#cart-b {top:502px;color:var(--orange)}
+.cart-caption {top:713px;right:95px;border-top:3px solid #203e45;padding-top:17px}
+.cart-caption>div {display:none}
+.cart-lab[data-stage="0"] .cart-caption>div:nth-child(1),
+.cart-lab[data-stage="1"] .cart-caption>div:nth-child(2),
+.cart-lab[data-stage="2"] .cart-caption>div:nth-child(3),
+.cart-lab[data-stage="3"] .cart-caption>div:nth-child(4) {display:block}
+.cart-caption h3 {font-size:45px;line-height:1.36}
+.cart-caption p {font-size:39px;margin-top:8px;color:var(--orange)}
+.cart-caption aside {position:absolute;right:45px;top:20px;font-size:45px;color:var(--blue)}
+.cart-run {position:absolute;right:98px;top:133px;display:flex;align-items:center;gap:26px}
+.cart-run button {border:none;background:#173d46;color:#fffaea;border-radius:5px;font:inherit;font-size:37px;cursor:pointer;padding:6px 22px}
+#cart-time {width:130px}
+.cart-lab[data-stage="0"] .cart-run {display:none}
+#cart-key {left:auto;right:96px;top:68px;font-size:29px;color:#45606a}
+.cart-run {top:147px}
+.cart-caption aside {top:12px}
