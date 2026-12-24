@@ -1,3 +1,4 @@
+import {bindFar} from './far.js';
 import {bindFront} from './front.js';
 import {bindPhase} from './phase.js';
 import {bindDirections} from './directions.js';
@@ -133,5 +134,6 @@ createSlides().then(deck=>{
   bindDirections(deck);
   bindPhase(deck);
   bindFront(deck);
+  bindFar(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }).catch(error=>{document.documentElement.dataset.wuliStartup='error';console.error(error)});

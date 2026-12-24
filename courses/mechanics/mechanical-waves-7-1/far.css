@@ -1,0 +1,31 @@
+#mw-7-1-06 {
+  --gold:#ffd28e;--mint:#a6e8df;
+  color:#fff8ea;background:linear-gradient(#061725,#0a2837 50%,#061725);
+  font-family:'Noto Serif CJK SC','Songti SC',serif;overflow:hidden
+}
+#mw-7-1-06 header {position:absolute;inset:44px 85px auto;display:flex;justify-content:space-between;
+  color:var(--mint);font:26px/1.5 var(--r-main-font);letter-spacing:2px}
+#mw-7-1-06 h2 {position:absolute;left:82px;top:105px;font-size:68px;letter-spacing:2px}
+#mw-7-1-06 .far-key {position:absolute;right:85px;top:127px;display:flex;align-items:center;gap:20px;font:40px/1.4 var(--r-main-font)}
+#mw-7-1-06 output {display:inline-block;text-align:right;width:170px;color:var(--gold);font:52px/1.1 KaTeX_Main,serif;font-variant-numeric:tabular-nums}
+#mw-7-1-06 .far-view {position:absolute;left:0;top:204px;width:1600px;height:410px}
+#mw-7-1-06 canvas {width:1600px;height:410px;max-width:none;max-height:none}
+#mw-7-1-06 .far-source {position:absolute;top:240px;transform:translateX(-50%);color:var(--gold);font:40px/1.3 var(--r-main-font);text-shadow:0 1px 6px #001728}
+#mw-7-1-06 .far-tools {position:absolute;inset:642px 85px auto;display:flex;gap:26px;align-items:center;font:40px/1.4 var(--r-main-font)}
+#mw-7-1-06 label {margin-right:22px}
+#mw-7-1-06 .far-tools span {color:var(--gold)}
+#mw-7-1-06 input {flex:1;cursor:ew-resize;height:40px;accent-color:var(--gold)}
+#mw-7-1-06[data-plane=true] :is(input,label,.far-tools span) {opacity:.48}
+#mw-7-1-06 button {background:none;border:0;color:var(--mint);font:inherit;cursor:pointer;padding:4px 0}
+#mw-7-1-06 #far-mode {display:flex;align-items:center;gap:15px;border-left:1px solid #638991;padding-left:38px;margin:0 20px}
+#mw-7-1-06 #far-mode:before {content:"";width:62px;height:34px;border-radius:24px;background:radial-gradient(circle at 17px 17px,white 12px,transparent 13px),#57747c}
+#mw-7-1-06 #far-mode[aria-pressed=true]:before {background:radial-gradient(circle at 45px 17px,white 12px,transparent 13px),#008879}
+#mw-7-1-06 button:hover {color:var(--gold)}
+#mw-7-1-06 :focus-visible {outline:3px solid var(--gold);outline-offset:5px}
+#mw-7-1-06 .far-copy {position:absolute;inset:744px 85px auto;border-top:1px solid #759a9e;padding-top:22px;font-size:44px;line-height:1.5}
+#mw-7-1-06 .far-copy p {display:none}
+#mw-7-1-06[data-plane=true] .far-copy p:last-child,
+#mw-7-1-06[data-plane=false][data-distant=true] .far-copy p:nth-child(2),
+#mw-7-1-06[data-plane=false][data-distant=false] .far-copy p:first-child {display:block}
+#mw-7-1-06 strong {color:var(--gold);font-weight:600}
+#mw-7-1-06 .far-steps {position:absolute;opacity:0;pointer-events:none}
