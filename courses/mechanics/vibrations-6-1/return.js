@@ -1,3 +1,4 @@
+import {mountForce} from './force.js';
 import {mountComparison} from './compare.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
@@ -76,4 +77,5 @@ for(const event of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(eve
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 sync();
 mountComparison(deck);
+mountForce(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

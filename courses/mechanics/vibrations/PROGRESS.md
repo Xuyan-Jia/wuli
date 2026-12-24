@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P02 已制作。下一页从理想弹簧振子的受力分析引出简谐振动的动力学方程。
+§6.1 P01–P03 已制作。下一页由位移函数求速度和加速度，联系教材图 6.3，区分位移极值、速度极值和加速度极值。
 
 ## 对照资料
 
@@ -30,3 +30,14 @@
 - [PhET 波形游戏](https://phet.colorado.edu/sims/html/fourier-making-waves/1.0.2/fourier-making-waves_en.html) 启发先判断再比对的互动。[Exploratorium 沙摆](https://www.exploratorium.edu/exhibits/sand-graph) 启发用移动游标读取同一时刻的位移。
 - [MIT 简谐运动习题视频](https://learn.mit.edu/video/10977/simple-harmonic-motion-and-introduction-to-problem-solving?playlist=10976) 供备课参考。[Josef Albers 的版画 Prefatio](https://www.moma.org/collection/works/65883) 启发以细线呈现曲线间的间距。图形及代码均为原创，无外部媒体依赖。
 - 回归时检查投票不翻页，游标 0、1、3、6 s，反向返回 P01 末步和离页暂停。
+
+## §6.1 P03　弹簧振子为何做简谐振动？
+
+教材印刷第 110–111 页图 6.2、式（6.1）至（6.4），参考课件第 5–7 页。为学校习题第 3 题的整体受力分析铺垫，尚未进入该题的摩擦条件。
+
+水平理想轻弹簧，k = 10 N/m，m = 0.40 kg，振幅 0.20 m。先比较同一位置的两个通过方向，再由胡克定律和牛顿第二定律得到运动方程，最后代入通解验证。两箭头各自按比例绘制，图像与滑块共用位移坐标。播放速度为实际的四分之一。反向经过切换到另一个时刻，不模拟外力冲击。
+
+- [PhET 胡克定律](https://phet.colorado.edu/en/simulations/hookes-law) 启发图线与力箭头同步。[Physics Classroom 教师资料](https://www.physicsclassroom.com/getattachment/Teacher-Toolkits/Vibrational-Motion/Vibrational-Motion-PDF-Version/VibrationalMotion.pdf) 用于设计方向预测题。
+- [哈佛演示视频与装置](https://sciencedemonstrations.fas.harvard.edu/presentations/circular-motion-and-simple-harmonic-motion) 启发对齐参照位置。[MIT 简谐振动解题视频](https://ocw.mit.edu/courses/res-8-005-vibrations-and-waves-problem-solving-fall-2012/pages/problem-solving-videos/simple-harmonic-motion-and-introduction-to-problem-solving-1/) 供备课参考。
+- [MoMA 馆藏 Dieter Rams HW1](https://www.moma.org/collection/works/3850) 启发仪表刻度和读数分层。装置、箭头、图线均为原创 SVG，不依赖外部媒体。
+- 在本节目录运行 node --test force.test.mjs，检查 361 个相位的方向对照、牛顿第二定律、能量及边界。浏览器补查上一页往返、复位、暂停、端点与平衡位置。
