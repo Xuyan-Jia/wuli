@@ -38,6 +38,36 @@ try{
             }
             assert(await next.isDisabled());
             assert.deepEqual(errors,[]);
+if(l.id==='mechanical-waves-7-1'){
+ async function shot(id){
+ await tab.waitForTimeout(390);
+ const data=(await tab.screenshot({type:'jpeg',quality:88})).toString('base64');
+ for(let i=0;i<data.length;i+=6000)console.log('SHOT'+id+'_'+i+' '+data.slice(i,i+6000));
+ }
+
+ const state=i=>tab.locator('#mw-7-1-05.present[data-step="'+i+'"]').waitFor({timeout:4000});
+ const slice=tab.locator('#fr-slice'),input=tab.locator('#fr-time');
+ const seek=v=>input.evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input'))},v);
+ for(let i=3;i>=0;i--){
+   await state(i);await shot(i);await tab.keyboard.press('ArrowLeft');
+ }
+ await tab.locator('#mw-7-1-04.present[data-step="3"]').waitFor();
+ const next=()=>tab.locator('[data-action=next]').first().click();
+ await next();await state(0);
+ await slice.click();assert.equal(await slice.innerText(),'球面视图');
+ await next();await next();await state(2);
+ await tab.emulateMedia({reducedMotion:'no-preference'});
+ await tab.click('#fr-play');await tab.waitForTimeout(950);await tab.click('#fr-play');
+ const v=await input.inputValue();assert(+v>0&&+v<950);
+ await slice.click();assert.equal(await input.inputValue(),v);
+ assert.equal(await tab.locator('.fr-edge').innerText(),'金色圆周');
+ await seek(1000);await shot(4);
+ await tab.click('#fr-play');await tab.waitForTimeout(350);assert(+await input.inputValue()<700);
+ await tab.click('#fr-reset');assert.equal(await input.inputValue(),'0');
+ await next();await state(3);await seek(500);assert(await tab.locator('.fr-source').isHidden());await shot(6);await slice.click();await seek(1000);
+ await tab.setViewportSize({width:1024,height:768});await shot(5);
+ assert.deepEqual(errors,[]);console.log('FRONT verified');
+}
             console.log(l.id,states.length,'张',states.reduce((n,s)=>n+s.steps,0),'步');
         }finally{await tab.close();}
     }

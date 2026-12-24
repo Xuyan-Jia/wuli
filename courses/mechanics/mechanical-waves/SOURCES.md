@@ -50,3 +50,13 @@
 - [Physics Lens 的相位差演示](https://www.physicslens.com/phase-difference-geogebra-apps/)和 [IB Physics 相位差教学视频](https://www.youtube.com/watch?v=v_oujF9RHK8)启发同一波形上切换参照点的比较。
 - 借鉴[横波与纵波课堂游戏](https://www.baamboozle.com/game/1469278)的逐题揭晓方式，第二问允许学生自行决定核对次序。
 - 参照[瑞士海报 Beethoven 的圆弧构成分析](https://www.behance.net/gallery/9862277/Mueller-Brockmanns-Beethoven-Poster-Geometric-Analysis?locale=en_US)，用同一半径的圆弧表示四分之一周到整周。未嵌入外部图像或代码。
+
+## §7.1 P05　同相点、波面与波线
+
+吴百诗《大学物理》上册第 133 页 §7.1.3，图 7.2(b)，参考课件第 8–10 页。先比较三个点的到达时间，再从圆截面转入球面。图 7.2(a) 与远场局部近似留到下一页，柱面波作为扩展。
+
+- [马里兰大学水波槽实验图像](https://lecdem.physics.umd.edu/highlight-ripple-tank.html)与 [Falstad 水波槽模拟](https://www.falstad.com/ripple/)启发圆波纹的俯视观察。这里只借鉴观察方式，图中画的是三维理想点波源。
+- [波面和波线教学视频](https://www.youtube.com/watch?v=b50A_1g7ONA)与 [Oomba 水波槽互动活动](https://oomba.ai/g/ripple-tank)启发先判断等距点，再切换视图验证的操作。
+- 参考 [Naum Gabo 的线构成](https://www.guggenheim.org/artwork/1383)和 [Gego 的空间网格](https://www.macba.cat/en/exhibitions/gego-2/)。用疏密和明暗不同的前后半球网格表现透明层次。图形和交互均为原创。
+
+三点与球心共面，距离分别为 175、175、225 逻辑像素。理想均匀各向同性无色散介质，点波源向各方向同相发波。波前半径从 275 匀速增至 325，选绘的其余球面位于半径递减 100 的位置，仅显示正半径。图中经纬线仅作曲率提示，波线选取截面内的八个方向。
