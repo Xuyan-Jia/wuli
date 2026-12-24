@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 900">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dbdac0"/><stop offset=".31" stop-color="#f8f0d6"/><stop offset=".8" stop-color="#aed0c0"/></linearGradient>
+  <linearGradient id="jade" x2=".14" y2="1"><stop stop-color="#4c8a81"/><stop offset=".68" stop-color="#acd0b5"/><stop offset="1" stop-color="#e7e7cb"/></linearGradient>
+  <linearGradient id="blue" x2=".2" y2="1"><stop stop-color="#1a555e"/><stop offset="1" stop-color="#85b09d"/></linearGradient>
+  <linearGradient id="dark" x2="0" y2="1"><stop stop-color="#225352"/><stop offset="1" stop-color="#062e39"/></linearGradient>
+  <filter id="silk"><feTurbulence type="fractalNoise" baseFrequency=".46" numOctaves="3" stitchTiles="stitch"/></filter>
+  <g id="pine" fill="#123f43">
+    <path d="M-4 2L0 -113L3 0Z"/>
+    <path d="M0 -142L-12 -107L-6 -110L-25 -84L-10 -89L-31 -60L-12 -65L-38 -33L-9 -40L-24 -17L3 -25L31 -14L15 -41L36 -34L11 -70L28 -61L10 -93L23 -85L5 -114L13 -107Z"/>
+  </g>
+  <g id="峰">
+    <path d="M0 420Q50 371 59 263L75 251L88 135L107 113L123 50L139 44L154 7L168 0L181 15L193 9L212 53L221 140L244 163L245 199L258 218L263 282Q281 349 341 397L360 480H0Z" fill="url(#jade)"/>
+    <path d="M168 0L154 31L146 116L128 147L106 261L66 343L93 244L103 136L122 85L119 126L132 91L136 49L154 7ZM193 9L183 68L193 120L187 217L213 275L203 162L213 109L209 55Z" fill="#266974" opacity=".46"/>
+    <path d="M162 26Q170 80 154 130T126 265M174 50L176 111L165 169L155 251M113 153L98 257L76 305M141 56L139 90L112 177M197 38L205 76L196 166L205 210M220 158L227 212L225 264L253 338M216 187L220 270L235 309" fill="none" stroke="#386f69" stroke-width="2" opacity=".6"/>
+  </g>
+</defs>
+<path fill="url(#sky)" d="M0 0H850V900H0Z"/>
+<circle cx="611" cy="120" r="65" fill="#d96843"/>
+<path d="M419 139L640 130L582 140L749 139L488 149L537 142ZM285 103L473 93L385 106Z" fill="#fff3d8" opacity=".72"/>
+<path d="M313 160q13 -8 23 4q9 -17 24 -15M360 130q9 -4 18 4q6 -12 19 -10M282 129q6 -4 16 2q7 -10 14 -8" fill="none" stroke="#3c5e55" stroke-width="3"/>
+<g opacity=".43">
+  <use href="#峰" transform="translate(153 224) scale(.78 .58)"/>
+  <use href="#峰" transform="translate(353 159) scale(.83 .81)"/>
+  <use href="#峰" transform="translate(460 219) scale(.68 .61)"/>
+  <use href="#峰" transform="translate(601 132) scale(1 .87)"/>
+</g>
+<path d="M0 397Q177 333 385 367T850 341V586H0Z" fill="#e9e8ce"/>
+<use href="#峰" transform="translate(-180 83) scale(1.15 1.26)"/>
+<use href="#峰" transform="translate(560 242) scale(.79 1.03)"/>
+<use href="#峰" transform="translate(670 60) scale(1.14 1.33)"/>
+<path d="M0 550Q144 422 277 472T572 510Q748 462 850 449V737H0Z" fill="#e7ebd2" opacity=".9"/>
+<path d="M0 315Q50 343 94 460L151 506L180 588L288 645L345 710L0 705ZM850 427L818 462L780 564L703 639L635 652L519 748H850Z" fill="url(#blue)"/>
+<path d="M0 558Q144 640 334 691L641 688L850 616V900H0Z" fill="#70a89e"/>
+<path d="M94 689H485L396 697L659 692L598 700L733 703L278 711L432 702L186 704L270 697ZM293 726L602 715L412 731L510 735L346 741Z" fill="#e6e3b6"/>
+<path fill="url(#dark)" d="M0 596Q97 650 149 698L271 732L396 765L610 741L771 677L850 598V900H0Z"/>
+<g><use href="#pine" transform="translate(0 640) scale(0.15)"/><use href="#pine" transform="translate(15 649) scale(0.81)"/><use href="#pine" transform="translate(31 657) scale(0.59)"/><use href="#pine" transform="translate(46 665) scale(0.38)"/><use href="#pine" transform="translate(62 673) scale(0.20)"/><use href="#pine" transform="translate(77 681) scale(0.75)"/><use href="#pine" transform="translate(92 688) scale(0.56)"/><use href="#pine" transform="translate(108 695) scale(0.39)"/><use href="#pine" transform="translate(123 702) scale(0.22)"/><use href="#pine" transform="translate(139 709) scale(0.68)"/><use href="#pine" transform="translate(154 715) scale(0.52)"/><use href="#pine" transform="translate(169 721) scale(0.37)"/><use href="#pine" transform="translate(185 727) scale(0.24)"/><use href="#pine" transform="translate(200 732) scale(0.60)"/><use href="#pine" transform="translate(216 737) scale(0.46)"/><use href="#pine" transform="translate(231 742) scale(0.34)"/><use href="#pine" transform="translate(246 747) scale(0.24)"/><use href="#pine" transform="translate(262 751) scale(0.15)"/><use href="#pine" transform="translate(277 755) scale(0.39)"/><use href="#pine" transform="translate(293 758) scale(0.30)"/><use href="#pine" transform="translate(308 762) scale(0.22)"/><use href="#pine" transform="translate(323 765) scale(0.16)"/><use href="#pine" transform="translate(339 767) scale(0.30)"/><use href="#pine" transform="translate(354 770) scale(0.24)"/><use href="#pine" transform="translate(370 772) scale(0.19)"/><use href="#pine" transform="translate(385 773) scale(0.16)"/><use href="#pine" transform="translate(400 774) scale(0.20)"/><use href="#pine" transform="translate(416 775) scale(0.16)"/><use href="#pine" transform="translate(431 775) scale(0.16)"/><use href="#pine" transform="translate(447 774) scale(0.16)"/><use href="#pine" transform="translate(462 773) scale(0.22)"/><use href="#pine" transform="translate(477 772) scale(0.23)"/><use href="#pine" transform="translate(493 770) scale(0.22)"/><use href="#pine" transform="translate(508 768) scale(0.19)"/><use href="#pine" transform="translate(524 765) scale(0.15)"/><use href="#pine" transform="translate(539 762) scale(0.33)"/><use href="#pine" transform="translate(554 759) scale(0.29)"/><use href="#pine" transform="translate(570 756) scale(0.24)"/><use href="#pine" transform="translate(585 752) scale(0.17)"/><use href="#pine" transform="translate(601 747) scale(0.45)"/><use href="#pine" transform="translate(616 743) scale(0.39)"/><use href="#pine" transform="translate(631 738) scale(0.30)"/><use href="#pine" transform="translate(647 733) scale(0.20)"/><use href="#pine" transform="translate(662 728) scale(0.59)"/><use href="#pine" transform="translate(678 722) scale(0.49)"/><use href="#pine" transform="translate(693 716) scale(0.38)"/><use href="#pine" transform="translate(708 710) scale(0.26)"/><use href="#pine" transform="translate(724 703) scale(0.74)"/><use href="#pine" transform="translate(739 697) scale(0.62)"/><use href="#pine" transform="translate(755 690) scale(0.48)"/><use href="#pine" transform="translate(770 682) scale(0.32)"/><use href="#pine" transform="translate(785 675) scale(0.15)"/><use href="#pine" transform="translate(801 667) scale(0.76)"/><use href="#pine" transform="translate(816 659) scale(0.59)"/><use href="#pine" transform="translate(832 650) scale(0.40)"/><use href="#pine" transform="translate(847 642) scale(0.20)"/><use href="#pine" transform="translate(862 633) scale(0.91)"/></g>
+<rect width="850" height="900" filter="url(#silk)" opacity=".115" style="mix-blend-mode:multiply"/>
+</svg>
