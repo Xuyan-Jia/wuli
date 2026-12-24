@@ -1,0 +1,27 @@
+#sys-4-2-03{background:radial-gradient(ellipse at 60% 56%,#fffdf5,#f6f2e7 78%);color:#162f38}
+.beam{inset:53px 80px 58px;display:block;font:42px/1.46 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.beam .pair-folio{font:25px/1.45 "Noto Sans CJK SC",sans-serif}
+#sys-4-2-03 h1{font:700 69px/1.4 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:1px;margin:15px 0 0}
+.bm-copy{position:absolute;top:160px;left:0;width:708px;height:485px}
+.bm-copy>div{flex-direction:column;justify-content:space-evenly;height:100%}
+.beam .katex{font-size:1.05em}
+.beam .bm-blue{color:#006960}
+.beam .bm-red{color:#a23d1e}
+.beam .bm-eq{font-size:46px}
+.bm-art{position:absolute;right:0;top:152px;width:730px}
+.bm-art>svg{display:block;width:100%;font:40px KaTeX_Main,"Noto Sans CJK SC",sans-serif}
+.bm-bar{position:absolute;inset:auto 0 0;height:118px;border-top:1.5px solid #849692}
+.bm-bar>div,.bm-bar [role=group]{display:flex;align-items:center;justify-content:space-between;height:100%;gap:18px}
+.beam button{font:40px/1.35 "Noto Sans CJK SC",sans-serif;color:#193f47;background:#fcfaf1;border:1.5px solid #658381;padding:4px 21px 8px;border-radius:6px;cursor:pointer;min-width:128px}
+.beam button:hover{box-shadow:inset 0 0 0 2px #2a6463}
+.beam button[aria-pressed=true]{background:#154b50;color:#fffbed}
+.beam :focus-visible{outline:3px solid #a53b1c;outline-offset:4px}
+.beam input{height:43px;accent-color:#006960;cursor:ew-resize}
+#bm-clock{width:784px}
+#bm-angle{width:702px}
+.beam output{font:44px KaTeX_Main,serif;min-width:98px;text-align:center}
+#bm-time{width:216px}
+.beam :is(.b0,.b1,.b2,.b3,.b4){display:none}
+#sys-4-2-03[data-step="0"] .b0,#sys-4-2-03[data-step="1"] .b1,
+#sys-4-2-03[data-step="2"] .b2,#sys-4-2-03[data-step="3"] .b3,
+#sys-4-2-03[data-step="4"] .b4{display:flex}

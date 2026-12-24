@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P02，§4.3 与 §4.4 待发布，§4.4 是选学。下一页按原课件第 21–22 页，研究气体分子碰壁与压强。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P03，§4.3 与 §4.4 待发布，§4.4 是选学。下一页按原课件第 23 页，研究定滑轮两端绳子突然绷紧的问题。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -140,3 +140,14 @@
 
 - [MIT 无胜负拔河演示](https://www.youtube.com/watch?v=gPDjaMsG_rg) 启发光滑冰面设问。[PhET 力与运动](https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_zh_TW.html?screens=1) 启发切换左右作用的比较，本页绘制地面对两队的力。[OpenStax 牛顿第三定律](https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law) 供核对系统边界。
 - [美国国会图书馆拔河照片](https://tile.loc.gov/storage-services/service/gdc/gdclccn/06/00/34/79/06003479/06003479.pdf#page=176) 和 [MoMA 慕尼黑奥运海报](https://www.moma.org/collection/works/4898) 启发后倾姿态、色块和对称构图。六名运动员、绳标和箭头均以本节 SVG 代码原创绘制。
+
+## §4.2 P03　分子斜着撞墙，压强怎么变？
+
+对应原课件第 21–22 页。图中壁面转为水平，入射角从法线量起。假定入射束均匀、稳定，分子同向等速，忽略分子间碰撞。n 仅指入射束的数密度。对平衡气体还须对各入射方向与速率求和或积分。
+
+先投票，保留“一半”这个只考虑单次冲量的选项。分解速度后，问在相同时间内撞上同一块壁面的分子数是否也变了。慢放或拖动时间轴，观察斜柱体内的 48 个示意点依次反射。柱体底面积为 S，高为 vΔt cos α。取这批分子为系统，法向总动量增量等于壁的冲量，反向取其大小再除以 SΔt 即得平均压强。与正入射相比，单次冲量和单位时间碰壁数各带一个 cos α。让学生用正方形的边长和面积解释 60° 的结果，再拖动角度检验。90° 表示平行于壁面的极限，此时没有碰撞。各显示量独立取舍至百分数小数点后两位。
+
+### 教学与美术参考
+
+- [得州大学气体压强推导](https://farside.ph.utexas.edu/teaching/355/Surveyhtml/node214.html)与 [MIT 统计力学课程视频](https://ocw.mit.edu/courses/8-333-statistical-mechanics-of-particles-fall-2013/resources/lecture-videos/)供核对计数思路。[PhET 气体性质](https://phet.colorado.edu/en/simulations/gas-properties)与 [Exploratorium 气体模型](https://www.exploratorium.edu/exhibits/gas-model)启发可暂停的粒子演示。
+- [MoMA 线构成](https://www.moma.org/slideshows/310/3510)和 [NGA 摄影作品](https://www.nga.gov/artworks/107574-untitled-positive)启发入射与反射的叠线及壁面光斑。分子、轨迹和面积图全部用本节 SVG 原创绘制，无外部媒体依赖。
