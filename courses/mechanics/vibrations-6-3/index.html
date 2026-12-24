@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>§6.3 阻尼振动和受迫振动简介 · 悟理</title>
+  <link rel="stylesheet" href="../vibrations/chapter.css">
+</head>
+<body data-mode="1">
+  <header><a href="../../../index.html"><b>Φ</b> 悟理 <small>WULI</small></a>
+    <a href="../vibrations/index.html">←　第六章目录</a></header>
+  <main>
+    <div class="copy">
+      <p class="kicker">§ 6.3　选学　 /　课件待发布</p>
+      <h1><span>阻尼振动和</span><wbr><span>受迫振动简介</span></h1>
+      <p class="question">振幅逐渐减小，轨迹怎样变化？<br>怎样才能维持振动？</p>
+      <a class="back" href="../vibrations/index.html">返回分节目录　→</a>
+    </div>
+    <figure>
+      <canvas width="1600" height="1360" aria-label="振动绘图仪模拟，横、纵坐标各由一个振动决定，亮点表示当前笔尖。"></canvas>
+      <figcaption>
+        <div class="modes" role="group" aria-label="绘图模式"><strong>振动绘图仪</strong>
+          <button>同频</button><button>衰减</button><button>倍频</button>
+        </div>
+        <div class="panel"><button id="play">重绘</button><input type="range" min="0" max="1000" value="1000" aria-label="绘制进度"><button id="reset">复位</button></div>
+        <p id="caption" aria-live="polite"></p>
+      </figcaption>
+    </figure>
+  </main>
+  <script type="module" src="../vibrations/plot.js"></script>
+  
+</body>
+</html>
