@@ -1,10 +1,85 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§8.3 功　热量　内能　热力学第一定律 · 悟理</title>
-<link rel="stylesheet" href="../thermodynamics/thermal.css"></head>
-<body class="pending"><article>
-<a class="back" href="../thermodynamics/index.html">←　热力学　/　章节目录</a>
-<p>§8.3　功　热量　内能　热力学第一定律</p>
-<h1>让水升温，除了给它加热，还能怎么做？</h1><div class="thought">一杯水放在隔热容器里。用外力持续搅动水，再等水面完全平静，水温会怎样变化？</div>
-<footer>课前思考　·　课件待发布</footer>
-</article></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./joule.css"></head>
+<body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section class="cover" id="th-8-3-01" data-mode="0">
+<div id="jo-kicker">§ 8.3　功　热量　内能　热力学第一定律</div>
+<h1 id="jo-title">水温升高，一定吸了热吗？</h1>
+<svg id="jo-device" viewBox="0 0 830 510" role="img" aria-label="焦耳桨轮实验改绘。密闭刚性水筒的剖面，底部可热源加热，也可在绝热条件下用手柄带动桨叶。">
+<defs>
+<linearGradient id="jo-brass"><stop stop-color="#664128"/><stop offset=".12" stop-color="#ca8745"/><stop offset=".26" stop-color="#ffdf99"/><stop offset=".39" stop-color="#b77237"/><stop offset=".68" stop-color="#79411f"/><stop offset=".89" stop-color="#e3a25c"/><stop offset="1" stop-color="#63391f"/></linearGradient>
+<linearGradient id="jo-water" x2=".12" y2="1"><stop stop-color="#53d2d6" stop-opacity=".72"/><stop offset=".5" stop-color="#0e7d9c" stop-opacity=".56"/><stop offset="1" stop-color="#153f58"/></linearGradient>
+<linearGradient id="jo-blade" x2=".22" y2="1"><stop stop-color="#fff3be"/><stop offset=".35" stop-color="#d69850"/><stop offset=".8" stop-color="#875537"/><stop offset="1" stop-color="#c8925a"/></linearGradient>
+<linearGradient id="jo-sheen"><stop stop-color="#fff" stop-opacity=".32"/><stop offset=".12" stop-color="#b9ffff" stop-opacity=".04"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset=".95" stop-color="#b2faff" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="jo-glow"><stop stop-color="#ffb751"/><stop offset="1" stop-color="#ff7231" stop-opacity="0"/></radialGradient>
+<pattern id="jo-cork" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="10" height="10" fill="#996836"/><path d="M1 0V10" stroke="#f7d38f" stroke-width="4"/></pattern>
+<g id="jo-paddle"><path d="M-132 -39L0 -8 132 22V62L0 8 -132 1Z" fill="url(#jo-blade)" stroke="#ffe4a5" stroke-width="1.8"/><path d="M-132 -39L-122 -45 140 15 132 22Z" fill="#ffebac"/><rect x="-19" y="-18" width="38" height="47" rx="6" fill="url(#jo-brass)"/></g>
+<g id="jo-rim"><path d="M130 0V19A201 34 0 0 0 532 19V0" fill="url(#jo-brass)" stroke="#e8b671" stroke-width="2"/><ellipse cx="331" rx="201" ry="34" fill="none" stroke="#ffda90" stroke-width="3"/></g>
+<path id="jo-up" d="M0 0V-36m-11 12 11-12 11 12" stroke="#ffbd69" stroke-width="6" fill="none"/>
+</defs>
+<g transform="translate(18 34) scale(.945 .89)">
+<ellipse cx="331" cy="427" rx="289" ry="61" fill="#010d17" opacity=".6"/>
+<g class="jo-heat">
+<ellipse cx="331" cy="420" rx="296" ry="90" fill="url(#jo-glow)"/>
+<rect x="103" y="450" width="456" height="25" rx="10" fill="#ff8651" stroke="#ffdc86" stroke-width="3"/>
+<use href="#jo-up" x="215" y="446"/><use href="#jo-up" x="331" y="446"/><use href="#jo-up" x="447" y="446"/>
+</g>
+<ellipse cx="331" cy="360" rx="201" ry="34" fill="#0a3343"/>
+<path d="M130 153V360A201 34 0 0 0 532 360V153Z" fill="url(#jo-water)" stroke="#9de8e6" stroke-width="3"/>
+<rect x="320" y="69" width="22" height="289" fill="url(#jo-brass)"/>
+<use href="#jo-paddle" transform="translate(331 220) scale(.91 .72)"/>
+<use href="#jo-paddle" transform="translate(331 299) scale(-.91 .72)"/>
+<path d="M130 153V360A201 34 0 0 0 532 360V153Z" fill="url(#jo-sheen)"/>
+<use href="#jo-rim" y="360"/>
+<ellipse cx="331" cy="137" rx="201" ry="34" fill="url(#jo-blade)"/><use href="#jo-rim" y="137"/>
+<ellipse cx="331" cy="135" rx="43" ry="12" fill="#764226"/>
+<rect x="312" y="63" width="38" height="73" rx="7" fill="url(#jo-brass)"/>
+<path d="M332 68L479 42" stroke="#986032" stroke-width="19" stroke-linecap="round"/>
+<path d="M332 62L479 36" stroke="#ffdc95" stroke-width="4"/>
+<rect x="466" y="6" width="29" height="57" rx="12" fill="url(#jo-brass)" stroke="#e4ad6c" stroke-width="2"/>
+<g class="jo-work">
+<path d="M116 122V374Q116 437 331 437T546 374V122" stroke="url(#jo-cork)" stroke-width="23" fill="none"/>
+<path d="M211 80C121 15 348 -11 403 36l-9-24m9 24-28 3" fill="none" stroke="#ffbc67" stroke-width="6"/>
+<g stroke="#9aeff4" stroke-width="3" fill="none"><path d="M164 219Q127 271 191 307l-8-22m8 22-23 1M475 336Q515 321 511 267l-11 19m11-19 11 19"/></g>
+</g>
+</g>
+<path d="M465 248H607" stroke="#b5d4d8" stroke-width="2"/><circle cx="465" cy="248" r="5" fill="#fbf1d9"/>
+<g fill="#fff0cc" font-family="KaTeX_Main,serif" font-size="61"><text id="jo-temp" x="617" y="262">20 °C</text></g>
+<text id="jo-label" x="331" y="505" text-anchor="middle" font-size="40" fill="#ffd098">密闭刚性容器</text>
+</svg>
+<div id="jo-copy">
+<div id="jo-question"><h2>同一份水，升高 1 ℃</h2>
+<p>只知道初温和末温，<br>能断定水从外界吸热了吗？</p>
+<div id="jo-vote" data-no-advance><button>一定吸热</button><button>未必吸热</button></div></div>
+<div id="jo-warm"><h2>途径一　传热</h2>
+<p>桨叶静止，热源在筒底下方。<br>温差使能量传入水中。</p>
+<p class="jo-eq">\(Q>0,\quad A_0=0\)</p>
+<p>水吸热，外界不做功。</p></div>
+<div id="jo-stir"><h2>途径二　做功</h2>
+<p>从 20 ℃ 重新开始绝热搅拌，<br>水因黏滞耗散而升温。</p>
+<p class="jo-eq">\(Q=0,\quad A_0>0\)</p>
+<p>停止搅拌，等水重新静止。</p></div>
+<div id="jo-end"><h2>同样的内能增量</h2>
+<p>只传热　\(\Delta E=Q\)</p>
+<p>只做功　\(\Delta E=A_0\)</p>
+<p class="jo-eq">\(\Delta E=E_2-E_1\)</p>
+<p>初、末态相同，内能变化相同。</p></div>
+</div>
+<div id="jo-feedback" aria-live="polite"></div>
+<div id="jo-nav" data-no-advance><button>先判断</button><button>接触热源</button><button>绝热搅拌</button><button>比较终态</button></div>
+<div id="jo-foot">
+<p>以水为系统。每次都从 20 ℃ 开始，最后水静止在 21 ℃ 的平衡态。</p>
+<p>热量 \(Q\) 衡量因温差传递的能量，水吸热时 \(Q>0\)。</p>
+<p>这里用 \(A_0\) 表示外界对水做的功。即使没有热量传入，水也能升温。</p>
+<p>内能是状态量，功和热量是过程量。仅凭温度升高，不能判定水吸了热。</p>
+</div>
+<div id="jo-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材第163页，式（8.4）、（8.5）。由焦耳桨轮实验改编，手摇驱动为教学简图。以定量液态水为封闭系统，保持容积不变，忽略容器和桨叶的热容及轴的导热，不计水的整体动能和重力势能的初末差。初末均为平衡态。两条途径独立，图示箭头表示过程中能量输入或运动，21 ℃ 是最终读数。第一条控制热源使最终温度为21 ℃。第二条机械能经黏滞耗散转为内能。A₀ 是外界对系统做功，后续第一定律用系统对外做功 A=−A₀。两条式子各有适用条件。追问若两种途径同时发生，能量如何记账？</aside>
+</section></div></div>
+<script type="module" src="./joule.js"></script></body></html>
