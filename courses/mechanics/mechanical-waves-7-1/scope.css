@@ -1,0 +1,31 @@
+#mw-7-1-12 {
+  --gold:#ffd08a;--ice:#96e7df;background:radial-gradient(ellipse at 43% 46%,#0c3242,#061725 76%);
+  color:#fff9ec;font-family:'Noto Serif CJK SC','Songti SC',serif;overflow:hidden
+}
+#mw-7-1-12 header {position:absolute;inset:42px 85px auto;display:flex;justify-content:space-between;
+  font:26px/1.5 var(--r-main-font);color:var(--ice);letter-spacing:2px}
+#mw-7-1-12 h2 {display:none;position:absolute;left:82px;top:99px;font-size:58px;letter-spacing:1px}
+#mw-7-1-12 .os-data {position:absolute;right:85px;top:113px;font-size:40px}
+#mw-7-1-12 .os-legend {position:absolute;inset:192px 85px auto;display:flex;align-items:center;gap:48px;font:40px/1.4 var(--r-main-font)}
+#mw-7-1-12 .os-legend span {display:flex;align-items:center;gap:18px;color:var(--ice)}
+#mw-7-1-12 .os-legend span+span {color:var(--gold)}
+#mw-7-1-12 .os-legend span:before {content:"";width:90px;border-top:6px solid}
+#mw-7-1-12 .os-legend span+span:before {border-top-style:dashed}
+#mw-7-1-12 .os-legend p {margin-left:auto}
+#mw-7-1-12 canvas {position:absolute;left:0;top:253px;width:1600px;height:390px;max-height:none;max-width:none;pointer-events:none}
+#mw-7-1-12 .os-lines {position:absolute;inset:651px 85px auto;border-top:1px solid #528499;
+  font-size:43px;line-height:1.45}
+#mw-7-1-12 .os-lines>div {display:none}
+#mw-7-1-12 .os-lines p {height:91px;line-height:91px}
+#mw-7-1-12 .os-lines .katex {font-size:1.09em;line-height:1.15}
+#mw-7-1-12 strong {color:var(--gold)}
+#mw-7-1-12 .os-tools {display:flex;align-items:center;gap:30px;font:40px/1.4 var(--r-main-font)}
+#mw-7-1-12 .os-tools input {flex:1;accent-color:var(--gold);cursor:ew-resize;height:54px}
+#mw-7-1-12 output {color:var(--gold);width:210px}
+#mw-7-1-12 button {background:none;color:var(--ice);border:0;font:inherit;cursor:pointer;padding:0}
+#mw-7-1-12 button:hover {color:white}
+#mw-7-1-12[data-step="0"] h2:nth-of-type(1),#mw-7-1-12[data-step="0"] .os-lines>div:nth-child(1),
+#mw-7-1-12[data-step="1"] h2:nth-of-type(1),#mw-7-1-12[data-step="1"] .os-lines>div:nth-child(2),
+#mw-7-1-12[data-step="2"] h2:nth-of-type(2),#mw-7-1-12[data-step="2"] .os-lines>div:nth-child(3),
+#mw-7-1-12[data-step="3"] h2:nth-of-type(3),#mw-7-1-12[data-step="3"] .os-lines>div:nth-child(4) {display:block}
+#mw-7-1-12 .os-steps {position:absolute;opacity:0;pointer-events:none}

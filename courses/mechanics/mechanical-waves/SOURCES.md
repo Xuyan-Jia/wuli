@@ -116,3 +116,11 @@
 - 参考 [Sol LeWitt 的立方体结构](https://www.moma.org/collection/works/81428)和 [Albers 的白线正方形](https://www.metmuseum.org/art/collection/search/426330)，用透明网格、不同线重和金色截面呈现形变。图形及实现原创，不加载外部媒体。
 
 三图均以各自的周期归一化时间；位移正比于 −sin(kx−ωt)，x 以观察区中心为原点。细杆截面按 1−0.30ε 缩放，ε 为轴向位移对平衡位置的导数，取正泊松比 0.30。图中放大位移和横向变化，不表示实际应变大小。块体图仅截取介质内部一个观察区域。
+
+## §7.1 P12　相距 13 cm，振动晚了多久？
+
+精简版课件第 15、16 页例题。把三个计算问题放回同一张位移时间图。设均匀介质中的无衰减平面简谐波沿 AB 传播，以质点位移为记录量，不用声压曲线代替位移。振幅 a = 1 mm，A 点为 a sin(2πt/T)，B 点为 a sin[2π(t/T−1/4)]。图为原创数学模拟，无外部媒体依赖。
+
+- [双通道示波器演示视频](https://www.youtube.com/watch?v=l85cZZWMDz0)与[声波相位差互动实验](https://physics-zone.com/phase-diff-sound-waves-simulation/)启发了平移记录使之重合的挑战。先由距离确定延迟，再用曲线验证；平移不改变真实波形。
+- 参考 [OpenStax §16.2](https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves)的质点速度分析，把最大速率与过零处的切线对应。
+- 借鉴[科学博物馆的双束示波器](https://collection.sciencemuseumgroup.org.uk/objects/co8413355/model-545b-dual-beam-oscilloscope)的刻度和 [Ben Laposky 的 Oscillons](https://digitalartmuseum.org/laposky/index.html) 的发光轨迹。青色实线与金色虚线配合，重合时仍可辨认两道记录。
