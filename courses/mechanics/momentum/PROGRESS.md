@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P03，§4.3 与 §4.4 待发布，§4.4 是选学。下一页按原课件第 23 页，研究定滑轮两端绳子突然绷紧的问题。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P04，§4.3 与 §4.4 待发布，§4.4 是选学。下一页衔接原课件第 25 页，讨论变质量物体的运动方程（选讲）。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -151,3 +151,14 @@
 
 - [得州大学气体压强推导](https://farside.ph.utexas.edu/teaching/355/Surveyhtml/node214.html)与 [MIT 统计力学课程视频](https://ocw.mit.edu/courses/8-333-statistical-mechanics-of-particles-fall-2013/resources/lecture-videos/)供核对计数思路。[PhET 气体性质](https://phet.colorado.edu/en/simulations/gas-properties)与 [Exploratorium 气体模型](https://www.exploratorium.edu/exhibits/gas-model)启发可暂停的粒子演示。
 - [MoMA 线构成](https://www.moma.org/slideshows/310/3510)和 [NGA 摄影作品](https://www.nga.gov/artworks/107574-untitled-positive)启发入射与反射的叠线及壁面光斑。分子、轨迹和面积图全部用本节 SVG 原创绘制，无外部媒体依赖。
+
+## §4.2 P04　绳子绷紧的一瞬
+
+对应参考课件第 23–24 页。两物体从静止开始，B 在地面，A 下落 h。以绳绷紧的瞬间为界，分清自由落体、短时冲量、绷紧后匀减速上升三段。假设轻绳不可伸长且无回弹，轻质定滑轮无摩擦，行程充足。B 离地时地面无冲量。张力相等依赖理想绳和滑轮，速度大小相等依赖绷紧后持续满足绳长约束。
+
+先切换起点与绷紧前，再隔离两物体看力。取向上为正，两端张力冲量都向上，A 的动量从 −mu 变为 −mV，B 从零变为 MV。绳在系统之外，两冲量相加为 2J。两式相减消去 J，不可把它们解释为一对内力。绷紧前后动能之比 K后/K前 = m/(M+m)。随后用牛顿第二定律求加速度大小。图上 h 为 210 个绘图单位，比较速度时 M=2m，u 与 V 的箭长为 150 和 50。末步质量比 2、3、4 分别对应 H/h 为 1/3、1/8、1/15。松绳只示意形状，受力图箭头仅表方向。
+
+### 教学与美术参考
+
+- [MIT 低摩擦阿特伍德机实验](https://www.youtube.com/watch?v=4ovhEkSIqV0)、[阿特伍德机交互模型](https://www.acsu.buffalo.edu/~bwharrer/app/am.html)用于思考绷紧后的运动和切换质量对照。松绳与绷紧阶段按原题另行构造。
+- [科学博物馆藏仪器](https://collection.sciencemuseumgroup.org.uk/objects/co145680)启发黄铜色滑轮与细刻线。[利西茨基《Proun 19D》](https://www.moma.org/collection/works/79040)与[考尔德《Big Red》](https://whitney.org/collection/works/2826)启发圆、直线与悬置色块的布局。图形由本节 SVG 原创绘制，无外部媒体依赖。
