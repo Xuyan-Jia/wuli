@@ -85,3 +85,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 sync();
 import {bindGas} from './gas.js';
 bindGas(deck);
+import {bindFluctuations} from './fluctuations.js';
+bindFluctuations(deck);

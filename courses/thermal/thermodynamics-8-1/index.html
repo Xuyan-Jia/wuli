@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./water.css"><link rel="stylesheet" href="./gas.css"></head>
+<link rel="stylesheet" href="./water.css"><link rel="stylesheet" href="./gas.css"><link rel="stylesheet" href="./fluctuations.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section class="cover" id="th-8-1-01" data-step="0">
@@ -92,6 +92,33 @@
 </div>
 <div class="g-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">教材印刷第160页、参考课件第2页。先让学生预测，再切换两种温度。这里是同一份理想气体在两个平衡态的模型读数，表盘为绝对压强，两点不足以证明正比关系。热力学无需追踪分子。统计物理学从粒子运动与相互作用出发，研究大量偶然事件中表现出的统计规律。理想气体近似下忽略分子间作用，分子与静止器壁弹性碰撞，壁面法向冲量除以时间和面积得到平均压强。比较相同时间内的撞壁。动画是二维示意，亮点为撞壁，速度按热力学温度平方根同比缩放，表针按状态方程标定，不是有限个粒子的实时测量。实际检验需要独立实验。再问能否由某个分子的瞬时速度确定整瓶气体的温度。</aside>
+</section>
+<section id="th-8-1-03" class="cover" data-phase="0">
+<div class="fl-kicker" id="fl-tag">§ 8.1　热学的研究对象和研究方法</div>
+<h1 id="fl-title">平衡时，分子总是左右各半吗？</h1>
+<div id="fl-condition">理想气体平衡态模拟　·　虚线平分容积，无隔板</div>
+<div class="fl-count"><span id="fl-l"></span><span id="fl-r"></span></div>
+<canvas id="fl-box" width="1440" height="640" role="img" aria-label="理想气体独立位置抽样，金色为左半区，青色为右半区"></canvas>
+<div class="fl-tools" data-no-advance>
+<button id="fl-again">再抽一次</button><button id="fl-batch">换一组</button><button id="fl-reset">复位</button>
+</div>
+<div class="fl-data">
+<h2 id="fl-head">左半区分子所占比例</h2>
+<div id="fl-value"></div>
+<div class="fl-single"><p id="fl-prob">每个分子落在左半区的<br>概率都是 50%。</p><p id="fl-guess">再抽一次，会恰好一半吗？</p></div>
+<div class="fl-results">
+<canvas id="fl-chart" width="1300" height="600" role="img" aria-label="不同分子总数下左半区占比的独立抽样点图"></canvas>
+<div class="fl-legend">每行 24 次独立抽样　·　金环标出当前快照</div>
+</div>
+</div>
+<div class="fl-footer">
+<p class="fl-a" id="fl-prompt">如果分子数增多，左半区的分子占比会怎样变化？</p>
+<p class="fl-b" id="fl-change">左半区占比围绕 50% 上下波动，这种偏离平均值的现象叫作<strong>涨落</strong>。</p>
+<p class="fl-c" id="fl-compare">占比的理论标准差是 \(1/(2\sqrt{N})\)。总数增至 16 倍，标准差降至原来的 \(1/4\)。</p>
+<p class="fl-d" id="fl-rule">单个分子的位置具有随机性，大量分子的整体行为却呈现<strong>统计规律</strong>。</p>
+</div>
+<div class="fl-beats" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">吴百诗上册印刷第160页。忽略外场，平衡态理想气体分子独立且均匀分布。图为位置在平面上的投影，大小不按比例，快照相互独立，不是运动轨迹。请先预测，再抽一次；换一组同时替换各行的24次抽样。每点的横坐标为一次左半区占比，纵向仅为错开点。用16、256、4096比较；每次扩大16倍。令左侧分子数为X，则X服从二项分布B(N,1/2)，期望N/2，标准差√N/2。X/N的标准差为1/(2√N)，依次为12.5、3.125、0.78125个百分点。这是理论规律，有限样本不必恰好满足倍数关系。追问：占比更稳定意味着分子数的绝对涨落也更小吗？恰恰相反。回扣平衡的宏观稳定性，为§8.2铺垫。</aside>
 </section>
 </div></div>
 <script type="module" src="./water.js"></script></body></html>
