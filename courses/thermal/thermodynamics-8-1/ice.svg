@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680">
+<title>冰水共存示意</title>
+<defs>
+<linearGradient id="glass">
+<stop stop-color="#8cdaef" stop-opacity=".38"/><stop offset=".02" stop-color="#eefcff" stop-opacity=".75"/><stop offset=".04" stop-color="#213f4c" stop-opacity=".2"/><stop offset=".12" stop-color="#bcefff" stop-opacity=".26"/><stop offset=".18" stop-color="#def7ff" stop-opacity=".05"/><stop offset=".52" stop-color="#0e344a" stop-opacity=".14"/><stop offset=".81" stop-color="#051e2e" stop-opacity=".42"/><stop offset=".94" stop-color="#80bbcf" stop-opacity=".36"/><stop offset=".98" stop-color="#d5faff" stop-opacity=".7"/><stop offset="1" stop-color="#4992a5" stop-opacity=".2"/>
+</linearGradient>
+<linearGradient id="water" x2=".28" y2="1">
+<stop stop-color="#86eeff" stop-opacity=".75"/><stop offset=".24" stop-color="#077497" stop-opacity=".61"/><stop offset=".72" stop-color="#023c57" stop-opacity=".73"/><stop offset="1" stop-color="#4bccd7" stop-opacity=".64"/>
+</linearGradient>
+<linearGradient id="rim"><stop stop-color="#ecffff"/><stop offset=".33" stop-color="#6298a9"/><stop offset=".76" stop-color="#bce9f2"/><stop offset="1" stop-color="#fff1cc"/></linearGradient>
+<linearGradient id="steel"><stop stop-color="#425968"/><stop offset=".26" stop-color="#fcffff"/><stop offset=".5" stop-color="#7fadb9"/><stop offset=".8" stop-color="#184157"/><stop offset="1" stop-color="#f8d59e"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#ccffff"/><stop offset=".48" stop-color="#52c0dc" stop-opacity=".8"/><stop offset="1" stop-color="#2894b0" stop-opacity="0"/></radialGradient>
+<radialGradient id="face"><stop stop-color="#84d3e0"/><stop offset=".9" stop-color="#2f879f"/><stop offset="1" stop-color="#0b364a"/></radialGradient>
+<filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+<path id="cup" d="M178 213 L207 566 C213 645 587 645 593 566 L622 213"/>
+<g id="ice">
+<path d="M0 23L74 0 123 26 120 135 48 160 0 132Z" fill="#90d6ef" stroke="#dcffff" stroke-width="3"/>
+<path d="M0 23L74 0 123 26 49 48Z" fill="#deffff"/>
+<path d="M0 23L49 48 48 160 0 132Z" fill="#589eca"/>
+<path d="M49 48L123 26 120 135 48 160Z" fill="url(#glass)"/>
+<path d="M0 23L49 48 123 26 M49 48L48 160 M20 21L72 7 M55 60L56 99 M74 120L64 80 89 43 M91 79L117 55" stroke="#efffff" stroke-width="2" fill="none"/>
+<g fill="#f5ffff"><circle cx="79" cy="74" r="5"/><circle cx="87" cy="68" r="2"/><circle cx="65" cy="98" r="3"/><circle cx="22" cy="84" r="3"/></g>
+</g></defs>
+<ellipse cx="400" cy="585" rx="393" ry="80" fill="url(#light)" opacity=".48"/>
+<ellipse cx="400" cy="593" rx="203" ry="44" fill="#03131c"/>
+<ellipse cx="400" cy="568" rx="191" ry="55" fill="url(#face)" stroke="url(#rim)" stroke-width="3"/>
+<ellipse cx="400" cy="569" rx="177" ry="45" fill="#051d2d" stroke="#85d6df" stroke-width="4"/>
+<use href="#cup" fill="url(#glass)" opacity=".55"/>
+<ellipse cx="400" cy="213" rx="222" ry="58" fill="#8bd9ee" fill-opacity=".06" stroke="url(#rim)" stroke-width="3"/>
+<ellipse cx="400" cy="213" rx="216" ry="54" fill="none" stroke="#6eb4c3"/>
+<ellipse cx="400" cy="325" rx="207" ry="54" fill="url(#face)" stroke="#b8f9ff" stroke-width="2"/>
+<rect x="390" y="130" width="20" height="357" fill="url(#steel)" rx="10"/>
+<rect x="381" y="138" width="38" height="40" fill="url(#steel)" rx="9"/>
+<rect x="274" y="42" width="252" height="109" rx="23" fill="#07131b" stroke="url(#rim)" stroke-width="3"/>
+<rect x="283" y="51" width="234" height="91" rx="16" fill="#15272a" stroke="#465961"/>
+<text x="400" y="119" text-anchor="middle" font-family="Georgia,serif" font-size="68" fill="#ffcf8f">0.0 °C</text>
+<use href="#ice" x="245" y="278" transform="rotate(-9 310 347)"/>
+<use href="#ice" x="431" y="289" transform="rotate(12 500 350)"/>
+<path d="M193 325 C202 393 598 393 607 325 L585 545 C573 619 227 619 215 545Z" fill="url(#water)"/>
+<g fill="none">
+<path d="M191 325 C201 398 599 398 609 325" stroke="#dcffff" stroke-width="3"/>
+<path d="M189 325 C192 404 608 404 611 325" stroke="#74f0ff" stroke-width="1.5"/>
+<use href="#cup" fill="url(#glass)" stroke="url(#rim)" stroke-width="2"/>
+<path d="M208 244 L232 538 M574 253 L552 526" stroke="#c9ffff" stroke-opacity=".37" stroke-width="10" filter="url(#blur)"/>
+<path d="M217 246 L239 513 M593 246 L574 490" stroke="white" stroke-opacity=".72" stroke-width="2"/>
+<path d="M179 213 C186 290 612 290 621 213 M215 544 C238 614 561 610 585 544" stroke="url(#rim)" stroke-width="4"/>
+<path d="M224 568 Q254 612 395 611 M449 605 Q557 599 577 570" stroke="#b5ffff" stroke-width="7" filter="url(#blur)"/>
+<path d="M221 577 Q277 627 436 618 M267 585 Q367 603 472 588" stroke="#c9ffff" stroke-width="2"/>
+</g></svg>
