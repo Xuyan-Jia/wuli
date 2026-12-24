@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="./wavelength.css">
 <link rel="stylesheet" href="./cycle.css">
 <link rel="stylesheet" href="./strings.css">
+<link rel="stylesheet" href="./elastic.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -258,6 +259,31 @@
   </div>
   <div class="sr-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">接上页 u = νλ。先提问，若只把乙的驱动频率加倍，两列波谁先到达 4 m？重播或拖动时间，白环是最先受到扰动的位置，不是同一个质点。两根弦均匀、足够长，做小振幅横振动。线密度取张紧后的质量除以长度，均为 0.010 kg/m。每次切换参数都从起振时刻重算，表示另一次独立实验。第一步同张力，波速均为 20 m/s，0.20 s 内同走 4 m，分别有 1 个和 2 个波长。第二步频率同为 5 Hz，乙张力变为 16 N，波速 40 m/s，波长 8 m。说明 F 为弦的张力，μ 为线密度；固定张力，若线密度加倍，波速变为原来的 1/√2。第三步点乙的频率切换到 10 Hz，或前进至第四步，得出同波长不同波速。理想柔弦模型忽略弯曲刚度和色散，不能将频率与波速无关推广到所有介质。慢放时屏幕时间不等于实验时间。</aside>
+</section>
+<section id="mw-7-1-11" data-step="0" data-background-color="#061725">
+  <header><p>§7.1　机械波的产生和传播</p><p>均匀各向同性固体　 /　 小振幅　 /　 形变放大</p></header>
+  <h2>固体怎样传递振动？</h2>
+  <p class="em-rho">\(\rho\)　材料密度</p>
+  <canvas width="2000" height="840" role="img" aria-label="向右传播的弹性波。金色截面随材料运动，可拖动时间观察相邻两截面的相对位移。"></canvas>
+  <p class="em-dir">传播方向　⟶</p>
+  <div class="em-panels">
+    <div><h3>块体横波</h3><p>相邻截面上下错动</p><p class="em-math">\(u_\mathrm{S}=\sqrt{\dfrac{G}{\rho}}\)</p><p>\(G\)　切变模量</p></div>
+    <div><h3>细杆纵波</h3><p>侧面自由，波长远大于杆宽</p><p class="em-math">\(u\approx\sqrt{\dfrac{Y}{\rho}}\)</p><p>\(Y\)　杨氏模量</p></div>
+    <div><h3>块体纵波</h3><p>只沿传播方向伸缩</p><p class="em-math">\(u_\mathrm{P}=\sqrt{\dfrac{K+4G/3}{\rho}}\)</p><p>\(K\)　体积模量</p></div>
+  </div>
+  <div class="em-controls" data-no-advance>
+    <button type="button" id="em-play">慢放</button>
+    <input type="range" id="em-phase" min="0" max="1000" value="0" aria-label="经过的周期数">
+    <output for="em-phase"></output>
+    <button type="button" id="em-reset">复位</button>
+  </div>
+  <div class="em-copy">
+    <p>观察金色截面的相对错动。这种形变称为<strong>剪切形变</strong>。</p>
+    <p>这根细杆受压时会<strong>横向变粗</strong>。块体纵波也用这个公式吗？</p>
+    <p>块体中的平面纵波既改变<strong>体积</strong>，也改变<strong>形状</strong>，波速与两种模量有关。</p>
+  </div>
+  <div class="em-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">从上一页的绷紧柔弦转到固体内部。取均匀、各向同性、线弹性材料，忽略耗散。网格是随材料运动的标记，外轮廓表示截取的观察区，块体没有自由侧面。横波靠剪切恢复力传播，不需要预先把材料拉紧。拖到半周期，观察金色截面的错动反向。再看侧面自由的长细杆，取普通正泊松比材料，轴向压缩时横向膨胀。波长远大于横向尺寸时，截面上的轴向应力近似均匀，采用杨氏模量。块体平面纵波只有沿传播方向的正应变，横向应变为零，体积与形状都变化。最后一式供拓展，不要求现场推导。问同一材料内块体纵波与横波谁快？K、G 均为正，故 K+4G/3 大于 G，纵波更快。各图均按自身周期慢放，不能根据屏幕上的快慢比较实际波速。</aside>
 </section>
 </div></div>
 <script type="module" src="./pulse.js"></script>

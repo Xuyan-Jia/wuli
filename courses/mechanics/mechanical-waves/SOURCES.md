@@ -107,3 +107,12 @@
 - 从 [Berenice Abbott 的周期性直波照片](https://www.metmuseum.org/art/collection/search/265861)借鉴亮纹与暗场的对比，从 [Gego 的线雕塑](https://www.moma.org/collection/works/132803)借鉴金属丝的细部光泽。图形和程序原创，不嵌入外部媒体。
 
 两根半无限长理想柔弦，线密度均为 0.010 kg/m。u = √(F/μ)，τ = t − x/u。τ < 0 时位移为零，之后位移为 A sin(2πντ)。纵向绘图放大，横向每米 130 逻辑像素。每次改变参数重算整个实验，不模拟突然改变张力或频率的瞬态。
+
+## §7.1 P11　固体怎样传递振动？
+
+精简版第 13 页的纵波公式按侧面自由的细杆长波近似讲授，另列均匀各向同性块体的平面纵波以区分边界条件。参考 [Rossing 与 Russell 的固体弹性波实验](https://www.acs.psu.edu/drussell/publications/rossing-russell-elastic.pdf)与 [EPA 地震波速资料](https://www.epa.gov/environmental-geophysics/seismic-velocities)。
+
+- [IRIS 地震波视频](https://www.iris.edu/hq/inclass/video/seismic_waves_p_s_and_surface)与[三维地震波交互实验](https://engineersuniverse.com/labs/science-math/earth-science/seismic-waves)启发固定观察一对材料截面的做法，先预测再拖动半周期验证。
+- 参考 [Sol LeWitt 的立方体结构](https://www.moma.org/collection/works/81428)和 [Albers 的白线正方形](https://www.metmuseum.org/art/collection/search/426330)，用透明网格、不同线重和金色截面呈现形变。图形及实现原创，不加载外部媒体。
+
+三图均以各自的周期归一化时间；位移正比于 −sin(kx−ωt)，x 以观察区中心为原点。细杆截面按 1−0.30ε 缩放，ε 为轴向位移对平衡位置的导数，取正泊松比 0.30。图中放大位移和横向变化，不表示实际应变大小。块体图仅截取介质内部一个观察区域。
