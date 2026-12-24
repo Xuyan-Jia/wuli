@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P10 已制作。下一页从原课件第 18 页与教材 6.1.3 进入振幅和初相的确定。后续安排教材想想看 6.4 和学校习题第 1 题。
+§6.1 P01–P11 已制作。下一页结合教材想想看 6.6 读图判断初相。例 6.1、想想看 6.4、6.7 与学校习题第 1 题待安排。
 
 ## 对照资料
 
@@ -97,3 +97,11 @@ node --test trio.test.mjs 检查 361 个角度的归一化读数、导数及峰�
 参考 [MIT 弹簧演示](https://www.youtube.com/watch?v=ekd2MeDBV8s)、[PhET 胡克定律](https://demo-clix.tiss.ac.in/softwares/DOER/PhET/en/simulation/hookes-law.html) 和[宾州州立大学振动动画](https://www.acs.psu.edu/drussell/Demos/2-dof-coupled/2-dof.html)。借鉴 [Cooper Hewitt 的工业设计展](https://www.cooperhewitt.org/wp-content/uploads/2026/02/Large-Print-Labels-_-Art-of-Noise-_-Cooper-Hewitt-Smithsonian-Design-Museum.pdf#page=95) 的仪器面板布局。全部装置以 SVG 自绘，无外部媒体依赖。
 
 node --test springs.test.mjs 验证一般公式及等劲度演示的运动。浏览器检查串并联推导、释放暂停、半周期与整周期、揭示答案、4:3 回退。
+
+## §6.1 P11　振幅和初相的确定
+
+教材印刷第 113 页式（6.11a、b），原课件第 18 页。自拟 3、4、5 三角形例，ω=2 rad/s，x₀=3 cm，v₀=−8 cm/s。横纵坐标均用长度，纵坐标取 −v₀/ω。半径给出振幅，方向角给出初相。末步用同时反号说明正切值的歧义。计算取 atan2 的主值，负横轴取 π。向左过零时初相为 π/2。两初值都为零时不赋予初相。
+
+参考[初始条件模拟](https://shmbyas.netlify.app/simulator)、[初相视频](https://www.youtube.com/watch?v=WWbtn1o2RII)和[单位圆练习](https://www.evergreen.edu/sites/default/files/2023-05/unitcircle.pdf)。借鉴[利西茨基的 Proun](https://www.moma.org/collection/works/65155)及[康定斯基的点线面](https://shop.bauhaus-movement.com/bauhaus-book-9/)的几何构成，用实线、虚线和色面区分半径、分量和角度。全部图形本地绘制，无外部媒体依赖。
+
+node --test initial.test.mjs 检查三组角频率下 189 组初始条件的反算与边界。浏览器检查四步、反号、向左过零、零振幅和 4:3 回退。

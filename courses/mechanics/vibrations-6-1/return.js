@@ -1,3 +1,4 @@
+import {mountInitial} from './initial.js';
 import {mountSprings} from './springs.js';
 import {mountTrio} from './trio.js';
 import {mountReadout} from './readout.js';
@@ -92,4 +93,5 @@ mountDuet(deck);
 mountReadout(deck);
 mountTrio(deck);
 mountSprings(deck);
+mountInitial(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

@@ -1,0 +1,28 @@
+#mv-6-1-11{--song:"Songti SC","Noto Serif CJK SC",serif;color:#173d3d;background:#f6f1e4;font:38px/1.55 Georgia,"Times New Roman",var(--song)}
+#mv-6-1-11 header{position:absolute;top:46px;left:72px;right:73px;display:flex;justify-content:space-between;font-size:29px}
+#mv-6-1-11 h1{position:absolute;top:92px;left:68px;font:700 61px/1.4 var(--song)}
+#mv-6-1-11 .ic-map{position:absolute;left:15px;top:172px;width:710px;height:592px;font:italic 32px Georgia,"Times New Roman",var(--song);overflow:visible}
+#mv-6-1-11 .ic-pane{position:absolute;top:205px;left:744px;width:805px}
+#ic-transform{margin:25px 0 30px;color:#00665c;font-size:40px}
+#mv-6-1-11 .ic-stages{border-top:2px solid #9ab2a5;padding-top:24px}
+#mv-6-1-11 h2{font:600 42px/1.5 var(--song);color:#a7381b}
+#mv-6-1-11 .ic-stages p{margin-top:22px}
+#mv-6-1-11 .ic-controls{position:absolute;top:736px;left:745px;display:flex;gap:28px;align-items:center;font-size:33px}
+#mv-6-1-11 label{display:flex;align-items:center;gap:14px}
+#mv-6-1-11 input{width:152px;accent-color:#b33d1e;cursor:pointer}
+#mv-6-1-11 output{min-width:115px;white-space:nowrap}
+#mv-6-1-11 button{border:2px solid #006559;background:none;padding:4px 19px;font:600 31px/1.5 var(--song);color:#006559;margin:26px 20px 0 0;cursor:pointer}
+#mv-6-1-11 button:hover,#mv-6-1-11 #ic-flip{background:#006559;color:#fff6e7}
+#mv-6-1-11 footer{position:absolute;left:0;right:0;top:805px;bottom:0;background:#123f3e;color:#fff4de;font-size:35px;padding:11px 70px}
+#mv-6-1-11 .ic-stages>div,#mv-6-1-11 footer p,#mv-6-1-11:not([data-beat="3"]) input,#mv-6-1-11[data-beat="0"] :is(#ic-circle,#ic-legs,#ic-fill,#ic-ray,#ic-arc,#ic-transform),#mv-6-1-11[data-beat="1"] #ic-arc{display:none}
+#mv-6-1-11[data-beat="0"] .ic-stages{margin-top:58px}
+#mv-6-1-11:not([data-beat="3"]) output:before{content:"= "}
+#mv-6-1-11[data-beat="0"] :is(.ic-stages>div,footer p):nth-child(1){display:block}
+#mv-6-1-11[data-beat="1"] :is(.ic-stages>div,footer p):nth-child(2){display:block}
+#mv-6-1-11[data-beat="2"] :is(.ic-stages>div,footer p):nth-child(3){display:block}
+#mv-6-1-11[data-beat="3"] :is(.ic-stages>div,footer p):nth-child(4){display:block}
+#mv-6-1-11:not([data-beat="3"]) .ic-controls,#mv-6-1-11[data-beat="3"] .ic-given,#mv-6-1-11:is([data-beat="0"],[data-beat="3"]) #ic-labels,#mv-6-1-11[data-beat="1"] #ic-phi{display:none}
+#mv-6-1-11[data-beat="3"] .ic-stages p{margin-top:13px}
+#mv-6-1-11 input{appearance:none;height:35px;background:transparent}
+#mv-6-1-11 input::-webkit-slider-runnable-track{height:6px;background:#648984;border-radius:4px}
+#mv-6-1-11 input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;background:#b33d1e;border-radius:50%;margin-top:-9px}
