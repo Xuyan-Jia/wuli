@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900">
+<title>涡轮 · 叶片与轮毂的轴向艺术示意</title>
+<defs>
+<radialGradient id="air"><stop offset="0.000" stop-color="#ffcd82"/><stop offset="0.200" stop-color="#e85e21"/><stop offset="0.400" stop-color="#662e21"/><stop offset="0.600" stop-color="#152731"/><stop offset="0.800" stop-color="#091920"/><stop offset="1.000" stop-color="#08171e"/></radialGradient>
+<linearGradient id="metal"><stop offset="0.000" stop-color="#142d39"/><stop offset="0.143" stop-color="#74929b"/><stop offset="0.286" stop-color="#f8e0b9"/><stop offset="0.429" stop-color="#d87c40"/><stop offset="0.571" stop-color="#964423"/><stop offset="0.714" stop-color="#4a2620"/><stop offset="0.857" stop-color="#1b1f23"/><stop offset="1.000" stop-color="#0c1e26"/></linearGradient>
+<linearGradient id="steel"><stop offset="0.000" stop-color="#08171e"/><stop offset="0.200" stop-color="#36505a"/><stop offset="0.400" stop-color="#9ebbc1"/><stop offset="0.600" stop-color="#455e69"/><stop offset="0.800" stop-color="#0a1d29"/><stop offset="1.000" stop-color="#06141e"/></linearGradient>
+<radialGradient id="ring"><stop offset="0.000" stop-color="#244552"/><stop offset="0.143" stop-color="#09161e"/><stop offset="0.286" stop-color="#0b1922"/><stop offset="0.429" stop-color="#0b1920"/><stop offset="0.571" stop-color="#754029"/><stop offset="0.714" stop-color="#fed191"/><stop offset="0.857" stop-color="#62301f"/><stop offset="1.000" stop-color="#111f27"/></radialGradient>
+<radialGradient id="hub"><stop offset="0.000" stop-color="#fff1b3"/><stop offset="0.167" stop-color="#ffb751"/><stop offset="0.333" stop-color="#ff6210"/><stop offset="0.500" stop-color="#e03f0a"/><stop offset="0.667" stop-color="#722318"/><stop offset="0.833" stop-color="#291c1b"/><stop offset="1.000" stop-color="#0a1921"/></radialGradient>
+<linearGradient id="wash"><stop offset="0.000" stop-color="#08171e"/><stop offset="0.500" stop-color="#08171e"/><stop offset="1.000" stop-color="#08171e"/></linearGradient>
+<path id="back" d="M-18 -280 Q32 -405 133 -540 L179 -527 Q54 -402 7 -280Z" fill="url(#steel)" stroke="#8fb4bc" stroke-width=".8"/>
+<g id="blade">
+<path d="M-10 -138 C-20 -228 28 -332 142 -436 L187 -419 Q10 -267 7 -138Z" fill="url(#metal)" stroke="#f5af65" stroke-width="1"/>
+<path d="M-10 -138 C-20 -228 28 -332 142 -436" fill="none" stroke="#ffe1a0" stroke-width="2.6"/>
+<path d="M-8 -140 Q-14 -279 146 -434" fill="none" stroke="#ffeab8" stroke-opacity=".28" stroke-width=".75"/>
+<path d="M-6.4 -140 Q-9 -279 150 -432.4" fill="none" stroke="#ffeab8" stroke-opacity=".28" stroke-width=".75"/>
+<path d="M-4.8 -140 Q-4 -279 154 -430.8" fill="none" stroke="#ffeab8" stroke-opacity=".28" stroke-width=".75"/>
+<path d="M-3.1999999999999993 -140 Q1 -279 158 -429.2" fill="none" stroke="#ffeab8" stroke-opacity=".28" stroke-width=".75"/>
+<path d="M-1.5999999999999996 -140 Q6 -279 162 -427.6" fill="none" stroke="#ffeab8" stroke-opacity=".28" stroke-width=".75"/>
+<path d="M0 -140 Q11 -279 166 -426" fill="none" stroke="#ffeab8" stroke-opacity=".28" stroke-width=".75"/>
+<path d="M1.6000000000000014 -140 Q16 -279 170 -424.4" fill="none" stroke="#ffeab8" stroke-opacity=".28" stroke-width=".75"/>
+<path d="M3.200000000000001 -140 Q21 -279 174 -422.8" fill="none" stroke="#ffeab8" stroke-opacity=".28" stroke-width=".75"/>
+<path d="M4.800000000000001 -140 Q26 -279 178 -421.2" fill="none" stroke="#ffeab8" stroke-opacity=".28" stroke-width=".75"/>
+</g>
+<g id="rotor">
+<circle r="568" fill="url(#air)"/>
+<use xlink:href="#back" transform="rotate(0)"/>
+<use xlink:href="#back" transform="rotate(5)"/>
+<use xlink:href="#back" transform="rotate(10)"/>
+<use xlink:href="#back" transform="rotate(15)"/>
+<use xlink:href="#back" transform="rotate(20)"/>
+<use xlink:href="#back" transform="rotate(25)"/>
+<use xlink:href="#back" transform="rotate(30)"/>
+<use xlink:href="#back" transform="rotate(35)"/>
+<use xlink:href="#back" transform="rotate(40)"/>
+<use xlink:href="#back" transform="rotate(45)"/>
+<use xlink:href="#back" transform="rotate(50)"/>
+<use xlink:href="#back" transform="rotate(55)"/>
+<use xlink:href="#back" transform="rotate(60)"/>
+<use xlink:href="#back" transform="rotate(65)"/>
+<use xlink:href="#back" transform="rotate(70)"/>
+<use xlink:href="#back" transform="rotate(75)"/>
+<use xlink:href="#back" transform="rotate(80)"/>
+<use xlink:href="#back" transform="rotate(85)"/>
+<use xlink:href="#back" transform="rotate(90)"/>
+<use xlink:href="#back" transform="rotate(95)"/>
+<use xlink:href="#back" transform="rotate(100)"/>
+<use xlink:href="#back" transform="rotate(105)"/>
+<use xlink:href="#back" transform="rotate(110)"/>
+<use xlink:href="#back" transform="rotate(115)"/>
+<use xlink:href="#back" transform="rotate(120)"/>
+<use xlink:href="#back" transform="rotate(125)"/>
+<use xlink:href="#back" transform="rotate(130)"/>
+<use xlink:href="#back" transform="rotate(135)"/>
+<use xlink:href="#back" transform="rotate(140)"/>
+<use xlink:href="#back" transform="rotate(145)"/>
+<use xlink:href="#back" transform="rotate(150)"/>
+<use xlink:href="#back" transform="rotate(155)"/>
+<use xlink:href="#back" transform="rotate(160)"/>
+<use xlink:href="#back" transform="rotate(165)"/>
+<use xlink:href="#back" transform="rotate(170)"/>
+<use xlink:href="#back" transform="rotate(175)"/>
+<use xlink:href="#back" transform="rotate(180)"/>
+<use xlink:href="#back" transform="rotate(185)"/>
+<use xlink:href="#back" transform="rotate(190)"/>
+<use xlink:href="#back" transform="rotate(195)"/>
+<use xlink:href="#back" transform="rotate(200)"/>
+<use xlink:href="#back" transform="rotate(205)"/>
+<use xlink:href="#back" transform="rotate(210)"/>
+<use xlink:href="#back" transform="rotate(215)"/>
+<use xlink:href="#back" transform="rotate(220)"/>
+<use xlink:href="#back" transform="rotate(225)"/>
+<use xlink:href="#back" transform="rotate(230)"/>
+<use xlink:href="#back" transform="rotate(235)"/>
+<use xlink:href="#back" transform="rotate(240)"/>
+<use xlink:href="#back" transform="rotate(245)"/>
+<use xlink:href="#back" transform="rotate(250)"/>
+<use xlink:href="#back" transform="rotate(255)"/>
+<use xlink:href="#back" transform="rotate(260)"/>
+<use xlink:href="#back" transform="rotate(265)"/>
+<use xlink:href="#back" transform="rotate(270)"/>
+<use xlink:href="#back" transform="rotate(275)"/>
+<use xlink:href="#back" transform="rotate(280)"/>
+<use xlink:href="#back" transform="rotate(285)"/>
+<use xlink:href="#back" transform="rotate(290)"/>
+<use xlink:href="#back" transform="rotate(295)"/>
+<use xlink:href="#back" transform="rotate(300)"/>
+<use xlink:href="#back" transform="rotate(305)"/>
+<use xlink:href="#back" transform="rotate(310)"/>
+<use xlink:href="#back" transform="rotate(315)"/>
+<use xlink:href="#back" transform="rotate(320)"/>
+<use xlink:href="#back" transform="rotate(325)"/>
+<use xlink:href="#back" transform="rotate(330)"/>
+<use xlink:href="#back" transform="rotate(335)"/>
+<use xlink:href="#back" transform="rotate(340)"/>
+<use xlink:href="#back" transform="rotate(345)"/>
+<use xlink:href="#back" transform="rotate(350)"/>
+<use xlink:href="#back" transform="rotate(355)"/>
+<circle r="460" stroke="#84b5bc" stroke-width="2" fill="url(#hub)"/>
+<use xlink:href="#blade" transform="rotate(0.000)"/>
+<use xlink:href="#blade" transform="rotate(6.667)"/>
+<use xlink:href="#blade" transform="rotate(13.333)"/>
+<use xlink:href="#blade" transform="rotate(20.000)"/>
+<use xlink:href="#blade" transform="rotate(26.667)"/>
+<use xlink:href="#blade" transform="rotate(33.333)"/>
+<use xlink:href="#blade" transform="rotate(40.000)"/>
+<use xlink:href="#blade" transform="rotate(46.667)"/>
+<use xlink:href="#blade" transform="rotate(53.333)"/>
+<use xlink:href="#blade" transform="rotate(60.000)"/>
+<use xlink:href="#blade" transform="rotate(66.667)"/>
+<use xlink:href="#blade" transform="rotate(73.333)"/>
+<use xlink:href="#blade" transform="rotate(80.000)"/>
+<use xlink:href="#blade" transform="rotate(86.667)"/>
+<use xlink:href="#blade" transform="rotate(93.333)"/>
+<use xlink:href="#blade" transform="rotate(100.000)"/>
+<use xlink:href="#blade" transform="rotate(106.667)"/>
+<use xlink:href="#blade" transform="rotate(113.333)"/>
+<use xlink:href="#blade" transform="rotate(120.000)"/>
+<use xlink:href="#blade" transform="rotate(126.667)"/>
+<use xlink:href="#blade" transform="rotate(133.333)"/>
+<use xlink:href="#blade" transform="rotate(140.000)"/>
+<use xlink:href="#blade" transform="rotate(146.667)"/>
+<use xlink:href="#blade" transform="rotate(153.333)"/>
+<use xlink:href="#blade" transform="rotate(160.000)"/>
+<use xlink:href="#blade" transform="rotate(166.667)"/>
+<use xlink:href="#blade" transform="rotate(173.333)"/>
+<use xlink:href="#blade" transform="rotate(180.000)"/>
+<use xlink:href="#blade" transform="rotate(186.667)"/>
+<use xlink:href="#blade" transform="rotate(193.333)"/>
+<use xlink:href="#blade" transform="rotate(200.000)"/>
+<use xlink:href="#blade" transform="rotate(206.667)"/>
+<use xlink:href="#blade" transform="rotate(213.333)"/>
+<use xlink:href="#blade" transform="rotate(220.000)"/>
+<use xlink:href="#blade" transform="rotate(226.667)"/>
+<use xlink:href="#blade" transform="rotate(233.333)"/>
+<use xlink:href="#blade" transform="rotate(240.000)"/>
+<use xlink:href="#blade" transform="rotate(246.667)"/>
+<use xlink:href="#blade" transform="rotate(253.333)"/>
+<use xlink:href="#blade" transform="rotate(260.000)"/>
+<use xlink:href="#blade" transform="rotate(266.667)"/>
+<use xlink:href="#blade" transform="rotate(273.333)"/>
+<use xlink:href="#blade" transform="rotate(280.000)"/>
+<use xlink:href="#blade" transform="rotate(286.667)"/>
+<use xlink:href="#blade" transform="rotate(293.333)"/>
+<use xlink:href="#blade" transform="rotate(300.000)"/>
+<use xlink:href="#blade" transform="rotate(306.667)"/>
+<use xlink:href="#blade" transform="rotate(313.333)"/>
+<use xlink:href="#blade" transform="rotate(320.000)"/>
+<use xlink:href="#blade" transform="rotate(326.667)"/>
+<use xlink:href="#blade" transform="rotate(333.333)"/>
+<use xlink:href="#blade" transform="rotate(340.000)"/>
+<use xlink:href="#blade" transform="rotate(346.667)"/>
+<use xlink:href="#blade" transform="rotate(353.333)"/>
+<circle r="152" fill="url(#ring)" stroke="#f9c77e" stroke-width="3"/>
+<circle r="136" fill="none" stroke="#ff8c32" stroke-width="8" stroke-dasharray="1.5 3.25"/>
+<circle r="113" fill="none" stroke="#ffe8a1" stroke-width="3"/>
+<circle r="93" fill="url(#hub)"/>
+<circle r="64" fill="url(#ring)"/>
+<circle r="42" fill="url(#steel)" stroke="#ffb36c" stroke-width="2"/>
+<circle r="27" fill="#09171d" stroke="#de7a33"/>
+<g fill="none" stroke="#bbdbdc"><circle r="558" stroke-dasharray="1 8.74"/><circle r="571" opacity=".5"/><circle r="603" opacity=".4"/><circle r="633" opacity=".3" stroke-dasharray="2 12"/></g>
+<path stroke="#cee7df" d="M0 579v17" transform="rotate(0)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(6)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(12)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(18)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(24)"/>
+<path stroke="#cee7df" d="M0 579v17" transform="rotate(30)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(36)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(42)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(48)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(54)"/>
+<path stroke="#cee7df" d="M0 579v17" transform="rotate(60)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(66)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(72)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(78)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(84)"/>
+<path stroke="#cee7df" d="M0 579v17" transform="rotate(90)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(96)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(102)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(108)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(114)"/>
+<path stroke="#cee7df" d="M0 579v17" transform="rotate(120)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(126)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(132)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(138)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(144)"/>
+<path stroke="#cee7df" d="M0 579v17" transform="rotate(150)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(156)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(162)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(168)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(174)"/>
+<path stroke="#cee7df" d="M0 579v17" transform="rotate(180)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(186)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(192)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(198)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(204)"/>
+<path stroke="#cee7df" d="M0 579v17" transform="rotate(210)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(216)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(222)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(228)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(234)"/>
+<path stroke="#cee7df" d="M0 579v17" transform="rotate(240)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(246)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(252)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(258)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(264)"/>
+<path stroke="#cee7df" d="M0 579v17" transform="rotate(270)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(276)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(282)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(288)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(294)"/>
+<path stroke="#cee7df" d="M0 579v17" transform="rotate(300)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(306)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(312)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(318)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(324)"/>
+<path stroke="#cee7df" d="M0 579v17" transform="rotate(330)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(336)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(342)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(348)"/>
+<path stroke="#cee7df" d="M0 579v7" transform="rotate(354)"/>
+</g></defs>
+<path fill="#08171e" d="M0 0h1600v900H0z"/>
+<use xlink:href="#rotor" transform="translate(800 450) scale(1.18)"/>
+</svg>
