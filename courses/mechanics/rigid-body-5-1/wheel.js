@@ -1,3 +1,4 @@
+import {bindArea} from "./area.js";
 import {bindComponents} from "./components.js";
 import {bindRecord} from "./record.js";
 import {bindReversal} from "./reversal.js";
@@ -96,3 +97,4 @@ bindSlope(deck);
 bindReversal(deck);
 bindRecord(deck);
 bindComponents(deck);
+bindArea(deck);
