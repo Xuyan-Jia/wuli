@@ -76,3 +76,17 @@ P01 对应教材印刷第 44 页 §3.1.1 式（3.1）、（3.2）及参考课件
 
 - [MIT OCW · Parametrized Curves](https://www.ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-c-parametric-equations-and-polar-coordinates/session-81-examples-using-parametrized-curves/) 和 [GeoGebra · Work along a curve](https://www.geogebra.org/m/fnCKwmTP) 启发用时间控制曲线上的采样点。
 - [Science Museum Group · Marey 的连续摄影机](https://collection.sciencemuseumgroup.org.uk/objects/co18358/chronophotographic-camera) 启发等时曝光。[Letterform Archive · Bayer’s World Geo-Graphic Atlas](https://exhibitions.letterformarchive.org/bauhaus/walkthroughs/bayer-s-world-geographic-atlas) 提供网格、刻度及对照图参考。全部图形和交互为原创，无外部媒体依赖。
+
+## P06 · 合力的功
+
+对应《第三章 功和能》第 10 页第 3 点。自编雪橇例题，衔接 P05 的合力功。以地面为参考系，雪橇按质点处理。三次独立实验均有足够的向右初速度，可滑完 4 m。图中四个力采用 2.5 px/N，位移箭头独立标示方向。上图是场景插画，下图是受力图。
+
+1. 观察四个力与位移的夹角。重力与支持力做功各为零，但大小不同。绳向上提了 30 N，故支持力只有 70 N。
+2. 拉力做 160 J，摩擦力做 −80 J。功为标量，保留正负号直接相加。
+3. 先合成，竖直分量相消，水平方向余 20 N。再算功，与前一步对照。
+4. 在同一参考系、同一质点的同一段实际路径上，利用点积和积分的线性性，先拆开每一小段的点积，再分别积分。不能撤去其他力后重新求轨迹。切换摩擦力 20、40、50 N。总功为 80、0、−40 J。最后一次向右滑行却减速。追问做同样的功，用时不同有什么区别？下一页引入功率。
+
+### 素材与设计
+
+- [OpenStax 第七章习题](https://openstax.org/books/university-physics-volume-1/pages/7-problems) 与 [Khan Academy 摩擦功例题视频](https://www.youtube.com/watch?v=YvacYWgygaA) 提供分力功与总功对照的参考。[PhET 力与运动](https://phet.colorado.edu/en/simulations/forces-and-motion-basics?locale=en) 启发保持其余条件不变时切换摩擦力。
+- [极地雪橇影像](https://www.freezeframe.ac.uk/collection/photos-british-antarctic-expedition-1910-13-ponting-collection/p2005-5-1287)、[Rockwell Kent 的格陵兰峡湾作品](https://www.clevelandart.org/art/1960.203) 为雪橇结构、山脊和明暗关系提供参考。雪原全景与矢量图为原创，无第三方媒体嵌入。
