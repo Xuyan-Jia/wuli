@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./pair.css">
   <link rel="stylesheet" href="./lift.css">
   <link rel="stylesheet" href="./blocks.css">
+  <link rel="stylesheet" href="./turn.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -616,6 +617,87 @@
           <p id="blocks-rule">加速度大小不变。只靠接触力加速的物块质量越大，接触力就越大。</p>
         </div>
       </div>
+    </div>
+  </section>
+  <section id="dyn-2-1-10" data-background-color="#081c31" aria-label="由运动判断合力的方向">
+    <div class="turn-lab" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <svg class="turn-art" viewBox="0 0 820 900" role="img" aria-label="质点向右运动">
+        <defs>
+          <radialGradient id="turn-light"><stop stop-color="#fff"/><stop offset=".5" stop-color="#8fffee"/><stop offset="1" stop-color="#42d0cf"/></radialGradient>
+          <linearGradient id="turn-ink" x2=".8" y2=".65">
+            <stop stop-color="#187c92"/><stop offset=".55" stop-color="#134c78"/><stop offset="1" stop-color="#081c31"/>
+          </linearGradient>
+          <linearGradient id="turn-gold"><stop stop-color="#ea6039"/><stop offset="1" stop-color="#ffce67"/></linearGradient>
+        </defs>
+        <g id="turn-straight">
+          <path fill="url(#turn-ink)" d="M0 443H790L0 730Z"/>
+          <path fill="#125266" d="M0 555L640 443H790L0 705Z"/>
+          <path fill="url(#turn-gold)" d="M0 695L790 443L0 737Z"/>
+          <path fill="#1a3754" d="M0 756L790 443L0 850Z"/>
+          <path d="M0 424H790" stroke="#a4c2cb" stroke-width="3"/>
+        </g>
+        <g id="turn-ring" transform="translate(408 448)">
+          <circle r="271" fill="none" stroke="#a4c2cb" stroke-width="3"/>
+          <path fill="url(#turn-ink)" d="M0-258A258 258 0 1 0 258 0H203A203 203 0 1 1 0-203Z"/>
+          <path fill="url(#turn-gold)" d="M-258 0A258 258 0 0 0 258 0H218A218 218 0 0 1-218 0Z"/>
+          <path fill="#176e81" d="M-197 0A197 197 0 0 0 0 197V70A70 70 0 0 1-70 0Z"/>
+          <path fill="#184669" d="M0 197A197 197 0 0 0 197 0H113A113 113 0 0 1 0 113Z"/>
+          <path fill="#bb4a37" d="M0 177A177 177 0 0 0 177 0H158A158 158 0 0 1 0 158Z"/>
+          <path d="M0-271V0" stroke="#99bdc9" stroke-width="3" stroke-dasharray="7 9"/>
+          <circle r="6" fill="#fff4ce"/><text x="17" y="32">O</text>
+        </g>
+        <g id="turn-trail" fill="#081c31" stroke="#8aebea" stroke-width="4"></g>
+        <g id="turn-origin">
+          <path d="M0-30V-83" stroke="#91bbb9" stroke-width="2" stroke-dasharray="5 6"/>
+          <path d="M0-92H170V-102L200-88 170-74V-84H0Z" fill="#84f8ed"/>
+          <text x="216" y="-76" fill="#84f8ed">v</text>
+          <path id="turn-guide" stroke="#ffda8e" stroke-dasharray="9 7" stroke-width="3" fill="none"/>
+          <path id="turn-force" fill="#ffbf53"/>
+          <path id="turn-link" d="M0 30V88" stroke="#ffce73" stroke-width="2" stroke-dasharray="5 6"/>
+          <text id="turn-f" fill="#ffce73">F</text>
+          <circle r="16" fill="url(#turn-light)" stroke="#e6fffb" stroke-width="3"/>
+        </g>
+      </svg>
+      <p id="turn-key">空心点为每隔 0.2 s 记录的位置</p>
+      <div class="turn-copy">
+        <p id="turn-head">§ 2.1　牛顿运动三定律　 /　复习思考题 2.1</p>
+        <h2 id="turn-title">合力指向哪里？</h2>
+        <p id="turn-context">在惯性系中观察质量为 1 kg 的质点。<br>图示时刻，速度向右，大小为 4 m/s。</p>
+        <div class="turn-parts">
+          <div>
+            <h3 id="turn-uniform">匀速直线运动</h3>
+            <p id="turn-constant">速度的大小和方向都不变。</p>
+            <p id="turn-zero">\(\vec a=\vec 0,\qquad \vec F_{\text{合}}=\vec 0\)</p>
+            <p id="turn-question">若质点向右运动，速率逐渐减小，<br>合力朝哪边？</p>
+          </div>
+          <div>
+            <h3 id="turn-slow">匀减速直线运动</h3>
+            <p id="turn-left">取向右为正，\(a_x=-3\,\mathrm{m/s^2}\)。</p>
+            <p id="turn-negative">\(F_x=ma_x=-3\,\mathrm N\)</p>
+            <p id="turn-reverse">合力向左，与速度方向相反。<br>相邻两点的间距逐渐缩小。</p>
+          </div>
+          <div>
+            <h3 id="turn-circle">匀速圆周运动</h3>
+            <p id="turn-radius">半径 \(R=4\,\mathrm m\)，速率不变。</p>
+            <p id="turn-inward">\(F_{\text{合}}=m\dfrac{v^2}{R}=4\,\mathrm N\)</p>
+            <p id="turn-normal">速度方向不断改变，合力指向圆心。<br>若速率增大，合力还指向圆心吗？</p>
+          </div>
+          <div>
+            <h3 id="turn-variable">圆周运动中的两个分量</h3>
+            <p id="turn-axes">半径仍为 4 m。切向以向右为正，<br>法向以指向圆心为正。</p>
+            <div class="turn-controls" data-no-advance>
+              <label for="turn-tangent">\(a_\tau\) <output id="turn-value"></output></label>
+              <input type="range" id="turn-tangent" min="-3" max="3" step="1" value="3" aria-label="切向加速度，单位米每二次方秒">
+            </div>
+            <p id="turn-components">\(F_\tau=ma_\tau=\) <output id="turn-ft"></output>　\(F_n=m\dfrac{v^2}{R}=\) 4 N</p>
+            <output id="turn-explain" aria-live="polite"></output>
+          </div>
+        </div>
+      </div>
+      <p id="turn-readout"></p>
     </div>
   </section>
 </div></div>

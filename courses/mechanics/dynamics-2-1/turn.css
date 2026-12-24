@@ -1,0 +1,28 @@
+.turn-lab {position:absolute;inset:0;background:#081c31;color:#fff3d7;font-size:39px;line-height:1.55}
+.turn-art {position:absolute;top:0;left:0;width:820px;height:900px;pointer-events:none}
+.turn-art text {font:italic 48px Georgia,serif}
+#turn-ring text {fill:#fff3d7;font-size:39px}
+.turn-copy {position:absolute;left:845px;top:48px;right:53px}
+#turn-head {color:#a9cbd7;font-size:26px;letter-spacing:2px}
+.reveal #turn-title {font:700 76px/1.4 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:3px;margin:12px 0 14px}
+#turn-context {color:#d8ecec;font-size:37px}
+.turn-parts {margin-top:24px;padding-top:22px;border-top:2px solid #527381}
+.turn-parts h3 {font:700 48px/1.4 "Noto Serif CJK SC","Songti SC",serif;color:#88f3e9}
+.turn-parts p {margin-top:20px}
+.turn-parts>div {display:none}
+.turn-lab[data-step="0"] .turn-parts>div:first-child,
+.turn-lab[data-step="1"] .turn-parts>div:nth-child(2),
+.turn-lab[data-step="2"] .turn-parts>div:nth-child(3),
+.turn-lab[data-step="3"] .turn-parts>div:last-child {display:block}
+#turn-zero,#turn-negative,#turn-inward {color:#ffcd76;font-size:46px;margin:26px 0}
+#turn-key,#turn-readout {position:absolute;left:0;width:816px;top:799px;text-align:center;font-size:32px;color:#b3d4df}
+#turn-readout {top:743px;font-size:40px;color:#ffcd76}
+.turn-lab:is([data-step="0"],[data-step="1"]) #turn-readout {top:130px}
+.turn-lab:is([data-step="0"],[data-step="1"]) #turn-key {top:202px}
+.turn-controls {display:flex;align-items:center;gap:25px;margin:18px 0}
+.turn-controls label {width:260px}
+.turn-controls input {width:358px;accent-color:#87e8da;cursor:ew-resize}
+.turn-controls output,#turn-ft {font:42px Georgia,serif}
+#turn-components {color:#ffcd76;font-size:39px}
+#turn-explain {display:block;margin-top:17px}
+.turn-lab[data-step="3"] .turn-parts p {margin-top:12px}

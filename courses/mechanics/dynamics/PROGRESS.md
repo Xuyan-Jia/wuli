@@ -130,3 +130,18 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 参考 [Forces Between 2 Blocks](https://www.youtube.com/watch?v=hFkcCUzau38) 的两物块问题、[PhET 力与运动基础](https://phet.colorado.edu/en/simulations/forces-and-motion-basics) 的可控施力思路，以及 [MoMA 馆藏 Josef Albers《Joy》](https://www.moma.org/collection/works/90996) 的嵌套色面。图形和交互为本页原创，无需联网。
 
 后续核对第 29 页过渡内容、原课件与学校习题，检查 §2.1 余下知识点再开新节。
+
+### P10 合力指向哪里？
+
+教材第 29 页复习思考题 2.1，衔接原课件第 21–22 页的瞬时性、矢量性。四幅图是独立情形，观察时刻速度都向右、大小 4 m/s，质点质量 1 kg。先遮住下一步的结论，让学生分别判断速率和方向怎样改变。
+
+1. 匀速直线时合力为零，零矢量没有确定方向。继续追问运动方向能否决定合力方向。
+2. 取匀减速为例，向右为正，加速度 −3 m/s²，合力向左。过去一秒的位置点越走越密。
+3. 匀速圆周运动中，速率不变，速度方向在变。半径 4 m，此刻法向合力为 4 N。向心力是合力的向心分量，不能再额外添加一种力。
+4. 切向加速度初值为 3 m/s²。沿切线向右 3 N，沿半径向下 4 N，合力为 5 N。先预测，再调到 0 和 −3，比较方向。虚线矩形表示正交分解，合力大小为两分量平方和的平方根。改变滑块比较不同运动，观察时刻的速度与曲率相同。
+
+轨迹按每米 271/4 像素绘制。取观察时刻为零，过去一秒切向加速度恒定，弧长坐标 s = 4t + aτ t²/2，沿圆周按 s/R 定位。空心点间隔 0.2 秒，实心点表示现在。为便于读图平移速度箭头及直线运动的合力箭头。每牛顿 46 像素，每米每秒 50 像素，不跨物理量比较长度。
+
+教学参考 [OpenStax 4.4](https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-and-nonuniform-circular-motion)、[GeoGebra 恒角加速度模型](https://www.geogebra.org/m/U7UC6UaR)、[Physics Classroom 互动探究](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Circular-and-Satellite-Motion/Vertical-Circle-Simulation/Exercise2/VerticalCircleActivity.pdf) 和[匀速圆周运动问题视频](https://www.youtube.com/watch?v=CKevYAlxpMg)。弧形色面参考 [Guggenheim 对德劳内《圆形》的介绍](https://www.guggenheim.org/audio/track/description-of-circular-forms-formes-circulaires-1930)。图形及交互原创，离线可用。
+
+下一页建议用撤力实验讨论速度的连续性和加速度的瞬时变化，区分某一瞬间合力为零与一段时间内合力始终为零。学校习题第 1 题待弹力和简谐运动条件明确后使用。
