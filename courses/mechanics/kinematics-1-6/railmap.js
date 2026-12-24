@@ -15,7 +15,7 @@ function paint(c,step,t,X){
   function arrow(x,y,a,b,color,w=6){
     const angle=Math.atan2(b-y,a-x),l=w*2+9;
     c.save();c.translate(x,y);c.rotate(angle);
-    const d=Math.hypot(a-x,b-y);
+    const d=Math.hypot(a-x,b-y)-(b===H?16:w===7?10:0);
     path([[0,0],[d-l+2,0]],color,w);
     path([[d,0],[d-l,-l*.43],[d-l,l*.43]],color);c.restore();
   }
@@ -46,17 +46,17 @@ function paint(c,step,t,X){
     rect(left+10,406,664,5,'#ffca68');
     for(let j=1;j<18;j++)rect(left+5+j*37,414,3,14,'#923f30');
     if(i){
-      rect(left+7,360,670,41,navy);
-      for(let j=0;j<13;j++)rect(left+18+j*50,368,42,25,'#ffce7c');
+      rect(left+7,386,670,15,navy);
+      for(let j=0;j<13;j++)rect(left+18+j*50,389,42,10,'#ffce7c');
     }
   }
   rect(B-39,388,78,11,navy);rect(B-20,354,40,35,navy);rect(B-14,354,28,28,'#e5ac50');
   rect(B-26,349,52,9,navy);rect(B-19,363,38,6,orange);c.restore();
   arrow(zero,level,zero,9,navy,3);arrow(zero,level,827,level,navy,3);
-  label('y',56,23);label('x, x′',812,367,navy,26);
+  label('y',56,23);label('x, x′',813,310,navy,28);
   for(let i=1;i<=4;i++){
     path([[px(i),level],[px(i),level+8]],navy,3);
-    if(Math.abs(px(i)-A)>50&&Math.abs(px(i)-B)>38)label(String(i),px(i),363,navy,22,false);
+    if(Math.abs(px(i)-A)>74&&Math.abs(px(i)-B)>38)label(String(i),px(i),363,navy,22,false);
   }
   path([[A,level],[A,36]],teal,2,[7,6]);arrow(A,50,A,18,teal,3);
   label('y′',A+26,26,teal);
@@ -74,12 +74,10 @@ function paint(c,step,t,X){
   }
   dot(zero,level,9,navy);label('O',zero-20,level+26);
   dot(A,level,step===2?16:10,teal);dot(A,level,5,paper);
-  label('O′',A+36,level+24,teal);
-  if(step===2){
-    for(const sign of [-1,1])path([[A+sign*22,level-10],[A+sign*34,level],[A+sign*22,level+10]],teal,4);
-  }
+  label('O′',A+(Math.abs(A+36-B)<46?-44:42),level+26,teal);
+  
   dot(B,H,17,navy);dot(B,H,13,'#f6532b');dot(B-4,H-5,5,'#ffe3a2');
-  label('P',B-23,H-28);
+  label('P',B-24,H-31);
 }
 
 export function bindMap(deck){
