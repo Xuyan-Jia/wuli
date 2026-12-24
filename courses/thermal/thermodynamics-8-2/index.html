@@ -6,7 +6,8 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./piston.css">
-<link rel="stylesheet" href="./balance.css"></head>
+<link rel="stylesheet" href="./balance.css">
+<link rel="stylesheet" href="./scale.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-2-01" data-phase="0">
@@ -127,6 +128,35 @@
 </div>
 <div id="st-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">教材印刷第161页想想看8.1。先投票或直接翻步。均匀等截面铜棒，无内热源，导热系数视为常数。等距测点读数呈线性，箭头表示热流而非物质流。换成等温的单一理想气体，无宏观流动和反应，处在恒定重力场中，充分弛豫；压强和分子数密度均按相同指数规律随高度减小。纵向跨度示意为两个标高，非教室尺度。高处向下压力小，低处向上压力大，二者合力与重力相抵，ρ 为质量密度。无净热流，也无净扩散。仅凭宏观量不随时间变化不能认定平衡；外场下也不能用处处均匀作为必要条件。</aside>
+</section>
+<section id="th-8-2-03" data-scale="0">
+<div id="tk-tag">§ 8.2　温度与温标　　　　　　　　　想想看 8.3</div>
+<h1 id="tk-title">从 20 ℃ 到 40 ℃，压强会翻倍吗？</h1>
+<p id="tk-setup">一定量的理想气体，体积保持不变。比较升温前后的两个平衡态。</p>
+<svg id="tk-ruler" viewBox="0 0 1440 350" role="img" aria-label="两条标尺分别表示初态和末态。切换零点后比较长度。">
+<defs>
+<linearGradient id="tk-ice"><stop stop-color="#164355"/><stop offset="1" stop-color="#137e86"/></linearGradient>
+<linearGradient id="tk-fire"><stop stop-color="#9c3a21"/><stop offset="1" stop-color="#e46a34"/></linearGradient>
+<pattern id="tk-etch" patternUnits="userSpaceOnUse" width="6" height="6"><path d="M0 0V6" stroke="white" opacity=".26" stroke-width="2"/></pattern>
+</defs>
+<g id="tk-marks"></g>
+<g font-size="42" fill="#153444"><text x="0" y="143">初态</text><text x="0" y="263">末态</text></g>
+<g id="tk-lengths"></g>
+</svg>
+<div id="tk-controls" data-no-advance><button>摄氏刻度</button><button>开尔文刻度</button><button>温度翻倍</button><button>压强比</button></div>
+<div id="tk-choice" aria-live="polite"></div>
+<div id="tk-vote" data-no-advance><button>小于 2 倍</button><button>等于 2 倍</button><button>大于 2 倍</button></div>
+<p id="tk-convert">\(T/\mathrm K=t/{}^\circ\mathrm C+273.15\)</p>
+<p id="tk-double">\(2\times293.15\,\mathrm K=586.30\,\mathrm K\)</p>
+<p id="tk-ratio">\(\displaystyle\frac{p_2}{p_1}=\frac{T_2}{T_1}=\frac{313.15}{293.15}\approx1.068\)</p>
+<div id="tk-foot">
+<p id="tk-a">从摄氏零度量起，第二条色带恰好是第一条的两倍。能用这个比值吗？</p>
+<p id="tk-b">0 ℃ 对应 273.15 K。两种温标的分度相同，升高 20 ℃ 就是升高 20 K。</p>
+<p id="tk-c">热力学温度从绝对零度量起。要使它翻倍，末态需达到 <strong>313.15 ℃</strong>。</p>
+<p id="tk-d">定容时，压强与热力学温度成正比。这里的压强增幅为 <strong>约 6.8%</strong>。</p>
+</div>
+<div id="tk-beats" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">吴百诗上册第162页想想看8.3。先投票或直接翻步。横条表示相对于所选零点的温度读数，非气体长度。每一步两条共用同一比例，不跨步比长度。第二步的细竖线标出摄氏零度；第三步等分虚线指示假想的翻倍目标，实际末态不变。温差数值相同，温度比必须用热力学温度。T 为热力学温度，t 为摄氏温度。K 不加度号。最后一步借用理想气体定容关系，下一页回到状态方程。可追问降温到 0 ℃ 时压强是否为零。</aside>
 </section>
 </div></div>
 <script type="module" src="./piston.js"></script></body></html>

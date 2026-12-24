@@ -1,3 +1,4 @@
+import {bindScale} from './scale.js';
 import {bindBalance} from './balance.js';
 import {createSlides} from '../../../shared/components/slides.js';
 const root=document.getElementById('th-8-2-01');
@@ -42,3 +43,5 @@ for(const event of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(eve
 sync();
 
 bindBalance(deck);
+
+bindScale(deck);

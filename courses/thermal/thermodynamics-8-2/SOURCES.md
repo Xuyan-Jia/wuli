@@ -12,3 +12,9 @@ P01　吴百诗上册印刷第160–161页，原课件气体状态参量和平�
 - [亚琛工大 HeatQuiz](https://heatquiz.wsa.rwth-aachen.de/features/) 借鉴先选择再解释的节奏。
 - [得州大学等温大气](https://farside.ph.utexas.edu/teaching/336L/Fluidhtml/node186.html) 复核静力平衡和密度分布。
 - [耶鲁大学 Albers 色彩研究](https://whc.yale.edu/interaction-of-color-by-josef-albers) 用同一深色背景比较冷暖和明度。
+
+## P03　温度与温标
+教材第162页想想看8.3。以共用零点的色带比较读数，刻度由数据生成。横条不代表气体体积。原创 SVG，无外部媒体或网络依赖。
+- [NIST 温度单位](https://www.nist.gov/pml/owm/si-units-temperature) 核查零点和温差。
+- [SimPHY 温标比较](https://www.simphy.org/simulation/comparing-temperature-scales)、[Kelvin Scale 教学视频](https://www.liacoseducationalmedia.com/shedding-light-on-heat-episode-4-the-kelvin-scale) 与 [PhET 气体性质](https://phet.colorado.edu/zh_CN/simulations/gas-properties) 启发切换标尺、固定体积预测与回看。
+- [科学博物馆旅行温度计](https://collection.sciencemuseumgroup.org.uk/objects/co2951/travelling-thermometer-by-carpenter-westley)、[Poster House 瑞士网格展](https://swissgrid.posterhouse.org/) 参考刻线层级与共基线排版。
