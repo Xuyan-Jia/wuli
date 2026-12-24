@@ -18,7 +18,7 @@ for(let i=0;i<5;i++){
  await p.locator('#mk-1-5-09[data-step="'+i+'"]').waitFor();
  if(i===4){for(let k of [2,8,4])await slide.locator('.t9-rod input').fill(String(k));await slide.locator('.t9-answer').click()}
  await shot(i);
- if(i===0){await slide.getByText('曲柄竖直时',{exact:true}).click();assert.match(await err.innerText(),/0.1716/)}
+ if(i===0){await p.mouse.move(156,445);await p.mouse.down();await p.mouse.move(505,450,{steps:4});await p.mouse.up();assert.match(await slide.locator('.t9-key output').innerText(),/180°/);await slide.getByText('曲柄竖直时',{exact:true}).click();assert.match(await err.innerText(),/0.1716/)}
  if(i===1){await slide.locator('.t9-run').click();await p.waitForTimeout(350);await slide.locator('.t9-run').click();assert.doesNotMatch(await slide.locator('.t9-key output').innerText(),/90°/)}
  if(i===3){assert.match(await err.innerText(),/0.0049/);await slide.locator('.t9-switch').click();assert.match(await err.innerText(),/0.1716/)}
  if(i===4)assert.match(await err.innerText(),/0.0020/);

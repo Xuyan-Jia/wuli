@@ -446,9 +446,9 @@
   </div>
   <div class="t9-story">
     <div>
-      <h2>先把连杆看成水平的</h2>
+      <h2>先忽略连杆的倾斜</h2>
       <p>沿用上页的坐标，\(\ell=3r\)，\(\varphi=\omega t\)。以行程中点为基准，记 \(y=x_B-\ell\)。</p>
-      <p>若忽略连杆倾斜，便有</p>
+      <p>若连杆的水平投影恒为 \(\ell\)，便有</p>
       <strong>\(y_0=r\cos\varphi\)</strong>
       <p>转一圈，在哪些位置误差最大？</p>
       <div class="t9-vote"><button>两端</button><button>曲柄竖直时</button></div>
@@ -476,18 +476,18 @@
       <p>精确值　\(y=(\sqrt8-3)r\)</p>
       <p>余弦近似　\(y_0=0\)<br>修正近似　\(y_1=-r/6\)</p>
       <strong>\(0.1716\,r\;\longrightarrow\;0.0049\,r\)</strong>
-      <small>最大误差缩小到原来的约 1/35。切换模型，注意下图纵轴刻度的变化。</small>
+      <small>最大误差降至原来的约 1/35。切换模型，注意下图纵轴刻度的变化。</small>
       <button class="t9-switch">对照余弦近似</button>
     </div>
     <div hidden>
       <h2>连杆至少要多长？</h2>
       <p>固定曲柄半径，用修正近似。让整圈最大误差小于 \(0.003\,r\)。</p>
-      <p>在 2 到 8 中，找出满足条件的最小整数比 \(k=\ell/r\)。</p>
+      <p>求最小整数 \(k=\ell/r\)，范围 2 到 8。</p>
       <div class="t9-rod"><output></output><input type="range" min="2" max="8" value="3" aria-label="连杆长度与曲柄半径之比"></div>
       <strong class="t9-max"></strong>
       <small class="t9-hint" aria-live="polite"></small>
       <button class="t9-answer" aria-expanded="false">核对答案</button>
-      <small class="t9-proof" hidden>取 3 时误差约 0.0049 r，取 4 时约 0.0020 r。最短连杆长为 4 r。</small>
+      <small class="t9-proof" hidden>3r 时超限，4r 时达标。最短连杆长为 4r。</small>
     </div>
   </div>
   <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>

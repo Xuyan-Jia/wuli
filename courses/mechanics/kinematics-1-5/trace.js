@@ -56,6 +56,7 @@ function graph({c,path,dot,text},k,correct,challenge){
   for(let i=0;i<=4;i++)path([[104,E(i*limit/4)],[803,E(i*limit/4)]],i?'#295052':'#72908a',1.5);
   text(limit+'r',94,324,dim,'right');text('0',87,434,dim,'right');
   text('位置',17,90,mint,'left');text('误差',17,380,gold,'left');
+  if(correct)text(challenge?'误差轴 ×10':'误差轴 ×33.3',453,305,white);
   if(challenge)path([[104,E(.003)],[803,E(.003)]],white,2,[5,7]);
   const exact=[],approx=[],err=[];
   for(let d=0;d<=360;d++){
@@ -116,6 +117,18 @@ export function bindTrace(deck){
   }
   run.onclick=()=>{if(frame)return stop();time=performance.now();phase=Number(dial.value);run.textContent='暂停';frame=requestAnimationFrame(tick)};
   get('.t9-reset').onclick=reset;
+  const chart=scope.c.canvas;
+  function scrub(e){
+    const rect=chart.getBoundingClientRect();
+    stop();dial.value=Math.round(((e.clientX-rect.left)*840/rect.width-104)/1.94);
+    draw();
+  }
+  chart.onpointerdown=e=>{
+    if(e.button!==0)return;
+    e.preventDefault();chart.setPointerCapture(e.pointerId);scrub(e);
+  };
+  chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))scrub(e)};
+  chart.onclick=e=>e.stopPropagation();
   dial.oninput=()=>{stop();draw()};rod.oninput=refresh;
   toggle.onclick=()=>{correct=!correct;refresh()};answer.onclick=()=>solution(proof.hidden);
   el.querySelectorAll('.t9-vote button').forEach((b,i)=>b.onclick=()=>{

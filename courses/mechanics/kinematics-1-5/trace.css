@@ -28,3 +28,6 @@
 .t9-vote button{font-size:31px}
 .t9-rod output{min-width:118px}
 .trace9[data-step="4"] .t9-story,.trace9[data-step="3"] .t9-story{font-size:32px}
+.t9-scope{touch-action:none;cursor:ew-resize}
+.trace9[data-step="4"] .t9-story p,.trace9[data-step="4"] .t9-story small{margin:13px 0}
+.trace9[data-step="4"] .t9-story strong{margin:16px 0}
