@@ -1,0 +1,40 @@
+#we-3-1-03{background:#091f2e;color:#fff3dc;font:40px/1.52 "Noto Serif CJK SC","Songti SC",serif}
+#we-3-1-03 *{box-sizing:border-box}
+#we-3-1-03 .lift-scene{position:absolute;inset:0 auto 0 0;width:810px;overflow:hidden}
+#we-3-1-03 .lift-scene svg{width:810px;height:900px;max-width:none;max-height:none;display:block;margin:0}
+#lf-observer{position:absolute;top:64px;left:36px;color:#ffedcb;background:#0c2337e8;border-left:5px solid #ffbf76;padding:9px 19px;font:40px/1.35 "Noto Serif CJK SC","Songti SC",serif}
+#we-3-1-03 .lf-playback{position:absolute;left:35px;top:794px;width:740px;display:flex;align-items:center;gap:20px}
+#we-3-1-03 button{font:40px/1.3 "PingFang SC","Noto Sans CJK SC",sans-serif;background:none;border:0;color:#ffcf87;cursor:pointer;padding:5px}
+#we-3-1-03 button:hover{color:white}
+#we-3-1-03 :focus-visible{outline:3px solid #fff;outline-offset:3px}
+#lf-clock{font:40px Georgia,serif;font-variant-numeric:tabular-nums;min-width:116px;text-align:center}
+#lf-time{flex:1;height:36px;accent-color:#ffbd75;cursor:ew-resize}
+#we-3-1-03 .lf-notes{position:absolute;top:65px;left:876px;width:660px}
+#lf-head{display:flex;justify-content:space-between;color:#b0c8cd;font:27px/1.4 "Noto Sans CJK SC",sans-serif;border-bottom:1px solid #577080;letter-spacing:2px;padding-bottom:17px}
+#we-3-1-03 #lf-title{font:600 70px/1.32 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:2px;margin:32px 0}
+#we-3-1-03 .katex{font-size:1.07em}
+#we-3-1-03 #lf-ask{margin-top:40px;border-top:1px solid #577080;padding-top:25px;color:#ffcf87}
+#we-3-1-03 #lf-context{color:#ffcf87;margin-bottom:8px}
+#we-3-1-03 :is(#lf-distance,#lf-joules){font:43px/1.37 Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+#we-3-1-03 #lf-distance{margin-top:16px}
+#we-3-1-03 #lf-joules{color:#a4f9ef}
+#we-3-1-03 #lf-cause{border-top:1px solid #577080;margin-top:18px;padding-top:16px}
+#we-3-1-03 .lf-views{display:flex;gap:18px;margin-top:19px}
+#we-3-1-03 .lf-views button{border:1px solid #749095;flex:1;border-radius:5px}
+#we-3-1-03 button[aria-pressed=true]{background:#f8cd8c;color:#102b35}
+#we-3-1-03:not([data-phase="0"]) .lf-question,
+#we-3-1-03[data-phase="0"] .lf-calc,
+#we-3-1-03:not([data-phase="3"]) .lf-views{display:none}
+
+#we-3-1-03:not([data-phase="0"]) #lf-title{display:none}
+#we-3-1-03 #lf-compare{font-size:64px;margin:40px 0 26px}
+#we-3-1-03 #lf-fixed{margin-bottom:18px}
+#we-3-1-03 #lf-joules sub{font:italic 29px Georgia,serif;vertical-align:-.18em}
+#lf-dim{filter:drop-shadow(0 1px 2px #131b2c) drop-shadow(0 0 2px #131b2c)}
+#we-3-1-03 #lf-cause{line-height:1.45}
+#we-3-1-03 #lf-context{font-variant-numeric:tabular-nums}
+#we-3-1-03 .lf-views{max-width:620px}
+
+#we-3-1-03[data-phase="3"] #lf-cause{color:#ffcf87}
+#we-3-1-03 #lf-distance{white-space:nowrap}
+#we-3-1-03 #lf-joules{white-space:nowrap}

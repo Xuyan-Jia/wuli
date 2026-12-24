@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./work.css">
 <link rel="stylesheet" href="./projection.css">
+<link rel="stylesheet" href="./lift.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -161,6 +162,103 @@
       <p class="wp-math" id="wp-live"></p>
       <p id="wp-feedback" aria-live="polite"></p>
       <p id="wp-summary">功是标量，有正负，没有方向。</p>
+    </div>
+  </div>
+</section>
+<section id="we-3-1-03" data-phase="0" aria-label="功与参考系">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="lift-scene" data-layout-unit>
+    <svg viewBox="0 0 810 900" role="img" aria-label="观光货梯剖面。箱底的箭头表示地板对箱子的支持力。短虚线标出在所选参考系中的初始位置。">
+      <defs>
+        <linearGradient id="lf-sky" x2="0" y2="1"><stop stop-color="#243456"/><stop offset=".32" stop-color="#9c6471"/><stop offset=".57" stop-color="#fc9666"/><stop offset=".82" stop-color="#ffcc81"/></linearGradient>
+        <radialGradient id="lf-light"><stop stop-color="#ffca7c" stop-opacity=".85"/><stop offset="1" stop-color="#ff9550" stop-opacity="0"/></radialGradient>
+        <linearGradient id="lf-glass" x2="1" y2="1"><stop stop-color="#ffe599" stop-opacity=".68"/><stop offset="1" stop-color="#ffac73" stop-opacity=".18"/></linearGradient>
+        <linearGradient id="lf-dark" x2="0" y2="1"><stop stop-color="#071c2b" stop-opacity="0"/><stop offset=".75" stop-color="#071c2b"/></linearGradient>
+        <pattern id="lf-windows" width="18" height="30" patternUnits="userSpaceOnUse">
+          <path d="M3 3H9V10H3ZM12 19H16V26H12Z" fill="#ffd18c" opacity=".6"/>
+        </pattern>
+        <pattern id="lf-rail" width="44" height="100" patternUnits="userSpaceOnUse">
+          <path d="M0 0L44 50L0 100" fill="none" stroke="#173043" stroke-width="7"/>
+        </pattern>
+        <filter id="lf-grain"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch"/></filter>
+      </defs>
+      <rect width="810" height="900" fill="url(#lf-sky)"/>
+      <circle cx="155" cy="336" r="335" fill="url(#lf-light)"/>
+      <circle cx="155" cy="336" r="97" fill="#ffe7ac"/>
+      <path fill="#fad099" opacity=".38" d="M0 285L38 282L208 288L245 293H0ZM32 361L179 355L300 365H32ZM600 226L745 212L810 218V226Z"/>
+      <g id="lf-world">
+        <g id="lf-city"></g>
+        <path fill="#1c2e47" d="M28 1060V457H47V389H66V354H82L91 279L100 354H116V389H135V457H160V1060Z"/>
+        <path fill="#43354b" d="M28 1060V457H47V389H66V354H82L91 279V1060Z"/>
+        <path fill="url(#lf-windows)" d="M37 1060V472H58V406H79V365H103V406H125V472H149V1060Z"/>
+        <path stroke="#f7b275" stroke-width="3" fill="none" d="M47 456V390H66V354H82L91 279"/>
+        <path d="M0 1020V634L84 610V701H199V561H259V958H549V679H694V579H810V1020Z" fill="#0f293b"/>
+        <path d="M0 780V651H74V750H192V590H238V780ZM708 600H810V826H708Z" fill="url(#lf-windows)" opacity=".5"/>
+      </g>
+      <rect width="810" height="900" filter="url(#lf-grain)" opacity=".085"/>
+      <g id="lf-tower">
+        <path d="M264 -500V1000M593 -500V1000" stroke="#101e2c" stroke-width="18"/>
+        <path d="M275 -500V1000M604 -500V1000" stroke="#ffc189" stroke-width="3"/>
+        <path fill="url(#lf-rail)" d="M220 -500H264V1000H220ZM616 -500H660V1000H616Z"/>
+        <path d="M220 -500V1000M659 -500V1000" stroke="#15283b" stroke-width="9"/>
+        <g id="lf-stops"></g>
+      </g>
+      <g id="lf-car">
+        <path d="M405 -980V-226M421 -980V-226M437 -980V-226M453 -980V-226" stroke="#122335" stroke-width="5"/>
+        <path d="M287 -202H570V0H287Z" fill="url(#lf-glass)" stroke="#132231" stroke-width="10"/>
+        <path d="M293 -194H374L295 -93ZM393 -194H412L294 -46V-69Z" fill="#fff4bf" opacity=".18"/>
+        <path d="M281 -215H355L386 -238H471L502 -215H576V-194H281Z" fill="#142b3c"/>
+        <path d="M294 -206H563M338 -183H519" stroke="#ffdb8a" stroke-width="5"/>
+        <path d="M326 -177H530" stroke="#ffd990" stroke-opacity=".28" stroke-width="12"/>
+        <path d="M302 -177V-5M554 -177V-5" stroke="#502f35" stroke-width="5"/>
+        <g stroke="#3d2c29" stroke-width="4">
+          <rect x="351" y="-103" width="155" height="103" fill="#d37c37"/>
+          <path d="M353 -100H504V-86H353ZM353 -17H504V-2H353Z" fill="#ffc077"/>
+          <path d="M368 -85L487 -17M488 -85L370 -17" stroke="#663c2e" stroke-width="12"/>
+          <path d="M368 -85L487 -17M488 -85L370 -17" stroke="#f5b262" stroke-width="6"/>
+        </g>
+        <rect x="270" width="317" height="27" fill="#0c2130"/>
+        <path d="M285 6H573" stroke="#fab45b" stroke-width="4"/>
+        <path d="M306 27L344 48H516L554 27" fill="#162735"/>
+        <path d="M430 0V-141" stroke="#062a34" stroke-width="14"/>
+        <path d="M430 0V-141" stroke="#a4f9ef" stroke-width="7"/>
+        <path d="M430 -165L411 -130H449Z" fill="#a4f9ef" stroke="#062a34" stroke-width="4"/>
+        <circle cx="430" r="8" fill="#b5fff3" stroke="#102937" stroke-width="4"/>
+        <text x="462" y="-115" fill="#123441" stroke="#ffe2ab" paint-order="stroke" stroke-width="5" font-family="Georgia,serif" font-size="46" font-weight="bold" font-style="italic">N</text>
+      </g>
+      <g id="lf-dim" stroke="#fff1bc" stroke-width="4" fill="none">
+        <path d="M593 500H774" stroke-dasharray="10 8"/>
+        <path id="lf-end"/><path id="lf-displacement" stroke-width="7"/>
+      </g>
+      <rect y="734" width="810" height="166" fill="url(#lf-dark)"/>
+    </svg>
+    <div class="lf-caption" id="lf-observer">地面参考系</div>
+  </div>
+  <div class="lf-playback" data-no-advance>
+    <button type="button" id="lf-play">播放</button>
+    <input id="lf-time" aria-label="从开始到当前的时间，单位秒" type="range" min="0" max="2" step=".01" value="0">
+    <output id="lf-clock" for="lf-time">0.00 s</output>
+    <button type="button" id="lf-rewind">复位</button>
+  </div>
+  <div class="lf-notes">
+    <header id="lf-head">第三章　功和能　 /　 § 3.1　功 <span>03</span></header>
+    <h1 id="lf-title">换个参考系，<br>功会变吗？</h1>
+    <div class="lf-question">
+      <p id="lf-setup">货梯以 \(2\,\mathrm{m/s}\) 匀速上升。箱子静止在梯内，地板对它的支持力为 \(100\,\mathrm N\)，方向竖直向上。</p>
+      <p id="lf-ask">在同一段 \(2\,\mathrm s\) 内，从地面和货梯看，支持力做的功相同吗？</p>
+    </div>
+    <div class="lf-calc">
+      <h2 id="lf-compare">支持力做了多少功？</h2>
+      <p id="lf-fixed">货梯向上 \(2\,\mathrm{m/s}\)　支持力 \(100\,\mathrm{N}\)</p>
+      <p id="lf-context"></p>
+      <p id="lf-rule">向上为正，\(A_N=N\Delta y\)。</p>
+      <p id="lf-distance"></p><p id="lf-joules"><i>A</i><sub>N</sub><span id="lf-answer"></span></p>
+      <p id="lf-cause"></p>
+    </div>
+    <div class="lf-views" data-no-advance>
+      <button type="button" data-speed="0">地面</button>
+      <button type="button" data-speed="2">货梯</button>
+      <button type="button" data-speed="4">快梯</button>
     </div>
   </div>
 </section>
