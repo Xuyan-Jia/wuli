@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./pulse.css">
+<link rel="stylesheet" href="./turn.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -48,6 +49,54 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span></div>
   <aside class="notes">改编自校习题第四章第 2 题，图为抛物线模型，非实测。两次击球分别计时，均在惯性系中把球视作定质量质点。读图先说峰值和持续时间，再投票。第二步播放，在 2 ms 暂停，甲先获得全部冲量，乙还在积累。可比较此时与最终的速度。第三步由牛顿第二定律引出合力冲量等于动量增量。两条曲线形状相似，抛物线下面积为外接矩形的三分之二。1 kN·ms = 1 N·s。询问若初速度不同还能否断言末速相同。下一页推导矢量关系。</aside>
+</section>
+<section class="cover" id="imp-4-1-02" data-step="0" data-background-color="#071c28">
+  <div class="lesson-frame turn">
+    <div class="folio"><span>第四章　冲量和动量</span><span>§4.1　质点动量定理</span></div>
+    <h1>速率不变，冲量就为零吗？</h1>
+    <div class="turn-copy">
+      <div class="part q0">
+        <p>在惯性系中，质点做匀速圆周运动，<br>逆时针转过四分之一圈。</p>
+        <p class="eq">\(\vec p=m\vec v\qquad |\vec p_1|=|\vec p_2|\)</p>
+        <p>把初、末动量平移到同一起点，<br>比较箭头的长度和方向。</p>
+      </div>
+      <div class="part q1">
+        <p>由牛顿第二定律，合力决定<br>动量随时间的变化率。</p>
+        <p class="eq">\(\displaystyle \frac{\mathrm d\vec p}{\mathrm dt}=\vec F_{\text{合}}\)</p>
+        <p class="eq hot">\(\mathrm d\vec p=\vec F_{\text{合}}\,\mathrm dt=\mathrm d\vec I\)</p>
+        <p>元冲量的方向随合力一起转动。</p>
+      </div>
+      <div class="part q2">
+        <p>将时间等分。第 \(k\) 段的冲量<br>等于该段的动量增量。</p>
+        <p class="eq">\(\displaystyle \Delta\vec p_k=\int_{\tau_{k-1}}^{\tau_k}\vec F_{\text{合}}\,\mathrm dt\)</p>
+        <p>橙色箭头首尾相接，中间项抵消。</p>
+        <p class="eq hot">\(\displaystyle\sum_{k=1}^n\Delta\vec p_k=\vec p_2-\vec p_1\)</p>
+      </div>
+      <div class="part q3">
+        <p>合力在这段时间内的冲量，<br>等于质点的动量增量。</p>
+        <p class="eq hot">\(\displaystyle \vec I=\int_{t_1}^{t_2}\vec F_{\text{合}}\,\mathrm dt=\vec p_2-\vec p_1\)</p>
+        <p>本例中，初、末动量互相垂直。</p>
+        <p class="eq">\(\displaystyle |\vec I|=\sqrt{2}\,mv\)</p>
+      </div>
+    </div>
+    <div class="dial">
+      <svg viewBox="0 0 725 570" role="img" aria-label="动量图，初动量水平向右，末动量竖直向上"></svg>
+      <span class="p1">\(\vec p_1\)</span><span class="p2">\(\vec p_2\)</span>
+      <span class="net q3">\(\vec I\)</span>
+    </div>
+    <div class="turn-bar">
+      <div class="q0"><p>动量变了吗？</p><p>圆弧是动量箭头的端点轨迹。</p></div>
+      <div class="q1"><p>橙色箭头标出合力方向。</p>
+        <div class="scrub"><button id="tr-play">播放</button><input id="tr-angle" type="range" min="0" max="90" value="35" step="1" aria-label="动量相对初方向的转角"><output id="tr-value" for="tr-angle">35°</output><button id="tr-reset">复位</button></div>
+      </div>
+      <div class="q2"><p>分得更细，总增量会变吗？</p>
+        <div class="tr-parts" role="group" aria-label="等分时间"><button data-n="2">2 段</button><button data-n="4">4 段</button><button data-n="8">8 段</button></div>
+      </div>
+      <div class="q3"><p>冲量指向左上方。</p><p>动量的大小没变，方向变了。</p></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span></div>
+  <aside class="notes">承接上一页。设质点质量不变，取惯性系。图中 O 是动量空间原点。白色端点在动量空间中运动，合力是动量对时间的导数，橙色切向箭头仅示方向。第 k 段的冲量是精确的动量差，图中对应弦，不是弧长。令 τ₀=t₁，τₙ=t₂。总和只留下末动量减初动量。结果的方向与正中间时刻的合力同向，这并非一般结论。追问转完一整圈后的总冲量。单位 N·s 与 kg·m/s 等价。</aside>
 </section>
 </div></div>
 <script type="module" src="./pulse.js"></script>
