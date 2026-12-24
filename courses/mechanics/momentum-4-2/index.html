@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./pair.css">
+<link rel="stylesheet" href="./tug.css">
 </head>
 <body>
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -58,6 +59,37 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span></div>
   <aside class="notes">地面惯性系，甲、乙均视为质点。甲车带有质量可忽略的弹簧推杆，速度与动量读数分别四舍五入到两位小数。释放时无额外水平冲量。图为一维理想模型，器材外形示意。大写 P 表示两车总动量。先投票，下一步先给出末态，再慢放比较任意时刻。等大反向的内力冲量分别作用在不同车上，只有对系统求和才抵消。第三步虚线框表示所选系统，读数为从释放到分离后的累计变化量。末步推广到有外力的情况，外甲、外乙分别表示系统外物体对甲、乙的冲量之和，所有冲量取同一时段。追问如果另给乙车向右 1 N·s 的外冲量，总动量怎样变？</aside>
+</section>
+<section id="sys-4-2-02" data-step="0" data-background-color="#f6f2e7">
+  <div class="lesson-frame tug">
+    <div class="pair-folio"><span>第四章　冲量和动量</span><span>§4.2　质点系动量定理</span></div>
+    <h1>拔河时，谁改变了总动量？</h1>
+    <div class="tg-lead">
+      <p class="t0">把两队和绳看成一个系统。假如脚下是光滑的冰面，双方同时用力拉绳。</p>
+      <p class="t1">回到粗糙的水平地面。切换研究对象，只看水平方向的力。</p>
+      <p class="t2">把系统视为 \(n\) 个质点。对同一时段内各质点的动量变化量求和。</p>
+      <p class="t3">取向右为正。箭头表示地面对各队的平均摩擦力，作用时间为 \(0.50\,\mathrm s\)。</p>
+    </div>
+    <div class="tg-scene"><svg viewBox="0 0 1440 334" role="img" aria-label="左侧甲队与右侧乙队拔河"></svg></div>
+    <div class="tg-explain">
+      <div class="t0"><p>若系统起初静止，</p><p class="tg-key">只靠拉绳，能让系统获得向左的总动量吗？</p></div>
+      <div class="t1"><p id="tg-cause"></p><p class="tg-key" id="tg-effect"></p></div>
+      <div class="t3"><p>\(\Delta P_x=\) <output id="tg-result"></output></p><p class="tg-key" id="tg-sense"></p></div>
+    </div>
+    <div class="t2 tg-proof">
+      <div><p>系统总动量</p><p class="tg-key">\(\displaystyle\vec P=\sum_{i=1}^n m_i\vec v_i\)</p></div>
+      <div><p>内力冲量成对抵消，只剩外力冲量。</p>
+        <p class="tg-key">\(\displaystyle\Delta\vec P=\int_{t_1}^{t_2}\sum_{i=1}^n\vec F_{i,\text{外}}\,\mathrm dt\)</p></div>
+    </div>
+    <div class="tg-bar">
+      <div class="t0"><p class="tg-key" id="tg-question">先做判断，再检查系统边界。</p><div role="group" aria-label="在光滑冰面上只靠拉绳能否改变水平总动量"><button data-pick="yes">能</button><button data-pick="no">不能</button></div></div>
+      <div class="t1"><p><span id="tg-selection">甲队不含绳，箭长仅示意。</span></p><div role="group" aria-label="研究对象"><button data-set="team">只看甲队</button><button data-set="all">两队和绳</button></div></div>
+      <div class="t2"><p>沿水平方向投影</p><p class="tg-key">\(\displaystyle\Delta P_x=I_{\text{地对甲},x}+I_{\text{地对乙},x}\)</p></div>
+      <div class="t3"><button id="tg-win" aria-pressed="false">能判断胜负吗？</button><div role="group" aria-label="比较平均摩擦力大小"><button data-case="a">甲较大</button><button data-case="tie">一样大</button><button data-case="b">乙较大</button><button data-case="ice">光滑冰面</button></div></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span></div>
+  <aside class="notes">地面惯性系。系统成员固定，忽略空气阻力，绳不接触地面。图为受力示意，姿态不表示静力平衡。理想冰面无水平外力，即使人或绳在动，水平总动量也保持为零。只取甲队时，乙通过绳影响甲，绳对甲的力是外力。把人和绳都纳入后，每个手与绳的相互作用各自构成一对内力。绳对两队的力不是一对作用力与反作用力。经典模型中按牛顿第三定律成对抵消。末步给出的是一段时间内实际平均摩擦力的大小，不是最大静摩擦力。由冲量只能判断总动量增量，无法直接判断绳标位置或比赛胜负。追问两队脚下都不打滑时，地面能否提供冲量？</aside>
 </section>
 </div></div>
 <script type="module" src="./pair.js"></script>

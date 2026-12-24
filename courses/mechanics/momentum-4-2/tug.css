@@ -1,0 +1,27 @@
+#sys-4-2-02{background:linear-gradient(#f6f2e7,#fffdf5 62%,#f6f2e7);color:#162f38}
+.tug{inset:53px 80px 58px;display:block;font:42px/1.46 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.tug .pair-folio{font:25px/1.45 "Noto Sans CJK SC",sans-serif}
+#sys-4-2-02 h1{font:700 70px/1.4 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:1px;margin:15px 0 6px}
+.tug .katex{font-size:1.05em}
+.tug .tg-key{font-weight:600;color:#153c54}
+.tg-lead{font-size:41px}
+.tg-scene{position:absolute;top:236px;left:0;width:100%}
+.tg-scene svg{display:block;width:100%;font:40px KaTeX_Main,"Noto Sans CJK SC",sans-serif}
+.tg-bar,.tg-explain{position:absolute;left:0;right:0}
+.tg-explain{top:567px;height:101px}
+.tg-bar{bottom:0;height:118px;border-top:1.5px solid #849692}
+.tg-bar>div,.tg-explain>div,.tg-proof{height:100%;align-items:center;justify-content:space-between}
+.tg-bar [role=group]{display:flex;gap:20px}
+.tug button{font:40px/1.35 "Noto Sans CJK SC",sans-serif;color:#193f47;background:#fcfaf1;border:1.5px solid #658381;padding:4px 21px 8px;border-radius:6px;cursor:pointer;min-width:136px}
+.tug button:hover{box-shadow:inset 0 0 0 2px #2a6463}
+.tug button[aria-pressed=true]{background:#154b50;color:#fffbed}
+.tug :focus-visible{outline:3px solid #a53b1c;outline-offset:4px}
+.tg-proof{position:absolute;top:380px;left:0;right:0;height:267px}
+.tg-proof>div{height:100%;display:flex;flex-direction:column;justify-content:space-evenly}
+.tg-proof>div:last-child{width:805px;border-left:1px solid #8f9994;padding-left:70px;box-sizing:border-box}
+.tg-proof .tg-key{font-size:51px}
+#tg-result{font:44px KaTeX_Main,serif}
+.tug :is(.t0,.t1,.t2,.t3){display:none}
+#sys-4-2-02[data-step="0"] .t0,#sys-4-2-02[data-step="1"] .t1,
+#sys-4-2-02[data-step="2"] .t2,#sys-4-2-02[data-step="3"] .t3{display:flex}
+#sys-4-2-02[data-step="2"] .tg-scene{width:665px;left:387px;top:228px}

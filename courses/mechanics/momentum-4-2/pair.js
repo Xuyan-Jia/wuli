@@ -1,3 +1,4 @@
+import {bindTug} from './tug.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 const root=document.getElementById('sys-4-2-01'), get=s=>root.querySelector(s);
@@ -107,6 +108,7 @@ svg.innerHTML=rail();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('pagehide',stop);
 createSlides().then(deck=>{
+  bindTug(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;
