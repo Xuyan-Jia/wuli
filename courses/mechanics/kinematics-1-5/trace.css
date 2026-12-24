@@ -1,0 +1,30 @@
+.reveal .slides .trace9{background:radial-gradient(ellipse at 29% 48%,#113e43,#071e24 68%);color:#f7f3df;text-align:left;font:34px/1.55 "PingFang SC","Noto Sans CJK SC",sans-serif}
+.trace9 *{box-sizing:border-box}
+.trace9 [hidden]{display:none!important}
+.t9-meta{position:absolute;top:33px;left:64px;right:64px;color:#aed1ca;border-bottom:1px solid #567473;padding-bottom:13px;font-size:24px;letter-spacing:3px}
+.t9-meta span{float:right}
+.reveal .trace9 h1{position:absolute;left:58px;top:101px;font:600 74px/1.36 "Zhuque Fangsong","Songti SC",serif;letter-spacing:2px}
+.trace9 canvas{display:block}
+.t9-model{position:absolute;top:87px;right:64px;width:400px;height:126px}
+.t9-lab{position:absolute;top:225px;left:52px;width:840px}
+.t9-scope{width:840px;height:496px}
+.t9-key,.t9-controls,.t9-data,.t9-rod,.t9-vote{display:flex;gap:20px;align-items:center}
+.t9-key,.t9-controls,.t9-data{margin:0 16px;font-size:27px;justify-content:space-between}
+.t9-key{color:#6cf5cd;margin-bottom:9px}
+.t9-key span+span,.t9-data output+output,.trace9 strong{color:#ffcb77}
+.t9-key output{color:#fff8e0}
+.t9-controls{margin-top:12px}
+.t9-data{margin-top:10px;color:#b8ece0}
+.trace9 output{font-variant-numeric:tabular-nums}
+.trace9 button{font-family:inherit;font-size:27px;color:#e9fffa;background:#143f43;cursor:pointer;padding:7px 21px;border:1px solid #709b94;border-radius:6px}
+.trace9 button:hover,.trace9 button[aria-pressed=true]{color:#092126;background:#83ffdb}
+.trace9 input{flex:1;accent-color:#83ffdb;cursor:ew-resize}
+.t9-story{position:absolute;left:935px;top:221px;width:612px}
+.reveal .trace9 h2{font:600 39px/1.45 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#76f0cf;margin:0 0 22px}
+.reveal .trace9 p{font:inherit;margin:17px 0}
+.trace9 strong{display:block;font:500 37px/1.48 "PingFang SC",sans-serif;margin:22px 0}
+.trace9 small{display:block;color:#bddbd3;font:28px/1.52 "PingFang SC","Noto Sans CJK SC",sans-serif;margin:18px 0}
+.trace9 .katex{font-size:1.06em}
+.t9-vote button{font-size:31px}
+.t9-rod output{min-width:118px}
+.trace9[data-step="4"] .t9-story,.trace9[data-step="3"] .t9-story{font-size:32px}
