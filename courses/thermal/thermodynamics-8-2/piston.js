@@ -1,3 +1,4 @@
+import {bindBalance} from './balance.js';
 import {createSlides} from '../../../shared/components/slides.js';
 const root=document.getElementById('th-8-2-01');
 const el=id=>root.querySelector('#eq-'+id);
@@ -39,3 +40,5 @@ function sync(){
 buttons.forEach((b,i)=>b.onclick=()=>{deck.slide(deck.getIndices(root).h,0,i-1);sync();b.blur()});
 for(const event of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(event,sync);
 sync();
+
+bindBalance(deck);
