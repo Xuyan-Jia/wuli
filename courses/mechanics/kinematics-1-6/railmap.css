@@ -1,0 +1,27 @@
+.reveal .slides .railmap{background:#f7f1df;color:#153849;text-align:left;font:34px/1.55 "PingFang SC","Noto Sans CJK SC",sans-serif}
+.railmap *{box-sizing:border-box}
+.railmap [hidden]{display:none!important}
+.railmap header{position:absolute;top:33px;left:64px;right:64px;border-bottom:2px solid #204151;padding-bottom:12px;letter-spacing:3px;font-size:24px}
+.railmap header span{float:right}
+.reveal .railmap h1{position:absolute;top:97px;left:58px;font:600 74px/1.34 "Zhuque Fangsong","Songti SC",serif;letter-spacing:2px}
+.rm-lab{position:absolute;top:206px;left:45px;width:860px}
+.railmap canvas{display:block;width:860px;height:510px}
+.railmap[data-step="2"] canvas{cursor:ew-resize;touch-action:none}
+.rm-read,.rm-control,.rm-vote{display:flex;gap:20px;align-items:center}
+.rm-read,.rm-control,.rm-scale{margin:12px 20px;font-size:28px;font-variant-numeric:tabular-nums;justify-content:space-between}
+.rm-read span+span{color:#00685f}
+.rm-scale{font-size:25px;color:#495d5c}
+.rm-control input{flex:1;accent-color:#ae3920;cursor:ew-resize}
+.rm-control output{width:120px;color:#ae3920}
+.railmap button{font:500 29px/1.4 "PingFang SC","Noto Sans CJK SC",sans-serif;padding:10px 24px;background:#153849;color:#fff6df;border:none;border-radius:5px;cursor:pointer}
+.railmap button:hover,.railmap button[aria-pressed=true]{background:#aa341b}
+.rm-control button{padding:4px 16px;font-size:25px}
+.rm-story{position:absolute;left:948px;top:234px;width:598px}
+.reveal .railmap h2{font:600 40px/1.42 "PingFang SC","Noto Sans CJK SC",sans-serif;margin:0 0 25px;color:#a93921}
+.reveal .railmap p{font:inherit;margin:22px 0}
+.railmap strong{display:block;font:500 44px/1.45 serif;margin:22px 0;color:#00685f}
+.railmap .katex{font-size:1.05em}
+.railmap small{display:block;color:#375a5a;font:29px/1.55 "PingFang SC","Noto Sans CJK SC",sans-serif;margin:24px 0}
+.rm-vote{margin:30px 0 15px}
+.rm-vote button{min-width:144px}
+.rm-proof{color:#a93921;font-size:29px}
