@@ -1,0 +1,29 @@
+.reveal .slides .summit{background:#102631;color:#fff4da;text-align:left;font:33px/1.51 "PingFang SC","Noto Sans CJK SC",sans-serif}
+.summit *{box-sizing:border-box}
+.summit [hidden]{display:none!important}
+.summit header{position:absolute;inset:34px 62px auto;font-size:24px;letter-spacing:2px;color:#c7dedb}
+.summit header span{float:right}
+.reveal .summit h1{position:absolute;top:81px;left:56px;font:600 70px/1.3 "Zhuque Fangsong","Songti SC",serif;letter-spacing:2px}
+.summit canvas{display:block;position:absolute;top:190px;width:1600px;height:440px}
+.summit button{font:500 29px/1.4 "PingFang SC","Noto Sans CJK SC",sans-serif;cursor:pointer;border:1px solid #88a7a9;background:#173945;color:#fff5dc;border-radius:6px;padding:10px 22px}
+.summit button:hover,.summit button[aria-pressed=true]{color:#152c37;background:#ffce85;border-color:#ffce85}
+.sm-frames,.sm-row,.sm-vote{display:flex;align-items:center;gap:18px}
+.sm-frames{position:absolute;right:65px;top:98px}
+.sm-story{position:absolute;left:62px;top:652px;width:848px}
+.reveal .summit h2{font:600 40px/1.42 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#ffcc83;margin:0 0 9px}
+.reveal .summit p{font:inherit;margin:5px 0}
+.summit .katex{font-size:1.06em}
+.sm-panel{position:absolute;top:675px;left:952px;width:588px;border-left:1px solid #537279;padding-left:40px}
+.sm-vote button{flex:1;padding:12px 4px}
+.sm-note,.sm-caption{margin-top:24px;font-size:27px;color:#c4d9d6}
+.sm-row{justify-content:space-between;font-variant-numeric:tabular-nums}
+.sm-row input{flex:1;min-width:0;accent-color:#ffc777;cursor:ew-resize}
+.sm-row output{width:110px;font-size:30px}
+.sm-speed{font-size:27px;margin-top:24px;color:#ffdc9f}
+.sm-caption{font-size:25px;margin-top:14px}
+.summit .sm-answer{color:#9ee9d9}
+.sm-row.fixed::before{content:"最高点";font-size:30px}
+.sm-frames button:disabled[aria-pressed=false]{display:none}
+.sm-frames button:disabled{cursor:default}
+.sm-story .katex{font-size:1.05em}
+.summit[data-step="4"] .sm-story p:first-of-type{font-size:40px;color:#a2f2e0}
