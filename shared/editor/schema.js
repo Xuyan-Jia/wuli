@@ -1,25 +1,20 @@
 // The saved format contains only well-defined layout values, never CSS/JS or file paths.
 export const songFallback = "'Noto Serif CJK SC', 'Songti SC', serif";
+const registry = typeof __WULI_REGISTRY__==='undefined' ? {} : __WULI_REGISTRY__;
 export const fonts = Object.freeze({
-  song: ["宋体", "var(--kin-serif, " + songFallback + ")"],
-  sans: ["黑体 / 苹方", "var(--kin-sans, 'PingFang SC', 'Noto Sans CJK SC', sans-serif)"],
-  fang: ["朱雀仿宋", "'Zhuque Fangsong', 'FangSong', serif"],
-  kai: ["楷体", "'Kaiti SC', 'STKaiti', 'KaiTi', serif"],
-  system: ["系统无衬线", "system-ui, sans-serif"],
-  arial: ["Arial", "Arial, 'Liberation Sans', sans-serif"],
-  math: ["KaTeX Main", "KaTeX_Main, serif"],
-  georgia: ["Georgia", "Georgia, serif"],
+  song: ["宋体", "var(--kin-serif, " + songFallback + ")", "中文宋体"],
+  sans: ["黑体 / 苹方", "var(--kin-sans, 'PingFang SC', 'Noto Sans CJK SC', sans-serif)", "中文黑体"],
+  fang: ["朱雀仿宋", "'Zhuque Fangsong', 'FangSong', serif", "仿宋与楷体"],
+  kai: ["楷体", "'Kaiti SC', 'STKaiti', 'KaiTi', serif", "仿宋与楷体"],
+  system: ["系统无衬线", "system-ui, sans-serif", "西文无衬线"],
+  arial: ["Arial", "Arial, 'Liberation Sans', sans-serif", "西文无衬线"],
+  math: ["KaTeX Main", "KaTeX_Main, serif", "数学字体"],
+  georgia: ["Georgia", "Georgia, serif", "西文衬线"],
+  'katex-sans': ['KaTeX Sans Serif', 'KaTeX_SansSerif, sans-serif', '西文无衬线'],
+  'katex-mono': ['KaTeX Typewriter', 'KaTeX_Typewriter, monospace', '等宽数字'],
+  ...registry.fonts
 });
-export const layoutFiles = Object.freeze({
-  "vibrations-6-1":"courses/mechanics/vibrations-6-1/layout.overrides.json",
-  "vibrations-6-2":"courses/mechanics/vibrations-6-2/layout.overrides.json",
-  "kinematics-1-5":"courses/mechanics/kinematics-1-5/layout.overrides.json",
-  "kinematics-1-4":"courses/mechanics/kinematics-1-4/layout.overrides.json",
-  "kinematics-1-3":"courses/mechanics/kinematics-1-3/layout.overrides.json",
-  "kinematics-1-2":"courses/mechanics/kinematics-1-2/layout.overrides.json",
-  "kinematics-1-1":"courses/mechanics/kinematics-1-1/layout.overrides.json",
-  "thin-film":"courses/optics/thin-film/layout.overrides.json",
-});
+export const layoutFiles = Object.freeze(registry.layoutFiles || {});
 export const endpoint = "/__wuli-layout/";
 export const emptyLayout = () => ({version:1,slides:{}});
 export const round = n => Math.round(n*100)/100;
@@ -31,12 +26,12 @@ const ranges = {x:[-4000,4000],y:[-4000,4000],sx:[.08,12],sy:[.08,12],size:[6,30
 const simpleId = /^[a-zA-Z][a-zA-Z0-9_-]{0,95}$/;
 export const limits = Object.freeze({body:320000, elements:1800});
 
-function validType(key,value){
+function validType(key,value,allowed){
   if(key==='size')return Number.isFinite(value)&&value>=6&&value<=300;
-  if(key==='font')return typeof value==='string'&&Object.hasOwn(fonts,value);
+  if(key==='font')return typeof value==='string'&&Object.hasOwn(allowed,value);
   return key==='color'&&typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value);
 }
-function validParts(parts){
+function validParts(parts,allowed){
   const string=s=>typeof s==='string'&&s.length<=4096&&s.trim().length>0;
   const index=n=>Number.isInteger(n)&&n>=0;
   if(!Array.isArray(parts)||!parts.length||parts.length>128)return false;
@@ -51,14 +46,14 @@ function validParts(parts){
       if(!plain(run))return false;
       const {start,end,...style}=run;
       if(!index(start)||!index(end)||start<cursor||end<=start||end>(p.text??p.source).length||
-         !Object.keys(style).length||!Object.entries(style).every(([k,v])=>validType(k,v)))return false;
+         !Object.keys(style).length||!Object.entries(style).every(([k,v])=>validType(k,v,allowed)))return false;
       cursor=end;
     }
   }
   return true;
 }
 
-export function isLayout(v) {
+export function isLayout(v,allowed=fonts) {
   if(!plain(v) || v.version !== 1 || Object.keys(v).length !== 2 || !plain(v.slides)) return false;
   let count=0;
   for(const [slide, items] of Object.entries(v.slides)){
@@ -70,8 +65,8 @@ export function isLayout(v) {
           const [min,max]=ranges[prop];
           if(!Number.isFinite(value) || value<min || value>max) return false;
         } else if(prop==='parts'){
-          if(!validParts(value))return false;
-        } else if(!validType(prop,value))return false;
+          if(!validParts(value,allowed))return false;
+        } else if(!validType(prop,value,allowed))return false;
       }
     }
   }

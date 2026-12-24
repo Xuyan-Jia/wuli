@@ -1,11 +1,13 @@
 // Isolated chapter entry regression, leaving the concurrently developed kinematics tests untouched.
+import {catalog} from './catalog.js';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {build,createServer,preview} from 'vite';
 import {chromium} from 'playwright-core';
 
 const chapter='/courses/mechanics/vibrations/index.html';
-const titles=['简谐振动','谐振动的合成','阻尼振动和受迫振动简介'];
+const sections=catalog().lessons.filter(l=>l.chapter===6 && l.status!=='draft');
+const titles=sections.map(l=>l.title);
 const views=[{width:1600,height:900},{width:1024,height:768},{width:390,height:844}];
 const shots=process.env.SLIDE_SCREENSHOTS;
 let dev,prod,browser;
@@ -31,13 +33,13 @@ try {
         await page.getByRole('heading',{name:'机械振动基础'}).waitFor();
         const img=page.locator('.vib-figure img');await img.evaluate(async el=>{await el.decode();await document.fonts.ready;});
         assert.equal(await img.evaluate(el=>el.naturalWidth),1200);
-        assert.equal(await page.locator('.vib-section').count(),3);
-        assert.equal(await page.locator('.vib-status').allTextContents().then(x=>x.filter(s=>s.includes('待发布')).length),1);
+        assert.equal(await page.locator('.vib-section').count(),sections.length);
+        assert.equal(await page.locator('.vib-status').allTextContents().then(x=>x.filter(s=>s.includes('待发布')).length),sections.filter(l=>l.status==='pending').length);
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert.equal(overflow,false);
         if(shots)await page.screenshot({path:`${shots}/${mode}-${viewport.width}-chapter.png`,fullPage:true});
         for(let n=0;n<titles.length;n++){
           await page.locator('.vib-section').nth(n).click();
-          assert.ok(new URL(page.url()).pathname.endsWith(`/vibrations-6-${n+1}/index.html`));
+          assert.ok(new URL(page.url()).pathname.endsWith(`/${sections[n].path}`));
           if(n===0){
             await page.locator('#mk-6-1-01.present').waitFor();
             if(viewport.width>=1024){await checkP01(page,mode,viewport);await checkP02(page,mode,viewport);await checkP03(page,mode,viewport);await checkP04(page,mode,viewport);await checkP05(page,mode,viewport);await checkP06(page,mode,viewport);await checkP07(page,mode,viewport);await checkP08(page,mode,viewport);await checkP09(page,mode,viewport);await checkP10(page,mode,viewport);await checkP11(page,mode,viewport);await checkP12(page,mode,viewport);await checkP13(page,mode,viewport);await checkP14(page,mode,viewport);await checkP15(page,mode,viewport);await checkP16(page,mode,viewport);await checkP17(page,mode,viewport);await checkP18(page,mode,viewport);await checkP19(page,mode,viewport);await checkP20(page,mode,viewport);await checkP21(page,mode,viewport);await checkP22(page,mode,viewport);await checkP23(page,mode,viewport);await checkP24(page,mode,viewport);await checkP25(page,mode,viewport);await checkP26(page,mode,viewport);await checkP27(page,mode,viewport);await checkP28(page,mode,viewport);await checkP29(page,mode,viewport);await checkP30(page,mode,viewport);await checkP31(page,mode,viewport);await checkP32(page,mode,viewport);}
@@ -45,6 +47,9 @@ try {
           }else if(n===1){
             await page.locator('#mk-6-2-01.present').waitFor();
             if(viewport.width>=1024)await checkSuperpositionP01(page,mode,viewport);
+            await page.getByRole('link',{name:/返回章节/}).click();
+          }else if(sections[n].status==='published'){
+            await page.locator('.slides > section.present').waitFor();
             await page.getByRole('link',{name:/返回章节/}).click();
           }else{
             await page.getByRole('heading',{name:titles[n],exact:true}).waitFor();

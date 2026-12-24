@@ -6,7 +6,10 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test:slides": "node tools/check-slides.mjs"
+    "test:slides": "node tools/check-slides.mjs",
+    "new": "node tools/new-course.mjs",
+    "test:chapter": "node tools/check-chapter.mjs",
+    "release": "node tools/release.mjs"
   },
   "keywords": [],
   "author": "",

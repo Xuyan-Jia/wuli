@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { readFile, realpath, open, rename, rm } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { endpoint, isLayout, layoutFiles, limits } from '../shared/editor/schema.js';
+import { endpoint, isLayout as validate, fonts as builtins, limits } from '../shared/editor/schema.js';
 
 const loopback = new Set(['127.0.0.1','::1','::ffff:127.0.0.1']);
 const revisionOf = raw => createHash('sha256').update(raw).digest('hex');
@@ -22,7 +22,9 @@ async function body(req){
   catch{throw error(400,'无法识别编辑记录。');}
 }
 
-export function layoutSave() {
+export function layoutSave({layoutFiles,fonts}) {
+  const allowed={...builtins,...fonts};
+  const isLayout=value=>validate(value,allowed);
   // Serialize saves for the same course. The revision check also protects a later
   // save against overwriting an earlier one from a different editor tab.
   const pending=new Map();

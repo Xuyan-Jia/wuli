@@ -1,7 +1,7 @@
 import { chromium } from 'playwright-core';
-import { relative, sep } from 'node:path';
 
-async function launch() {
+
+export async function launch() {
     const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
     if (executablePath) return chromium.launch({executablePath});
     for (const channel of ['chrome', 'msedge', undefined]) {
@@ -12,10 +12,8 @@ async function launch() {
 
 // Only serve a fixed lesson entry from this loopback Vite instance. Never
 // navigate the renderer to a URL or host supplied by the requester.
-function install(server) {
-    const entries = Object.values(server.config.build.rolldownOptions.input)
-        .map(file => '/' + relative(server.config.root, file).split(sep).join('/'))
-        .filter(path => path.startsWith('/courses/'));
+function install(server, book) {
+    const entries = book.lessons.filter(l=>l.status==='published').map(l=>'/'+l.path);
     let busy = false;
     server.middlewares.use('/__wuli/section-pdf', async (req, res) => {
         const port = server.httpServer.address().port;
@@ -65,6 +63,7 @@ function install(server) {
     });
 }
 
-export function sectionPDF() {
-    return {name:'wuli-section-pdf', configureServer:install, configurePreviewServer:install};
+export function sectionPDF(book) {
+    const setup=server=>install(server,book);
+    return {name:'wuli-section-pdf', configureServer:setup, configurePreviewServer:setup};
 }

@@ -1,9 +1,11 @@
+import {catalog} from './catalog.js';
 import {checkText} from './check-text.mjs';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { build, createServer, preview } from 'vite';
 import { chromium } from 'playwright-core';
 
+const sections=catalog().lessons.filter(l=>l.chapter===1 && l.status!=='draft');
 const course = '/courses/mechanics/kinematics-1-1/';
 const shotDir = process.env.SLIDE_SCREENSHOTS;
 const views = [{width:1600,height:900},{width:1024,height:768}];
@@ -977,17 +979,17 @@ try {
       await routes.goto(origin+'/index.html#courses');
       await routes.getByRole('link',{name:'进入第一章'}).click();
       await routes.getByRole('heading',{name:'分节目录'}).waitFor();
-      assert.equal(await routes.locator('.chapter-sections > li').count(),6);
+      assert.equal(await routes.locator('.chapter-sections > li').count(),sections.length);
       await routes.evaluate(()=>document.fonts.ready);
       const numbers=await routes.locator('.chapter-number').evaluateAll(labels=>labels.map(el=>{
         const css=getComputedStyle(el),box=el.getBoundingClientRect();
         return [css.fontFamily,css.fontSize,css.fontWeight,css.fontVariantNumeric,box.width,box.height];
       }));
-      assert.equal(numbers.length,6);
+      assert.equal(numbers.length,sections.length);
       assert.ok(numbers.every(metrics=>metrics.join('|')===numbers[0].join('|')),'Section numbers must share the same type and dimensions');
       assert.equal(await routes.evaluate(()=>document.documentElement.scrollWidth),390);
       await routes.locator('.chapter-stars img').evaluate(img=>img.decode());
-      assert.equal(await routes.locator('.chapter-sections a').count(),6);
+      assert.equal(await routes.locator('.chapter-sections a').count(),sections.length);
       await routes.getByRole('link',{name:/§1\.1.*打开课件/}).click();
       await routes.locator('#mk-1-1-01.present').waitFor();
       await routes.getByRole('link',{name:/返回章节/}).click();
@@ -1004,10 +1006,10 @@ try {
       await routes.getByRole("link",{name:/§1[.]5.*打开课件/}).click();
       await routes.locator("#mk-1-5-01.present #vinyl-live circle").first().waitFor();
       await routes.getByRole("link",{name:/返回章节/}).click();
-      for(const n of [6]){
-        await routes.locator('.chapter-sections a').nth(n-1).click();
+      for(const item of sections.filter(l=>l.status==='pending')){
+        await routes.locator('.chapter-sections a[href="../'+item.id+'/index.html"]').click();
         await routes.getByText('这一节的课件尚未发布。').waitFor();
-        assert.ok(new URL(routes.url()).pathname.endsWith(`/kinematics-1-${n}/index.html`));
+        assert.ok(new URL(routes.url()).pathname.endsWith(`/${item.path}`));
         await routes.getByRole('link',{name:/返回分节目录/}).click();
         await routes.getByRole('heading',{name:'分节目录'}).waitFor();
       }

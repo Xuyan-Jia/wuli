@@ -2,7 +2,7 @@ import './editor.css';
 import {textTools} from './format.js';
 import {wrapper} from './text.js';
 import { elementKey, isSVGPart } from './overrides.js';
-import { endpoint, fonts, isLayout, layoutFiles, round, songFallback } from './schema.js';
+import { endpoint, fonts, isLayout, layoutFiles, round } from './schema.js';
 import { bounds, fontLabel, marqueeElements, outermost } from './selection.js';
 
 const blocked = 'section,aside.notes,script,style,defs,clipPath,mask,linearGradient,radialGradient,pattern,marker,title,desc,.p4-cues,.katex-mathml';
@@ -10,7 +10,6 @@ const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 const own=(o,k)=>Object.hasOwn(o,k)?o[k]:undefined;
 const blankValues={x:0,y:0,sx:1,sy:1};
 const isAdditive=event=>event.metaKey||event.shiftKey;
-const songFamily=/宋体|Songti SC|SimSun|STSong|Source Han Serif|Noto Serif CJK/i;
 const controls='input, button, select, textarea, [contenteditable]';
 
 function visible(el) {
@@ -93,7 +92,9 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
           <textarea data-we="text" rows="2" maxlength="4096" spellcheck="false" aria-label="编辑文字或拖选部分内容"></textarea>
           <div class="we-line"><span data-we="scope"></span><button type="button" data-we="whole" hidden>取消选区</button></div>
         </div>
+        <label class="we-font-search">字体库<input data-we="search" type="search" placeholder="搜索字体或分类" autocomplete="off"></label>
         <label>字体<select data-we="font"><option value=""></option></select></label>
+        <div class="we-sample" data-we="sample" aria-label="字体预览">质点运动学 · Physics<br>0123456789　π θ ω</div>
       <div class="we-grid">
         <label>字号（px）<input type="number" step="any" min="6" max="300" data-we="size" placeholder="原字号"></label>
         <label>文字颜色<input type="color" data-we="color"></label>
@@ -123,8 +124,28 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
   document.body.append(panel,box,band);
 
   const ui=key=>panel.querySelector(`[data-we="${key}"]`);
-  for(const [key,[label]] of Object.entries(fonts)) ui('font').append(new Option(label,key));
-  const songOption=ui('font').querySelector('option[value=song]');
+  const fontPicker=ui('font'), search=ui('search'), sample=ui('sample');
+  function fontGroups() {
+    const value=fontPicker.value;
+    const q=search.value.trim().toLowerCase();
+    const groups=new Map();
+    fontPicker.replaceChildren(fontPicker.options[0]);
+    for(const [key,[label,,category]] of Object.entries(fonts)) {
+      if(key!==value && ![label,category,key].join(' ').toLowerCase().includes(q)) continue;
+      if(!groups.has(category)) {
+        const group=document.createElement('optgroup');
+        group.label=category;
+        groups.set(category,group);
+        fontPicker.append(group);
+      }
+      groups.get(category).append(new Option(label,key));
+    }
+    fontPicker.value=value;
+  }
+  fontGroups();
+  search.oninput=fontGroups;
+  search.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();fontPicker.focus();} };
+
   let layout=structuredClone(saved.layout),revision=saved.revision;
   let savedJSON=JSON.stringify(layout),active=false,saving=false,selected=[],armed=false,drag=null,frame=0;
   const undo=[],redo=[];
@@ -206,20 +227,18 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     const option=ui('font').options[0];
     const isHan=/\p{Script=Han}/u.test(range?ui('text').value.slice(ui('text').selectionStart,ui('text').selectionEnd):el.textContent);
     const originalLabel=fontLabel(original,cs.fontWeight,isHan);
-    const songStack=cs.getPropertyValue('--kin-serif').trim()||songFallback;
-    const songLabel=fontLabel(songStack,cs.fontWeight,isHan);
-    // Keep the persisted "song" preset; hide only a redundant menu choice.
-    const duplicateSong=originalLabel===songLabel||songFamily.test(originalLabel);
-    if(duplicateSong&&!range) songOption.remove();
-    else if(!songOption.parentElement) option.after(songOption);
-    const useDefaultOption=!range&&duplicateSong&&v.font==='song';
-    option.textContent=range?'继承 · '+originalLabel:useDefaultOption?songLabel:originalLabel;
-    option.title=useDefaultOption?songStack:original;
-    ui('font').value=useDefaultOption?'':v.font||'';
+    option.textContent=(range?'继承 · ':'原字体 · ')+originalLabel;
+    option.title=original;
+    if (search.value && ![...fontPicker.options].some(o=>o.value===(v.font||''))) {
+      search.value='';fontGroups();
+    }
+    fontPicker.value=v.font||'';
+    sample.style.fontFamily=fonts[v.font]?.[1]||original;
     ui('size').value=v.size??(Number.parseFloat(cs.fontSize)||'');
     ui('color').value=v.color||originalHex(isSVGPart(el)?cs.fill:cs.color);
   }
   function choose(elements) {
+    if(search.value){search.value='';fontGroups();}
     type.reset();
     const slide=current();
     selected=outermost(elements.filter(el=>el&&selectable(el,slide)))

@@ -1,83 +1,28 @@
 import { defineConfig } from 'vite';
-import { fileURLToPath } from 'node:url';
+import { catalog } from './tools/catalog.js';
+import { directory } from './tools/directory.js';
 import { layoutSave } from './tools/layout-save.js';
-
 import { sectionPDF } from './tools/section-pdf.js';
 
-export default defineConfig({
-
-    base: './',
-    plugins: [layoutSave(), sectionPDF()],
-
-    server: {
-        host: '127.0.0.1',
-        port: 5173,
-        strictPort: true,
-        // Dev mode reads these files from disk through the save plugin. Saving
-        // layout tweaks must not reload the current editor or reset undo history.
-        watch: { ignored: ['**/layout.overrides.json', '**/.wuli-edit-*.tmp'] }
-    },
-
-    build: {
-        outDir: 'dist',
-
-        rolldownOptions: {
-            input: {
-                home: fileURLToPath(
-                    new URL('./index.html', import.meta.url)
-                ),
-
-                kinematicsChapter: fileURLToPath(
-                    new URL('./courses/mechanics/kinematics/index.html', import.meta.url)
-                ),
-
-                kinematics12: fileURLToPath(
-                    new URL('./courses/mechanics/kinematics-1-2/index.html', import.meta.url)
-                ),
-
-                kinematics11: fileURLToPath(
-                    new URL('./courses/mechanics/kinematics-1-1/index.html', import.meta.url)
-                ),
-
-                kinematics13: fileURLToPath(
-                    new URL('./courses/mechanics/kinematics-1-3/index.html', import.meta.url)
-                ),
-
-                kinematics14: fileURLToPath(
-                    new URL('./courses/mechanics/kinematics-1-4/index.html', import.meta.url)
-                ),
-
-                kinematics15: fileURLToPath(
-                    new URL('./courses/mechanics/kinematics-1-5/index.html', import.meta.url)
-                ),
-
-                kinematics16: fileURLToPath(
-                    new URL('./courses/mechanics/kinematics-1-6/index.html', import.meta.url)
-                ),
-
-                vibrationsChapter: fileURLToPath(
-                    new URL('./courses/mechanics/vibrations/index.html', import.meta.url)
-                ),
-
-                vibrations61: fileURLToPath(
-                    new URL('./courses/mechanics/vibrations-6-1/index.html', import.meta.url)
-                ),
-
-                vibrations62: fileURLToPath(
-                    new URL('./courses/mechanics/vibrations-6-2/index.html', import.meta.url)
-                ),
-
-                vibrations63: fileURLToPath(
-                    new URL('./courses/mechanics/vibrations-6-3/index.html', import.meta.url)
-                ),
-
-                thinFilm: fileURLToPath(
-                    new URL(
-                        './courses/optics/thin-film/index.html',
-                        import.meta.url
-                    )
-                )
-            }
+export default defineConfig(({mode}) => {
+    const book=catalog();
+    const {fonts,layoutFiles}=book;
+    const input={...book.inputs};
+    if (mode==='release') {
+        for(const l of book.lessons) if(l.status==='draft') {
+            delete input[l.id];
+            delete layoutFiles[l.id];
         }
     }
+    return {
+        base:'./',
+        define:{__WULI_REGISTRY__:JSON.stringify({fonts,layoutFiles})},
+        plugins:[directory(book),layoutSave(book),sectionPDF(book)],
+        server:{
+            host:'127.0.0.1', port:5173, strictPort:true,
+            // Saving a layout must not reset editor selection or undo history.
+            watch:{ignored:['**/layout.overrides.json','**/.wuli-edit-*.tmp']}
+        },
+        build:{outDir:'dist',rolldownOptions:{input}}
+    };
 });

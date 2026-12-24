@@ -33,6 +33,54 @@
 
 高难度科学与艺术任务应投入充分思考。保持主动审美判断，认真分析教师反馈的依据；有更好的方案时可用真实作品和渲染比较说明理由，不机械迎合，也不让争论妨碍明确任务。
 
+### 八个聊天并行备课（接手前先读）
+
+一个聊天负责一章，编号以教师分配为准。公共框架维护者可以同时承担一章。两种工作分别使用框架分支和章节分支，分别测试和提交。八个聊天不必等待彼此完成。聊天之间通过 GitHub 的正式源码、提交和章节记录交接，不假定能读取其他聊天的上下文。
+
+| 工作 | 分支约定 | 修改范围 |
+|---|---|---|
+| 第 N 章课件 | `work/chapter-01`、`work/chapter-02`，依章号类推 | 本章目录、所属各节、章内素材及测试 |
+| 共享字体 | 跟随添加者的章节分支 | 仅新增完整的 `shared/fonts/<新代号>/` |
+| 公共框架 | `work/framework` 或 `qa/framework-<任务>` | 播放器、编辑器、自动发现、首页、主题、工具、工作流、总 README |
+| 视觉试验 | `qa/chapter-02-<任务>` 等唯一名称 | 临时采集和对比，试验代码不得进入正式提交 |
+
+1. 开工先读最新 main，核对教师指定的章号、目标节、上次已验收的页面、课件目录及排版记录。未分配的章节不自行认领。第一章现用 kinematics，第六章现用 vibrations，沿用原路径。章节聊天不改其他章节、公共组件、根目录配置和公共测试脚本。框架维护者另开提交处理跨章节需求。
+2. 每一章可以在自己的目录内维护 PROGRESS.md，写明已完成页、下一页、待核对的教材问题及实测提交。章内测试和素材来源记录也放在本章，不要让八个聊天反复改同一份总表。沿用稳定的页面和元素 ID，保留教师的 layout.overrides.json。
+3. 一次只验收一页。章节分支保留可发布的代码。需要日志截图时，从最新候选另建临时分支，按第七节操作。章节分支不得强推回退。再次使用旧分支前，先把最新 main 的变化合入，核对实际差异。若已有试验代码或章节边界不清，直接从最新 main 新建独立的 QA 分支。
+4. 教师授权直接更新时，按第七节 E 将本次正式文件应用在最新 main 上。写前核对父提交，更新引用使用 expected_sha 和 force:false。其他聊天抢先提交时，重新读取最新版、检查同路径修改、重放本章修改并重测。不同目录可以保留双方成果，同一路径有分歧时逐项合并，无法判定的教师修改保留并说明。不要以旧仓库快照替换 main，不要合并带临时测试的分支。
+5. 写完读回 main 和本次文件，核对对应 SHA 的 Actions。报告页面、提交、实测范围与遗漏。未合入 main 的字库和章节不会自动出现在其他分支中，其他聊天开始下一轮时同步即可。
+
+**新增章节和小节**
+
+在云端工作副本安装依赖后运行下列命令。示例仅说明创建方式，章号、节名和发布状态以教师确认的教材目录为准。已有目录不会被覆盖。
+
+```bash
+npm run new -- chapter mechanics dynamics 2 "牛顿运动定律"
+npm run new -- lesson mechanics dynamics 2 1 "牛顿第一定律"
+npm run dev
+npm run test:chapter -- 2
+npm run test:chapter -- dynamics-2-1
+```
+
+- 目录层级固定为 `courses/<学科代号>/<章或节代号>/`，代号在全站唯一，使用小写英文、数字和连字符。章目录有 chapter.json 和 index.html，节目录有 lesson.json、index.html 和 layout.overrides.json。脚手架只给出起点，章节美术和课堂内容需要单独设计。仅有 GitHub 接口时可照 tools/new-course.mjs 的模板一次提交该组文件。
+- 章节目录保留 `<ol class="chapter-sections"><!-- wuli:sections --></ol>` 和公共 section-export.js。首页自动列出新增章。每节入口调用 createSlides，每张幻灯片提供稳定、唯一的 id。播放、编辑、静态保存结果、测试和导出统一使用这些入口。新节不修改 vite.config.js、首页、编辑器白名单或公共排版加载器。
+- lesson.json 示例为 `{"chapter":2,"section":1,"title":"牛顿第一定律","status":"draft"}`。draft 用于制作，有直接预览网址，目录不展示，发布包不包含该课件入口。pending 用于已有的待发布说明页。published 才加入可播放目录和 PDF 生成。将待发布页升级为课件时，在原目录补充排版文件、替换页面、更新状态，保留旧网址。标题断行可提供 phrases 数组，各项连起来须等于 title。
+- 浏览器通过开发服务器打开课件进行编辑。保存后确认排版文件进入正式提交。修改登记文件后开发服务会重载，先保存正在编辑的内容。跨节复用的代码或素材应由框架维护者放入 shared，确保发布时相应 PDF 缓存失效。
+
+**共享字体**
+
+在编辑器中选择文字元素或拖选局部内容，使用“字体库”搜索名称、分类或代号，在“字体”下拉栏选字并查看数字、英文和希腊字母样张。清空搜索可查看所有分组。系统字体在不同设备可能回退。跨设备需要固定字形时优先使用仓库托管的 WOFF2。KaTeX 公式保留原有数学排版。
+
+每个聊天都可以按需增加字体。先查 main 和 [字库说明](shared/fonts/README.md)，核对网页分发、PDF 嵌入许可和来源。一个新目录包含 font.json、LICENSE 和字重文件。禁止删除、覆盖、复用旧代号、替换原有字形或改变其他章节的默认字体。升级字体另用新代号。构建时自动发现，编辑器和排版保存共用同一张字体表。浏览器按实际字形需求加载，新增选项无需给所有页面预加载字库。
+
+**按章测试与发布**
+
+- `npm run test:chapter -- 6` 检查指定章。`npm run test:chapter` 检查所有已制作的课件，逐步核对页面和片段顺序。它不能替代真实截图审查。原有 `npm run test:slides` 和第六章专项回归继续保留。
+- Slide readability 按提交差异选章。work/chapter-NN 的越界修改会导致测试失败。涉及公共代码时执行全站分步检查和原有专项测试。CI 结果是审核信号，直接写 main 的聊天仍须遵守上述边界。
+- `npm run build` 配合 `npm run preview` 供本机预览。开发和预览服务器支持通过已安装的 Chrome、Edge 或 Playwright Chromium 即时生成 PDF。缺少可用浏览器时运行 `npx playwright-core install chromium`。右键章节目录中的小节标题，选择“导出整节 PDF”。每个放映步骤生成一张横向 16∶9 页面。
+- 正式托管使用 `npm run release`，再运行 `node tools/check-static.mjs`。前者生成静态网页和每节的 lesson.pdf，后者用独立子路径模拟纯静态站点并验证下载。仅上传 dist 内的全部内容并保留目录结构。静态站点提供播放、交互和 PDF 下载，编辑器和写入接口只在本地制作环境启用。不要将 Vite 开发服务器直接对外开放。
+- main 上的课程、框架或构建代码更新后，WULI static site 自动打包，也可以手动触发。Actions 中的 wuli-site 压缩包保留 7 天。未变化的小节可复用 PDF 缓存。需要全量重建时清理 node_modules/.cache/wuli-pdf 后重新生成。发布包准备好后再接入教师指定的托管服务，打包不会自动公开上线。
+
 ## 四、L4 科学美学标准
 
 **每一页都以 L4 为常规创作目标，而非只把封面做好。**
@@ -217,7 +265,7 @@ store('finalFiles',finalFiles);
 
 首次执行 `publish(branch,base,qaFiles,message,true)`，把返回值保存为 qaSha。后续以已验证的上轮 qaSha 为父提交，调用 `publish(branch,qaSha,qaFiles,message)`。引用冲突时读回远端，检查差异后重新应用并验证，禁止强推。只创建 Git 对象而未更新分支不会触发 push。
 
-当前 `Slide readability` 在 push／pull request 触发，job 为 `contrast`。Ubuntu 检出源码，设置 Node 24，在运行器内将锁文件镜像地址替换为 npm 官方源，执行 `npm ci`、`npx --no-install playwright-core install --with-deps chromium`、`npm run test:slides`。脚本自行构建并启动开发与预览服务，服务端口由脚本选择。无需外部浏览器连接运行器。
+当前 `Slide readability` 在 push／pull request 触发，job 为 `contrast`。Ubuntu 检出源码，设置 Node 24，在运行器内将锁文件镜像地址替换为 npm 官方源，执行 `npm ci`、`npx --no-install playwright-core install --with-deps chromium`、`node tools/check-changes.mjs`。公共测试脚本自行构建并启动开发与预览服务，服务端口由脚本选择。无需外部浏览器连接运行器。
 
 #### D. 找到本次运行，取回并打开截图
 
@@ -345,7 +393,7 @@ for (const id of [0,1,2,3,4,5,6]) {
 
 只有实际渲染、自审及相关功能检查通过，才按授权提交正式源码和素材。能直接使用 Git 时核对 diff、commit 后 fast-forward push；使用 GitHub 插件时核对最新父提交、构造相关变更并更新 `main`，提交后读回确认。不把工作中的备选稿、浏览器缓存或临时截图提交到仓库。
 
-仓库的 [Slide readability](.github/workflows/slide-regression.yml) Action 由 push／pull request 触发，在 GitHub 运行器安装依赖和 Chromium，执行 `npm run test:slides`；应查看实际运行日志和结论。正式脚本负责回归检查，不会自动回传画面。纯远端创作时按本章第 2 节在临时分支额外采集截图。若失败，定位原因、修正并重新验证；不得把失败或仍在排队的测试称为通过。
+仓库的 [Slide readability](.github/workflows/slide-regression.yml) Action 由 push／pull request 触发，在 GitHub 运行器安装依赖和 Chromium，运行 `node tools/check-changes.mjs` 按变更范围选择测试。应查看实际运行日志和结论。正式脚本负责回归检查，不会自动回传画面。纯远端创作时按本章第 2 节在临时分支额外采集截图。若失败，定位原因、修正并重新验证；不得把失败或仍在排队的测试称为通过。
 
 交付时给出真实渲染成果、修改说明、测试结论、提交编号与未验证范围。教师在已有本地仓库中执行 `git pull --ff-only origin main`，必要时重新安装依赖，再通过 `npm run dev` 查看正式课件。本地有未提交修改时先检查差异，不强制覆盖。
 
