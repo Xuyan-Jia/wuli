@@ -1,0 +1,22 @@
+#th-8-3-01{--jo-book:"Songti SC","Noto Serif CJK SC",serif;background:radial-gradient(ellipse at 26% 50%,#184053,#091e2b 55%,#06141f);color:#fff6df;font:40px/1.58 var(--jo-book)}
+#jo-kicker,#jo-title,#jo-device,#jo-copy,#jo-feedback,#jo-nav,#jo-foot{position:absolute;left:86px}
+#jo-kicker{top:59px;color:#ffcf91;font-size:28px;letter-spacing:3px}
+#th-8-3-01 h1{top:110px;font:600 71px/1.3 var(--jo-book);letter-spacing:2px}
+#jo-device{top:199px;left:54px;width:783px;display:block;overflow:visible}
+#jo-copy{top:252px;left:895px;width:690px}
+#th-8-3-01 h2{font:600 50px/1.4 var(--jo-book);color:#ffca8a;margin-bottom:28px}
+#th-8-3-01 .jo-eq{font-size:46px;color:#95e2e5;margin:20px 0}
+#jo-vote,#jo-nav{display:flex;gap:17px}
+#jo-vote{margin-top:49px}
+#jo-nav{top:697px;left:109px}
+#th-8-3-01 button{font:28px/1.4 system-ui;padding:6px 20px;cursor:pointer;background:transparent;color:#fff3df;border:1px solid #93b6bd;border-radius:5px}
+#th-8-3-01 #jo-vote button{font:40px/1.5 var(--jo-book);padding:6px 24px}
+#th-8-3-01 button[aria-pressed=true]{color:#102630;background:#ffe1ae}
+#th-8-3-01 button:hover{outline:2px solid #f0ab62;outline-offset:3px}
+#th-8-3-01 #jo-feedback{top:61px;left:auto;right:85px;color:#99e2e6;font-size:34px}
+#jo-foot{top:764px;right:86px;border-top:2px solid #63818b;padding-top:21px}
+#jo-steps,#jo-copy>div,#jo-foot p,.jo-heat,.jo-work{display:none}
+#th-8-3-01[data-mode="0"] :is(#jo-question,#jo-foot p:first-child),
+#th-8-3-01[data-mode="1"] :is(#jo-warm,.jo-heat,#jo-foot p:nth-child(2)),
+#th-8-3-01[data-mode="2"] :is(#jo-stir,.jo-work,#jo-foot p:nth-child(3)),
+#th-8-3-01[data-mode="3"] :is(#jo-end,#jo-foot p:last-child){display:block}
