@@ -24,3 +24,8 @@ P01　吴百诗上册印刷第160–161页，原课件气体状态参量和平�
 - [LearnChemE](https://learncheme.com/simulations/thermodynamics/thermo-1/ideal-gas-law/) 和 [PhET](https://phet.colorado.edu/zh_CN/simulations/gas-properties) 借鉴固定一个量、对照其余量。
 - [玻意耳实验演示](https://spademos.umn.edu/4E20.25) 与 [实验视频](https://www.youtube.com/watch?v=Jl6xNZuFQN4) 启发体积倍变的预测。
 - [瓦特示功器](https://collection.sciencemuseumgroup.org.uk/objects/co51439) 参考记录纸的刻线层级，用冷暖两条双曲线组织画面。
+
+## P05　混合理想气体与道尔顿分压定律
+教材上册第162页、原课件第11页。用固定容积、恒温的氦氖思想实验对照两种分压。每个符号代表相同数量的原子，位置仅作示意，绝对压强按总粒子数比例计算。原创 SVG 与交互，无外部媒体依赖。
+- [Dalton 分压交互图](https://dmccreary.github.io/chemistry/sims/dalton-law-partial-pressure/main.html) 与 [UPV 课程视频](https://www.youtube.com/watch?v=XxWTkHlR2oI) 启发分别观察组分、预测再切换的教学顺序。
+- [道尔顿《化学哲学新体系》图版](https://digital.sciencehistory.org/works/ff365590j/viewer/41687j10p) 参考用不同圆形符号区分组分，氦氖符号为本页自定；[耶鲁色彩研究](https://whc.yale.edu/interaction-of-color-by-josef-albers) 参考冷暖色与背景对比。

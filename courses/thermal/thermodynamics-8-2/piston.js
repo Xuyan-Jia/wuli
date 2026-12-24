@@ -1,3 +1,4 @@
+import {bindDalton} from './dalton.js';
 import {bindPV} from './pv.js';
 import {bindScale} from './scale.js';
 import {bindBalance} from './balance.js';
@@ -48,3 +49,5 @@ bindBalance(deck);
 bindScale(deck);
 
 bindPV(deck);
+
+bindDalton(deck);

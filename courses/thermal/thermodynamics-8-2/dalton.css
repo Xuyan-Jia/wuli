@@ -1,0 +1,25 @@
+#th-8-2-05{--dal-book:"Songti SC","Noto Serif CJK SC",serif;background:#faf5e9;color:#153747;font:40px/1.55 var(--dal-book)}
+#dal-tag,#dal-title,#dal-lab,#dal-copy,#dal-key,#dal-nav,#dal-foot{position:absolute;left:86px}
+#dal-tag{top:58px;letter-spacing:3px;font-size:28px;color:#99401d}
+#th-8-2-05 h1{top:111px;font:600 68px/1.34 var(--dal-book)}
+#dal-lab{top:211px;left:58px;width:875px;display:block}
+#dal-copy{top:252px;left:976px;width:605px}
+#th-8-2-05 h2{font:600 49px/1.4 var(--dal-book);margin-bottom:23px}
+#th-8-2-05 .dal-big{font:65px/1.32 KaTeX_Main,serif;margin:15px 0}
+#th-8-2-05 b,#dal-key span:first-child,#dal-onlyhe h2{color:#076772;font-weight:500}
+#th-8-2-05 em,#dal-key span:last-child,#dal-onlyne h2{font-style:normal;color:#ac411c}
+#th-8-2-05 .dal-eq{font-size:43px;margin:26px 0}
+#th-8-2-05 #dal-sum{font:51px/1.4 KaTeX_Main,serif;margin:19px 0}
+#dal-key{top:665px}
+#dal-nav,#dal-ratios{display:flex;gap:13px}
+#dal-nav{top:667px;left:382px}
+#th-8-2-05 button{background:transparent;color:#183947;cursor:pointer;border:1.5px solid #708489;border-radius:5px;font:29px/1.4 system-ui;padding:8px 19px}
+#th-8-2-05 #dal-ratios button{font:40px/1.3 KaTeX_Main,serif}
+#th-8-2-05 button:hover{outline:2px solid #b75a24;outline-offset:3px}
+#th-8-2-05 button[aria-pressed=true]{background:#153747;color:#fff6e1}
+#dal-foot{top:761px;right:86px;border-top:2px solid #a4afab;padding-top:21px}
+#dal-copy>div,#dal-foot p,#dal-steps{display:none}
+#th-8-2-05[data-dal="0"] :is(#dal-start,#dal-foot p:first-child),
+#th-8-2-05[data-dal="1"] :is(#dal-onlyhe,#dal-foot p:nth-child(2)),
+#th-8-2-05[data-dal="2"] :is(#dal-onlyne,#dal-foot p:nth-child(3)),
+#th-8-2-05[data-dal="3"] :is(#dal-both,#dal-foot p:last-child){display:block}

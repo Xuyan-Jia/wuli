@@ -8,7 +8,8 @@
 <link rel="stylesheet" href="./piston.css">
 <link rel="stylesheet" href="./balance.css">
 <link rel="stylesheet" href="./scale.css">
-<link rel="stylesheet" href="./pv.css"></head>
+<link rel="stylesheet" href="./pv.css">
+<link rel="stylesheet" href="./dalton.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-2-01" data-phase="0">
@@ -213,6 +214,66 @@
 </div>
 <div id="pv-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">教材第162页式（8.2），原课件8–9页。一般状态方程写作 f(p,V,T)=0。这里采用克拉伯龙方程，p 是绝对压强，T 用 K，V 用立方米，p 用 Pa。实际气体在低密度、远离液化时常可近似。图中按平衡态或准静态过程讨论；阴影是该点的 pV，不是过程功。先让学生预测，再翻步。A 与 B 同温、B 与 C 等容、A 与 C 等压；从 A 等压到 C 与经 B 到 C 终态相同。为习题第4题读图做准备，此处温度比例与原题不同。</aside>
+</section>
+<section id="th-8-2-05" data-dal="0">
+<div id="dal-tag">§ 8.2　混合理想气体　·　道尔顿分压定律</div>
+<h1 id="dal-title">同一只容器，两种气体各占多大体积？</h1>
+<svg id="dal-lab" viewBox="0 0 880 440" role="img" aria-label="固定容积的透明气室与绝对压强表。实心圆代表氦，带心圆代表氖。">
+<defs>
+<linearGradient id="dal-glass" x2="0" y2="1"><stop stop-color="#90b2b1"/><stop offset=".1" stop-color="#fffef4"/><stop offset=".4" stop-color="#d6edeb"/><stop offset=".89" stop-color="#c8dedd"/><stop offset="1" stop-color="#7c9e9f"/></linearGradient>
+<linearGradient id="dal-metal"><stop stop-color="#614329"/><stop offset=".19" stop-color="#c69e5a"/><stop offset=".4" stop-color="#fff3bf"/><stop offset=".7" stop-color="#b38954"/><stop offset="1" stop-color="#573e29"/></linearGradient>
+<linearGradient id="dal-rim" x2=".85" y2="1"><stop stop-color="#57412d"/><stop offset=".24" stop-color="#fce3a4"/><stop offset=".5" stop-color="#aa7739"/><stop offset=".78" stop-color="#694324"/><stop offset="1" stop-color="#ebca82"/></linearGradient>
+<radialGradient id="dal-face"><stop stop-color="#21485a"/><stop offset=".9" stop-color="#112e3d"/><stop offset="1" stop-color="#081c24"/></radialGradient>
+<pattern id="dal-hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1H5" stroke="#48321c" opacity=".38"/></pattern>
+<g id="dal-cap"><rect width="32" height="320" rx="6" fill="url(#dal-metal)"/><rect y="25" width="32" height="270" fill="url(#dal-hatch)"/><path d="M0 25H32M0 295H32" stroke="#554026" stroke-width="3"/></g>
+<g id="dal-ne"><circle r="12" fill="#fff6dc" stroke="#b5481e" stroke-width="4"/><circle r="4" fill="#b5481e"/></g>
+<g id="dal-he"><circle r="11" fill="#086976"/><path d="M-6-3Q-4-7 0-7" stroke="#b0e5df" stroke-width="2" fill="none"/></g>
+</defs>
+<rect x="485" y="197" width="94" height="34" fill="url(#dal-rim)" stroke="#725438" stroke-width="2"/>
+<rect x="31" y="64" width="460" height="300" fill="url(#dal-glass)" stroke="#416166" stroke-width="3"/>
+<path d="M44 76H480M44 350H480" stroke="white" stroke-width="4" opacity=".75"/>
+<use href="#dal-cap" x="9" y="54"/><use href="#dal-cap" x="478" y="54"/>
+<g id="dal-particles"></g>
+<g transform="translate(699 214)">
+<circle r="160" fill="url(#dal-rim)" stroke="#563d27" stroke-width="2"/>
+<circle r="148" fill="url(#dal-face)" stroke="#f7da9f" stroke-width="2"/>
+<g id="dal-ticks"></g>
+<path id="dal-needle" d="M-6 16L-3-57 0-82 3-57 6 16Z" fill="#ffbd62"/>
+<circle r="12" fill="url(#dal-rim)" stroke="#eacf9a" stroke-width="2"/>
+<g text-anchor="middle" font-family="KaTeX_Main,serif" fill="#fff2cf"><text id="dal-number" y="75" font-size="56">100</text><text y="114" font-size="35">kPa</text></g>
+</g>
+<path d="M41 380v20m0-10H478m0-10v20" stroke="#305264" stroke-width="2"/>
+<rect x="223" y="375" width="72" height="49" fill="#faf5e9"/>
+<text x="259" y="409" text-anchor="middle" font-family="KaTeX_Main,serif" font-size="46" font-style="italic" fill="#163949">V</text>
+</svg>
+<div id="dal-copy">
+<div id="dal-start"><h2>一瓶混合气体</h2>
+<p>氦与氖的物质的量之比为</p>
+<p class="dal-big"><b>3</b> ∶ <em>1</em></p>
+<p>若只留下氦，保持温度不变，<br>压强表会指向哪里？</p></div>
+<div id="dal-onlyhe"><h2>只留下氦</h2>
+<p>氦充满容器，\(\nu_{\rm He}=m_{\rm He}/M_{\rm He}\)。</p>
+<p class="dal-eq">\(\displaystyle p_{\rm He}=\frac{\nu_{\rm He}RT}{V}\)</p>
+<p class="dal-big"><b>75 kPa</b></p></div>
+<div id="dal-onlyne"><h2>只留下氖</h2>
+<p>氖充满容器，\(\nu_{\rm Ne}=m_{\rm Ne}/M_{\rm Ne}\)。</p>
+<p class="dal-eq">\(\displaystyle p_{\rm Ne}=\frac{\nu_{\rm Ne}RT}{V}\)</p>
+<p class="dal-big"><em>25 kPa</em></p></div>
+<div id="dal-both"><h2>道尔顿分压定律</h2>
+<p class="dal-eq">\(\displaystyle p=\sum_i p_i=\frac{RT}{V}\sum_i \nu_i\)</p>
+<p id="dal-sum"><b>75</b> + <em>25</em> = 100 kPa</p>
+<div id="dal-ratios" data-no-advance><button>3 ∶ 1</button><button>1 ∶ 1</button><button>1 ∶ 3</button></div></div>
+</div>
+<div id="dal-key"><span>● 氦</span>　<span>◉ 氖</span></div>
+<div id="dal-nav" data-no-advance><button>混合</button><button>只留氦</button><button>只留氖</button><button>改变配比</button></div>
+<div id="dal-foot">
+<p>两种理想气体处于热平衡。每个符号代表相同数量的原子。</p>
+<p>分压是该组分在相同温度下，单独占据整个容器时产生的压强。</p>
+<p>同温、同体积时，分压之比等于物质的量之比，\(p_{\rm He}:p_{\rm Ne}=3:1\)。</p>
+<p>各组分对器壁的平均作用力相加。温度、体积和总物质的量不变，总压不变。</p>
+</div>
+<div id="dal-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材上册第162页式（8.3）及原课件第11页。各组分互不反应，视为理想气体，忽略重力。绝对压强表，刻度每小格5 kPa。切换时只比较同一温度、同一容积的平衡态，保留组分的物质的量不变。图标仅表数量，不表原子大小。混合时各组分对器壁的平均作用力相加，故总压为分压之和。νᵢ=mᵢ/Mᵢ，分压占总压的比例等于摩尔分数。最后三个按钮给出氦与氖的物质的量之比，先请学生预测，再切换验证。</aside>
 </section>
 </div></div>
 <script type="module" src="./piston.js"></script></body></html>
