@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./drizzle.css">
 <link rel="stylesheet" href="./strobe.css">
 <link rel="stylesheet" href="./shelter.css">
+<link rel="stylesheet" href="./wind.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -282,6 +283,59 @@
   </div>
   <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
   <aside class="notes">选自《第一章 质点运动学》课件第 127 页，呼应 §1.6 P03 和吴百诗《大学物理》上册式（1.55）。每一档表示独立的匀速稳态。挡板足够宽，点状雨滴等速，碰到挡板即被截住。虚线为极限轨迹，恰好经过顶端的雨滴被挡住。d 为几何遮雨长度，可超过木板长度。蓝色段表示当前能直接淋到雨的范围，不追踪积水。末步为变式。课堂模型不作为实际驾驶建议。原创绘图和交互，教学参考 https://www.construct.net/en/free-online-games/rain-man-problemrelative-65331/play 和 https://www.youtube.com/watch?v=65--5xP1zYE 。车辆造型参考 https://commons.wikimedia.org/wiki/File:GMC_W4500_dblcab.jpg ，夜雨配色参考川濑巴水《新大桥》 https://collections.lacma.org/object/88120 。</aside>
+</section>
+<section class="anemo" id="mk-1-6-06" data-step="0" data-background-color="#f4eedc">
+  <header>§ 1.6　相对运动　 /　 速度变换的应用<span>06　 /　 两次测风</span></header>
+  <h1>走快了，风就转向了吗？</h1>
+  <div class="an-lab">
+    <canvas width="1700" height="1100" aria-label="上北下南的速度图，右方为东。金色为人的对地速度，青色为风对人的速度，白色为风对地的速度。"></canvas>
+    <div class="an-controls"><button class="an-flow">播放</button><div class="an-presets"><button>向东 4 km/h</button><button>向东 8 km/h</button></div><div class="an-speed" hidden><label for="an-u">向东</label><input id="an-u" type="range" min="0" max="10" step=".5" value="4"><output></output></div></div>
+    <div class="an-key" hidden>金色　人对地　　　青色　风对人　　　白色　风对地</div>
+  </div>
+  <div class="an-story">
+    <div>
+      <h2>同一阵风，两次观测</h2>
+      <p>地面上的风保持不变。一个人向东走，速度为 4 km/h 时，感觉风从正北吹来。速度加倍后，感觉风从东北吹来。</p>
+      <p>第二次观测时，空气相对人向哪里运动？</p>
+      <div class="an-vote"><button>东北</button><button>西南</button><button>东南</button></div>
+      <small aria-live="polite">切换两档速度，观察气流箭头。</small>
+    </div>
+    <div hidden>
+      <h2>第一次，锁定东西分量</h2>
+      <p>向东、向北为正，速度单位为 km/h。设风对地速度为 \(\vec v\)，人对地速度为 \(\vec u\)。</p>
+      <strong>\(\vec v\,'=\vec v-\vec u\)</strong>
+      <p>风从正北来，空气相对人正向南运动，东西分量为零。</p>
+      <strong>\(v_x-4=0\quad\Rightarrow\quad v_x=4\)</strong>
+      <small>风速矢量的终点在青色射线上。南北分量还不能确定。</small>
+    </div>
+    <div hidden>
+      <h2>第二次，找两条射线的交点</h2>
+      <p>人向东加速到 8 km/h。风从东北来，空气相对人向西南运动。</p>
+      <strong>\(v'_x=4-8=-4\)</strong>
+      <p>正西南与正南夹角为 \(45^\circ\)，两个分量等大且都为负。人没有南北方向的速度，因此</p>
+      <strong>\(v_y=v'_y=-4\)</strong>
+      <small>两条射线相交于 P，给出同一个对地风速矢量的终点。</small>
+    </div>
+    <div hidden>
+      <h2>风吹向东南，来自西北</h2>
+      <p>把人的速度和风相对人的速度首尾相接，两次都得到同一支白色箭头。</p>
+      <strong>\(\vec v=\vec u+\vec v\,'=(4,-4)\)</strong>
+      <strong>\(|\vec v|=\sqrt{4^2+(-4)^2}=4\sqrt2\)</strong>
+      <p>地面风速约为 <b>5.66 km/h</b>。空气向东偏南 \(45^\circ\) 运动。</p>
+      <small>切换两次观测，比较两种拼法。按来向命名，这是西北风。</small>
+    </div>
+    <div hidden>
+      <h2>怎样走，感到的风最小？</h2>
+      <p>仍向东走。拖动滑块，找出让相对风速最小的行进速度。</p>
+      <strong>\(\displaystyle |\vec v\,'|=\sqrt{(4-u)^2+4^2}\)</strong>
+      <div class="an-live"></div>
+      <small class="an-hint"></small>
+      <button class="an-check" aria-expanded="false">查看解释</button>
+      <div class="an-proof" hidden>当 \(u=4\,\mathrm{km/h}\) 时，东西分量抵消。空气仍向南运动，所以最小相对风速为 4 km/h。</div>
+    </div>
+  </div>
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <aside class="notes">据《第一章 质点运动学》课件第 128 页及吴百诗《大学物理》上册第 19 页式（1.55）。两次观测之间对地风速矢量恒定。第一步罗盘只表示方向，气流向下或左下，箭头指去向。第二、三步从人的对地速度矢量终点沿相对风速方向作射线，射线不表示已知大小。第四步切换两组三角形，末步令 u=0 可直接观察对地风。教学参考 https://www.starpath.com/freeware/truewind.pdf 、https://www.youtube.com/watch?v=0yJyU8wPh3A 、https://www.nauticed.org/sailing-simulator/ 。原创罗盘与流线参考 https://guides.loc.gov/nautical-charts/portolan-charts 、https://www.sixes.net/projects/windmap/ 。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
