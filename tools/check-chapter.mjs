@@ -38,6 +38,35 @@ try{
             }
             assert(await next.isDisabled());
             assert.deepEqual(errors,[]);
+if(l.id==='mechanical-waves-7-1'){
+ async function shot(id){
+ await tab.waitForTimeout(390);
+ const data=(await tab.screenshot({type:'jpeg',quality:88})).toString('base64');
+ for(let i=0;i<data.length;i+=6000)console.log('SHOT'+id+'_'+i+' '+data.slice(i,i+6000));
+ }
+
+ const state=i=>tab.locator('#mw-7-1-04.present[data-step="'+i+'"]').waitFor({timeout:4000});
+ for(let i=3;i>=0;i--){
+   await state(i);await shot(i);await tab.keyboard.press('ArrowLeft');
+ }
+ await tab.locator('#mw-7-1-03.present[data-step="2"]').waitFor();
+ await tab.keyboard.press('ArrowRight');
+ for(const k of [0,2]){
+   await state(k);
+   for(let j=0;j<4;j++){
+     const btn=tab.locator('#ph-point-'+(2+k/2+j));
+     assert.equal(await btn.innerText(),'?');
+     await btn.click();
+     assert.equal(await btn.innerText(),['π/2','π','3π/2','2π'][j]);
+     if(k===2&&j===1)await shot(4);
+     await btn.click();assert.equal(await btn.innerText(),'?');
+   }
+   await tab.keyboard.press('ArrowRight');await state(k+1);
+   if(!k)await tab.keyboard.press('ArrowRight');
+ }
+ await tab.setViewportSize({width:1024,height:768});await shot(5);
+ assert.deepEqual(errors,[]);console.log('PHASE verified');
+}
             console.log(l.id,states.length,'张',states.reduce((n,s)=>n+s.steps,0),'步');
         }finally{await tab.close();}
     }
