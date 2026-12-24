@@ -1,0 +1,39 @@
+#mv-6-1-02{
+  --serif:"Songti SC","Noto Serif CJK SC","SimSun",serif;
+  --blue:#025c76;--rust:#ac4024;
+  color:#142f36;background:#f7f2e6;font-family:Georgia,"Times New Roman",var(--serif);
+}
+#mv-6-1-02 header{position:absolute;top:54px;left:80px;right:80px;display:flex;justify-content:space-between;font:26px/1.3 var(--serif);letter-spacing:2px;color:#526465}
+#mv-6-1-02 h1{position:absolute;left:76px;top:98px;font:600 68px/1.3 var(--serif);letter-spacing:1px}
+#mv-6-1-02 .wave-sheet{position:absolute;top:277px;left:61px;width:908px;height:480px;overflow:visible}
+#mv-6-1-02 .wave-label{font:34px Georgia,"Times New Roman",serif;fill:#263f44;text-anchor:middle}
+#mv-6-1-02 .wave-key{position:absolute;left:117px;top:207px;display:flex;gap:58px;font-size:40px;font-weight:600}
+#mv-6-1-02 .wave-key span::before{content:"";display:inline-block;width:58px;vertical-align:middle;margin-right:14px;border-top:6px solid}
+#mv-6-1-02 .wave-key .tone-b::before{border-top-style:dashed}
+#mv-6-1-02 .wave-key output{display:inline-block;text-align:right;font-size:38px;width:176px;font-weight:400}
+#mv-6-1-02 .tone-a{color:var(--blue)}
+#mv-6-1-02 .tone-b{color:var(--rust)}
+#mv-6-1-02 .wave-side{position:absolute;top:215px;left:1000px;width:550px}
+#mv-6-1-02 h2{font:600 44px/1.4 var(--serif);color:var(--blue);margin-bottom:24px}
+#mv-6-1-02 p{font-size:41px;line-height:1.55}
+#mv-6-1-02 .wave-math{margin:12px 0 20px;font-size:40px}
+#mv-6-1-02 .wave-ask,#mv-6-1-02 .wave-rule,#mv-6-1-02 .wave-proof{display:none}
+#mv-6-1-02[data-beat="0"] .wave-ask,#mv-6-1-02[data-beat="1"] .wave-rule,#mv-6-1-02[data-beat="2"] .wave-proof{display:block}
+#mv-6-1-02 button{cursor:pointer;color:inherit;background:none;font:inherit;padding:0;border:0}
+#mv-6-1-02 .wave-vote{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px;width:492px}
+#mv-6-1-02 .wave-vote button{font-size:40px;line-height:1.9;border:2px solid #8e9e96;border-radius:5px}
+#mv-6-1-02 .wave-vote button:hover{border-color:var(--blue)}
+#mv-6-1-02 .wave-vote button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+#mv-6-1-02 .wave-play{position:absolute;top:737px;left:114px;width:810px;display:flex;align-items:center;gap:22px;font-size:30px;color:var(--blue)}
+#mv-6-1-02 .wave-play input{flex:1;cursor:pointer;height:30px;accent-color:var(--blue)}
+#mv-6-1-02 .wave-play output{width:100px;text-align:center;font-size:34px}
+#mv-6-1-02 footer{position:absolute;top:794px;left:80px;right:80px;border-top:2px solid #a2b2ac;padding-top:9px}
+#mv-6-1-02 footer p{font-size:40px}
+#mv-6-1-02:not([data-beat="0"]) .wave-play{display:none}
+#mv-6-1-02:not([data-beat="0"]) .wave-sheet{top:293px}
+#mv-6-1-02:not([data-beat="0"]) .wave-key{top:224px}
+#mv-6-1-02 .wave-key span{display:inline-flex;align-items:center;line-height:1.3}
+#mv-6-1-02 .wave-key output{padding-top:5px;font-size:40px;font-variant-numeric:tabular-nums}
+#mv-6-1-02 .wave-play input{appearance:none;background:transparent}
+#mv-6-1-02 .wave-play input::-webkit-slider-runnable-track{height:6px;background:#7a999c;border-radius:4px}
+#mv-6-1-02 .wave-play input::-webkit-slider-thumb{appearance:none;background:var(--blue);width:26px;height:26px;border-radius:50%;margin-top:-10px}

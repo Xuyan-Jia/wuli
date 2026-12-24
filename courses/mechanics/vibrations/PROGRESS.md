@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01 已制作，§6.2、§6.3 保留待发布入口。下一页从往复运动引出简谐振动的正弦判据，辨析周期运动与简谐振动。
+§6.1 P01–P02 已制作。下一页从理想弹簧振子的受力分析引出简谐振动的动力学方程。
 
 ## 对照资料
 
@@ -20,3 +20,13 @@
 - 自审时拖动至 1 s、3 s，检查 ±A、速度归零和图线极值。检查暂停、复位、放映末步和反向切换。
 - [oPhysics 弹簧振子](https://www.ophysics.com/w1.html) 启发交互观察。[PhET 弹簧模拟](https://phet.colorado.edu/en/simulations/masses-and-springs) 启发平衡位置与参照标记。[MIT 气垫导轨演示](https://www.youtube.com/watch?v=amfw2nABke4) 用于观察装置结构，课堂模型简化为一个滑块。
 - [LACMA 所藏 Berenice Abbott《Bouncing Ball》](https://collections.lacma.org/object/144658) 启发暗底上的等时采样。这里把等时点标在位移图上。装置、图形与动画均为原创，未嵌入外部图片和视频。
+
+## §6.1 P02　有周期，就一定是简谐振动吗？
+
+教材印刷第 110 页 §6.1.1 定义及图 6.1，参考课件第 4 页。学校习题 1、4 后续分别用于初相、相位差。本页为原创判别题，起始相位与 P01 不同。
+
+两种振动的振幅为 4 cm，周期为 6 s。令 c=cos(2πt/T)，甲为 Ac，乙为 A(c+2c³)/3。乙对 c 严格递增，端点与零点时刻均与甲一致。由 cos 的三倍角公式，乙含三次谐波。第 1 秒甲为 2 cm，乙为 1 cm。先投票，再应用定义，最后用必要条件排除乙。一个采样点吻合不足以证明甲是简谐振动。
+
+- [PhET 波形游戏](https://phet.colorado.edu/sims/html/fourier-making-waves/1.0.2/fourier-making-waves_en.html) 启发先判断再比对的互动。[Exploratorium 沙摆](https://www.exploratorium.edu/exhibits/sand-graph) 启发用移动游标读取同一时刻的位移。
+- [MIT 简谐运动习题视频](https://learn.mit.edu/video/10977/simple-harmonic-motion-and-introduction-to-problem-solving?playlist=10976) 供备课参考。[Josef Albers 的版画 Prefatio](https://www.moma.org/collection/works/65883) 启发以细线呈现曲线间的间距。图形及代码均为原创，无外部媒体依赖。
+- 回归时检查投票不翻页，游标 0、1、3、6 s，反向返回 P01 末步和离页暂停。

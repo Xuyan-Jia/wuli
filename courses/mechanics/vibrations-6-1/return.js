@@ -1,3 +1,4 @@
+import {mountComparison} from './compare.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 const slide=document.getElementById('mv-6-1-01');
@@ -74,4 +75,5 @@ el('reset').onclick=()=>seek(0);
 for(const event of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(event,sync);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 sync();
+mountComparison(deck);
 document.documentElement.removeAttribute('data-wuli-startup');
