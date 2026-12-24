@@ -1,3 +1,4 @@
+import {bindScope} from './scope.js';
 import {bindElastic} from './elastic.js';
 import {bindStrings} from './strings.js';
 import {bindCycle} from './cycle.js';
@@ -145,5 +146,6 @@ createSlides().then(deck=>{
   bindCycle(deck);
   bindStrings(deck);
   bindElastic(deck);
+  bindScope(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }).catch(error=>{document.documentElement.dataset.wuliStartup='error';console.error(error)});
