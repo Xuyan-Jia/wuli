@@ -1,0 +1,35 @@
+#mw-7-1-02 {
+  --rust:#a93620; --sea:#075961;
+  background:linear-gradient(111deg,#f6f1e5,#fffdf5 56%,#f3eee2);
+  font-family:'Noto Serif CJK SC','Songti SC','STSong',serif;
+  color:#112f37;overflow:hidden;
+}
+#mw-7-1-02 .chain-head {
+  position:absolute;inset:48px 85px auto;display:flex;justify-content:space-between;
+  font:26px/1.5 var(--r-main-font);color:#385c61;letter-spacing:2px
+}
+#mw-7-1-02 h2 {position:absolute;top:112px;left:82px;font-size:70px;letter-spacing:2px}
+#mw-7-1-02 .chain-task {position:absolute;left:86px;top:215px;font-size:42px;line-height:1.4}
+#mw-7-1-02 i {font-family:Georgia,'Times New Roman',serif;font-style:italic}
+#mw-7-1-02 .chain-bench {position:absolute;top:279px;left:0;width:1600px;height:371px}
+#mw-7-1-02 canvas {width:1600px;height:371px;max-width:none;max-height:none}
+#mw-7-1-02 .chain-bench :is(span,i) {position:absolute;top:299px;transform:translateX(-50%);color:var(--sea);font-size:46px;line-height:1.3}
+#mw-7-1-02 .chain-bench .chain-source {left:120px;color:var(--rust);font:40px/1.4 var(--r-main-font)}
+#mw-7-1-02 .chain-a {left:545px}
+#mw-7-1-02 .chain-b {left:1055px}
+#mw-7-1-02 .chain-controls {position:absolute;inset:637px 85px auto;display:flex;align-items:center;gap:35px;font:40px/1.25 var(--r-main-font)}
+#mw-7-1-02 button {font:inherit;color:var(--sea);background:none;border:none;cursor:pointer;padding:7px 0}
+#mw-7-1-02 #chain-mode {display:flex;align-items:center;gap:16px;border-right:1px solid #9bb1ad;padding-right:36px}
+#mw-7-1-02 #chain-mode:before {content:"";width:60px;height:34px;background:radial-gradient(circle at 17px 17px,#fff 12px,transparent 13px),#637575;border-radius:20px}
+#mw-7-1-02 #chain-mode[aria-pressed=true]:before {background:radial-gradient(circle at 43px 17px,#fff 12px,transparent 13px),var(--sea)}
+#mw-7-1-02 input {flex:1;accent-color:var(--sea);height:38px;cursor:ew-resize;margin:0}
+#mw-7-1-02 button:hover {color:var(--rust)}
+#mw-7-1-02 :focus-visible {outline:3px solid var(--rust);outline-offset:4px}
+#mw-7-1-02 .chain-copy {position:absolute;inset:725px 85px auto;border-top:2px solid #abc1b9;padding-top:19px;font-size:46px;line-height:1.45}
+#mw-7-1-02 .chain-copy strong {color:var(--rust);font-weight:600}
+#mw-7-1-02 .chain-copy>* {display:none}
+#mw-7-1-02[data-linked=false] #chain-solo,
+#mw-7-1-02[data-linked=true]:not([data-step="2"]) #chain-coupled {display:block}
+#mw-7-1-02[data-linked=true][data-step="2"] #chain-law {display:flex;justify-content:space-between;align-items:center;font-size:42px}
+#mw-7-1-02 #chain-law p+p {padding-left:36px;border-left:1px solid #96afa9}
+#mw-7-1-02 .chain-beats {position:absolute;opacity:0;pointer-events:none}
