@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./balance.css">
   <link rel="stylesheet" href="./flight.css">
   <link rel="stylesheet" href="./cart.css">
+  <link rel="stylesheet" href="./pair.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -364,6 +365,84 @@
         <div><h3 id="cart-m">合力相同，质量加倍，加速度减半。</h3><p id="cart-inertia">要使速度改变相同的量，乙车需要两倍的时间。</p><aside id="cart-math-m">\(a_{\text{乙}}=\dfrac12 a_{\text{甲}}\)</aside></div>
         <div><h3 id="cart-f">质量相同，合力加倍，加速度加倍。</h3><p id="cart-tip">相同时间内，乙车的速度增量是甲车的两倍。</p><aside id="cart-math-f">\(a_{\text{乙}}=2a_{\text{甲}}\)</aside></div>
         <div><h3 id="cart-same">合力与质量同时加倍，两车始终并排。</h3><p id="cart-end">质量是物体惯性大小的量度。</p><aside id="cart-math-end">\(a=\dfrac{R}{m}\)</aside></div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-1-07" data-background-color="#071d2d" aria-label="牛顿第三定律">
+    <div class="pair-lab" data-step="0">
+      <p id="pair-head">§ 2.1　牛顿运动三定律</p>
+      <h2 id="pair-title">牛顿第三定律</h2>
+      <p id="pair-note">光滑水平轨道　／　轻弹簧碰撞模拟</p>
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <svg class="pair-art" viewBox="0 0 1600 900" role="img" aria-label="甲车在左，乙车在右。甲车前端的弹簧与乙车接触。">
+        <defs>
+          <linearGradient id="pair-steel" x2="0" y2="1">
+            <stop stop-color="#92adc1"/><stop offset=".28" stop-color="#fffce5"/>
+            <stop offset=".6" stop-color="#83a8b9"/><stop offset="1" stop-color="#37596b"/>
+          </linearGradient>
+          <linearGradient id="pair-enamel" x2="0" y2="1">
+            <stop stop-color="#fff" stop-opacity=".52"/><stop offset=".15" stop-color="#fff" stop-opacity=".05"/>
+            <stop offset="1" stop-color="#00132c" stop-opacity=".52"/>
+          </linearGradient>
+          <g id="pair-wheel">
+            <circle r="25" fill="#071322" stroke="#547486" stroke-width="3"/>
+            <circle r="18" fill="url(#pair-steel)"/><circle r="11" fill="#193445"/><circle r="5" fill="currentColor"/>
+          </g>
+          <g id="pair-body">
+            <path d="M-143 -86H134L148 -70V-29H-143Z" fill="currentColor"/>
+            <path d="M-143 -86H134L148 -70V-29H-143Z" fill="url(#pair-enamel)"/>
+            <path d="M-143 -35H148" stroke="#112938" stroke-width="9"/>
+            <path d="M-122 -68h44m-44 10h35m-35 10h26" stroke="#122d3d" stroke-width="4"/>
+            <rect x="137" y="-81" width="13" height="46" fill="url(#pair-steel)"/>
+            <use href="#pair-wheel" x="-90" y="-26"/><use href="#pair-wheel" x="90" y="-26"/>
+          </g>
+          <pattern id="pair-ties" width="32" height="18" patternUnits="userSpaceOnUse"><path d="M0 0v18" stroke="#7398a8" stroke-width="3"/></pattern>
+        </defs>
+        <path d="M90 397H1510" stroke="#bbd2d7" stroke-width="8"/>
+        <rect x="90" y="402" width="1420" height="12" fill="url(#pair-ties)"/>
+        <path id="pair-spring" fill="none" stroke="url(#pair-steel)" stroke-width="7" stroke-linejoin="round"/>
+        <g id="pair-left" color="#59e3dd">
+          <use href="#pair-body"/><text y="-48">甲　1 kg</text>
+        </g>
+        <g id="pair-right" color="#ff946d">
+          <rect x="-86" y="-124" width="172" height="38" rx="6" fill="url(#pair-steel)"/>
+          <use href="#pair-body" transform="scale(-1 1)"/><text y="-48">乙　2 kg</text>
+        </g>
+        <g id="pair-vectors">
+          <path fill="#59e3dd"/><path fill="#ff946d"/>
+          <text fill="#78fff1"/><text fill="#ffab88"/>
+        </g>
+        <g id="pair-chart" transform="translate(870 620)">
+          <path d="M0 -142H560M0 142H560" stroke="#577383" stroke-width="2" stroke-dasharray="6 8"/>
+          <path d="M0 164V-173l-8 16m8-16 8 16M-5 0H600l-17 -8m17 8-17 8" fill="none" stroke="#d1e3e6" stroke-width="3"/>
+          <g fill="#e4f2f2" text-anchor="end">
+            <text x="-18" y="-130">+12</text><text x="-18" y="12">0</text><text x="-18" y="154">−12</text>
+            <text x="-18" y="-160">F / N</text><text x="642" y="-22">t / T</text>
+          </g>
+          <path id="pair-plus" fill="none" stroke="#ff946d" stroke-width="7"/>
+          <path id="pair-minus" fill="none" stroke="#59e3dd" stroke-width="7" transform="scale(1 -1)"/>
+          <path id="pair-line" d="M0 -159V159" stroke="#f9e3b9" stroke-width="3" stroke-dasharray="7 7"/>
+          <circle id="pair-hot" r="11" fill="#ff946d"/><circle id="pair-cold" r="11" fill="#59e3dd"/>
+          <g fill="#fff6e6"><text x="548" y="43">1</text><text x="381" y="-151" fill="#ffab88">乙受力</text><text x="381" y="179" fill="#78fff1">甲受力</text></g>
+        </g>
+      </svg>
+      <div class="pair-prompt">
+        <h3 id="pair-ask">两车相撞，哪辆车受到的弹力更大？</h3>
+        <div data-no-advance><button type="button">甲车</button><button type="button">乙车</button><button type="button">一样大</button></div>
+        <output id="pair-response">先作预测，再比较同一时刻的两个力。</output>
+      </div>
+      <div class="pair-copy">
+        <div><h3 id="pair-compare">同一时刻，比较两车受力</h3><p id="pair-axis">取向右为正，\(T\) 为接触时长。</p><p id="pair-read">拖动时间，观察两条曲线<br>到横轴的距离。</p></div>
+        <div><h3 id="pair-law">作用力与反作用力</h3><p id="pair-formula">\(\vec F_{\text{甲}\to\text{乙}}=-\vec F_{\text{乙}\to\text{甲}}\)</p><p id="pair-rule">两个力等大、反向、共线，<br>性质相同，同时产生和消失。</p></div>
+        <div><h3 id="pair-why">两个力会相互抵消吗？</h3><p id="pair-object">两个弹力分别作用在两车上，<br>不能在同一辆车上相互抵消。</p><p id="pair-balance">甲车所受重力与支持力平衡。</p></div>
+      </div>
+      <div class="pair-controls" data-no-advance>
+        <button type="button" id="pair-play">慢放</button>
+        <input type="range" min="0" max="100" value="50" id="pair-clock" aria-label="接触时间占比">
+        <output for="pair-clock" id="pair-time"></output>
+        <button type="button" id="pair-reset">复位</button>
       </div>
     </div>
   </section>

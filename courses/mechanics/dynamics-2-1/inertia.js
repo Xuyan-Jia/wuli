@@ -1,3 +1,4 @@
+import {bindPair} from './pair.js';
 import {bindCart} from './cart.js';
 import {bindFlight} from './flight.js';
 import {bindBalance} from './balance.js';
@@ -77,6 +78,7 @@ try {
   bindBalance(deck);
   bindFlight(deck);
   bindCart(deck);
+  bindPair(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 } catch (error) {
   document.documentElement.dataset.wuliStartup = 'error';

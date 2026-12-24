@@ -91,3 +91,16 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 教学设计参考 [PhET 力和运动](https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_zh_TW.html)、[牛顿第二定律小车实验视频](https://www.youtube.com/watch?v=FOFvcNH6IR0) 和 [Physics Classroom 教学活动](https://direct.physicsclassroom.com/getattachment/Teacher-Toolkits/Newtons-Second-Law/Newtons-Second-Law-PDF-Version/ForceFBDs.pdf)。等时留点借鉴 [Edgerton 频闪摄影](https://ocw.mit.edu/courses/ec-050-recreate-experiments-from-history-inform-the-future-from-the-past-galileo-january-iap-2010/3cb4bd1fdb1a2429a1024722922dd3f0_MITEC_050IAP10_lec01.pdf)，共用标尺与色块分层参考 [Müller-Brockmann 展览海报](https://www.moma.org/collection/works/5650)。小车与轨道均为原创 SVG。
 
 下一页建议在运动中撤去合力，辨析加速度的瞬时改变和速度的连续性。
+
+### P07 牛顿第三定律
+
+对应教材第 27–28 页 §2.1.3、图 2.4、式（2.8），原课件第 26 页。用上一页的两种质量预测接触力。学校习题第二章第 1 题还涉及简谐运动，保留到应用环节。P06 末尾建议的撤力问题可在 P01 与 P06 间回访，第二定律的瞬时性、叠加原理和式（2.5）至（2.7）尚需专题展开。
+
+1. 甲车含车头的理想无质量弹簧，乙车带配重。图中数字是各自总质量。初接触前两车相向运动，先投票。追问学生用的是质量、速度还是相互作用来推断。
+2. 取向右为正。慢放或拖动接触进度，比较同一竖线上两点的纵坐标。弹簧最短时两车瞬时都静止，弹力却最大。可追问此刻哪辆车的加速度更大。
+3. 下标按施力者到受力者排列。牛顿力学中这一对弹力同时出现和消失、性质相同、等大反向且共线。动画按模型算出，用于解释预测，不能作为独立实验验证。
+4. 分别圈定受力物体。对甲车，两弹力不能相抵，重力和支持力平衡。若取两车整体，这对内力的矢量和为零。接触中力非零时，甲的加速度大小是乙的两倍。
+
+模型为光滑水平轨道上的一维正碰。质量 1、2 kg，初速度 +2、−1 m/s，质心静止。弹簧劲度系数 24 N/m，约化质量 2/3 kg，相对运动角频率 6 rad/s。接触时长 T = π/6 s。压缩量为 0.5 sin(πt/T) m，两车位移为压缩量的 2/3 和 −1/3，按每米 300 像素绘图。力峰值为 12 N。首步箭头表示初速度，其余步骤箭头表示弹力。一次慢放历时 5 秒。
+
+参考 [PASCO 双车测力演示](https://www.youtube.com/watch?v=9YQJYU7luOA)、[第三定律演示](https://www.youtube.com/watch?v=1-Es7v8J06o) 的同步对照与 [PhET 碰撞实验室](https://phet.colorado.edu/en/simulations/collision-lab) 的时间控制。借鉴 [MoMA 的 Calder 动态雕塑赏析](https://www.moma.org/momaorg/shared/pdfs/docs/learn/ArtCard_MOVEMENT_CALDER.pdf) 中左右悬置形体的视觉关系，用镜像曲线和不等位移表现同一对力。全部图形和动画由本节代码绘制，无外部运行依赖新增。

@@ -1,0 +1,25 @@
+.pair-lab {position:absolute;inset:0;color:#fff5e3;background:radial-gradient(ellipse at 50% 38%,#154055 0,#0a2639 42%,#061828 86%);font-size:40px}
+.pair-lab>p,.reveal #pair-title,.pair-copy,.pair-controls {position:absolute;left:92px}
+#pair-head {top:59px;font-size:26px;letter-spacing:3px;color:#aed1dc}
+.reveal #pair-title {top:101px;font:700 70px/1.3 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:3px}
+#pair-note {left:auto;right:92px;top:81px;color:#c4dce3;font-size:32px}
+.pair-art {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pair-art text {font:36px "Times New Roman","Noto Sans CJK SC",serif}
+#pair-left text,#pair-right text {text-anchor:middle;fill:#061828;font:bold 35px "Times New Roman","Noto Sans CJK SC",serif}
+#pair-vectors text {font-size:42px;text-anchor:middle}
+.pair-prompt {position:absolute;top:490px;left:0;right:0;text-align:center}
+.pair-lab h3 {font:700 46px/1.4 "Noto Serif CJK SC","Songti SC",serif}
+.pair-prompt h3 {font-size:55px}
+.pair-lab button {cursor:pointer;background:transparent;color:#fff8df;border:2px solid #84a9b9;border-radius:6px;font:inherit;padding:4px 22px}
+.pair-prompt button {width:225px;margin:41px 18px;padding:10px}
+.pair-lab button:is(:hover,[aria-pressed=true]) {background:#f6dfb1;color:#102535}
+.pair-prompt output {color:#c0e1e7}
+.pair-copy {top:464px;width:675px;line-height:1.48}
+.pair-copy p {margin-top:17px}
+.pair-copy h3,#pair-formula {color:#ffdb9e}
+#pair-formula {font-size:44px}
+.pair-controls {top:786px;display:flex;gap:18px;align-items:center}
+.pair-controls input {width:240px;accent-color:#69e0d6;cursor:ew-resize}
+#pair-time {width:118px;font:40px Georgia,serif}
+.pair-lab[data-step="0"] :is(.pair-controls,#pair-chart),.pair-lab:not([data-step="0"]) .pair-prompt,.pair-copy>div {display:none}
+.pair-lab[data-step="1"] .pair-copy>div:first-child,.pair-lab[data-step="2"] .pair-copy>div:nth-child(2),.pair-lab[data-step="3"] .pair-copy>div:last-child {display:block}
