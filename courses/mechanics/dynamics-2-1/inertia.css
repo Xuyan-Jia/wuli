@@ -1,0 +1,59 @@
+html,body.dark-slide { background:#071e28 }
+.air-table {
+  --ivory:#fff7e6;
+  --honey:#ffcd83;
+  --song:"Songti SC","Noto Serif CJK SC","STSong",serif;
+  position:absolute;inset:0;overflow:hidden;color:var(--ivory);
+  background:
+    radial-gradient(circle at 77% 50%, transparent 0 322px,#9de8e43d 323px 325px,transparent 326px 456px,#9de8e41f 457px 458px,transparent 459px),
+    radial-gradient(ellipse at 48% 49%,#207173 0%,#15545d 30%,#0c3542 55%,#061924 90%);
+}
+.air-table::before {
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle,#031624b0 1.6px,transparent 2.4px) 0 0/24px 24px,
+    radial-gradient(circle,#98e8d889 1.8px,transparent 2.8px) 0 1.5px/24px 24px;
+  mask-image:linear-gradient(transparent 5%,#000 42% 59%,transparent 88%);
+}
+.air-table::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(166deg,transparent 40%,#9cefe908 43%,transparent 48%);
+}
+.air-table .running,.air-table h1,.air-table .setup,.air-table .dyn-caption,.air-table .plate-note {position:absolute;left:102px}
+.air-table .running {top:66px;color:var(--honey);font-size:27px;letter-spacing:4px}
+.reveal .air-table h1 {top:120px;font:700 86px/1.25 var(--song);letter-spacing:4px}
+#dyn-section {font:normal 68px Georgia,"Times New Roman",serif;color:var(--honey);margin-right:38px;letter-spacing:1px}
+.air-table .setup {top:258px;font-size:41px;letter-spacing:1px}
+.air-table .plate-note {left:auto;right:96px;top:69px;font-size:25px;letter-spacing:3px;color:#c6e0df}
+.exposures {position:absolute;left:180px;top:468px;width:1240px;height:1px}
+.puck {
+  position:absolute;width:166px;height:166px;top:-83px;left:-83px;border-radius:50%;
+  background:
+    radial-gradient(circle at 33% 17%,#ffdcc175,transparent 40%),
+    radial-gradient(circle,#dd4529 0 47%,#ff7c4b 48%,#982317 50%,#e84424 52%,#ff6d3a 65%,#aa2918 69%,#7e1b17 70%);
+  box-shadow:inset 2px 3px 2px #ffd197,inset -3px -5px 4px #a92418,
+    0 6px #a22d22,0 11px #612019,0 15px 10px #05182788,8px 26px 26px #04192580;
+}
+.puck::after {
+  content:"";position:absolute;inset:33px;border-radius:50%;
+  background:repeating-radial-gradient(circle,#fff1 0 .7px,transparent 1px 3px),
+    linear-gradient(145deg,#f98153,#de4325 50%,#b52419);
+  box-shadow:0 1px 2px #ff9554,inset 0 2px 3px #a3251d;
+}
+.velocity {position:absolute;left:112px;top:-24px;width:264px;height:48px}
+.air-table .dyn-caption {top:635px;right:90px}
+.reveal .air-table h2 {font:600 57px/1.36 var(--song);letter-spacing:1px;color:var(--honey)}
+.dyn-caption p,.scrub {font-size:40px;margin-top:25px}
+.air-table .phase,.air-table[data-phase="0"] #dyn-trail,
+.air-table:not([data-phase="0"]) .velocity {display:none}
+.air-table[data-phase="0"] .predict,.air-table[data-phase="1"] .observe,
+.air-table[data-phase="2"] .explain {display:block}
+.air-table .digits {font-family:Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+.scrub {display:flex;align-items:center;gap:28px;width:1150px;height:58px}
+.scrub input {flex:1;accent-color:#ffcd83;cursor:ew-resize;height:36px}
+.scrub output {width:126px}
+.scrub button {font:inherit;border:1px solid #91c3c4;border-radius:8px;color:inherit;background:#082937;padding:2px 24px;cursor:pointer}
+.scrub button:hover {color:var(--honey)}
+html[data-wuli-startup=""] .air-table {visibility:hidden}
+#dyn-speed {position:absolute;left:175px;top:-83px;font-size:40px;color:#ffe1a8;white-space:nowrap}
+.air-table:not([data-phase="0"]) #dyn-speed {display:none}
+.air-table .ghost {opacity:.67}

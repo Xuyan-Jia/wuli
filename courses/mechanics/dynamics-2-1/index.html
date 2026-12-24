@@ -1,17 +1,55 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-wuli-startup>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>牛顿运动三定律 · 悟理</title>
-  <link rel="stylesheet" href="../dynamics/dynamics.css">
+  <title>2.1 牛顿运动三定律 · 悟理</title>
+  <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../shared/themes/optics.css">
+  <link rel="stylesheet" href="./inertia.css">
 </head>
-<body class="pending">
-  <main>
-    <p class="kicker">第二章　/　§ 2.1</p>
-    <h1>牛顿运动三定律</h1>
-    <p>本节课件待发布</p>
-    <a href="../dynamics/index.html">← 返回第二章目录</a>
-  </main>
+<body class="dark-slide">
+<a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
+<div class="reveal"><div class="slides">
+  <section id="dyn-2-1-01" data-background-color="#071e28" aria-label="牛顿运动三定律，气垫桌思想实验">
+    <div class="air-table">
+      <p class="running" id="dyn-chapter">第二章　牛顿运动定律</p>
+      <h1 id="dyn-title"><span id="dyn-section">§ 2.1</span>牛顿运动三定律</h1>
+      <p class="setup" id="dyn-setup">滑块在水平气垫桌上向右运动，忽略阻力。</p>
+      <div class="exposures" id="dyn-exposures" role="img" aria-label="俯视示意图，滑块在零时刻向右运动">
+        <div class="puck" id="dyn-start"></div>
+        <svg class="velocity" viewBox="0 0 264 48" aria-hidden="true">
+          <path d="M0 21H221V6L264 24L221 42V27H0Z" fill="#ffe1a8"/>
+        </svg>
+        <span id="dyn-speed">初速度</span>
+        <div id="dyn-trail"></div>
+      </div>
+      <div class="fragment" data-fragment-index="0" aria-hidden="true"></div>
+      <div class="fragment" data-fragment-index="1" aria-hidden="true"></div>
+      <div class="dyn-caption">
+        <div class="phase predict">
+          <h2 id="dyn-q">撤去推力后，滑块会慢下来吗？</h2>
+          <p id="dyn-prompt">等时间隔拍摄，滑块的影像间距会变小吗？</p>
+        </div>
+        <div class="phase observe">
+          <h2 id="dyn-observe">撤去推力后，每隔 <span class="digits">0.2 s</span> 记录一次位置。</h2>
+          <div class="scrub" data-no-advance>
+            <label for="dyn-time">回看</label>
+            <input id="dyn-time" type="range" min="0" max="100" step="1" value="100" aria-label="回看撤去推力后的第一秒">
+            <output class="digits" for="dyn-time"></output>
+            <button type="button" id="dyn-replay">重放</button>
+          </div>
+        </div>
+        <div class="phase explain">
+          <h2 id="dyn-result">合力为零，滑块保持匀速直线运动。</h2>
+          <p id="dyn-reason">竖直方向上重力与支持力平衡，水平方向不受力。</p>
+        </div>
+      </div>
+      <p class="plate-note" id="dyn-note">俯视图　/　理想模型</p>
+    </div>
+  </section>
+</div></div>
+<script type="module" src="./inertia.js"></script>
 </body>
 </html>
