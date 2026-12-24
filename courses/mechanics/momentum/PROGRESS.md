@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P04，§4.2 至 §4.4 待发布，§4.4 是选学。下一页用落锤锻压区分平均合力和平均接触力。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P05，§4.2 至 §4.4 待发布，§4.4 是选学。下一页研究帆使气流转向时的动量变化。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -77,3 +77,18 @@
 - [力平台演示视频](https://www.youtube.com/watch?v=WhntV3539Do) 和 [马里兰大学物理讲义](https://physics.umd.edu/courses/Phys121/Roberts/F06/Lectures/061016.pdf) 启发用面积说明冲量和时间平均力。
 - [Impulse Lab](https://thephysicsaviary.com/Physics/Programs/Labs/ImpulseLab/index.html) 与 [Egg Drop](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Momentum-and-Collisions/Egg-Drop/Egg-Drop-Exercise/EggDropInteractive.pdf?lang=en-US) 启发将恒力大小设为可调量，先预测再核对冲量。
 - [Richard Anuszkiewicz 版画](https://www.moma.org/collection/works/68735) 和 [Sarah Crowner 的几何拼接](https://whitney.org/exhibitions/2010-biennial/sarah-crowner) 启发以方向不同的线纹区分面积。放射线是填充纹理，不表示受力方向或测量数据。图形和交互均为原创，无外部资源依赖。
+
+## §4.1 P05　落锤的一击
+
+原课件第 12–15 页。保留原题两种时间区间的解法，明确地面惯性系、自由下落、忽略导轨摩擦、锤停下且不反弹。接触时间取初接触至锤停下。受力箭头只表方向。
+
+1. 先预测接触时间缩至十分之一时，锤对工件的平均作用力是否变为十倍。
+2. 慢放到初接触即停止。归一化时间 u=t/t_f，下降距离 h u²，速度 −gt。横杆、导轨和热色均为示意，未假定材料变形规律。
+3. 接触阶段，锤受工件支持力和重力。上为正，(N̄−Mg)τ=M√(2gh)。再用牛顿第三定律回答工件所受的力。
+4. 切换 0.10 s 与 0.01 s。平均合力大小为 162.7 和 1626.7 kN，须分别加上 29.4 kN 才得到平均接触力大小。以未舍入数值计算，二者比为 8.62234。原课件第 15 页写作 1.9×10⁶ N，依题设复算为 1.656053×10⁶ N。
+5. 从释放到停止，初末动量均为零。两条横线长度分别对应重力与支持力的作用时间。重力作用 t_f+τ，支持力只作用 τ。两种区间得出相同结论。
+
+### 教学与美术参考
+
+- [GeoGebra 自由落体](https://www.geogebra.org/m/v4ewvbcz) 与 [Egg Drop](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Momentum-and-Collisions/Egg-Drop/Egg-Drop-Exercise/EggDropInteractive.pdf?lang=en-US) 启发分开操作下落进度和接触时长。[OpenStax 第八章](https://openstax.org/books/physics/pages/8-section-summary) 供对照平均合力与冲量。
+- [科学博物馆锻锤藏品](https://collection.sciencemuseumgroup.org.uk/objects/co46229/nasmyths-steam-hammer) 和 [锻造工业影片](https://www.youtube.com/watch?v=A7ayuF4v_EU) 提供构图与设备形态参考。只取竖直导向结构，模型无蒸汽驱动力。[约瑟夫·赖特的铁匠铺](https://shop.artuk.org/the-blacksmiths-shop-61206.html) 启发用工件照亮锤底。插图、时间线和动画由本节代码绘制，无远程依赖。

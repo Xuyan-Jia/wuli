@@ -1,0 +1,25 @@
+#imp-4-1-05{background:radial-gradient(ellipse at 76% 68%,#42271f 0%,transparent 37%),linear-gradient(105deg,#081c28,#0c212a 60%,#101c22)}
+.forge{inset:52px 76px 58px;display:block;font-size:40px;line-height:1.5}
+#imp-4-1-05 .forge h1{font:700 72px/1.35 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:4px;margin:20px 0 0}
+.fg-copy{position:absolute;left:0;top:169px;width:795px;height:483px;font:42px/1.48 "Zhuque Fangsong","Noto Serif CJK SC",serif;color:#eaf4f1}
+.fg-copy>div{flex-direction:column;justify-content:space-evenly;height:100%}
+.forge .katex{font-size:1.04em}
+.forge .ice{color:#87e9e0}
+.forge .ember{color:#ffbd73}
+.fg-art{position:absolute;width:670px;top:49px;right:0}
+.fg-art svg{width:100%;display:block;fill:#fff1d7;font:40px KaTeX_Main,"Noto Sans CJK SC",sans-serif}
+.fg-base{position:absolute;inset:auto 0 0;height:120px;border-top:1px solid #607781}
+.fg-base>div{height:100%;justify-content:space-between;align-items:center}
+.fg-base [role=group]{display:flex;gap:24px}
+.forge button{font:40px/1.3 "KaTeX_Main","Noto Sans CJK SC",sans-serif;padding:4px 23px 7px;border:1.5px solid #729ba4;border-radius:8px;background:transparent;cursor:pointer;color:#fff6e2;min-width:146px}
+.forge button:hover{border-color:#ffbd73}
+.forge button[aria-pressed=true]{background:#ffbd73;color:#102532}
+.forge :focus-visible{outline:3px solid #ffe5ac}
+.forge output{font:45px/1.25 KaTeX_Main,serif}
+#fg-time{width:472px;height:42px;accent-color:#ffb763;cursor:ew-resize}
+#fg-t{width:222px;white-space:nowrap}
+#fg-v{width:321px;white-space:nowrap;color:#ffbd73}
+.forge :is(.fg0,.fg1,.fg2,.fg3,.fg4){display:none}
+#imp-4-1-05[data-step="0"] .fg0,#imp-4-1-05[data-step="1"] .fg1,
+#imp-4-1-05[data-step="2"] .fg2,#imp-4-1-05[data-step="3"] .fg3,
+#imp-4-1-05[data-step="4"] .fg4{display:flex}
