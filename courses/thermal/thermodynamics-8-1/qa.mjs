@@ -29,7 +29,7 @@ try{for(const mode of ['dev','preview']){
  if(width===1600||i===2)await shot(p,(dev?0:10)+(width===1600?0:5)+i);
  if(i>=1)for(const temp of [300,450]){
  await root.locator('[data-temp="'+temp+'"]').click();
- assert.equal(await root.locator('#g-reading').textContent(),temp/3+' kPa');
+ if(dev&&width===1600&&temp===300&&i===2)await shot(p,25);assert.equal(await root.locator('#g-reading').textContent(),temp/3+' kPa');
  assert.equal(await root.locator('#gas-hand').getAttribute('transform'),'rotate('+(temp===300?0:60)+' 221 214)');
  }
  if(i===2){
