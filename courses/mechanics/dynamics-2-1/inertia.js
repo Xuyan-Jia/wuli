@@ -1,3 +1,4 @@
+import {bindIncline} from './incline.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 function bindPuck(deck) {
@@ -67,6 +68,7 @@ function bindPuck(deck) {
 try {
   const deck = await createSlides();
   bindPuck(deck);
+  bindIncline(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 } catch (error) {
   document.documentElement.dataset.wuliStartup = 'error';

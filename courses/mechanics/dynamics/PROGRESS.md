@@ -28,4 +28,14 @@
 - [MoMA 馆藏 Edgerton 频闪摄影](https://www.moma.org/collection/works/51957) 以多次曝光让时间间隔可见。
 - [古根海姆 Kandinsky 展览资料](https://www.guggenheim.org/wp-content/uploads/2021/10/guggenheim-press-kit-vasily-kandinsky-around-the-circle-20211005.pdf) 借鉴深底、透明圆形和光泽对比。
 
-下一页建议追问真实滑块为何仍会停下来，引出惯性与理想化。后续覆盖惯性系、质点平衡及分量式、动量形式与恒质量形式的第二定律、第三定律和受力对象辨析。学校习题第二章第 1 题需要简谐运动的加速度与受力分析，留待第二定律之后核对原式再安排。
+P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量式、动量形式与恒质量形式的第二定律、第三定律和受力对象辨析。学校习题第二章第 1 题需要简谐运动的加速度与受力分析，留待第二定律之后核对原式再安排。
+
+### P02 如果阻力消失了呢？
+
+对应教材第 26 页 §2.1.1 的理想化方法、参考课件第 17 页。先从 P01 真实滑块的减速追问阻力，再比较球心回升高度，调缓右坡，最后单独讨论水平极限。下一页建议正式表述第一定律，区别不受力和合力为零，说明惯性系的意义。
+
+- 有损耗的回升高度只作定性示意。无损耗时取均匀重力场和刚性轨道，小球从静止开始纯滚动，无滚动损耗。折返时平动与转动同时停止。课堂上用实验趋势外推，避免以预先写入程序的规律作为实验证明。
+- 虚线表示球心等高线和较陡坡上的球心轨迹。球心沿切线与圆弧运动，轨面沿法线偏移一个球半径。13° 至 35° 用于显示有限折返点。水平时无有限折返点，右侧淡色球为等时间隔的位置。水平无限延伸是局部惯性系的理想模型。
+- 可先请学生在屏幕上指出预期折返点，再拖动滑杆核对。请学生解释为什么仅由“路程越来越长”还不能断言速度恒定，引导他们检查水平段的合力。
+
+本页图形由章节代码原创绘制。参考了[双斜面论证](https://scholars.luc.edu/ws/portalfiles/portal/40194435/Galileos%20Contribution%20to%20Mechanics.pdf)、[双坡演示视频](https://www.youtube.com/watch?v=0grNYi81MEE)、[PhET 滑板公园](https://phet.colorado.edu/en/simulations/energy-skate-park)的轨道调节与高度比较、[伽利略博物馆斜面仪](https://catalogue.museogalileo.it/object/InclinedPlane.html)的器械结构和 [El Lissitzky 的 Proun](https://www.moma.org/collection/works/65155) 的斜线构图。本图为思想实验示意，不复原历史仪器。
