@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./reversal.css">
   <link rel="stylesheet" href="./record.css">
   <link rel="stylesheet" href="./components.css">
+  <link rel="stylesheet" href="./area.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -741,6 +742,66 @@
   </div>
   <div class="rb10-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">第一、二步沿用 P09 的 B 点。播放时追踪速度矢量的方向变化，强调角加速度为零和某点线加速度为零是两回事。白色速度与青色加速度量纲不同，长度不能互比。第三步把 B 固定在圆心正右侧，对比同一位置、同一角速度的三个独立瞬间，不是连续换挡。正切向取逆时针方向，aτ 是有符号分量，法向取向心为正。加速时切向分量与速度同向，减速时反向。三个加速度矢量共用同一标度。匀速时合加速度与法向加速度重合，只画青色箭头。可追问若取上一页的 A 点，在同一时刻两个分量各为 B 的多少？均为一半。</aside>
+</section>
+<section class="cover" id="rb-5-1-11" data-background-color="#f6f0df" data-step="0">
+  <p id="rb11-folio">第五章　 /　 § 5.1　刚体和刚体的基本运动</p>
+  <div class="rb11-s0">
+    <h2 id="rb11-title">从面积读出角位移</h2>
+    <p id="rb11-integral">在 \(\omega\)-\(t\) 图上，图线与时间轴<br>之间的<b>有向面积</b>等于角位移。</p>
+    <p id="rb11-eq0">\(\Delta\theta=\theta-\theta_0=\int_0^t\omega\,\mathrm dt\)</p>
+    <p id="rb11-flat">匀速转动时，\(\alpha=0\)。<br>矩形的高是恒定的角速度。</p>
+    <p id="rb11-first">\(\theta=\theta_0+\omega t\)</p>
+  </div>
+  <div class="rb11-s1">
+    <h2 id="rb11-rise">多出的三角形</h2>
+    <p id="rb11-constant">匀变速转动时，角加速度恒定。<br>直线的斜率为 \(\alpha\)。</p>
+    <p id="rb11-velocity">\(\omega=\omega_0+\alpha t\)</p>
+    <p id="rb11-extra">图中三角形的高为 \(\alpha t\)。</p>
+    <p id="rb11-parts">\(\Delta\theta\) = <span>\(\omega_0 t\)</span> + <strong>\(\tfrac12\alpha t^2\)</strong></p>
+    <p id="rb11-position">\(\theta=\theta_0+\omega_0t+\tfrac12\alpha t^2\)</p>
+  </div>
+  <div class="rb11-s2">
+    <h2 id="rb11-eliminate">怎样消去时间？</h2>
+    <p id="rb11-trapezoid">本例中，着色区域是梯形。</p>
+    <p id="rb11-mean">\(\Delta\theta=\dfrac{\omega_0+\omega}{2}\,t\)</p>
+    <p id="rb11-both">两边乘 \(2\alpha\)，代入 \(\alpha t=\omega-\omega_0\)。</p>
+    <p id="rb11-product">\(2\alpha\Delta\theta=(\omega+\omega_0)(\omega-\omega_0)\)</p>
+    <p id="rb11-final">\(\omega^2-\omega_0^2=2\alpha\Delta\theta\)</p>
+  </div>
+  <div class="rb11-s3">
+    <h2 id="rb11-again">转回来，算多少？</h2>
+    <p id="rb11-law">回到反转的指针，\(\omega=2-t\)<br>（采用国际单位制）。</p>
+    <p id="rb11-ask">前 \(4\,\mathrm s\) 内，角位移是多少？</p>
+    <div id="rb11-options" data-no-advance><button>0 rad</button><button>2 rad</button><button>4 rad</button></div>
+    <p id="rb11-hint" aria-live="polite">想一想，横轴下方的面积<br>应该加上还是减去？</p>
+  </div>
+  <svg id="rb11-chart" viewBox="0 0 850 560" role="img" aria-label="角速度时间图。着色区表示从零时刻到所选时刻的有向面积。">
+    <defs>
+      <pattern id="rb11-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V14" stroke="#763427" stroke-width="4"/></pattern>
+    </defs>
+    <g id="rb11-grid"></g>
+    <path id="rb11-base" fill="#68c6b4"/>
+    <path id="rb11-tri" fill="#ff9864"/>
+    <path id="rb11-negative" fill="url(#rb11-hatch)" opacity=".62"/>
+    <path id="rb11-divider" fill="none" stroke="#145454" stroke-dasharray="10 8" stroke-width="3"/>
+    <path id="rb11-outline" stroke="#153449" stroke-width="4" fill="none"/>
+    <path id="rb11-tips" fill="#153449"/>
+    <g id="rb11-ticks"></g>
+    <path id="rb11-line" stroke="#122b3b" stroke-width="7" fill="none"/>
+    <path id="rb11-cut" stroke="#122b3b" stroke-width="4" stroke-dasharray="8 7"/>
+    <circle id="rb11-dot" r="11" fill="#ffcd5e" stroke="#122b3b" stroke-width="4"/>
+    <text x="235" y="45">ω / (rad·s⁻¹)</text>
+    <text id="rb11-timeAxis" x="799">t / s</text>
+    <text id="rb11-mainArea"></text><text id="rb11-extraArea"></text>
+  </svg>
+  <p id="rb11-read" aria-live="off"></p>
+  <div id="rb11-controls" data-no-advance>
+    <button id="rb11-play" type="button">重放</button>
+    <input type="range" id="rb11-time" min="0" max="40" step="1" value="40" aria-label="时间，单位秒">
+    <button id="rb11-reset" type="button">复位</button>
+  </div>
+  <div class="rb11-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">角坐标从 θ₀ 起算。图中时间单位为秒，角速度单位为弧度每秒。第一步取恒定角速度 2。第二、三步改为初角速度 2、恒定角加速度 1，4 秒末有 8 + 8 = 16 弧度。三角形的几何高度针对图示正角加速度，负角加速度时修正项带负号。恒角加速度下，即使图线跨过横轴，平均角速度仍等于初、末角速度的算术平均值。第三步由两边同乘消元，无须除以角加速度。平方关系不能单独确定末角速度的正负。最后一步换成第 8 页的反转过程，纵轴量程随之改变。可先选答案再重放。两块面积的绝对值之和是累计转过的角度，代数和才是角位移。</aside>
 </section>
 </div></div>
 <script type="module" src="./wheel.js"></script>

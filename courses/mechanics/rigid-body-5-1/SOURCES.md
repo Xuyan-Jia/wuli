@@ -94,3 +94,11 @@
 - [OpenStax · Uniform and Nonuniform Circular Motion](https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-and-nonuniform-circular-motion) 用于核对矢量分解和正交关系。
 - [UC San Diego · Uniform circular motion](https://ptsai.physics.ucsd.edu/Phys1_Sim_1A_CircularMotionBasic_SimCode01.html) 和 [唱盘演示实验](https://www.youtube.com/watch?v=rla0iIHEChs) 启发了沿轨迹拖动、分步揭示向心分量和比较转速变化的设计。
 - [Guggenheim · Several Circles](https://www.guggenheim.org/artwork/1992) 用于研究暗色背景下圆面、边缘与亮色之间的层次。沿用本章自绘唱片，所有矢量和图示均为原创，未嵌入外部素材。
+
+## P11 · 从面积读出角位移
+
+吴百诗《大学物理》上册第 86 页表 5.1 式（5.7）至（5.10），第五章课件第 21 页。初始时刻为 0。图示依次取 ω = 2、ω = 2 + t、ω = 2 − t，数值均用国际单位制。最后一问复用 P08 的反转指针。时间轴以下的区域用斜线标明，避免仅靠颜色辨别正负。
+
+- [OpenStax · Chapter 10 Key Equations](https://openstax.org/books/university-physics-volume-1/pages/10-key-equations) 用于对照恒角加速度公式及适用条件。
+- [Angular Displacement vs Time and Angular Velocity vs Time](https://www.youtube.com/watch?v=-EIvABclXfA) 与 [oPhysics 交互图像](https://ophysics.com/k4b.html) 启发了移动时间截线、同步显示累积量的练习。
+- [IMMA · Josef Albers, Homage to the Square](https://imma.ie/collection/homage-to-the-square/) 用于研究相邻色块与底色的关系。几何图由本页函数实时计算，未使用第三方图像、音视频或程序代码。
