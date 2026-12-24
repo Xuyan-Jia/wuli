@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+:root{--paper:#f5f0e4;--ink:#102e35;--gold:#f6cf8b;--serif:"Songti SC","Noto Serif CJK SC",serif}
+body,h1,h2,p,figure,ol{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 "PingFang SC","Noto Sans CJK SC",sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c68430;outline-offset:3px}
+.spread{display:grid;grid-template-columns:54% 46%;min-height:100svh}
+.plate,nav{padding:clamp(26px,4vh,60px) 5vw;display:flex;flex-direction:column;justify-content:center}
+.plate{background:#091f28;color:var(--paper)}
+header,.overline,.controls,.energy>div,.book-section,.book-section-info{display:flex;align-items:center;justify-content:space-between}
+header,.overline{letter-spacing:.12em;font-size:14px;border-bottom:1px solid #ffffff40;padding-bottom:16px;color:#b4d1cd}
+header a:hover,button:hover{color:white}
+h1,h2,.book-section-title{font-family:var(--serif)}
+h1{font-size:clamp(60px,6vw,110px);line-height:1.24;letter-spacing:.12em;margin:3vh 0 1.4vh}
+.question{font:clamp(17px,1.45vw,28px)/1.6 var(--serif);color:var(--gold)}
+figure{position:relative;margin:1vh auto 2vh;width:100%;max-width:85vh}
+object{display:block;width:100%;aspect-ratio:16/9;pointer-events:none;mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
+figcaption{font-size:13px;color:#b6cecc;letter-spacing:.06em;text-align:center}
+[hidden]{display:none!important}
+.controls{gap:20px}
+button{background:none;color:var(--gold);border:0;padding:8px 0;white-space:nowrap;font:inherit;cursor:pointer}
+input{width:100%;min-width:0;cursor:ew-resize;accent-color:var(--gold);height:26px}
+.energy{font-size:16px;color:var(--gold);margin-top:1.4vh}
+.energy span{color:#9cdcd3}
+.energy b{font:22px Georgia,serif;margin-left:6px}
+.track{background:#84c9c3;height:5px;margin:10px 0}
+.track i{height:100%;background:var(--gold)}
+small,.guide{font-size:14px;color:#aac3c2}
+.overline{border-color:#b9b7ab;color:#795832;font:15px/1.6 Georgia,serif;letter-spacing:.18em}
+.overline span{font-size:21px;line-height:1}
+h2{font-size:clamp(32px,3vw,60px);margin:4vh 0 3vh}
+ol{padding:0;list-style:none;border-top:1px solid #9e9f91}
+.book-section{gap:1.7vw;border-bottom:1px solid #c8c5b9;padding:clamp(24px,4.1vh,66px) 0;transition:background .2s}
+.book-section:hover{background:#eae4d5}
+.chapter-number{font:italic clamp(20px,1.75vw,34px) Georgia,serif;color:#93612a}
+.book-section-info{flex:1;gap:8px}
+.book-section-title{font-size:clamp(18px,1.65vw,32px);font-weight:600}
+.chapter-phrase,.book-status{white-space:nowrap}
+.book-status{font-size:14px;color:#62645c}
+.book-status span{margin-left:.6em;color:#86541f}
+.ready .book-status{color:#06645b}
+.guide{color:#636559;margin:3vh 0}
+.pending main{max-width:870px;margin:auto;padding:8vh 6vw}
+.pending h1{font-size:clamp(30px,4vw,58px);letter-spacing:0}
+.pending h2{font-size:clamp(23px,2.3vw,36px);font-weight:400}
+.label{margin-top:12vh;color:#825622;letter-spacing:.1em}
+details{border-top:1px solid #a6a697;padding:24px 0}
+summary{cursor:pointer}
+details p{margin-top:16px}
+@media(max-width:1150px){.book-section-info{align-items:flex-start;flex-direction:column;gap:4px}.book-section{padding:22px 0}.book-status{font-size:13px}}
+@media(max-width:850px){.spread{display:block}.plate,nav{padding:30px 6vw}figure{max-width:570px}.book-section{gap:24px}.book-section-info{flex-direction:row;align-items:center}.book-section-title{font-size:21px}.overline{display:none}h2{margin:0 0 22px}.pending h2{margin-top:36px}header,small,figcaption{font-size:12px}}
+@media(max-width:530px){.book-section-info{align-items:start;flex-direction:column}.book-section{padding:17px 0}.book-section-title{font-size:19px}.question{font-size:16px}.energy{font-size:14px}.controls{gap:12px}}
+
+.energy strong{font-weight:400}
