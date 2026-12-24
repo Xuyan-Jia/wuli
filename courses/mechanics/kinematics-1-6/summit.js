@@ -1,3 +1,4 @@
+import {bindBearing} from './bearing.js';
 import {bindDrift} from './drift.js';
 import {bindFerry} from './ferry.js';
 import {bindWind} from './wind.js';
@@ -197,6 +198,6 @@ function bind(deck){
   for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,update);
   update();
 }
-createSlides().then(deck=>{bind(deck);bindMap(deck);bindRain(deck);bindStrobe(deck);bindShelter(deck);bindWind(deck);bindFerry(deck);bindDrift(deck)}).catch(e=>{
+createSlides().then(deck=>{bind(deck);bindMap(deck);bindRain(deck);bindStrobe(deck);bindShelter(deck);bindWind(deck);bindFerry(deck);bindDrift(deck);bindBearing(deck)}).catch(e=>{
   const node=document.querySelector('#failure');node.hidden=false;node.textContent=e.message;console.error(e);
 });
