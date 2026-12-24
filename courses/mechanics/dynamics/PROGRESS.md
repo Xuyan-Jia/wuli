@@ -63,3 +63,16 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 图形为原创 SVG。参考 [OpenStax 受力分析](https://openstax.org/books/university-physics-volume-1/pages/6-1-solving-problems-with-newtons-laws)、[交通灯静力学演示](https://www.youtube.com/watch?v=8DDEtDuw4zM)的角度辨别和 [PhET 矢量相加](https://phet.colorado.edu/en/simulations/vector-addition) 的分量显示。灯罩取材于[野口勇纸灯](https://www.moma.org/collection/works/2728)的透光结构，水面与夜色借鉴[广重两国桥夜景](https://collections.artsmia.org/art/64859/fireworks-at-ryogoku-bridge-utagawa-hiroshige)的明暗层次。未嵌入外部作品。
 
 下一页转入牛顿第二定律。先问合力不为零时运动状态怎样改变，再引入动量及其变化率。
+
+### P05 牛顿第二定律
+
+对应教材第 26 页图 2.1、式（2.3）和（2.4），以及原课件第 18–20 页。从上一页的合力为零过渡到只受重力的小球。先让学生预判速度箭头会不会转到竖直方向。
+
+1. 近似取地面为惯性系。对恒质量小球，初速度水平向右 10 m/s，重力加速度取 10 m/s²。画面以四分之一速度演示前 1 s，每 0.2 s 留一点，1 s 处仍在飞行。轨迹每米 40 个逻辑像素。不同物理量的箭头各用独立标度，只比较方向。
+2. 把抛出时和 1 s 末的动量平移到同一起点，按相同标度画图。请学生从初动量尖端指向末动量尖端，读出这一秒内动量的变化。两支动量箭头水平投影相同，竖直投影之差向下。
+3. 区分一段时间的变化量与某时刻的变化率。让时间间隔趋近于零，由平均变化率过渡到瞬时变化率，再给出第二定律。平抛图用来解释方向关系，定律本身有实验依据。
+4. 质量不变时才能将质量提出时间导数。回到小球，水平加速度为零，初速度的水平分量得以保留。
+
+参考 [PhET 抛体运动](https://phet.colorado.edu/en/simulations/projectile-motion) 的慢放观察、[平抛演示](https://www.youtube.com/watch?v=dyrTl07pLoQ) 与 [Physics Classroom 抛体探究](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Vectors-and-Projectiles/Projectile-Simulator/Projectile-Simulator-Exercise-1/ProjectileSimDirns.pdf) 的分量问题。山脊的切面与冷暖分层借鉴 [Herbert Matter 的海报构图](https://www.moma.org/calendar/exhibitions/340) 和[葛饰北斋《凯风快晴》](https://www.metmuseum.org/art/collection/search/55736)。插画与交互均为原创，离线运行。
+
+下一页建议用可控的合力和质量做定量比较，检验加速度与二者的关系。

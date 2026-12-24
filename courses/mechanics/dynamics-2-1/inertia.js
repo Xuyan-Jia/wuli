@@ -1,3 +1,4 @@
+import {bindFlight} from './flight.js';
 import {bindBalance} from './balance.js';
 import {bindTrain} from './train.js';
 import {bindIncline} from './incline.js';
@@ -73,6 +74,7 @@ try {
   bindIncline(deck);
   bindTrain(deck);
   bindBalance(deck);
+  bindFlight(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 } catch (error) {
   document.documentElement.dataset.wuliStartup = 'error';
