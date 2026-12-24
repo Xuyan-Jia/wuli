@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./readout.css">
   <link rel="stylesheet" href="./trio.css">
   <link rel="stylesheet" href="./springs.css">
+  <link rel="stylesheet" href="./initial.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -530,6 +531,50 @@
   </div>
   <aside class="notes">原课件第 15–17 页。取竖直向下为正。理想线性轻弹簧，串联接点无质量；并联下端固定在不转动的刚性物块上。先求静伸长，重力由平衡拉力抵消，所以 mẍ=−Kx。补充比较，νp/νs=(k₁+k₂)/√(k₁k₂)≥2，等号仅在两劲度相等时成立。图中采用等劲度示例，虚线对应各自静平衡。演示将串联周期慢放为八秒。中点暂停时注意并联已回到出发点，串联刚到另一端点。</aside>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+</section>
+<section id="mv-6-1-11" data-background-color="#f6f1e4" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　 11 <span><span class="ic-given">\(x_0=3\,\mathrm{cm}\)　　\(v_0=-8\,\mathrm{cm/s}\)</span>　　\(\omega=2\,\mathrm{rad/s}\)</span></header>
+  <h1>振幅与初相，从哪里读出？</h1>
+  <svg class="ic-map" viewBox="-355 -296 710 592" role="img" aria-label="横轴为初位移，纵轴为负初速度除以角频率。点到原点的距离为振幅，从正横轴量起的角为初相。">
+    <defs><pattern id="ic-grid" x="0" y="0" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M0 45V0H45" fill="none" stroke="#c5cec1" stroke-width="1.6"/></pattern></defs>
+    <rect x="-225" y="-225" width="450" height="450" fill="url(#ic-grid)" stroke="#c5cec1"/>
+    <circle id="ic-circle" fill="#0d8871" fill-opacity=".045" stroke="#36867a" stroke-width="3"/>
+    <path d="M-275 0H277l-15-7m15 7-15 7M0 259V-253l-7 15m7-15 7 15" fill="none" stroke="#274849" stroke-width="2.5"/>
+    <g fill="#173e40"><text x="291" y="10">x₀</text><text x="16" y="-245">−v₀ / ω</text></g>
+    <text x="-318" y="279" fill="#46615c" font-style="normal">每格 1 cm</text>
+    <path id="ic-fill" fill="#e3a030" opacity=".17"/>
+    <path id="ic-legs" fill="none" stroke="#ad6713" stroke-width="5" stroke-dasharray="10 5"/>
+    <path id="ic-ray" stroke="#006658" stroke-width="7"/>
+    <path id="ic-arc" fill="#c43e1b" fill-opacity=".19" stroke="#b83c1c" stroke-width="3"/>
+    <circle r="6" fill="#153d40"/>
+    <g id="ic-labels"><text x="23" y="-90" fill="#006658" font-size="42">A</text><text x="82" y="-32" fill="#b3391a" id="ic-phi" font-size="41">φ</text></g>
+    <circle id="ic-point" r="13" fill="#bf381c" stroke="#fff4df" stroke-width="4"/>
+  </svg>
+  <div class="ic-pane">
+    <p>\(x_0=A\cos\varphi\)　　 \(v_0=-A\omega\sin\varphi\)</p>
+    <div id="ic-transform">\(\left(x_0,-\dfrac{v_0}{\omega}\right)=A(\cos\varphi,\sin\varphi)\)</div>
+    <div class="ic-stages">
+      <div><h2>两个量怎样画在同一张图上？</h2><p>速度除以角频率，量纲变为长度。<br>纵坐标为什么还要取负号？</p></div>
+      <div><h2>从原点量距离，得到振幅</h2><p>\(A=\sqrt{x_0^2+\left(\dfrac{v_0}{\omega}\right)^2}\)</p><p>\(A=\sqrt{3^2+4^2}\,\mathrm{cm}=5\,\mathrm{cm}\)</p></div>
+      <div><h2>从正横轴量角，得到初相</h2><p>\(\tan\varphi=-\dfrac{v_0}{\omega x_0}\quad(x_0\ne 0)\)</p><p>本例横、纵坐标均为正。<br>\(\varphi=\arctan(4/3)\approx 53.1^\circ\)</p></div>
+      <div><h2>同时反号，正切值变了吗？</h2>
+        <p id="ic-values"></p><p id="ic-result"></p>
+        <div data-no-advance><button id="ic-flip">同时反号</button><button id="ic-axis">向左过零</button><button id="ic-reset">复位</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="ic-controls" data-no-advance>
+    <label>\(x_0\)<input id="ic-x" type="range" min="-3" max="3" value="3" step="1" aria-label="初位移，厘米"><output id="ic-xval"></output></label>
+    <label>\(v_0\)<input id="ic-v" type="range" min="-8" max="8" value="-8" step="2" aria-label="初速度，厘米每秒"><output id="ic-vval"></output></label>
+  </div>
+  <footer>
+    <p>已知角频率、初位移和初速度，求 \(A\) 和 \(\varphi\)。</p>
+    <p>两式平方相加，利用 \(\cos^2\varphi+\sin^2\varphi=1\) 消去初相。</p>
+    <p>正切值只能确定一条直线。用 \(x_0\) 和 \(-v_0\) 的符号选定方向。</p>
+    <p id="ic-hint"></p>
+  </footer>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材式（6.11a、b），原课件第 18 页。约定 A 非负，ω 为正，从正横轴逆时针为正，初相取 (−π,π]，相差 2π 的整数倍等价。先把速度换成长度，负号来自余弦对时间求导。初始例为自拟数据。末步按同时反号，比较两个相反方向。过原点向左指物体经过平衡位置，非坐标图中的原点。再把速度调到零，说明静止在平衡位置时初相无定义。</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>
