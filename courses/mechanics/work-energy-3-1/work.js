@@ -1,3 +1,4 @@
+import { mountLift } from './lift.js';
 import { mountProjection } from './projection.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
@@ -44,3 +45,5 @@ update();
 for (const name of ['fragmentshown','fragmenthidden','slidechanged']) deck.on(name,update);
 
 mountProjection(deck);
+
+mountLift(deck);

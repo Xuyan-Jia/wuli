@@ -31,3 +31,20 @@ P01 对应教材印刷第 44 页 §3.1.1 式（3.1）、（3.2）及参考课件
 - [GeoGebra · Dot Product](https://www.geogebra.org/m/SvBjr8XM) 和 [PhET · Vector Addition](https://phet.colorado.edu/en/simulations/vector-addition) 提供旋转矢量、同步观察分量的交互思路。这里用独立的有符号投影标尺，避免力与位移箭头在共线时重叠。
 - [Khan Academy · Work example problems](https://www.khanacademy.org/science/physics/work-and-energy/v/work-example-problems) 用于比较功的例题组织。
 - [Science Museum Group · Brass protractor](https://collection.sciencemuseumgroup.org.uk/objects/co59710/brass-protractor) 的半圆刻度及 [MoMA · Cubism and Abstract Art](https://assets.moma.org/documents/moma_catalogue_2748_300086869.pdf#page=132) 中的几何构成提供造型参考。图形为原创 SVG，无外部媒体嵌入。
+
+## P03 · 换个参考系，功会变吗？
+
+对应参考课件第 3 页“作功与参考系有关”，承接教材印刷第 44 页式（3.2）。自编演示，学生先从地面和货梯两个视角预测，再用另一部匀速快梯检验负功。只计算货梯地板对箱子的支持力做的功。假设箱子随货梯匀速平移，接触处没有滑动，地面近似惯性系，各系轴向相同，比较同一时间段。
+
+1. 播放 2 秒，指出箭头 N 为地板对箱子的支持力。右边虚线标记所选参考系内的初始位置。
+2. 地面系中向上 4 m，支持力做功 +400 J。
+3. 货梯系中位移为零，支持力依然存在，做功为零。
+4. 快梯系中向下 4 m，支持力做功 −400 J。暂停后换参考系，观察时间和力不变，位移随参考系改变。若追问动能为何不变，可让学生计算重力的功，合力做功在本例三系中均为零。
+
+取向上为正。观察者相对地面的速度为 u，则 Δy = (2 m/s − u)t，支持力的功为 100 N × Δy。每米对应 50 个逻辑像素，楼体和导轨相对观察者同步平移，日轮按远景处理。下一页进入变力做功和微元分割。
+
+### 参考与原创说明
+
+- [SFU · Frames of Reference](https://www.sfu.ca/phys/demos/audiovisual/avframesofref.html)、[NTNU · Relative Motion](https://www.compadre.org/portal/items/detail.cfm?ID=1147) 与 [PhET · The Moving Man](https://phet.colorado.edu/en/simulations/moving-man) 提供换视角、时间回放与读数联动的教学思路。
+- [美国国会图书馆 · 曼哈顿天际线摄影](https://www.loc.gov/pictures/item/2018700450/) 和 [Stan Galli · New York](https://www.loc.gov/item/2007676183/) 提供城市轮廓与海报色面参考。
+- 货梯、城市、标线和时间演示均为原创矢量示意，无外部媒体嵌入。
