@@ -38,6 +38,39 @@ try{
             }
             assert(await next.isDisabled());
             assert.deepEqual(errors,[]);
+if(l.id==='mechanical-waves-7-1'){
+ const current=tab.locator('#mw-7-1-03'), input=tab.locator('#dir-time');
+ const seek=v=>input.evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input'))},v);
+ async function shot(id){
+ await tab.waitForTimeout(390);
+ const data=(await tab.screenshot({type:'jpeg',quality:88})).toString('base64');
+ for(let i=0;i<data.length;i+=6000)console.log('SHOT'+id+'_'+i+' '+data.slice(i,i+6000));
+ }
+ for(let i=2;i>=0;i--){
+ await tab.locator('#mw-7-1-03.present[data-step="'+i+'"]').waitFor();
+ assert.equal(await input.inputValue(),String([0,0,500][i]));
+ await shot(i);
+ if(i)await tab.keyboard.press('ArrowLeft');
+ }
+ await tab.keyboard.press('ArrowLeft');
+ await tab.locator('#mw-7-1-02.present[data-step="2"]').waitFor();
+ await tab.keyboard.press('ArrowRight');
+ await tab.locator('#mw-7-1-03.present[data-step="0"]').waitFor();
+ await tab.emulateMedia({reducedMotion:'no-preference'});
+ await tab.locator('[data-action=next]').click();
+ await tab.click('#dir-play');await tab.waitForTimeout(1400);await tab.click('#dir-play');
+ const t=await input.inputValue();assert(+t>0&&+t<500);
+ await shot(3);assert.equal(await input.inputValue(),t);
+ await seek(600);await tab.click('#dir-play');await tab.waitForTimeout(200);await tab.click('#dir-play');assert(+await input.inputValue()>600);
+ await seek(1000);await tab.click('#dir-play');await tab.waitForTimeout(250);
+ assert(Number(await input.inputValue())<300);
+ await tab.click('#dir-reset');assert.equal(await input.inputValue(),'0');
+ await tab.setViewportSize({width:1024,height:768});
+ await tab.locator('[data-action=next]').click();await shot(4);
+ assert.equal(await current.getAttribute('data-step'),'2');
+ await seek(750);await shot(5);
+ assert.deepEqual(errors,[]);console.log('DIR verified');
+}
             console.log(l.id,states.length,'张',states.reduce((n,s)=>n+s.steps,0),'步');
         }finally{await tab.close();}
     }

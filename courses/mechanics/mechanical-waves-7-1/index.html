@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./pulse.css">
 <link rel="stylesheet" href="./chain.css">
+<link rel="stylesheet" href="./directions.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -56,6 +57,27 @@
   </div>
   <div class="chain-beats" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">承接上一页，追问谁带动了远处的质点。先让学生说明，未连接时球间没有传递振动的弹性作用。先播放无绳实验，再在同一时刻切换到有绳实验。两组均从静止出发，红球的运动相同；切换比较两次独立实验，并非运动中剪绳。让学生预测 A、B 谁先到达第一个位移峰值，拖动检查。张紧轻绳倾斜时，张力的竖直分量使邻球加速，邻球又带动下一个小球。红球是波源，绳和小球构成弹性介质的离散模型。忽略空气、摩擦和重力影响，等质量小球只作小幅横向运动。图中展示长链的一段，右侧继续延伸。离散链可出现色散，波形未必保持不变。固体、液体和气体都可作为机械波的介质。</aside>
+</section>
+<section id="mw-7-1-03" data-step="0" data-background-color="#061725">
+  <header><p>§7.1　机械波的产生和传播</p><p>简谐行波示意　 /　 位移放大</p></header>
+  <h2>质点沿哪个方向振动？</h2>
+  <p class="dir-forward">波的传播方向</p>
+  <div class="dir-row"><p>甲</p><div>横波<span>振动方向<br>垂直于波的<br>传播方向</span></div></div>
+  <div class="dir-row dir-bottom"><p>乙</p><div>纵波<span>振动方向<br>平行于波的<br>传播方向</span></div></div>
+  <canvas width="2460" height="952" role="img" aria-label="上方弦上的金点上下振动，下方弹簧上的金点左右振动。两列波都向右传播。"></canvas>
+  <div class="dir-tags"><span>波峰</span><span>波谷</span><span>密部</span><span>疏部</span></div>
+  <div class="dir-controls" data-no-advance>
+    <button type="button" id="dir-play">播放</button>
+    <input id="dir-time" type="range" min="0" max="1000" value="0" aria-label="一个周期内的时间">
+    <button type="button" id="dir-reset">复位</button>
+  </div>
+  <div class="dir-copy">
+    <p>看着两个<strong>金点</strong>，用手比划它们各自的运动。</p>
+    <p>波向右传播，纵波中的质点能不能<strong>向左运动</strong>？</p>
+    <p>能。金点左右往复，<strong>密部和疏部始终向右传播。</strong></p>
+  </div>
+  <div class="dir-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">先播放一周期，分别用手势追踪一个质点和一处波形。上图是弦，下图是长弹簧，金点标记各自的同一质点。第二步给出分类，双头箭头表示振动方向，不表示瞬时速度。让学生投票，波向右，纵波中的金点能否向左？第三步停在半周期处，金点正向左通过平衡位置。将滑块从中点稍向右拖，观察金点向左、疏部向右。强调平行包括同向与反向。两图是独立的理想模型，为便于对照选取相同的图示周期和波长。横波看波峰波谷，纵波看相邻线圈的间距，最密处并非位移最大处。延伸判断：空气中的声波是纵波。固体内部可传播纵波与横波，通常的液体和气体内部不能维持静态剪切应力，常规体声波为纵波，不据此判断水面波。</aside>
 </section>
 </div></div>
 <script type="module" src="./pulse.js"></script>
