@@ -1,3 +1,4 @@
+import {bindPair} from "./pair.js";
 import {bindTranslation} from "./translation.js";
 import {bindModel} from "./model.js";
 import {createSlides} from '../../../shared/components/slides.js';
@@ -82,3 +83,4 @@ for(const event of ['fragmentshown','fragmenthidden','slidechanged']) deck.on(ev
 sync();
 bindModel(deck);
 bindTranslation(deck);
+bindPair(deck);
