@@ -1,0 +1,35 @@
+#mw-7-1-04 {
+  --ink:#102f36;--blue:#00686c;--red:#af351d;
+  background:linear-gradient(114deg,#f6f0e3,#fffdf6 55%,#f6f0e3);
+  color:var(--ink);font-family:'Noto Serif CJK SC','Songti SC',serif;overflow:hidden
+}
+#mw-7-1-04 header {position:absolute;inset:44px 85px auto;display:flex;justify-content:space-between;
+  font:26px/1.5 var(--r-main-font);letter-spacing:2px;color:#395e61}
+#mw-7-1-04 h2 {position:absolute;left:82px;top:96px;font-size:70px;letter-spacing:2px}
+#mw-7-1-04 i {font:italic 1.08em/1.1 KaTeX_Math,'Times New Roman',serif}
+#mw-7-1-04 .ph-prop {position:absolute;top:117px;right:85px;display:flex;gap:11px;align-items:center;font:40px/1.4 var(--r-main-font);color:var(--blue)}
+#mw-7-1-04 .ph-prop:after {content:"";width:155px;height:27px;background:currentColor;margin-left:13px;clip-path:polygon(0 40%,83% 40%,80% 0,100% 50%,80% 100%,83% 60%,0 60%)}
+#mw-7-1-04 .ph-prompt,#mw-7-1-04 .ph-foot {position:absolute;inset:191px 85px auto;font-size:46px;line-height:1.5}
+#mw-7-1-04 .ph-foot {top:754px;padding-top:16px;border-top:2px solid #95afa9}
+#mw-7-1-04 :is(.ph-prompt,.ph-foot) p {display:none}
+#mw-7-1-04[data-step="0"] :is(.ph-prompt,.ph-foot) p:first-child,
+#mw-7-1-04[data-step="1"] :is(.ph-prompt,.ph-foot) p:nth-child(2),
+#mw-7-1-04[data-step="2"] :is(.ph-prompt,.ph-foot) p:nth-child(3),
+#mw-7-1-04[data-step="3"] :is(.ph-prompt,.ph-foot) p:last-child {display:block}
+#mw-7-1-04 strong {color:var(--red);font-weight:600}
+#mw-7-1-04 b {color:var(--blue);font-weight:600}
+#mw-7-1-04 canvas {position:absolute;left:0;top:270px;width:1600px;height:475px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-1-04>i {position:absolute;font-size:44px}
+#mw-7-1-04 .ph-o {left:226px;top:427px}
+#mw-7-1-04 .ph-y {left:163px;top:264px}
+#mw-7-1-04 .ph-x {left:1505px;top:426px}
+#mw-7-1-04 .ph-labels,#mw-7-1-04 .ph-readings {position:absolute;left:308px;top:542px;display:grid;grid-template-columns:repeat(6,196px);place-items:center}
+#mw-7-1-04 .ph-labels span {font:600 48px/1.2 var(--r-main-font);color:var(--blue)}
+#mw-7-1-04 .ph-labels span.ref {color:var(--red)}
+#mw-7-1-04 .ph-readings {top:607px}
+#mw-7-1-04 button {width:128px;height:128px;border:0;background:none;color:var(--blue);font:42px/1.1 KaTeX_Main,'Times New Roman',serif;padding:0}
+#mw-7-1-04 button:enabled {cursor:pointer}
+#mw-7-1-04 button:enabled:hover,#mw-7-1-04 button:focus-visible {color:var(--red);outline:3px solid var(--red);border-radius:50%;outline-offset:3px}
+#mw-7-1-04 button:disabled {opacity:1}
+#mw-7-1-04 button.ref {color:var(--red);font:40px/1.1 var(--r-main-font)}
+#mw-7-1-04 .ph-steps {position:absolute;opacity:0;pointer-events:none}

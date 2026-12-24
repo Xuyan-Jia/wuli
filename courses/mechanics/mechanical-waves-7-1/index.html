@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./pulse.css">
 <link rel="stylesheet" href="./chain.css">
 <link rel="stylesheet" href="./directions.css">
+<link rel="stylesheet" href="./phase.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -78,6 +79,29 @@
   </div>
   <div class="dir-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">先播放一周期，分别用手势追踪一个质点和一处波形。上图是弦，下图是长弹簧，金点标记各自的同一质点。第二步给出分类，双头箭头表示振动方向，不表示瞬时速度。让学生投票，波向右，纵波中的金点能否向左？第三步停在半周期处，金点正向左通过平衡位置。将滑块从中点稍向右拖，观察金点向左、疏部向右。强调平行包括同向与反向。两图是独立的理想模型，为便于对照选取相同的图示周期和波长。横波看波峰波谷，纵波看相邻线圈的间距，最密处并非位移最大处。延伸判断：空气中的声波是纵波。固体内部可传播纵波与横波，通常的液体和气体内部不能维持静态剪切应力，常规体声波为纵波，不据此判断水面波。</aside>
+</section>
+<section id="mw-7-1-04" data-step="0" data-background-color="#fbf7eb">
+  <header><p>§7.1　机械波的产生和传播</p><p>吴百诗《大学物理》上册　 /　 想想看 7.1</p></header>
+  <h2>谁的相位超前？</h2>
+  <p class="ph-prop">简谐横波沿 <i>x</i> 轴正向传播</p>
+  <div class="ph-prompt">
+    <p>质点 <b>2、3、4、5</b> 的振动相位分别比质点 <strong>1</strong> 落后多少？</p>
+    <p>质点 <b>5</b> 比质点 <strong>1</strong> 落后 <i>2π</i>。向右每隔一格，相位落后 <i>π/2</i>。</p>
+    <p>质点 <strong>2</strong> 的振动相位分别比质点 <b>3、4、5、6</b> 超前多少？</p>
+    <p>红箭头表示质点的速度方向。质点 <strong>2</strong> 和 <b>4</b> 位移相同，速度相反。</p>
+  </div>
+  <canvas width="3200" height="950" role="img" aria-label="某时刻横波的位移图。质点一和五位于波峰，三位于波谷，二、四、六的位移为零。六点等间距。"></canvas>
+  <i class="ph-x">x</i><i class="ph-y">y</i><i class="ph-o">O</i>
+  <div class="ph-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="ph-readings" data-no-advance><button type="button" id="ph-point-1"></button><button type="button" id="ph-point-2"></button><button type="button" id="ph-point-3"></button><button type="button" id="ph-point-4"></button><button type="button" id="ph-point-5"></button><button type="button" id="ph-point-6"></button></div>
+  <div class="ph-foot">
+    <p>两个波峰之间有几格？先作答，再点问号核对。</p>
+    <p>沿传播方向，质点的振动相位<strong>依次落后</strong>。</p>
+    <p>先作答，再点问号核对。<strong>哪一个质点与质点 2 同相？</strong></p>
+    <p>质点 <strong>2</strong> 和 <strong>6</strong> 相差一整周，<strong>同相</strong>。此刻两点都向上运动。</p>
+  </div>
+  <div class="ph-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材上册第 133 页想想看 7.1，两问均按传播路程累计相位差。先看同一时刻的空间波形。波峰从 1 传到 5 要一个周期，从 1 到 2 要四分之一周期，所以 2 比 1 晚四分之一周期达到同一振动状态。彩色弧长占整圆的比例表示相位差占一周的比例，弧线不表示质点轨迹。第一问依次为 π/2、π、3π/2、2π。换用 2 作参照，第二问先让学生逐一回答，点问号可揭开或盖回，再前进全部显示。追问为何 4 也在平衡位置却与 2 反相。把波形向右微移，2、6 处位移增加，4 处位移减小。相位按传播距离累积，比较振动状态时相差 2π 的整数倍即同相。</aside>
 </section>
 </div></div>
 <script type="module" src="./pulse.js"></script>
