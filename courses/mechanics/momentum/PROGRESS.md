@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 至 §4.4 待发布，§4.4 是选学。原课件 §4.1 已讲至第 16 页，下一页转入 §4.2 质点系的动量定理。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01，§4.3 与 §4.4 待发布，§4.4 是选学。下一页推广到多个质点，结合拔河辨析系统边界与外力。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -108,3 +108,19 @@
 - [新南威尔士大学帆船物理](https://phys.unsw.edu.au/~jw/sailing.html) 和 [Physics Today](https://physicstoday.aip.org/features/the-physics-of-sailing) 用于校核相对风、龙骨与阻力的关系。
 - [换舷动画](https://www.youtube.com/watch?v=-RONAnidOlA) 和 [American Sailing 航行挑战](https://americansailing.com/apps/sailing-challenge-app/) 启发把选择首段方向和逐段换舷做成课堂操作。
 - [美国国会图书馆航海图](https://guides.loc.gov/nautical-charts/portolan-charts)、[广重的琵琶湖帆船版画](https://www.metmuseum.org/art/collection/search/36534) 和 [霍默的水彩](https://archive.artic.edu/homer_exhb/artwork/16831) 启发罗盘刻线、海面留白与帆面色调。图形均由本节代码原创绘制，无远程依赖。
+
+## §4.2 P01　两车弹开，谁的动量变化更大？
+
+对应原课件第 17–19 页的两质点推导。固定地面惯性系，两车静止起步，甲车含质量可忽略的弹簧推杆。释放机构不提供额外水平冲量。
+
+1. 先让学生投票。甲车速度变化更大，它的动量变化量是否也更大？
+2. 先给分离后的读数，再重播或拖动。甲、乙质量分别为 1 和 2 kg，速度分别达到 −2 和 +1 m/s。两车水平动量始终等大反向，图上的箭头都是动量。速度、动量各自保留两位小数。
+3. 切换虚线框。弹开时乙对甲的作用力对甲车系统而言是外力，对两车系统而言是内力。作用力与反作用力作用在不同物体上，各自都能产生冲量。
+4. 放宽水平外力为零的条件，写出同一时段内的两个矢量方程。内力冲量相加为零，所以系统总动量变化量等于外力冲量的矢量和。追问给乙额外向右 1 N·s 会怎样，注意区分系统总动量变化量与乙车动量变化量。
+
+模型按国际单位制取弹簧劲度系数 6 N/m，初始压缩 1 m。约化质量为 2/3 kg，接触中压缩量为 cos(3t) m，分离时刻 π/6 s。分离后两车匀速。动量大小为 2 sin(3t) kg·m/s，分离后保持 2 kg·m/s。初始弹性势能与末态总动能都是 3 J。器材为示意，车轮转动惯量忽略。
+
+### 教学与美术参考
+
+- [Vernier 弹簧推杆车](https://www.vernier.com/product/plunger-cart/) 与 [Exploding Carts](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Momentum-and-Collisions/Exploding-Carts/Exploding-Carts-Activity/ExplodingCarts.pdf?lang=en-US) 启发两车互推的预测问题。[PhET 碰撞实验](https://phet.colorado.edu/en/simulations/collision-lab) 启发同标度动量箭头。[OpenStax §9.3](https://openstax.org/books/university-physics-volume-1/pages/9-3-conservation-of-linear-momentum) 用于核对系统边界和内力抵消。
+- [工业系列版画](https://www.metmuseum.org/art/collection/search/389969) 与 [Proun](https://www.moma.org/collection/works/65155) 启发机械轮廓、暖纸色和相对色块。车辆、弹簧和轨道均由本节 SVG 代码绘制，无第三方素材依赖。
