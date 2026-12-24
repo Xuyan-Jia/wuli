@@ -48,3 +48,17 @@ P01 对应教材印刷第 44 页 §3.1.1 式（3.1）、（3.2）及参考课件
 - [SFU · Frames of Reference](https://www.sfu.ca/phys/demos/audiovisual/avframesofref.html)、[NTNU · Relative Motion](https://www.compadre.org/portal/items/detail.cfm?ID=1147) 与 [PhET · The Moving Man](https://phet.colorado.edu/en/simulations/moving-man) 提供换视角、时间回放与读数联动的教学思路。
 - [美国国会图书馆 · 曼哈顿天际线摄影](https://www.loc.gov/pictures/item/2018700450/) 和 [Stan Galli · New York](https://www.loc.gov/item/2007676183/) 提供城市轮廓与海报色面参考。
 - 货梯、城市、标线和时间演示均为原创矢量示意，无外部媒体嵌入。
+
+## P04 · 变力做功与微元法
+
+教材印刷第 44 页式（3.3）至（3.7），参考课件第 4–8 页。自编圆弧例题。固定光滑圆轨道提供法向约束，只求沿运动方向的 2 N 切向力做的功。它的方向在变，故不能当作恒力。
+
+1. 先问 8 J 为什么偏小。起点处力方向上的投影只有 4 m，实际每一步都沿当时的力前进。
+2. 沿弧走，连弦求位移。指出段首力和弦并不平行，勿把弦长当成沿力的投影。
+3. 让学生依次点 1、2、4、8、16、32。各段对应的圆心角为 π/(2n)，弦在段首切线上的投影为 R sin(π/(2n))，故近似功为 8n sin(π/(2n)) J。程序逐段做点积，可用此式独立检验。由下方趋近是本例的特性。
+4. 一般情形取分割中最大弧长趋于零，ds 为元位移的大小，L 指定从 a 到 b 的路径。青色元位移箭头为辨识而平行错开。回到本例，弧长为 2π m，功为 4π J。追问若只保留法向力，它做多少功？
+
+### 素材与设计
+
+- [GeoGebra · Line Integral](https://www.geogebra.org/m/FhFxm9Dx) 和 [MIT OCW · Example: Line Integrals for Work](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/3.-double-integrals-and-line-integrals/part-b-vector-fields-and-line-integrals/session-59-example-line-integrals-for-work/) 启发分段操作与投影提问。
+- [美国国会图书馆 · Urania’s Mirror](https://www.loc.gov/pictures/item/2013645050/) 与 [Cooper Hewitt · Herbert Bayer](https://www.cooperhewitt.org/publications/herbert-bayer-inspiration-and-process-in-design/) 提供星图刻线与几何版式参考。象限仪图形与计算交互均为原创，离线运行，无外链素材依赖。
