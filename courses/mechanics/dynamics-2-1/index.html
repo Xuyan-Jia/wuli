@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./inertia.css">
   <link rel="stylesheet" href="./incline.css">
   <link rel="stylesheet" href="./train.css">
+  <link rel="stylesheet" href="./balance.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -179,6 +180,72 @@
         <div class="rail-part">
           <h3 id="rail-inertia">物体保持原有运动状态的性质叫作惯性。</h3>
           <p id="rail-mass">质量是惯性大小的量度。换个参考系，箱子的质量不变。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-1-04" data-background-color="#f9f4e7" aria-label="质点的平衡条件">
+    <div class="balance-study" data-scene="0">
+      <div class="bal-night">
+        <img class="bal-lamp" src="./lantern.svg" alt="夜色中，两根与水平线各成三十度的轻绳对称悬起一盏纸灯">
+        <div class="bal-diagram" role="img" aria-label="纸灯的质点受力图">
+          <svg viewBox="0 0 810 900" aria-hidden="true">
+            <g id="bal-axes" fill="none" stroke="#c5d9d8" stroke-width="2.6">
+              <path d="M42 426H758l-17-8m17 8-17 8M405 657V118l-8 17m8-17 8 17"/>
+            </g>
+            <g id="bal-projections" stroke="#9adadc" stroke-width="3" stroke-dasharray="8 7" fill="none">
+              <path id="bal-components"/>
+            </g>
+            <path id="bal-arc" stroke="#fff2cc" stroke-width="3" fill="none"/>
+            <g id="bal-t1" fill="#ffce72"><path/><polygon/></g>
+            <g id="bal-t2" fill="#ffce72"><path/><polygon/></g>
+            <g id="bal-weight" fill="#ff8567"><path/><polygon/></g>
+            <circle cx="405" cy="426" r="11" fill="#fff4cb" stroke="#152e36" stroke-width="3"/>
+          </svg>
+          <span id="bal-left">\(\vec T_1\)</span>
+          <span id="bal-right">\(\vec T_2\)</span>
+          <span id="bal-g">\(\vec G\)</span>
+          <span id="bal-x">\(x\)</span><span id="bal-y">\(y\)</span>
+          <span id="bal-theta">\(\theta\)</span>
+          <p id="bal-label">纸灯受力图</p>
+        </div>
+      </div>
+      <div class="bal-copy">
+        <p id="bal-index">§ 2.1　牛顿运动三定律</p>
+        <h2 id="bal-heading">质点的平衡条件</h2>
+        <div class="fragment" data-fragment-index="0"></div>
+        <div class="fragment" data-fragment-index="1"></div>
+        <div class="fragment" data-fragment-index="2"></div>
+        <div class="bal-steps">
+          <div class="bal-s">
+            <p id="bal-task">两根轻绳对称悬挂一盏纸灯。<br>灯重 <span class="bal-num">12 N</span>，静止且无风。</p>
+            <p id="bal-angle-note">每根绳与水平线成 <span class="bal-num">30°</span> 角。</p>
+            <h3 id="bal-question">每根绳的拉力<br>都是 <span class="bal-num">6 N</span> 吗？</h3>
+          </div>
+          <div class="bal-s">
+            <p id="bal-definition">在惯性系中，静止或做匀速直线运动的质点处于平衡状态。</p>
+            <div id="bal-vector">\(\vec R=\sum_i \vec F_i=\vec 0\)</div>
+            <p id="bal-axis-note">分量式（本题中 \(R_z=0\)）</p>
+            <div id="bal-xyz"><div>\(R_x=\sum_i F_{ix}=0\)</div><div>\(R_y=\sum_i F_{iy}=0\)</div><div>\(R_z=\sum_i F_{iz}=0\)</div></div>
+          </div>
+          <div class="bal-s">
+            <p id="bal-equal">两绳对称，拉力大小均为 \(T\)。<br>绳与水平线的夹角为 \(\theta\)。</p>
+            <div id="bal-proj-x">\(x:\quad -T\cos\theta+T\cos\theta=0\)</div>
+            <div id="bal-proj-y">\(y:\quad 2T\sin\theta-G=0\)</div>
+            <div id="bal-substitution">\(\displaystyle T=\frac{12\,\mathrm{N}}{2\sin30^\circ}=12\,\mathrm{N}\)</div>
+            <p id="bal-answer">每根绳的竖直分量才是 <span class="bal-num">6 N</span>。</p>
+          </div>
+          <div class="bal-s">
+            <p id="bal-prediction">灯重不变。绳越接近水平，<br>拉力会怎样变化？</p>
+            <div id="bal-relation">\(\displaystyle T=\frac{G}{2\sin\theta}\)</div>
+            <div class="bal-control" data-no-advance>
+              <label for="bal-angle">倾角 <output id="bal-degrees" for="bal-angle">30°</output></label>
+              <input type="range" id="bal-angle" min="15" max="60" value="30" step="1">
+              <button type="button" id="bal-reset">复位</button>
+            </div>
+            <p id="bal-meter">每根绳的拉力 <output id="bal-force" for="bal-angle">12.0 N</output></p>
+            <p id="bal-limit">两绳若都水平，就无法托住灯。</p>
+          </div>
         </div>
       </div>
     </div>

@@ -1,0 +1,44 @@
+.balance-study {
+  position:absolute;inset:0;display:grid;grid-template-columns:810px 1fr;
+  color:#12323d;background:linear-gradient(110deg,#ece1cf,#fffaf0 78%,#f7eedb);
+  --bal-song:"Songti SC","Noto Serif CJK SC","STSong",serif;
+  --bal-rust:#9d391e;
+}
+.bal-night {position:relative;background:url('./river.svg') center/cover}
+.reveal .bal-night .bal-lamp,.bal-diagram,.bal-diagram svg {
+  position:absolute;inset:0;width:810px;height:900px;max-height:none;max-width:none;margin:0
+}
+.balance-study[data-scene="0"] .bal-diagram,
+.balance-study:not([data-scene="0"]) .bal-lamp,
+.balance-study[data-scene="1"] :is(#bal-projections,#bal-theta,#bal-arc) {display:none}
+.bal-diagram {color:#fff4d9}
+.bal-diagram span[id] {position:absolute;font-size:42px;line-height:1;transform:translate(-50%,-50%)}
+.bal-diagram .katex {font-size:1.1em}
+#bal-label {position:absolute;top:66px;left:68px;font:600 40px var(--bal-song);letter-spacing:3px}
+#bal-x {left:755px;top:470px}
+#bal-y {left:450px;top:122px}
+#bal-left,#bal-right {color:#ffce72}
+#bal-g {left:462px;top:570px;color:#ff997b}
+.bal-copy {padding:59px 62px 64px 65px;min-width:0;font-size:41px;line-height:1.58}
+#bal-index {font-size:26px;color:#764322;letter-spacing:2px}
+.reveal #bal-heading {font:700 71px/1.3 var(--bal-song);margin:22px 0 0;letter-spacing:3px}
+#bal-heading::after {display:block;content:"";width:105px;height:4px;background:#b95628;margin:25px 0 28px}
+.bal-s {display:none}
+.balance-study[data-scene="0"] .bal-s:nth-child(1),
+.balance-study[data-scene="1"] .bal-s:nth-child(2),
+.balance-study[data-scene="2"] .bal-s:nth-child(3),
+.balance-study[data-scene="3"] .bal-s:nth-child(4) {display:block}
+.bal-num,.bal-control output,#bal-force {font-family:Georgia,"Times New Roman",serif;font-size:1.15em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#bal-angle-note {margin-top:24px}
+.reveal #bal-question {font:600 66px/1.44 var(--bal-song);color:var(--bal-rust);margin-top:56px}
+#bal-vector,#bal-relation,#bal-substitution {color:var(--bal-rust);margin:27px 0;font-size:47px}
+#bal-xyz {font-size:37px;margin-top:10px;line-height:1.59}
+#bal-proj-x,#bal-proj-y {margin:20px 0;font-size:38px}
+#bal-answer,#bal-limit {font-weight:500}
+.bal-control {display:flex;align-items:center;gap:18px;font-size:40px;margin:16px 0 12px}
+.bal-control input {width:220px;flex:1;accent-color:var(--bal-rust);height:50px;cursor:ew-resize}
+.bal-control output {display:inline-block;min-width:87px;text-align:right}
+.bal-control button {font:inherit;border:2px solid #547579;padding:0 19px;background:none;color:inherit;border-radius:7px;cursor:pointer}
+.bal-control button:hover {background:#e0ece6}
+#bal-meter {margin:10px 0}
+#bal-force {margin-left:16px;font-size:56px;color:var(--bal-rust)}
