@@ -1,10 +1,43 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§8.1 热学的研究对象和研究方法 · 悟理</title>
-<link rel="stylesheet" href="../thermodynamics/thermal.css"></head>
-<body class="pending"><article>
-<a class="back" href="../thermodynamics/index.html">←　热力学　/　章节目录</a>
-<p>§8.1　热学的研究对象和研究方法</p>
-<h1>一杯水里有无数分子，为什么一支温度计就能描述它的冷热？</h1><div class="thought">一杯静置很久的水，温度计的示数稳定了。水分子的运动也停止了吗？</div>
-<footer>课前思考　·　课件待发布</footer>
-</article></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./water.css"></head>
+<body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section class="cover" id="th-8-1-01" data-step="0">
+<div class="folio" id="th81-kicker">§ 8.1　热学的研究对象和研究方法</div>
+<div class="scene" aria-label="一杯静置的水，温度计读数稳定在二十摄氏度">
+<img src="./water.svg" alt="浸入水中的温度探针和玻璃杯">
+</div>
+<div class="copy first">
+<h1 id="th81-title">一杯静置的水，<br>真的静止了吗？</h1>
+<p id="th81-observe">水面平静，温度计的示数稳定。<br>水分子也停下来了吗？</p>
+</div>
+<div class="copy second">
+<h1 id="th81-motion">水面平静，<br>分子仍在运动。</h1>
+<p id="th81-reveal">水分子不停地做无规则运动。<br>这种运动称为<span>热运动</span>。</p>
+</div>
+<div class="copy third">
+<h1 id="th81-heat">什么是热现象？</h1>
+<p id="th81-definition">与温度有关的物理性质及状态<br>的变化，称为<span>热现象</span>。</p>
+<p id="th81-discipline">研究热现象及其规律的学科<br>称为<span>热学</span>。</p>
+</div>
+<div class="micro">
+<canvas id="th81-lens" width="800" height="800" role="img" aria-label="液态水分子运动示意，金色标记追踪一个水分子"></canvas>
+<div class="controls" data-no-advance>
+<button id="th81-play">暂停</button><input type="range" min="0" max="240" value="0" aria-label="分子示意动画进度"><button id="th81-reset">复位</button>
+</div><div class="caption">水分子运动示意　·　金色标记同一个分子</div>
+</div>
+<div class="foot">
+<p id="th81-predict">温度不变，能否断定每个分子的速度不变？</p>
+<p id="th81-explain">稳定的是水的宏观温度，变化的是单个分子的速度。</p>
+<p id="th81-ice">冰在熔化时温度不变，这算热现象吗？</p>
+<p id="th81-answer">算。冰熔化成水，温度虽不变，物态却改变了。</p>
+</div>
+<div class="beats" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">吴百诗上册第160页。水与环境热平衡，忽略蒸发。先请学生区分杯中水整体无宏观流动与分子静止。动画用二维球棍符号表示液态水的局部重排，非实测轨迹，未模拟氢键或真实时空尺度。暂停只冻结画面。强调大量微观粒子的集体行为呈现稳定的宏观规律，单个分子的速度不能代表温度。追问标准大气压下纯冰与液态水共存时的熔化，温度不变并不排除热现象。下一页讨论两种研究方法。</aside>
+</section></div></div>
+<script type="module" src="./water.js"></script></body></html>
