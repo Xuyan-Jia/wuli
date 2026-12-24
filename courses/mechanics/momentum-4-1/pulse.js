@@ -1,3 +1,4 @@
+import {bindSail} from './sail.js';
 import {bindForge} from './forge.js';
 import {bindMean} from './mean.js';
 import {bindSigned} from './signed.js';
@@ -101,6 +102,7 @@ createSlides().then(deck=>{
   bindSigned(deck);
   bindMean(deck);
   bindForge(deck);
+  bindSail(deck);
   function sync(){
     pause();
     if(deck.getCurrentSlide()!==root)return;

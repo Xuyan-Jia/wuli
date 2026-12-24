@@ -1,0 +1,28 @@
+#imp-4-1-06{background:radial-gradient(ellipse at 75% 46%,#104556,#061d2b 57%)}
+.sail{inset:52px 76px 58px;display:block;font-size:40px;line-height:1.45}
+#imp-4-1-06 .sail h1{font:700 76px/1.32 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:9px;margin:25px 0 0}
+.sl-copy{position:absolute;top:190px;width:715px;height:444px;color:#e7f3ef;font:42px/1.56 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.sl-copy>div{height:100%;flex-direction:column;justify-content:space-evenly}
+.sail .katex{font-size:1.06em}
+.sail .amber,.sl-reaction{color:#ffca7d}
+.sail .sea,.sl-dp{color:#7deddf}
+.sl-art{position:absolute;right:0;top:63px;width:750px;height:590px}
+.sl-art > svg{display:block;width:100%;font:40px "Noto Sans CJK SC",sans-serif;fill:#eef8f3}
+.sl-art span[class^="sl-"]{position:absolute;font-size:43px;line-height:1.1;display:none}
+.sl-v0{top:208px;left:205px}
+.sl-v1{top:208px;left:510px}
+.sl-dp{top:456px;left:340px}
+.sl-reaction{top:30px;left:294px}
+#imp-4-1-06:is([data-step="1"],[data-step="2"]) :is(.sl-v0,.sl-v1),
+#imp-4-1-06[data-delta=true] .sl-dp,#imp-4-1-06[data-step="2"] .sl-reaction{display:block}
+.sl-base{position:absolute;inset:auto 0 0;height:122px;border-top:1px solid #62858d}
+.sl-base>div{height:100%;align-items:center;justify-content:space-between}
+.sl-base [role=group]{display:flex;gap:18px}
+.sail button{font:40px/1.32 "Noto Sans CJK SC",sans-serif;border:1.5px solid #83afba;padding:4px 20px 8px;border-radius:8px;background:#0a2836;color:#fff4da;cursor:pointer}
+.sail button:hover,.sail button:focus-visible{border-color:#ffca7d}
+.sail button[aria-pressed=true]{background:#ffca7d;color:#102532}
+.sail :is(.sl0,.sl1,.sl2,.sl3,.sl4){display:none}
+#imp-4-1-06[data-step="0"] .sl0,#imp-4-1-06[data-step="1"] .sl1,
+#imp-4-1-06[data-step="2"] .sl2,#imp-4-1-06[data-step="3"] .sl3,
+#imp-4-1-06[data-step="4"] .sl4{display:flex}
+.sail button[hidden]{display:none}
