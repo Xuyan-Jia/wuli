@@ -1,0 +1,29 @@
+#rb-5-1-03{--type:'Zhuque Fangsong','Noto Serif CJK SC',serif;background:#0b1c31;overflow:hidden;font:44px/1.42 var(--type);color:#fff5dc}
+#rb3-folio{position:absolute;z-index:1;top:62px;left:88px;color:#b9d6db;font-size:26px;letter-spacing:2px}
+#rb3-night{position:absolute;inset:0;width:100%;height:100%}
+#rb-5-1-03 h2{position:absolute;left:84px;top:146px;font:600 79px/1.24 var(--type)}
+#rb-5-1-03 b,#rb3-watch,#rb3-terms{color:#ffcf84}
+#rb3-assume,#rb3-watch,#rb3-rule,#rb3-answer,#rb3-terms,#rb3-condition,#rb3-note{position:absolute;left:90px}
+#rb3-assume{top:398px}
+#rb3-watch{top:575px}
+#rb3-rule{top:374px}
+#rb3-answer{top:596px}
+#rb3-controls{position:absolute;left:90px;top:769px;display:flex;gap:26px;align-items:center}
+#rb-5-1-03 button{font:36px var(--type);color:#ffdf98;border:1.5px solid #c7ac7d;background:#0e2437;padding:7px 20px;border-radius:6px;cursor:pointer}
+#rb-5-1-03 button:hover{background:#254359}
+#rb-5-1-03 button[aria-pressed=true]{background:#ffcf84;color:#12283e}
+#rb3-progress{accent-color:#ffca80;width:355px;height:40px;cursor:pointer}
+#rb-5-1-03 :focus-visible{outline:3px solid #91e3db;outline-offset:5px}
+#rb3-terms{top:309px}
+#rb3-condition{top:391px}
+#rb3-options{position:absolute;top:564px;left:90px;display:flex;gap:28px}
+#rb3-options button{font-size:41px}
+#rb3-note{top:676px;font-size:42px;color:#a6e6dc}
+#rb3-links{position:absolute;right:42px;top:161px;width:860px;height:510px}
+#rb3-links text{font:italic 46px Georgia,'Noto Serif CJK SC',serif;text-anchor:middle;fill:#fff4d3}
+.rb3-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-1-03:not([data-step="0"]) .rb3-intro,
+#rb-5-1-03:not([data-step="1"]) .rb3-reveal,
+#rb-5-1-03:not([data-step="2"]) .rb3-machine,
+#rb-5-1-03[data-step="2"] .rb3-park{display:none}
+#rb-5-1-03[data-step="1"] #rb3-cars { opacity: .18; }

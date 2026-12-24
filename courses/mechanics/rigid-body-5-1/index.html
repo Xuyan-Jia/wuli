@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./wheel.css">
   <link rel="stylesheet" href="./model.css">
+  <link rel="stylesheet" href="./translation.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -189,6 +190,99 @@
   </div>
   <div class="rb2-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">在上一页，轮心和转角决定理想圆轮上各点的位置。这里假定标记相对轮心的初始位置已知。拖动压缩量，比较点接触与有限接触区。图为侧视几何示意，接地长度沿行进方向测量，不提供载荷与变形的定量关系。真实物体都会形变。判断能否采用刚体模型，要看形变对目标量的影响能否在所需精度下忽略。桥梁题假设常规通行、桥面变形很小。</aside>
+</section>
+<section class="cover" id="rb-5-1-03" data-background-color="#0b1c31" data-step="0">
+  <p id="rb3-folio">第五章　 /　 § 5.1　刚体和刚体的基本运动</p>
+  <div class="rb3-park">
+    <svg id="rb3-night" viewBox="0 0 1600 900" data-layout-unit role="img" aria-label="夕照中的摩天轮。轮架绕固定中心转动，红色座舱随轮架移动并始终保持水平。">
+      <defs>
+        <linearGradient id="rb3-sky" x2="0" y2="1">
+          <stop stop-color="#091d38"/><stop offset=".38" stop-color="#285066"/><stop offset=".69" stop-color="#bb7772"/><stop offset=".83" stop-color="#ffc17c"/><stop offset="1" stop-color="#703f55"/>
+        </linearGradient>
+        <linearGradient id="rb3-veil"><stop stop-color="#08192c"/><stop offset=".37" stop-color="#0b1c31"/><stop offset=".65" stop-color="#0b1c31" stop-opacity="0"/></linearGradient>
+        <g id="rb3-car">
+          <path d="M0 0V12M-21 17L0 6 21 17" fill="none" stroke="#102137" stroke-width="4"/>
+          <rect x="-28" y="15" width="56" height="45" rx="13" fill="currentColor" stroke="#101e2b" stroke-width="3"/>
+          <path fill="#ffd496" d="M-24 38V28Q-24 20 -17 20H-12V38ZM-8 20H8V38H-8ZM12 20H17Q24 20 24 28V38H12Z"/>
+          <path d="M-25 44H25M-18 58H18" stroke="#ffce89" stroke-width="2"/>
+          <circle r="5" fill="#fff2be" stroke="#16293c" stroke-width="2"/>
+        </g>
+      </defs>
+      <path fill="url(#rb3-sky)" d="M0 0H1600V900H0Z"/>
+      <g id="rb3-stars" fill="#fff4cf"></g>
+      <circle cx="1460" cy="607" r="69" fill="#ffe4a1"/>
+      <path fill="#844f64" d="M520 680L880 592 980 637 1220 624 1340 666 1580 624 1600 626V840H520Z"/>
+      <g id="rb3-city"></g>
+      <path d="M0 780H1600V900H0Z" fill="#0a192b"/>
+      <g id="rb3-water"></g>
+      <path d="M0 0H1600V900H0Z" fill="url(#rb3-veil)"/>
+      <g transform="translate(1174 372)">
+        <path d="M-163 397L0 0 163 397M-117 292H117" fill="none" stroke="#0a1e31" stroke-width="20"/>
+        <path d="M-163 397L0 0 163 397" fill="none" stroke="#dba666" stroke-width="3"/>
+        <g id="rb3-rim" fill="none" stroke="#101f32">
+          <g id="rb3-lattice"></g>
+          <path class="rb3-reveal" d="M0 -23V-288" stroke="#ffca75" stroke-width="7"/>
+          <circle r="292" stroke-width="10"/>
+          <circle r="292" stroke="#ffdf9b" stroke-dasharray="3 9" stroke-width="5"/>
+          <circle r="264" stroke-width="6"/><circle r="261" stroke="#d99e69" stroke-width="2"/>
+          <circle r="69" stroke-width="7"/><circle r="69" stroke="#ffd790" stroke-width="3"/>
+          <circle r="23" fill="#142a3f" stroke="#e49e62" stroke-width="5"/>
+          <circle r="8" fill="#ffd792"/>
+        </g>
+        <g id="rb3-cars"></g>
+        <g class="rb3-reveal" id="rb3-ghosts"></g>
+        <g id="rb3-focus">
+          <circle cy="30" r="62" stroke="#fff4bf" stroke-width="3" fill="#0f2638" fill-opacity=".78"/>
+          <use href="#rb3-car" color="#ed532e" transform="scale(1.25)"/>
+          <path class="rb3-reveal" d="M-47 73H47" stroke="#fffcd0" stroke-width="5"/>
+        </g>
+      </g>
+    </svg>
+    <h2 id="rb3-question">沿圆周运动，<br>也能是平动吗？</h2>
+    <div class="rb3-intro">
+      <p id="rb3-assume">忽略座舱的摆动，<br>假定舱底始终保持水平。</p>
+      <p id="rb3-watch">看红色座舱和轮架。<br>相对地面，谁在转动？</p>
+    </div>
+    <div class="rb3-reveal">
+      <p id="rb3-rule">刚体内的<b>任意一条直线</b>，<br>在运动中始终与自身的<br>初始方向平行，就叫<b>平动</b>。</p>
+      <p id="rb3-answer">轮架绕定轴转动。<br>座舱做<b>曲线平动</b>。</p>
+    </div>
+  </div>
+  <div class="rb3-machine">
+    <h2 id="rb3-test">哪根杆在做平动？</h2>
+    <p id="rb3-terms">平行四边形机构</p>
+    <p id="rb3-condition">两个支点固定。<br>两根侧杆等长，始终平行。</p>
+    <div id="rb3-options" data-no-advance>
+      <button type="button" id="rb3-side" aria-pressed="false">侧杆 O₁A</button>
+      <button type="button" id="rb3-top" aria-pressed="false">连杆 AB</button>
+    </div>
+    <p id="rb3-note" aria-live="polite">拖动滑块，比较两根杆的方向。</p>
+    <svg id="rb3-links" data-layout-unit viewBox="0 0 860 510" role="img" aria-label="平行四边形连杆机构，A、B 分别绕两个固定支点画圆弧。">
+      <defs>
+        <g id="rb3-base"><path d="M-40 30L-12 -5Q0 -23 12 -5L40 30Z" fill="#6b979b"/><path d="M-55 31H55" stroke="#d4e4ce" stroke-width="6"/></g>
+        <g id="rb3-pin"><circle r="16" fill="#142535" stroke="#ffe0a2" stroke-width="5"/><circle r="5" fill="#fada9b"/></g>
+      </defs>
+      <g fill="none" stroke="#8ce0d8" stroke-width="4" stroke-dasharray="7 8" id="rb3-arcs"></g>
+      <path d="M120 396H740" stroke="#71969f" stroke-width="2" stroke-dasharray="12 7"/>
+      <use href="#rb3-base" x="250" y="396"/><use href="#rb3-base" x="610" y="396"/>
+      <path id="rb3-rods" stroke="#86c6cc" stroke-width="24" stroke-linecap="round" fill="none"/>
+      <use href="#rb3-pin" x="250" y="396"/><use href="#rb3-pin" x="610" y="396"/>
+      <text x="250" y="488">O₁</text><text x="610" y="488">O₂</text>
+      <g id="rb3-bar">
+        <rect x="-18" y="-16" width="396" height="32" rx="16" fill="#f2ae5f"/>
+        <path d="M43 0H317" stroke="#91522f" stroke-width="5"/>
+        <use href="#rb3-pin"/><use href="#rb3-pin" x="360"/>
+        <text y="-36">A</text><text x="360" y="-36">B</text>
+      </g>
+    </svg>
+  </div>
+  <div id="rb3-controls" data-no-advance>
+    <button type="button" id="rb3-play">播放</button>
+    <input type="range" id="rb3-progress" min="0" max="1000" value="0" aria-label="演示进度">
+    <button type="button" id="rb3-reset">复位</button>
+  </div>
+  <div class="rb3-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">相对地面讨论。先播放，让学生用手比画轮架上一根辐条和红舱底边的方向，再揭示定义。座舱在竖直平面内运动，忽略摆动和偏航，图中淡影是同一座舱在不同时刻的位置。比较沿平直道路行驶且不颠簸的车厢，它做直线平动。空间中只看一条直线不足以判定平动。最后用教材图 5.2 的机构验证：AB 始终平行于固定底边，两个端点分别沿等半径圆弧运动。下一页可由两点相对位置不变推出速度和加速度关系。</aside>
 </section>
 </div></div>
 <script type="module" src="./wheel.js"></script>
