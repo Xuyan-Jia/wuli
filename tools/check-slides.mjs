@@ -32,8 +32,9 @@ print('PDF',len(d),d[0].rect,[len(p.get_text().strip()) for p in d])
 if sys.argv[1].endswith('1-1'):
  for i in [0,1,2,15]:
   print('SHOT',i,base64.b64encode(d[i].get_pixmap(matrix=fitz.Matrix(.45,.45)).tobytes('jpg',jpg_quality=70)).decode())
-`,course],{input:pdf}).toString());
- assert.equal((pdf.toString('latin1').match(/\\/Type \\/Page\\b/g)||[]).length,count);
+assert len(d)==int(sys.argv[2])
+`,course,String(count)],{input:pdf}).toString());
+
  await ctx.close();
 }
 } finally{await browser.close();await server.close()}
