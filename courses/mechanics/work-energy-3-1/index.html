@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./projection.css">
 <link rel="stylesheet" href="./lift.css">
 <link rel="stylesheet" href="./quadrant.css">
+<link rel="stylesheet" href="./trace.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -333,6 +334,86 @@
         <p class="q-eq" id="q-exact">\(A=4\pi\,\mathrm J\approx12.566\,\mathrm J\)</p>
       </div>
     </div>
+  </div>
+</section>
+<section id="we-3-1-05" data-trace="0" aria-label="例题 · 用时间计算变力的功">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="tr-film" data-layout-unit>
+    <svg viewBox="0 0 760 710" role="img" aria-label="等时曝光模拟。横纵坐标等比例，亮黄色为求功区间。">
+      <defs>
+        <pattern id="tr-grid" x="142" y="137" width="64" height="64" patternUnits="userSpaceOnUse">
+          <path d="M0 64V0H64" stroke="#69928c" stroke-width="1.4" fill="none"/>
+        </pattern>
+        <radialGradient id="tr-halo"><stop stop-color="#ffdf82" stop-opacity=".72"/><stop offset="1" stop-color="#ffbf48" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="142" y="73" width="512" height="576" fill="url(#tr-grid)" opacity=".52"/>
+      <path d="M142 393H654V137H142Z" fill="#89baaf" opacity=".08"/>
+      <path d="M142 64V649H690M131 81L142 62L153 81M671 638L690 649L671 660" fill="none" stroke="#b7d2ca" stroke-width="3"/>
+      <path d="M142 137H654M142 393H654" stroke="#ffda88" stroke-width="2" stroke-dasharray="9 9" opacity=".85"/>
+      <g text-anchor="end"><text x="118" y="151">32</text><text x="118" y="407">16</text><text x="121" y="674">0</text></g>
+      <g text-anchor="middle"><text x="270" y="696">8</text><text x="398" y="696">16</text><text x="526" y="696">24</text></g>
+      <text x="38" y="77">y/m</text><text x="614" y="697">x/m</text>
+      <g id="tr-path"></g>
+      <g id="tr-expose">
+        <path d="M162 521H260" stroke="#a9d8cb" stroke-width="2"/>
+        <text x="285" y="511">等时曝光模拟</text>
+        <text x="285" y="573">Δt = 0.10 s</text>
+      </g>
+      <g id="tr-bars">
+        <rect x="220" y="432" width="452" height="183" rx="6" fill="#0a2830"/>
+        <path d="M355 488H525M355 562H525" stroke="#3d5758" stroke-width="16"/>
+        <text x="246" y="502">用时</text><text x="246" y="576">做功</text>
+        <path id="tr-elapsed" stroke="#79f1e0" stroke-width="16"/>
+        <path id="tr-done" stroke="#ffc25a" stroke-width="16"/>
+        <text id="tr-percent" x="652" y="502" text-anchor="end"></text>
+        <text id="tr-share" x="652" y="576" text-anchor="end"></text>
+      </g>
+      <g id="tr-point">
+        <g id="tr-vectors">
+          <path id="tr-force" stroke="#ff9475" stroke-width="7"/>
+          <path id="tr-speed" stroke="#79f1e0" stroke-width="6"/>
+          <text id="tr-f">F</text><text id="tr-v">v</text>
+        </g>
+        <circle r="40" fill="url(#tr-halo)"/><circle r="11" fill="#fff5be" stroke="#402d19" stroke-width="2"/>
+      </g>
+    </svg>
+    <div class="tr-controls" data-no-advance>
+      <div><output id="tr-time"></output><output id="tr-y"></output><output id="tr-work"></output></div>
+      <input type="range" id="tr-slider" min="100" max="200" value="150" aria-label="调节质点所在时刻，范围一到两秒">
+    </div>
+  </div>
+  <div class="tr-sheet">
+    <header>第三章　功和能　 /　 § 3.1　功 <span>05</span></header>
+    <article class="tr-0">
+      <h1 id="tr-title">从速度到功</h1>
+      <p id="tr-start">质量为 \(10\,\mathrm{kg}\) 的质点在 \(t=0\) 时从原点出发，速度随时间变化。</p>
+      <p class="tr-math" id="tr-given">\(\boldsymbol v=4t^2\boldsymbol i+16\boldsymbol j\)</p>
+      <p id="tr-question">各量均用国际单位制。质点从 \(y=16\,\mathrm m\) 运动到 \(y=32\,\mathrm m\)，合力做了多少功？</p>
+      <p class="tr-note" id="tr-predict">先看速度的两个分量。合力指向哪里？</p>
+    </article>
+    <article class="tr-1">
+      <h1 id="tr-direction">哪一项贡献功？</h1>
+      <p id="tr-vlaw">\(\boldsymbol v=4t^2\boldsymbol i+16\boldsymbol j\)，纵向速度不变。</p>
+      <p class="tr-math" id="tr-newton">\(\boldsymbol F=m\,\dfrac{\mathrm d\boldsymbol v}{\mathrm dt}=80t\,\boldsymbol i\)</p>
+      <p id="tr-component">\(\mathrm dA=F_x\,\mathrm dx+F_y\,\mathrm dy\)</p>
+      <p class="tr-math" id="tr-dot">\(\mathrm dA=80t\,\mathrm dx\)</p>
+      <p class="tr-note" id="tr-orthogonal">纵向位移与合力垂直。题目给出的两个 \(y\) 值有什么用？</p>
+    </article>
+    <article class="tr-2">
+      <h1 id="tr-clock">用纵坐标定时刻</h1>
+      <p id="tr-origin">由 \(y(0)=0\) 和 \(v_y=16\)，得 \(y=16t\)。</p>
+      <p class="tr-math" id="tr-bounds">\(16\le y\le32\;\Rightarrow\;1\le t\le2\)</p>
+      <p id="tr-sub">由横向速度求元位移的水平分量。</p>
+      <p class="tr-math" id="tr-dx">\(\mathrm dx=v_x\,\mathrm dt=4t^2\,\mathrm dt\)</p>
+      <p class="tr-note" id="tr-link">拖动滑块到两端，核对起止时刻与纵坐标。</p>
+    </article>
+    <article class="tr-3">
+      <h1 id="tr-integrate">沿轨迹累加功</h1>
+      <p id="tr-recall">将 \(\mathrm dx=4t^2\,\mathrm dt\) 代入 \(\mathrm dA=80t\,\mathrm dx\)。</p>
+      <p class="tr-math" id="tr-integrand">\(A=\displaystyle\int_1^2 80t\cdot4t^2\,\mathrm dt\)</p>
+      <p class="tr-math" id="tr-eval">\(=80(2^4-1^4)=1200\,\mathrm J\)</p>
+      <p class="tr-note" id="tr-half">拖到 \(1.50\,\mathrm s\)。时间过半，合力做的功也达到一半了吗？</p>
+    </article>
   </div>
 </section>
 </div></div>

@@ -62,3 +62,17 @@ P01 对应教材印刷第 44 页 §3.1.1 式（3.1）、（3.2）及参考课件
 
 - [GeoGebra · Line Integral](https://www.geogebra.org/m/FhFxm9Dx) 和 [MIT OCW · Example: Line Integrals for Work](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/3.-double-integrals-and-line-integrals/part-b-vector-fields-and-line-integrals/session-59-example-line-integrals-for-work/) 启发分段操作与投影提问。
 - [美国国会图书馆 · Urania’s Mirror](https://www.loc.gov/pictures/item/2013645050/) 与 [Cooper Hewitt · Herbert Bayer](https://www.cooperhewitt.org/publications/herbert-bayer-inspiration-and-process-in-design/) 提供星图刻线与几何版式参考。象限仪图形与计算交互均为原创，离线运行，无外链素材依赖。
+
+## P05 · 从速度到功
+
+采用《第三章 功和能》课件第 7–9 页原题，承接 P04 的线积分。以地面为惯性系，i、j 分别沿 x、y 正方向，式中物理量取 SI 数值。图为模拟，位置等比例，速度、力各用独立比例。
+
+1. 从速度读方向。每隔 0.10 s 曝光一次，轨迹 x = 4t³/3，y = 16t。纵向间隔相同，横向间隔渐大。先让学生预测合力方向。
+2. 求导得合力，再展开点积。F_y = 0，故虽有纵向位移，合力只通过水平分量做功。
+3. 从 y 确定时刻，从 v_x 求 dx。追问把 16、32 直接写在对时间的积分号上会错在哪里。
+4. 积分得到 1200 J。拖到 1.50 s，累计 325 J（27.1%），余下 875 J。随 t 增大，水平力和水平速度都增大，单位时间内做功更多。后续安排合力功的可加性及功率。动能差仅用于程序独立验算。
+
+### 素材与设计
+
+- [MIT OCW · Parametrized Curves](https://www.ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-c-parametric-equations-and-polar-coordinates/session-81-examples-using-parametrized-curves/) 和 [GeoGebra · Work along a curve](https://www.geogebra.org/m/fnCKwmTP) 启发用时间控制曲线上的采样点。
+- [Science Museum Group · Marey 的连续摄影机](https://collection.sciencemuseumgroup.org.uk/objects/co18358/chronophotographic-camera) 启发等时曝光。[Letterform Archive · Bayer’s World Geo-Graphic Atlas](https://exhibitions.letterformarchive.org/bauhaus/walkthroughs/bayer-s-world-geographic-atlas) 提供网格、刻度及对照图参考。全部图形和交互为原创，无外部媒体依赖。
