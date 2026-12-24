@@ -5,3 +5,10 @@ P01　吴百诗上册印刷第160–161页，原课件气体状态参量和平�
 - [PhET 气体性质](https://phet.colorado.edu/zh_CN/simulations/gas-properties) 借鉴对照不同状态的交互。
 - [Science Museum Group 黄铜缸钢活塞](https://collection.sciencemuseumgroup.org.uk/objects/co8076876/fire-piston-with-cylinder-of-brass-and-piston-of-steel) 参考材质。借鉴纹影摄影突出密度变化。
 后续处理平衡与稳态、教材想想看8.1、温标和单位、状态方程及学校习题第4题。
+
+## P02　稳态与平衡态
+吴百诗上册想想看 8.1。均匀等截面、侧面绝热、导热系数恒定、无内热源时，棒内的稳态温度沿轴向线性变化。等温单组分理想气体取两个标高，用截断指数分布的逆函数生成分子位置。原创矢量图和课堂判断交互，无外部媒体依赖。
+- [SimPHY 热传导演示](https://www.simphy.org/simulation/heat-conduction-along-a-rod) 与 [石墨棒加热视频](https://heater.heat-tech.biz/halogen-point-heater/movie-halogen-point-heater/27538.html) 启发沿棒读温与色带。此处为示意色，不对应真实可见光。
+- [亚琛工大 HeatQuiz](https://heatquiz.wsa.rwth-aachen.de/features/) 借鉴先选择再解释的节奏。
+- [得州大学等温大气](https://farside.ph.utexas.edu/teaching/336L/Fluidhtml/node186.html) 复核静力平衡和密度分布。
+- [耶鲁大学 Albers 色彩研究](https://whc.yale.edu/interaction-of-color-by-josef-albers) 用同一深色背景比较冷暖和明度。

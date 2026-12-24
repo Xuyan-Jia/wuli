@@ -5,7 +5,8 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./piston.css"></head>
+<link rel="stylesheet" href="./piston.css">
+<link rel="stylesheet" href="./balance.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-2-01" data-phase="0">
@@ -74,5 +75,58 @@
 </div>
 <div class="eq-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">教材第160–161页。封闭、绝热、无反应的单一气体，忽略重力等外场。快速推进右侧活塞后锁定，无热量交换；压缩期间外界对气体做功。取短促推进结束时压缩扰动已到达B而尚未到达A的情形，忽略活塞停止后的卸载波到达B之前的细节，局部平衡近似。示意图不表示精确流场。充分静置后耗散消除宏观流动；平衡是忽略微小涨落的理想化。体积不是分子本身体积之和。温度只在热平衡时由温度计正确读出。下一页用持续导热辨析稳定与平衡，并讨论外场。</aside>
-</section></div></div>
+</section>
+<section id="th-8-2-02" class="cover" data-stage="0">
+<div id="st-kicker">§ 8.2　稳态与平衡态</div>
+<h1 id="st-title">不随时间变化，就一定平衡吗？</h1>
+<div class="st-rod">
+<svg id="st-metal" viewBox="0 0 820 420" role="img" aria-label="两端恒温，铜棒从左到右等距五点的温度依次为80、65、50、35、20摄氏度">
+<defs>
+ <linearGradient id="st-temperature"><stop stop-color="#ff6935"/><stop offset=".28" stop-color="#ffb45a"/><stop offset=".51" stop-color="#fff2c8"/><stop offset=".77" stop-color="#78dbeb"/><stop offset="1" stop-color="#4193ec"/></linearGradient>
+ <linearGradient id="st-round" x2="0" y2="1"><stop stop-color="#001321" stop-opacity=".6"/><stop offset=".18" stop-color="white" stop-opacity=".55"/><stop offset=".38" stop-color="white" stop-opacity=".04"/><stop offset=".88" stop-color="#001321" stop-opacity=".68"/><stop offset="1" stop-color="white" stop-opacity=".25"/></linearGradient>
+ <filter id="st-blur" x="-50%" y="-150%" width="200%" height="400%"><feGaussianBlur stdDeviation="30"/></filter>
+ <pattern id="st-lines" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0 1H5" stroke="white" opacity=".17"/></pattern>
+</defs>
+<g transform="translate(54 164)">
+ <rect width="712" height="104" fill="url(#st-temperature)" opacity=".57" filter="url(#st-blur)"/>
+ <rect width="712" height="104" fill="url(#st-temperature)"/><rect width="712" height="104" fill="url(#st-round)"/><rect width="712" height="104" fill="url(#st-lines)"/>
+ <path d="M0 -29V133" stroke="#ff9350" stroke-width="32"/><path d="M712 -29V133" stroke="#76dfff" stroke-width="32"/>
+ <path d="M0 -29V133M712 -29V133" stroke="url(#st-round)" stroke-width="32"/>
+ <path d="M0 -45V-68M178 -9V-68M356 -9V-68M534 -9V-68M712 -45V-68" stroke="#dce4dc" stroke-width="2"/>
+ <g text-anchor="middle" fill="#fffae9" font-family="system-ui" font-size="41"><text y="-86" fill="#ffac72">80°C</text><text x="178" y="-86">65°C</text><text x="356" y="-86">50°C</text><text x="534" y="-86">35°C</text><text x="712" y="-86" fill="#88e1ff">20°C</text></g>
+ <g class="st-solve" stroke="#0a2332" fill="none" stroke-width="7"><path d="M66 48H214m-21 -16 21 16 -21 16M282 48H430m-21 -16 21 16 -21 16M498 48H646m-21 -16 21 16 -21 16"/></g>
+</g>
+</svg>
+<p id="st-detail">两端恒温，侧面绝热</p>
+<div class="st-copy"><h2 id="st-cu">一根铜棒</h2>
+<p id="st-temps">每个测温点的读数都已稳定。<br>铜棒达到平衡了吗？</p>
+<p class="st-solve" id="st-current">热量从高温端传向低温端。<br>每段传入和传出的热量相等。</p></div></div>
+<div class="st-air">
+<svg id="st-tower" viewBox="0 0 820 455" role="img" aria-label="等温气柱中越靠下分子数密度越大。取一薄层考察竖直方向的受力。">
+<defs><linearGradient id="st-depth" x2="0" y2="1"><stop stop-color="#295d77" stop-opacity=".12"/><stop offset="1" stop-color="#37cfe6" stop-opacity=".39"/></linearGradient></defs>
+<rect x="140" y="28" width="342" height="395" fill="url(#st-depth)" stroke="#a2d7e1" stroke-width="3"/>
+<g id="st-dots" fill="#a9f6ff"/>
+<g stroke="#e6f7f9" stroke-width="4" fill="none"><path d="M83 421V30l-10 19m10-19 10 19M537 120V313l-11-21m11 21 11-21"/></g>
+<g fill="#fff5d9" font-family="serif" font-style="italic" font-size="48"><text x="40" y="56">z</text><text x="559" y="171">g</text></g>
+<g class="st-solve">
+<rect x="140" y="213" width="342" height="25" fill="#ffc27b" fill-opacity=".36" stroke="#ffca8c" stroke-width="3"/>
+<path d="M270 213V101l-13 21m13-21 13 21" stroke="#fff3d4" fill="none" stroke-width="7"/>
+<path d="M270 238V350l-13-21m13 21 13-21" stroke="#ffa466" fill="none" stroke-width="7"/>
+<g font-size="40" fill="#fff3d4" stroke="#0c2939" stroke-width="9" paint-order="stroke" stroke-linejoin="round"><text x="297" y="124">压力合力</text><text x="297" y="338" fill="#ffbd8e">重力</text></g>
+</g></svg>
+<div class="st-copy"><h2 id="st-gas">重力场中的密闭气柱</h2>
+<p id="st-density">单一理想气体静止，各处温度相同。<br>位置越高，压强和分子数密度越小。<br>气体能处于平衡态吗？</p>
+<p class="st-solve" id="st-law">\(\displaystyle\frac{\mathrm dp}{\mathrm dz}=-\rho g\)　薄层所受合力为零</p></div></div>
+<div id="st-vote" data-no-advance><button>是</button><button>否</button></div>
+<div id="st-result" aria-live="polite"></div>
+<div id="st-foot">
+<p class="st-0">在铜棒中部取一个横截面，还有热量穿过它吗？</p>
+<p class="st-1">温度分布不随时间改变，但仍有净热流。铜棒处于<strong>非平衡稳态</strong>。</p>
+<p class="st-2">取一薄层气体。如果上、下两面的压强相同，谁来平衡这层气体的重力？</p>
+<p class="st-3">上下表面的压力差平衡重力。气体处于<strong>平衡态</strong>时，压强也可以不均匀。</p>
+</div>
+<div id="st-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材印刷第161页想想看8.1。先投票或直接翻步。均匀等截面铜棒，无内热源，导热系数视为常数。等距测点读数呈线性，箭头表示热流而非物质流。换成等温的单一理想气体，无宏观流动和反应，处在恒定重力场中，充分弛豫；压强和分子数密度均按相同指数规律随高度减小。纵向跨度示意为两个标高，非教室尺度。高处向下压力小，低处向上压力大，二者合力与重力相抵，ρ 为质量密度。无净热流，也无净扩散。仅凭宏观量不随时间变化不能认定平衡；外场下也不能用处处均匀作为必要条件。</aside>
+</section>
+</div></div>
 <script type="module" src="./piston.js"></script></body></html>
