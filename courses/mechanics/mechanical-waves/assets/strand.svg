@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <title>简谐横波与弦上的标记质点</title>
+  <defs>
+    <radialGradient id="mist" cx=".52" cy=".54" r=".55">
+      <stop stop-color="#114a5c"/><stop offset="1" stop-color="#081d2b"/>
+    </radialGradient>
+    <radialGradient id="halo"><stop stop-color="#ffb049" stop-opacity=".65"/><stop offset="1" stop-color="#ee9b35" stop-opacity="0"/></radialGradient>
+    <polyline id="profile" points="-600,112.5 -595,108.37 -590,103.93 -585,99.19 -580,94.18 -575,88.9 -570,83.37 -565,77.6 -560,71.61 -555,65.41 -550,59.04 -545,52.49 -540,45.8 -535,38.97 -530,32.04 -525,25.01 -520,17.92 -515,10.77 -510,3.59 -505,-3.59 -500,-10.77 -495,-17.92 -490,-25.01 -485,-32.04 -480,-38.97 -475,-45.8 -470,-52.49 -465,-59.04 -460,-65.41 -455,-71.61 -450,-77.6 -445,-83.37 -440,-88.9 -435,-94.18 -430,-99.19 -425,-103.93 -420,-108.37 -415,-112.5 -410,-116.31 -405,-119.79 -400,-122.94 -395,-125.73 -390,-128.17 -385,-130.24 -380,-131.95 -375,-133.28 -370,-134.24 -365,-134.81 -360,-135 -355,-134.81 -350,-134.24 -345,-133.28 -340,-131.95 -335,-130.24 -330,-128.17 -325,-125.73 -320,-122.94 -315,-119.79 -310,-116.31 -305,-112.5 -300,-108.37 -295,-103.93 -290,-99.19 -285,-94.18 -280,-88.9 -275,-83.37 -270,-77.6 -265,-71.61 -260,-65.41 -255,-59.04 -250,-52.49 -245,-45.8 -240,-38.97 -235,-32.04 -230,-25.01 -225,-17.92 -220,-10.77 -215,-3.59 -210,3.59 -205,10.77 -200,17.92 -195,25.01 -190,32.04 -185,38.97 -180,45.8 -175,52.49 -170,59.04 -165,65.41 -160,71.61 -155,77.6 -150,83.37 -145,88.9 -140,94.18 -135,99.19 -130,103.93 -125,108.37 -120,112.5 -115,116.31 -110,119.79 -105,122.94 -100,125.73 -95,128.17 -90,130.24 -85,131.95 -80,133.28 -75,134.24 -70,134.81 -65,135 -60,134.81 -55,134.24 -50,133.28 -45,131.95 -40,130.24 -35,128.17 -30,125.73 -25,122.94 -20,119.79 -15,116.31 -10,112.5 -5,108.37 0,103.93 5,99.19 10,94.18 15,88.9 20,83.37 25,77.6 30,71.61 35,65.41 40,59.04 45,52.49 50,45.8 55,38.97 60,32.04 65,25.01 70,17.92 75,10.77 80,3.59 85,-3.59 90,-10.77 95,-17.92 100,-25.01 105,-32.04 110,-38.97 115,-45.8 120,-52.49 125,-59.04 130,-65.41 135,-71.61 140,-77.6 145,-83.37 150,-88.9 155,-94.18 160,-99.19 165,-103.93 170,-108.37 175,-112.5 180,-116.31 185,-119.79 190,-122.94 195,-125.73 200,-128.17 205,-130.24 210,-131.95 215,-133.28 220,-134.24 225,-134.81 230,-135 235,-134.81 240,-134.24 245,-133.28 250,-131.95 255,-130.24 260,-128.17 265,-125.73 270,-122.94 275,-119.79 280,-116.31 285,-112.5 290,-108.37 295,-103.93 300,-99.19 305,-94.18 310,-88.9 315,-83.37 320,-77.6 325,-71.61 330,-65.41 335,-59.04 340,-52.49 345,-45.8 350,-38.97 355,-32.04 360,-25.01 365,-17.92 370,-10.77 375,-3.59 380,3.59 385,10.77 390,17.92 395,25.01 400,32.04 405,38.97 410,45.8 415,52.49 420,59.04 425,65.41 430,71.61 435,77.6 440,83.37 445,88.9 450,94.18 455,99.19 460,103.93 465,108.37 470,112.5 475,116.31 480,119.79 485,122.94 490,125.73 495,128.17 500,130.24 505,131.95 510,133.28 515,134.24 520,134.81 525,135 530,134.81 535,134.24 540,133.28 545,131.95 550,130.24 555,128.17 560,125.73 565,122.94 570,119.79 575,116.31 580,112.5 585,108.37 590,103.93 595,99.19 600,94.18 605,88.9 610,83.37 615,77.6 620,71.61 625,65.41 630,59.04 635,52.49 640,45.8 645,38.97 650,32.04 655,25.01 660,17.92 665,10.77 670,3.59 675,-3.59 680,-10.77 685,-17.92 690,-25.01 695,-32.04 700,-38.97 705,-45.8 710,-52.49 715,-59.04 720,-65.41 725,-71.61 730,-77.6 735,-83.37 740,-88.9 745,-94.18 750,-99.19 755,-103.93 760,-108.37 765,-112.5 770,-116.31 775,-119.79 780,-122.94 785,-125.73 790,-128.17 795,-130.24 800,-131.95 805,-133.28 810,-134.24 815,-134.81 820,-135 825,-134.81 830,-134.24 835,-133.28 840,-131.95 845,-130.24 850,-128.17 855,-125.73 860,-122.94 865,-119.79 870,-116.31 875,-112.5 880,-108.37 885,-103.93 890,-99.19 895,-94.18 900,-88.9 905,-83.37 910,-77.6 915,-71.61 920,-65.41 925,-59.04 930,-52.49 935,-45.8 940,-38.97 945,-32.04 950,-25.01 955,-17.92 960,-10.77 965,-3.59 970,3.59 975,10.77 980,17.92 985,25.01 990,32.04 995,38.97 1000,45.8 1005,52.49 1010,59.04 1015,65.41 1020,71.61 1025,77.6 1030,83.37 1035,88.9 1040,94.18 1045,99.19 1050,103.93 1055,108.37 1060,112.5 1065,116.31 1070,119.79 1075,122.94 1080,125.73 1085,128.17 1090,130.24 1095,131.95 1100,133.28 1105,134.24 1110,134.81 1115,135 1120,134.81 1125,134.24 1130,133.28 1135,131.95 1140,130.24"/>
+    <pattern id="grain" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".95" fill="#9fdfed" opacity=".21"/></pattern>
+  </defs>
+  <path fill="url(#mist)" d="M0 0H960V540H0Z"/>
+  <path fill="url(#grain)" d="M0 0H960V540H0Z"/>
+  <g id="train" fill="none" stroke-width="1.55" stroke-linejoin="round">
+    <use href="#profile" transform="translate(-155 163) scale(1 0.46)" stroke="#cbfff3" opacity="0.080"/>
+    <use href="#profile" transform="translate(-152.13 165.72) scale(1 0.47)" stroke="#61d9e6" opacity="0.081"/>
+    <use href="#profile" transform="translate(-149.26 168.44) scale(1 0.48)" stroke="#61d9e6" opacity="0.083"/>
+    <use href="#profile" transform="translate(-146.39 171.17) scale(1 0.49)" stroke="#61d9e6" opacity="0.086"/>
+    <use href="#profile" transform="translate(-143.52 173.89) scale(1 0.5)" stroke="#61d9e6" opacity="0.089"/>
+    <use href="#profile" transform="translate(-140.65 176.61) scale(1 0.51)" stroke="#61d9e6" opacity="0.093"/>
+    <use href="#profile" transform="translate(-137.78 179.33) scale(1 0.52)" stroke="#61d9e6" opacity="0.098"/>
+    <use href="#profile" transform="translate(-134.91 182.06) scale(1 0.53)" stroke="#61d9e6" opacity="0.102"/>
+    <use href="#profile" transform="translate(-132.04 184.78) scale(1 0.54)" stroke="#61d9e6" opacity="0.108"/>
+    <use href="#profile" transform="translate(-129.17 187.5) scale(1 0.55)" stroke="#cbfff3" opacity="0.114"/>
+    <use href="#profile" transform="translate(-126.3 190.22) scale(1 0.56)" stroke="#61d9e6" opacity="0.120"/>
+    <use href="#profile" transform="translate(-123.43 192.94) scale(1 0.57)" stroke="#61d9e6" opacity="0.126"/>
+    <use href="#profile" transform="translate(-120.56 195.67) scale(1 0.58)" stroke="#61d9e6" opacity="0.133"/>
+    <use href="#profile" transform="translate(-117.69 198.39) scale(1 0.59)" stroke="#61d9e6" opacity="0.140"/>
+    <use href="#profile" transform="translate(-114.81 201.11) scale(1 0.6)" stroke="#61d9e6" opacity="0.148"/>
+    <use href="#profile" transform="translate(-111.94 203.83) scale(1 0.61)" stroke="#61d9e6" opacity="0.156"/>
+    <use href="#profile" transform="translate(-109.07 206.56) scale(1 0.62)" stroke="#61d9e6" opacity="0.164"/>
+    <use href="#profile" transform="translate(-106.2 209.28) scale(1 0.63)" stroke="#61d9e6" opacity="0.173"/>
+    <use href="#profile" transform="translate(-103.33 212) scale(1 0.64)" stroke="#cbfff3" opacity="0.182"/>
+    <use href="#profile" transform="translate(-100.46 214.72) scale(1 0.65)" stroke="#61d9e6" opacity="0.191"/>
+    <use href="#profile" transform="translate(-97.59 217.44) scale(1 0.66)" stroke="#61d9e6" opacity="0.200"/>
+    <use href="#profile" transform="translate(-94.72 220.17) scale(1 0.67)" stroke="#61d9e6" opacity="0.210"/>
+    <use href="#profile" transform="translate(-91.85 222.89) scale(1 0.68)" stroke="#61d9e6" opacity="0.220"/>
+    <use href="#profile" transform="translate(-88.98 225.61) scale(1 0.69)" stroke="#61d9e6" opacity="0.231"/>
+    <use href="#profile" transform="translate(-86.11 228.33) scale(1 0.7)" stroke="#61d9e6" opacity="0.241"/>
+    <use href="#profile" transform="translate(-83.24 231.06) scale(1 0.71)" stroke="#61d9e6" opacity="0.252"/>
+    <use href="#profile" transform="translate(-80.37 233.78) scale(1 0.72)" stroke="#61d9e6" opacity="0.263"/>
+    <use href="#profile" transform="translate(-77.5 236.5) scale(1 0.73)" stroke="#cbfff3" opacity="0.275"/>
+    <use href="#profile" transform="translate(-74.63 239.22) scale(1 0.74)" stroke="#61d9e6" opacity="0.286"/>
+    <use href="#profile" transform="translate(-71.76 241.94) scale(1 0.75)" stroke="#61d9e6" opacity="0.298"/>
+    <use href="#profile" transform="translate(-68.89 244.67) scale(1 0.76)" stroke="#61d9e6" opacity="0.310"/>
+    <use href="#profile" transform="translate(-66.02 247.39) scale(1 0.77)" stroke="#61d9e6" opacity="0.323"/>
+    <use href="#profile" transform="translate(-63.15 250.11) scale(1 0.78)" stroke="#61d9e6" opacity="0.335"/>
+    <use href="#profile" transform="translate(-60.28 252.83) scale(1 0.79)" stroke="#61d9e6" opacity="0.348"/>
+    <use href="#profile" transform="translate(-57.41 255.56) scale(1 0.8)" stroke="#61d9e6" opacity="0.361"/>
+    <use href="#profile" transform="translate(-54.54 258.28) scale(1 0.81)" stroke="#61d9e6" opacity="0.375"/>
+    <use href="#profile" transform="translate(-51.67 261) scale(1 0.82)" stroke="#cbfff3" opacity="0.388"/>
+    <use href="#profile" transform="translate(-48.8 263.72) scale(1 0.83)" stroke="#61d9e6" opacity="0.402"/>
+    <use href="#profile" transform="translate(-45.93 266.44) scale(1 0.84)" stroke="#61d9e6" opacity="0.416"/>
+    <use href="#profile" transform="translate(-43.06 269.17) scale(1 0.85)" stroke="#61d9e6" opacity="0.431"/>
+    <use href="#profile" transform="translate(-40.19 271.89) scale(1 0.86)" stroke="#61d9e6" opacity="0.445"/>
+    <use href="#profile" transform="translate(-37.31 274.61) scale(1 0.87)" stroke="#61d9e6" opacity="0.460"/>
+    <use href="#profile" transform="translate(-34.44 277.33) scale(1 0.88)" stroke="#61d9e6" opacity="0.475"/>
+    <use href="#profile" transform="translate(-31.57 280.06) scale(1 0.89)" stroke="#61d9e6" opacity="0.490"/>
+    <use href="#profile" transform="translate(-28.7 282.78) scale(1 0.9)" stroke="#61d9e6" opacity="0.505"/>
+    <use href="#profile" transform="translate(-25.83 285.5) scale(1 0.91)" stroke="#cbfff3" opacity="0.521"/>
+    <use href="#profile" transform="translate(-22.96 288.22) scale(1 0.92)" stroke="#61d9e6" opacity="0.536"/>
+    <use href="#profile" transform="translate(-20.09 290.94) scale(1 0.93)" stroke="#61d9e6" opacity="0.552"/>
+    <use href="#profile" transform="translate(-17.22 293.67) scale(1 0.94)" stroke="#61d9e6" opacity="0.569"/>
+    <use href="#profile" transform="translate(-14.35 296.39) scale(1 0.95)" stroke="#61d9e6" opacity="0.585"/>
+    <use href="#profile" transform="translate(-11.48 299.11) scale(1 0.96)" stroke="#61d9e6" opacity="0.602"/>
+    <use href="#profile" transform="translate(-8.61 301.83) scale(1 0.97)" stroke="#61d9e6" opacity="0.618"/>
+    <use href="#profile" transform="translate(-5.74 304.56) scale(1 0.98)" stroke="#61d9e6" opacity="0.635"/>
+    <use href="#profile" transform="translate(-2.87 307.28) scale(1 0.99)" stroke="#61d9e6" opacity="0.653"/>
+    <use href="#profile" transform="translate(0 310)" stroke="#ecfffb" stroke-width="4"/>
+  </g>
+  <path d="M0 310H960" stroke="#bfdfeb" stroke-opacity=".48" stroke-dasharray="8 9"/>
+  <path d="M410 175V445" stroke="#ffcc80" stroke-width="2" stroke-dasharray="5 6"/>
+  <path d="M402 175h16M402 445h16" stroke="#ffcc80" stroke-width="2"/>
+  <g id="bead" transform="translate(410 355.8)">
+    <circle r="48" fill="url(#halo)"/><circle r="14" stroke="#ffcc80" fill="#081d2b" stroke-width="2"/><circle r="9" fill="#ffd38a"/>
+  </g>
+  <path d="M706 70H868l-16 -9m16 9-16 9" stroke="#b4f7f1" stroke-width="2.4" fill="none"/>
+</svg>
