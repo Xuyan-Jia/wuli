@@ -82,3 +82,11 @@
 - [MOCA 收藏的 Ruth Asawa 金属丝雕塑](https://www.moca.org/artworks/untitled-hanging-two-lobed-interlocking-continuous-forms-within-forms)和 [Soto 的 Houston Penetrable](https://www.mfah.org/art/exhibitions/jesus-rafael-soto)启发了前后层次、透视叠线和改变观察角度的设计。全部图形由本节代码原创。
 
 球面与圆柱侧面半径均为 166 逻辑像素，截面均为 z = 0。沿 x 轴旋转观察坐标，正交投影到 (x, y cos θ − z sin θ)。金色圆是几何截线，投影随视角发生变化。网格不是波线。最后一步白箭头表示选取的波线，球面取平行于屏幕且过球心的截面展示径向方向。
+
+## §7.1 P08　哪一点与 A 相距一个波长？
+
+参考精简版课件第 12 页，拆开空间周期与时间周期。原创选择题把半波长、一个半波长和两倍波长作为干扰项。对向右传播的波 y = a sin[2π(t/T − (x−x₀)/λ)]，取 t = 0，屏幕向下为正，故绘图纵坐标为基线加正弦。A 到 E 的速度符号依次为正、负、正、负、正。量尺宽度固定为 600 个逻辑像素，拖动只改变测量起点。
+
+- [Penn State 质点运动动画](https://www.acs.psu.edu/drussell/demos/waves/wavemotion.html)与 [Anatomy of a Wave 视频](https://www.youtube.com/watch?v=WIv6FSNBRlE)启发将质点运动和波形几何分开观察。
+- 参考 [PhET 量尺交互](https://phet.colorado.edu/publications/Simulation%20Design%20AAPT%2004.pdf#page=10)和 [Physics Classroom 测量活动](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Waves-and-Sound/Transverse-Sine-Wave-Maker/Student-Activity-Sheet/WavelengthFrequencySpeed.pdf?lang=en-US)设计先选点、再用量尺验证的小游戏。
+- 从 [Bridget Riley《Current》](https://www.moma.org/collection/works/79998)的线条节律提取视觉思路，细线在波形与平衡线之间收放，过零点处自然收束。细线是面积排线，不代表质点或波线。所有图形由本页程序生成，无外部资源依赖。

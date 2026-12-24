@@ -1,0 +1,25 @@
+#mw-7-1-08 {
+  --gold:#ffd493;--ice:#a1e7e4;background:radial-gradient(ellipse at 50% 51%,#0c384a,#061725 77%);
+  color:#fff9ec;font-family:'Noto Serif CJK SC','Songti SC',serif;overflow:hidden
+}
+#mw-7-1-08 header {position:absolute;inset:42px 85px auto;display:flex;justify-content:space-between;
+  font:26px/1.5 var(--r-main-font);color:var(--ice);letter-spacing:2px}
+#mw-7-1-08 h2 {position:absolute;left:82px;top:95px;font-size:66px;letter-spacing:2px}
+#mw-7-1-08 .wl-dir {position:absolute;right:85px;top:113px;color:var(--ice);font:42px/1.5 var(--r-main-font)}
+#mw-7-1-08 svg {position:absolute;left:0;top:180px;width:1600px;height:470px;pointer-events:none}
+#mw-7-1-08 text {font:54px KaTeX_Math,'Times New Roman',serif}
+#mw-7-1-08 :is(.wl-pick,.wl-rule,.wl-key) {display:none;position:absolute;inset:625px 85px auto;
+  font:42px/1.5 var(--r-main-font);align-items:center;gap:40px;height:84px}
+#mw-7-1-08 .wl-pick {justify-content:center}
+#mw-7-1-08 .wl-rule input {flex:1;accent-color:var(--gold);cursor:ew-resize;height:54px}
+#mw-7-1-08 button {background:transparent;color:var(--ice);border:0;font:inherit;cursor:pointer;padding:0 10px}
+#mw-7-1-08 .wl-pick button {width:108px;font:48px/1.45 KaTeX_Math,serif;border:2px solid #51828b;border-radius:40px}
+#mw-7-1-08 button:hover,#mw-7-1-08 button[aria-pressed=true] {color:var(--gold);border-color:currentColor;background:#ffd49312}
+#mw-7-1-08 .wl-text {position:absolute;inset:739px 85px auto;border-top:1px solid #62939b;padding-top:18px;font-size:46px;line-height:1.5}
+#mw-7-1-08 strong {color:var(--gold);font-weight:600}
+#mw-7-1-08 .wl-text p {display:none}
+#mw-7-1-08[data-step="0"] .wl-pick,#mw-7-1-08[data-step="2"] .wl-rule {display:flex}
+#mw-7-1-08[data-step="1"] .wl-key,#mw-7-1-08[data-step="0"] .wl-text p:first-child,
+#mw-7-1-08[data-step="1"] .wl-text p:nth-child(2),#mw-7-1-08[data-step="2"] .wl-text p:last-child {display:block}
+#mw-7-1-08 .wl-steps {position:absolute;opacity:0;pointer-events:none}
+#mw-7-1-08[data-step="2"] h2:first-of-type,#mw-7-1-08:not([data-step="2"]) h2:last-of-type {display:none}
