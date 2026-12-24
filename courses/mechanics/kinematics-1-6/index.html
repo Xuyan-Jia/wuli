@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./summit.css">
 <link rel="stylesheet" href="./railmap.css">
+<link rel="stylesheet" href="./drizzle.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -109,6 +110,62 @@
   </div>
   <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
   <aside class="notes">吴百诗《大学物理》上册第 19 页图 1.20，原课件第 119–121 页。承接上一页，取 g=10 m/s²。最高点 t=0.5 s，P=(2,1.25) m。先指认 O、O′、P，再把位矢首尾相接。第三步冻结时间，每次选取一个新的随车原点，并未推动列车。第四步只回看 0.25–0.75 s 的片段，虚线为地面轨迹。坐标轴始终平行且同向，时间原点和钟速一致。一般平移时用 R(t)，下一页再对时间求导。末题先读图再用式子验证，提醒负号表示球在新原点左侧。原创绘图和交互，教学参考 https://commons.wikimedia.org/wiki/File:Galilei_tform.PNG 、https://phet.colorado.edu/en/activities/5772 、https://www.youtube.com/watch?v=pyBNImQkRuk 。视觉参考铁路运行图与 https://www.rijksmuseum.nl/en/collection/object/Proun--8d2f472a4b3e30ec184105ef2579efdf 的几何构图。</aside>
+</section>
+<section class="drizzle" id="mk-1-6-03" data-step="0" data-background-color="#0b1b2d">
+  <header>§ 1.6　相对运动　 /　 速度变换<span>03　 /　 雨夜列车</span></header>
+  <h1>站台上看，雨是直的。车上呢？</h1>
+  <div class="dz-lab">
+    <canvas width="1720" height="1000" aria-label="雨夜江桥，灯光与倒影随观察者运动。雨线沿雨滴相对观察者的速度方向延伸。"></canvas>
+    <div class="dz-top"><span></span><button class="dz-play">播放</button></div>
+    <div class="dz-row"><button class="dz-view">随车看</button><output></output><button class="dz-reset">复位</button></div>
+    <div class="dz-adjust" hidden><label for="dz-u">车速 u</label><input id="dz-u" type="range" min="0" max="10" step=".5" value="6"><output></output></div>
+    <div class="dz-key">雨滴匀速下落，忽略列车对气流的扰动。</div>
+  </div>
+  <div class="dz-story">
+    <div>
+      <h2>列车向右，雨滴往哪边落？</h2>
+      <p>雨滴对地竖直向下，速率为 8 m/s。<br>列车以 6 m/s 的速度向右匀速行驶。</p>
+      <p>乘客从侧窗看，雨滴朝哪个方向运动？</p>
+      <div class="dz-vote"><button>↙ 左下</button><button>↓ 竖直</button><button>↘ 右下</button></div>
+      <small aria-live="polite">先选方向，再切换到车上观察。</small>
+    </div>
+    <div hidden>
+      <h2>从位置关系得到速度关系</h2>
+      <p>沿用上一页的坐标系。车厢相对地面只平移，坐标轴不旋转。</p>
+      <strong>\(\vec r=\vec R+\vec r\,'\)</strong>
+      <p>经典力学中 \(t'=t\)，两边对时间求导。</p>
+      <strong>\(\displaystyle\frac{\mathrm d\vec r}{\mathrm dt}=\frac{\mathrm d\vec R}{\mathrm dt}+\frac{\mathrm d\vec r\,'}{\mathrm dt}\)</strong>
+      <strong>\(\vec v=\vec u+\vec v\,'\)</strong>
+      <small>地面测得的雨速等于车速与随车测得的雨速的矢量和。平移速度也可以随时间变。</small>
+    </div>
+    <div hidden>
+      <h2>从车速箭头的尖端出发</h2>
+      <p>把车速 \(\vec u\) 和雨滴对地速度 \(\vec v\) 的起点放在一起。从 \(\vec u\) 的终点指向 \(\vec v\) 的终点，就是雨滴对车的速度。</p>
+      <strong>\(\vec v\,'=\vec v-\vec u\)</strong>
+      <p>向右、向上为正，单位为 m/s。</p>
+      <strong>\((0,-8)-(6,0)=(-6,-8)\)</strong>
+      <small>水平分量为负，雨滴向车尾方向落下。</small>
+    </div>
+    <div hidden>
+      <h2>车上看，雨速有多大？</h2>
+      <p>两速度分量垂直。以 m/s 为单位，</p>
+      <strong>\(|\vec v\,'|=\sqrt{u^2+8^2}\)</strong><div class="dz-calc"></div>
+      <p>雨线与竖直方向的夹角为</p>
+      <strong>\(\displaystyle\theta=\arctan\frac{u}{8}\)</strong><div class="dz-angle"></div>
+      <small>拖动车速。车速加倍，倾角也加倍吗？</small>
+    </div>
+    <div hidden>
+      <h2>起风了，怎样让雨线竖直？</h2>
+      <p>地面观察者发现，雨滴现在每秒向右移动 3 m，同时向下移动 8 m。</p>
+      <p>调节向右行驶的列车速度，让乘客看见雨滴竖直下落。</p>
+      <strong>\(v'_x=v_x-u\)</strong>
+      <small class="dz-hint" aria-live="polite"></small>
+      <button class="dz-check" aria-expanded="false">核对答案</button>
+      <div class="dz-proof" hidden>当 \(u=3\,\mathrm{m/s}\) 时，水平分量抵消。雨滴相对列车以 8 m/s 竖直下落。</div>
+    </div>
+  </div>
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <aside class="notes">吴百诗《大学物理》上册第 19 页式（1.55），课件第 122–124 页。把竖直下落的物体换成达到稳定速度的雨滴。侧视图，速度均在画面内，雨线表示运动方向，非附着玻璃上的水痕。第一步可切换参考系。第二步区分绝对速度、牵连速度和相对速度。第三步的箭头按比例绘制，先作差再求模。第四步从竖直向下量角。末步强调雨的水平分量不必等于风速。适用于经典低速、坐标轴不相对转动的平移系。画面与模拟原创。教学参考 https://www.construct.net/en/free-online-games/rain-man-problemrelative-65331/play 、https://www.youtube.com/watch?v=v_DdcnZWXCY 、https://www.youtube.com/watch?v=Ms75nL80f7A 。视觉参考广重《大桥安宅骤雨》 https://www.metmuseum.org/art/collection/search/55433 及 https://commons.wikimedia.org/wiki/File:The_rain_on_the_train_-_Flickr_-_Richard_Masoner_-_Cyclelicious.jpg 。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>

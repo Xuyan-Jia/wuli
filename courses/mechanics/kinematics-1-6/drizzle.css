@@ -1,0 +1,30 @@
+.reveal .slides .drizzle{background:linear-gradient(116deg,#102b41,#0b192b 72%);color:#fff3da;font:34px/1.52 "PingFang SC","Noto Sans CJK SC",sans-serif;text-align:left}
+.drizzle *{box-sizing:border-box}
+.drizzle [hidden]{display:none!important}
+.drizzle header{position:absolute;top:34px;left:64px;right:64px;border-bottom:1px solid #507080;padding-bottom:13px;font-size:24px;letter-spacing:3px;color:#b7d9e5}
+.drizzle header span{float:right}
+.reveal .drizzle h1{position:absolute;top:100px;left:59px;font:600 73px/1.32 "Zhuque Fangsong","Songti SC",serif;letter-spacing:1px}
+.dz-lab{position:absolute;left:58px;top:225px;width:860px}
+.drizzle canvas{display:block;width:860px;height:500px;outline:1px solid #65869a;border-radius:18px}
+.dz-top,.dz-row,.dz-adjust,.dz-vote{display:flex;align-items:center;gap:18px;justify-content:space-between}
+.dz-top{position:absolute;top:18px;left:22px;right:22px}
+.dz-top span{font-size:26px;background:#091929e6;padding:6px 16px;border-radius:6px}
+.drizzle button{font:500 27px/1.35 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#fff3db;border:1px solid #7698ab;border-radius:6px;background:#132e43;padding:8px 20px;cursor:pointer}
+.drizzle button:hover,.drizzle button[aria-pressed=true]{color:#122536;background:#ffce81}
+.dz-row,.dz-adjust,.dz-key{margin-top:18px;font-size:27px;font-variant-numeric:tabular-nums}
+.dz-row output{color:#ffcf89;flex:1;text-align:center}
+.dz-adjust input{flex:1;accent-color:#6df2df;cursor:ew-resize}
+.dz-adjust output{width:137px;text-align:right}
+.dz-key{color:#afd0da;font-size:25px;text-align:center}
+.dz-story{position:absolute;left:965px;top:224px;width:586px}
+.reveal .drizzle h2{font:600 39px/1.43 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#7cf2dd;margin:0 0 25px}
+.reveal .drizzle p{margin:19px 0;font:inherit}
+.drizzle .katex{font-size:1.04em}
+.drizzle strong{display:block;font:500 40px/1.4 serif;color:#ffd18b;margin:23px 0}
+.drizzle small,.drizzle .dz-proof{display:block;color:#bcd9e4;font:29px/1.5 "PingFang SC","Noto Sans CJK SC",sans-serif;margin:19px 0}
+.dz-vote{margin-top:32px;justify-content:flex-start}
+.dz-vote button{font-size:30px}
+.drizzle[data-step="1"] strong{margin:14px 0}
+.drizzle[data-step="4"] .dz-story{font-size:32px}
+.drizzle[data-step="3"] strong{margin:15px 0}
+.dz-calc,.dz-angle{font-size:32px;color:#99ebeb;font-variant-numeric:tabular-nums}
