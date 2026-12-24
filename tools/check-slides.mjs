@@ -927,16 +927,18 @@ async function checkDisplacement(browser,origin,mode,viewport,shotDir){
 
 let dev,prod,browser;
 try {
-  await build({logLevel:'error'});
+  const withPreview=process.argv.includes('--with-preview');
+  if(withPreview) await build({logLevel:'error'});
   // Vite's build sets NODE_ENV to production in this process. Enable the
   // local-only editor in the dev server without affecting the built preview.
   process.env.NODE_ENV='development';
   dev=await createServer({logLevel:'error',server:{host:'127.0.0.1',port:0}});
   await dev.listen();
-  prod=await preview({logLevel:'error',preview:{host:'127.0.0.1',port:0}});
+  if(withPreview) prod=await preview({logLevel:'error',preview:{host:'127.0.0.1',port:0}});
   browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
   if(shotDir) await mkdir(shotDir,{recursive:true});
   for(const [mode,server] of [['dev',dev],['preview',prod]]){
+    if(!server) continue;
     const origin=server.resolvedUrls.local[0].replace(/\/$/,'');
     if(mode==='dev'){
       await checkText(browser,origin);

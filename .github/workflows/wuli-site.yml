@@ -1,16 +1,6 @@
 name: WULI static site
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'courses/**'
-      - 'shared/**'
-      - 'tools/**'
-      - 'index.html'
-      - 'package*.json'
-      - 'vite.config.js'
-      - '.github/workflows/wuli-site.yml'
 permissions:
   contents: read
 concurrency:

@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: slide-check-${{ github.ref }}
+  group: slide-check-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
   cancel-in-progress: true
 jobs:
   contrast:
