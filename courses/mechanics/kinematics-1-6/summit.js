@@ -1,3 +1,4 @@
+import {bindMap} from './railmap.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 const ink='#122936',ivory='#fff2ca',red='#bb412c',scale=116;
@@ -190,6 +191,6 @@ function bind(deck){
   for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,update);
   update();
 }
-createSlides().then(bind).catch(e=>{
+createSlides().then(deck=>{bind(deck);bindMap(deck)}).catch(e=>{
   const node=document.querySelector('#failure');node.hidden=false;node.textContent=e.message;console.error(e);
 });
