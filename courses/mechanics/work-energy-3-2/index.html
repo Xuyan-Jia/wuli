@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./valley.css">
+<link rel="stylesheet" href="./orbit.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -71,6 +72,82 @@
       <p class="eq" id="valley-result">\(=mg(h_a-h_b)\)</p>
       <p class="ask" id="valley-loop">沿任意闭合路径，重力做功为零。</p>
       <p class="eq" id="valley-closed">\(\displaystyle\oint\boldsymbol G\cdot\mathrm d\boldsymbol r=0\)</p>
+    </article>
+  </div>
+</section>
+<section id="we-3-2-02" data-gravity="0" aria-label="万有引力的功">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="orb-sky" data-layout-unit>
+    <svg viewBox="0 0 840 900" role="img" aria-label="球心为 O，金色曲线表示质点从 a 到 b 的路径，虚线圆表示距球心相同的位置">
+      <defs>
+        <radialGradient id="orb-shade" cx=".73" cy=".26" r=".8">
+          <stop stop-color="#fff8cf" stop-opacity=".35"/><stop offset=".56" stop-color="#772b15" stop-opacity=".07"/>
+          <stop offset=".85" stop-color="#0b1932" stop-opacity=".67"/><stop offset="1" stop-color="#050f25" stop-opacity=".98"/>
+        </radialGradient>
+        <radialGradient id="orb-glow"><stop offset=".48" stop-color="#f6b968" stop-opacity=".3"/><stop offset="1" stop-color="#eaa052" stop-opacity="0"/></radialGradient>
+        <clipPath id="orb-disc"><circle r="98"/></clipPath>
+      </defs>
+      <g id="orb-stars"></g>
+      <g id="orb-grid" transform="translate(270 433)"></g>
+      <g id="orb-lines"></g>
+      <g transform="translate(270 433)">
+        <circle r="161" fill="url(#orb-glow)"/>
+        <g clip-path="url(#orb-disc)" transform="rotate(-16)">
+          <circle r="98" fill="#ebc28d"/>
+          <g id="orb-bands"></g>
+          <ellipse cx="37" cy="30" rx="23" ry="10" fill="#fff0be"/>
+          <ellipse cx="36" cy="30" rx="18" ry="7" fill="#be562c"/>
+          <ellipse cx="39" cy="30" rx="11" ry="3" fill="#eb9958"/>
+        </g>
+        <circle r="98" fill="url(#orb-shade)" stroke="#f8d995" stroke-width="2"/>
+        <circle r="6" fill="#ffedb9" stroke="#0c2232" stroke-width="2"/>
+        <text x="-50" y="16">O</text>
+        <text x="-125" y="112">M</text>
+      </g>
+      <g id="orb-overlay"></g>
+    </svg>
+    <div id="orb-caption"></div>
+  </div>
+  <div class="orb-notes">
+    <header id="orb-head">§ 3.2　几种常见力的功 <span>02</span></header>
+    <article class="o0">
+      <h1 id="orb-title">万有引力的功</h1>
+      <p id="orb-model">质量为 \(M\) 的均匀球体固定不动。质点 \(m\) 在球外沿曲线从 \(a\) 移到 \(b\)。</p>
+      <p id="orb-force">引力指向球心 \(O\)。设球心距为 \(r\)，引力常量为 \(G_0\)，则</p>
+      <p id="orb-magnitude" class="orb-eq">\(F=G_0\dfrac{Mm}{r^2}\)</p>
+      <p class="orb-ask" id="orb-ask">引力的大小和方向都在变，绕远一些会改变引力做的功吗？</p>
+    </article>
+    <article class="o1">
+      <h1 id="orb-project">只取径向分量</h1>
+      <p id="orb-unit">沿半径向外取单位矢量 \(\hat{\boldsymbol r}\)。元位移在径向的投影为</p>
+      <p class="orb-eq" id="orb-dr">\(\mathrm dr=\hat{\boldsymbol r}\cdot\mathrm d\boldsymbol r\)</p>
+      <p id="orb-point">引力指向内侧，因此</p>
+      <p class="orb-eq" id="orb-da">\(\mathrm dA=\boldsymbol F\cdot\mathrm d\boldsymbol r=-\dfrac{G_0Mm}{r^2}\,\mathrm dr\)</p>
+      <p class="orb-ask" id="orb-sign">此处远离球心，\(\mathrm dr>0\)，引力做负功。</p>
+    </article>
+    <article class="o2">
+      <h1 id="orb-integrate">沿整条路径积分</h1>
+      <p id="orb-bounds">起点和终点到球心的距离分别为 \(r_a\) 和 \(r_b\)。</p>
+      <p class="orb-eq" id="orb-integral">\(A_{ab}=-G_0Mm\displaystyle\int_{r_a}^{r_b}\dfrac{\mathrm dr}{r^2}\)</p>
+      <p class="orb-eq" id="orb-answer">\(=G_0Mm\left(\dfrac1{r_b}-\dfrac1{r_a}\right)\)</p>
+      <p class="orb-ask" id="orb-conclusion">万有引力做的功只取决于始末距离，与路径无关。</p>
+    </article>
+    <article class="o3">
+      <h1 id="orb-compare">绕远了，功变吗？</h1>
+      <p id="orb-start">球半径为 \(R\)，固定 \(r_a=2R\)。改变终点距离，再比较两条路径。</p>
+      <div class="orb-options" data-no-advance>
+        <div aria-label="终点距离"><span>\(r_b\)</span>
+          <button type="button" data-end="1.5">1.5 R</button>
+          <button type="button" data-end="2">2 R</button>
+          <button type="button" data-end="4">4 R</button>
+        </div>
+        <div aria-label="路径"><span>路径</span>
+          <button type="button" data-bow="0">基准</button>
+          <button type="button" data-bow="1">绕远</button>
+        </div>
+      </div>
+      <p class="orb-eq" id="orb-scale">\(A_{ab}=\dfrac{G_0Mm}{R}\left(\dfrac{R}{r_b}-\dfrac12\right)\)</p>
+      <p class="orb-ask" id="orb-challenge">选 \(2R\) 再绕远。引力在每一小段上做的功也都为零吗？</p>
     </article>
   </div>
 </section>

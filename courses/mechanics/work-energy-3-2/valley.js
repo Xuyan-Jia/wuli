@@ -1,3 +1,4 @@
+import {mountOrbit} from './orbit.js';
 import {createSlides} from '../../../shared/components/slides.js';
 import {compare,Y,track} from './model.js';
 const deck=await createSlides();
@@ -46,3 +47,5 @@ function update(){
 slider.oninput=render;
 update();
 for(const e of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(e,update);
+
+mountOrbit(deck);
