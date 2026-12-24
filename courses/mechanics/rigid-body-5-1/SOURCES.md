@@ -18,3 +18,14 @@
 ## 模型
 
 固定地面参考系。车轮向右纯滚动，顺时针转角 θ 从零增加，P 最初位于接地点。以初始接地点为原点、向上为正，C = (Rθ, R)，P = (R(θ − sin θ), R(1 − cos θ))。演示时屏幕纵轴向下，绘制时取反。封面为放大特写。最后一步保留一周轨迹，截取 135° 的姿态。
+
+## 第 2 页　什么时候能忽略形变？
+
+教材正文第 84 页 §5.1.1 以车轮和桥身为例。第一步从轮辋标记的运动转向轮胎接地长度，第二步比较点接触与一段接触，第三步用桥梁题检验学生是否能依据研究目的作出判断。这里不需要转动惯量或动力学方程。
+
+- [Bartosz Ciechanowski · Bicycle](https://ciechanow.ski/bicycle/) 的接地区交互启发了从车轮全貌切到局部放大的处理。
+- [Tire Contact Patch Dynamics Explained](https://www.youtube.com/watch?v=c4NBxCtO47k) 与 [Bicycle Quarterly · Performance of Tires](https://janheine.wordpress.com/2012/06/13/bicycle-quarterly-performance-of-tires/) 用于对照轮胎接地区的物理含义。这里只画沿行驶方向的侧视长度，不推算接地面积、轮胎气压或载荷。
+- [GeoGebra · Hinged squares](https://www.geogebra.org/m/rtfv67ue) 的可变几何构造启发了让学生主动改变形状、检验零形变极限的操作。
+- [大都会艺术博物馆 · 歌川广重《Snowy Gorge》](https://www.metmuseum.org/art/collection/search/56683) 用于研究远近层次和留白。桥景、轮辋及轮胎均为原创 SVG，未嵌入外部图像或视频。
+
+局部模型将半径 R 的圆形外轮廓在离圆心 R − δ 处截平，接地段长为 2√(2Rδ − δ²)。这是放大形变的几何示意，不能作为真实充气轮胎的定量预测。桥梁题假定桥墩固定、正常通车且形变很小。

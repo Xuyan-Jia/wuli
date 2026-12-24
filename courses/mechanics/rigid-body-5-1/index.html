@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./wheel.css">
+  <link rel="stylesheet" href="./model.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -84,6 +85,110 @@
   </div>
   <div class="rb1-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">先让学生在空中画出 P 相对地面的轨迹，再显示一周的轨迹。重放或拖至 180°，看 P 在哪里。观察金色线段的长度和方向。只测 CP 恒定不能证明整个车轮是刚体，必须考察任意两点。研究轮胎接地形变时不能照搬这个模型。下一页讨论适用条件。</aside>
+</section>
+<section id="rb-5-1-02" data-step="0" data-background-color="#f7f1df">
+  <div class="rb2-folio"><span>第五章　 /　 § 5.1　刚体和刚体的基本运动</span><span>刚体的概念　　02</span></div>
+  <div class="rb2-wheel">
+    <h2 id="rb2-title">车轮能看作刚体吗？</h2>
+    <div class="rb2-task rb2-a">
+      <p id="rb2-a-label">01　研究运动</p>
+      <h3 id="rb2-a-title">追踪轮辋上的标记</h3>
+      <p class="rb2-before" id="rb2-a-ask">已知轮心位置和车轮转角，<br>需要知道轮胎压扁了多少吗？</p>
+      <p class="rb2-after" id="rb2-a-answer">轮辋形变可忽略时，<br>可按刚体运动确定标记的位置。</p>
+    </div>
+    <div class="rb2-task rb2-b">
+      <p id="rb2-b-label">02　研究形变</p>
+      <h3 id="rb2-b-title">测量轮胎的接地长度</h3>
+      <p class="rb2-before" id="rb2-b-ask">若把轮胎当作刚性圆轮，<br>还能解释这段接触长度吗？</p>
+      <p class="rb2-after" id="rb2-b-answer">刚性圆轮与地面仅相切于一点。<br>要解释接地长度，必须考虑形变。</p>
+    </div>
+    <svg id="rb2-print" data-layout-unit viewBox="0 0 720 634" role="img" aria-label="车轮侧视图。红色标记固定在金属轮辋上，外侧的橡胶轮胎与地面接触。">
+      <defs>
+        <pattern id="rb2-hatch" patternUnits="userSpaceOnUse" width="10" height="10"><path d="M0 10L10 0" stroke="#447078" stroke-width="1.5"/></pattern>
+        <linearGradient id="rb2-copper" x1="0" y1="0" x2="1" y2=".65">
+          <stop stop-color="#8b4928"/><stop offset=".23" stop-color="#ebaf69"/><stop offset=".46" stop-color="#e8bd81"/><stop offset=".72" stop-color="#b16534"/><stop offset="1" stop-color="#ffdb9c"/>
+        </linearGradient>
+        <linearGradient id="rb2-rubber" x2=".8" y2=".8">
+          <stop stop-color="#30565d"/><stop offset=".52" stop-color="#102e36"/><stop offset="1" stop-color="#071f29"/>
+        </linearGradient>
+        <clipPath id="rb2-window"><rect x="0" y="26" width="720" height="519"/></clipPath>
+      </defs>
+      <g clip-path="url(#rb2-window)">
+        <g id="rb2-assembly" transform="translate(360 276)">
+          <path id="rb2-rubber-path" fill="url(#rb2-rubber)" fill-rule="evenodd"/>
+          <path id="rb2-groove" stroke="#62838a" stroke-width="3" stroke-dasharray="1 3" fill="none"/>
+          <g fill="none">
+            <circle r="246" stroke="#deb173" stroke-width="1.2"/>
+            <circle r="242" stroke="#a77849" stroke-width=".8"/>
+            <circle r="221" stroke="url(#rb2-copper)" stroke-width="21"/>
+            <circle r="225" stroke="#fff1c8" stroke-width="2"/>
+            <circle r="212" stroke="#183a40" stroke-width="4"/>
+            <g id="rb2-spokes"></g>
+            <circle r="39" stroke="#0a303b" stroke-width="4" fill="url(#rb2-copper)"/>
+            <circle r="32" stroke="#183a40" stroke-width="5" stroke-dasharray="2 4.28"/>
+            <circle r="22" fill="#163740"/>
+            <circle r="10" fill="#e4b578" stroke="#f7f1df" stroke-width="2"/>
+          </g>
+          <g class="rb2-before">
+            <circle cx="156.27" cy="-156.27" r="16" fill="#c34320" stroke="#fff5dc" stroke-width="4"/>
+            <path d="M169 -169L226 -226H324" stroke="#b13d1d" stroke-width="2" fill="none"/>
+            <text x="245" y="-238" font-size="32" fill="#a63c1d">标记</text>
+          </g>
+        </g>
+      </g>
+      <path d="M10 545H710" stroke="#17373c" stroke-width="3"/>
+      <path d="M10 547H710V563H10Z" fill="url(#rb2-hatch)"/>
+      <g class="rb2-after">
+        <path id="rb2-contact" stroke="#db4821" stroke-width="8"/>
+        <path id="rb2-measure" stroke="#ae351a" stroke-width="2" fill="none"/>
+        <text x="360" y="627" font-size="34" text-anchor="middle" fill="#9e321b" id="rb2-caption">接地长度</text>
+      </g>
+    </svg>
+    <p id="rb2-hint" class="rb2-before">这两个问题中，哪个能忽略轮胎的形变？</p>
+    <div id="rb2-adjust" class="rb2-after" data-no-advance>
+      <label for="rb2-flat">压缩量</label><input id="rb2-flat" type="range" min="0" max="20" step="1" value="12" aria-label="示意图中的轮胎压缩量">
+      <button id="rb2-clear" type="button">复位</button>
+      <span>局部放大 · 形变示意</span>
+    </div>
+  </div>
+  <div class="rb2-bridge">
+    <h2 id="rb2-bridge-title">换成一座桥呢？</h2>
+    <svg data-layout-unit id="rb2-scene" viewBox="0 0 1440 290" role="img" aria-label="一辆货车正在通过一座跨河拱桥，桥面和拱肋由吊杆连接。">
+      <defs>
+        <pattern id="rb2-water" width="144" height="18" patternUnits="userSpaceOnUse">
+          <path d="M0 4H82M90 4H117M39 13H132" stroke="#6b9590" stroke-width="1.6"/>
+        </pattern>
+        <pattern id="rb2-rail" width="14" height="20" patternUnits="userSpaceOnUse">
+          <path d="M0 0V20" stroke="#26505a" stroke-width="3"/>
+        </pattern>
+      </defs>
+      <circle cx="1070" cy="97" r="84" fill="#eaa05c"/>
+      <path fill="#c7d6c9" d="M0 103L125 86 204 116 356 91 520 142 695 124 829 157 1020 134 1130 100 1232 112 1370 60 1440 69V238H0Z"/>
+      <path fill="#94b6ae" d="M0 124L189 164 243 153 405 192 528 182 740 203 868 177 970 192 1203 124 1260 140 1440 99V242H0Z"/>
+      <path fill="url(#rb2-water)" d="M0 241H1440V290H0Z"/>
+      <g id="rb2-hangers" stroke="#35585c" stroke-width="3"></g>
+      <path d="M186 194Q720 -157 1254 194" stroke="#133e49" stroke-width="18" fill="none"/>
+      <path d="M186 191Q720 -160 1254 191" stroke="#508080" stroke-width="3" fill="none"/>
+      <g transform="translate(665 128)">
+        <rect width="99" height="49" fill="#b83e21"/><path d="M103 11H132L148 32V49H103Z" fill="#d3522e"/>
+        <path d="M109 16H129L140 31H109Z" fill="#fff2d3"/>
+        <path d="M0 49H150" stroke="#162e35" stroke-width="6"/>
+        <g fill="#ffdfae" stroke="#112f38" stroke-width="7"><circle cx="18" cy="54" r="9"/><circle cx="42" cy="54" r="9"/><circle cx="124" cy="54" r="9"/></g>
+      </g>
+      <path d="M0 179H1440V194H0Z" fill="url(#rb2-rail)"/>
+      <path d="M0 179H1440" stroke="#254752" stroke-width="3"/>
+      <path fill="#123740" d="M0 194H1440V208H1285L1276 249H1227L1218 208H222L213 249H164L155 208H0Z"/>
+      <path d="M0 200H1440" stroke="#48737a" stroke-width="3"/>
+    </svg>
+    <p id="rb2-quiz">哪项研究必须考虑桥身的形变？</p>
+    <div id="rb2-choices" data-no-advance>
+      <button id="rb2-time" type="button" aria-pressed="false">A　粗估货车过桥的时间</button>
+      <button id="rb2-bend" type="button" aria-pressed="false">B　测算桥面下沉的距离</button>
+    </div>
+    <p id="rb2-feedback" aria-live="polite">判断依据：忽略形变，会怎样影响要研究的量？</p>
+  </div>
+  <div class="rb2-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">在上一页，轮心和转角决定理想圆轮上各点的位置。这里假定标记相对轮心的初始位置已知。拖动压缩量，比较点接触与有限接触区。图为侧视几何示意，接地长度沿行进方向测量，不提供载荷与变形的定量关系。真实物体都会形变。判断能否采用刚体模型，要看形变对目标量的影响能否在所需精度下忽略。桥梁题假设常规通行、桥面变形很小。</aside>
 </section>
 </div></div>
 <script type="module" src="./wheel.js"></script>
