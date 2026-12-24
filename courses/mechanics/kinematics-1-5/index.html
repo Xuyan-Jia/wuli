@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./pace.css">
 <link rel="stylesheet" href="./disc.css">
 <link rel="stylesheet" href="./crank.css">
+<link rel="stylesheet" href="./trace.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -432,6 +433,65 @@
   </div>
   <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
   <aside class="notes">改编自《第一章 质点运动学》课件第 109–110 页。保留向左为正，示意图采用顺时针为转角正向。活塞位置指销轴 B 的坐标。先让学生只看曲柄投影预测，再指出连杆也会倾斜。两端在 0°、180°，因为此时曲柄与连杆共线，OB 分别达到三角不等式的上下界。第 4 步固定在 90°。末步限定第一次单程，方向键微调滑块，复位可重试。拓展讨论当连杆很长时中点角趋于多少。机构与交互为原创，参考 Wolfram https://reference.wolfram.com/language/example/SliderCrankMechanism.html.en 、https://commons.wikimedia.org/wiki/File:Slide_Crank.gif 、https://www.youtube.com/watch?v=XHKcZ-NkTuk 、https://www.microoyun.com/games/play/linkage-draw 的轨迹对准玩法与 https://www.moma.org/calendar/exhibitions/2735 的包豪斯展览设计。</aside>
+</section>
+<section class="trace9" id="mk-1-5-09" data-step="0" data-background-color="#071e24">
+  <div class="t9-meta">§ 1.5　圆周运动　 /　 曲柄连杆机构<span>09　 /　 小量近似</span></div>
+  <h1>活塞运动，能用余弦近似吗？</h1>
+  <canvas class="t9-model" width="800" height="252" aria-label="与图中光标同步的曲柄连杆机构"></canvas>
+  <div class="t9-lab">
+    <div class="t9-key"><span>━　精确位置</span><span>┄　余弦近似</span><output></output></div>
+    <canvas class="t9-scope" width="1680" height="992" aria-label="上图为相对行程中点的位置，下图为近似位置与精确位置之差，横轴均为曲柄转角"></canvas>
+    <div class="t9-controls"><button class="t9-run">播放</button><input type="range" min="0" max="360" value="90" aria-label="转角（度）"><button class="t9-reset">复位</button></div>
+    <div class="t9-data"><output></output><output></output></div>
+  </div>
+  <div class="t9-story">
+    <div>
+      <h2>先忽略连杆的倾斜</h2>
+      <p>沿用上页的坐标，\(\ell=3r\)，\(\varphi=\omega t\)。以行程中点为基准，记 \(y=x_B-\ell\)。</p>
+      <p>若连杆的水平投影恒为 \(\ell\)，便有</p>
+      <strong>\(y_0=r\cos\varphi\)</strong>
+      <p>转一圈，在哪些位置误差最大？</p>
+      <div class="t9-vote"><button>两端</button><button>曲柄竖直时</button></div>
+      <small aria-live="polite">拖动光标，比较两条曲线的竖直间距。</small>
+    </div>
+    <div hidden>
+      <h2>找出根号里的小量</h2>
+      <p>从上一页的精确式中减去 \(\ell\)，再把连杆长从根号里提出。</p>
+      <strong>\(y=r\cos\varphi+\ell\big(\sqrt{1-u}-1\big)\)</strong>
+      <strong>\(\displaystyle u=\left(\frac r\ell\right)^2\sin^2\varphi\)</strong>
+      <p>曲柄竖直时，连杆倾斜最多，<br>\(u\) 取最大值 \(1/9\)。</p>
+      <small>整圈都有 \(0\le u\le 1/9\)。连杆越长，忽略倾斜带来的误差越小。</small>
+    </div>
+    <div hidden>
+      <h2>保留第一项修正</h2>
+      <p>当 \(u\ll1\) 时，在 \(u=0\) 处展开，<br>略去 \(u^2\) 及更高次项。</p>
+      <strong>\(\displaystyle\sqrt{1-u}\approx1-\frac u2\)</strong>
+      <p>代回得修正后的近似位置</p>
+      <strong>\(\displaystyle y_1=r\cos\varphi-\frac{r^2}{2\ell}\sin^2\varphi\)</strong>
+      <small>修正项为负或零。向左为正，连杆一倾斜，活塞就比余弦模型预测的更靠右。</small>
+    </div>
+    <div hidden>
+      <h2>两条线重合，就没有误差吗？</h2>
+      <p>取 \(\varphi=90^\circ\)，此时两种近似的误差都最大。仍取 \(\ell=3r\)。</p>
+      <p>精确值　\(y=(\sqrt8-3)r\)</p>
+      <p>余弦近似　\(y_0=0\)<br>修正近似　\(y_1=-r/6\)</p>
+      <strong>\(0.1716\,r\;\longrightarrow\;0.0049\,r\)</strong>
+      <small>最大误差降至原来的约 1/35。切换模型，注意下图纵轴刻度的变化。</small>
+      <button class="t9-switch">对照余弦近似</button>
+    </div>
+    <div hidden>
+      <h2>连杆至少要多长？</h2>
+      <p>固定曲柄半径，用修正近似。让整圈最大误差小于 \(0.003\,r\)。</p>
+      <p>求最小整数 \(k=\ell/r\)，范围 2 到 8。</p>
+      <div class="t9-rod"><output></output><input type="range" min="2" max="8" value="3" aria-label="连杆长度与曲柄半径之比"></div>
+      <strong class="t9-max"></strong>
+      <small class="t9-hint" aria-live="polite"></small>
+      <button class="t9-answer" aria-expanded="false">核对答案</button>
+      <small class="t9-proof" hidden>3r 时超限，4r 时达标。最短连杆长为 4r。</small>
+    </div>
+  </div>
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <aside class="notes">接《第一章 质点运动学》第 113–114 页。行程中点不是时间平均位置。两模型的误差分别是 ℓ(1−√(1−u)) 和 ℓ(1−u/2−√(1−u))，后者也可写成 ℓ(1−√(1−u))²/2，均随 u 单调增加。两端都精确，90° 与 270° 误差最大。末步阈值以 r 为单位，非相对位置误差。下图自动缩放，用读数比较不同量程。右上为等比例机构，正向向左，曲柄顺时针转。交互与画面原创。教学参考 https://www.educational-animation.org/en/crank-mechanism/ 、https://www.youtube.com/watch?v=H8VeHJ9G1mk 、https://www.desmos.com/calculator/fb3tnxzajt 和 https://medium.com/desmos-blog/new-activity-marbleslides-7c27fc02b8d0 。视觉参考 https://commons.wikimedia.org/wiki/File:Oscilloscope_screen.jpg 、https://vintagetek.org/wp-content/uploads/2020/05/1965-TektronixAnnualReport.pdf 和 https://www.moma.org/collection/works/6239 。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
