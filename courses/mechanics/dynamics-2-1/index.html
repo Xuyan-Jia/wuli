@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./lift.css">
   <link rel="stylesheet" href="./blocks.css">
   <link rel="stylesheet" href="./turn.css">
+  <link rel="stylesheet" href="./coast.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -698,6 +699,103 @@
         </div>
       </div>
       <p id="turn-readout"></p>
+    </div>
+  </section>
+  <section id="dyn-2-1-11" data-background-color="#100f29" aria-label="发动机关机时的加速度和速度">
+    <div class="coast-lab" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <svg class="coast-sky" viewBox="0 0 1600 370" role="img" aria-label="深空探测器向右飞行">
+        <defs>
+          <linearGradient id="coast-space" x2="0" y2="1">
+            <stop stop-color="#0c102b"/><stop offset=".54" stop-color="#23224e"/><stop offset="1" stop-color="#894067"/>
+          </linearGradient>
+          <radialGradient id="coast-rim" cx=".5" cy=".5" r=".5">
+            <stop offset=".89" stop-color="#111633"/><stop offset=".98" stop-color="#5a3662"/><stop offset=".995" stop-color="#ef845e"/><stop offset="1" stop-color="#ffdc94"/>
+          </radialGradient>
+          <linearGradient id="coast-exhaust"><stop stop-color="#28baff" stop-opacity="0"/><stop offset=".68" stop-color="#56dcff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+          <pattern id="coast-cell" width="14" height="11" patternUnits="userSpaceOnUse">
+            <rect width="14" height="11" fill="#194573" stroke="#8de3ed" stroke-width="1"/>
+          </pattern>
+          <g id="coast-wing">
+            <path d="M-4-14V-40H4V-14" fill="#e6b880"/>
+            <rect x="-44" y="-91" width="88" height="62" fill="url(#coast-cell)" stroke="#ffdaa0" stroke-width="3"/>
+            <path d="M0-90V-29M-44-60H44" stroke="#ffd89e" stroke-width="2"/>
+          </g>
+        </defs>
+        <rect width="1600" height="370" fill="url(#coast-space)"/>
+        <g id="coast-stars"></g>
+        <circle cx="1380" cy="1128" r="792" fill="url(#coast-rim)"/>
+        <path d="M0 226H1600" stroke="#ecd6f0" opacity=".4" stroke-dasharray="4 9" stroke-width="2"/>
+        <g id="coast-dots" fill="#ffdf95"></g>
+        <g id="coast-ship">
+          <g id="coast-jet">
+            <path d="M-52-11Q-99-19-165 0Q-99 19-52 11Z" fill="url(#coast-exhaust)"/>
+            <path d="M-52-4L-132 0L-52 4Z" fill="url(#coast-exhaust)"/>
+          </g>
+          <use href="#coast-wing"/><use href="#coast-wing" transform="scale(1 -1)"/>
+          <path d="M-35-7L-56-15V15L-35 7M36-7L56-15V15L36 7" fill="#9ba7c6" stroke="#f6f1d4" stroke-width="2"/>
+          <path d="M-37-13L-24-23H23L37-13V13L23 23H-24L-37 13Z" fill="#f4a14e" stroke="#ffe39d" stroke-width="2"/>
+          <path d="M-37 6H37L23 23H-24Z" fill="#b65332"/>
+          <path d="M-23-22H22L30-14H-30Z" fill="#fff4bf"/>
+          <path d="M-20-22V21M20-22V21" stroke="#ffe3a4" stroke-width="4"/>
+          <circle r="13" fill="#151e40" stroke="#fff2d3" stroke-width="3"/><circle r="6" fill="#89f5fc"/>
+        </g>
+      </svg>
+      <p id="coast-head">§ 2.1　牛顿运动三定律</p>
+      <h2 id="coast-title">关机的一刻，什么会突变？</h2>
+      <p id="coast-hint">每 0.5 s 留一个位置点</p>
+      <div class="coast-sheet">
+        <div id="coast-intro">
+          <h3 id="coast-model">深空中的探测器</h3>
+          <p id="coast-given">向右为正，初速度为 \(2\,\mathrm{m/s}\)。<br>探测器以 \(1\,\mathrm{m/s^2}\) 的加速度飞行。</p>
+          <p id="coast-cut">\(t=2\,\mathrm s\) 时关闭发动机，<br>此后合力为零。</p>
+        </div>
+        <svg class="coast-plot" viewBox="0 0 710 344" role="img" aria-label="随时间变化的图像">
+          <path d="M88 29V276H675" fill="none" stroke="#1b2443" stroke-width="3"/>
+          <path d="M80 32L88 12L96 32M670 268L690 276L670 284" fill="#1b2443"/>
+          <g id="coast-ticks"></g>
+          <text x="52" y="309">0</text><text x="651" y="322" font-style="italic">t<tspan font-style="normal"> / s</tspan></text>
+          <text id="coast-unit" x="110" y="38"></text>
+          <path id="coast-guide" d="M358 46V276" fill="none" stroke="#ac725c" stroke-width="3" stroke-dasharray="7 8"/>
+          <path id="coast-curve" fill="none" stroke="#00685e" stroke-width="8"/>
+          <g id="coast-jump" stroke="#00685e" stroke-width="4" fill="#fff7e9"><circle cx="358" cy="103" r="8"/><circle cx="358" cy="276" r="8"/></g>
+          <path id="coast-cursor" stroke="#b23e23" stroke-width="3"/>
+          <circle id="coast-point" r="10" stroke="#fff7e9" stroke-width="3" fill="#b23e23"/>
+        </svg>
+        <div class="coast-text">
+          <div>
+            <h3 id="coast-vote">关机前后，哪个量会跳变？</h3>
+            <div class="coast-options" data-no-advance>
+              <button type="button">只有速度</button><button type="button">只有加速度</button><button type="button">两者都跳变</button>
+            </div>
+            <output id="coast-reply" aria-live="polite"></output>
+          </div>
+          <div>
+            <h3 id="coast-acc">加速度随合力跳变</h3>
+            <p id="coast-law">质量视为不变，由 \(a_x=F_x/m\)，</p>
+            <p id="coast-limit">\(a_x(2^-) = 1\,\mathrm{m/s^2},\quad a_x(2^+)=0\)</p>
+            <p id="coast-edges">空心圆表示关机前、后的极限值。</p>
+          </div>
+          <div>
+            <h3 id="coast-speed">速度连续，图线出现折角</h3>
+            <p id="coast-equality">\(v_x(2^-)=v_x(2^+)=4\,\mathrm{m/s}\)</p>
+            <p id="coast-slope">推力有限，关机时速度没有跳变。<br>此后合力持续为零，速度保持不变。</p>
+          </div>
+          <div>
+            <h3 id="coast-reversal">若合力只在一瞬间为零呢？</h3>
+            <p id="coast-switch">推力由向右逐渐转为向左。用 SI 单位，<br>\(a_x=2-t,\quad v_x=2+2t-\tfrac12 t^2\)。</p>
+            <p id="coast-peak">第 2 秒末斜率为零，随后速度减小。</p>
+          </div>
+        </div>
+        <p id="coast-assume">在惯性系中观察，忽略引力和质量变化，假设关机过程极短且没有额外冲击。</p>
+        <div class="coast-controls" data-no-advance>
+          <button id="coast-play" type="button">重演</button>
+          <input type="range" id="coast-time" min="0" max="400" value="200" aria-label="运动时刻">
+          <output id="coast-clock"></output><output id="coast-reading"></output>
+        </div>
+      </div>
     </div>
   </section>
 </div></div>

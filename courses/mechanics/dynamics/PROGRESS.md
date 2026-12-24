@@ -145,3 +145,18 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 教学参考 [OpenStax 4.4](https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-and-nonuniform-circular-motion)、[GeoGebra 恒角加速度模型](https://www.geogebra.org/m/U7UC6UaR)、[Physics Classroom 互动探究](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Circular-and-Satellite-Motion/Vertical-Circle-Simulation/Exercise2/VerticalCircleActivity.pdf) 和[匀速圆周运动问题视频](https://www.youtube.com/watch?v=CKevYAlxpMg)。弧形色面参考 [Guggenheim 对德劳内《圆形》的介绍](https://www.guggenheim.org/audio/track/description-of-circular-forms-formes-circulaires-1930)。图形及交互原创，离线可用。
 
 下一页建议用撤力实验讨论速度的连续性和加速度的瞬时变化，区分某一瞬间合力为零与一段时间内合力始终为零。学校习题第 1 题待弹力和简谐运动条件明确后使用。
+
+### P11 关机的一刻，什么会突变？
+
+接原课件第 20–22 页关于第二定律瞬时性的讨论。P01 从点距判断惯性，P11 用同一时刻的加速度、速度和位置说明斜率变化。取惯性系，假想双向推力探测器，短时间内忽略质量变化和引力。画面中的天体为远景，机身及喷流不按比例。
+
+1. 关机前一刻定格，投票。问学生发动机控制的是速度本身还是速度的变化率。
+2. 理想化阶跃关机，有限推力在 2 s 时撤去，没有额外冲量。加速度从 1 m/s² 跳至 0。空心点表示左右极限，此刻速度没有双侧导数。实际关机有短暂过渡。
+3. 速度图在同一时刻有折角。关机前后速度趋向同一数值 4 m/s。用 SI 单位，前两秒 x = 2t + t²/2，此后 x = 6 + 4(t−2)。回看末两秒等时间隔内的点距。
+4. 换为连续变推力，a = 2−t，v = 2+2t−t²/2，x = 2t+t²−t³/6。两种运动在 2 s 的速度相同。比较两条速度图的右半段。此例中仅在 2 s 时合力为零，速度达到极大值，探测器仍向右运动。不能只凭某一瞬间合力为零推出以后匀速。
+
+时轴 0 至 4 s。位置每米 86 逻辑像素，金点每半秒记录一次。图线由解析式绘制，滑块以 0.01 s 为间隔。重演支持暂停、继续，切页停止。
+
+参考 [Physics Classroom Rocket Sledder](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Newtons-Laws/Rocket-Sledder/RocketSledder.pdf) 的推力控制、[风扇小车演示](https://www.youtube.com/watch?v=JjDJbY7r47A) 的惯性问题、[JPL 太空海报](https://www.jpl.nasa.gov/galleries/visions-of-the-future/) 的地平线构图与 [NASA Dawn 概念图](https://science.nasa.gov/photojournal/dawns-blue-glow-artist-concept/) 的冷色尾焰。插画、交互与图像均由本页代码生成，未嵌入外部文件。
+
+下一页建议核对原课件关于叠加原理的内容，并用教材第 29 页复习思考题 2.4 练习合力的矢量合成。

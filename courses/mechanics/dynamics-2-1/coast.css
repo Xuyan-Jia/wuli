@@ -1,0 +1,35 @@
+.coast-lab {position:absolute;inset:0;background:#10142e;color:#fff3db;font-size:38px;line-height:1.55}
+.coast-sky {position:absolute;inset:0;width:1600px;height:370px;pointer-events:none}
+.reveal #coast-title {position:absolute;top:32px;left:76px;font:700 64px/1.35 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:2px}
+#coast-head,#coast-hint {position:absolute;font-size:29px;color:#f9e5d1}
+#coast-head {right:82px;top:58px;letter-spacing:3px}
+#coast-hint {left:80px;top:309px}
+.coast-sheet {position:absolute;inset:370px 0 0;color:#152749;background:#fff7e9}
+.coast-plot,#coast-intro {position:absolute;top:31px;left:64px;width:710px}
+.coast-plot {height:344px;font:34px Georgia,"Times New Roman",serif;fill:#152749}
+.coast-text {position:absolute;left:825px;right:55px;top:48px}
+.coast-sheet h3 {font:700 46px/1.4 "Noto Serif CJK SC","Songti SC",serif;color:#97391d}
+.coast-sheet p {margin-top:24px}
+.coast-text>div,#coast-assume,#coast-intro {display:none}
+.coast-lab[data-step="0"] :is(#coast-intro,#coast-assume,.coast-text>div:first-child),
+.coast-lab[data-step="1"] .coast-text>div:nth-child(2),
+.coast-lab[data-step="2"] .coast-text>div:nth-child(3),
+.coast-lab[data-step="3"] .coast-text>div:nth-child(4) {display:block}
+.coast-lab[data-step="0"] :is(.coast-plot,.coast-controls) {display:none}
+.coast-lab:not([data-step="1"]) #coast-jump {display:none}
+.coast-lab[data-step="0"] #coast-intro {left:80px;top:48px}
+#coast-assume,.coast-controls {position:absolute;top:390px;left:80px;right:78px;border-top:2px solid #c6b9a7;padding-top:17px;margin:0}
+#coast-assume {font-size:34px;color:#4a5165}
+.coast-lab button {font:inherit;cursor:pointer;border:2px solid #075e5b;border-radius:5px;color:#075e5b;background:transparent;padding:5px 15px}
+.coast-lab button:is(:hover,[aria-pressed=true]) {background:#075e5b;color:white}
+.coast-options {display:flex;gap:14px;margin:38px 0 28px}
+#coast-reply {display:block}
+.coast-controls {display:flex;align-items:center;gap:36px}
+.coast-controls input {width:500px;accent-color:#096762;cursor:ew-resize}
+#coast-clock {width:220px}
+.coast-controls output {font:39px Georgia,"Times New Roman","Noto Serif CJK SC",serif}
+#coast-reading,#coast-limit,#coast-equality,#coast-peak {color:#00665c}
+#coast-equality {font-size:42px}
+#coast-intro p {margin-top:15px;line-height:1.45}
+#coast-switch {font-size:36px;line-height:1.8}
+.coast-lab[data-step="3"] #coast-reading {font-size:36px}

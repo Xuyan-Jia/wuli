@@ -1,3 +1,4 @@
+import {bindCoast} from './coast.js';
 import {bindTurn} from './turn.js';
 import {bindBlocks} from './blocks.js';
 import {bindLift} from './lift.js';
@@ -85,6 +86,7 @@ try {
   bindLift(deck);
   bindBlocks(deck);
   bindTurn(deck);
+  bindCoast(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 } catch (error) {
   document.documentElement.dataset.wuliStartup = 'error';
