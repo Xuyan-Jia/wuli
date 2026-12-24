@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./inertia.css">
   <link rel="stylesheet" href="./incline.css">
+  <link rel="stylesheet" href="./train.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -121,6 +122,63 @@
         <div class="incl-part">
           <h3 id="incl-q3">右坡放平，小球将一直做匀速直线运动。</h3>
           <p id="incl-a3">水平段上合力为零，维持匀速直线运动无需持续推力。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-1-03" data-background-color="#092833" aria-label="牛顿第一定律与惯性参考系">
+    <div class="rail-law" data-state="0" data-frame="ground">
+      <div class="rail-sky">
+        <p id="rail-running">§ 2.1　牛顿运动三定律</p>
+        <h2 id="rail-title">牛顿第一定律</h2>
+        <p id="rail-context">列车沿水平直轨匀速行驶，箱子静放在车内。</p>
+        <p id="rail-pair">地面可近似看作惯性系，匀速直行的车厢也是。</p>
+        <p id="rail-think">换个参考系，箱子的惯性会改变吗？</p>
+        <p id="rail-inertial">存在这样一类参考系，称为惯性系。</p>
+      </div>
+      <div class="rail-view" id="rail-view" role="img" aria-label="在地面观察，行李箱随列车一起向右匀速运动">
+        <svg id="rail-sun" viewBox="0 0 1600 640" aria-hidden="true"> <circle cx="1320" cy="183" r="113" fill="#e96c3c"/>
+ <path fill="#f8eed9" d="M1100 134h270l-71 8h-123ZM1364 173h301l-240 9ZM975 215h319l-86 6h-155Z"/>
+</svg>
+        <div id="rail-land"></div>
+        <div id="rail-car">
+          <div id="rail-case"></div>
+          <svg id="rail-forces" viewBox="0 0 300 300" aria-label="支持力与重力等大反向">
+            <path d="M150 150V34M150 150V266" stroke="#fff7dd" stroke-width="15"/>
+            <path d="M150 150V34M150 150V266" stroke="#9c2b1b" stroke-width="8"/>
+            <path d="M150 4L132 43H168Z M150 296L132 257H168Z" fill="#9c2b1b" stroke="#fff7dd" stroke-width="3"/>
+            <circle cx="150" cy="150" r="9" fill="#9c2b1b" stroke="#fff7dd" stroke-width="3"/>
+          </svg>
+          <span id="rail-up">支持力</span><span id="rail-down">重力</span>
+        </div>
+      </div>
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <div class="rail-foot">
+        <div class="rail-part">
+          <h3 id="rail-q">箱子静止，还是在运动？</h3>
+          <div class="rail-panel" data-no-advance>
+            <div role="group" aria-label="选择参考系">
+              <button id="rail-ground" type="button" aria-pressed="true">地面</button>
+              <button id="rail-coach" type="button" aria-pressed="false">车厢</button>
+            </div>
+            <label for="rail-time">时间</label>
+            <input id="rail-time" type="range" min="0" max="200" value="100" aria-label="拖动时间观察行李箱与站台的位置">
+            <button id="rail-play" type="button">播放</button>
+          </div>
+        </div>
+        <div class="rail-part">
+          <h3 id="rail-balance">行李箱受两个力，合力为零。</h3>
+          <p id="rail-two">相对车厢，箱子静止。相对地面，箱子做匀速直线运动。</p>
+        </div>
+        <div class="rail-part">
+          <h3 id="rail-law-text">在惯性系中，若质点不受外力或所受合力为零，</h3>
+          <p id="rail-law-end">它就保持静止或匀速直线运动状态。</p>
+        </div>
+        <div class="rail-part">
+          <h3 id="rail-inertia">物体保持原有运动状态的性质叫作惯性。</h3>
+          <p id="rail-mass">质量是惯性大小的量度。换个参考系，箱子的质量不变。</p>
         </div>
       </div>
     </div>
