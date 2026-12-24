@@ -16,11 +16,17 @@ function row(lesson,theme) {
     </a></li>`;
 }
 
-export function directory({chapters,lessons,css}) {
+export function directory({chapters,lessons,css,layoutFiles}) {
+    const imports=Object.values(layoutFiles).map(path=>`"/${path}":()=>import("/${path}")`);
+
     return {
         name:'wuli-directory',
-        resolveId(id){ if(id==='virtual:wuli-fonts.css')return '\0wuli-fonts.css'; },
-        load(id){ if(id==='\0wuli-fonts.css')return css; },
+        resolveId(id){
+            if(id==='virtual:wuli-layouts')return '\0wuli-layouts';
+            if(id==='virtual:wuli-fonts.css')return '\0wuli-fonts.css'; },
+        load(id){
+            if(id==='\0wuli-layouts')return 'export default {'+imports.join(',')+'}';
+            if(id==='\0wuli-fonts.css')return css; },
         transformIndexHtml:{
             order:'pre',
             handler(html,ctx) {

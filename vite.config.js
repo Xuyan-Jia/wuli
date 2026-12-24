@@ -9,7 +9,10 @@ export default defineConfig(({mode}) => {
     const {fonts,layoutFiles}=book;
     const input={...book.inputs};
     if (mode==='release') {
-        for(const l of book.lessons) if(l.status==='draft') delete input[l.id];
+        for(const l of book.lessons) if(l.status==='draft') {
+            delete input[l.id];
+            delete layoutFiles[l.id];
+        }
     }
     return {
         base:'./',

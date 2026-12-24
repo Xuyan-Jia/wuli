@@ -11,7 +11,7 @@ const branch=process.env.GITHUB_HEAD_REF||process.env.GITHUB_REF_NAME||'';
 const match=/^work\/chapter-(\d+)$/.exec(branch);
 const owner=match?Number(match[1]):null;
 const before=process.env.WULI_BASE;
-const from=before && /^[a-f0-9]{40}$/.test(before) && !/^0+$/.test(before) ? before : 'HEAD^';
+const from=owner!==null ? git('merge-base','origin/main','HEAD') : before && /^[a-f0-9]{40}$/.test(before) && !/^0+$/.test(before) ? before : 'HEAD^';
 const diff=git('diff','--name-status','--no-renames','-z',from,'HEAD').split('\0');
 const book=catalog(), active=new Set();
 let framework=false;

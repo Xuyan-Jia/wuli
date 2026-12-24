@@ -2,7 +2,7 @@ import {textRenderer,wrapper} from './text.js';
 import { emptyLayout, endpoint, fonts, isLayout, layoutFiles } from './schema.js';
 
 const idPattern=/^[a-zA-Z_][a-zA-Z0-9_.:-]{0,95}$/;
-const layouts=import.meta.glob('/courses/*/*/layout.overrides.json');
+import layouts from 'virtual:wuli-layouts';
 export const isSVGPart = el => el instanceof SVGElement && !(el instanceof SVGSVGElement);
 
 export function findCourse() {

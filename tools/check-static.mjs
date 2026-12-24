@@ -1,5 +1,6 @@
-// No Vite middleware. Serve only files that exist under a nested site prefix.
+// Exercise the release on an ordinary file server with a subdirectory prefix.
 import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {resolve,sep,extname} from 'node:path';
 import {catalog} from './catalog.js';
@@ -7,27 +8,30 @@ import {launch} from './section-pdf.js';
 
 const book=catalog();
 const root=resolve('dist')+sep;
-const base='https://wuli.invalid/physics/';
+const prefix='/physics/';
 const types={'.js':'text/javascript','.css':'text/css','.html':'text/html','.pdf':'application/pdf',
     '.woff2':'font/woff2','.svg':'image/svg+xml','.webp':'image/webp'};
-const browser=await launch();
+const bad=[];
+const server=createServer(async (req,res)=>{
+    try{
+        const url=decodeURIComponent(req.url.split('?')[0]);
+        if(url==='/favicon.ico'){res.writeHead(204);res.end();return;}
+        const path=resolve(root,url.slice(prefix.length));
+        if(!url.startsWith(prefix)||!path.startsWith(root)||req.method!=='GET')throw Error();
+        const body=await readFile(path);
+        res.writeHead(200,{'content-type':types[extname(path)]||'application/octet-stream','content-length':body.length});
+        res.end(body);
+    }catch{
+        bad.push(req.url);
+        res.writeHead(404);res.end();
+    }
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const base='http://127.0.0.1:'+server.address().port+prefix;
+let browser;
 try{
-    const page=await browser.newPage();
-    const bad=[];
-    await page.route('**/*',async route=>{
-        const url=route.request().url();
-        const path=resolve(root,decodeURIComponent(url.split('?')[0].slice(base.length)));
-        if(!url.startsWith(base)||!path.startsWith(root)||route.request().method()!=='GET'){
-            bad.push(url);
-            return route.abort();
-        }
-        try {
-            await route.fulfill({body:await readFile(path),contentType:types[extname(path)]||'application/octet-stream'});
-        }catch{
-            bad.push(url);
-            await route.abort();
-        }
-    });
+    browser=await launch();
+    const page=await browser.newPage({acceptDownloads:true});
     for(const lesson of book.lessons.filter(l=>l.status==='published')){
         const chapter=book.chapters.find(c=>c.chapter===lesson.chapter);
         await page.goto(base+(chapter?.path||'index.html'));
@@ -43,4 +47,4 @@ try{
         console.log('静态下载通过',lesson.id);
     }
     assert.deepEqual(bad,[]);
-} finally{await browser.close();}
+} finally{await browser?.close();server.close();}
