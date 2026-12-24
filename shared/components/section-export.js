@@ -47,8 +47,8 @@ document.addEventListener('pointerdown', e => { if (!menu.contains(e.target)) hi
 document.addEventListener('keydown', e => {
     if (!menu.hidden && e.key === 'Escape') { hide(); selected.link.focus(); }
 });
-menu.addEventListener('blur', hide);
-window.addEventListener('scroll', hide);
+document.addEventListener('focusin', e => { if (e.target !== menu) hide(); });
+window.addEventListener('wheel', hide, {passive:true});
 window.addEventListener('resize', hide);
 
 menu.onclick = async () => {

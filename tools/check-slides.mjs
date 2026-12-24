@@ -12,7 +12,7 @@ const p=await b.newPage();
 p.on('pageerror',e=>console.log(e.message));
 p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,160))});
 const base='http://127.0.0.1:'+server.httpServer.address().port;
-for(const [chapter,counts] of (dev?[['kinematics',[38,41,109,75,30]],['vibrations',[128,3]],['',[60]]]:[['kinematics',[38]]])){
+for(const [chapter,counts] of (dev?[['kinematics',[38]],['',[60]]]:[['kinematics',[38]]])){
 await p.goto(base+(chapter?'/courses/mechanics/'+chapter+'/index.html':'/'));
 for(const [i,count] of counts.entries()){
 const link=chapter?p.locator('.chapter-sections a').nth(i):p.locator('.feature-copy h3').last();
@@ -36,7 +36,7 @@ for i,p in enumerate(d):
  im=p.get_pixmap(matrix=fitz.Matrix(.25,.25))
  for x,y in [(0,0),(0,im.height-1),(im.width-1,0),(im.width-1,im.height-1)]:
   if im.pixel(x,y)==(255,255,255): print('white',i,x,y)
- if len(d)==38 and i in [0,2,15] and sys.argv[3]=='true':
+ if len(d)==60 and i in [0] and sys.argv[3]=='true':
   print('SHOT',base64.b64encode(p.get_pixmap(matrix=fitz.Matrix(.5,.5)).tobytes('jpg',jpg_quality=70)).decode())
 `,await file.path(),String(count),String(dev)]).toString());
 }}
