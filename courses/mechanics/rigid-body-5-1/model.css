@@ -1,0 +1,36 @@
+#rb-5-1-02 {
+  --rb-ink:#123741; --rb-rust:#a33d1d;
+  background:linear-gradient(120deg,#fbf6e8,#f3edda);
+  font-family:'Zhuque Fangsong','Noto Serif CJK SC',serif;
+  color:var(--rb-ink);overflow:hidden;
+}
+#rb-5-1-02 .rb2-folio{
+  display:flex;justify-content:space-between;position:absolute;left:86px;right:86px;top:54px;
+  font-size:26px;letter-spacing:1px;color:#48636a;border-bottom:1px solid #8ba09b;padding-bottom:12px
+}
+#rb-5-1-02 h2{position:absolute;left:82px;top:125px;font:600 72px/1.3 'Zhuque Fangsong',serif}
+.rb2-task{position:absolute;left:90px;font-size:41px;line-height:1.33}
+.rb2-a{top:240px}
+.rb2-b{top:486px}
+.rb2-task p:first-child{color:var(--rb-rust);font-size:33px;font-weight:600;letter-spacing:2px}
+#rb-5-1-02 h3{font:600 49px/1.35 'Zhuque Fangsong',serif;margin:3px 0 6px}
+#rb2-print{position:absolute;top:106px;right:74px;width:700px;height:616.39px;overflow:visible}
+#rb2-hint,#rb2-adjust{position:absolute;bottom:60px;left:88px;right:88px;border-top:1px solid #8ba09b;text-align:center;color:var(--rb-rust);padding-top:16px;font-size:42px}
+#rb2-adjust{display:flex;align-items:center;gap:32px;justify-content:center}
+#rb2-adjust input{width:510px;accent-color:#b13d1d;cursor:pointer;height:41px}
+#rb2-adjust span{color:#4b6569;font-size:32px}
+#rb-5-1-02 button{font:inherit;color:inherit;background:transparent;cursor:pointer;border:2px solid #537276;border-radius:5px;padding:4px 22px}
+#rb-5-1-02 button:hover{background:#e3e8d8}
+#rb-5-1-02 button[aria-pressed=true]{background:var(--rb-ink);color:#fff7de}
+#rb-5-1-02 :focus-visible{outline:4px solid #b64820;outline-offset:5px}
+#rb2-scene{position:absolute;top:223px;left:80px;width:1440px}
+#rb2-quiz,#rb2-feedback,#rb2-choices{position:absolute;left:80px;right:80px;text-align:center}
+#rb2-quiz{top:532px;font-size:47px;font-weight:600}
+#rb2-choices{top:627px;display:flex;justify-content:center;gap:56px;font-size:42px}
+#rb2-choices button{padding:11px 30px}
+#rb2-feedback{top:746px;color:var(--rb-rust);font-size:41px}
+.rb2-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-1-02:not([data-step="0"]) .rb2-before,
+#rb-5-1-02:not([data-step="1"]) .rb2-after,
+#rb-5-1-02:not([data-step="2"]) .rb2-bridge,
+#rb-5-1-02[data-step="2"] .rb2-wheel{display:none}
