@@ -1,0 +1,30 @@
+#we-3-1-02{background:#f6f0df;color:#123741;font:40px/1.48 "Noto Serif CJK SC","Songti SC",serif;--wp-tone:#086b62}
+#we-3-1-02 *{box-sizing:border-box}
+#wp-head{position:absolute;inset:53px 77px auto;display:flex;justify-content:space-between;font:26px/1.25 "Noto Sans CJK SC",sans-serif;letter-spacing:2px;color:#526863;border-bottom:1px solid #899b91;padding-bottom:14px}
+#we-3-1-02 #wp-title{position:absolute;top:120px;left:76px;font-size:68px;letter-spacing:2px}
+#we-3-1-02 #wp-setup{position:absolute;top:215px;left:80px}
+#we-3-1-02 .katex{font-size:1.07em}
+#we-3-1-02 .wp-plot{position:absolute;top:307px;left:28px;width:840px}
+#wp-dial{display:block;width:786px;height:515px;margin:0 auto;overflow:visible;font:44px Georgia,"Times New Roman",serif;fill:#123741}
+#wp-ticks text{font:32px Georgia,serif;fill:#3d5955}
+#wp-dial #wp-f{font:bold italic 49px Georgia,serif;paint-order:stroke;stroke:#f6f0df;stroke-width:7px}
+#wp-parallel{font-variant-numeric:tabular-nums;fill:var(--wp-tone)}
+#we-3-1-02[data-beat="3"] #wp-dial{touch-action:none;cursor:crosshair}
+#we-3-1-02 .wp-control{display:flex;align-items:center;gap:22px;padding:0 50px 0 54px;margin-top:-9px;font:40px Georgia,serif}
+#we-3-1-02 .wp-control label{min-width:175px}
+#wp-range{flex:1;accent-color:#145b58;cursor:pointer;height:35px}
+#wp-reset{font:40px/1.3 "Noto Sans CJK SC",sans-serif;color:#123741;border:0;background:none;cursor:pointer;border-bottom:2px solid #9a722d;padding:0 5px}
+#we-3-1-02 .wp-copy{position:absolute;top:301px;left:889px;right:53px;padding:8px 0 0 44px;border-left:1px solid #abafa0;min-height:492px}
+#we-3-1-02 h2{font:600 48px/1.4 "Noto Serif CJK SC","Songti SC",serif;color:var(--wp-tone);margin-bottom:23px}
+#we-3-1-02 .wp-copy p{margin:18px 0}
+#we-3-1-02 .wp-copy .wp-math{font-size:51px;margin:16px 0}
+#we-3-1-02 #wp-live,#we-3-1-02 #wp-value{font:52px/1.28 Georgia,serif;color:var(--wp-tone);font-variant-numeric:tabular-nums}
+#we-3-1-02 :is(#wp-summary,#wp-hint,#wp-unit){border-top:1px solid #abafa0;padding-top:14px;margin-top:19px}
+#we-3-1-02[data-beat="0"] :is(.wp-show,.wp-solve),
+#we-3-1-02:not([data-beat="0"]) .wp-intro,
+#we-3-1-02:not([data-beat="3"]) :is(.wp-control,.wp-test),
+#we-3-1-02[data-beat="3"] .wp-solve{display:none}
+
+#wp-parallel tspan:first-child{font-style:italic}
+#wp-ticks text{font-variant-numeric:tabular-nums}
+#we-3-1-02 .wp-solve #wp-unit{margin-bottom:0}

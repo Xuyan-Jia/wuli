@@ -1,3 +1,4 @@
+import { mountProjection } from './projection.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 const slide = document.getElementById('we-3-1-01');
@@ -41,3 +42,5 @@ function update() {
 draw(0);
 update();
 for (const name of ['fragmentshown','fragmenthidden','slidechanged']) deck.on(name,update);
+
+mountProjection(deck);

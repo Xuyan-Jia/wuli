@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./work.css">
+<link rel="stylesheet" href="./projection.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -94,5 +95,74 @@
 <g class="symbols"><text x="180" y="205" fill="#aa311d">F</text><text id="s-label" x="415" y="412">s</text><text id="theta" x="257" y="397">θ</text><text id="dh" class="projection" x="80" y="345">Δh</text></g>
 <g class="dist"><text x="400" y="414" text-anchor="middle">4 m</text></g>
 </svg>
-</section></div></div>
+</section>
+<section id="we-3-1-02" data-beat="0" aria-label="功的正负与力的投影">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <header id="wp-head">第三章　功和能　 /　 § 3.1　功 <span>02　/　恒力的功</span></header>
+  <h1 id="wp-title">功的正负由什么决定？</h1>
+  <p id="wp-setup">质点沿直线向右移动 \(4\,\mathrm{m}\)，作用于它的恒力 \(\boldsymbol F\) 的大小为 \(10\,\mathrm{N}\)。</p>
+  <div class="wp-plot" data-no-advance>
+    <svg id="wp-dial" viewBox="0 0 840 550" role="img" aria-label="位移向右，恒力与位移的夹角从零度到一百八十度">
+      <defs>
+        <linearGradient id="wp-wash"><stop stop-color="#f1c5a7"/><stop offset=".5" stop-color="#eee7d6"/><stop offset="1" stop-color="#a3d4c6"/></linearGradient>
+        <pattern id="wp-lines" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M1 0V9" stroke="#264849" opacity=".17"/></pattern>
+      </defs>
+      <g transform="translate(420 384)">
+        <path d="M-311 0a311 311 0 0 1 622 0Z" fill="url(#wp-wash)"/>
+        <path d="M-311 0a311 311 0 0 1 622 0Z" fill="url(#wp-lines)"/>
+        <path d="M-346 0a346 346 0 0 1 692 0M-311 0a311 311 0 0 1 622 0" fill="none" stroke="#917c50" stroke-width="2"/>
+        <g id="wp-ticks"></g>
+        <g fill="none" stroke="#385a58" opacity=".5" stroke-dasharray="6 7">
+          <path d="M-210 0a210 210 0 0 1 420 0M-105 0a105 105 0 0 1 210 0M0 0V-311"/>
+        </g>
+        <path d="M-351 0H351" stroke="#193c43" stroke-width="3"/>
+        <path id="wp-sector" fill="#fffcdf" stroke="#896526" stroke-width="2"/>
+        <path id="wp-guide" class="wp-show" stroke="#153d43" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+        <g id="wp-force">
+          <path d="M0 0H277" stroke="#153847" stroke-width="10"/>
+          <path d="M311 0L267 -18L277 0L267 18Z" fill="#153847"/>
+        </g>
+        <circle r="12" fill="#f9f3e4" stroke="#123a43" stroke-width="6"/>
+        <text id="wp-f" text-anchor="middle">F</text>
+        <g class="wp-show">
+          <path d="M-311 45H311" stroke="#8c968d" stroke-width="2"/>
+          <path id="wp-bar" stroke-width="10" fill="none"/>
+          <circle id="wp-tip" cy="45" r="9"/>
+          <path d="M0 31V59" stroke="#143b42" stroke-width="3"/>
+          <text id="wp-parallel" x="0" y="97" text-anchor="middle"><tspan>F</tspan><tspan dy="7" font-size="28">∥</tspan><tspan id="wp-num" dy="-7"></tspan></text>
+        </g>
+        <g transform="translate(0 134)" fill="#103d48"><path d="M0 -4H265V-15L304 0L265 15V4H0Z"/><text x="328" y="10" font-style="italic">s</text></g>
+      </g>
+    </svg>
+    <div class="wp-control">
+      <label for="wp-range">θ = <output id="wp-degrees">60°</output></label>
+      <input type="range" min="0" max="180" step="1" value="90" dir="rtl" aria-label="力与位移的夹角，单位度" id="wp-range">
+      <button type="button" id="wp-reset">复位</button>
+    </div>
+  </div>
+  <div class="wp-copy">
+    <div class="wp-intro">
+      <h2 id="wp-look">只改变力的方向</h2>
+      <p id="wp-prompt">夹角从 \(60^\circ\) 变到 \(120^\circ\)，<br>力做的功会怎样变化？</p>
+      <p class="wp-math" id="wp-base">\(A=Fs\cos\theta\)</p>
+      <p id="wp-hint">先看力在位移方向上的投影。</p>
+    </div>
+    <div class="wp-solve">
+      <h2 id="wp-case"></h2>
+      <p id="wp-component">\(F_{\parallel}=F\cos\theta\)</p>
+      <p class="wp-math" id="wp-equation">\(A=F_{\parallel}\,s\)</p>
+      <p id="wp-value"></p>
+      <p id="wp-comment"></p>
+      <p id="wp-unit">\(1\,\mathrm{J}=1\,\mathrm{N}\cdot\mathrm{m}\)</p>
+    </div>
+    <div class="wp-test">
+      <h2 id="wp-challenge">能让功等于 −40 J 吗？</h2>
+      <p id="wp-instruction">拖动力的箭头或下方滑块，<br>为每次运动选定一个夹角。</p>
+      <p class="wp-math" id="wp-live"></p>
+      <p id="wp-feedback" aria-live="polite"></p>
+      <p id="wp-summary">功是标量，有正负，没有方向。</p>
+    </div>
+  </div>
+</section>
+</div></div>
 <script type="module" src="./work.js"></script></body></html>
