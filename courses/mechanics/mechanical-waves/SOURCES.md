@@ -32,3 +32,13 @@
 - [Calder · Black Clouds](https://www.metmuseum.org/art/collection/search/499547)与 [Cooper Hewitt · A Harmony of Contrasts](https://www.cooperhewitt.org/2018/08/05/aharmonyofcontrasts/)启发了细线与实体、暖色单点与冷色序列的对照。画面和算法均原创。
 
 用相邻绳段张力的竖直合力作小振幅近似，时间单位为 √(ma/T)，中央差分步长 1/60。初始各球静止，源端施加一次平滑脉冲。仅展示长链前段。灰色竖线为位置参考，不是悬线。控件用于切换同一时间的实验结果，不模拟动态接绳或剪绳。
+
+## §7.1 P03　质点沿哪个方向振动？
+
+教材第 132 页 §7.1.2 图 7.1，参考课件第 6–7 页。由单脉冲转为两列周期行波，先跟踪质点，再分类，最后判断纵波质点能否逆着传播方向运动。课堂判断题原创。教材第 133 页思考题留作后续波形读图训练。
+
+- [Science Learning Hub 弹簧实验录像](https://www.sciencelearn.org.nz/videos/1857-demonstrating-longitudinal-and-transverse-waves)和 [GeoGebra 纵波](https://www.geogebra.org/m/FA5WGUAe)启发了同向传播、追踪单点和拖动慢放的设计。
+- [Baamboozle 横波与纵波问答](https://www.baamboozle.com/game/1469278)启发课堂投票。[Penn State 相位演示](https://www.acs.psu.edu/drussell/Demos/phase-p-u-sine/phase-p-u-sine.html)用于核对纵波位移与疏密的关系。
+- [MoMA · Bridget Riley, Current](https://www.moma.org/collection/works/79998)与[展览图录 The Responsive Eye](https://assets.moma.org/documents/moma_catalogue_3891_300190234.pdf)启发平行细线和线密度的节奏。全部画面由本页程序绘制。
+
+以平衡位置 X 为自变量，两图相位均为 θ = 2π[(X−X₀)/λ−t/T]。横向向上位移 55 sin θ，纵向向右位移 −48 sin θ（逻辑像素，λ = 480）。纵向映射导数最小为 1−π/5，质点不交叉。金点在半周期时向左通过平衡位置。弹簧线圈有示意透视，箭头表示振动所在直线。每周期慢放 8 秒。

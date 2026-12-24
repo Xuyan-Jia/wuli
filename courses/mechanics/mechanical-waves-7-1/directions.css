@@ -1,0 +1,31 @@
+#mw-7-1-03 {
+  --gold:#ffd38a;--aqua:#a2e9e2;
+  color:#fff8e8;background:radial-gradient(ellipse at 62% 48%,#103746,#061725 77%);
+  font-family:'Noto Serif CJK SC','Songti SC',serif;overflow:hidden
+}
+#mw-7-1-03 header {position:absolute;inset:45px 85px auto;display:flex;justify-content:space-between;
+  color:var(--aqua);font:26px/1.5 var(--r-main-font);letter-spacing:2px}
+#mw-7-1-03 h2 {position:absolute;left:82px;top:97px;font-size:70px;letter-spacing:2px}
+#mw-7-1-03 .dir-forward {position:absolute;right:85px;top:118px;display:flex;align-items:center;gap:24px;font:40px/1.4 var(--r-main-font);color:var(--aqua)}
+#mw-7-1-03 .dir-forward:after {content:"";width:225px;height:26px;background:currentColor;clip-path:polygon(0 43%,88% 43%,85% 0,100% 50%,85% 100%,88% 57%,0 57%)}
+#mw-7-1-03 .dir-row {position:absolute;left:85px;top:190px;width:220px;height:226px;display:flex;align-items:center;border-right:1px solid #52828a;font-size:54px;color:var(--gold);line-height:1.24}
+#mw-7-1-03 .dir-bottom {top:438px}
+#mw-7-1-03 .dir-row span {display:block;font-size:40px;line-height:1.18;color:#fff8e8;margin-top:8px}
+#mw-7-1-03 .dir-row p {width:100%;text-align:center}
+#mw-7-1-03[data-step="0"] :is(.dir-tags,.dir-row div),
+#mw-7-1-03:not([data-step="0"]) .dir-row p {display:none}
+#mw-7-1-03 canvas,#mw-7-1-03 .dir-tags {position:absolute;left:316px;top:188px;width:1230px;height:476px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-1-03 .dir-tags span {position:absolute;transform:translateX(-50%);font:40px/1.2 var(--r-main-font);color:#dcf9f4;white-space:nowrap;top:-6px}
+#mw-7-1-03 .dir-tags span:is(:nth-child(2),:nth-child(6)){top:188px}
+#mw-7-1-03 .dir-tags span:is(:nth-child(3),:nth-child(4),:nth-child(7),:nth-child(8)){top:415px}
+#mw-7-1-03 .dir-controls {position:absolute;inset:681px 85px auto;display:flex;gap:38px;align-items:center;font:40px/1.4 var(--r-main-font)}
+#mw-7-1-03 button {background:none;border:0;color:var(--aqua);font:inherit;cursor:pointer;padding:4px 0}
+#mw-7-1-03 button:hover {color:white}
+#mw-7-1-03 input {flex:1;accent-color:var(--gold);height:40px;cursor:ew-resize}
+#mw-7-1-03 :focus-visible {outline:3px solid var(--gold);outline-offset:5px}
+#mw-7-1-03 .dir-copy {position:absolute;inset:770px 85px auto;font-size:48px;line-height:1.5}
+#mw-7-1-03 .dir-copy p,#mw-7-1-03 .dir-steps {display:none}
+#mw-7-1-03[data-step="0"] .dir-copy p:first-child,
+#mw-7-1-03[data-step="1"] .dir-copy p:nth-child(2),
+#mw-7-1-03[data-step="2"] .dir-copy p:last-child {display:block}
+#mw-7-1-03 strong {color:var(--gold);font-weight:600}
