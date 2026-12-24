@@ -1,3 +1,4 @@
+import {bindMean} from './mean.js';
 import {bindSigned} from './signed.js';
 import {bindTurn} from './turn.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -97,6 +98,7 @@ window.addEventListener('pagehide',pause);
 createSlides().then(deck=>{
   bindTurn(deck);
   bindSigned(deck);
+  bindMean(deck);
   function sync(){
     pause();
     if(deck.getCurrentSlide()!==root)return;

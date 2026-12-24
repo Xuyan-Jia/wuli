@@ -1,0 +1,23 @@
+#imp-4-1-04{background:radial-gradient(ellipse at 31% 56%,#123843,#071c28 61%)}
+.mean{inset:52px 76px 58px;display:block;font-size:40px;line-height:1.48}
+#imp-4-1-04 .mean h1{font:700 68px/1.35 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:1px;margin:18px 0 0}
+.mf-chart{position:absolute;left:0;top:155px;width:850px}
+.mf-chart svg{display:block;width:100%;font:34px KaTeX_Main,serif;fill:#cfe8eb}
+.mf-copy{position:absolute;top:187px;right:0;width:558px;height:432px;font:42px/1.54 "Zhuque Fangsong","Noto Serif CJK SC",serif;color:#e8f2ef}
+.mf-copy>div{height:100%;flex-direction:column;justify-content:space-evenly}
+.mean .katex{font-size:1.04em}
+.mean .honey,.mean label{color:#ffcc80}
+.mean .aqua{color:#7aeade}
+.mf-base{position:absolute;inset:auto 0 0;height:124px;border-top:1px solid #63818b}
+.mf-base>div{align-items:center;height:100%;justify-content:space-between}
+.mf-base [role=group]{display:flex;gap:26px}
+.mean button{font:40px/1.3 "KaTeX_Main","Noto Sans CJK SC",sans-serif;padding:5px 24px 8px;border:1.5px solid #729ba4;border-radius:8px;background:transparent;cursor:pointer;color:#fff6e2;min-width:146px}
+.mean button:hover{border-color:#ffcc80;box-shadow:inset 0 0 0 1px #ffcc80}
+.mean button[aria-pressed=true]{background:#ffcc80;color:#102532}
+.mean :focus-visible{outline:3px solid #ffe5ac;outline-offset:4px}
+.mean output{font:45px/1.2 KaTeX_Main,serif}
+#mf-f{width:154px;color:#ffcc80}
+#mf-level{width:774px;height:42px;accent-color:#ffbe66;cursor:ew-resize}
+.mean :is(.mf0,.mf1,.mf2,.mf3){display:none}
+#imp-4-1-04[data-step="0"] .mf0,#imp-4-1-04[data-step="1"] .mf1,
+#imp-4-1-04[data-step="2"] .mf2,#imp-4-1-04[data-step="3"] .mf3{display:flex}

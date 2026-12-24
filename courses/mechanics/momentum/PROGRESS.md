@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P03，§4.2 至 §4.4 待发布，§4.4 是选学。下一页讨论平均力与等冲量替代。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P04，§4.2 至 §4.4 待发布，§4.4 是选学。下一页用落锤锻压区分平均合力和平均接触力。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -62,3 +62,18 @@
 - [力与时间图像习题视频](https://www.youtube.com/watch?v=Bv9ry123zck) 和 [GeoGebra 积分与面积](https://www.geogebra.org/m/bnKJTM3Z) 启发分区计算并对照有向面积。
 - [oPhysics 一维碰撞](https://www.ophysics.com/e2.html) 与 [Egg Drop](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Momentum-and-Collisions/Egg-Drop/Egg-Drop-Exercise/EggDropInteractive.pdf?lang=en-US) 启发先预测再暂停检验。
 - [阿尔伯斯色彩实验](https://www.albersfoundation.org/news/new-book-interacting-with-color-a-practical-guide-to-josef-alberss-color-experiments) 启发以同面积、不同颜色和纹理的三角形表现符号差异。所有图形和动画均为本节原创。
+
+## §4.1 P04　用恒力替代变力，能保留什么？
+
+承接原课件第 12 页的平均力概念。以三角形合力脉冲建立模型，再进入第 12–15 页重锤例题。比较同一地面惯性系中初动量相同的两次实验。
+
+1. 读横纵轴，利用 1 kN·ms = 1 N·s，求出 6 ms 内冲量 9 N·s。
+2. 将恒力从 0 调至 3 kN，寻找等面积位置。请学生说明为什么不能把首末两个力值直接平均。
+3. 让学生指出金色两角如何补足青色上部。相同时间内保持冲量的恒力为平均力。1.5 kN 恰为本例峰值的一半，这个比例取决于波形。
+4. 固定底边和高度，切换峰值时刻。预测在第 3 ms 末哪个球动量的 x 分量更大。设峰值时刻数值为 a，时间按 ms，力按 kN。若 a ≥ 3，前半段冲量数值为 13.5/a，否则为 9 − 13.5/(6 − a)。三个选项依次给出 6.3、4.5、2.7 N·s。恒力前半段冲量为 4.5 N·s。比较全程和半程，追问中点相同是否足以说明全过程相同。
+
+### 教学与美术参考
+
+- [力平台演示视频](https://www.youtube.com/watch?v=WhntV3539Do) 和 [马里兰大学物理讲义](https://physics.umd.edu/courses/Phys121/Roberts/F06/Lectures/061016.pdf) 启发用面积说明冲量和时间平均力。
+- [Impulse Lab](https://thephysicsaviary.com/Physics/Programs/Labs/ImpulseLab/index.html) 与 [Egg Drop](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Momentum-and-Collisions/Egg-Drop/Egg-Drop-Exercise/EggDropInteractive.pdf?lang=en-US) 启发将恒力大小设为可调量，先预测再核对冲量。
+- [Richard Anuszkiewicz 版画](https://www.moma.org/collection/works/68735) 和 [Sarah Crowner 的几何拼接](https://whitney.org/exhibitions/2010-biennial/sarah-crowner) 启发以方向不同的线纹区分面积。放射线是填充纹理，不表示受力方向或测量数据。图形和交互均为原创，无外部资源依赖。
