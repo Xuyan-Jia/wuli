@@ -37,7 +37,7 @@ export async function createSlides(options = {}) {
 
 
     if (exporting) {
-        import('./pdf.js').then(({preparePDF}) => preparePDF(deck, container));
+        window.wuliPDF = import('./pdf.js').then(({preparePDF}) => preparePDF(deck, container));
         return deck;
     }
 
@@ -64,14 +64,8 @@ export async function createSlides(options = {}) {
     </span>
         <button type="button" data-action="next" aria-label="下一页" title="下一页（→）">›</button>
         <span class="toolbar-divider" aria-hidden="true"></span>
-        <button type="button" data-action="pdf" title="导出整节 PDF（每一步一页）">导出 PDF</button>
         <button type="button" data-action="fullscreen" class="fullscreen-button" aria-label="全屏放映" title="全屏放映">⛶ <span>全屏</span></button>`;
     document.body.append(bar);
-    bar.querySelector('[data-action="pdf"]').addEventListener('click', () => {
-        const url = new URL(location.pathname, location.origin);
-        url.searchParams.set('wuli-pdf', '1');
-        window.open(url, '_blank', 'noopener');
-    });
     const previous = bar.querySelector('[data-action="prev"]');
     const next = bar.querySelector('[data-action="next"]');
     const fullscreen = bar.querySelector('[data-action="fullscreen"]');

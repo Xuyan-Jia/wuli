@@ -2,10 +2,12 @@ import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
 import { layoutSave } from './tools/layout-save.js';
 
+import { sectionPDF } from './tools/section-pdf.js';
+
 export default defineConfig({
 
     base: './',
-    plugins: [layoutSave()],
+    plugins: [layoutSave(), sectionPDF()],
 
     server: {
         host: '127.0.0.1',
