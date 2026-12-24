@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 至 §4.4 为待发布状态，§4.4 是选学。下一步从 §4.1 质点动量定理的教学设计开始。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01，§4.2 至 §4.4 待发布，§4.4 是选学。下一页从合力的元冲量推导质点动量定理。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -17,3 +17,19 @@
 - [气垫桌上的双盘碰撞](https://www.youtube.com/watch?v=HoxuSNvO7Fc)　采用俯视观察。
 - [Harold Edgerton，Bouncing Golf Ball, Multiflash](https://spencerart.ku.edu/art/collections-online/object/15675)　以等时间隔的残影表现速度。
 - [Vasily Kandinsky，Several Circles](https://www.guggenheim.org/artwork/1992)　参考深色画面上冷暖圆形的叠置与明度关系。
+
+## §4.1 P01　峰值力越大，球的末速越大吗？
+
+教材印刷第 66 页式（4.1）至（4.4）及图 4.2，参考课件第 2、4–7 页。借用校习题第四章第 2 题的抛物线力模型，另设两次击球条件。这里只比较速度，原题的时间原点、质量、峰值和初速度条件留给后面的练习，不能用这里的数值作为原题答案。
+
+- 先选甲、乙或一样快。请学生给出理由，特别是他们读了横轴上的哪些信息。
+- 播放或拖动时间轴，两次独立的击球都从接触开始计时。2 ms 时甲已得到 4.00 N·s，乙约为 1.04 N·s。这时谁更快？6 ms 时再比较。显示保留两位小数，接近终点可能提前显示相同的舍入值。
+- 取惯性系。球质量不变，两次初速度均为零，比较的是合力沿 x 轴的冲量。最后一步给出标量关系，追问若初速度不同还能否断言末速相同。后续推导矢量式、分量式和平均力时需强调负面积及方向。
+
+图线为原创解析模型。时间 t 用 ms，峰值 P 用 kN，接触时长 T 用 ms。接触期间令 u=t/T，则 Fₓ=4Pu(1−u)，冲量 Iₓ=PT(2u²−4u³/3)。接触后力为零，冲量保持在 2PT/3。甲的 (P,T) 为 (3,2)，乙为 (1,6)。同样的峰值与时长乘积仅在本例相似波形下足以判断面积。图中 1 kN·ms = 1 N·s。
+
+### 教学与美术参考
+
+- [验证动量定理（变力）](https://enjoyphysics.cn/Article3047) 与 [Vernier 实验视频](https://www.vernier.com/video/impulse-and-momentum-with-guided-inquiry/) 提供传感器图线、选区积分和先预测再验证的思路。
+- [Impulse Lab](https://thephysicsaviary.com/Physics/Programs/Labs/ImpulseLab/index.html) 与 [Egg Drop](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Momentum-and-Collisions/Egg-Drop/Egg-Drop-Exercise/EggDropInteractive.pdf?lang=en-US) 启发将峰值与作用时长分开观察。[OpenStax §8.2](https://openstax.org/books/college-physics-2e/pages/8-2-impulse) 供对照冲量与动量变化。
+- [科学博物馆的示波器摄影装置](https://collection.sciencemuseumgroup.org.uk/objects/co8776604/oscilloscope-camera) 和 [杉本博司摄影展](https://hirshhorn.si.edu/exhibitions/hiroshi-sugimoto/) 启发双迹光线与统一水平基准的构图。未复制第三方素材。

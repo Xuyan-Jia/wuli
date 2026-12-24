@@ -1,0 +1,42 @@
+.dark-slide,.reveal{background:#071c28;color:#fff6e2}
+.dark-slide .back-home{background:#102d3b;color:#c4d6db;border-color:#345563}
+#imp-4-1-01{background:radial-gradient(ellipse at 31% 64%,#10334470,transparent 64%),#071c28}
+.pulse{inset:52px 76px 58px;display:block;font-size:40px}
+.folio,.records,.foot,.scrub,.legend,.predict div{display:flex;justify-content:space-between;align-items:center}
+.folio{color:#afc6ca;letter-spacing:3px;font-size:25px;line-height:36px}
+.folio span:last-child{color:#efc582}
+#imp-4-1-01 .pulse h1{font:700 68px/1.35 "Noto Serif CJK SC","Songti SC",serif;margin:18px 0 14px;letter-spacing:1px}
+.pulse .setup{font:42px/1.42 "Zhuque Fangsong","Noto Serif CJK SC",serif;color:#dcecee}
+.pulse .katex{font-size:1.04em}
+.records{position:absolute;inset:242px 0 auto}
+.trace{width:700px;position:relative}
+.short{--signal:#ffb761}
+.long{--signal:#61e3dd}
+.trace svg{display:block;width:100%;font:32px "KaTeX_Main",serif;color:var(--signal)}
+.trace text{fill:#d2e4e6}
+.trace .units{font-size:36px;fill:#eaf4ef}
+.legend{position:absolute;right:22px;top:0px;gap:22px;color:var(--signal);font:45px "KaTeX_Main",serif}
+.legend b{font:600 40px "Noto Serif CJK SC",serif}
+.legend .sum,.foot{display:none}
+[data-step="1"] .legend .sum,[data-step="2"] .legend .sum{display:inline}
+[data-step="1"] .peak,[data-step="2"] .peak{display:none}
+.foot{position:absolute;bottom:0;width:100%;height:132px;border-top:1px solid #63818b;padding-top:0;box-sizing:border-box}
+[data-step="0"] .predict,[data-step="1"] .sweep,[data-step="2"] .result{display:flex}
+.foot p{font-size:40px}
+.foot button{font:inherit;color:#f7f3df;padding:5px 26px 8px;cursor:pointer;line-height:1.3;background:transparent;border:1.5px solid #729ba4;border-radius:8px}
+.foot button:hover,.foot button[aria-pressed="true"]{background:#fad290;color:#112730;border-color:#fad290}
+.foot :focus-visible{outline:3px solid #fff2be;outline-offset:4px}
+.predict div{gap:26px}
+.predict button{min-width:220px}
+.predict p{color:#ffd393}
+.scrub{gap:14px;font:40px "KaTeX_Main",serif}
+.scrub button{font:34px "Noto Sans CJK SC","PingFang SC",sans-serif;padding:6px 16px 9px}
+#clock{width:332px;height:36px;accent-color:#ffcd83;cursor:ew-resize}
+#stamp{min-width:82px;text-align:right}
+.result p:last-child{color:#ffda97}
+.result .katex{font-size:41px}
+.pulse output{font-variant-numeric:tabular-nums}
+.pulse .peak{font:40px "KaTeX_Main","Zhuque Fangsong",serif}
+body.dark-slide .page-jump{color:#eef9fa}
+body.dark-slide .page-jump:focus{color:#162834}
+body.dark-slide .page-jump{box-sizing:content-box;width:30px!important;padding:0 2px!important;font:14px Arial,sans-serif!important;text-align:center!important}
