@@ -1,13 +1,79 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§3.2 几种常见力的功 · 悟理</title>
-<link rel="stylesheet" href="../work-energy/chapter.css"></head>
-<body class="pending"><main>
-<a href="../work-energy/index.html#sections">← 返回第三章目录</a>
-<p class="label">§3.2　·　课件待发布</p>
-<h1>几种常见力的功</h1>
-<h2>沿两条不同的滑道下降相同高度，重力做的功相同吗？</h2>
-<details><summary>思考提示</summary><p>把每一小段位移分解到水平和竖直方向。</p></details>
-</main></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./valley.css">
+</head>
+<body>
+<a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="we-3-2-01" data-stage="0" aria-label="重力的功与路径无关">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="land" data-layout-unit>
+    <svg viewBox="0 0 850 900" role="img" aria-label="滑道侧视图。直道从六米降到两米，弯道先下降到谷底，再回升至两米。">
+      <defs>
+        <marker id="tip" viewBox="0 0 30 30" refX="15" refY="15" markerWidth="32" markerHeight="32" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1L29 15L1 29L8 15Z" fill="#a23219" stroke="#fff3d9" stroke-width="1.5"/>
+        </marker>
+        <marker id="teal" viewBox="0 0 30 30" refX="15" refY="15" markerWidth="32" markerHeight="32" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1L29 15L1 29L8 15Z" fill="#073e48" stroke="#fff3d9" stroke-width="1.5"/>
+        </marker>
+      </defs>
+      <g id="guides" fill="none" stroke="#1e5356" stroke-width="2.5" stroke-dasharray="8 8">
+        <path d="M125 190H740M125 510H740M125 670H740"/>
+      </g>
+      <g text-anchor="end"><text x="111" y="205">6 m</text><text x="111" y="525">2 m</text><text x="111" y="685">0 m</text></g>
+      <g id="rails"></g>
+      <g class="letters">
+        <text x="140" y="155">a</text>
+        <text x="760" y="502">b</text>
+        <text id="valley-label" x="481" y="645">c</text>
+      </g>
+    </svg>
+    <div class="legend"><span>直道</span><span>弯道</span></div>
+  </div>
+  <div class="notes">
+    <header id="valley-head">§ 3.2　几种常见力的功 <span>01</span></header>
+    <article class="s0">
+      <h1 id="valley-title">重力的功</h1>
+      <p id="valley-case">同一小球从 \(a\) 滑到 \(b\)。沿直道一直下降，沿弯道则先降到 \(c\)，再爬升到 \(b\)。</p>
+      <p id="valley-conditions">小球质量为 \(2\,\mathrm{kg}\)。重力竖直向下，取 \(g=10\,\mathrm{m/s^2}\)。</p>
+      <p class="ask" id="valley-predict">弯道更长，重力做的功也更多吗？</p>
+    </article>
+    <article class="s1">
+      <h1 id="valley-element">只看竖直分量</h1>
+      <p id="valley-axis">取竖直向上为 \(h\) 轴正向。水平位移与重力垂直，对功没有贡献。</p>
+      <p class="eq" id="valley-diff">\(\mathrm dA_G=\boldsymbol G\cdot\mathrm d\boldsymbol r=-mg\,\mathrm dh\)</p>
+      <p id="valley-sign">下降时 \(\mathrm dh<0\)，重力做正功。<br>上升时 \(\mathrm dh>0\)，重力做负功。</p>
+      <p class="ask" id="valley-sum">沿途相加，哪些高度会留下来？</p>
+    </article>
+    <article class="s2">
+      <h1 id="valley-alter">把谷底再降一点</h1>
+      <p id="valley-parts">直道的落差为 \(4\,\mathrm m\)，重力做功<br>\(20\,\mathrm N\times4\,\mathrm m=80\,\mathrm J\)。</p>
+      <div class="valley-lab" data-no-advance>
+        <label for="height">谷底高度 <output id="level"></output></label>
+        <input id="height" type="range" min="0" max="15" value="10" aria-label="谷底高度，单位为分米">
+        <div class="values"><span>下降段 <i>ac</i></span><output id="down"></output></div>
+        <div class="values"><span>上升段 <i>cb</i></span><output id="up"></output></div>
+        <div class="values"><span>弯道全程</span><output id="sum" aria-live="polite"></output></div>
+      </div>
+      <p class="ask" id="valley-why">谷底降低 1 m，两段功各改变多少？</p>
+    </article>
+    <article class="s3">
+      <h1 id="valley-conclusion">只取决于始末高度</h1>
+      <p id="valley-field">在匀强重力场中，重力做功与路径无关。</p>
+      <p class="eq" id="valley-integral">\(A_G=\displaystyle\int_{h_a}^{h_b}(-mg)\,\mathrm dh\)</p>
+      <p class="eq" id="valley-result">\(=mg(h_a-h_b)\)</p>
+      <p class="ask" id="valley-loop">沿任意闭合路径，重力做功为零。</p>
+      <p class="eq" id="valley-closed">\(\displaystyle\oint\boldsymbol G\cdot\mathrm d\boldsymbol r=0\)</p>
+    </article>
+  </div>
+</section>
+</div></div>
+<script type="module" src="./valley.js"></script>
+</body></html>
