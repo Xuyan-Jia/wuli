@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./measure.css">
   <link rel="stylesheet" href="./phase.css">
   <link rel="stylesheet" href="./duet.css">
+  <link rel="stylesheet" href="./readout.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -407,6 +408,30 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材图 6.4、6.5，原课件第 12–13 页。重绘时取 φ₁=0，A₂=0.7A₁，保留图 6.4 的起始相位。只比较最近的对应峰，Δt=t₁峰−t₂峰。约去共同的 ωt，Δφ=ωΔt（模 2π）。取差值在 −π 和 π 之间时，正为 2 超前，负为 2 落后。±π 均表示反相，此时两侧峰等距。k 为任意整数。过零时看速度，同相方向相同，反相方向相反。追问把相差 π/2 改成 −π/2，橙峰将移到何处？</aside>
+</section>
+<section id="mv-6-1-08" data-background-color="#f7f2e5" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　 08 <span>想想看　6.5</span></header>
+  <h1>同频振动，谁先到达波峰？</h1>
+  <div class="ro-key"><span>Ⅰ　实线</span><span>Ⅱ　虚线</span></div>
+  <div class="ro-rule">求两图中 Ⅱ 相对 Ⅰ 的相位差　\(\Delta\varphi_{21}=\varphi_2-\varphi_1\)</div>
+  <div class="ro-case ro-a" data-case="a">
+    <svg viewBox="0 0 700 378" role="img" aria-label="图（a）位移随时间变化，Ⅰ为实线，Ⅱ为虚线"></svg>
+    <div class="ro-choices" role="group" aria-label="图（a）中Ⅱ的相位" data-no-advance><button aria-pressed="false">Ⅱ 超前</button><button aria-pressed="false">Ⅱ 落后</button></div>
+    <div class="ro-answer">Ⅱ 早到 \(\dfrac{T}{4}\)　 \(\Delta\varphi_{21}=+\dfrac{\pi}{2}\)</div>
+  </div>
+  <div class="ro-case ro-b" data-case="b">
+    <svg viewBox="0 0 700 378" role="img" aria-label="图（b）位移随时间变化，Ⅰ为实线，Ⅱ为虚线"></svg>
+    <div class="ro-choices" role="group" aria-label="图（b）中Ⅱ的相位" data-no-advance><button aria-pressed="false">Ⅱ 超前</button><button aria-pressed="false">Ⅱ 落后</button></div>
+    <div class="ro-answer">Ⅱ 晚到 \(\dfrac{T}{4}\)　 \(\Delta\varphi_{21}=-\dfrac{\pi}{2}\)</div>
+  </div>
+  <footer>
+    <p>先选方向，再求大小。比较相邻的两个峰，时间向右增加。</p>
+    <p>图（a）　Ⅱ 先到峰值，峰时刻 \(t_2\lt t_1\)。　\(\Delta\varphi_{21}=\omega(t_{1}-t_{2})=\omega T/4\)</p>
+    <p>图（b）　峰间距相同，先后次序对调，相位差变号。</p>
+    <div data-no-advance><button id="ro-run">平移验证</button><input type="range" min="0" max="100" value="0" id="ro-slide" aria-label="平移至重合的百分比"><span>淡线为原图。Ⅱ 在（a）右移，在（b）左移。</span></div>
+  </footer>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗《大学物理》上册第 113 页，想想看 6.5。两图分别选方向，可改选。按最近的同类峰取相位差的主值。设 t₁、t₂ 是这对峰的时刻，则 Δφ₂₁=ω(t₁−t₂)（模 2π）。图 a 选 T 与 5T/4 处的峰，Ⅰ 从原点向上，Ⅱ 从正端点出发。图 b 选 T/2 与 3T/4 处的峰，Ⅰ 从负端点出发，Ⅱ 从原点向下。最后一步把虚线向实线平移，淡线保留原图，答案始终针对原图。问为什么超前要向右移才能重合？</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>

@@ -1,3 +1,4 @@
+import {mountReadout} from './readout.js';
 import {mountDuet} from './duet.js';
 import {mountPhase} from './phase.js';
 import {mountMeasure} from './measure.js';
@@ -86,4 +87,5 @@ mountTraces(deck);
 mountMeasure(deck);
 mountPhase(deck);
 mountDuet(deck);
+mountReadout(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

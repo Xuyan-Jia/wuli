@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P07 已制作。下一页用教材想想看 6.5 练习读图。后续结合初始条件推导振幅公式，安排教材想想看 6.4 和学校习题第 1 题。
+§6.1 P01–P08 已制作。下一页回到原课件第 14 页，比较位移、速度、加速度的相位。后续结合初始条件推导振幅公式，安排教材想想看 6.4 和学校习题第 1 题。
 
 ## 对照资料
 
@@ -73,3 +73,11 @@ node --test phase.test.mjs 验证特殊相位、速度导数、重新计时和�
 参考 [oPhysics 相移模拟](https://ophysics.com/w4a.html)、[Desmos 参数作图](https://www.desmos.com/calculator/dbjvd5imrg) 和[读图视频](https://www.youtube.com/watch?v=BT6TuQxy0BI)。借鉴 [Bridget Riley 的版画](https://www.clevelandart.org/art/1982.174)与[麦克拉伦的双人舞](https://collection.nfb.ca/film/pas_de_deux_en)的并置与错位，使用不同线型保留交叉处的辨识度。图形由本节函数计算，无外部媒体依赖。
 
 node --test duet.test.mjs 检查九档相差的峰时刻、周期等价与同反相。放映检查提问、超前、同相、反相、落后、复位、回退。
+
+## §6.1 P08　想想看 6.5
+
+吴百诗上册印刷第 113 页。设 u=2πt/T，按原图顺序重绘 (a) Ⅰ sin u、Ⅱ cos u，(b) Ⅰ −cos u、Ⅱ −sin u。以相邻峰时刻求 Δφ₂₁=ω(t₁−t₂)，取主值依次为 +π/2、−π/2。分图选方向、依次揭示、平移验证。淡线和峰标保留原图位置。
+
+参考[图像匹配演示](https://www.youtube.com/watch?v=NRbtR1OcHwg)、[相位差读图](https://www.youtube.com/watch?v=v_oujF9RHK8)与[正弦信号相移](https://www.youtube.com/watch?v=n1oxwZEbxxM)的观察与检验方法。借鉴[瑞士海报](https://eshop.museum-gestaltung.ch/grqirjifcoiirq.html?id=9284&op=product)的网格和[阿尔伯斯色彩实验](https://www.library.unsw.edu.au/about-unsw-library/exhibitions-program/experiential-learning-program/interaction-of-color)的并列对照。图形自绘，无外部素材请求。
+
+node --test readout.test.mjs 核验峰位、相位符号、平移中点与终点。浏览器检查分步、选择、平移、回退。
