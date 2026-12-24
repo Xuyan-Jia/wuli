@@ -17,7 +17,7 @@ for(let i=0;i<5;i++){
  for(let j=0;j<data.length;j+=5800)console.log('CDSHOT'+i+' '+data.slice(j,j+5800));
  if(!i){await slide.getByText('变少',{exact:true}).click();assert.match(await slide.locator('.cd-feedback').innerText(),/正确/)}
  if(i===1){await slide.locator('.cd-spin').click();await p.waitForTimeout(150);await slide.locator('.cd-spin').click();await slide.locator('.cd-row input').fill('50');assert.match(await slide.locator('.cd-w').innerText(),/26.0/)}
- if(i<4)await p.keyboard.press('ArrowRight');
+ if(i===1)await slide.locator('h1').click();else if(i<4)await p.keyboard.press('ArrowRight');
 }
 await p.keyboard.press('ArrowLeft');await p.locator('#mk-1-5-07[data-step="3"]').waitFor();
 }finally{await b.close();await s.close()}

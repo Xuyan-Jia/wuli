@@ -80,6 +80,10 @@ export function bindDisc(deck){
     get('.cd-feedback').textContent=['一圈变长，再多转几圈，每秒会读得更多。','若每秒圈数不变，外圈每秒读过的长度会增加。','正确。一圈更长，每秒读过的圈数就更少。'][i];
     draw();
   });
+  // Return pointer focus to the deck so the next arrow key advances.
+  el.addEventListener('click',event=>{
+    if(event.detail>0)event.target.closest('button,input')?.blur();
+  });
   function update(){
     stop();if(deck.getCurrentSlide()!==el)return;
     step=el.querySelectorAll('.fragment.visible').length;el.dataset.step=step;
