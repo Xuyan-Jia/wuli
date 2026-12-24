@@ -1,0 +1,29 @@
+#rb-5-1-07{--type:'Zhuque Fangsong','Noto Serif CJK SC',serif;overflow:hidden;background:#f7f3e5;color:#123548;font:44px/1.45 var(--type)}
+#rb-5-1-07 p,#rb-5-1-07 h2,#rb7-options,#rb7-controls,#rb7-live,#rb7-chart,#rb7-face{position:absolute;left:82px}
+#rb7-folio{top:57px;color:#415e68;font-size:26px;letter-spacing:2px}
+#rb-5-1-07 h2{top:123px;font:600 71px/1.22 var(--type)}
+#rb7-same,#rb7-fixed{top:245px}
+#rb7-mean{top:390px}
+#rb7-slope{top:350px}
+#rb7-average{top:491px}
+#rb7-def{top:509px}
+#rb-5-1-07 b,#rb7-speed,#rb7-feedback{color:#a2351c}
+#rb7-ask{top:330px}
+#rb7-options,#rb7-controls{display:flex;align-items:center;gap:23px}
+#rb7-options{top:428px}
+#rb7-feedback{top:531px;font-size:42px}
+#rb7-face{top:636px;width:216px;height:216px}
+#rb7-live{left:333px;top:673px;display:grid;gap:16px;font:44px/1.38 KaTeX_Main,serif}
+#rb7-chart{left:738px;top:105px;width:820px;height:610px}
+#rb7-chart text{font:40px KaTeX_Main,serif;fill:#123548;text-anchor:middle}
+#rb-5-1-07 #rb7-model{top:55px;left:896px;font-size:40px}
+#rb-5-1-07 #rb7-controls{left:859px;top:752px}
+#rb7-slide{width:345px;height:42px;accent-color:#ae3e26;cursor:pointer}
+#rb-5-1-07 button{font:40px var(--type);color:#fff8de;background:#15374a;padding:6px 21px;border:0;border-radius:5px;cursor:pointer}
+#rb7-options button{min-width:123px}
+#rb-5-1-07 button[aria-pressed=true]{background:#a2351c}
+#rb-5-1-07 :focus-visible{outline:4px solid #b94c2e;outline-offset:4px}
+.rb7-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-1-07:not([data-step="0"]) .rb7-first,
+#rb-5-1-07:not([data-step="1"]) .rb7-second,
+#rb-5-1-07:not([data-step="2"]) .rb7-third{display:none}

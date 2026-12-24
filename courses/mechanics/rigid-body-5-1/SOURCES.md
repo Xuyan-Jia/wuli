@@ -61,3 +61,12 @@
 - [Rotational Motion and the Angular Description](https://www.youtube.com/watch?v=9DzYWB3XbGE) 用于对照角位置与角位移的引入顺序。
 - [Estimating Angles Challenge](https://mrwalkermrwalker.com/apps/estimating-angles/) 启发了从目标刻线出发、先估计后操作的练习。
 - [Smithsonian · Persian Planispheric Astrolabe](https://americanhistory.si.edu/collections/object/nmah_997140) 启发了黄铜环、层级刻度和中央指针的造型。表盘为原创矢量图，未使用馆藏图片。两层弧线分别表示第一圈与余角，只编码转角，不以弧长表示路程。
+
+## P07 · 从割线到切线
+
+吴百诗《大学物理》上册第 85 页式（5.4）及第五章课件第 20 页。本页讲定轴转动的有符号角速度。自拟反转例题中，时间以秒、角坐标以弧度计，θ = 2t − t²/2，ω = 2 − t。1 s 与 3 s 的角坐标同为 1.5 rad，瞬时角速度分别为 +1 与 −1 rad/s。角速度的转速换算见教材式（5.5），可在后续例题中使用。
+
+- [OpenStax · Fixed-Axis Rotation](https://www.theexpertta.com/book-files/OpenStaxUniversityPhysicsVol1/UP1_Ch10.%20Fixed-Axis%20Rotation.pdf) 用于对照角速度的定义和量纲。
+- [GeoGebra · Tangent Line as Limiting Position of Secant Lines](https://www.geogebra.org/m/WSEQNNJW) 启发了固定左端、收缩取样区间的操作。零间隔时用解析导数绘制切线。
+- [Kinematic Graph Matching](https://www.youtube.com/watch?v=NRbtR1OcHwg) 启发了先判断符号、再让表针和图线联动验证的练习。
+- [Science Museum Group · Chronophotographic Camera](https://collection.sciencemuseumgroup.org.uk/objects/co18358/chronophotographic-camera) 启发了等时取样的淡影。表盘与曲线以原创 SVG 绘制，未嵌入第三方素材。

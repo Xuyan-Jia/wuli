@@ -1,3 +1,4 @@
+import {bindSlope} from "./slope.js";
 import {bindBearing} from "./bearing.js";
 import {bindSpindle} from "./spindle.js";
 import {bindPair} from "./pair.js";
@@ -88,3 +89,4 @@ bindTranslation(deck);
 bindPair(deck);
 bindSpindle(deck);
 bindBearing(deck);
+bindSlope(deck);

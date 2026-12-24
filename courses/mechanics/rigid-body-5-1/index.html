@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./pair.css">
   <link rel="stylesheet" href="./spindle.css">
   <link rel="stylesheet" href="./bearing.css">
+  <link rel="stylesheet" href="./slope.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -479,6 +480,65 @@
   </div>
   <div class="rb6-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">承接上页俯视图。中心圆点表示 z 轴正向朝向观察者。固定零方向和随体指针分别对应教材图 5.4 的固定平面与动平面。第一步弧线表示角坐标，后两步表示从 30° 起算的角位移。第二步等式描述完整过程，拖动只改变图中当前时刻。第三步先让学生猜测，再切换路径。刻度只显示一圈内的方位，连续角坐标 θ(t) 保留圈数。三条路径的终值分别是 90°、−270°、450°，角位移是 +60°、−300°、+420°。多一圈时用两条不同半径的弧分层记录，指针长度没有变化。追问若中途折返，角位移是否等于累计转过的角度大小？</aside>
+</section>
+<section class="cover" id="rb-5-1-07" data-background-color="#f7f3e5" data-step="0">
+  <p id="rb7-folio">第五章　 /　 § 5.1　刚体和刚体的基本运动</p>
+  <div class="rb7-first">
+    <h2 id="rb7-title">指针一直没动吗？</h2>
+    <p id="rb7-same">在 \(1\,\mathrm{s}\) 和 \(3\,\mathrm{s}\) 两个时刻，<br>指针的角坐标都是 \(1.5\,\mathrm{rad}\)。</p>
+    <p id="rb7-mean">这两秒内，<b>平均角速度</b>为零。</p>
+    <p id="rb7-average">\(\bar{\omega}=\dfrac{\Delta\theta}{\Delta t}=\dfrac{1.5-1.5}{3-1}=0\)</p>
+  </div>
+  <div class="rb7-second">
+    <h2 id="rb7-limit">从割线到切线</h2>
+    <p id="rb7-fixed">从 \(t=1\,\mathrm{s}\) 起，缩短时间间隔。</p>
+    <p id="rb7-slope">割线斜率趋近于切线斜率，<br>得到这一刻的<b>瞬时角速度</b>。</p>
+    <p id="rb7-def">\(\omega=\lim\limits_{\Delta t\to 0}\dfrac{\Delta\theta}{\Delta t}=\dfrac{\mathrm d\theta}{\mathrm dt}\)</p>
+  </div>
+  <div class="rb7-third">
+    <h2 id="rb7-sign">角坐标为正，<br>角速度也为正吗？</h2>
+    <p id="rb7-ask">在 \(t=3\,\mathrm{s}\) 时，角速度为</p>
+    <div id="rb7-options" data-no-advance>
+      <button type="button">正</button><button type="button">零</button><button type="button">负</button>
+    </div>
+    <p id="rb7-feedback" aria-live="polite">先判断，再拖动滑块验证。</p>
+  </div>
+  <svg id="rb7-face" viewBox="-135 -135 270 270" role="img" aria-label="从正轴端看指针，水平向右为零方向，逆时针为正">
+    <circle r="126" fill="#102f40" stroke="#ad793d" stroke-width="6"/>
+    <circle r="111" fill="none" stroke="#ffda96" stroke-width="13" stroke-dasharray="2 9.624"/>
+    <path d="M0 0H125" stroke="#fff2d2" stroke-width="4"/>
+    <g id="rb7-echo" stroke="#93dfd5" stroke-width="4"></g>
+    <g id="rb7-needle">
+      <path d="M-31 -6L0 -10 116 0 0 10 -31 6Z" fill="#ffd184"/>
+      <path d="M0 0H116L0 10Z" fill="#d38842"/>
+    </g>
+    <circle r="10" fill="#153344" stroke="#ffdf9c" stroke-width="5"/>
+    <path d="M-37 40Q0 77 37 40M37 40L33 59M37 40L17 42M-9 84H9M0 75V93" fill="none" stroke="#ffdc93" stroke-width="4"/>
+  </svg>
+  <div id="rb7-live"><span id="rb7-time"></span><span id="rb7-speed"></span></div>
+  <svg id="rb7-chart" viewBox="0 0 820 610" role="img" aria-label="角坐标随时间先增加后减小，2 秒时达到最大值 2 弧度。">
+    <defs><clipPath id="rb7-box"><rect x="85" y="73" width="640" height="432"/></clipPath></defs>
+    <g id="rb7-grid"></g>
+    <path d="M85 505V52M85 505H758" fill="none" stroke="#123548" stroke-width="4"/>
+    <path d="M85 33L75 58H95ZM781 505L756 495V515Z" fill="#123548"/>
+    <text x="176" y="46">θ / rad</text><text x="768" y="429">t / s</text>
+    <g clip-path="url(#rb7-box)">
+      <path d="M85 505Q405 -263 725 505" fill="none" stroke="#075f71" stroke-width="9"/>
+      <path id="rb7-guides" fill="none" stroke="#536979" stroke-width="3" stroke-dasharray="9 8"/>
+      <path id="rb7-line" stroke="#b53c21" stroke-width="6"/>
+    </g>
+    <circle id="rb7-p" r="12" fill="#b53c21" stroke="#fff7e7" stroke-width="4"/>
+    <circle id="rb7-q" r="12" fill="#b53c21" stroke="#fff7e7" stroke-width="4"/>
+    <circle id="rb7-now" r="13" fill="#ffbc39" stroke="#13384b" stroke-width="4"/>
+  </svg>
+  <p id="rb7-model">\(\theta=2t-\tfrac12t^2\)　<span>（国际单位制）</span></p>
+  <div id="rb7-controls" data-no-advance>
+    <button id="rb7-play" type="button">播放</button>
+    <input type="range" min="0" max="200" value="0" id="rb7-slide" aria-label="演示进度">
+    <button id="rb7-reset" type="button">复位</button>
+  </div>
+  <div class="rb7-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">承接上页的正方向。从 z 轴正端看向原点。先只读两端，再播放这一段，观察中间发生的反转。淡影是等时间隔的指针位置，示意取样而非额外指针。例中 t 以秒计，θ 以弧度计。第二步的滑块向右推进时，时间窗从 2 s 缩至 0，表示缩小测量区间，不是时间倒流的实际运动。割线斜率为 1−Δt/2（以国际单位制代入数值），极限为 1 rad/s。终点显示导数，不把 0 除以 0。第三步先判断，再对照 ω=2−t。两个等高点的切线斜率分别为 +1 和 −1，最高点为零。沿同一固定轴转动的刚体只有一个角速度，正负表示转向，大小表示转动快慢。</aside>
 </section>
 </div></div>
 <script type="module" src="./wheel.js"></script>
