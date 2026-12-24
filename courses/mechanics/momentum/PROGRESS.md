@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01，§4.3 与 §4.4 待发布，§4.4 是选学。下一页推广到多个质点，结合拔河辨析系统边界与外力。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P02，§4.3 与 §4.4 待发布，§4.4 是选学。下一页按原课件第 21–22 页，研究气体分子碰壁与压强。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -124,3 +124,19 @@
 
 - [Vernier 弹簧推杆车](https://www.vernier.com/product/plunger-cart/) 与 [Exploding Carts](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Momentum-and-Collisions/Exploding-Carts/Exploding-Carts-Activity/ExplodingCarts.pdf?lang=en-US) 启发两车互推的预测问题。[PhET 碰撞实验](https://phet.colorado.edu/en/simulations/collision-lab) 启发同标度动量箭头。[OpenStax §9.3](https://openstax.org/books/university-physics-volume-1/pages/9-3-conservation-of-linear-momentum) 用于核对系统边界和内力抵消。
 - [工业系列版画](https://www.metmuseum.org/art/collection/search/389969) 与 [Proun](https://www.moma.org/collection/works/65155) 启发机械轮廓、暖纸色和相对色块。车辆、弹簧和轨道均由本节 SVG 代码绘制，无第三方素材依赖。
+
+## §4.2 P02　拔河时，谁改变了总动量？
+
+对应原课件第 18–20 页。地面惯性系，系统成员不变，绳不接触地面，忽略空气阻力。画面为受力示意，人物姿态不用于推断速度或静力平衡。
+
+1. 设两队和绳在理想光滑冰面上，初始总动量为零。先投票。各人可以运动，水平总动量仍为零。
+2. 回到粗糙地面。仅取甲队，绳对甲队的拉力和地面对甲队的摩擦力均为外力。取两队及绳，人和绳的相互作用为内力。注意每一对相互作用力分别作用在人和绳上，不能将绳对两队的力直接配成作用与反作用。此步箭头只标方向。
+3. 将同一时段内 n 个质点的动量方程相加，成对的内力冲量抵消。沿 x 轴投影后只计地面给两队的水平冲量。
+4. 数值为教学设定，力箭头长度为每牛顿 0.44 个逻辑像素。0.50 s 内，甲、乙所受平均摩擦力大小分别取 (800,600)、(700,700)、(600,800)、(0,0) N，水平总动量增量依次为 −100、0、+100、0 N·s。请比较两种零增量的成因，再点“能判断胜负吗？”。
+
+纠偏：实际静摩擦力受上限约束，并不总取最大值。总动量增量不能单独决定绳标位置或比赛胜负。不可仅据质量推断哪队获胜。
+
+### 教学与美术参考
+
+- [MIT 无胜负拔河演示](https://www.youtube.com/watch?v=gPDjaMsG_rg) 启发光滑冰面设问。[PhET 力与运动](https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_zh_TW.html?screens=1) 启发切换左右作用的比较，本页绘制地面对两队的力。[OpenStax 牛顿第三定律](https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law) 供核对系统边界。
+- [美国国会图书馆拔河照片](https://tile.loc.gov/storage-services/service/gdc/gdclccn/06/00/34/79/06003479/06003479.pdf#page=176) 和 [MoMA 慕尼黑奥运海报](https://www.moma.org/collection/works/4898) 启发后倾姿态、色块和对称构图。六名运动员、绳标和箭头均以本节 SVG 代码原创绘制。
