@@ -19,8 +19,8 @@ function row(lesson,theme) {
 export function directory({chapters,lessons,css}) {
     return {
         name:'wuli-directory',
-        resolveId(id){ if(id==='virtual:wuli-fonts.css')return '\\0wuli-fonts.css'; },
-        load(id){ if(id==='\\0wuli-fonts.css')return css; },
+        resolveId(id){ if(id==='virtual:wuli-fonts.css')return '\0wuli-fonts.css'; },
+        load(id){ if(id==='\0wuli-fonts.css')return css; },
         transformIndexHtml:{
             order:'pre',
             handler(html,ctx) {

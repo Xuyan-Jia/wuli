@@ -37,6 +37,7 @@ jobs:
           key: pdf-${{ runner.os }}-${{ github.sha }}
           restore-keys: pdf-${{ runner.os }}-
       - run: npm run release
+      - run: node tools/check-static.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: wuli-site
