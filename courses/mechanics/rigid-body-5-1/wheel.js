@@ -1,3 +1,4 @@
+import {bindSpindle} from "./spindle.js";
 import {bindPair} from "./pair.js";
 import {bindTranslation} from "./translation.js";
 import {bindModel} from "./model.js";
@@ -84,3 +85,4 @@ sync();
 bindModel(deck);
 bindTranslation(deck);
 bindPair(deck);
+bindSpindle(deck);

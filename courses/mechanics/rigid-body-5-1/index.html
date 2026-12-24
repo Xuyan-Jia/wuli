@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./model.css">
   <link rel="stylesheet" href="./translation.css">
   <link rel="stylesheet" href="./pair.css">
+  <link rel="stylesheet" href="./spindle.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -339,6 +340,83 @@
   </div>
   <div class="rb4-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">接上一页的平行四边形连杆，单独取出水平连杆，拓展为一块在竖直平面内平动的板。相对地面观察。先请学生用双手比出两端的速度方向。仅凭刚性只能保证距离不变，平动还保证方向不变。任意两点的位置矢量取同一原点，两式相减后再求导。等式表示同一时刻的矢量相等，不同时刻可以改变。图中速度和加速度分别按各自标度绘出。追问：若板沿圆周加速，红箭头还指向圆心吗？还会有切向分量，但两端的加速度仍然相同。已知初始姿态时，任一点的运动就能确定整个平动。</aside>
+</section>
+<section class="cover" id="rb-5-1-05" data-background-color="#091927" data-step="0">
+  <p id="rb5-folio">第五章　 /　 § 5.1　刚体和刚体的基本运动</p>
+  <div class="rb5-first">
+    <h2 id="rb5-title">同样走圆周，<br>这次还是平动吗？</h2>
+    <p id="rb5-start">两层转盘和轴固连在一起。<br>轴的位置和方向固定。</p>
+    <p id="rb5-watch">播放时，观察两点的轨迹，<br>再看盘上的金色指针。</p>
+  </div>
+  <div class="rb5-second">
+    <h2 id="rb5-name">定轴转动</h2>
+    <p id="rb5-axis">刚体绕一条固定直线转动，<br>这条直线叫作<b>转轴</b>。</p>
+    <p id="rb5-circles">轴上的点静止。轴外各点<br>在垂直于轴的平面内做<br>圆周运动，<b>圆心都在轴上</b>。</p>
+  </div>
+  <div class="rb5-third">
+    <h2 id="rb5-top">转角相同，弧长呢？</h2>
+    <p id="rb5-ratio">沿转轴从上向下看，<br>设两点一起逆时针转过 \(60^\circ\)。<br>已知 \(r_B=2r_A\)。</p>
+    <p id="rb5-ask">\(B\) 走过的弧长是 \(A\) 的几倍？</p>
+    <div id="rb5-options" data-no-advance>
+      <button type="button">一半</button><button type="button">一样长</button><button type="button">两倍</button>
+    </div>
+    <p id="rb5-note" aria-live="polite">先判断，再拖动滑块验证。</p>
+  </div>
+  <svg id="rb5-machine" viewBox="-450 -400 900 800" role="img" aria-label="绕同一竖直轴同步转动的两层盘。青色 A 点到轴的距离为橙色 B 点的一半。">
+    <defs>
+      <linearGradient id="rb5-metal">
+        <stop stop-color="#84543a"/><stop offset=".27" stop-color="#ffdfa0"/><stop offset=".57" stop-color="#cc8c46"/><stop offset="1" stop-color="#65381e"/>
+      </linearGradient>
+      <radialGradient id="rb5-pool"><stop stop-color="#3e6872"/><stop offset=".7" stop-color="#173846"/><stop offset="1" stop-color="#102939"/></radialGradient>
+      <g id="rb5-disk">
+        <circle r="300" fill="url(#rb5-pool)" stroke="#edb66c" stroke-width="5"/>
+        <circle r="278" fill="none" stroke="#f7cc8d" stroke-width="21" stroke-dasharray="2.5 12.056"/>
+        <circle r="252" fill="none" stroke="#a7b5a6" stroke-width="2"/>
+        <g id="rb5-inlay" fill="none" stroke="#7da1a4" stroke-width="2.5"/>
+        <circle r="66" fill="#142738" stroke="#d7a465" stroke-width="6"/>
+        <circle r="46" fill="none" stroke="#d7a465" stroke-width="2"/>
+        <path d="M0 -15L299 0 0 15Z" fill="#ffce79"/>
+      </g>
+    </defs>
+    <g id="rb5-side">
+      <ellipse cy="311" rx="179" ry="36" fill="#03101b"/>
+      <path d="M-105 282V302A105 28 0 0 0 105 302V282" fill="url(#rb5-metal)"/>
+      <ellipse cy="282" rx="105" ry="28" fill="#1c3440" stroke="#f4ce86" stroke-width="3"/>
+      <path d="M-14 120H14V282Q0 292 -14 282Z" fill="url(#rb5-metal)"/>
+      <g id="rb5-lower"></g>
+      <path d="M-14 -163H14V120Q0 130 -14 120Z" fill="url(#rb5-metal)"/>
+      <g id="rb5-upper"></g>
+      <path d="M-14 -259H14V-163Q0 -153 -14 -163Z" fill="url(#rb5-metal)"/>
+      <ellipse cy="-259" rx="14" ry="6" fill="#ffdf9d"/>
+      <path id="rb5-sight" stroke="#ffe4a8" stroke-width="6" fill="none"/>
+      <g class="rb5-second">
+        <path d="M0 -344V346" stroke="#fff9dc" stroke-width="4" stroke-dasharray="14 9"/>
+        <text x="80" y="-297">转轴</text>
+        <circle cy="-163" r="10" fill="#fff9dc"/><circle cy="120" r="10" fill="#fff9dc"/>
+      </g>
+    </g>
+    <g class="rb5-third">
+      <circle r="300" fill="#112b39" stroke="#c68c60" stroke-width="3"/>
+      <circle r="150" fill="#153847" stroke="#70c9ce" stroke-width="3"/>
+      <path id="rb5-sector" fill="#efb761" fill-opacity=".14"/>
+      <path d="M0 0H300" stroke="#f8e8c7" stroke-dasharray="11 7" stroke-width="4"/>
+      <path id="rb5-hand" stroke="#ffd083" stroke-width="7"/>
+      <path id="rb5-arcA" class="rb5-a" fill="none" stroke-width="10"/>
+      <path id="rb5-arcB" class="rb5-b" fill="none" stroke-width="10"/>
+      <circle r="10" fill="#fff4d6"/>
+      <text x="-25" y="48" class="rb5-letter">O</text>
+      <text id="rb5-angle" y="112"></text>
+    </g>
+    <g id="rb5-A"><circle r="16" fill="#7ff1e5"/><text class="rb5-letter">A</text></g>
+    <g id="rb5-B"><circle r="16" fill="#ff9855"/><text class="rb5-letter">B</text></g>
+  </svg>
+  <div id="rb5-controls" data-no-advance>
+    <button type="button" id="rb5-play">播放</button>
+    <input type="range" id="rb5-progress" min="0" max="180" value="38" aria-label="逆时针转过的角度">
+    <button type="button" id="rb5-reset">复位</button>
+  </div>
+  <div class="rb5-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">相对地面观察。先追问上一页的两个圆心在哪里，再播放。金色指针改变方向，故不满足平动的定义。轴是空间中的直线，轴杆本身随盘转动，只有轴线上的点静止。斜视图中的椭圆表示圆的投影。俯视时隐藏盘面，只画轨迹。两点初始方位相同是为了方便对照。一般情况下初始方位可以不同，同一段时间内转角仍相同。沿同一方向转动时，弧长等于半径乘以转角的绝对值，角度用弧度表示。若轴随物体移动，例如在地面上滚动的车轮，相对地面就不是绕轮心轴的定轴转动。</aside>
 </section>
 </div></div>
 <script type="module" src="./wheel.js"></script>
