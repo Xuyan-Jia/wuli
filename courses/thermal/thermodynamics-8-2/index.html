@@ -1,10 +1,78 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§8.2 平衡态　理想气体状态方程 · 悟理</title>
-<link rel="stylesheet" href="../thermodynamics/thermal.css"></head>
-<body class="pending"><article>
-<a class="back" href="../thermodynamics/index.html">←　热力学　/　章节目录</a>
-<p>§8.2　平衡态　理想气体状态方程</p>
-<h1>刚压缩完的气体，处处都有相同的温度和压强吗？</h1><div class="thought">把活塞迅速推到底，先比较靠近活塞和远离活塞两处的气体，再想想静置后的情形。</div>
-<footer>课前思考　·　课件待发布</footer>
-</article></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./piston.css"></head>
+<body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="th-8-2-01" data-phase="0">
+<div class="eq-label" id="eq-kicker">§ 8.2　平衡态　理想气体状态方程</div>
+<h1 id="eq-title">活塞停下，气体就平衡了吗？</h1>
+<div class="eq-illustration">
+<svg viewBox="0 0 930 450" id="eq-cylinder" role="img" aria-label="绝热气缸纵剖面，右侧活塞向左压缩密闭气体">
+<defs>
+<linearGradient id="eq-copper" x2="0" y2="1">
+<stop stop-color="#743c21"/><stop offset=".06" stop-color="#ecad63"/><stop offset=".17" stop-color="#fff2c3"/><stop offset=".25" stop-color="#e6ab65"/><stop offset=".53" stop-color="#985124"/><stop offset=".72" stop-color="#5d2f1e"/><stop offset=".94" stop-color="#d7934d"/><stop offset="1" stop-color="#7a4123"/>
+</linearGradient>
+<linearGradient id="eq-steel" x2="0" y2="1"><stop stop-color="#102631"/><stop offset=".16" stop-color="#9db8bc"/><stop offset=".24" stop-color="#ebf3ec"/><stop offset=".34" stop-color="#a7b9b3"/><stop offset=".68" stop-color="#334b50"/><stop offset=".84" stop-color="#142f35"/><stop offset="1" stop-color="#90a5a7"/></linearGradient>
+<linearGradient id="eq-shade" x2="0" y2="1"><stop stop-color="#000e1a" stop-opacity=".68"/><stop offset=".26" stop-color="#dcffff" stop-opacity=".10"/><stop offset=".51" stop-color="#00172a" stop-opacity=".02"/><stop offset="1" stop-color="#00111b" stop-opacity=".72"/></linearGradient>
+<radialGradient id="eq-floor"><stop stop-color="#103640" stop-opacity=".32"/><stop offset="1" stop-color="#103640" stop-opacity="0"/></radialGradient>
+<pattern id="eq-hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="#d4e1da" stroke-width="2"/></pattern>
+<g id="eq-rail"><rect width="662" height="23" rx="3" fill="#25414a"/><rect width="662" height="23" fill="url(#eq-hatch)" opacity=".55"/><path d="M0 21H662" stroke="#a9c1bf" stroke-width="3"/></g>
+<g id="eq-cap" stroke="#653718"><rect width="42" height="268" rx="6" fill="url(#eq-copper)"/><path d="M7 1V266M34 1V266"/><path d="M10 1V266" stroke="#fff2bc" opacity=".67"/></g>
+<g id="eq-screw"><circle r="10" fill="#173039" stroke="#fec57b"/><path d="M-5 5L5 -5" stroke="#cad9d3" stroke-width="2"/></g>
+</defs>
+<ellipse cx="415" cy="371" rx="406" ry="28" fill="url(#eq-floor)"/>
+<rect x="84" y="103" width="643" height="220" fill="#c5d1ca"/>
+<rect x="84" y="103" width="643" height="220" fill="url(#eq-shade)" opacity=".7"/>
+<g id="eq-parts"></g>
+<use href="#eq-rail" x="65" y="80"/><use href="#eq-rail" x="65" y="323"/>
+<use href="#eq-cap" x="42" y="79"/><use href="#eq-screw" x="63" y="111"/><use href="#eq-screw" x="63" y="315"/>
+<rect x="709" y="72" width="22" height="31" rx="5" fill="url(#eq-copper)" stroke="#714425"/>
+<rect x="709" y="323" width="22" height="31" rx="5" fill="url(#eq-copper)"/><g id="eq-plunger">
+<rect x="33" y="191" width="206" height="44" fill="url(#eq-steel)" stroke="#183337"/>
+<rect x="221" y="146" width="24" height="134" rx="6" fill="url(#eq-copper)" stroke="#5f3923"/>
+<rect y="103" width="65" height="220" rx="4" fill="url(#eq-copper)" stroke="#4b291a" stroke-width="2"/>
+<path d="M10 104V322M49 104V322" stroke="#182f33" stroke-width="7"/>
+<path d="M16 105V321M55 105V321" stroke="#ffe7b6" stroke-width="2"/>
+<rect x="65" y="161" width="19" height="104" fill="url(#eq-steel)"/>
+</g>
+<g id="eq-probes" fill="#fff7db" text-anchor="middle" font-family="Georgia,serif" font-size="46" font-style="italic">
+<circle cx="184" cy="213" r="34" fill="#09232e" stroke="#fff0ce" stroke-width="2"/>
+<circle cx="450" cy="213" r="34" fill="#09232e" stroke="#fff0ce" stroke-width="2"/>
+<text x="184" y="229">A</text><text x="450" y="229">B</text></g>
+<g id="eq-boundary" fill="none" stroke="#ffdb87" stroke-width="4" stroke-dasharray="13 7"><rect x="87" y="106" width="570" height="214"/></g>
+<g fill="#163742" font-size="30" text-anchor="middle">
+<text id="eq-event" x="395" y="46"></text>
+<text id="eq-caption" x="413" y="426"></text></g>
+</svg>
+</div>
+<div class="eq-copy">
+<div class="eq-a"><h2 id="eq-system">先选定研究对象</h2>
+<p id="eq-object">把我们研究的物体或物体组<br>称为<strong>热力学系统</strong>。</p>
+<p id="eq-scope">这里选取缸内的全部气体。<br>气缸和活塞都在系统之外。</p></div>
+<div class="eq-b"><h2 id="eq-state">气体的状态参量</h2>
+<p id="eq-vars"><span>体积 \(V\)</span>气体占据的空间大小<br><span>压强 \(p\)</span>单位面积器壁所受的法向力<br><span>温度 \(T\)</span>物体冷热程度的量度</p></div>
+<div class="eq-c"><h2 id="eq-uneven">活塞刚停下</h2>
+<p id="eq-wave">靠近活塞的气体已被压缩，<br>压缩波还没到达远端。</p>
+<p id="eq-local">此刻，两处的状态不同。</p>
+<div id="eq-gt">\(p_B > p_A\)　　\(T_B > T_A\)</div></div>
+<div class="eq-d"><h2 id="eq-end">固定活塞，充分静置</h2>
+<p id="eq-rest">气体各处的压强、温度<br>趋于一致，并保持稳定。</p>
+<div id="eq-equal">\(p_B = p_A\)　　\(T_B = T_A\)</div>
+<p id="eq-dynamic">分子仍在做热运动。</p></div>
+</div>
+<div class="eq-nav" data-no-advance><button>选定系统</button><button>压缩前</button><button>刚停下</button><button>静置后</button></div>
+<div class="eq-foot">
+<p class="eq-a" id="eq-q">活塞向左推进时，气体的体积变小了。系统里的分子数会变吗？</p>
+<p class="eq-b" id="eq-answer">密闭且无化学反应，分子数不变。气体体积并非分子自身体积之和。</p>
+<p class="eq-c" id="eq-non">气体仍处于<strong>非平衡态</strong>，不能用一个压强值描述整缸气体。</p>
+<p class="eq-d" id="eq-def">无外界影响时，系统各部分的宏观性质长期不变，称为<strong>平衡态</strong>。</p>
+</div>
+<div class="eq-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材第160–161页。封闭、绝热、无反应的单一气体，忽略重力等外场。快速推进右侧活塞后锁定，无热量交换；压缩期间外界对气体做功。取短促推进结束时压缩扰动已到达B而尚未到达A的情形，忽略活塞停止后的卸载波到达B之前的细节，局部平衡近似。示意图不表示精确流场。充分静置后耗散消除宏观流动；平衡是忽略微小涨落的理想化。体积不是分子本身体积之和。温度只在热平衡时由温度计正确读出。下一页用持续导热辨析稳定与平衡，并讨论外场。</aside>
+</section></div></div>
+<script type="module" src="./piston.js"></script></body></html>
