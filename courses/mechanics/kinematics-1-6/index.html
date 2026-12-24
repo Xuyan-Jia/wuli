@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./summit.css">
 <link rel="stylesheet" href="./railmap.css">
 <link rel="stylesheet" href="./drizzle.css">
+<link rel="stylesheet" href="./strobe.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -166,6 +167,65 @@
   </div>
   <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
   <aside class="notes">吴百诗《大学物理》上册第 19 页式（1.55），课件第 122–124 页。把竖直下落的物体换成达到稳定速度的雨滴。侧视图，速度均在画面内，雨线表示运动方向，非附着玻璃上的水痕。第一步可切换参考系。第二步区分绝对速度、牵连速度和相对速度。第三步的箭头按比例绘制，先作差再求模。第四步从竖直向下量角。末步强调雨的水平分量不必等于风速。适用于经典低速、坐标轴不相对转动的平移系。画面与模拟原创。教学参考 https://www.construct.net/en/free-online-games/rain-man-problemrelative-65331/play 、https://www.youtube.com/watch?v=v_DdcnZWXCY 、https://www.youtube.com/watch?v=Ms75nL80f7A 。视觉参考广重《大桥安宅骤雨》 https://www.metmuseum.org/art/collection/search/55433 及 https://commons.wikimedia.org/wiki/File:The_rain_on_the_train_-_Flickr_-_Richard_Masoner_-_Cyclelicious.jpg 。</aside>
+</section>
+<section class="strobe" id="mk-1-6-04" data-step="0" data-background-color="#f5eedb">
+  <header>§ 1.6　相对运动　 /　 加速度变换<span>04　 /　 列车实验</span></header>
+  <h1>球刚离筒，列车就加速了</h1>
+  <div class="sb-lab">
+    <canvas width="1700" height="1032" aria-label="上图为站台记录，下图为车厢记录。两图同步，球的位置每隔零点一秒记录一次。"></canvas>
+    <div class="sb-row"><button class="sb-run">发射</button><input aria-label="时间，百分之一秒" type="range" min="0" max="100" value="0"><output></output><button class="sb-reset">复位</button></div>
+    <div class="sb-set" hidden><label for="sb-a">列车加速度 A</label><input id="sb-a" type="range" min="-3" max="3" step=".5" value="2"><output></output></div>
+    <div class="sb-note">两幅图同步记录　 ·　 每隔 0.1 s 标记一次球的位置</div>
+  </div>
+  <div class="sb-story">
+    <div>
+      <h2>还会落回筒口吗？</h2>
+      <p>列车向右行驶，初速为 4 m/s。球相对车厢以 5 m/s 竖直上抛。离筒瞬间，列车开始向右匀加速。</p>
+      <p>球回到发射高度时，会落在哪里？</p>
+      <div class="sb-vote"><button>后方</button><button>正好落回</button><button>前方</button></div>
+      <small aria-live="polite">忽略空气阻力，取 \(g=10\,\mathrm{m/s^2}\)。</small>
+      <div class="sb-feedback"></div>
+    </div>
+    <div hidden>
+      <h2>同一秒内，谁走得更远？</h2>
+      <p>取向右为正。列车加速度 \(A=2\,\mathrm{m/s^2}\)，球的水平加速度为零。</p>
+      <p>球飞行 \(T=2v_{0y}/g=1\,\mathrm s\)。</p>
+      <strong>\(x_{\text{球}}=v_{0x}T=4\,\mathrm m\)</strong>
+      <strong>\(x_{\text{筒}}=v_{0x}T+\tfrac12 AT^2=5\,\mathrm m\)</strong>
+      <small>球一直向右飞，却落在筒口后方 1 m。</small>
+    </div>
+    <div hidden>
+      <h2>对速度关系再求一次导数</h2>
+      <p>车厢只平移，坐标轴不转动。经典力学中，两边用同一时间 \(t\)。</p>
+      <strong>\(\vec v\,'=\vec v-\vec u\)</strong>
+      <strong>\(\displaystyle\frac{\mathrm d\vec v\,'}{\mathrm dt}=\frac{\mathrm d\vec v}{\mathrm dt}-\frac{\mathrm d\vec u}{\mathrm dt}\)</strong>
+      <strong>\(\vec a\,'=\vec a-\vec A\)</strong>
+      <small>\(\vec A\) 是列车对地的加速度。这个关系来自运动学定义，列车可以加速。</small>
+    </div>
+    <div hidden>
+      <h2>何时测得相同的加速度？</h2>
+      <p>向右、向上为正，单位为 m/s²。站台测得球的加速度为</p>
+      <strong>\(\vec a=(0,-10)\)</strong>
+      <p>车厢测得的加速度为</p>
+      <strong>\(\vec a\,'=(-A,-10)\)</strong>
+      <div class="sb-result"></div>
+      <small>绿色箭头表示加速度。调到 \(A=0\)。此时两边的加速度相同，速度也相同吗？</small>
+    </div>
+    <div hidden>
+      <h2>让球落到筒口前方 1 米</h2>
+      <p>目标固定在车上。保持初速度不变，调节列车加速度，再发射小球。</p>
+      <strong>\(x'(T)=-\tfrac12 AT^2\)</strong>
+      <div class="sb-hit" aria-live="polite"></div>
+      <button class="sb-check" aria-expanded="false">查看推导</button>
+      <div class="sb-proof" hidden>
+        <p>\(T=1\,\mathrm s\)，令 \(x'(T)=+1\,\mathrm m\)。</p>
+        <strong>\(A=-2\,\mathrm{m/s^2}\)</strong>
+        <small>列车减速，末速度仍向右，大小为 2 m/s。</small>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <aside class="notes">吴百诗《大学物理》上册第 19 页式（1.57），原课件第 125–126 页。与 P01 对照。地面系 x=4t，车厢系 x′=−At²/2，均有 y=5t−5t²。两图横向构图起点不同，比例一致。标点为等时间间隔的历史位置，斜向下箭头为合加速度，非速度或力。第三步可停在最高点，此时车上看球仍有向左的速度。A=0 只意味着两参考系测得的加速度相同。推导适用于任意平移，算例才要求 A 恒定。末题取回到发射高度的瞬间为终点，目标是标记，不模拟碰撞。演示参考 Rutgers https://demos.physics.rutgers.edu/index.php?d=99 、MIT 频闪实验 https://www.youtube.com/watch?v=SmEevo_PL7k 、靶标互动 https://www.geogebra.org/m/kNx2CjFG 。原创画面参考 Ivo Pannaggi《飞驰的列车》及 Herbert Bayer 的海报 https://www.moma.org/collection/works/6566 。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
