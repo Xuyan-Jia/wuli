@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./reel.css">
 <link rel="stylesheet" href="./pace.css">
 <link rel="stylesheet" href="./disc.css">
+<link rel="stylesheet" href="./crank.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -376,6 +377,61 @@
   </div>
   <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
   <aside class="notes">参考《第一章 质点运动学》PDF 第 108 页。先投票再拖动。对比 P01 唱片同一时刻不同点与这里不同时刻的读出位置。恒定的是激光沿轨道的相对读出速率，不是某个材料点的速率。螺距约 1.54 μm，远小于半径，忽略径向速度对弧长的影响。慢放以选定半径的瞬时角速度演示，标记线随盘转，读头不随盘转。末步固定在 5.0 cm。教学与视觉参考 https://demonstrations.wolfram.com/AngularVelocityOfACompactDisc/ 、https://www.youtube.com/watch?v=bi7xkaHito4 、https://phet.colorado.edu/nb/activities/3361 、https://www.moma.org/collection/works/217890 与 Wikimedia Commons 的 2002061401 Regenbogeneffekt CD 2002.jpg。盘面与交互均为原创绘制。</aside>
+</section>
+<section class="crank" id="mk-1-5-08" data-step="0" data-background-color="#f7f0de">
+  <div class="ck-meta">§ 1.5　圆周运动　 /　 曲柄连杆机构<span>08　 /　 从转动到往复运动</span></div>
+  <h1>曲柄转过 90°，活塞走了一半吗？</h1>
+  <div class="ck-machine">
+    <canvas width="1720" height="1000" role="img" aria-label="左侧活塞 B 经连杆连接右侧绕 O 旋转的曲柄端点 A，向左为正方向"></canvas>
+    <div class="ck-bar"><button class="ck-play">转动</button><input aria-label="曲柄转角（度）" type="range" min="0" max="360" step="0.1" value="0"><button class="ck-home">复位</button></div>
+    <div class="ck-values"><span>转角　<output></output></span><span>活塞位置　<output></output></span></div>
+  </div>
+  <div class="ck-story">
+    <div>
+      <h2>从最左端出发</h2>
+      <p>曲柄 \(OA\) 长 \(r\)，以恒定角速度 \(\omega\) 转动。连杆 \(AB\) 长 \(3r\)，带动活塞 \(B\) 往复运动。</p>
+      <p>转过四分之一圈时，\(B\) 走过的距离占整个行程的多少？</p>
+      <div class="ck-vote"><button>不到一半</button><button>正好一半</button><button>超过一半</button></div>
+      <small aria-live="polite">先预测，再转动曲柄。</small>
+    </div>
+    <div hidden>
+      <h2>把两根杆投影到轴上</h2>
+      <p>取 \(O\) 为原点，向左为正。初始时 \(A\) 在正半轴上，顺时针转角 \(\varphi=\omega t\)。</p>
+      <p>从 \(A\) 向轴作垂线，垂足为 \(R\)。</p>
+      <strong>\(x_B=x_A+RB\)</strong>
+      <p>\(x_A=r\cos\varphi\)<br>\(AR=r|\sin\varphi|\)</p>
+      <small>当 90° ＜ φ ＜ 270° 时，曲柄的水平投影为负，连杆的水平投影仍为正。</small>
+    </div>
+    <div hidden>
+      <h2>连杆的水平投影也在变</h2>
+      <p>设连杆长为 \(\ell\)，其中 \(\ell&gt;r\)。<br>由直角三角形 \(ARB\) 得</p>
+      <strong>\(RB=\sqrt{\ell^2-r^2\sin^2\varphi}\)</strong>
+      <p>代入 \(\varphi=\omega t\)，得到运动方程</p>
+      <strong>\(x_B(t)=r\cos\omega t\)<br>　　 \(\displaystyle +\sqrt{\ell^2-r^2\sin^2\omega t}\)</strong>
+      <small>图中 B 始终在 R 左侧，因此取正根。</small>
+    </div>
+    <div hidden>
+      <h2>转过 90° 时，已经过半</h2>
+      <p>取 \(\ell=3r\)。两端位置为 \(4r\) 和 \(2r\)，行程为 \(2r\)，中点在 \(x=3r\)。</p>
+      <strong>\(x_B(90^\circ)=\sqrt{8}\,r&lt;3r\)</strong>
+      <p>从最左端算起，已走过全程的</p>
+      <strong>\(\displaystyle\frac{4r-\sqrt{8}\,r}{2r}\approx58.6\%\)</strong>
+      <small>曲柄的水平投影减小了 r，连杆倾斜后，水平投影也缩短了。</small>
+    </div>
+    <div hidden>
+      <h2>找一找，何时第一次过中点？</h2>
+      <p>拖动转角，让活塞销 \(B\) 对准虚线。<br>目标位置为 \(x_B=3r\)。</p>
+      <small class="ck-hint"></small>
+      <button class="ck-check" aria-expanded="false">查看推导</button>
+      <div class="ck-proof" hidden>
+        <p>令 \(x_B=\ell\)，移项后两边平方，<br>\((\ell-r\cos\varphi)^2=\ell^2-r^2\sin^2\varphi\)。</p>
+        <strong>\(\cos\varphi=\dfrac{r}{2\ell}=\dfrac16\)</strong>
+        <p>首次过中点时，\(\varphi\approx80.4^\circ\)。</p>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <aside class="notes">改编自《第一章 质点运动学》课件第 109–110 页。保留向左为正，示意图采用顺时针为转角正向。活塞位置指销轴 B 的坐标。先让学生只看曲柄投影预测，再指出连杆也会倾斜。两端在 0°、180°，因为此时曲柄与连杆共线，OB 分别达到三角不等式的上下界。第 4 步固定在 90°。末步限定第一次单程，方向键微调滑块，复位可重试。拓展讨论当连杆很长时中点角趋于多少。机构与交互为原创，参考 Wolfram https://reference.wolfram.com/language/example/SliderCrankMechanism.html.en 、https://commons.wikimedia.org/wiki/File:Slide_Crank.gif 、https://www.youtube.com/watch?v=XHKcZ-NkTuk 、https://www.microoyun.com/games/play/linkage-draw 的轨迹对准玩法与 https://www.moma.org/calendar/exhibitions/2735 的包豪斯展览设计。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
