@@ -12,3 +12,13 @@
 - [Reuben Margolin · Helio Curve](https://www.reubenmargolin.com/waves/helio-curve/)与[大都会艺术博物馆北斋版画研究](https://www.metmuseum.org/essays/hokusai-great-wave)启发了层叠线条、深蓝底色与浅色轮廓。
 
 未嵌入第三方图像、视频、字体或代码。
+
+## §7.1 P01　波峰与绳上的标记
+
+吴百诗《大学物理》上册印刷第 132 页 §7.1.1，参考课件第 5–7 页。这里把周期波化为单个脉冲，用同一质点的运动引出传播。学校习题册第七章第 1–3 题涉及波函数，留到 §7.2。
+
+- [Iowa State · Hand-Driven Waves](https://learning.physics.iastate.edu/hand-driven-waves) 和 [绳波实验录像](https://www.youtube.com/watch?v=QF9RpBMd6fg)提供了单脉冲观察场景。
+- [Exploratorium 波动机](https://annex.exploratorium.edu/texnet/exhibits/motion/wave_machine/)与 [Desmos · Wave Pulses w/ Challenges](https://www.desmos.com/calculator/wib9tfyysx)启发了慢放、拖动和预测后验证。
+- 参考[马雷的连续摄影](https://www.metmuseum.org/art/collection/search/265094)在同一空间记录先后位置的方式。白绳为当前时刻，淡青线为较早时刻的轮廓。
+
+绳与标记均由程序原创绘制。模型为无色散理想长绳上的单个升余弦脉冲，忽略反射。复位恢复当前讲解步骤的观察时刻。
