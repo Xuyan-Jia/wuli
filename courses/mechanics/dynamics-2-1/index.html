@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./flight.css">
   <link rel="stylesheet" href="./cart.css">
   <link rel="stylesheet" href="./pair.css">
+  <link rel="stylesheet" href="./lift.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -443,6 +444,108 @@
         <input type="range" min="0" max="100" value="50" id="pair-clock" aria-label="接触时间占比">
         <output for="pair-clock" id="pair-time"></output>
         <button type="button" id="pair-reset">复位</button>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-1-08" data-background-color="#faf3df" aria-label="电梯里的小球，平衡力与相互作用力">
+    <div class="lift-study" data-step="0">
+      <div class="lift-cabin">
+        <svg viewBox="0 0 750 900" role="img" aria-label="观光电梯里的桌面上放着一个小球">
+          <defs>
+            <linearGradient id="lift-dusk" x2="0" y2="1">
+              <stop stop-color="#082337"/><stop offset=".46" stop-color="#326275"/>
+              <stop offset=".73" stop-color="#ed956a"/><stop offset="1" stop-color="#f9d7a0"/>
+            </linearGradient>
+            <linearGradient id="lift-brass">
+              <stop stop-color="#794635"/><stop offset=".21" stop-color="#ffdd95"/>
+              <stop offset=".4" stop-color="#b67e49"/><stop offset=".94" stop-color="#f5cb83"/><stop offset="1" stop-color="#754335"/>
+            </linearGradient>
+            <radialGradient id="lift-globe" cx=".31" cy=".2" r=".83">
+              <stop stop-color="#fffbcc"/><stop offset=".2" stop-color="#ffbd65"/>
+              <stop offset=".52" stop-color="#eb582b"/><stop offset=".86" stop-color="#87211e"/>
+              <stop offset="1" stop-color="#de7846"/>
+            </radialGradient>
+            <pattern id="lift-lights" width="32" height="37" patternUnits="userSpaceOnUse">
+              <path d="M4 3h6v13H4Zm15 0h6v13h-6Z" fill="#fbcd80" opacity=".65"/>
+            </pattern>
+            <g id="lift-pier">
+              <path d="M0 0H73V900H0Z" fill="#071a26"/>
+              <path d="M24 0V900M42 0V900M66 0V900" stroke="#ad794e" stroke-width="3"/>
+              <path d="M49 0H60V900H49Z" fill="url(#lift-brass)"/>
+              <path d="M73 230L184 119H375M73 250L194 129H375M73 270L204 139H375" stroke="#efc580" stroke-width="3" fill="none"/>
+              <path d="M73 101H375L166 108L73 201Z" fill="#071a26"/>
+            </g>
+          </defs>
+          <rect width="750" height="900" fill="url(#lift-dusk)"/>
+          <circle cx="570" cy="339" r="66" fill="#ffe0a5"/>
+          <path fill="#fff3ce" opacity=".6" d="M410 356h302l-120 7zM465 374h114l-62 4zM60 315h222l-78 4z"/>
+          <g id="lift-city"></g>
+          <path d="M0 754H750V900H0Z" fill="#0a2332"/>
+          <path d="M0 757H750M0 779H750M70 754L-40 900M680 754L790 900M270 754L220 900M480 754L530 900" stroke="#bc8553" stroke-width="3"/>
+          <use href="#lift-pier"/><use href="#lift-pier" transform="translate(750) scale(-1 1)"/>
+          <path d="M0 0H750V100H0Z" fill="#071a26"/>
+          <path d="M0 94H750M0 82H750" stroke="#d6a263" stroke-width="3"/>
+          <path d="M339 79L375 43L411 79M351 79L375 55L399 79" fill="none" stroke="#ffcd85" stroke-width="5"/>
+          <g id="lift-table">
+            <ellipse cx="375" cy="808" rx="241" ry="19" fill="#041725"/>
+            <path d="M202 534H548V573H202Z" fill="#362b29"/>
+            <path d="M207 548H240L230 801H217ZM510 548H543L533 801H520Z" fill="url(#lift-brass)"/>
+            <path d="M158 516H592V543H158Z" fill="#172331" stroke="#071a26" stroke-width="3"/>
+            <path d="M158 518H592M158 538H592" stroke="#ffd28a" stroke-width="5"/>
+            <ellipse cx="375" cy="514" rx="56" ry="4" fill="#4e3025"/>
+          </g>
+          <rect id="lift-veil" width="750" height="900" fill="#051a29" opacity=".82"/>
+          <circle id="lift-ball" cx="375" cy="447" r="68" fill="url(#lift-globe)" stroke="#ffdb95" stroke-width="2"/>
+          <g id="lift-forces">
+            <path id="lift-up" fill="#77f4e5"/>
+            <path d="M370 447v170h-10l15 30 15-30h-10V447Z" fill="#ffe5a5"/>
+            <circle cx="375" cy="447" r="8" fill="#fff9ea" stroke="#183145" stroke-width="3"/>
+          </g>
+        </svg>
+        <span id="lift-normal"></span><span id="lift-weight">重力　20 N</span>
+        <p id="lift-fig">小球受力图</p>
+      </div>
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <div class="lift-page">
+        <p id="lift-kicker">§ 2.1　牛顿运动三定律　 ·　 想想看 2.2</p>
+        <h2 id="lift-title">电梯里的小球</h2>
+        <div class="lift-part">
+          <p id="lift-context">电梯匀速上升，桌上的小球<br>相对桌面静止。</p>
+          <h3 id="lift-question">哪个力与桌面对球的支持力<br>构成一对相互作用力？</h3>
+          <div class="lift-options" data-no-advance>
+            <button type="button">地球对球的引力</button>
+            <button type="button">球对桌面的压力</button>
+          </div>
+          <output id="lift-reply">选一项，再说出两个力各作用在哪儿。</output>
+        </div>
+        <div class="lift-part">
+          <h3 id="lift-isolate">只看小球</h3>
+          <p id="lift-given">球的质量为 \(2\,\mathrm{kg}\)，取 \(g=10\,\mathrm{m/s^2}\)。</p>
+          <p id="lift-uniform">电梯匀速上升，小球的加速度为零。</p>
+          <p id="lift-equilibrium">\(N-mg=0\)</p>
+          <p id="lift-meaning">支持力和重力都作用在小球上，<br>是一对平衡力。</p>
+        </div>
+        <div class="lift-part">
+          <h3 id="lift-exchange">找出每个力的反作用力</h3>
+          <p id="lift-contact">桌面对球的支持力　↑<br>球对桌面的压力　　↓</p>
+          <p id="lift-gravity">地球对球的引力　　↓<br>球对地球的引力　　↑</p>
+          <p id="lift-change">若电梯加速上升，哪一对力变大？</p>
+        </div>
+        <div class="lift-part">
+          <h3 id="lift-compare">调节电梯的加速度</h3>
+          <p id="lift-frame">地面近似为惯性系，向上为正。</p>
+          <p id="lift-law">\(N-mg=ma\)</p>
+          <div class="lift-control" data-no-advance>
+            <label for="lift-a">\(a\) <output id="lift-value" for="lift-a"></output></label>
+            <input id="lift-a" type="range" min="0" max="5" step=".5" value="2" aria-label="向上加速度，单位米每二次方秒">
+            <button id="lift-reset" type="button">复位</button>
+          </div>
+          <p id="lift-pressure">支持力与压力各为 <output id="lift-n"></output>。</p>
+          <p id="lift-attract">球与地球间的引力各为 20 N。</p>
+          <p id="lift-result">每对相互作用力始终等大反向。</p>
+        </div>
       </div>
     </div>
   </section>
