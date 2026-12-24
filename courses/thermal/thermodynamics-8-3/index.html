@@ -5,7 +5,8 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./joule.css"></head>
+<link rel="stylesheet" href="./joule.css">
+<link rel="stylesheet" href="./first-law.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section class="cover" id="th-8-3-01" data-mode="0">
@@ -81,5 +82,67 @@
 </div>
 <div id="jo-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">教材第163页，式（8.4）、（8.5）。由焦耳桨轮实验改编，手摇驱动为教学简图。以定量液态水为封闭系统，保持容积不变，忽略容器和桨叶的热容及轴的导热，不计水的整体动能和重力势能的初末差。初末均为平衡态。两条途径独立，图示箭头表示过程中能量输入或运动，21 ℃ 是最终读数。第一条控制热源使最终温度为21 ℃。第二条机械能经黏滞耗散转为内能。A₀ 是外界对系统做功，后续第一定律用系统对外做功 A=−A₀。两条式子各有适用条件。追问若两种途径同时发生，能量如何记账？</aside>
-</section></div></div>
+</section>
+<section id="th-8-3-02" data-law="0">
+<div id="fl-tag">§ 8.3　热力学第一定律</div>
+<h1 id="fl-title">吸了热，内能就一定增加吗？</h1>
+<svg id="fl-map" viewBox="0 0 890 465" role="img" aria-label="封闭系统的能量传递图。橙色表示热，蓝色表示功，带宽与能量大小成正比。">
+<defs>
+<linearGradient id="fl-fire"><stop stop-color="#ffb858"/><stop offset="1" stop-color="#b83e18"/></linearGradient>
+<linearGradient id="fl-sea"><stop stop-color="#075361"/><stop offset="1" stop-color="#259d9b"/></linearGradient>
+<radialGradient id="fl-ink" cx=".4" cy=".35" r=".75"><stop stop-color="#215263"/><stop offset="1" stop-color="#0b2435"/></radialGradient>
+<pattern id="fl-lines" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M0 1H5" stroke="#fff6db" opacity=".38"/></pattern>
+<g id="fl-qshape" fill="url(#fl-fire)"><path id="fl-qa" d="M0-30H231V-51L300 0 231 51V30H0Z" /><use href="#fl-qa" fill="url(#fl-lines)"/></g>
+<g id="fl-ashape" fill="url(#fl-sea)"><path id="fl-aa" d="M0-50H231V-72L300 0 231 72V50H0Z" /><use href="#fl-aa" fill="url(#fl-lines)"/></g>
+</defs>
+<circle cx="445" cy="232" r="196" stroke="#607e80" stroke-width="2" stroke-dasharray="8 7" fill="#f0e7d2"/>
+<circle cx="445" cy="232" r="169" fill="none" stroke="#a4906e" stroke-width="17" stroke-dasharray="1.7 7.15"/>
+<circle cx="445" cy="232" r="151" fill="url(#fl-ink)" stroke="#c19654" stroke-width="3"/>
+<circle cx="445" cy="232" r="141" fill="none" stroke="#dcb777" stroke-opacity=".6"/>
+<g text-anchor="middle" font-size="40">
+<text x="445" y="177" fill="#ffe0a4">系统</text>
+<text x="445" y="251" fill="#fff7e1" font-family="KaTeX_Main,serif" font-size="53">Δ<tspan font-style="italic">E</tspan></text>
+<text id="fl-change" x="445" y="320" font-family="KaTeX_Main,serif" font-size="56" fill="#fff7e1">?</text>
+<g fill="#a83718"><text id="fl-heat" x="138" y="122">吸热</text>
+<text x="138" y="365" font-family="KaTeX_Main,serif" font-size="44"><tspan font-style="italic">Q</tspan><tspan id="fl-q"> = +60 J</tspan></text></g>
+<g fill="#056069"><text id="fl-work" x="751" y="122">对外做功</text>
+<text x="751" y="365" font-family="KaTeX_Main,serif" font-size="44"><tspan font-style="italic">A</tspan><tspan id="fl-a"> = +100 J</tspan></text></g>
+</g>
+<use id="fl-left" href="#fl-qshape"/><use id="fl-right" href="#fl-ashape"/>
+</svg>
+<div id="fl-copy">
+<div id="fl-ask"><h2>先判断能量的去向</h2>
+<p>密闭气缸中的气体吸热 60 J，<br>同时对外做功 100 J。</p>
+<p>气体的内能怎样变化？</p>
+<div id="fl-answers" data-no-advance><button>增加</button><button>不变</button><button>减少</button></div></div>
+<div id="fl-out"><h2>热力学第一定律</h2>
+<p class="fl-key">\(Q=\Delta E+A\)</p>
+<p>对外做功超过了吸热量，<br>差额来自系统的内能。</p>
+<p class="fl-calc">\((60-100)\,\mathrm J=-40\,\mathrm J\)</p></div>
+<div id="fl-in"><h2>若两个方向都反过来</h2>
+<p>气体放热 60 J，<br>外界对气体做功 100 J。</p>
+<p class="fl-key">\(\Delta E=Q-A\)</p>
+<p class="fl-calc">\([-60-(-100)]\,\mathrm J=40\,\mathrm J\)</p></div>
+<div id="fl-try"><h2>改变方向，再算一次</h2>
+<p class="fl-key">\(\Delta E=Q-A\)</p>
+<div id="fl-flips" data-no-advance><button>反转热流</button><button>反转做功方向</button></div>
+<div id="fl-sum" aria-live="polite">
+<p>\([60-100]\,\mathrm J=-40\,\mathrm J\)</p>
+<p>\([60-(-100)]\,\mathrm J=160\,\mathrm J\)</p>
+<p>\([-60-100]\,\mathrm J=-160\,\mathrm J\)</p>
+<p>\([-60-(-100)]\,\mathrm J=40\,\mathrm J\)</p>
+</div></div>
+</div>
+<div id="fl-feedback" aria-live="polite"></div>
+<div id="fl-nav" data-no-advance><button>判断</button><button>能量守恒</button><button>反向比较</button><button>自由实验</button></div>
+<div id="fl-foot">
+<p>气体吸热为正，对外做功为正。箭头越宽，传递的能量越多。</p>
+<p>上一页的 \(A_0\) 是外界对系统做的功，\(A=-A_0\)，因此 \(\Delta E=Q+A_0\)。</p>
+<p>即使放热，内能也能增加。关键在于外界做的功是否超过放出的热量。</p>
+<p>微小过程中，\(\delta Q=\mathrm dE+\delta A\)。内能是状态量，热量和功是过程量。</p>
+</div>
+<div id="fl-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材第164页（8.6）、（8.7）及原课件15–16页。封闭系统，初末平衡，忽略系统整体动能和外势能的变化。虚线表示边界，带宽按传递能量的绝对值之比3∶5绘制，不代表速率。以系统为参照，吸热 Q 正，放热 Q 负；系统对外做功 A 正，外界对系统做功 A 负。先让学生口算再投票。第三步只比较收支方向相反的另一过程，不要求原过程可逆。自由实验可单独改变方向，观察 ±40 J、±160 J。教材中热量和功的微小量在这里用 δ 区分于状态函数的全微分。第一定律也排除循环后无任何能量输入而持续输出功的第一类永动机。</aside>
+</section>
+</div></div>
 <script type="module" src="./joule.js"></script></body></html>

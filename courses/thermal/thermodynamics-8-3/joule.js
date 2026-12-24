@@ -1,3 +1,4 @@
+import {bindFirstLaw} from './first-law.js';
 import {createSlides} from '../../../shared/components/slides.js';
 const root=document.getElementById('th-8-3-01');
 const get=id=>root.querySelector('#jo-'+id);
@@ -18,3 +19,5 @@ nav.forEach((b,i)=>b.onclick=()=>go(b,i));
 [...get('vote').children].forEach((b,i)=>b.onclick=()=>{vote=i;go(b,1)});
 for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
 sync();
+
+bindFirstLaw(deck);
