@@ -1,3 +1,4 @@
+import {mountSpring} from './spring.js';
 import {mountOrbit} from './orbit.js';
 import {createSlides} from '../../../shared/components/slides.js';
 import {compare,Y,track} from './model.js';
@@ -49,3 +50,5 @@ update();
 for(const e of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(e,update);
 
 mountOrbit(deck);
+
+mountSpring(deck);
