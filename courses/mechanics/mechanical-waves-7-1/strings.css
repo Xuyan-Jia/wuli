@@ -1,0 +1,36 @@
+#mw-7-1-10 {
+  --gold:#ffd08a;--ice:#96e7df;background:radial-gradient(ellipse at 47% 44%,#103547,#061725 76%);
+  color:#fff9ec;font-family:'Noto Serif CJK SC','Songti SC',serif;overflow:hidden
+}
+#mw-7-1-10 header {position:absolute;inset:42px 85px auto;display:flex;justify-content:space-between;
+  font:26px/1.5 var(--r-main-font);color:var(--ice);letter-spacing:2px}
+#mw-7-1-10 h2 {display:none;position:absolute;left:82px;top:97px;font-size:62px;letter-spacing:1px}
+#mw-7-1-10[data-step="0"] h2:first-of-type,#mw-7-1-10[data-step="1"] h2:nth-of-type(2),
+#mw-7-1-10:is([data-step="2"],[data-step="3"]) h2:last-of-type {display:block}
+#mw-7-1-10 .sr-density {position:absolute;right:85px;top:112px;font-size:40px}
+#mw-7-1-10 canvas {position:absolute;left:327px;top:202px;width:1200px;height:420px;max-height:none;max-width:none;pointer-events:none}
+#mw-7-1-10 .sr-row {position:absolute;left:84px;display:flex;align-items:center;gap:25px;
+  font:44px/1.4 KaTeX_Main,serif;color:var(--ice)}
+#mw-7-1-10 .sr-row span {font:51px var(--r-main-font)}
+#mw-7-1-10 .sr-top {top:281px}
+#mw-7-1-10 .sr-low {top:462px;color:var(--gold)}
+#mw-7-1-10 .sr-top p {width:164px;text-align:center}
+#mw-7-1-10 button {background:none;color:inherit;border:0;font:inherit;cursor:pointer;padding:0}
+#mw-7-1-10 .sr-low button {display:block;width:164px;border-bottom:2px dotted currentColor}
+#mw-7-1-10 .sr-low button:disabled {border-color:transparent;cursor:default}
+#mw-7-1-10 button:hover:enabled {color:white}
+#mw-7-1-10 .sr-ctrl {position:absolute;inset:646px 85px auto;
+  font:40px/1.45 var(--r-main-font);display:flex;align-items:center;gap:38px;color:var(--ice)}
+#mw-7-1-10 input {flex:1;accent-color:var(--gold);cursor:ew-resize;height:54px}
+#mw-7-1-10 output {font:44px KaTeX_Main,serif;color:var(--gold);width:245px}
+#mw-7-1-10 .sr-copy {position:absolute;inset:737px 85px auto;border-top:1px solid #62939b;
+  font-size:44px;line-height:1.45}
+#mw-7-1-10 strong,#mw-7-1-10 .sr-copy p>span {color:var(--gold)}
+#mw-7-1-10 .sr-copy p>span {float:right}
+#mw-7-1-10 .sr-copy p {display:none;height:100px;line-height:100px}
+#mw-7-1-10[data-result="0"] .sr-copy p:nth-child(1),
+#mw-7-1-10[data-result="1"] .sr-copy p:nth-child(2),
+#mw-7-1-10[data-result="2"] .sr-copy p:nth-child(3),
+#mw-7-1-10[data-result="3"] .sr-copy p:nth-child(4),
+#mw-7-1-10[data-result="4"] .sr-copy p:nth-child(5) {display:block}
+#mw-7-1-10 .sr-steps {position:absolute;opacity:0;pointer-events:none}
