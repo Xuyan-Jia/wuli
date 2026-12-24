@@ -1,3 +1,4 @@
+import {bindSigned} from './signed.js';
 import {bindTurn} from './turn.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
@@ -95,6 +96,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('pagehide',pause);
 createSlides().then(deck=>{
   bindTurn(deck);
+  bindSigned(deck);
   function sync(){
     pause();
     if(deck.getCurrentSlide()!==root)return;

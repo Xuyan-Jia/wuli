@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01、P02，§4.2 至 §4.4 待发布，§4.4 是选学。下一页以分量形式处理变号的力和带符号面积。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P03，§4.2 至 §4.4 待发布，§4.4 是选学。下一页讨论平均力与等冲量替代。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -47,3 +47,18 @@
 
 - [MIT 经典力学课程](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/15/) 与 [OpenStax §9.2](https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions) 供对照矢量积分。[PhET 矢量加法](https://phet.colorado.edu/en/simulations/vector-addition) 启发把首尾相接的操作与合矢量的显示分开。
 - [莫霍利－纳吉](https://www.guggenheim.org/artwork/2983) 的几何构图和 [加博的雕塑](https://www.moma.org/documents/moma_catalogue_3228_300062058.pdf) 启发用细线形成半透明扇面，让弧、弦和切线各有用途。图形和动画均由本节代码绘制，无远程素材依赖。
+
+## §4.1 P03　合力反向，物体就掉头吗？
+
+承接教材第 66 页和原课件第 4–7 页。沿固定坐标轴取合力分量，区分带符号面积与几何面积。原创理想模型，按 SI 制代入数值，0 ≤ t ≤ 4，Fₓ = 4 − 2t，Iₓ = 4t − t²，pₓ = 1 − (t − 2)²。质量恒定。
+
+1. 请学生投票判断第 2 秒末的运动方向，并预报掉头次数。
+2. 两个三角形分别给出 +4 和 −4 N·s。四秒后速度复原，能否据此判断中途一直向左？
+3. 先看第 2 秒末，再复位播放。拖到 1、2、3 秒逐个读数。力变号时动量取极大值，动量过零并变号时小车掉头。时间步长 0.1 s，两图使用同一时刻。
+4. 将两个过零点与力图对照。追问整个时段的平均合力，以及仅知道平均合力能否判断掉头次数。
+
+### 教学与美术参考
+
+- [力与时间图像习题视频](https://www.youtube.com/watch?v=Bv9ry123zck) 和 [GeoGebra 积分与面积](https://www.geogebra.org/m/bnKJTM3Z) 启发分区计算并对照有向面积。
+- [oPhysics 一维碰撞](https://www.ophysics.com/e2.html) 与 [Egg Drop](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Momentum-and-Collisions/Egg-Drop/Egg-Drop-Exercise/EggDropInteractive.pdf?lang=en-US) 启发先预测再暂停检验。
+- [阿尔伯斯色彩实验](https://www.albersfoundation.org/news/new-book-interacting-with-color-a-practical-guide-to-josef-alberss-color-experiments) 启发以同面积、不同颜色和纹理的三角形表现符号差异。所有图形和动画均为本节原创。

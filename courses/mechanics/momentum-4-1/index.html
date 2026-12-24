@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./pulse.css">
 <link rel="stylesheet" href="./turn.css">
+<link rel="stylesheet" href="./signed.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -97,6 +98,38 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span></div>
   <aside class="notes">承接上一页。设质点质量不变，取惯性系。图中 O 是动量空间原点。白色端点在动量空间中运动，合力是动量对时间的导数，橙色切向箭头仅示方向。第 k 段的冲量是精确的动量差，图中对应弦，不是弧长。令 τ₀=t₁，τₙ=t₂。总和只留下末动量减初动量。结果的方向与正中间时刻的合力同向，这并非一般结论。追问转完一整圈后的总冲量。单位 N·s 与 kg·m/s 等价。</aside>
+</section>
+<section class="cover" id="imp-4-1-03" data-step="0" data-background-color="#071c28">
+  <div class="lesson-frame signed">
+    <div class="folio"><span>第四章　冲量和动量</span><span>§4.1　质点动量定理</span></div>
+    <h1>合力反向，物体就掉头吗？</h1>
+    <p class="given">小车沿水平直线运动，取向右为正。初动量 \(p_x(0)=-3\,\mathrm{kg\cdot m/s}\)。</p>
+    <div class="pair">
+      <svg class="force" viewBox="0 0 696 409" role="img" aria-label="合力分量从零秒的正四牛顿线性减至四秒的负四牛顿"></svg>
+      <div class="sa0 reasoning">
+        <p>前两秒，合力向右。<br>后两秒，合力向左。</p>
+        <p class="gold">小车在第几秒末掉头？</p>
+        <p>先猜一猜，再用冲量检验。</p>
+      </div>
+      <div class="sa1 reasoning">
+        <p>沿 \(x\) 轴投影，得</p>
+        <p class="gold">\(\displaystyle I_x=\int_0^t F_x\,\mathrm dt=p_x(t)-p_x(0)\)</p>
+        <p>时间轴上方的面积取正，<br>下方的面积取负。</p>
+      </div>
+      <div class="sa2 sa3"><svg class="momentum" viewBox="0 0 696 409" role="img" aria-label="动量分量随时间的变化"></svg></div>
+    </div>
+    <div class="sa-bottom">
+      <div class="sa0"><p>合力在 \(t=2\,\mathrm s\) 时变号。</p><p class="gold">此时小车向左、向右，还是静止？</p></div>
+      <div class="sa1"><p>四秒内的总冲量为零，末速度呢？</p><p>\(I_x=\) <span class="mint">\((+4)\)</span> \(+\) <span class="coral">\((-4)\)</span> \(=0\quad(\mathrm{N\cdot s})\)</p></div>
+      <div class="sa2">
+        <div class="read"><p>\(I_x=\) <output id="sa-i"></output> \(\mathrm{N\cdot s}\)</p><p>\(p_x=\) <output id="sa-p"></output> \(\mathrm{kg\cdot m/s}\)</p><p class="gold" id="sa-dir"></p></div>
+        <div class="sa-controls"><button id="sa-run">播放</button><input type="range" id="sa-time" min="0" max="4" step=".1" value="2" aria-label="时间，单位秒"><output for="sa-time" id="sa-t"></output><button id="sa-zero">复位</button></div>
+      </div>
+      <div class="sa3"><p>2 s 时，动量分量达到最大值。</p><p class="gold">1 s 和 3 s 时，动量变号，小车掉头。</p></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span></div>
+  <aside class="notes">在地面惯性系中，小车质量恒定，Fₓ 是合力分量。固定直角坐标系内 y、z 分量同理。按 SI 制代入数值，Fₓ=4−2t，Iₓ=4t−t²，pₓ=1−(t−2)²。先让学生投票，再展示正负冲量抵消。四秒后速度复原，途中却两次变向。第三步拖到 1、2、3 秒逐一比较。合力为零时动量的变化率为零。动量瞬间为零还需检查是否变号。追问四秒内的平均合力。</aside>
 </section>
 </div></div>
 <script type="module" src="./pulse.js"></script>
