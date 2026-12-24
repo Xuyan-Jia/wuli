@@ -38,6 +38,40 @@ try{
             }
             assert(await next.isDisabled());
             assert.deepEqual(errors,[]);
+if(l.id==='mechanical-waves-7-1'){
+ const slide=tab.locator('#mw-7-1-01');
+ const pulse=tab.locator('#pulse-time');
+ async function snap(id){
+  await tab.waitForTimeout(350);
+  const data=(await tab.screenshot({type:'jpeg',quality:87})).toString('base64');
+  for(let i=0;i<data.length;i+=6000)console.log('SHOT'+id+'_'+i+' '+data.slice(i,i+6000));
+ }
+ for(let i=2;i>=0;i--){
+  await tab.locator('#mw-7-1-01[data-step="'+i+'"]').waitFor();
+  assert.equal(await pulse.inputValue(),String(i*500));
+  await snap(i);
+  if(i)await tab.keyboard.press('ArrowLeft');
+ }
+ await tab.click('#pulse-play');await tab.waitForTimeout(1100);await tab.click('#pulse-play');
+ const pos=Number(await pulse.inputValue());assert(pos>0&&pos<500);
+ await snap(3);assert.equal(Number(await pulse.inputValue()),pos);
+ for(const v of [0,500,1000]){
+ await pulse.evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input'))},v);
+ assert.equal(Number(await pulse.inputValue()),v);
+ const color=await tab.locator('canvas').evaluate((c,v)=>Array.from(c.getContext('2d').getImageData(1600,v===500?210:660,1,1).data),v);
+ assert(color[0]>230&&color[1]>160&&color[2]<211);
+ }
+ await tab.click('#pulse-rewind');assert.equal(await pulse.inputValue(),'0');
+ await tab.setViewportSize({width:1024,height:768});
+ await tab.locator('[data-action=next]').click();await snap(4);
+ assert.equal(await pulse.inputValue(),'500');
+ await tab.locator('[data-action=next]').click();assert.equal(await pulse.inputValue(),'1000');
+ await tab.click('#pulse-play');await tab.waitForTimeout(300);
+ assert(Number(await pulse.inputValue())<500);
+ await tab.click('#pulse-rewind');assert.equal(await pulse.inputValue(),'1000');
+ assert.deepEqual(errors,[]);
+ console.log('PULSE QA passed');
+}
             console.log(l.id,states.length,'张',states.reduce((n,s)=>n+s.steps,0),'步');
         }finally{await tab.close();}
     }
