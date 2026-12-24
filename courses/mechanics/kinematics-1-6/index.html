@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="./strobe.css">
 <link rel="stylesheet" href="./shelter.css">
 <link rel="stylesheet" href="./wind.css">
+<link rel="stylesheet" href="./ferry.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -337,7 +338,61 @@
   <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
   <aside class="notes">据《第一章 质点运动学》课件第 128 页及吴百诗《大学物理》上册第 19 页式（1.55）。两次观测之间对地风速矢量恒定。第一步罗盘只表示方向，气流向下或左下，箭头指去向。第二、三步从人的对地速度矢量终点沿相对风速方向作射线，射线不表示已知大小。第四步切换两组三角形，末步令 u=0 可直接观察对地风。教学参考 https://www.starpath.com/freeware/truewind.pdf 、https://www.youtube.com/watch?v=0yJyU8wPh3A 、https://www.nauticed.org/sailing-simulator/ 。原创罗盘与流线参考 https://guides.loc.gov/nautical-charts/portolan-charts 、https://www.sixes.net/projects/windmap/ 。</aside>
 </section>
-</div></div>
+<section class="ferry" id="mk-1-6-07" data-background-color="#f4eedc">
+  <header>§ 1.6　相对运动　 /　 速度的合成<span>07　 /　 两种渡法</span></header>
+  <h1>船头对准码头，就能到码头吗？</h1>
+  <div class="fr-lab">
+    <canvas width="1700" height="1100" aria-label="俯视河道，水向右流，从下岸 A 出发，目标 B 在正对岸。"></canvas>
+    <div class="fr-controls"><button class="fr-play">开船</button><button class="fr-reset">复位</button>
+      <div class="fr-speed"><label for="fr-angle">向上游偏</label><input id="fr-angle" type="range" min="0" max="45" step="1" value="0"><output></output></div>
+      <div class="fr-key">金色　船对水　　青色　水对岸　　白色　船对岸</div>
+    </div>
+    <div class="fr-status" aria-live="polite"></div>
+  </div>
+  <div class="fr-story">
+    <div>
+      <h2>从 A 出发，想在 B 靠岸</h2>
+      <p>两岸平行，相距 4 000 m。河水向右匀速流动，流速为 0.55 m/s。船相对水的速率恒为 1.10 m/s。</p>
+      <p>船头始终对准图中正上方。到达对岸时，船在哪里？</p>
+      <div class="fr-vote"><button>上游</button><button>正好在 B</button><button>下游</button></div>
+      <small>先预测，再开船。观察船头朝向和实际航迹。</small>
+    </div>
+    <div hidden>
+      <h2>船头朝前，船却向右漂</h2>
+      <p>金色箭头表示船相对水的速度。加上水流速度，才得到岸上看到的速度。</p>
+      <strong>\(\vec v_{\text{船/岸}}=\vec v_{\text{船/水}}+\vec v_{\text{水/岸}}\)</strong>
+      <p>船每横渡 1.10 m，就向下游漂移 0.55 m。靠岸点 C 离 B 有多远？</p>
+      <strong>\(BC=4000\times\dfrac{0.55}{1.10}=2000\,\mathrm m\)</strong>
+    </div>
+    <div hidden>
+      <h2>要到 B，先抵消水流</h2>
+      <p>船头从垂直河岸的方向向上游偏 \(\theta\)。让船对水速度的上游分量抵消水流。</p>
+      <strong>\(1.10\sin\theta=0.55\)</strong>
+      <strong>\(\theta=30^\circ\)</strong>
+      <p>此时船沿 AB 前进，横渡速度减小。</p>
+      <strong>\(t_B=\dfrac{4000}{1.10\cos30^\circ}\,\mathrm s\approx70.0\,\mathrm{min}\)</strong>
+    </div>
+    <div hidden>
+      <h2>只求最快，哪条航线赢？</h2>
+      <p>水流沿河岸，不能帮船缩短横渡时间。决定用时的是垂直河岸的速度分量。</p>
+      <strong>\(v_\perp=1.10\cos\theta\leq1.10\,\mathrm{m/s}\)</strong>
+      <p>船头垂直河岸时，横渡速度最大。</p>
+      <strong>\(t_C=\dfrac{4000}{1.10}\,\mathrm s\approx60.6\,\mathrm{min}\)</strong>
+      <small>同时出发。去 C 的船先靠岸，去 B 的船还要划约 9.4 分钟。</small>
+    </div>
+    <div hidden>
+      <h2>试航，能提前靠岸吗？</h2>
+      <p>码头下游 500 m 内都能靠岸。把船头向上游偏转整数度，怎样在允许的范围内最快靠岸？</p>
+      <strong>\(x=4000\,\dfrac{0.55-1.10\sin\theta}{1.10\cos\theta}\)</strong>
+      <small>从 B 向下游为正，要求 \(0\le x\le500\,\mathrm m\)。拖动滑块，比较相邻两个角度。</small>
+      <div class="fr-live"></div>
+      <button class="fr-check" aria-expanded="false">查看推理</button>
+      <div class="fr-proof" hidden>偏角越小，用时越短。22° 漂移约 541 m，23° 约 475 m，是最小可行偏角。</div>
+    </div>
+  </div>
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <aside class="notes">据《第一章 质点运动学》原课件第 132–135 页。假设水流均匀、船首沿船对水速度方向、每次航向固定。原题的 60° 从上游方向量起，本页从 AB 量起，故为 30°。图上虚线是预报航迹，实线为已走航程。速度箭头单独按比例绘制。末步为拓展，x 随角度递减，因为其导数与 0.5 sinθ − 1 同号。教学参考 https://www.physicsclassroom.com/getattachment/Physics-Interactives/Vectors-and-Projectiles/Riverboat-Simulator/Riverboat-Simulator-Exercise-2/RiverBoat2.pdf 、https://phisicos.com/games/river-crossing/ 、https://www.youtube.com/watch?v=N_BxG7nW_2c 。河岸层次与水纹取意歌川广重《六乡川渡舟》 https://www.metmuseum.org/art/collection/search/36924 。图形及动画为原创。</aside>
+</section></div></div>
 <p id="failure" hidden role="alert"></p>
 <script type="module" src="./summit.js"></script>
 </body></html>
