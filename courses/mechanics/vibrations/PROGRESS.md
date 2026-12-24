@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P11 已制作。下一页结合教材想想看 6.6 读图判断初相。例 6.1、想想看 6.4、6.7 与学校习题第 1 题待安排。
+§6.1 P01–P12 已制作。下一页衔接教材例 6.1。想想看 6.4、6.7 与学校习题第 1 题待安排。
 
 ## 对照资料
 
@@ -105,3 +105,11 @@ node --test springs.test.mjs 验证一般公式及等劲度演示的运动。浏
 参考[初始条件模拟](https://shmbyas.netlify.app/simulator)、[初相视频](https://www.youtube.com/watch?v=WWbtn1o2RII)和[单位圆练习](https://www.evergreen.edu/sites/default/files/2023-05/unitcircle.pdf)。借鉴[利西茨基的 Proun](https://www.moma.org/collection/works/65155)及[康定斯基的点线面](https://shop.bauhaus-movement.com/bauhaus-book-9/)的几何构成，用实线、虚线和色面区分半径、分量和角度。全部图形本地绘制，无外部媒体依赖。
 
 node --test initial.test.mjs 检查三组角频率下 189 组初始条件的反算与边界。浏览器检查四步、反号、向左过零、零振幅和 4:3 回退。
+
+## §6.1 P12　想想看 6.6
+
+教材印刷第 113 页。按原图初值和斜率重绘两条曲线，各显示 4/3 周期。Ⅰ 从 −A/2 向上走，Ⅱ 从 A/2 向下走。先试画初相互为相反数的候选曲线，再用 v₀=−Aω sin φ 排除一个解。主值分别为 −2π/3、π/3。末步仅在等振幅、同周期的演示下同步验证位移互为相反数。
+
+借鉴 [TI 函数配图练习](https://education.ti.com/-/media/9250171FE98948348C52CBDC48544B60)、[Desmos 振动模拟](https://www.desmos.com/calculator/l2drxpbzqi)和[初相教学视频](https://www.youtube.com/watch?v=5G7SVg3-_Ng)设计试画与检验。参考 [Munari 正负构成](https://catalogo.beniculturali.it/detail/HistoricOrArtisticProperty/1201351831)与[Abbott 摆动摄影](https://www.americanhistory.si.edu/collections/object/nmah_1321952)的对照和轨迹表达。原生 SVG，无外部媒体请求。
+
+node --test guess.test.mjs 验证初位移、候选曲线导数与 401 对采样点。浏览器核验分步、改选、同步播放暂停与回退。
