@@ -36,6 +36,11 @@ export async function checkText(browser,origin){
       const title=page.locator('section.present h1').first();
       const old=await title.textContent();
       await title.click();
+      assert.equal(await field('search').count(),0);
+      const ids=await page.evaluate(async()=>Object.keys((await import('/shared/editor/schema.js')).fonts));
+      const options=await field('font').locator('optgroup option').evaluateAll(list=>list.map(o=>o.value));
+      assert.deepEqual(options.sort(),ids.sort());
+      assert.ok(await field('sample').isVisible());
       await choose(0,2);
       await field('font').selectOption('sans');
       await field('size').fill('61');

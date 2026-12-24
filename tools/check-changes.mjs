@@ -30,11 +30,14 @@ for(let i=0;i<diff.length-1;i+=2){
     if(item)active.add(String(item.chapter??item.id));
     else if(!path.endsWith('.md'))framework=true;
 }
-if(framework)run('tools/check-chapter.mjs');
+if(framework) {
+    run('tools/check-directory.mjs');
+    run('tools/check-chapter.mjs');
+}
 else for(const target of active) {
     if(book.lessons.some(l=>String(l.chapter??l.id)===target && l.status!=='pending'))
         run('tools/check-chapter.mjs',target);
 }
 // Preserve the original detailed kinematics tests and the existing screenshot
-// injection path. Chapter six also has its own dedicated workflow.
+// injection path.
 if(framework||active.has('1')||active.has('thin-film'))run('tools/check-slides.mjs');

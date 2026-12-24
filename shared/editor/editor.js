@@ -92,7 +92,6 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
           <textarea data-we="text" rows="2" maxlength="4096" spellcheck="false" aria-label="编辑文字或拖选部分内容"></textarea>
           <div class="we-line"><span data-we="scope"></span><button type="button" data-we="whole" hidden>取消选区</button></div>
         </div>
-        <label class="we-font-search">字体库<input data-we="search" type="search" placeholder="搜索字体或分类" autocomplete="off"></label>
         <label>字体<select data-we="font"><option value=""></option></select></label>
         <div class="we-sample" data-we="sample" aria-label="字体预览">质点运动学 · Physics<br>0123456789　π θ ω</div>
       <div class="we-grid">
@@ -124,27 +123,17 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
   document.body.append(panel,box,band);
 
   const ui=key=>panel.querySelector(`[data-we="${key}"]`);
-  const fontPicker=ui('font'), search=ui('search'), sample=ui('sample');
-  function fontGroups() {
-    const value=fontPicker.value;
-    const q=search.value.trim().toLowerCase();
-    const groups=new Map();
-    fontPicker.replaceChildren(fontPicker.options[0]);
-    for(const [key,[label,,category]] of Object.entries(fonts)) {
-      if(key!==value && ![label,category,key].join(' ').toLowerCase().includes(q)) continue;
-      if(!groups.has(category)) {
-        const group=document.createElement('optgroup');
-        group.label=category;
-        groups.set(category,group);
-        fontPicker.append(group);
-      }
-      groups.get(category).append(new Option(label,key));
+  const fontPicker=ui('font'), sample=ui('sample');
+  const groups=new Map();
+  for(const [key,[label,,category]] of Object.entries(fonts)) {
+    if(!groups.has(category)) {
+      const group=document.createElement('optgroup');
+      group.label=category;
+      groups.set(category,group);
+      fontPicker.append(group);
     }
-    fontPicker.value=value;
+    groups.get(category).append(new Option(label,key));
   }
-  fontGroups();
-  search.oninput=fontGroups;
-  search.onkeydown=e=>{ if(e.key==='Enter'){e.preventDefault();fontPicker.focus();} };
 
   let layout=structuredClone(saved.layout),revision=saved.revision;
   let savedJSON=JSON.stringify(layout),active=false,saving=false,selected=[],armed=false,drag=null,frame=0;
@@ -229,16 +218,12 @@ export function mountEditor({deck,container,bar,course,saved,applier}) {
     const originalLabel=fontLabel(original,cs.fontWeight,isHan);
     option.textContent=(range?'继承 · ':'原字体 · ')+originalLabel;
     option.title=original;
-    if (search.value && ![...fontPicker.options].some(o=>o.value===(v.font||''))) {
-      search.value='';fontGroups();
-    }
     fontPicker.value=v.font||'';
     sample.style.fontFamily=fonts[v.font]?.[1]||original;
     ui('size').value=v.size??(Number.parseFloat(cs.fontSize)||'');
     ui('color').value=v.color||originalHex(isSVGPart(el)?cs.fill:cs.color);
   }
   function choose(elements) {
-    if(search.value){search.value='';fontGroups();}
     type.reset();
     const slide=current();
     selected=outermost(elements.filter(el=>el&&selectable(el,slide)))

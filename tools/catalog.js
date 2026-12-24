@@ -50,6 +50,12 @@ export function catalog() {
         inputs[id]=resolve(item.path);
         if (type[0]==='chapter') {
             check(positive(item.chapter) && !chapters.some(c=>c.chapter===item.chapter),dir);
+            if (item.home) {
+                const {cover,alt,intro}=item.home;
+                check(/^assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:webp|png|jpg|jpeg|svg|avif)$/.test(cover) &&
+                    typeof alt==='string' && alt.trim() && typeof intro==='string' && intro.trim() &&
+                    statSync(dir+'/'+cover).isFile(),dir+'/chapter.json · home');
+            }
             chapters.push(item);
         } else {
             check(['published','pending','draft'].includes(item.status),dir);

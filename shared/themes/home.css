@@ -16,7 +16,7 @@ footer{color:#b8cbca;padding:32px 0 40px;background:linear-gradient(180deg,var(-
 @media(max-width:360px){.masthead nav{gap:8px;font-size:10px}.hero h1{font-size:35px}.field-heading{font-size:11px}.field-index{font-size:9px}.field-controls{font-size:11px;gap:6px}.field-controls .math{font-size:14px}.path{grid-template-columns:78px minmax(0,1fr);gap:3px 12px;padding:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
-/* Chapters outside the three original featured courses. */
+/* Chapters without a featured cover. */
 .book-index {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 36px;margin-block:30px 65px}
 .book-index a,.book-section {display:flex;align-items:baseline;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);font:500 23px/1.45 var(--serif)}
 .book-index b,.book-status {margin-left:auto;font:15px system-ui;color:var(--muted);white-space:nowrap}
