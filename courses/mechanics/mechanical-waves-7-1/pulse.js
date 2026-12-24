@@ -1,3 +1,4 @@
+import {bindPhase} from './phase.js';
 import {bindDirections} from './directions.js';
 import {bindChain} from './chain.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -129,5 +130,6 @@ createSlides().then(deck=>{
   sync();
   bindChain(deck);
   bindDirections(deck);
+  bindPhase(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }).catch(error=>{document.documentElement.dataset.wuliStartup='error';console.error(error)});

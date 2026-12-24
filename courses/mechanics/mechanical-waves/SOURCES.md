@@ -42,3 +42,11 @@
 - [MoMA · Bridget Riley, Current](https://www.moma.org/collection/works/79998)与[展览图录 The Responsive Eye](https://assets.moma.org/documents/moma_catalogue_3891_300190234.pdf)启发平行细线和线密度的节奏。全部画面由本页程序绘制。
 
 以平衡位置 X 为自变量，两图相位均为 θ = 2π[(X−X₀)/λ−t/T]。横向向上位移 55 sin θ，纵向向右位移 −48 sin θ（逻辑像素，λ = 480）。纵向映射导数最小为 1−π/5，质点不交叉。金点在半周期时向左通过平衡位置。弹簧线圈有示意透视，箭头表示振动所在直线。每周期慢放 8 秒。
+
+## §7.1 P04　谁的相位超前？
+
+吴百诗《大学物理》彩色版修订本 B 上册第 133 页“想想看 7.1”两问。保留原编号、传播方向、六个质点的相对位置和两次比较顺序，图形独立重绘。接续参考课件第 7 页的简谐波，先用一个完整空间周期建立相位刻度。相邻标记间距为四分之一波长，弧长按沿传播方向累积的相位差绝对值编码，完整一圈仍标 2π。末步红箭头表示质点瞬时速度方向。
+
+- [Physics Lens 的相位差演示](https://www.physicslens.com/phase-difference-geogebra-apps/)和 [IB Physics 相位差教学视频](https://www.youtube.com/watch?v=v_oujF9RHK8)启发同一波形上切换参照点的比较。
+- 借鉴[横波与纵波课堂游戏](https://www.baamboozle.com/game/1469278)的逐题揭晓方式，第二问允许学生自行决定核对次序。
+- 参照[瑞士海报 Beethoven 的圆弧构成分析](https://www.behance.net/gallery/9862277/Mueller-Brockmanns-Beethoven-Poster-Geometric-Analysis?locale=en_US)，用同一半径的圆弧表示四分之一周到整周。未嵌入外部图像或代码。
