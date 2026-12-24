@@ -1,13 +1,110 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§3.3 动能定理 · 悟理</title>
-<link rel="stylesheet" href="../work-energy/chapter.css"></head>
-<body class="pending"><main>
-<a href="../work-energy/index.html#sections">← 返回第三章目录</a>
-<p class="label">§3.3　·　课件待发布</p>
-<h1>动能定理</h1>
-<h2>摆球下落时，绳的拉力始终存在。它对摆球动能的增加有贡献吗？</h2>
-<details><summary>思考提示</summary><p>区分速度方向的改变与速率的改变。</p></details>
-</main></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./arc.css">
+</head>
+<body>
+<a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="we-3-3-01" data-phase="0" aria-label="质点的动能定理">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="instrument" data-layout-unit>
+    <svg viewBox="0 0 840 900" role="img" aria-label="单摆从偏角六十度处由静止释放，等时间隔记录摆球下落。拉力沿绳，微元位移沿圆弧切线。">
+      <defs>
+        <radialGradient id="brass" cx=".31" cy=".22" r=".84">
+          <stop stop-color="#fffdec"/><stop offset=".16" stop-color="#ffe09a"/><stop offset=".56" stop-color="#ca7628"/><stop offset=".83" stop-color="#622c15"/><stop offset="1" stop-color="#ecac56"/>
+        </radialGradient>
+        <circle id="sphere" r="35" fill="url(#brass)" stroke="#ffe5ae" stroke-width="2"/>
+      </defs>
+      <g id="swing">
+      <path d="M665 100V675" stroke="#a5b8b5" stroke-width="2" stroke-dasharray="10 10"/>
+      <g id="scale"></g>
+      <g id="exposures"></g>
+      <line id="cord" x1="665" y1="100" stroke="#ffdd96" stroke-width="4"/>
+      <circle cx="665" cy="100" r="25" fill="#0d202e" stroke="#bca37a" stroke-width="3"/>
+      <circle cx="665" cy="100" r="11" fill="url(#brass)"/>
+      <g id="bob">
+        <use href="#sphere"/>
+        <g id="vectors">
+          <g transform="rotate(30)">
+            <path d="M0 0V-214.1422m-12 23 12-23 12 23" stroke="#ffcd73"/>
+            <text x="43" y="-115" transform="rotate(-30 43 -115)" fill="#ffcd73">T</text>
+            <path d="M0 0H192m-23-12 23 12-23 12M29 0V-29H0" stroke="#84efe0"/>
+            <text x="140" y="-24" transform="rotate(-30 140 -24)" fill="#84efe0">d<tspan font-weight="bold">r</tspan></text>
+          </g>
+          <path d="M0 0V134m-12-23 12 23 12-23" stroke="#ff977e"/>
+          <text x="-84" y="126" fill="#ff977e">mg</text>
+        </g>
+      </g>
+      <g id="measure" stroke="#94ecdc" stroke-width="3">
+        <path id="heightLines" stroke-dasharray="9 8" fill="none"/>
+        <path id="ruler"/>
+        <text id="hLabel" x="100" stroke="none">h</text>
+      </g>
+      </g>
+      <g id="area" role="img" aria-label="速率从较小的 v1 增加到 v2，直线 mv 下的梯形面积表示合力做的正功">
+        <path d="M325 675V535L655 271V675Z" fill="#c58d47" fill-opacity=".57"/>
+        <path d="M325 675V535M655 675V271" stroke="#ffda93" stroke-width="4" stroke-dasharray="11 8"/>
+        <path d="M150 675L764 183.8" stroke="#ffda93" stroke-width="7"/>
+        <path d="M150 114V675H783M136 140L150 114L164 140M757 661L783 675L757 689" stroke="#c8dcdc" stroke-width="5" fill="none"/>
+        <text x="54" y="133">mv</text>
+        <text x="773" y="737">v</text>
+        <text x="100" y="729">0</text>
+        <text x="305" y="737">v₁</text><text x="635" y="737">v₂</text>
+        <text x="460" y="586">ΔE<tspan dy="12" font-size="35">k</tspan></text>
+      </g>
+      <text id="legend" x="420" y="827" text-anchor="middle"></text>
+    </svg>
+  </div>
+  <div class="argument" data-layout-unit>
+    <header>§ 3.3　动能定理 <span>01</span></header>
+    <article class="a0">
+      <h1>谁让摆球变快？</h1>
+      <p id="release">在地面参考系中，将摆球从偏角 60° 处由静止释放。悬点固定，轻绳不可伸长，忽略空气阻力。</p>
+      <p id="strobe">每隔相同的时间记录一次位置。越接近最低点，球影间隔越大。</p>
+      <p class="focus" id="question">重力和绳的拉力一直都在。哪个力做了功？</p>
+    </article>
+    <article class="a1">
+      <h1>沿切线看做功</h1>
+      <p id="normal">拉力沿绳，始终垂直于摆球的微元位移。</p>
+      <div class="eq" id="zero">\(\mathrm d A_T=\vec T\cdot\mathrm d\vec r=0\)</div>
+      <p id="tangent">下摆时，重力的切向分量与运动方向相同，重力做正功。</p>
+      <p class="focus" id="how">合力做功与速率的变化，究竟有什么关系？</p>
+    </article>
+    <article class="a2">
+      <h1>从功到速率</h1>
+      <p id="premise">在惯性系中，取质量恒定的质点。沿轨迹切线方向，合力分量为</p>
+      <div class="eq" id="newton">\(F_\tau=m\dfrac{\mathrm dv}{\mathrm dt}\)</div>
+      <p id="distance">用 \(\mathrm ds=v\,\mathrm dt\) 代入合力的元功，</p>
+      <div class="eq" id="element">\(\mathrm d A_{合}=F_\tau\,\mathrm ds=mv\,\mathrm dv\)</div>
+      <p class="focus" id="square">初速率越大，速率增加同样的量，合力做的功就越多。</p>
+    </article>
+    <article class="a3">
+      <h1>质点的动能定理</h1>
+      <p id="integrate">从初态到末态，累加合力的元功。</p>
+      <div class="eq" id="integral">\(A_{合}=\displaystyle\int_{v_1}^{v_2}mv\,\mathrm dv=\tfrac12mv_2^2-\tfrac12mv_1^2\)</div>
+      <p id="definition">定义质点的动能 \(E_k=\tfrac12mv^2\)，则</p>
+      <div class="eq" id="theorem">\(A_{合}=E_{k2}-E_{k1}=\Delta E_k\)</div>
+      <p class="focus" id="meaning">合力对质点做的功，等于质点动能的增量。</p>
+    </article>
+    <article class="a4">
+      <h1>摆球有多快？</h1>
+      <p id="example">摆长 1 m，球质量 1 kg，取 \(g=10\,\mathrm{m/s^2}\)。从释放点算起，摆球下降了高度 \(h\)。</p>
+      <div class="eq" id="gain">\(mgh=\Delta E_k=\tfrac12mv^2\)</div>
+      <div class="adjust" data-layout-unit>
+        <label for="drop">下降高度 <output id="height"></output></label>
+        <input id="drop" type="range" min="0" max="50" value="50" aria-label="下降高度，厘米">
+      </div>
+      <p id="result" class="focus"></p>
+    </article>
+  </div>
+</section>
+</div></div>
+<script type="module" src="./arc.js"></script>
+</body></html>
