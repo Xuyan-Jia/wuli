@@ -90,3 +90,11 @@
 - [Penn State 质点运动动画](https://www.acs.psu.edu/drussell/demos/waves/wavemotion.html)与 [Anatomy of a Wave 视频](https://www.youtube.com/watch?v=WIv6FSNBRlE)启发将质点运动和波形几何分开观察。
 - 参考 [PhET 量尺交互](https://phet.colorado.edu/publications/Simulation%20Design%20AAPT%2004.pdf#page=10)和 [Physics Classroom 测量活动](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Waves-and-Sound/Transverse-Sine-Wave-Maker/Student-Activity-Sheet/WavelengthFrequencySpeed.pdf?lang=en-US)设计先选点、再用量尺验证的小游戏。
 - 从 [Bridget Riley《Current》](https://www.moma.org/collection/works/79998)的线条节律提取视觉思路，细线在波形与平衡线之间收放，过零点处自然收束。细线是面积排线，不代表质点或波线。所有图形由本页程序生成，无外部资源依赖。
+
+## §7.1 P09　质点振动一次，波峰走多远？
+
+对应精简版第 12、14 页。承接波长尺，把观察对象分成一个确定的波峰和一个确定的质点。左图取 y/A = cos[2π((x−xP)/λ − t/T)]，右图在 xP 处取样。两图共用位移比例，横坐标分别是位置与时间。动画按归一化时间慢放，实际播放时长不是波的周期。
+
+- 参考 [GeoGebra 的 WaveGraphs](https://www.geogebra.org/m/j6d56jNM) 和 [波速推导演示视频](https://www.youtube.com/watch?v=O9cRDGsDKwU)，把读图设计成半周期预测与同步验证。
+- [PhET 绳波](https://phet.colorado.edu/en/simulations/wave-on-a-string)启发定点观测、慢放与逐时刻回看。教师可在四分之一周期暂停，先猜方向再拖动检查。
+- 参考[马雷的连续摄影](https://www.metmuseum.org/art/collection/search/265094)与 [Len Lye 的彩色实验电影](https://www.moma.org/collection/works/303601)，在深色底上以初始虚影、等时刻痕迹和色彩区分两种运动。图形与程序原创，不加载外部媒体。

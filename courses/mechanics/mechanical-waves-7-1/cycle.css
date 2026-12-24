@@ -1,0 +1,35 @@
+#mw-7-1-09 {
+  --gold:#ffd08a;--ice:#a1e7e4;background:radial-gradient(ellipse at 40% 48%,#103747,#061725 75%);
+  color:#fff9ec;font-family:'Noto Serif CJK SC','Songti SC',serif;overflow:hidden
+}
+#mw-7-1-09 header {position:absolute;inset:42px 85px auto;display:flex;justify-content:space-between;
+  font:26px/1.5 var(--r-main-font);color:var(--ice);letter-spacing:2px}
+#mw-7-1-09 h2 {position:absolute;left:82px;top:95px;font-size:66px;letter-spacing:2px}
+#mw-7-1-09 .wc-frequency {position:absolute;right:85px;top:114px;font-size:42px;color:var(--ice)}
+#mw-7-1-09 .wc-names {position:absolute;left:85px;top:202px;display:grid;grid-template-columns:840px 590px;
+  font:42px/1.35 var(--r-main-font)}
+#mw-7-1-09 .wc-names span {color:var(--gold)}
+#mw-7-1-09 .wc-names p+p span {color:var(--ice)}
+#mw-7-1-09 svg {position:absolute;left:0;top:265px;width:1600px;height:380px;pointer-events:none}
+#mw-7-1-09 text {font:44px KaTeX_Math,serif}
+#mw-7-1-09 .wc-controls {position:absolute;inset:651px 85px auto;
+  font:40px/1.45 var(--r-main-font);display:flex;align-items:center;gap:40px}
+#mw-7-1-09 input {flex:1;accent-color:var(--gold);cursor:ew-resize;height:54px}
+#mw-7-1-09 button {background:transparent;color:var(--ice);border:0;font:inherit;cursor:pointer;padding:0}
+#mw-7-1-09 button:hover {color:var(--gold)}
+#mw-7-1-09 output {width:255px;font:42px KaTeX_Main,serif;color:var(--gold)}
+#mw-7-1-09 .wc-story {position:absolute;inset:733px 85px auto;border-top:1px solid #62939b;
+  font-size:44px;line-height:1.45}
+#mw-7-1-09 strong,#mw-7-1-09 .wc-story span:not(.katex *) {color:var(--gold)}
+#mw-7-1-09 .wc-story p {display:none;height:113px;align-items:center}
+#mw-7-1-09 .wc-story p>span:last-child {margin-left:auto}
+#mw-7-1-09[data-instant="moving"] .wc-story p:first-child,
+#mw-7-1-09[data-instant="start"] .wc-story p:nth-child(2),
+#mw-7-1-09[data-instant="half"] .wc-story p:nth-child(3),
+#mw-7-1-09[data-instant="end"] .wc-story p:last-child {display:flex}
+#mw-7-1-09 .wc-steps {position:absolute;opacity:0;pointer-events:none}
+#mw-7-1-09 .wc-period {display:none;position:absolute;left:1027px;top:293px;font-size:41px;line-height:1.55}
+#mw-7-1-09[data-instant="start"] .wc-period {display:block}
+#mw-7-1-09 .wc-story p>.katex {margin-inline:9px}
+#mw-7-1-09 .wc-story p>span:last-child .katex {font-size:1.31em}
+#mw-7-1-09 .wc-point {position:absolute;top:266px;left:193px;width:80px;text-align:center;font:44px/1.35 KaTeX_Math,serif}

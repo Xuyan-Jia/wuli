@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./far.css">
 <link rel="stylesheet" href="./section-view.css">
 <link rel="stylesheet" href="./wavelength.css">
+<link rel="stylesheet" href="./cycle.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -206,6 +207,28 @@
   </div>
   <div class="wl-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">先让学生独立判断，点击字母可比较所选点与 A 的振动方向。波向右传播，想象把波形略向右平移，A 将向上，B 将向下。五点均在平衡位置，此刻速率相同。B、D 与 A 反相，C、E 都与 A 同相，但 AE 跨两个完整周期，对应相位差大小 4π。这里的相位差按沿波线连续累计的大小计算。第三步量尺从 A 到 C，金色区间是一段完整的空间周期。移动量尺，验证任意起点均可，尤其比较相邻波峰和相邻波谷。量的是沿传播方向的距离，不能沿弯曲的绳子量。追问若一个波峰恰好走到下一个波峰原来的位置，一个质点完成了几次振动？</aside>
+</section>
+<section id="mw-7-1-09" data-step="0" data-background-color="#061725">
+  <header><p>§7.1　机械波的产生和传播</p><p>向右传播的简谐横波　 /　 位移放大</p></header>
+  <h2>质点振动一次，波峰走多远？</h2>
+  <div class="wc-names"><p>波形　<span>金环追踪波峰</span></p><p>振动图　<span>记录质点 P</span></p></div>
+  <svg viewBox="0 0 1600 380" role="img" aria-label="左图为某时刻的位移随位置变化，金环标记随波前进的波峰。右图为固定质点 P 的位移随时间变化。两图的白点代表同一质点。"></svg>
+  <p class="wc-frequency">频率　\(\nu=1/T\)</p>
+  <p class="wc-point">P</p>
+  <p class="wc-period">P 完成一次全振动<br>所需的时间叫作<strong>周期</strong>。</p>
+  <div class="wc-controls" data-no-advance>
+    <button type="button" id="wc-play">慢放</button>
+    <input type="range" id="wc-time" aria-label="经过的周期数" min="0" max="1000" value="0">
+    <output for="wc-time"></output><button type="button" id="wc-reset">复位</button>
+  </div>
+  <div class="wc-story">
+    <p>白点 P 只沿竖直方向振动，金环随波峰向右移动。</p>
+    <p>白点 P 此刻在波峰上。过半个周期，它会在哪里？</p>
+    <p>经过半个周期，P 到达<strong>波谷</strong>，原来的波峰向右移动了<strong>半个波长</strong>。</p>
+    <p>一个周期 \(T\) 内，波峰前进一个波长 \(\lambda\)。<span>波速　\(u=\frac{\lambda}{T}=\nu\lambda\)</span></p>
+  </div>
+  <div class="wc-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">先问白点会不会跟着金环走。左图横轴是位置，右图横轴是时间，两个白点是同一质点的两种记录。蓝灰虚线是初始波形，金环始终跟随原来的那个波峰。慢放或拖到四分之一周期，请学生预测下一段白点的运动。半周期时 P 在波谷，金环走过半个波长。再过半周期，P 完成一次全振动，波形与初始重合。周期 T 是完成一次全振动所需的时间，频率 ν 是单位时间内全振动的次数，单位 Hz，稳定受迫振动时由波源决定。波速 u 是给定相位沿波线传播的速率，不能与质点竖直振动的速度混淆。追问若 T = 0.50 s、λ = 3.0 m，则 ν = 2.0 Hz，u = 6.0 m/s；此时 P 刚回到最高点，瞬时速度为零。</aside>
 </section>
 </div></div>
 <script type="module" src="./pulse.js"></script>
