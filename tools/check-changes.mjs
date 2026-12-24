@@ -19,7 +19,7 @@ for(let i=0;i<5;i++){
  await shot(i);
  if(!i){await slide.locator('.br-vote button').last().click();await play.click();await p.waitForTimeout(1200);await views.nth(1).click();await play.click();await shot(5)}
  if(i===3){await range.fill('20');await range.press('Escape');await shot(6)}
- if(i===4){await range.fill('10');assert.match(await slide.locator('.br-live').innerText(),/111.8/);await slide.locator('.br-check').click();await shot(7);await views.first().click();await shot(8)}
+ if(i===4){await play.click();await play.filter({hasText:'继续'}).waitFor({timeout:9500});assert.equal(await range.inputValue(),'10');assert.match(await slide.locator('.br-live').innerText(),/111.8/);await slide.locator('.br-check').click();await shot(7);await views.first().click();await shot(8)}
  if(i<4)await p.keyboard.press('ArrowRight');
 }
 await p.keyboard.press('ArrowLeft');await p.locator('#mk-1-6-09[data-step="3"]').waitFor();

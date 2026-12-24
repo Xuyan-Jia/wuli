@@ -12,7 +12,6 @@
 .br-controls input{flex:1;accent-color:#ae431c;cursor:ew-resize}
 .br-frames label,.br-frames output{font-size:27px}
 .br-frames output{width:76px;text-align:right}
-.br-key{font-size:24px;color:#375968}
 .br-status{font-size:27px;text-align:center;margin-top:13px;color:#125551}
 .br-story>div:last-child{font-size:31px}
 .br-story>div:last-child :is(small,.br-live,.br-proof,strong,p){margin:15px 0}
@@ -28,10 +27,8 @@
 .br-live,.bearing b{color:#a2351e}
 .br-vote button{min-width:135px}
 
-.bearing button:disabled{opacity:.55;cursor:default}
 .br-story .br-live{font-weight:600}
 
 .br-controls input{min-width:0}
 .br-story>div:nth-child(3) strong{font-size:34px}
 .br-story>div:nth-child(5) strong{font-size:32px}
-.br-frames[hidden]+*{display:none}

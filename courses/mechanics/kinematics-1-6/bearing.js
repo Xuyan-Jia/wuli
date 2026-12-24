@@ -66,7 +66,7 @@ function vessel(c,p,x,y,i){
   c.beginPath();c.moveTo(25,0);c.lineTo(8,-10);c.lineTo(-19,-9);c.lineTo(-19,9);c.lineTo(8,10);c.closePath();
   c.fillStyle=color;c.fill();c.shadowBlur=0;
   c.fillStyle=night;c.fillRect(-12,-6,7,12);c.fillRect(0,-5,6,10);c.restore();
-  p.text(i?'乙':'甲',x+(i?33:0),y+(i?0:-32),color,26);
+  p.text(i?'乙':'甲',x+(i?32:0),y+(i?24:-32),color,26);
 }
 export function bindBearing(deck){
   const el=document.querySelector('#mk-1-6-09'),get=s=>el.querySelector(s);
@@ -97,16 +97,20 @@ export function bindBearing(deck){
     }
     for(let i=0;i<2;i++){
       const color=i?mint:amber;
-      if(point(i,0).join()===point(i,20).join())continue;
+      if((view===1&&i===1)||(view===2&&i===0))continue;
       if(step===4)line(...point(i,0),...point(i,20),color,2,[6,7]);
       line(...point(i,0),...point(i,t),color,4);
       for(let j=0;j<=t;j+=2)ring(...point(i,j),4,color,3);
+    }
+    if(view&&step!==4){
+      const [x,y]=view===1?a:b,sign=view===1?1:-1;
+      p.arrow(x+sign*22,y-sign*11,x+sign*82,y-sign*41,white);
     }
     vessel(c,p,...a,0);vessel(c,p,...b,1);
     slider.value=t;get('output').textContent=t.toFixed(1)+' s';
     const d=Math.hypot(10*t-150,50+5*t);
     get('.br-live').textContent='两船相距 '+d.toFixed(1)+' m'+(Math.abs(t-10)<.01?'　此刻最近':'');
-    get('.br-status').textContent=step===4?'白虚线连接两船　　彩色虚线为后续航迹':'每隔 2 秒标一个点　　船头朝向保持不变';
+    get('.br-status').textContent=step===4?'白虚线连接两船　　彩色虚线为后续航迹':view?'每隔 2 秒标一个点　　白箭头指相对运动方向':'每隔 2 秒标一个点　　船头朝向保持不变';
   }
   function stop(){cancelAnimationFrame(frame);frame=0;play.textContent=t>=20?'重播':t?'继续':'播放'}
   function tick(now){
