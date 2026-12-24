@@ -1,0 +1,29 @@
+#sys-4-2-06{background:#f7f3e9;color:#132f3c}
+.chain{inset:50px 80px 54px;display:block;font:42px/1.45 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.chain .pair-folio{font:25px/1.45 "Noto Sans CJK SC",sans-serif}
+.cn-plate{position:absolute;left:0;top:61px;width:560px;background:radial-gradient(ellipse at 48% 55%,#34505a,#102732 72%)}
+.cn-plate svg{display:block;width:100%;font:44px KaTeX_Main,"Noto Sans CJK SC",sans-serif}
+#sys-4-2-06 h1{position:absolute;left:622px;top:62px;margin:0;font:700 68px/1.42 "Noto Serif CJK SC",serif;letter-spacing:1px}
+.cn-body,.cn-controls{position:absolute;left:622px;right:0}
+.cn-body{top:168px;height:530px}
+.cn-controls{bottom:0;height:97px;border-top:2px solid #96a7a4}
+.cn-caption{position:absolute;left:0;width:560px;bottom:7px;text-align:center;color:#415762}
+.cn-body>div,.cn-controls>div{display:none;height:100%}
+.cn-body>div{flex-direction:column;justify-content:space-evenly}
+.cn-controls>div{justify-content:space-between;align-items:center}
+.chain .katex{font-size:1.06em}
+.chain .cn-hot,.chain .cn-hot .katex{color:#a23b19}
+.chain .cn-strong,.chain .cn-strong .katex{color:#00645e}
+.chain .cn-large{font-size:51px}
+.chain button{font:40px/1.36 "Noto Sans CJK SC",sans-serif;background:#fffdf7;color:#173943;border:2px solid #527575;border-radius:5px;padding:4px 17px 7px;cursor:pointer}
+.chain button:hover,.chain button[aria-pressed=true]{background:#125251;color:white}
+.chain :focus-visible{outline:4px solid #ac4018;outline-offset:3px}
+#cn-clock{width:365px;height:48px;accent-color:#02665e;cursor:ew-resize}
+#cn-time,.cn-data,#cn-bars output{font:44px/1.4 KaTeX_Main,"Noto Sans CJK SC",sans-serif}
+#cn-time{width:145px;text-align:center}
+#cn-bars p{position:relative;display:flex;justify-content:space-between;align-items:center;line-height:1.75}
+#cn-bars p:before{content:"";position:absolute;left:240px;height:26px;width:var(--size);background:#435c77}
+#cn-bars p:nth-child(2):before{background:#08766b}
+#cn-bars p:nth-child(3):before{background:#b44a1c}
+#sys-4-2-06[data-step="0"] .c0,#sys-4-2-06[data-step="1"] .c1,#sys-4-2-06[data-step="2"] .c2,#sys-4-2-06[data-step="3"] .c3,#sys-4-2-06[data-step="4"] .c4{display:flex}
+.cn-body .c3>div:not([hidden]){display:flex;flex-direction:column;height:100%;justify-content:space-evenly}
