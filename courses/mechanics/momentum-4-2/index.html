@@ -4,13 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§4.2 质点系动量定理 · 悟理</title>
-<link rel="stylesheet" href="../momentum/chapter.css">
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./pair.css">
 </head>
-<body class="pending">
-<main class="wrap">
-<p class="label">第四章　/　冲量和动量　　§4.2</p>
-<h1>质点系动量定理</h1>
-<p>本节课件待发布</p>
-<a href="../momentum/index.html#sections">← 返回第四章目录</a>
-</main>
+<body>
+<a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="sys-4-2-01" data-step="0" data-background-color="#f6f2e7">
+  <div class="lesson-frame pair">
+    <div class="pair-folio"><span>第四章　冲量和动量</span><span>§4.2　质点系动量定理</span></div>
+    <h1>两车弹开，谁的动量变化更大？</h1>
+    <div class="intro">
+      <p class="s0">两车原来静止。释放压缩的轻弹簧，忽略水平外力，取向右为正。</p>
+      <p class="s1">两车的动量变化量大小相等、方向相反。箭头表示各车的动量。</p>
+      <p class="s2">虚线框标出研究对象。弹开时，两车间的作用力是内力还是外力？</p>
+      <p class="s3">把两车看成一个系统。有外力时，两车的动量定理仍可相加。</p>
+    </div>
+    <div class="track">
+      <svg viewBox="0 0 1440 335" role="img" aria-label="水平轨道上，左边甲车质量一千克，右边乙车质量二千克"></svg>
+    </div>
+    <div class="readings">
+      <div class="s0"><p>甲车较轻，弹开后跑得更快。</p><p class="ink">它获得的冲量也更大吗？</p></div>
+      <div class="s1">
+        <p class="jade">甲　\(v_x=\;\)<output id="va"></output> \(\mathrm{m/s}\)</p>
+        <p class="ink">\(P_x=0\)</p>
+        <p class="clay">乙　\(v_x=\;\)<output id="vb"></output> \(\mathrm{m/s}\)</p>
+      </div>
+      <div class="s2"><p id="scope-info"></p><p class="ink" id="scope-value"></p></div>
+    </div>
+    <div class="s3 sum">
+      <div class="rows">
+        <p class="jade">\(\Delta\vec p_{\text{甲}}=\vec I_{\text{外甲}}+\vec I_{\text{乙对甲}}\)</p>
+        <p class="clay">\(\Delta\vec p_{\text{乙}}=\vec I_{\text{外乙}}+\vec I_{\text{甲对乙}}\)</p>
+        <p class="balance">\(\vec I_{\text{乙对甲}}+\vec I_{\text{甲对乙}}=\vec 0\)</p>
+      </div>
+      <div class="theorem">
+        <p>系统的总动量</p>
+        <p class="ink">\(\vec P=\vec p_{\text{甲}}+\vec p_{\text{乙}}\)</p>
+        <p>在同一时间内</p>
+        <p class="ink">\(\displaystyle\Delta\vec P=\vec I_{\text{外甲}}+\vec I_{\text{外乙}}\)</p>
+      </div>
+    </div>
+    <div class="pair-bar">
+      <div class="s0"><p id="guess">先比较动量变化量的大小。</p>
+        <div role="group" aria-label="预测哪辆车的动量变化量更大"><button data-vote="a">甲更大</button><button data-vote="equal">一样大</button><button data-vote="b">乙更大</button></div>
+      </div>
+      <div class="s1"><button id="play">慢放</button><input type="range" id="time" aria-label="从释放起经过的时间，单位秒" min="0" max="120" step="1" value="120"><output for="time" id="stamp"></output><button id="reset">复位</button></div>
+      <div class="s2"><p>选择研究对象</p><div role="group" aria-label="选择研究对象"><button data-scope="a">只看甲</button><button data-scope="b">只看乙</button><button data-scope="both">两车整体</button></div></div>
+      <div class="s3"><p>内力能改变各车的动量。</p><p class="ink">系统总动量的变化只取决于外力的总冲量。</p></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span></div>
+  <aside class="notes">地面惯性系，甲、乙均视为质点。甲车带有质量可忽略的弹簧推杆，速度与动量读数分别四舍五入到两位小数。释放时无额外水平冲量。图为一维理想模型，器材外形示意。大写 P 表示两车总动量。先投票，下一步先给出末态，再慢放比较任意时刻。等大反向的内力冲量分别作用在不同车上，只有对系统求和才抵消。第三步虚线框表示所选系统，读数为从释放到分离后的累计变化量。末步推广到有外力的情况，外甲、外乙分别表示系统外物体对甲、乙的冲量之和，所有冲量取同一时段。追问如果另给乙车向右 1 N·s 的外冲量，总动量怎样变？</aside>
+</section>
+</div></div>
+<script type="module" src="./pair.js"></script>
 </body></html>
