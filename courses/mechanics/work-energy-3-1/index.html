@@ -1,13 +1,98 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§3.1 功 · 悟理</title>
-<link rel="stylesheet" href="../work-energy/chapter.css"></head>
-<body class="pending"><main>
-<a href="../work-energy/index.html#sections">← 返回第三章目录</a>
-<p class="label">§3.1　·　课件待发布</p>
-<h1>功</h1>
-<h2>手提书包水平匀速行走，竖直向上的提力做功吗？</h2>
-<details><summary>思考提示</summary><p>比较力的方向与书包每一小段位移的方向。</p></details>
-</main></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./work.css">
+</head>
+<body>
+<a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="we-3-1-01" data-step="0" aria-label="恒力的功">
+<div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<div class="words">
+<header id="we-label">第三章　功和能　 /　 § 3.1　功</header>
+<div class="opening">
+<h1 id="we-question">货箱水平移动，<br>拉力做功吗？</h1>
+<p id="we-given">以地面为参考系。<br>竖直向上的拉力恒为 \(100\,\mathrm{N}\)。</p>
+<p id="we-travel">货箱保持高度不变，<br>匀速向右移动 \(4\,\mathrm{m}\)。</p>
+<p id="we-predict">先判断：正功、负功，还是零功？</p>
+</div>
+<div class="we-definition">
+<h1 id="we-title">恒力的功</h1>
+<p id="we-projection">恒力与其作用点位移的点积，<br>就是这个力做的功。</p>
+<p id="we-formula">\( A=\boldsymbol F\cdot\boldsymbol s=Fs\cos\theta \)</p>
+<p id="we-angle">\(\theta\) 是恒力 \(\boldsymbol F\) 与位移 \(\boldsymbol s\) 的夹角。</p>
+<div class="ask"><p id="we-ask">位移在拉力方向的投影是几米？</p></div>
+<div class="answer">
+<p id="we-result">\(A=100\times4\cos90^\circ=0\,\mathrm{J}\)</p>
+<p id="we-note">水平移动时，拉力与位移垂直，<br>拉力不做功。</p></div>
+</div>
+<div class="explore">
+<h1 id="we-compare">改变终点高度</h1>
+<p id="we-vertical">拉力仍为 \(100\,\mathrm{N}\)，竖直向上。<br>水平位移仍为 \(4\,\mathrm{m}\)。</p>
+<p id="we-height">\(A=Fs\cos\theta=F\Delta h\)</p>
+<p id="we-sign">向上为正，\(\Delta h\) 为高度变化。</p>
+<div class="panel" data-no-advance>
+<div><label for="height">Δh = <output id="rise"></output></label><output id="work"></output></div>
+<input id="height" type="range" min="-2" max="2" step="0.1" value="2" aria-label="高度变化，单位米">
+<div class="choices"><button data-h="-2">下降</button><button data-h="0">水平</button><button data-h="2">上升</button></div>
+</div>
+</div>
+</div>
+<svg id="we-stage" viewBox="0 0 880 900" role="img" aria-label="吊运示意。虚线货箱为起点，实色货箱为终点，红色为拉力，蓝色为位移。">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#85b5b0"/><stop offset=".48" stop-color="#e8dfbe"/><stop offset=".75" stop-color="#f8c98a"/></linearGradient>
+<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#faaf4c"/><stop offset=".16" stop-color="#e87e35"/><stop offset="1" stop-color="#bd401f"/></linearGradient>
+<pattern id="truss" width="114" height="70" patternUnits="userSpaceOnUse"><path d="M0 0L57 70L114 0" stroke="#20464b" stroke-width="8" fill="none"/></pattern>
+<pattern id="rib" width="17" height="100" patternUnits="userSpaceOnUse"><path d="M5 0V100" stroke="#8e341f" stroke-width="5"/><path d="M9 0V100" stroke="#ffbf64" stroke-width="2"/></pattern>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".49" numOctaves="3" stitchTiles="stitch"/></filter>
+<marker id="navy" markerWidth="26" markerHeight="26" orient="auto" refX="23" refY="13" markerUnits="userSpaceOnUse"><path d="M0 1L25 13L0 25L6 13Z" fill="#083f57"/></marker>
+<marker id="red" markerWidth="27" markerHeight="27" orient="auto" refX="24" refY="13" markerUnits="userSpaceOnUse"><path d="M0 1L26 13L0 25L6 13Z" fill="#aa311d"/></marker>
+</defs>
+<rect width="880" height="900" fill="url(#sky)"/>
+<circle cx="420" cy="250" r="107" fill="#fff1be"/>
+<path fill="#f7edcf" opacity=".58" d="M0 294l166-16 67 11 147-4 118 12H0M880 176l-160-6-146 17h306"/>
+<path fill="#94b4a8" d="M0 435L68 415L109 453L170 431L295 520L468 476L582 531L752 416L790 435L880 352V900H0"/>
+<path fill="#faf0d3" d="M0 435L68 415L109 453L170 431L227 471L175 449L157 468L130 459L98 479L57 435ZM410 492L468 476L520 501L473 490L453 504ZM690 458L752 416L790 435L880 352V382L849 417L853 397L788 459L754 432L739 456L731 444Z"/>
+<g fill="#24565d"><path d="M719 245q13 -4 24 4q8 -13 24 -15q-13 7 -22 23Q737 249 719 245ZM767 221q11 -3 17 1q8 -10 18 -10q-9 4 -17 16Z"/></g>
+<path fill="#567f80" d="M0 300L57 368L109 465L183 567L274 608L340 593L430 650L543 621L640 564L715 577L880 424V900H0"/>
+<path fill="#316066" d="M0 300L34 432L99 510L66 503L196 639L111 603L263 755H0M880 424L803 549L829 531L749 649L640 707L880 724"/>
+<path fill="#174350" d="M0 520L123 666L276 753L412 793L634 757L880 605V900H0"/>
+<path fill="#092c36" d="M0 648L57 701L122 720L238 813L486 871L650 846L768 787L880 739V900H0"/>
+<rect width="880" height="900" opacity=".115" filter="url(#paper)"/>
+<path d="M0 0H880V72H0Z" fill="url(#truss)"/>
+<path d="M0 6H880M0 70H880" stroke="#12363c" stroke-width="15"/>
+<g id="trolley" transform="translate(600 0)">
+<path d="M-70 54H70V93L36 119H-36L-70 93Z" fill="#19383d"/>
+<path d="M-57 69H57V89H-57Z" fill="#f4b650"/>
+<circle cx="-39" cy="51" r="18" fill="#142d34"/><circle cx="39" cy="51" r="18" fill="#142d34"/>
+<path id="rope" stroke="#172e30" stroke-width="5" d="M-5 116V450M5 116V450"/>
+</g>
+<g id="origin" transform="translate(200 450)" fill="none" stroke="#153b41" stroke-width="3" stroke-dasharray="9 7">
+<path d="M-90 56L0 0L90 56M-98 56H98V149H-98Z" fill="#f2e6bf" fill-opacity=".52"/>
+</g>
+<g id="we-load" transform="translate(600 450)" stroke="#402c24" stroke-width="4">
+<path d="M-90 56L0 0L90 56" fill="none"/>
+<rect x="-98" y="56" width="196" height="93" fill="url(#steel)"/>
+<rect x="-90" y="66" width="180" height="74" fill="url(#rib)" stroke="none"/>
+<path d="M-96 59H96M-96 145H96" stroke="#ffbf63" stroke-width="5"/>
+<rect x="-16" y="-24" width="32" height="22" rx="6" fill="#ffa643"/>
+<circle r="8" fill="#fff1bc"/>
+</g>
+<g class="projection" stroke="#9a331f" stroke-width="4" fill="none">
+<path id="height-guide" stroke-dasharray="9 8"/><path id="height-line"/>
+</g>
+<path d="M200 450V235" stroke="#aa311d" stroke-width="7" marker-end="url(#red)"/>
+<path id="displacement" d="M200 450H584" stroke="#083f57" stroke-width="7" marker-end="url(#navy)"/>
+<path id="angle" fill="none" stroke="#143c44" stroke-width="4"/>
+<circle cx="200" cy="450" r="8" fill="#0a303a"/>
+<g class="symbols"><text x="180" y="205" fill="#aa311d">F</text><text id="s-label" x="415" y="412">s</text><text id="theta" x="257" y="397">θ</text><text id="dh" class="projection" x="80" y="345">Δh</text></g>
+<g class="dist"><text x="400" y="414" text-anchor="middle">4 m</text></g>
+</svg>
+</section></div></div>
+<script type="module" src="./work.js"></script></body></html>
