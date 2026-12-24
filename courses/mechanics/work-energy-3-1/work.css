@@ -1,0 +1,39 @@
+#we-3-1-01{background:#0b2831;color:#f7f1df;font:40px/1.52 "Noto Serif CJK SC","Songti SC",serif}
+#we-3-1-01 *{box-sizing:border-box}
+#we-stage{position:absolute;right:0;top:0;width:880px;height:900px;max-width:none;max-height:none;margin:0}
+#we-stage text{fill:#083f57;stroke:#f1e9ce;stroke-width:6;paint-order:stroke;stroke-linejoin:round;font:bold italic 52px Georgia,serif}
+#we-stage .dist text{font:46px Georgia,serif}
+#we-stage text:first-child,#we-stage #dh{fill:#922d1c}
+#we-stage .dist text{fill:#083f57}
+#we-3-1-01 .words{position:absolute;inset:70px auto auto 62px;width:605px}
+#we-label{font:27px/1.4 "Noto Sans CJK SC",sans-serif;letter-spacing:2px;color:#a9c9c5;border-bottom:1px solid #568185;padding-bottom:22px}
+#we-3-1-01 h1{font:600 72px/1.38 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:2px;margin:40px 0 34px}
+#we-3-1-01 p{margin:22px 0;text-wrap:pretty}
+#we-3-1-01 .katex{font-size:1.08em}
+#we-3-1-01 #we-predict,#we-3-1-01 .ask,#we-3-1-01 .answer,#we-3-1-01 .panel{border-top:1px solid #568185;padding-top:20px;margin-top:32px}
+#we-3-1-01 #we-predict,#we-formula,#we-ask,#we-result,#we-height,#work{color:#ffda91}
+#we-3-1-01 #we-formula,#we-3-1-01 #we-height{font-size:46px;margin:23px 0}
+#we-3-1-01 .answer p{margin:10px 0}
+#we-3-1-01 .answer{margin-top:24px;padding-top:14px}
+#we-3-1-01:not([data-step="0"]) :is(.opening,.dist),
+#we-3-1-01:not([data-step="1"]) .ask,
+#we-3-1-01:not([data-step="2"]) .answer,
+#we-3-1-01:not([data-step="3"]) :is(.explore,.projection),
+#we-3-1-01:is([data-step="0"],[data-step="3"]) .we-definition,
+#we-3-1-01[data-step="0"] :is(#s-label,#theta,#angle){display:none}
+#we-3-1-01 .panel>div{display:flex;justify-content:space-between;align-items:center;font:40px Georgia,serif}
+#we-3-1-01 .panel input{margin:16px 0;width:100%;height:34px;cursor:pointer;accent-color:#ffcf7e}
+#we-3-1-01 .choices button{background:none;cursor:pointer;border:1px solid #88b6b5;color:inherit;border-radius:6px;font:40px/1.5 "Noto Sans CJK SC",sans-serif;width:30%;padding:4px 0}
+#we-3-1-01 .choices button:is(:hover,[aria-pressed=true]){background:#ffda91;color:#122932}
+#we-3-1-01 .panel :focus-visible{outline:4px solid #fff}
+
+#we-3-1-01 .we-definition h1{margin:30px 0 24px}
+#we-3-1-01 .we-definition p{margin:15px 0}
+#we-3-1-01 .panel{margin-top:22px}
+#we-3-1-01 .panel input{margin:12px 0}
+#we-3-1-01 #we-predict{font-size:40px}
+#we-stage #displacement{filter:drop-shadow(0 0 2px #fff4ca)}
+
+#we-3-1-01 .answer #we-note{line-height:1.45}
+#we-3-1-01 #we-ask{max-width:605px}
+#we-stage #s-label,#we-stage #dh{font-size:49px}
