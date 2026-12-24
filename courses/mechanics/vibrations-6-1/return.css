@@ -1,0 +1,31 @@
+#mv-6-1-01{
+  --serif:"Songti SC","Noto Serif CJK SC","SimSun",serif;
+  --amber:#ffd594;
+  color:#f6f3e7;font-family:var(--serif);background:radial-gradient(ellipse at 53% 38%,#163c45 0%,#0b2430 38%,#06151f 82%);
+}
+#mv-6-1-01 header{position:absolute;left:86px;right:86px;top:57px;display:flex;justify-content:space-between;color:#b4d1d4;font:26px/1.3 var(--serif);letter-spacing:2px}
+#mv-6-1-01 h1{position:absolute;left:82px;top:110px;font:600 70px/1.3 var(--serif);letter-spacing:2px}
+#mv-6-1-01 svg{display:block;overflow:visible}
+#mv-6-1-01 .apparatus{position:absolute;top:202px;width:1600px;height:340px}
+#mv-6-1-01 svg text{font:italic 41px Georgia,"Times New Roman",serif;fill:#d6e9e7;text-anchor:middle}
+#mv-6-1-01 #v-label{fill:var(--amber);font-size:45px}
+#mv-6-1-01 .reading{position:absolute;left:88px;top:557px}
+#mv-6-1-01 h2{font:600 48px/1.4 var(--serif);color:var(--amber);margin-bottom:18px}
+#mv-6-1-01 p{font:400 41px/1.55 var(--serif)}
+#mv-6-1-01 i{font-family:Georgia,serif}
+#mv-6-1-01 .trace{position:absolute;left:766px;top:546px;width:750px;height:288px}
+#mv-6-1-01 .trace text{font-size:33px}
+#mv-6-1-01 .times text{font-style:normal}
+#mv-6-1-01 .return-controls{position:absolute;top:806px;left:88px;width:605px;display:flex;align-items:center;gap:22px}
+#mv-6-1-01 button{font:500 30px/1.6 "PingFang SC","Noto Sans CJK SC",sans-serif;cursor:pointer;background:none;color:#c1dada;border:0;padding:0;white-space:nowrap}
+#mv-6-1-01 #run{color:var(--amber);border-bottom:2px solid}
+#mv-6-1-01 button:hover{color:white}
+#mv-6-1-01 input{flex:1;min-width:0;height:36px;cursor:pointer;accent-color:#ffcc86}
+#mv-6-1-01 output{font:32px/1.5 Georgia,serif;min-width:98px;color:#ffdc9e;font-variant-numeric:tabular-nums}
+#mv-6-1-01 .reading>div{display:none}
+#mv-6-1-01[data-step="0"] #start-copy,#mv-6-1-01[data-step="1"] #half-copy,
+#mv-6-1-01[data-step="2"] #full-copy,#mv-6-1-01[data-step="moving"] #motion-copy{display:block}
+#mv-6-1-01 header span:last-child{color:var(--amber);font-size:32px;line-height:1}
+#mv-6-1-01 #clock{appearance:none;background:transparent}
+#mv-6-1-01 #clock::-webkit-slider-runnable-track{background:#71919b;height:6px;border-radius:5px}
+#mv-6-1-01 #clock::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:#ffd594;margin-top:-10px}
