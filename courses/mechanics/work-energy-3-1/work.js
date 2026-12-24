@@ -1,3 +1,4 @@
+import { mountTrace } from './trace.js';
 import { mountQuadrant } from './quadrant.js';
 import { mountLift } from './lift.js';
 import { mountProjection } from './projection.js';
@@ -50,3 +51,5 @@ mountProjection(deck);
 mountLift(deck);
 
 mountQuadrant(deck);
+
+mountTrace(deck);
