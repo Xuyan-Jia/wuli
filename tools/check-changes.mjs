@@ -1,3 +1,6 @@
+
+// QA branch only: capture chapter 7 directory.
+await import('../courses/mechanics/mechanical-waves/qa.mjs');
 // Route a push to the chapter(s) that own the edited files.
 // Use a range for a multi-commit push or PR, and the parent for a new branch.
 import {execFileSync} from 'node:child_process';
