@@ -1,30 +1,13 @@
 import {textRenderer,wrapper} from './text.js';
-import { emptyLayout, endpoint, fonts, isLayout } from './schema.js';
+import { emptyLayout, endpoint, fonts, isLayout, layoutFiles } from './schema.js';
 
 const idPattern=/^[a-zA-Z_][a-zA-Z0-9_.:-]{0,95}$/;
-const storage={
-  'vibrations-6-1':()=>import('../../courses/mechanics/vibrations-6-1/layout.overrides.json'),
-  'vibrations-6-2':()=>import('../../courses/mechanics/vibrations-6-2/layout.overrides.json'),
-  'kinematics-1-5':()=>import('../../courses/mechanics/kinematics-1-5/layout.overrides.json'),
-  'kinematics-1-4':()=>import('../../courses/mechanics/kinematics-1-4/layout.overrides.json'),
-  'kinematics-1-3':()=>import('../../courses/mechanics/kinematics-1-3/layout.overrides.json'),
-  'kinematics-1-2':()=>import('../../courses/mechanics/kinematics-1-2/layout.overrides.json'),
-  'kinematics-1-1':()=>import('../../courses/mechanics/kinematics-1-1/layout.overrides.json'),
-  'thin-film':()=>import('../../courses/optics/thin-film/layout.overrides.json'),
-};
+const layouts=import.meta.glob('/courses/*/*/layout.overrides.json');
 export const isSVGPart = el => el instanceof SVGElement && !(el instanceof SVGSVGElement);
 
-export function findCourse(slides) {
-  const id=slides[0]?.id;
-  if(id==='mk-6-1-01') return 'vibrations-6-1';
-  if(id==='mk-6-2-01') return 'vibrations-6-2';
-  if(id==='mk-1-5-01') return 'kinematics-1-5';
-  if(id==='mk-1-4-01') return 'kinematics-1-4';
-  if(id==='mk-1-3-01') return 'kinematics-1-3';
-  if(id==='mk-1-2-01') return 'kinematics-1-2';
-  if(id==='mk-1-1-01') return 'kinematics-1-1';
-  if(id==='l4-opening-01') return 'thin-film';
-  return null;
+export function findCourse() {
+  const dir=location.pathname.replace(/index\.html$/,'');
+  return Object.keys(layoutFiles).find(id=>dir.endsWith('/'+layoutFiles[id].split('/').slice(0,-1).join('/')+'/')) || null;
 }
 
 export function elementKey(el,slide) {
@@ -65,7 +48,7 @@ export async function getLayout(course) {
       if(!isLayout(saved.layout)) throw Error('排版记录格式不正确');
       return saved;
     }
-    const module=await storage[course]();
+    const module=await layouts['/'+layoutFiles[course]]();
     if(!isLayout(module.default)) throw Error('排版记录格式不正确');
     return {layout:module.default,revision:null};
   } catch(error){

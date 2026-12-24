@@ -32,7 +32,7 @@ function bind(target, link, title) {
     });
 }
 for (const link of document.querySelectorAll('.chapter-sections a[href]')) {
-    if (link.textContent.includes('待发布')) continue;
+    if (link.dataset.status!=='published') continue;
     const number = link.querySelector('.chapter-number').textContent.trim();
     const name = link.querySelector('[class$="-section-title"]').textContent.trim();
     bind(link, link, number + ' ' + name);
@@ -58,6 +58,16 @@ menu.onclick = async () => {
     busy = true;
     notice('正在生成 ' + title + ' · 16∶9 PDF…');
     try {
+        if (import.meta.env.MODE === 'release') {
+            const file = document.createElement('a');
+            file.href = new URL('lesson.pdf', link.href).href;
+            file.download = title.replace(/[\\/:*?"<>|]/g, '') + '.pdf';
+            document.body.append(file);
+            file.click();
+            file.remove();
+            notice('正在下载 ' + file.download, 4500);
+            return;
+        }
         const path = new URL(link.href).pathname;
         const response = await fetch('/__wuli/section-pdf?lesson=' + encodeURIComponent(path), {
             method:'POST', headers:{'X-Wuli-Export':'pdf'}

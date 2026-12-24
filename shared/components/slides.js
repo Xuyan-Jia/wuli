@@ -1,3 +1,4 @@
+import 'virtual:wuli-fonts.css';
 import Reveal from 'reveal.js';
 import renderMathInElement from 'katex/contrib/auto-render';
 import { findCourse, getLayout, layoutApplier } from '../editor/overrides.js';
@@ -30,7 +31,7 @@ export async function createSlides(options = {}) {
     });
     await deck.initialize();
     const slides = deck.getSlides();
-    const course = findCourse(slides);
+    const course = findCourse();
     const applier = layoutApplier(slides);
     const saved = await getLayout(course);
     applier.apply(saved.layout);

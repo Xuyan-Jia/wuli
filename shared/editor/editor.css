@@ -94,3 +94,9 @@ body.we-armed .we-outline,body.we-armed .we-outline .we-resize {pointer-events:n
 .we-outline.we-picking,.we-outline.we-picking .we-resize{pointer-events:none}
 body.we-active .reveal.we-picking,body.we-active .reveal.we-picking *{-webkit-user-select:text!important;user-select:text!important;cursor:text!important}
 ::highlight(wuli-selection){background-color:rgba(62,156,255,.42)}
+.we-panel .we-font-search {margin:9px 0 5px}
+.we-panel .we-sample {
+  background:#ebece2;color:#203f3a;border-left:3px solid #7b9b90;
+  margin:7px 0 9px;padding:7px 9px;font-size:18px;line-height:1.35;
+  overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
+}
