@@ -1,0 +1,25 @@
+.reveal .slides .crank{background:#f7f0de;color:#142f34;text-align:left;font:34px/1.52 "PingFang SC","Noto Sans CJK SC",sans-serif}
+.crank *{box-sizing:border-box}
+.crank [hidden]{display:none!important}
+.ck-meta{position:absolute;top:35px;left:66px;right:66px;padding-bottom:14px;border-bottom:2px solid #23434a;color:#2b5157;font-size:24px;letter-spacing:3px}
+.ck-meta span{float:right}
+.reveal .crank h1{position:absolute;top:105px;left:60px;font:700 76px/1.3 "Zhuque Fangsong","Songti SC",serif;letter-spacing:2px}
+.ck-machine{position:absolute;left:32px;top:215px;width:860px}
+.ck-machine canvas{display:block;width:860px;height:500px}
+.ck-bar,.ck-values,.ck-vote{display:flex;gap:18px;align-items:center}
+.ck-bar,.ck-values{margin:0 36px;justify-content:space-between}
+.ck-values{font-size:27px;margin-top:15px;font-variant-numeric:tabular-nums}
+.ck-values output{color:#a43017;font-size:32px}
+.ck-bar input{flex:1;accent-color:#b43718;cursor:ew-resize}
+.crank button{line-height:1.4;font-family:inherit;font-size:28px;background:#153d42;color:#fff8e2;padding:9px 20px;border:0;border-radius:5px;cursor:pointer}
+.crank button:hover,.crank button[aria-pressed=true]{background:#ae351a}
+.ck-story{position:absolute;left:924px;width:620px;top:244px}
+.reveal .crank h2{font:600 40px/1.4 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#a53118;margin:0 0 24px}
+.reveal .crank p{margin:18px 0;font:inherit}
+.crank strong{display:block;color:#994024;font:500 37px/1.55 serif;margin:21px 0}
+.crank .katex{font-size:1.08em}
+.crank small{display:block;font:28px/1.55 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#31595b;margin:23px 0}
+.ck-vote{margin-top:32px}
+.crank .ck-proof p{font-size:30px}
+.crank .ck-proof strong{margin:12px 0;font-size:32px}
+.crank[data-step="3"] .ck-bar{visibility:hidden}

@@ -1,3 +1,4 @@
+import {bindCrank} from './crank.js';
 import {bindDisc} from './disc.js';
 import {bindPace} from "./pace.js";
 import {bindReel} from "./reel.js";
@@ -125,6 +126,7 @@ createSlides().then(deck=>{
   bindReel(deck);
   bindPace(deck);
   bindDisc(deck);
+  bindCrank(deck);
   function update(){
     stop();
     if(deck.getCurrentSlide()!==el)return;
