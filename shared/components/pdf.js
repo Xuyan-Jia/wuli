@@ -27,10 +27,9 @@ async function snapshot(container, slide, pages) {
     const doc = frame.contentDocument;
     doc.documentElement.lang = document.documentElement.lang;
     doc.documentElement.className = document.documentElement.className;
+    // Skip Reveal's paper theme, which forces every fragment visible.
+    doc.documentElement.classList.add('print-pdf');
     doc.body.className = document.body.className;
-    const base = doc.createElement('base');
-    base.href = document.baseURI;
-    doc.head.append(base);
     const styles = [...document.head.querySelectorAll('link[rel=stylesheet], style:not([data-pdf-ui])')];
     await Promise.all(styles.map(node => new Promise((resolve, reject) => {
         const copy = doc.importNode(node, true);

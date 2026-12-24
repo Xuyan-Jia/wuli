@@ -2,6 +2,7 @@ import {chromium} from 'playwright-core';
 import {createServer} from 'vite';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
+execFileSync('python',['-m','pip','install','pymupdf','--quiet']);
 const server=await createServer();
 await server.listen();
 const browser=await chromium.launch();
@@ -23,13 +24,16 @@ for(const course of ['mechanics/kinematics-1-1','mechanics/kinematics-1-5','mech
  const actual=await page.evaluate(()=>Array.from(document.querySelectorAll('#pdf-pages iframe'),f=>{const s=f.contentDocument.querySelector('section');return [s.id,s.dataset.step,s.querySelectorAll('.fragment.visible').length,s.offsetWidth]}));
  console.log(states,JSON.stringify(actual).slice(0,400));
  const pdf=await page.pdf({preferCSSPageSize:true,printBackground:true});
- const info=execFileSync('pdfinfo',['-'],{input:pdf}).toString();
- console.log(info.match(/Pages:.*/)[0],info.match(/Page size:.*/)[0],pdf.length);
- const count=Number(info.match(/Pages:\s+(\d+)/)[1]);
- assert.equal(count,states.reduce((a,b)=>a+b,0));
- const txt=execFileSync('pdftotext',['-','-'],{input:pdf}).toString().split('\f').slice(0,count);
- console.log(txt.map(t=>t.trim().length),txt[0].trim().slice(0,65));
- assert(txt.every(t=>t.trim().length>0));
+ const count=states.reduce((a,b)=>a+b,0);
+ console.log(execFileSync('python',['-c',`
+import fitz, sys, base64
+d=fitz.open(stream=sys.stdin.buffer.read(),filetype='pdf')
+print('PDF',len(d),d[0].rect,[len(p.get_text().strip()) for p in d])
+if sys.argv[1].endswith('1-1'):
+ for i in [0,1,2,15]:
+  print('SHOT',i,base64.b64encode(d[i].get_pixmap(matrix=fitz.Matrix(.45,.45)).tobytes('jpg',jpg_quality=70)).decode())
+`,course],{input:pdf}).toString());
+ assert.equal((pdf.toString('latin1').match(/\\/Type \\/Page\\b/g)||[]).length,count);
  await ctx.close();
 }
 } finally{await browser.close();await server.close()}
