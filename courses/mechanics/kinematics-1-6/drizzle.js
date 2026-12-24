@@ -92,7 +92,7 @@ function vectors(c,p,step,u){
   if(step===2){
     rect(0,0,860,500,'#04122994');
     const x=302,y=114,a=x+246,b=y+328;
-    arrow(x,y,x,b,ice);arrow(x,y,a,y,gold);arrow(a,y,x,b,mint);dot(x,y,8,'#fff');
+    arrow(x,y,x,b,ice);arrow(a,y,x,b,mint);arrow(x,y,a,y,gold);dot(x,y,8,'#fff');
     label('车对地　6',425,78,gold);label('雨对地　8',193,269,ice);
     label('雨对车',527,263,mint);label('单位　m/s',733,453,'#e0edf5');
   }
@@ -115,7 +115,9 @@ export function bindRain(deck){
   function draw(){
     const u=Number(slider.value),observer=train?u:0,h=(step===4?3:0)-observer;
     background(c,p,d,dx,dy,h);vectors(c,p,step,u);
-    get('.dz-top span').textContent=train?'车厢视角　→ '+u+' m/s':'站台视角';
+    get('.dz-top span').textContent=train?'车厢视角　'+(u?'→ ':'')+u+' m/s':'站台视角';
+    get('.dz-calc').textContent='√('+u+'² + 8²) ≈ '+Math.hypot(u,8).toFixed(1)+' m/s';
+    get('.dz-angle').textContent='arctan('+u+' / 8) ≈ '+(Math.atan2(u,8)*180/Math.PI).toFixed(1)+'°';
     get('.dz-row output').textContent='雨滴速率　'+Math.hypot(h,8).toFixed(1)+' m/s　 ·　'+(h===0?'竖直向下':(h<0?'向左偏 ':'向右偏 ')+(Math.atan2(Math.abs(h),8)*180/Math.PI).toFixed(1)+'°');
     get('.dz-adjust output').textContent=u.toFixed(1)+' m/s';
     get('.dz-hint').textContent=u===3?'正好！雨滴相对车厢没有水平运动。':u>3?'雨滴向左偏，试着减慢车速。':'雨滴向右偏，试着加快车速。';
@@ -124,7 +126,7 @@ export function bindRain(deck){
   function tick(now){
     const ds=Math.min(60,now-last)*.04,observer=train?Number(slider.value):0;
     last=now;d+=observer*ds;dx+=((step===4?3:0)-observer)*ds;dy+=8*ds;
-    draw();frame=requestAnimationFrame(tick);
+    background(c,p,d,dx,dy,(step===4?3:0)-observer);vectors(c,p,step,Number(slider.value));frame=requestAnimationFrame(tick);
   }
   function stop(){cancelAnimationFrame(frame);frame=0;run.textContent='播放'}
   function reset(){

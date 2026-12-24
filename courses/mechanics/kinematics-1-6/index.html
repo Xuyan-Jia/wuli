@@ -119,12 +119,12 @@
     <div class="dz-top"><span></span><button class="dz-play">播放</button></div>
     <div class="dz-row"><button class="dz-view">随车看</button><output></output><button class="dz-reset">复位</button></div>
     <div class="dz-adjust" hidden><label for="dz-u">车速 u</label><input id="dz-u" type="range" min="0" max="10" step=".5" value="6"><output></output></div>
-    <div class="dz-key">观察窗外自由下落的雨滴，忽略列车对气流的扰动。</div>
+    <div class="dz-key">雨滴匀速下落，忽略列车对气流的扰动。</div>
   </div>
   <div class="dz-story">
     <div>
       <h2>列车向右，雨滴往哪边落？</h2>
-      <p>站台上的人看见雨滴以 8 m/s 的速率竖直下落。列车向右匀速行驶，车速为 6 m/s。</p>
+      <p>雨滴对地竖直向下，速率为 8 m/s。<br>列车以 6 m/s 的速度向右匀速行驶。</p>
       <p>乘客从侧窗看，雨滴朝哪个方向运动？</p>
       <div class="dz-vote"><button>↙ 左下</button><button>↓ 竖直</button><button>↘ 右下</button></div>
       <small aria-live="polite">先选方向，再切换到车上观察。</small>
@@ -148,11 +148,11 @@
     </div>
     <div hidden>
       <h2>车上看，雨速有多大？</h2>
-      <p>车速为 6 m/s 时，两个分量互相垂直。用勾股定理求速率。</p>
-      <strong>\(|\vec v\,'|=\sqrt{6^2+8^2}=10\,\mathrm{m/s}\)</strong>
-      <p>以竖直向下为基准，向左偏转</p>
-      <strong>\(\displaystyle\theta=\arctan\frac{6}{8}\approx36.9^\circ\)</strong>
-      <small>拖动车速，看看雨线的倾角怎样变化。上面的算式保留 6 m/s 的对照值。</small>
+      <p>两速度分量垂直。以 m/s 为单位，</p>
+      <strong>\(|\vec v\,'|=\sqrt{u^2+8^2}\)</strong><div class="dz-calc"></div>
+      <p>雨线与竖直方向的夹角为</p>
+      <strong>\(\displaystyle\theta=\arctan\frac{u}{8}\)</strong><div class="dz-angle"></div>
+      <small>拖动车速。车速加倍，倾角也加倍吗？</small>
     </div>
     <div hidden>
       <h2>起风了，怎样让雨线竖直？</h2>

@@ -26,3 +26,5 @@
 .dz-vote button{font-size:30px}
 .drizzle[data-step="1"] strong{margin:14px 0}
 .drizzle[data-step="4"] .dz-story{font-size:32px}
+.drizzle[data-step="3"] strong{margin:15px 0}
+.dz-calc,.dz-angle{font-size:32px;color:#99ebeb;font-variant-numeric:tabular-nums}
