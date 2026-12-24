@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 900">
+ <defs>
+  <radialGradient id="light">
+   <stop stop-color="#ffd67f" stop-opacity=".85"/><stop offset=".46" stop-color="#ffaf55" stop-opacity=".25"/><stop offset="1" stop-color="#f4a85d" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="silk" cx=".46" cy=".44" r=".62">
+   <stop stop-color="#fffed5"/><stop offset=".53" stop-color="#ffe899"/><stop offset=".78" stop-color="#ffb459"/><stop offset="1" stop-color="#cd5326"/>
+  </radialGradient>
+  <pattern id="bamboo" width="15" height="14" patternUnits="userSpaceOnUse">
+   <path d="M0 0h15" stroke="#993812" opacity=".58" stroke-width="3"/>
+   <path d="M0 3h15" stroke="#fffcca" opacity=".48"/>
+  </pattern>
+  <path id="lamp" d="M361 345C190 378 179 568 361 608H449C631 568 620 378 449 345Z"/>
+ </defs>
+ <circle cx="405" cy="477" r="388" fill="url(#light)"/>
+ <path d="M0 61.173L405 295L810 61.173" stroke="#17212b" stroke-width="11" fill="none"/>
+ <path d="M0 58.173L405 292L810 58.173" stroke="#edc380" stroke-width="3" fill="none"/>
+ <path d="M405 298v47" stroke="#492e20" stroke-width="8"/>
+ <circle cx="405" cy="295" r="14" stroke="#dda962" stroke-width="6" fill="#261d1a"/>
+ <use href="#lamp" fill="url(#silk)"/>
+ <use href="#lamp" fill="url(#bamboo)"/>
+ <g fill="none" stroke="#ae431f" opacity=".42" stroke-width="2">
+  <path d="M367 345C250 370 241 582 367 607M443 345C560 370 569 582 443 607"/>
+  <path d="M384 345C345 385 345 571 384 607M426 345C465 385 465 571 426 607"/>
+ </g>
+ <g fill="#512b24" stroke="#bd6f34" stroke-width="3">
+  <rect x="350" y="327" width="110" height="21" rx="4"/>
+  <rect x="350" y="604" width="110" height="20" rx="4"/>
+ </g>
+ <path d="M405 625v34" stroke="#f1974d" stroke-width="4"/>
+ <circle cx="405" cy="648" r="8" fill="#f29548"/>
+ <path d="M400 655h10l9 69-28-3Z" fill="#b73d23"/>
+ <path d="M404 657l-4 62M408 657l4 65" stroke="#f68d47" stroke-width="3"/>
+ <path d="M362 814h89m-115 9h98m-66 7h104m-129 8h69m-18 10h54m-86 10h46m-31 14h52m-9 12h34" stroke="#ffcf77" stroke-width="4" opacity=".74"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 900">
+ <defs>
+  <linearGradient id="dusk" x2="0" y2="1">
+   <stop stop-color="#071929"/><stop offset=".64" stop-color="#144654"/><stop offset=".87" stop-color="#497478"/><stop offset="1" stop-color="#0b2838"/>
+  </linearGradient>
+  <pattern id="water" width="350" height="42" patternUnits="userSpaceOnUse">
+   <path d="M10 13h79m15-5h94m74 17h77M30 2h14m19 36h145m88-22h21M32 26h160" stroke="#94c7b5" stroke-width="2" opacity=".27"/>
+  </pattern>
+  <pattern id="village" width="110" height="98" patternUnits="userSpaceOnUse">
+   <path fill="#092734" d="M5 98V33h98v65ZM0 35Q19 33 53 3Q90 34 110 35L92 43H18Z"/>
+   <path stroke="#ffbc66" stroke-width="8" d="M25 56h11m12 0h11m12 0h11"/>
+  </pattern>
+ </defs>
+ <rect width="810" height="900" fill="url(#dusk)"/>
+ <path stroke="#fff5ce" stroke-width="3" stroke-linecap="round" opacity=".64" d="M77 84h.2M133 54h.2M166 189h.2M93 270h.2M620 57h.2M722 219h.2M525 128h.2M255 104h.2M439 70h.2M59 572h.2M744 545h.2M671 486h.2M154 441h.2M282 603h.2M480 200h.2M710 352h.2M133 615h.2M238 264h.2"/>
+ <path fill="#21525c" d="M0 606L119 684L208 645L355 732L536 690L616 643L685 665L810 583V820H0Z"/>
+ <path fill="#103946" d="M0 652Q130 686 226 749L454 793L614 738L810 661V813H0Z"/>
+ <path fill="url(#village)" d="M0 686h320v98H0zM510 686h300v98H510z"/>
+ <path fill="#071d2a" d="M0 776L394 796L810 772V812H0Z"/>
+ <path fill="#0b2a39" d="M0 810H810V900H0Z"/>
+ <path fill="url(#water)" d="M0 807H810V900H0Z"/>
+</svg>

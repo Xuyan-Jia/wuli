@@ -1,3 +1,4 @@
+import {bindBalance} from './balance.js';
 import {bindTrain} from './train.js';
 import {bindIncline} from './incline.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -71,6 +72,7 @@ try {
   bindPuck(deck);
   bindIncline(deck);
   bindTrain(deck);
+  bindBalance(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 } catch (error) {
   document.documentElement.dataset.wuliStartup = 'error';

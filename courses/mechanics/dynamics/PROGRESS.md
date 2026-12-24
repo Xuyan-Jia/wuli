@@ -47,6 +47,19 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 1. 近似以地面为惯性系，车厢相对地面沿水平直线匀速平动。忽略振动和气流，箱子与车厢相对静止。两系在计时中点重合，车厢系中地面位移与地面系中车厢位移反号。图为侧视示意，太阳视为远景。
 2. 以箱子为质点。重力和支持力作用于同一物体，二者平衡，不能当作第三定律的作用力与反作用力。直接指出「合力为零」并不要求每一个力都等于零。
 3. 强调第一定律既说明惯性系的存在，也说明合力为零时速度矢量不变。一次观察不能判定某参考系为惯性系，需对任意自由质点成立。此处采用牛顿力学近似。
-4. 质量量度惯性，惯性不是物体受到的一种力。下一页建议用两组具体受力图引出质点平衡及其分量式，再过渡到非零合力与动量变化。
+4. 质量量度惯性，惯性不是物体受到的一种力。P04 以纸灯引出质点平衡及其分量式。
 
 原创 SVG 山谷和车厢。课堂设计参考 [OpenStax 第一律](https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law)、[UCI 列车参考系讲义](https://webapps.ps.uci.edu/~cyu/p51A/LectureNotes/Chapter1/html_version/Chapter1.html)、[The Physics Classroom 受力教学活动](https://www.physicsclassroom.com/class/newtlaws/Lesson-1) 与[惯性教学视频](https://www.youtube.com/watch?v=cBUf-QGrK2I)。色块、远山和横向构图参考美国国会图书馆的[铁路旅行海报](https://www.loc.gov/item/2018646001/)与[落基山列车图](https://www.loc.gov/pictures/item/2011645309/)。未嵌入第三方图像或音视频。
+
+### P04 质点的平衡条件
+
+对应教材第 26 页式（2.1）、（2.2）。上一页的行李箱有两个平衡力，这一页增加到三个。纸灯题为原创课堂判断题。习题册第 3 题涉及电梯与滑轮，留到第二定律后处理。
+
+1. 纸灯、吊环和挂饰整体视为质点。两轻绳对称，夹角均从水平线量起。请学生判断每根绳的拉力是不是灯重的一半。
+2. 近似取地面为惯性系，列平衡矢量式和三分量式。先于讨论具体的坐标投影说明三个力都在纸面内，垂直纸面的分量分别为零。
+3. 取水平向右为 x 正方向，竖直向上为 y 正方向。两拉力的水平分量抵消，竖直分量各为 6 N。30° 时每根绳的拉力为 12 N。
+4. 拖动滑杆比较一组独立的静止构型。力矢量按每牛顿 14 个逻辑像素绘制，读数保留一位小数，几何计算使用未舍入值。倾角 15° 至 60°。趋近水平时所需拉力趋于无穷，完全水平时没有有限拉力可使灯平衡。仅作理想模型讨论。
+
+图形为原创 SVG。参考 [OpenStax 受力分析](https://openstax.org/books/university-physics-volume-1/pages/6-1-solving-problems-with-newtons-laws)、[交通灯静力学演示](https://www.youtube.com/watch?v=8DDEtDuw4zM)的角度辨别和 [PhET 矢量相加](https://phet.colorado.edu/en/simulations/vector-addition) 的分量显示。灯罩取材于[野口勇纸灯](https://www.moma.org/collection/works/2728)的透光结构，水面与夜色借鉴[广重两国桥夜景](https://collections.artsmia.org/art/64859/fireworks-at-ryogoku-bridge-utagawa-hiroshige)的明暗层次。未嵌入外部作品。
+
+下一页转入牛顿第二定律。先问合力不为零时运动状态怎样改变，再引入动量及其变化率。
