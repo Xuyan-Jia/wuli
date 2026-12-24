@@ -1,0 +1,26 @@
+#mw-7-1-11 {
+  --gold:#ffd08a;--ice:#96e7df;background:radial-gradient(ellipse at 34% 45%,#103547,#061725 75%);
+  color:#fff9ec;font-family:'Noto Serif CJK SC','Songti SC',serif;overflow:hidden
+}
+#mw-7-1-11 header {position:absolute;inset:42px 85px auto;display:flex;justify-content:space-between;
+  font:26px/1.5 var(--r-main-font);color:var(--ice);letter-spacing:2px}
+#mw-7-1-11 h2 {position:absolute;left:82px;top:95px;font-size:66px;letter-spacing:2px}
+#mw-7-1-11 .em-rho {position:absolute;right:85px;top:114px;font-size:40px}
+#mw-7-1-11 canvas {position:absolute;left:0;top:220px;width:1000px;height:420px;max-height:none;max-width:none;pointer-events:none}
+#mw-7-1-11 .em-dir {position:absolute;top:193px;left:85px;font:40px/1.3 var(--r-main-font);color:var(--ice)}
+#mw-7-1-11 .em-panels {position:absolute;left:974px;top:218px;width:566px;font-size:40px;line-height:1.5}
+#mw-7-1-11 .em-panels h3 {font-size:54px;color:var(--gold);margin-bottom:8px}
+#mw-7-1-11 .em-panels .em-math {display:flex;align-items:center;height:184px;font-size:55px;color:var(--ice)}
+#mw-7-1-11 .em-controls {position:absolute;inset:646px 85px auto;
+  font:40px/1.45 var(--r-main-font);display:flex;align-items:center;gap:38px;color:var(--ice)}
+#mw-7-1-11 button {background:none;color:inherit;border:0;font:inherit;cursor:pointer;padding:0}
+#mw-7-1-11 button:hover {color:white}
+#mw-7-1-11 input {flex:1;accent-color:var(--gold);cursor:ew-resize;height:54px}
+#mw-7-1-11 output {font:44px KaTeX_Main,serif;color:var(--gold);width:246px}
+#mw-7-1-11 .em-copy {position:absolute;inset:737px 85px auto;border-top:1px solid #62939b;font-size:43px;line-height:1.45;padding-top:21px}
+#mw-7-1-11 strong {color:var(--gold)}
+#mw-7-1-11 .em-copy p,#mw-7-1-11 .em-panels>div {display:none}
+#mw-7-1-11[data-step="0"] :is(.em-copy,.em-panels)>:nth-child(1),
+#mw-7-1-11[data-step="1"] :is(.em-copy,.em-panels)>:nth-child(2),
+#mw-7-1-11[data-step="2"] :is(.em-copy,.em-panels)>:nth-child(3) {display:block}
+#mw-7-1-11 .em-steps {position:absolute;opacity:0;pointer-events:none}
