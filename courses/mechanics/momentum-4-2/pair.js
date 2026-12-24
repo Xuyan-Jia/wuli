@@ -1,3 +1,4 @@
+import {bindBeam} from './beam.js';
 import {bindTug} from './tug.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
@@ -109,6 +110,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('pagehide',stop);
 createSlides().then(deck=>{
   bindTug(deck);
+  bindBeam(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;
