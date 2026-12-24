@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./bearing.css">
   <link rel="stylesheet" href="./slope.css">
   <link rel="stylesheet" href="./reversal.css">
+  <link rel="stylesheet" href="./record.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -592,6 +593,72 @@
   </div>
   <div class="rb8-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">第一步从反转时刻开始，复位后看完整过程。外弧的方向表示转向，张角按角速率缩放。第二步从 1 s 与 3 s 两点读斜率。直线的割线和切线重合，故此例中平均角加速度等于任一时刻的瞬时角加速度。第三步两个画面是同一刚体不同时段的回放，点击复位后从各自片段起点播放。角速度不为零时，ω 与 α 同号则角速率增大，异号则减小。零点需比较前后，角速度为零本身不足以判定反转。定轴转动时整个刚体共用一个角速度和一个角加速度。</aside>
+</section>
+<section class="cover" id="rb-5-1-09" data-background-color="#f5eedc" data-step="0">
+  <p id="rb9-folio">第五章　 /　 § 5.1　刚体和刚体的基本运动</p>
+  <div class="rb9-first">
+    <h2 id="rb9-title">同一张唱片，<br>谁跑得更快？</h2>
+    <p id="rb9-stem">唱片顺时针匀速转动。<br>两点到转轴的距离分别为</p>
+    <p id="rb9-radii">\(r_A=6\,\mathrm{cm}\)，\(r_B=12\,\mathrm{cm}\)。</p>
+    <p id="rb9-ask">哪一点的速率更大？</p>
+    <div id="rb9-quiz" data-no-advance><button>A 点</button><button>B 点</button><button>一样大</button></div>
+    <p id="rb9-note" aria-live="polite">想一想，两点转一圈各需多久？</p>
+  </div>
+  <div class="rb9-second">
+    <h2 id="rb9-rpm">每分钟 45 转</h2>
+    <p id="rb9-convert">转一圈是 \(2\pi\,\mathrm{rad}\)。<br>每分钟转 \(45\) 圈，<br>每秒就转 \(0.75\) 圈。</p>
+    <p id="rb9-omega">\(|\omega|=2\pi\times\dfrac{45}{60}=\dfrac{3\pi}{2}\,\mathrm{rad/s}\)</p>
+    <p id="rb9-sign">取逆时针为正，唱片顺时针转。</p>
+    <p id="rb9-signed">\(\omega_A=\omega_B=-\dfrac{3\pi}{2}\,\mathrm{rad/s}\)</p>
+  </div>
+  <div class="rb9-third">
+    <h2 id="rb9-speed">半径加倍，速率呢？</h2>
+    <p id="rb9-tangent">速度沿圆周切线方向。<br>一圈走过 \(2\pi r\)，用时 \(T\)。</p>
+    <p id="rb9-formula">\(v=\dfrac{2\pi r}{T}=r\,|\omega|\)</p>
+    <div id="rb9-speeds" data-no-advance><button>\(33\tfrac13\) 转/分</button><button>\(45\) 转/分</button></div>
+    <p id="rb9-values"><span>\(v_A=\tfrac{20\pi}{3}\)，\(v_B=\tfrac{40\pi}{3}\)</span><span>\(v_A=9\pi\)，\(v_B=18\pi\)</span>　（cm/s）</p>
+    <p id="rb9-ratio">两档转速下，都有 \(v_B=2v_A\)。</p>
+  </div>
+  <svg id="rb9-record" viewBox="-360 -360 720 720" role="img" aria-label="从上方看顺时针旋转的唱片。内圈青色 A 点和外圈黄色 B 点在同一半径上，B 到轴的距离是 A 的两倍。">
+    <defs>
+      <radialGradient id="rb9-black"><stop stop-color="#080f19"/><stop offset=".67" stop-color="#1b232c"/><stop offset="1" stop-color="#0b1118"/></radialGradient>
+      <linearGradient id="rb9-light" x2="1" y2="1">
+        <stop offset="0" stop-color="#f5f1e8" stop-opacity=".04"/><stop offset=".48" stop-color="#a0b4c1" stop-opacity=".33"/><stop offset="1" stop-color="#fffbda" stop-opacity=".02"/>
+      </linearGradient>
+    </defs>
+    <circle cy="7" r="329" fill="#ab9578" opacity=".45"/>
+    <circle r="330" fill="url(#rb9-black)" stroke="#070e14" stroke-width="4"/>
+    <g id="rb9-grooves" fill="none"></g>
+    <g id="rb9-glints"></g>
+    <circle r="316" fill="none" stroke="#60676d" stroke-width="1.6"/>
+    <g id="rb9-paper">
+      <circle r="97" fill="#ed552c"/>
+      <path d="M-91 -27A95 95 0 0 1 91 -27Z" fill="#f4d8a4"/>
+      <path d="M-91 27A95 95 0 0 0 91 27Z" fill="#101f25"/>
+      <g id="rb9-rays" stroke="#ef5d2c" stroke-width="4"></g>
+      <circle r="23" fill="#fbdeaa"/>
+      <circle r="9" fill="#162435"/>
+    </g>
+    <circle r="132" stroke="#72ece4" class="rb9-orbit"/>
+    <circle r="264" stroke="#ffd569" class="rb9-orbit"/>
+    <g id="rb9-axis">
+      <path d="M12 0H264" stroke="#fff9e1" stroke-width="3.5" stroke-dasharray="8 7"/>
+      <g class="rb9-third">
+        <path id="rb9-va" fill="#72ece4"/>
+        <path id="rb9-vb" fill="#ffd569"/>
+      </g>
+    </g>
+    <g id="rb9-a"><circle r="26" fill="#72ece4"/><text y="14">A</text></g>
+    <g id="rb9-b"><circle r="26" fill="#ffd569"/><text y="14">B</text></g>
+  </svg>
+  <p id="rb9-slow">¼ 倍速</p>
+  <div id="rb9-controls" data-no-advance>
+    <button type="button" id="rb9-play">播放</button>
+    <input type="range" id="rb9-progress" min="0" max="360" value="0" aria-label="唱片一圈的演示进度">
+    <button type="button" id="rb9-reset">复位</button>
+  </div>
+  <div class="rb9-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">沿用上一页的正方向。唱片按半径 15 cm 的刚体建模。两点共用角速度，比较的是速率。先播放一圈，让学生沿两条轨迹比画路程。第二步补充一般换算：n 为每分钟转数的数值时，角速率为 πn/30 rad/s。第三步切换两种稳定转速，不模拟换挡过渡。演示按实际速度的四分之一慢放，读数为真实速率。两箭头从点心量起，长度采用同一比例。追问若把 A 移至轴心会怎样？轴心速率为零。对于非匀速转动也可用微元弧长关系推出瞬时速率。这里比较的是固定在唱片上的两点，不是唱针本身的移动。</aside>
 </section>
 </div></div>
 <script type="module" src="./wheel.js"></script>

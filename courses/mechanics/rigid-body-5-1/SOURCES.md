@@ -78,3 +78,11 @@
 - [OpenStax · University Physics, Vol. 1](https://upload.wikimedia.org/wikiversity/en/4/4e/Openstax_University_Physics_Volume_1-LR.pdf#page=507) 与 [Physics 11 · Angular Velocity and Angular Acceleration](https://www.youtube.com/watch?v=3lp7fyqNlu8) 用于比较有符号角速度与角加速度的教学表达。
 - [PhET · Ladybug Revolution](https://clixplatform.tiss.ac.in/softwares/DOER/PhET/en/simulation/rotation.html) 启发了同时操纵转盘、显示读数的练习，本页将同一次反转分段同步回放。
 - [Allen Memorial Art Museum · Rotoreliefs](https://allenartcollection.oberlin.edu/objects/12999/rotoreliefs-optical-discs) 启发了对旋转图案的研究。盘内曲线由原创贝塞尔曲线旋转排布，另加偏心金点标记实际朝向。全页未嵌入外部素材。
+
+## P09 · 同一张唱片，谁跑得更快？
+
+吴百诗《大学物理》上册第 85 页式（5.5）、第 86 页例 5.1 的转速单位及第五章课件第 20 页。以单独的匀速实例处理转速换算与速度大小。固定点半径为 6 cm 和 12 cm。选取每分钟 100/3 转及 45 转两档，按真实转速的四分之一慢放。两档均为理想稳定状态，切换时暂停，未模拟驱动电机的过渡过程。
+
+- [Demonstrating the Directions of Tangential Velocity and Acceleration](https://www.youtube.com/watch?v=rla0iIHEChs) 的唱盘标记实验启发了同时观察不同半径上两个点的设计。
+- [Physics Classroom · Circular Motion](https://www.physicsclassroom.com/getattachment/Teacher-Toolkits/Circular-Motion/Circular-Motion-PDF-Version/Circular-Motion.pdf) 收录的转盘互动用于参考转速控制与切向箭头的呈现方式。
+- [IVAM · Graphic Jazz](https://ivam.es/en/exposiciones/graphic-jazz-design-and-photography-on-jazz-records-1940-1968/) 的唱片装帧展启发了大字构图、黑色盘面与橙红中心标的色彩关系。盘纹和高光为原创 SVG 示意，没有使用唱片封面、录音、影像或外部图像。
