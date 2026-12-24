@@ -72,3 +72,13 @@
 波长取 140 逻辑像素，观察窗为 700 × 354。波源距窗中心从 4 个波长连续调至 128 个波长。每条波线通过同一源点，并在窗中心的竖线上截取固定高度。滑块不表示时间。文字提示的切换只服务于课堂演示，不能当作普适的远场界限。
 
 最外侧两条波线在中心竖线上的截距为 ±96，夹角为 2 arctan(96/R)。读数保留两位小数，描述所选两条波线的方向差，不代表相位误差。
+
+## §7.1 P07　截线是圆，波面一定是球面吗？
+
+补充参考课件第 8、11 页的柱面波，对照教材第 133 页 §7.1.3。原创辨析题，先从相同的截线猜波面，再转动视角验证，最后从波源的对称性解释。
+
+- [GeoGebra 球面截线](https://www.geogebra.org/m/thtsfj7w)、[圆柱截线](https://www.geogebra.org/m/nfr5smys)和[切割立体活动](https://www.geogebra.org/m/dxfzdpps)启发了先隐藏空间结构再验证猜想的操作。
+- [Penn State 圆柱辐射动画](https://www.acs.psu.edu/drussell/Demos/radiation/radiation.html)和[线声源演示视频](https://www.youtube.com/watch?v=EIDvNf5xYec)用于比较观察方向与轴向对称性。这里仅讨论理想无限长均匀同相线源，不把有限扬声器阵列直接等同于它。
+- [MOCA 收藏的 Ruth Asawa 金属丝雕塑](https://www.moca.org/artworks/untitled-hanging-two-lobed-interlocking-continuous-forms-within-forms)和 [Soto 的 Houston Penetrable](https://www.mfah.org/art/exhibitions/jesus-rafael-soto)启发了前后层次、透视叠线和改变观察角度的设计。全部图形由本节代码原创。
+
+球面与圆柱侧面半径均为 166 逻辑像素，截面均为 z = 0。沿 x 轴旋转观察坐标，正交投影到 (x, y cos θ − z sin θ)。金色圆是几何截线，投影随视角发生变化。网格不是波线。最后一步白箭头表示选取的波线，球面取平行于屏幕且过球心的截面展示径向方向。

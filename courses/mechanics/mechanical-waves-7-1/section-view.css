@@ -1,0 +1,34 @@
+#mw-7-1-07 {
+  --aqua:#9fe6e1;--gold:#ffd28c;color:#fff8ea;
+  background:radial-gradient(ellipse at 50% 45%,#113647,#071924 76%);
+  font-family:'Noto Serif CJK SC','Songti SC',serif;overflow:hidden
+}
+#mw-7-1-07 header {position:absolute;inset:42px 85px auto;display:flex;justify-content:space-between;
+  color:var(--aqua);font:26px/1.5 var(--r-main-font);letter-spacing:2px}
+#mw-7-1-07 h2 {position:absolute;left:82px;top:95px;font-size:66px;letter-spacing:2px}
+#mw-7-1-07 .cv-stage {position:absolute;top:183px;left:0;width:1600px;height:450px}
+#mw-7-1-07 canvas {width:1600px;height:450px;max-width:none;max-height:none}
+#mw-7-1-07 .cv-label {position:absolute;top:185px;left:81px;width:161px;line-height:1.45;font-size:48px;text-align:center}
+#mw-7-1-07 .cv-right {left:820px}
+#mw-7-1-07 .cv-label p,#mw-7-1-07 .cv-copy p {display:none}
+#mw-7-1-07[data-view="0"] :is(.cv-label,.cv-copy) p:first-child,
+#mw-7-1-07[data-view="1"] :is(.cv-label,.cv-copy) p:nth-child(2),
+#mw-7-1-07[data-view="2"] .cv-label p:last-child,
+#mw-7-1-07[data-view="2"][data-axial="false"] .cv-copy p:nth-child(3),
+#mw-7-1-07[data-view="2"][data-axial="true"] .cv-copy p:last-child {display:block}
+#mw-7-1-07 .cv-tools {position:absolute;inset:646px 85px auto;display:flex;align-items:center;gap:24px;
+  font:40px/1.4 var(--r-main-font)}
+#mw-7-1-07 .cv-tools span {color:var(--aqua)}
+#mw-7-1-07 label {margin-right:30px}
+#mw-7-1-07 input {flex:1;height:44px;cursor:ew-resize;accent-color:var(--gold)}
+#mw-7-1-07 button {font:inherit;color:var(--aqua);background:none;border:0;padding:4px 0;cursor:pointer}
+#mw-7-1-07 #cv-surface {display:flex;align-items:center;gap:16px;border-left:1px solid #54828a;padding-left:40px;margin:0 20px}
+#mw-7-1-07 #cv-surface:before {content:"";width:62px;height:34px;border-radius:24px;background:radial-gradient(circle at 17px 17px,white 12px,transparent 13px),#57747c}
+#mw-7-1-07 #cv-surface[aria-pressed=true]:before {background:radial-gradient(circle at 45px 17px,white 12px,transparent 13px),#008879}
+#mw-7-1-07 button:hover {color:var(--gold)}
+#mw-7-1-07 :focus-visible {outline:3px solid var(--gold);outline-offset:4px}
+#mw-7-1-07 .cv-copy {position:absolute;inset:743px 85px auto;padding-top:19px;border-top:1px solid #62939b;font-size:46px;line-height:1.45}
+#mw-7-1-07 strong {color:var(--gold);font-weight:600}
+#mw-7-1-07 .cv-steps {opacity:0;position:absolute;pointer-events:none}
+#mw-7-1-07 .cv-model {display:none;position:absolute;right:85px;top:117px;color:var(--gold);font:40px/1.4 var(--r-main-font)}
+#mw-7-1-07[data-view="2"] .cv-model {display:block}
