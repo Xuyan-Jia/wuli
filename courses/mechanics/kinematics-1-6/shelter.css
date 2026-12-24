@@ -22,3 +22,5 @@
 .shelter small,.sh-hint,.sh-calc{display:block;color:#c1dcdf;font:29px/1.54 "PingFang SC","Noto Sans CJK SC",sans-serif;margin:23px 0}
 .sh-calc,.sh-hint{color:#8eeedf;font-size:31px}
 .sh-vote button{min-width:142px;font-size:30px}
+.shelter[data-step="3"] .sh-row label{margin-left:auto}
+.shelter[data-step="3"] .sh-row output{margin-right:auto}

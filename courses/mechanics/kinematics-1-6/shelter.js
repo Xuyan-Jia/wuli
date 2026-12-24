@@ -89,7 +89,7 @@ function render(c,p,scene,step,u,length,travel,fall){
     path([[X,top],[X,Y],[edge,Y]],'#50ecc043');
     path([[X+u*17,top-85],[edge,Y]],cream,3,[10,7]);
     if(step===1){
-      const x=337,y=82;
+      const x=320,y=82;
       path([[x,y],[x-u*22,y+110]],ink,11);path([[x,y],[x-u*22,y+110]],blue,6);
       c.save();c.translate(x-u*22,y+110);c.rotate(Math.atan2(5,-u));
       path([[12,0],[-11,10],[-11,-10]],blue);c.restore();
@@ -109,7 +109,7 @@ function render(c,p,scene,step,u,length,travel,fall){
     circle(edge,Y,7,cream);
   }
   text('木板  '+length+' m',X-L/2,354,cream,24);
-  text('挡板',583,87);text('1 m',582,119,gold);
+  text('挡板',599,178);text('1 m',599,215,gold);
   text('车厢视角',100,36);
   text('车头方向  →',762,45);
 }
@@ -139,7 +139,7 @@ export function bindShelter(deck){
     proof.hidden=!show;answer.textContent=show?'收起推导':'查看推导';answer.setAttribute('aria-expanded',String(show));
   }
   function reset(){
-    stop();travel=fall=0;slider.value=[7,3,3,5,5][step];slider.disabled=step===3;
+    stop();travel=fall=0;slider.value=[7,3,3,5,5][step];slider.hidden=step===3;get('.sh-row label').textContent=step===3?'临界车速':'车速';get('.sh-reset').hidden=step===3;
     reveal(false);notes.textContent=initial;
     el.querySelectorAll('.sh-vote button').forEach(n=>n.removeAttribute('aria-pressed'));update();
   }

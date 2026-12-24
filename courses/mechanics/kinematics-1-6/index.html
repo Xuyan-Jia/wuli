@@ -239,10 +239,10 @@
   <div class="sh-story">
     <div>
       <h2>先猜哪一端会先淋雨</h2>
-      <p>雨相对地面以 5 m/s 竖直下落。货车向右匀速行驶，长 1 m 的木板平放在车厢里，紧靠前挡板。</p>
-      <p>挡板顶端高出板面 1 m。如果从能遮住整块板的高速逐档降低车速，哪一端先淋雨？</p>
+      <p>雨相对地面以 5 m/s 竖直下落。货车向右匀速行驶，长 1 m 的木板平放在车厢里，紧靠前挡板。</p>
+      <p>挡板顶端高出板面 1 m。从整块板都被遮住开始，逐档降低车速。哪一端先淋雨？</p>
       <div class="sh-vote"><button>左端</button><button>同时</button><button>右端</button></div>
-      <small aria-live="polite">只考虑直达板面的雨滴，忽略气流扰动和飞溅。</small>
+      <small aria-live="polite">忽略气流扰动、飞溅和挡板上的流水。</small>
     </div>
     <div hidden>
       <h2>站在货车上看雨</h2>
@@ -250,11 +250,11 @@
       <strong>\(\vec v_{\text{雨/车}}=\vec v_{\text{雨/地}}-\vec v_{\text{车/地}}\)</strong>
       <strong>\((0,-5)-(u,0)=(-u,-5)\)</strong>
       <p>沿着擦过挡板顶端的雨线往下看。它与挡板之间，是雨滴到不了的区域。</p>
-      <small>拖动车速，观察这条边界在板面高度处的位置。</small>
+      <small>调节车速，观察虚线与板面的交点。</small>
     </div>
     <div hidden>
       <h2>雨滴下落 1 米，要多久？</h2>
-      <p>在车上看，雨滴的竖直分速度大小仍为 5 m/s。下落高度 \(h=1\,\mathrm m\) 需要</p>
+      <p>在车上看，雨滴的竖直分速度大小仍为 5 m/s。下落高度 \(h=1\,\mathrm m\) 需要</p>
       <strong>\(\displaystyle \Delta t=\frac{h}{v_{\text{雨}}}=0.20\,\mathrm s\)</strong>
       <p>同一段时间里，雨滴向左移动</p>
       <strong>\(d=u\,\Delta t\)</strong>
@@ -266,12 +266,12 @@
       <p>要遮住整个上表面，边界必须落在左端或更远处。</p>
       <strong>\(\displaystyle d=\frac{uh}{v_{\text{雨}}}\ge\ell\)</strong>
       <strong>\(\displaystyle u\ge\frac{\ell}{h}v_{\text{雨}}=5\,\mathrm{m/s}\)</strong>
-      <p>临界时 \(d=h\)，雨线与竖直方向成 \(45^\circ\)。</p>
-      <small>理想模型中，5 m/s 刚好遮住。再快一些，遮雨区才会超过木板左端。</small>
+      <p>此时 \(d=h\)，雨线偏离竖直方向 \(45^\circ\)。</p>
+      <small>理想模型中，5 m/s 刚好遮住。再快一些，遮雨区才会超过木板左端。</small>
     </div>
     <div hidden>
       <h2>换一块更长的木板</h2>
-      <p>挡板高度和雨速不变，木板加长到 1.4 m。调节车速，找出刚好遮住整块木板的最小值。</p>
+      <p>木板加长到 1.4 m，挡板高度和雨速不变。调节车速，找出刚好遮住整块木板的最小值。</p>
       <div class="sh-hint" aria-live="polite"></div>
       <button class="sh-check" aria-expanded="false">查看推导</button>
       <div class="sh-proof" hidden>

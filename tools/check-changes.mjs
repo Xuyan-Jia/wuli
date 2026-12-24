@@ -16,7 +16,7 @@ async function shot(i){
 const range=slide.locator('input'),state=slide.locator('.sh-read');
 for(let i=0;i<5;i++){
  await p.locator('#mk-1-6-05[data-step="'+i+'"]').waitFor();
- if(i===4){await range.fill('7');await slide.locator('.sh-check').click();assert.match(await state.innerText(),/刚好/)}
+ if(i===4){await range.fill('6.5');assert.match(await state.innerText(),/0.1 m/);await range.fill('7.5');assert.match(await state.innerText(),/0.1 m/);await range.fill('7');await slide.locator('.sh-check').click();assert.match(await state.innerText(),/刚好/)}
  await shot(i);
  if(!i)await slide.locator('.sh-vote button').first().click();
  if(i===1){await slide.locator('.sh-run').click();await p.waitForTimeout(440);await slide.locator('.sh-run').click()}
