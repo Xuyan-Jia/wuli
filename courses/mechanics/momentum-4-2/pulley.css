@@ -1,0 +1,26 @@
+#sys-4-2-04{background:#f8f4e9;color:#182f38}
+.pulley{inset:52px 80px 58px;display:block;font:42px/1.48 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.pulley .pair-folio{font:25px/1.45 "Noto Sans CJK SC",sans-serif}
+.pu-plate{position:absolute;left:0;top:60px;width:610px;background:radial-gradient(ellipse at 53% 35%,#23505a,#0c2632 85%)}
+.pu-plate svg{display:block;width:100%;font:42px KaTeX_Main,"Noto Sans CJK SC",sans-serif}
+#sys-4-2-04 h1{position:absolute;left:676px;top:65px;font:700 70px/1.4 "Noto Serif CJK SC",serif;letter-spacing:2px;margin:0}
+.pu-body,.pu-foot{position:absolute;left:676px;right:0}
+.pu-body{top:175px;height:502px}
+.pu-foot{bottom:0;height:102px;border-top:2px solid #9baba9}
+.pu-body>div,.pu-foot>div{display:none;height:100%}
+.pu-body>div{flex-direction:column;justify-content:space-evenly}
+.pu-foot>div{align-items:center;justify-content:space-between}
+.pulley .katex{font-size:1.05em}
+.pulley .pu-math{font-size:51px}
+.pu-ink{color:#00645f}
+.pu-red{color:#a13b19}
+.pulley button{font:40px/1.4 "Noto Sans CJK SC",sans-serif;border:2px solid #527373;color:#193b40;background:#fffdf6;border-radius:5px;padding:4px 16px 7px;cursor:pointer}
+.pulley button:hover,.pulley button[aria-pressed=true]{background:#175353;color:white}
+.pulley button:focus-visible{outline:4px solid #b9441a;outline-offset:4px}
+.pulley [data-mass],#pu-answer{font:43px/1.35 KaTeX_Main,serif}
+#pu-answer{color:#963916}
+#sys-4-2-04[data-step="0"] .u0,#sys-4-2-04[data-step="1"] .u1,
+#sys-4-2-04[data-step="2"] .u2,#sys-4-2-04[data-step="3"] .u3,
+#sys-4-2-04[data-step="4"] .u4{display:flex}
+.pulley button[data-mass]{padding-inline:9px}
+.pulley .pu-red .katex,.pulley .pu-ink .katex{color:inherit}

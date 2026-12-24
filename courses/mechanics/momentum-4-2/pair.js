@@ -1,3 +1,4 @@
+import {bindPulley} from "./pulley.js";
 import {bindBeam} from './beam.js';
 import {bindTug} from './tug.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -111,6 +112,7 @@ window.addEventListener('pagehide',stop);
 createSlides().then(deck=>{
   bindTug(deck);
   bindBeam(deck);
+  bindPulley(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;
