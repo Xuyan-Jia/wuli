@@ -1,0 +1,83 @@
+:root {
+  --paper:#f6f2e8;
+  --ink:#102b3b;
+  --brass:#8e4b28;
+  --gold:#ffcf82;
+  --serif:"Songti SC","Noto Serif CJK SC","STSong",serif;
+  font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+}
+* {box-sizing:border-box}
+body,h1,h2,p,figure,ol {margin:0}
+a {text-decoration:none;color:inherit}
+:focus-visible {outline:3px solid currentColor;outline-offset:5px}
+.spread {display:grid;grid-template-columns:51fr 49fr;min-height:100svh}
+.experiment,.contents {display:grid;align-items:center;position:relative;min-width:0}
+.experiment {background:#071628;color:#fff7e5;padding:86px 0 46px}
+.back {position:absolute;top:30px;left:10%;font-size:16px;color:#c1d8df}
+.back:hover {color:var(--gold)}
+.plate {min-width:0}
+.plate>p,h2,.controls {margin-inline:10%}
+.kicker,.back {letter-spacing:.09em}
+.kicker {font-size:clamp(15px,1.15vw,22px);color:var(--brass)}
+.plate .kicker {color:var(--gold)}
+h2 {font:600 clamp(28px,2.8vw,65px)/1.46 var(--serif);margin-top:16px;letter-spacing:.035em}
+figure {position:relative;isolation:isolate;mask-image:linear-gradient(transparent,#000 13%,#000 77%,transparent)}
+figure img,figure svg {display:block;width:100%}
+figure svg {position:absolute;inset:0}
+.controls {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;font-size:clamp(15px,1.17vw,23px)}
+.legend {grid-column:1/-1;display:flex;gap:2em;color:var(--gold)}
+.legend span {display:flex;align-items:center;gap:.65em}
+.legend span:before {content:"";width:2em;border-top:2px solid}
+.legend span+span {color:#def7ff}
+.legend span+span:before {border-top-style:dashed}
+input,button {cursor:pointer;color:inherit;font:inherit}
+input {width:100%;min-width:0;accent-color:var(--gold);margin:0;height:38px}
+button {background:none;border:1px solid #708493;border-radius:4px;padding:.25em .7em}
+button:hover {border-color:var(--gold);color:var(--gold)}
+#model {margin-top:14px;color:#b3ccd9;line-height:1.75;font-size:clamp(14px,1.08vw,22px)}
+.contents {padding:58px 10%}
+header {margin:clamp(42px,5vw,100px) 0 8%;font-family:var(--serif)}
+header span {display:flex;align-items:center;gap:1em;letter-spacing:.2em;font-size:clamp(21px,1.8vw,38px);font-weight:600}
+header span:after {content:"";width:3.6em;border-top:1px solid var(--brass)}
+h1 {font:700 clamp(42px,5vw,110px)/1.4 var(--serif);letter-spacing:.035em;margin-top:12px}
+ol {list-style:none;padding:0;border-top:2px solid var(--ink)}
+li {border-bottom:1px solid #b1b5ad}
+.book-section,.book-section-info {display:flex;align-items:center}
+.book-section {gap:1.1em;padding:1.15em 0;font:600 clamp(19px,1.78vw,42px)/1.5 var(--serif)}
+.book-section-info {flex:1;justify-content:space-between;gap:10px}
+.chapter-number {font:normal 1em Georgia,"Times New Roman",serif;color:var(--brass)}
+.book-status {font:400 clamp(13px,1vw,20px)/1.5 sans-serif;color:#576762;white-space:nowrap}
+.book-status span {margin-left:.35em}
+.book-section:hover,.book-section:hover .book-status,.ready .book-status {color:var(--brass)}
+.pending {min-height:100svh;display:grid;place-items:center;text-align:center;padding:24px}
+.pending h1 {margin:24px 0;font-size:clamp(32px,4vw,75px)}
+.pending a {display:inline-block;margin-top:36px;border-bottom:1px solid}
+@media(max-aspect-ratio: 5/4),(max-width:1000px) {
+  .spread {display:flex;flex-direction:column}
+  .contents {order:-1;padding:90px 7% 48px;position:static}
+  .back {top:24px;left:7%;color:var(--ink)}
+  .back:hover {color:var(--brass)}
+  .experiment {position:static;padding:42px 0}
+  .plate {width:min(100%,760px);margin:auto}
+  .plate>p,h2,.controls {margin-inline:7%}
+  header {margin:24px 0}
+  .book-section {font-size:clamp(17px,3.6vw,30px);gap:.7em}
+  .book-status span {display:none}
+  h1 {font-size:clamp(37px,8.6vw,70px)}
+}
+@media(max-width:420px) {
+  .book-section-info {display:block}
+  .book-status {display:block;margin-top:4px}
+  .book-section {align-items:baseline;padding:.8em 0}
+}
+#model {text-wrap:balance}
+@media(min-width:1001px) and (min-aspect-ratio: 5/3) {
+  .experiment {padding:clamp(66px,8.6vh,100px) 0 3vh}
+  .back {top:2.6vh}
+  .contents {padding-block:4vh}
+  h2 {margin-top:1vh}
+  .controls {row-gap:1vh}
+  #model {margin-top:1vh}
+}

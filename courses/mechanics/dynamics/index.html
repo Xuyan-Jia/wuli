@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第二章　牛顿运动定律 · 悟理</title>
+  <link rel="stylesheet" href="./dynamics.css">
+</head>
+<body>
+  <main class="spread">
+    <section class="experiment" aria-labelledby="question">
+      <a class="back" href="../../../index.html#courses">←　悟理 · 课程首页</a>
+      <div class="plate">
+        <p class="kicker">思想实验　/　地球与卫星</p>
+        <h2 id="question">如果引力突然消失，<br>卫星会飞向哪里？</h2>
+        <figure>
+          <img src="./assets/orbit.svg" alt="金线为圆轨道，白色虚线为从初始位置沿速度方向引出的切线。">
+          <svg viewBox="0 0 1000 562.5" aria-hidden="true">
+            <g fill="#ffcf82" stroke="#142435" stroke-width="3">
+              <circle id="bound" cx="370" cy="120" r="12"/>
+              <circle id="free" cx="370" cy="120" r="12" fill="#e0faff"/>
+            </g>
+          </svg>
+        </figure>
+        <div class="controls">
+          <div class="legend"><span>保留引力</span><span>撤去引力</span></div>
+          <label for="elapsed">拖动时间</label>
+          <input id="elapsed" type="range" min="0" max="100" value="80" aria-describedby="model">
+          <button type="button" id="reset">复位</button>
+        </div>
+        <p id="model">初始位置和速度相同，原轨道为圆。只考虑地球引力。</p>
+      </div>
+    </section>
+    <section class="contents" aria-labelledby="chapter">
+      <div>
+        <p class="kicker">大学物理　 /　 力学</p>
+        <header><span>第二章</span><h1 id="chapter">牛顿运动定律</h1></header>
+        <ol class="chapter-sections"><!-- wuli:sections --></ol>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./orbit.js"></script>
+  <script type="module" src="../../../shared/components/section-export.js"></script>
+</body>
+</html>
