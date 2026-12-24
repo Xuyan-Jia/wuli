@@ -86,3 +86,11 @@
 - [Demonstrating the Directions of Tangential Velocity and Acceleration](https://www.youtube.com/watch?v=rla0iIHEChs) 的唱盘标记实验启发了同时观察不同半径上两个点的设计。
 - [Physics Classroom · Circular Motion](https://www.physicsclassroom.com/getattachment/Teacher-Toolkits/Circular-Motion/Circular-Motion-PDF-Version/Circular-Motion.pdf) 收录的转盘互动用于参考转速控制与切向箭头的呈现方式。
 - [IVAM · Graphic Jazz](https://ivam.es/en/exposiciones/graphic-jazz-design-and-photography-on-jazz-records-1940-1968/) 的唱片装帧展启发了大字构图、黑色盘面与橙红中心标的色彩关系。盘纹和高光为原创 SVG 示意，没有使用唱片封面、录音、影像或外部图像。
+
+## P10 · 速率不变，加速度就为零吗？
+
+第五章课件第 20 页，承接 P09 的唱片。前两步取 B 点半径 12 cm、转速 45 r/min，按四分之一速度慢放。第三步换用同一位置、相同角速度的三组瞬时数据。以逆时针为正，切向分量有正负，法向加速度给出大小。法向、切向和合加速度的长度均按每 1 m/s² 对应 300 个图形单位绘制。匀速时合矢量与法向分量重合。
+
+- [OpenStax · Uniform and Nonuniform Circular Motion](https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-and-nonuniform-circular-motion) 用于核对矢量分解和正交关系。
+- [UC San Diego · Uniform circular motion](https://ptsai.physics.ucsd.edu/Phys1_Sim_1A_CircularMotionBasic_SimCode01.html) 和 [唱盘演示实验](https://www.youtube.com/watch?v=rla0iIHEChs) 启发了沿轨迹拖动、分步揭示向心分量和比较转速变化的设计。
+- [Guggenheim · Several Circles](https://www.guggenheim.org/artwork/1992) 用于研究暗色背景下圆面、边缘与亮色之间的层次。沿用本章自绘唱片，所有矢量和图示均为原创，未嵌入外部素材。

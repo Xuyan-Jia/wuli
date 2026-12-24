@@ -1,0 +1,37 @@
+#rb-5-1-10{--type:'Zhuque Fangsong','Noto Serif CJK SC',serif;overflow:hidden;color:#fff3d6;background:radial-gradient(ellipse at 72% 46%,#204357,#0b1d2b 62%);font:44px/1.48 var(--type)}
+#rb-5-1-10 p,#rb-5-1-10 h2,#rb10-controls,#rb10-quiz,#rb10-switch,#rb10-disc{position:absolute;left:82px}
+#rb10-folio{top:58px;font-size:26px;color:#bdd8d9;letter-spacing:2px}
+#rb-5-1-10 h2{top:136px;font:600 74px/1.23 var(--type)}
+#rb10-start{top:373px}
+#rb10-ask{top:537px;color:#ffcf69}
+#rb10-quiz,#rb10-switch,#rb10-controls{display:flex;gap:23px;align-items:center}
+#rb10-quiz{top:628px}
+#rb10-note{top:740px;font-size:42px}
+#rb10-direction{top:277px}
+#rb10-formula{top:455px;font-size:52px}
+#rb10-data{top:616px}
+#rb10-result{top:758px}
+#rb-5-1-10 b,#rb10-result,#rb10-note,#rb10-n{color:#79eee0}
+#rb10-given{top:263px}
+#rb10-switch{top:433px}
+#rb10-alpha{top:535px;font:45px KaTeX_Main,serif}
+#rb10-n{top:605px}
+#rb10-t{top:683px;color:#ff936e}
+#rb10-a{top:770px;color:#ffcf69}
+#rb-5-1-10 #rb10-caption{top:765px;left:775px;width:760px;text-align:center;font-size:43px}
+#rb10-disc{left:794px;top:29px;width:720px;height:720px}
+#rb10-disc text{font:italic 46px KaTeX_Main,serif;text-anchor:middle;fill:#fff4d8;stroke:#0b1d2b;stroke-width:6px;paint-order:stroke}
+#rb10-disc #rb10-ntext{fill:#79eee0}
+#rb-5-1-10 #rb10-controls{left:813px;top:763px;font-size:36px}
+#rb10-slider{width:290px;accent-color:#ffca80;height:42px;cursor:pointer}
+#rb-5-1-10 button{font:40px var(--type);background:#102939;color:#ffe1a7;border:2px solid #d0ac74;border-radius:5px;padding:6px 17px;cursor:pointer}
+#rb-5-1-10 button[aria-pressed=true]{background:#ffca81;color:#091927}
+#rb-5-1-10 :focus-visible{outline:4px solid #96e9de;outline-offset:4px}
+.rb10-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-1-10:not([data-step="0"]) .rb10-intro,
+#rb-5-1-10:not([data-step="1"]) .rb10-normal,
+#rb-5-1-10:not([data-step="2"]) .rb10-total,
+#rb-5-1-10[data-step="2"] :is(#rb10-controls,.rb10-uniform){display:none}
+#rb10-disc #rb10-nameN{fill:#79eee0}
+#rb10-disc #rb10-nameT{fill:#ff936e}
+#rb10-disc #rb10-nameA{fill:#ffcf69}

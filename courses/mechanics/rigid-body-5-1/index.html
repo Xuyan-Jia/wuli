@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./slope.css">
   <link rel="stylesheet" href="./reversal.css">
   <link rel="stylesheet" href="./record.css">
+  <link rel="stylesheet" href="./components.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -659,6 +660,87 @@
   </div>
   <div class="rb9-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">沿用上一页的正方向。唱片按半径 15 cm 的刚体建模。两点共用角速度，比较的是速率。先播放一圈，让学生沿两条轨迹比画路程。第二步补充一般换算：n 为每分钟转数的数值时，角速率为 πn/30 rad/s。第三步切换两种稳定转速，不模拟换挡过渡。演示按实际速度的四分之一慢放，读数为真实速率。两箭头从点心量起，长度采用同一比例。追问若把 A 移至轴心会怎样？轴心速率为零。对于非匀速转动也可用微元弧长关系推出瞬时速率。这里比较的是固定在唱片上的两点，不是唱针本身的移动。</aside>
+</section>
+<section class="cover" id="rb-5-1-10" data-background-color="#0b1d2b" data-step="0">
+  <p id="rb10-folio">第五章　 /　 § 5.1　刚体和刚体的基本运动</p>
+  <div class="rb10-intro">
+    <h2 id="rb10-title">速率不变，<br>加速度就为零吗？</h2>
+    <p id="rb10-start">唱片沿顺时针方向匀速转动，<br>每分钟转 \(45\) 圈。</p>
+    <p id="rb10-ask">\(B\) 点的加速度怎样？</p>
+    <div id="rb10-quiz" data-no-advance><button>为零</button><button>沿切线</button><button>指向圆心</button></div>
+    <p id="rb10-note" aria-live="polite">观察速度箭头的长度和方向。</p>
+  </div>
+  <div class="rb10-normal">
+    <h2 id="rb10-why">速度在转向</h2>
+    <p id="rb10-direction">速率不变，速度方向却在变。<br><b>法向加速度</b>指向圆心。</p>
+    <p id="rb10-formula">\(a_{\mathrm n}=\dfrac{v^2}{r}=r\omega^2\)</p>
+    <p id="rb10-data">\(r_B=0.12\,\mathrm{m}\)，\(|\omega|=\dfrac{3\pi}{2}\,\mathrm{rad/s}\)</p>
+    <p id="rb10-result">\(a_{\mathrm n}=0.27\pi^2\,\mathrm{m/s^2}\approx2.66\,\mathrm{m/s^2}\)</p>
+  </div>
+  <div class="rb10-total">
+    <h2 id="rb10-change">如果转速也在变？</h2>
+    <p id="rb10-given">取逆时针为正，比较三个瞬间。<br>\(r_B=0.12\,\mathrm m\)，\(\omega=-2\,\mathrm{rad/s}\)</p>
+    <div id="rb10-switch" data-no-advance><button>加速</button><button>匀速</button><button>减速</button></div>
+    <p id="rb10-alpha" aria-live="polite"></p>
+    <p id="rb10-n">\(a_{\mathrm n}=r\omega^2=0.48\,\mathrm{m/s^2}\)</p>
+    <p id="rb10-t"><span>\(a_\tau=r\alpha=-0.36\,\mathrm{m/s^2}\)</span><span>\(a_\tau=r\alpha=0\)</span><span>\(a_\tau=r\alpha=+0.36\,\mathrm{m/s^2}\)</span></p>
+    <p id="rb10-a"><span>\(a=\sqrt{a_{\mathrm n}^2+a_\tau^2}=0.60\,\mathrm{m/s^2}\)</span><span>\(a=a_{\mathrm n}=0.48\,\mathrm{m/s^2}\)</span></p>
+    <p id="rb10-caption"></p>
+  </div>
+  <svg id="rb10-disc" viewBox="-360 -360 720 720" role="img" aria-label="从上方看唱片。白色箭头表示速度，青色表示法向加速度，橙红色表示切向加速度，金色表示合加速度。">
+    <defs>
+      <radialGradient id="rb10-surface">
+        <stop stop-color="#1d3a49"/><stop offset=".48" stop-color="#101f30"/><stop offset=".85" stop-color="#142e3d"/><stop offset="1" stop-color="#0a1925"/>
+      </radialGradient>
+      <g id="rb10-place"><circle r="11" fill="#fff1c7" stroke="#0d1922" stroke-width="3"/></g>
+    </defs>
+    <circle r="300" fill="url(#rb10-surface)" stroke="#c59863" stroke-width="3"/>
+    <g id="rb10-rings" fill="none" stroke="#b3d9e5"/>
+    <circle r="240" stroke="#ffdaa0" stroke-dasharray="5 8" stroke-width="2" fill="none"/>
+    <g id="rb10-label">
+      <circle r="86" fill="#e45935"/>
+      <path d="M-81 -24A84.5 84.5 0 0 1 81 -24Z" fill="#ffe1ae"/>
+      <path d="M-81 24A84.5 84.5 0 0 0 81 24Z" fill="#101f25"/>
+      <g id="rb10-rays" stroke="#ed6235" stroke-width="4"/>
+    </g>
+    <circle r="58" fill="#112734" stroke="#e6ae69" stroke-width="2"/>
+    <use href="#rb10-place"/>
+    <text x="-30" y="36">O</text>
+    <g id="rb10-spin" class="rb10-total">
+      <path d="M-210 -244A322 322 0 0 1 200 -252" fill="none" stroke="#fce8b5" stroke-width="5"/>
+      <path d="M213 -241L184 -250 198 -266Z" fill="#fce8b5"/>
+    </g>
+    <g id="rb10-moving">
+      <path d="M11 0H240" stroke="#ffeab3" stroke-dasharray="6 7" stroke-width="3"/>
+      <g class="rb10-uniform">
+        <path d="M236 0V147H227L240 170 253 147H244V0Z" fill="#fff7e0"/>
+        <path class="rb10-normal" d="M240 -5H124V-14L100 0 124 14V5H240Z" fill="#79eee0"/>
+        <path class="rb10-normal" d="M216 0V24H240" stroke="#fff3ce" stroke-width="3" fill="none"/>
+      </g>
+      <g class="rb10-total">
+        <path id="rb10-box" stroke="#fff1cd" stroke-width="3" stroke-dasharray="7 7" fill="none"/>
+        <path id="rb10-vn" fill="#79eee0"/>
+        <path id="rb10-vt" fill="#ff936e"/>
+        <path id="rb10-va" fill="#ffcf69"/>
+      </g>
+      <use href="#rb10-place" x="240"/>
+    </g>
+    <g class="rb10-total">
+      <text id="rb10-nameN" x="165">a<tspan dy="10" font-size="31" font-style="normal">n</tspan></text>
+      <text id="rb10-nameT" x="323">a<tspan dy="10" font-size="31">τ</tspan></text>
+      <text id="rb10-nameA" x="124">a</text>
+    </g>
+    <text id="rb10-B">B</text>
+    <text id="rb10-vtext" class="rb10-uniform">v</text>
+    <text id="rb10-ntext" class="rb10-normal">a<tspan dy="10" font-size="31" font-style="normal">n</tspan></text>
+  </svg>
+  <div id="rb10-controls" data-no-advance>
+    <span>¼ 倍速</span><button type="button" id="rb10-play">播放</button>
+    <input type="range" id="rb10-slider" min="0" max="360" value="0" aria-label="唱片转动进度">
+    <button type="button" id="rb10-reset">复位</button>
+  </div>
+  <div class="rb10-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">第一、二步沿用 P09 的 B 点。播放时追踪速度矢量的方向变化，强调角加速度为零和某点线加速度为零是两回事。白色速度与青色加速度量纲不同，长度不能互比。第三步把 B 固定在圆心正右侧，对比同一位置、同一角速度的三个独立瞬间，不是连续换挡。正切向取逆时针方向，aτ 是有符号分量，法向取向心为正。加速时切向分量与速度同向，减速时反向。三个加速度矢量共用同一标度。匀速时合加速度与法向加速度重合，只画青色箭头。可追问若取上一页的 A 点，在同一时刻两个分量各为 B 的多少？均为一半。</aside>
 </section>
 </div></div>
 <script type="module" src="./wheel.js"></script>

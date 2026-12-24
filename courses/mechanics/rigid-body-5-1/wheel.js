@@ -1,3 +1,4 @@
+import {bindComponents} from "./components.js";
 import {bindRecord} from "./record.js";
 import {bindReversal} from "./reversal.js";
 import {bindSlope} from "./slope.js";
@@ -94,3 +95,4 @@ bindBearing(deck);
 bindSlope(deck);
 bindReversal(deck);
 bindRecord(deck);
+bindComponents(deck);
