@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P04 已制作。下一页进入振幅、周期与频率，从图上读出振幅并辨认一次完整振动。
+§6.1 P01–P05 已制作。下一页进入相位与初相。后续结合初始条件推导振幅公式，安排教材想想看 6.4 和学校习题第 1 题。
 
 ## 对照资料
 
@@ -49,3 +49,11 @@
 [交互图像](https://ophysics.com/w4.html)、[配图游戏](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Match-That-Graph/Video/VideoNotes.pdf?lang=en-US)和[教学视频](https://www.youtube.com/watch?v=6TQXZygxsTc)启发先判断再用游标检验的顺序。参考[双束示波器](https://collection.sciencemuseumgroup.org.uk/objects/co8413355/model-545b-dual-beam-oscilloscope)的分色轨迹与[图形谱](https://www.moma.org/collection/terms/score)的纵向对位。所有图线由本节模型计算，无外部素材请求。
 
 在本节目录运行 node --test *.test.mjs 校验模型、导数与切线。复审时检查正负端点、两次过零、选择、播放、回退与窄屏。
+
+## §6.1 P05　振幅、周期与频率
+
+教材印刷第 112 页式（6.8）–（6.9），原课件第 9–10 页。新例取 k/m₀ = π² s⁻²，从正端点静止释放。四秒同尺度对照，先读 A 和 2A，改变释放位置验证等时性，再数完整周期，最后将质量变为四倍。原振动、振幅减半、质量四倍分别为 (4 cm, 2 s)、(2 cm, 2 s)、(4 cm, 4 s)。频率与角频率换算后可口算 ν = √(k/m)/(2π)。式（6.10）留到相位页。
+
+借鉴 [PhET 实验活动](https://www.crashwhite.com/apphysics/materials/assignments/lab/activity-simple_harmonic_motion-phet.pdf) 的控制变量、[Khan Academy 教学视频](https://www.youtube.com/watch?v=tLOWcfeJ-74) 的读图方法与前页配图游戏的预测环节。版式参考[包豪斯档案馆海报](https://www.bauhaus.de/en/discover/article/our-history-part-4-a-statement-with-a-message-the-poster-collection/)，朱红标尺与墨绿曲线均由本地 SVG 绘制，无外部媒体依赖。
+
+node --test *.test.mjs 检查模型、周期性与坐标。WebKit 实拍四步、对照切换、播放暂停及 4:3 回退。

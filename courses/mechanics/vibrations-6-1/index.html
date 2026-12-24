@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./compare.css">
   <link rel="stylesheet" href="./force.css">
   <link rel="stylesheet" href="./traces.css">
+  <link rel="stylesheet" href="./measure.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -287,6 +288,38 @@
   </footer>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材图 6.3 和思考 6.1。沿用上页 A=0.20 m，ω=5 rad/s。选右端点为计时起点，初相为零。每条图单独定标，纵轴为各量的真实数值，甲、乙的刻度分步揭示。用端点处水平切线先排除乙，再由导数确认甲。第二步虚线是位移图的切线，第三步改为速度图的切线。一般初相下将 ωt 换成 ωt+φ。v 比 x 超前 π/2，a 与 x 反相。最大速率 Aω，最大加速度大小 Aω²。按钮可在两个端点或两次过零间切换；慢放一周期用 8 秒。追问：只给速度图，怎样找加速度为零的时刻？</aside>
+</section>
+<section id="mv-6-1-05" data-background-color="#f7f2e4" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　 05 <span>理想弹簧振子　·　劲度系数不变</span></header>
+  <h1>振幅、周期与频率</h1>
+  <div class="ms-options" role="group" aria-label="选取对照实验" data-no-advance>
+    <button aria-pressed="true">原振动</button><button aria-pressed="false">振幅减半</button><button aria-pressed="false">质量变为四倍</button>
+  </div>
+  <svg viewBox="0 0 1460 443" class="ms-chart" role="img" aria-label="横轴为四秒，纵轴为位移。改变参数时，虚线保留原振动。">
+    <g id="ms-grid"></g>
+    <path d="M132 361V59l-7 14m7-14 7 14M132 206H1390l-15-7m15 7-15 7" fill="none" stroke="#526964" stroke-width="2.5"/>
+    <text x="22" y="39">x / cm</text><text x="1424" y="218" text-anchor="middle">t / s</text>
+    <path id="ms-fill" fill="#007669" opacity=".09"/>
+    <path id="ms-ref" stroke="#897d6b" stroke-width="4" stroke-dasharray="12 9" fill="none"/>
+    <path id="ms-line" stroke="#00675e" stroke-width="7" fill="none"/>
+    <g id="ms-amp" fill="#bd3818"><path id="ms-height" stroke="currentColor" stroke-width="4" fill="none"/><text x="181" y="159" font-style="italic">A</text></g>
+    <g id="ms-period" fill="#bd3818"><path id="ms-width" stroke="currentColor" stroke-width="3" fill="none"/><text id="ms-label" y="32" text-anchor="middle" font-style="italic">T</text></g>
+    <circle id="ms-pen" r="13" fill="#c53b19" stroke="#fff5dd" stroke-width="4"/>
+  </svg>
+  <div class="ms-tools" data-no-advance>
+    <button id="ms-play">播放</button><input type="range" id="ms-time" min="0" max="4" step=".01" value="0" aria-label="时间，秒"><output id="ms-now"></output>
+    <span id="ms-key">┄ 原振动</span><output id="ms-values"></output>
+  </div>
+  <footer>
+    <div><h2>振幅是从哪里量起的？</h2><p>从平衡位置量到端点。两端点相距 \(2A\)。</p></div>
+    <div><h2>振幅减半，周期也减半吗？</h2><p>相邻两个波峰相隔一个周期，即完成一次全振动的时间。</p></div>
+    <div><h2>每秒完成几次全振动？</h2><p>频率是单位时间内全振动的次数。每个周期，相位增加 \(2\pi\)。</p></div>
+    <div><h2>质量变为四倍，周期变为几倍？</h2><p><span id="ms-predict">保持振幅不变，比较四秒内的全振动次数。</span><span id="ms-result">四秒内从两次变为一次。周期加倍，频率减半。</span></p></div>
+    <p>\(A=\max |x(t)|\)</p><p>\(\omega T=2\pi\)</p>
+    <p>\(\nu=\dfrac{1}{T}=\dfrac{\omega}{2\pi}\)</p><p>\(T=2\pi\sqrt{m/k}\)</p>
+  </footer>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">独立读图例。每次从正端点静止释放。原振动 x=4 cos(πt) cm，t 以秒计。先问 8 cm 是什么距离，再量振幅。第二步先预测，再按振幅减半，比较峰间距。第三步数四秒内的两次全振动，区分 Hz 和 rad/s。第四步用 ω²=k/m 推导，点击质量变为四倍验证。虚线为原振动。改变释放位置改变振幅，理想线性振子的固有频率只由 m、k 决定。追问，若同时让振幅减半且质量变为四倍呢？</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>

@@ -1,0 +1,31 @@
+#mv-6-1-05{
+ --song:"Songti SC","Noto Serif CJK SC",serif;
+ font-family:Georgia,"Times New Roman",var(--song);color:#103d39;background:#f7f2e4;
+}
+#mv-6-1-05 header{position:absolute;top:47px;left:76px;right:76px;display:flex;justify-content:space-between;font-size:28px;color:#43605a}
+#mv-6-1-05 h1{position:absolute;left:74px;top:87px;font:700 64px/1.25 var(--song)}
+#mv-6-1-05 button{font:600 31px/1.5 var(--song);background:none;color:inherit;cursor:pointer;border:none;padding:3px 17px}
+#mv-6-1-05 button:hover{color:#b62d0c}
+#mv-6-1-05 button[aria-pressed=true]{background:#b53919;color:#fff9ea}
+#mv-6-1-05 .ms-options{position:absolute;right:76px;top:103px;display:flex;gap:9px}
+#mv-6-1-05 .ms-chart{position:absolute;top:192px;left:70px;width:1460px;height:443px;overflow:visible;font-size:34px;fill:#153e39}
+#ms-amp,#ms-period{color:#bd3818;font-size:40px}
+#mv-6-1-05[data-beat="0"] #ms-period{visibility:hidden}
+#mv-6-1-05 .ms-tools{position:absolute;top:624px;left:76px;right:76px;border-top:2px solid #92a8a0;display:flex;align-items:center;height:83px;font-size:36px}
+#mv-6-1-05 #ms-play{padding-left:0;color:#a53112}
+#ms-time{width:235px;accent-color:#bb3916;margin:0 22px 0 6px;cursor:pointer}
+#ms-values{margin-left:auto;white-space:pre;color:#006055}
+#mv-6-1-05 footer{position:absolute;top:710px;bottom:0;left:0;right:0;background:#063e39;color:#fff9e8;padding:25px 76px 44px;display:flex;justify-content:space-between;align-items:center}
+#mv-6-1-05 footer h2{font:600 44px/1.45 var(--song);margin-bottom:10px}
+#mv-6-1-05 footer div p{font-size:34px}
+#mv-6-1-05 footer>p{font-size:46px;color:#ffce88}
+#mv-6-1-05 footer>*{display:none}
+#mv-6-1-05[data-beat="0"] footer>:nth-of-type(1){display:block}
+#mv-6-1-05[data-beat="1"] footer>:nth-of-type(2){display:block}
+#mv-6-1-05[data-beat="2"] footer>:nth-of-type(3){display:block}
+#mv-6-1-05[data-beat="3"] footer>:nth-of-type(4){display:block}
+#ms-key{margin-left:45px;color:#75634f;font-size:30px}
+#mv-6-1-05[data-mode="0"] #ms-key,#mv-6-1-05[data-mode="2"] #ms-predict,#mv-6-1-05:not([data-mode="2"]) #ms-result{display:none}
+#mv-6-1-05 footer>p{margin-right:52px;font-size:43px}
+#mv-6-1-05 footer{padding-top:14px;padding-bottom:52px}
+#ms-amp text{font-size:34px}
