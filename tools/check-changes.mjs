@@ -16,10 +16,10 @@ async function shot(i){
 let input=slide.locator('input'),pos=slide.locator('output').last();
 for(let i=0;i<5;i++){
  await p.locator('#mk-1-5-08[data-step="'+i+'"]').waitFor();
- if(i===4){await input.fill('80.4');await slide.locator('.ck-check').click()}
+ if(i===4){await input.fill('80.4');assert.match(await slide.locator('.ck-hint').innerText(),/对准了/);await slide.locator('.ck-check').click()}
  await shot(i);
  if(i===0){assert.equal(await pos.innerText(),'4.000 r');await slide.getByText('超过一半',{exact:true}).click();assert.equal(await pos.innerText(),'2.828 r')}
- if(i===1){await slide.locator('.ck-play').click();await p.waitForTimeout(350);await slide.locator('.ck-play').click();await input.fill('135');await shot(5);await input.fill('180');assert.equal(await pos.innerText(),'2.000 r');await slide.locator('h1').click();continue}
+ if(i===1){await slide.locator('.ck-play').click();await p.waitForTimeout(350);await slide.locator('.ck-play').click();await input.fill('135');await shot(5);await input.fill('180');await shot(6);assert.equal(await pos.innerText(),'2.000 r');await slide.locator('h1').click();continue}
  if(i<4)await p.keyboard.press('ArrowRight');
 }
 await p.keyboard.press('ArrowLeft');await p.locator('#mk-1-5-08[data-step="3"]').waitFor();

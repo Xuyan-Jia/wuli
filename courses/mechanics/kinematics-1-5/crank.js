@@ -43,15 +43,21 @@ function diagram(c,angle,step){
   line(838,Y,30,Y,ink,2,[12,6]);line(30,Y,48,Y-9,ink,3);line(30,Y,48,Y+9,ink,3);
   label('x',37,Y-30);
   if(project){
-    line(A,H,A,421,teal,3,[7,6]);line(O,Y,O,421,red,2,[7,6]);line(B,Y,B,421,teal,2,[7,6]);
+    line(A,H,A,430,teal,3,[7,6]);line(O,Y,O,430,red,2,[7,6]);line(B,Y,B,390,teal,2,[7,6]);
     if(Math.abs(H-Y)>30){
       const dy=H<Y?-16:16;
       line(A-16,Y,A-16,Y+dy,teal,3);line(A-16,Y+dy,A,Y+dy,teal,3);
     }
-    line(B,417,A,417,teal,6);line(A,417,O,417,red,6);
-    for(const x of [A,B,O])line(x,406,x,428,ink,3);
-    label('RB',(B+A)/2,454,teal);
-    if(Math.abs(A-O)>48)label('x'+'A',(A+O)/2,454,red);
+    // Translate the two directed projections onto separate dimension lines.
+    function dimension(from,to,y,color){
+      const sign=Math.sign(to-from);
+      line(from,y,to,y,color,5);
+      if(Math.abs(to-from)>18)for(const dy of [-8,8])line(to,y,to-13*sign,y+dy,color,4);
+    }
+    dimension(A,B,390,teal);dimension(O,A,429,red);
+    label('RB',(B+A)/2,423,teal);
+    label('x',O,462,red);
+    label('A',O+17,470,red,19);
     if(Math.abs(A-O)>53&&Math.abs(H-Y)>60)label('R',A-12,Y+(H<Y?35:-35));
   }else{
     line(M,80,M,404,red,3,[9,7]);
@@ -65,16 +71,17 @@ function diagram(c,angle,step){
   line(O,Y,A,H,ink,48);line(O,Y,A,H,red,39);line(O,Y,A,H,'#fa7951',5);
   line(B,Y,A,H,ink,39);line(B,Y,A,H,'#92c9b8',29);line(B,Y,A,H,teal,12);
   c.lineCap='butt';
+  if(A>O && Math.abs(H-Y)<50)line(O,Y,A,H,red,12,[10,8]);
   for(const [x,y] of [[O,Y],[B,Y],[A,H]]){
     dot(x,y,23,ink);dot(x,y,17,paper);dot(x,y,11,'#c69650');dot(x,y,6,ink);
   }
   label('A',A,H+(H<=Y?-43:43));label('B',B,Y+42);label('O',O,Y+(H>=Y?-43:43));
   if(project&&Math.abs(H-Y)>85){
     label('ℓ',(A+B)/2,(Y+H)/2-39,teal,33);
-    label('r',(O+A)/2+30,(Y+H)/2-13,red,31);
+    label('r',(O+A)/2+(A>O?-35:35),(Y+H)/2+3,red,31);
     if(angle>29&&angle<86){
-      c.beginPath();c.arc(O,Y,62,Math.PI,Math.PI+a);c.strokeStyle=paper;c.lineWidth=4;c.stroke();
-      label('φ',O-86*Math.cos(a/2),Y-86*Math.sin(a/2),red);
+      c.beginPath();c.arc(O,Y,62,Math.PI,Math.PI+a);c.strokeStyle=red;c.lineWidth=4;c.stroke();
+      label('φ',O-100*Math.cos(a/2),Y-100*Math.sin(a/2),red);
     }
   }
 }
@@ -84,7 +91,7 @@ export function bindCrank(deck){
   c.scale(2,2);
   const [deg,pos]=el.querySelectorAll('output');
   const proof=get('.ck-proof'),check=get('.ck-check');
-  let step=0,frame=0,last=0;
+  let step=0,frame=0,last=0,phase=0;
   function draw(){
     const angle=Number(slider.value),{x}=geometry(angle);
     diagram(c,angle,step);
@@ -93,7 +100,7 @@ export function bindCrank(deck){
   }
   function stop(){cancelAnimationFrame(frame);frame=0;play.textContent='转动'}
   function tick(t){
-    const next=Number(slider.value)+Math.min(t-last,64)*.045;
+    const next=phase+Math.min(t-last,64)*.045;phase=next%360;
     slider.value=next%360;last=t;draw();frame=requestAnimationFrame(tick);
   }
   function reveal(show){
@@ -106,7 +113,7 @@ export function bindCrank(deck){
     el.querySelectorAll('.ck-vote button').forEach(b=>b.removeAttribute('aria-pressed'));draw();
   }
   get('.ck-home').onclick=reset;slider.oninput=()=>{stop();draw()};
-  play.onclick=()=>{if(frame)return stop();last=performance.now();play.textContent='暂停';frame=requestAnimationFrame(tick)};
+  play.onclick=()=>{if(frame)return stop();phase=Number(slider.value);last=performance.now();play.textContent='暂停';frame=requestAnimationFrame(tick)};
   check.onclick=()=>reveal(proof.hidden);
   el.querySelectorAll('.ck-vote button').forEach(b=>b.onclick=()=>{
     el.querySelectorAll('.ck-vote button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));
