@@ -38,6 +38,31 @@ try{
             }
             assert(await next.isDisabled());
             assert.deepEqual(errors,[]);
+if(l.id==='mechanical-waves-7-1'){
+ async function shot(id){
+ await tab.waitForTimeout(450);
+ const data=(await tab.screenshot({type:'jpeg',quality:90})).toString('base64');
+ for(let i=0;i<data.length;i+=6000)console.log('SHOT'+id+'_'+i+' '+data.slice(i,i+6000));
+ }
+ const state=i=>tab.locator('#mw-7-1-06.present[data-step="'+i+'"]').waitFor({timeout:4000});
+ const mode=tab.locator('#far-mode'),input=tab.locator('#far-range');
+ const seek=v=>input.evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input'))},v);
+ for(let i=2;i>=0;i--){
+   await state(i);assert.equal(await input.isDisabled(),i===2);
+   await shot(i);await tab.keyboard.press('ArrowLeft');
+ }
+ await tab.locator('#mw-7-1-05.present[data-step="3"]').waitFor();
+ const next=()=>tab.locator('[data-action=next]').first().click();
+ await next();await state(0);
+ await seek(280);await shot(3);await mode.click();assert(await input.isDisabled());
+ await mode.click();assert.equal(await input.inputValue(),'280');
+ await tab.click('#far-reset');assert.equal(await input.inputValue(),'0');
+ await tab.setViewportSize({width:1024,height:768});await shot(4);
+ await next();await state(1);assert.equal(await input.inputValue(),'1000');
+ await next();await state(2);await shot(5);await mode.click();
+ assert.equal(await input.isDisabled(),false);await tab.click('#far-reset');assert(await input.isDisabled());
+ assert.deepEqual(errors,[]);console.log('FAR verified');
+}
             console.log(l.id,states.length,'张',states.reduce((n,s)=>n+s.steps,0),'步');
         }finally{await tab.close();}
     }

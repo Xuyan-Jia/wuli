@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./directions.css">
 <link rel="stylesheet" href="./phase.css">
 <link rel="stylesheet" href="./front.css">
+<link rel="stylesheet" href="./far.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -133,6 +134,29 @@
   </div>
   <div class="fr-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">接上页的同相。只看过球心的一个截面，先按距离判断，A、B 同时接收到扰动，C 稍晚。三个观察点都在截面内。这里假定点源向各方向同相发波，尚无反射。切到空间看，等距的点组成球面，波面为球面的波称为球面波。经纬线只是为看清曲率而作的辅助线。波面有无数个，图中只选画与起始相位相差整数周的几个面，间距为一个波长。最外层是最早发出的扰动到达之处，半径随时间匀速增大。球面波的波线沿半径向外，截面里用直角标出波线与波面切线的关系。箭头表示传播方向，不是质点轨迹。追问远处的一小片球面看起来像什么，引向平面波近似。</aside>
+</section>
+<section id="mw-7-1-06" data-step="0" data-plane="false" data-background-color="#061725">
+  <header><p>§7.1　机械波的产生和传播</p><p>均匀、各向同性介质　 /　 波面截线与波线</p></header>
+  <h2>球面波何时可以看作平面波？</h2>
+  <p class="far-key">固定观察窗</p>
+  <div class="far-view">
+    <canvas width="3200" height="820" role="img" aria-label="固定观察窗内，比较不同距离处的球面波与理想平面波。青色曲线表示波面的截线，金色箭头表示传播方向。"></canvas>
+    <span class="far-source">点波源</span>
+  </div>
+  <div class="far-tools" data-no-advance>
+    <label for="far-range">波源距离</label><span>近</span>
+    <input id="far-range" type="range" min="0" max="1000" value="0">
+    <span>远</span>
+    <button type="button" id="far-mode" aria-pressed="false">理想平面波</button>
+    <button type="button" id="far-reset">复位</button>
+  </div>
+  <div class="far-copy">
+    <p>保持观察窗大小不变。波源越远，窗内的<strong>波面和波线</strong>会怎样变化？</p>
+    <p>远处的一小片球面近似为<strong>平面</strong>，窗内的波线也<strong>近乎平行</strong>。</p>
+    <p>波面为平面的波叫作<strong>平面波</strong>。它的波线相互平行，且垂直于波面。</p>
+  </div>
+  <div class="far-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">承接球面波。白色角标围成固定大小的观察窗，青色线为一组选出的同相波面与画面的交线，金色箭头为波线。先请学生预测，再拉远点源。每次只比较一个静止截面，把窗中心对准同一相位，波长及绘图比例保持不变。这是不同距离的对照，不是运动波源。点源移出画面时仍在左方。切换理想平面波，观察弯曲和发散的差别。追问扩大观察范围后近似还成立吗？球面整体仍有曲率。若还要求相位准确，设窗中心到源距离为 R，横向半宽为 a，则边缘与中心的路程差为 √(R²+a²)−R，须远小于波长。以远处小声源传来的直达声作例子，忽略反射与介质不均匀性。</aside>
 </section>
 </div></div>
 <script type="module" src="./pulse.js"></script>
