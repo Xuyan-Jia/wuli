@@ -1,0 +1,32 @@
+.incline {
+  position:absolute;inset:0;overflow:hidden;color:#112e36;
+  background:radial-gradient(ellipse at 34% 40%,#fffaef,#f3ebd8 83%);
+  --incl-serif:"Songti SC","Noto Serif CJK SC","STSong",serif;
+}
+.incline>p,.incline>h2,.incl-notes,#incl-ref {position:absolute;left:94px;z-index:1}
+.incl-kicker,.incl-tag {top:52px;font-size:26px;letter-spacing:2px;color:#804122}
+.incline .incl-tag {right:90px;left:auto}
+.reveal #incl-title {top:105px;font:700 72px/1.25 var(--incl-serif);letter-spacing:2px}
+#incl-condition {top:212px;font-size:41px}
+#incl-plate {position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none}
+#incl-ref {left:auto;right:95px;top:207px;font-size:40px;color:#874225}
+.incl-notes {top:651px;right:80px;color:#fffbf0}
+.reveal .incl-notes h3 {font:600 52px/1.36 var(--incl-serif);color:#ffda99}
+.incl-part {display:none}
+.incline[data-stage="0"] .incl-part:nth-child(1),
+.incline[data-stage="1"] .incl-part:nth-child(2),
+.incline[data-stage="2"] .incl-part:nth-child(3),
+.incline[data-stage="3"] .incl-part:nth-child(4) {display:block}
+.incl-notes p,.incl-controls {font-size:41px;margin-top:23px}
+.incl-controls {display:flex;align-items:center;gap:30px;width:1100px}
+.incl-controls input {flex:1;height:44px;accent-color:#ffcd82;cursor:ew-resize}
+.incl-controls output {width:88px;font:46px Georgia,serif;font-variant-numeric:tabular-nums}
+.incl-controls button {font:inherit;color:inherit;padding:0 22px 4px;background:transparent;border:1px solid #acc5c6;border-radius:8px;cursor:pointer}
+.incl-controls button:hover {color:#ffda99}
+.incl-ask {position:absolute;left:978px;top:383px;color:#17454b;
+  font:600 48px/1.55 var(--incl-serif);border-left:4px solid #b45631;padding-left:35px}
+.incl-ask p {display:none}
+.incline[data-stage="0"] #incl-ask0,.incline[data-stage="1"] #incl-ask1 {display:block}
+.incline:is([data-stage="2"],[data-stage="3"]) .incl-ask {display:none}
+#incl-echo {display:none;position:absolute;left:756px;top:390px;color:#874225;font-size:40px}
+.incline[data-stage="3"] #incl-echo {display:block}

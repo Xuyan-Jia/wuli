@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./inertia.css">
+  <link rel="stylesheet" href="./incline.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -47,6 +48,81 @@
         </div>
       </div>
       <p class="plate-note" id="dyn-note">俯视图　/　理想模型</p>
+    </div>
+  </section>
+  <section id="dyn-2-1-02" data-background-color="#f6efdd" aria-label="伽利略双斜面思想实验">
+    <div class="incline" data-stage="0">
+      <p class="incl-kicker" id="incl-kicker">§ 2.1　牛顿运动三定律</p>
+      <p class="incl-tag" id="incl-tag">伽利略双斜面　／　思想实验</p>
+      <h2 id="incl-title">如果阻力消失了呢？</h2>
+      <p id="incl-condition">让同一小球每次都从左坡同一高度静止释放。</p>
+      <svg id="incl-plate" viewBox="0 0 1600 900" aria-label="双斜面侧视示意图" role="img">
+        <defs>
+          <linearGradient id="incl-ground" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="315" y2="910">
+            <stop stop-color="#21555a"/><stop offset=".58" stop-color="#0a3038"/><stop offset="1" stop-color="#071f2b"/>
+          </linearGradient>
+          <linearGradient id="incl-brass">
+            <stop stop-color="#9a562e"/><stop offset=".3" stop-color="#ffd28e"/><stop offset=".6" stop-color="#bd8449"/><stop offset=".9" stop-color="#ffda9a"/><stop offset="1" stop-color="#b87832"/>
+          </linearGradient>
+          <radialGradient id="incl-ball" cx=".3" cy=".22" r=".8">
+            <stop stop-color="#fff7da"/><stop offset=".16" stop-color="#ffbb77"/><stop offset=".39" stop-color="#f56734"/><stop offset=".83" stop-color="#9e2f1d"/><stop offset=".95" stop-color="#782416"/><stop offset="1" stop-color="#bb572d"/>
+          </radialGradient>
+          <pattern id="incl-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+            <path d="M0 0V10" stroke="#ffdfa1" stroke-opacity=".42" stroke-width="2"/>
+          </pattern>
+          <clipPath id="incl-cut"><path id="incl-boundary"/></clipPath>
+          <marker id="incl-tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#a03e25"/></marker>
+        </defs>
+        <path d="M1490 270V315" stroke="#975433" stroke-width="2"/>
+        <path d="M90 315H1510" stroke="#975433" stroke-width="2" stroke-dasharray="10 9"/>
+        <g id="incl-old" fill="none" stroke="#38656a" stroke-width="3" stroke-dasharray="9 8"></g>
+        <g id="incl-loss" fill="none" stroke="#a03e25" stroke-width="3">
+          <path id="incl-bracket"/>
+        </g>
+        <rect y="610" width="1600" height="300" fill="url(#incl-ground)"/>
+        <path id="incl-wood" fill="url(#incl-ground)"/>
+        <g clip-path="url(#incl-cut)">
+          <path id="incl-engraving" stroke="url(#incl-hatch)" fill="none" stroke-width="115"/>
+          <path id="incl-edge" fill="none" stroke="#082a30" stroke-width="40"/>
+          <path id="incl-rail" fill="none" stroke="url(#incl-brass)" stroke-width="24"/>
+        </g>
+        <circle id="incl-origin" r="30" fill="url(#incl-ball)" stroke="#792411"/>
+        <g id="incl-positions"></g>
+        <circle id="incl-end" r="30" fill="url(#incl-ball)" stroke="#792411"/>
+        <path id="incl-arrow" stroke="#a03e25" stroke-width="5" marker-end="url(#incl-tip)"/>
+      </svg>
+      <span id="incl-echo">每隔相同时间记录一次位置</span>
+      <span id="incl-ref">释放高度</span>
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <div class="incl-ask">
+        <p id="incl-ask0">逐渐减小阻力，<br>小球会升得更高吗？</p>
+        <p id="incl-ask1">把右坡放缓，<br>小球会在哪里折返？</p>
+      </div>
+      <div class="incl-notes">
+        <div class="incl-part">
+          <h3 id="incl-q0">有阻力时，小球回不到原来的高度。</h3>
+          <p id="incl-a0">真实气垫桌上的滑块也会因阻力而减速。</p>
+        </div>
+        <div class="incl-part">
+          <h3 id="incl-q1">忽略一切损耗，小球恰好回到原高度。</h3>
+          <p id="incl-a1">实验中阻力越小，回升越高。等高是这一趋势的极限。</p>
+        </div>
+        <div class="incl-part">
+          <h3 id="incl-q2">右坡越缓，回到同一高度所需的路程越长。</h3>
+          <div class="incl-controls" data-no-advance>
+            <label for="incl-angle">右坡倾角</label>
+            <input type="range" id="incl-angle" min="13" max="35" step="1" value="18">
+            <output for="incl-angle" id="incl-value">18°</output>
+            <button id="incl-reset" type="button">复位</button>
+          </div>
+        </div>
+        <div class="incl-part">
+          <h3 id="incl-q3">右坡放平，小球将一直做匀速直线运动。</h3>
+          <p id="incl-a3">水平段上合力为零，维持匀速直线运动无需持续推力。</p>
+        </div>
+      </div>
     </div>
   </section>
 </div></div>
