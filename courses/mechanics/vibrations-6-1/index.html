@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./return.css">
   <link rel="stylesheet" href="./compare.css">
   <link rel="stylesheet" href="./force.css">
+  <link rel="stylesheet" href="./traces.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -238,6 +239,54 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">从平衡位置 O 向右取正，x 是滑块中心的有向位移。重力和支持力平衡。金色与青色分别画速度、弹力，箭头长度只在同一种量内部比较。模拟按四分之一速播放。反向经过用于切换到同一周期中另一时刻，端点速度为零，不能反向切换。两次经过 x=0.10 m 时弹力均为 −1 N，加速度均为 −2.5 m/s²。到达 O 时弹力为零，靠惯性继续运动。通解的两个常量由初始位置和初速度确定。本例 ω=5 rad/s，振幅 0.20 m。追问：若只增大振幅，角频率会怎样？</aside>
+</section>
+<section id="mv-6-1-04" data-background-color="#0b1926" data-beat="0">
+  <header><span>§ 6.1　简谐振动　 /　 04</span><span>从正端点出发　 \(\varphi=0\)　 ·　 \(\omega=5\,\mathrm{rad/s}\)</span></header>
+  <h1 id="tr-title">位移、速度与加速度</h1>
+  <p class="tr-context">各图纵轴独立定标</p>
+  <div class="tr-form tr-x">
+    <h2>位移 <output id="tr-x"></output></h2>
+    <p>\(x=A\cos(\omega t)\)</p>
+  </div>
+  <div class="tr-form tr-v">
+    <div class="tr-guess"><h2>甲</h2><p>哪条曲线表示速度？</p></div>
+    <div class="tr-known"><h2>甲　速度 <output id="tr-v"></output></h2>
+      <p>\(v=\dot x=-A\omega\sin(\omega t)\)</p></div>
+  </div>
+  <div class="tr-form tr-a">
+    <div class="tr-guess"><h2>乙</h2>
+      <div class="tr-vote" role="group" aria-label="选择速度曲线" data-no-advance><button aria-pressed="false">选甲</button><button aria-pressed="false">选乙</button></div>
+    </div>
+    <div class="tr-wait"><h2>乙</h2><p>再求一次导数呢？</p></div>
+    <div class="tr-known"><h2>乙　加速度 <output id="tr-a"></output></h2>
+      <p>\(a=\dot v=-A\omega^2\cos(\omega t)\)</p></div>
+  </div>
+  <svg class="tr-scope" viewBox="0 0 940 580" role="img" aria-label="从右端点开始，一个周期内位移、甲和乙的时间图像。白色游标标出同一时刻。">
+    <defs>
+      <pattern id="tr-grid" width="40" height="31" x="100" y="24" patternUnits="userSpaceOnUse">
+        <path d="M0 31V0H40" stroke="#3e5868" stroke-width="1.2" fill="none"/>
+      </pattern>
+    </defs>
+    <g id="tr-traces"></g>
+    <path id="tr-line" stroke="#fff9e4" stroke-width="2.4" opacity=".84"/>
+    <path id="tr-under" stroke="#081420" stroke-width="10"/>
+    <path id="tr-slope" stroke="#fff9e4" stroke-width="5" stroke-dasharray="14 6"/>
+    <g id="tr-dots"></g>
+    <g class="tr-ticks"><text x="100">0</text><text x="300">T/4</text><text x="500">T/2</text><text x="700">3T/4</text><text x="900">T</text><text x="937">t</text></g>
+  </svg>
+  <div class="tr-tools" data-no-advance>
+    <button id="tr-run">播放</button>
+    <input id="tr-clock" aria-label="周期进度，百分比" type="range" min="0" max="100" step="0.1" value="50">
+    <button id="tr-end">端点</button><button id="tr-mid">平衡位置</button><button id="tr-reset">复位</button>
+  </div>
+  <footer>
+    <p id="tr-q">提示：滑块到达端点时，位移曲线的切线朝哪个方向？</p>
+    <p id="tr-dx">位移曲线的斜率就是速度。向下倾斜时，速度为负。</p>
+    <p id="tr-dv">\(a=-\omega^2x\)　到达端点时，速度为零，加速度大小达到最大值 \(A\omega^2\)。</p>
+    <p id="tr-summary">经过平衡位置时，速率达到最大值 \(A\omega\)，加速度为零。</p>
+  </footer>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材图 6.3 和思考 6.1。沿用上页 A=0.20 m，ω=5 rad/s。选右端点为计时起点，初相为零。每条图单独定标，纵轴为各量的真实数值，甲、乙的刻度分步揭示。用端点处水平切线先排除乙，再由导数确认甲。第二步虚线是位移图的切线，第三步改为速度图的切线。一般初相下将 ωt 换成 ωt+φ。v 比 x 超前 π/2，a 与 x 反相。最大速率 Aω，最大加速度大小 Aω²。按钮可在两个端点或两次过零间切换；慢放一周期用 8 秒。追问：只给速度图，怎样找加速度为零的时刻？</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>

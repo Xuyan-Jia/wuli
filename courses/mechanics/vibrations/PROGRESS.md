@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P03 已制作。下一页由位移函数求速度和加速度，联系教材图 6.3，区分位移极值、速度极值和加速度极值。
+§6.1 P01–P04 已制作。下一页进入振幅、周期与频率，从图上读出振幅并辨认一次完整振动。
 
 ## 对照资料
 
@@ -41,3 +41,11 @@
 - [哈佛演示视频与装置](https://sciencedemonstrations.fas.harvard.edu/presentations/circular-motion-and-simple-harmonic-motion) 启发对齐参照位置。[MIT 简谐振动解题视频](https://ocw.mit.edu/courses/res-8-005-vibrations-and-waves-problem-solving-fall-2012/pages/problem-solving-videos/simple-harmonic-motion-and-introduction-to-problem-solving-1/) 供备课参考。
 - [MoMA 馆藏 Dieter Rams HW1](https://www.moma.org/collection/works/3850) 启发仪表刻度和读数分层。装置、箭头、图线均为原创 SVG，不依赖外部媒体。
 - 在本节目录运行 node --test force.test.mjs，检查 361 个相位的方向对照、牛顿第二定律、能量及边界。浏览器补查上一页往返、复位、暂停、端点与平衡位置。
+
+## P04　位移、速度与加速度
+
+教材图 6.3、思考 6.1，原课件第 7–8 页。沿用 P03 的振子，取正端点为计时起点。先在负端点看位移图的水平切线，选甲或乙，再对照四分之一周期处的负斜率和半周期处速度图的正斜率。最后在另一次过零时比较速度方向。各图共享时间轴，独立定标，不能按曲线高度比较不同物理量。播放用 8 秒演示一周期，端点和平衡位置按钮可分别切换两个时刻。
+
+[交互图像](https://ophysics.com/w4.html)、[配图游戏](https://www.physicsclassroom.com/getattachment/Concept-Builders/Kinematics/Match-That-Graph/Video/VideoNotes.pdf?lang=en-US)和[教学视频](https://www.youtube.com/watch?v=6TQXZygxsTc)启发先判断再用游标检验的顺序。参考[双束示波器](https://collection.sciencemuseumgroup.org.uk/objects/co8413355/model-545b-dual-beam-oscilloscope)的分色轨迹与[图形谱](https://www.moma.org/collection/terms/score)的纵向对位。所有图线由本节模型计算，无外部素材请求。
+
+在本节目录运行 node --test *.test.mjs 校验模型、导数与切线。复审时检查正负端点、两次过零、选择、播放、回退与窄屏。
