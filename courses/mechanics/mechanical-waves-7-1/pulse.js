@@ -1,3 +1,4 @@
+import {bindSectionView} from './section-view.js';
 import {bindFar} from './far.js';
 import {bindFront} from './front.js';
 import {bindPhase} from './phase.js';
@@ -135,5 +136,6 @@ createSlides().then(deck=>{
   bindPhase(deck);
   bindFront(deck);
   bindFar(deck);
+  bindSectionView(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }).catch(error=>{document.documentElement.dataset.wuliStartup='error';console.error(error)});

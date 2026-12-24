@@ -38,6 +38,31 @@ try{
             }
             assert(await next.isDisabled());
             assert.deepEqual(errors,[]);
+if(l.id==='mechanical-waves-7-1'){
+ async function shot(id){
+ await tab.waitForTimeout(450);
+ const data=(await tab.screenshot({type:'jpeg',quality:90})).toString('base64');
+ for(let i=0;i<data.length;i+=6000)console.log('SHOT'+id+'_'+i+' '+data.slice(i,i+6000));
+ }
+ const state=i=>tab.locator('#mw-7-1-07.present[data-step="'+i+'"]').waitFor({timeout:4000});
+ const mode=tab.locator('#cv-surface'),input=tab.locator('#cv-angle');
+ const seek=v=>input.evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input'))},v);
+ for(let i=2;i>=0;i--){
+   await state(i);assert.equal(await input.inputValue(),String([0,62,90][i]));
+   await shot(i);await tab.keyboard.press('ArrowLeft');
+ }
+ await tab.locator('#mw-7-1-06.present[data-step="2"]').waitFor();
+ const next=()=>tab.locator('[data-action=next]').first().click();
+ await next();await state(0);
+ await seek(43);assert.equal(await mode.getAttribute('aria-pressed'),'true');
+ await mode.click();assert.equal(await input.inputValue(),'43');
+ await tab.click('#cv-reset');assert.equal(await input.inputValue(),'0');
+ await next();await state(1);await next();await state(2);
+ await seek(0);await shot(3);assert(await tab.locator('.cv-copy p:last-child').isVisible());
+ await tab.setViewportSize({width:1024,height:768});
+ await tab.click('#cv-reset');await shot(4);await tab.locator('[data-action=prev]').first().click();await state(1);await shot(5);
+ assert.deepEqual(errors,[]);console.log('CV verified');
+}
             console.log(l.id,states.length,'张',states.reduce((n,s)=>n+s.steps,0),'步');
         }finally{await tab.close();}
     }

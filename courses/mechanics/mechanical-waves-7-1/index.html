@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="./phase.css">
 <link rel="stylesheet" href="./front.css">
 <link rel="stylesheet" href="./far.css">
+<link rel="stylesheet" href="./section-view.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -157,6 +158,31 @@
   </div>
   <div class="far-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">承接球面波。白色角标围成固定大小的观察窗，读数是最上、最下两条波线之间的夹角。夹角越小，波线越接近平行，但判断相位近似还要考虑波长。青色线为一组选出的同相波面与画面的交线，金色箭头为波线。先请学生预测，再拉远点源。每次只比较一个静止截面，把窗中心对准同一相位，波长及绘图比例保持不变。这是不同距离的对照，不是运动波源。点源移出画面时仍在左方。切换理想平面波，观察弯曲和发散的差别。追问扩大观察范围后近似还成立吗？球面整体仍有曲率。若还要求相位准确，设窗中心到源距离为 R，横向半宽为 a，则边缘与中心的路程差为 √(R²+a²)−R，须远小于波长。以远处小声源传来的直达声作例子，忽略反射与介质不均匀性。</aside>
+</section>
+<section id="mw-7-1-07" data-step="0" data-background-color="#071924">
+  <header><p>§7.1　机械波的产生和传播</p><p>均匀、各向同性介质　 /　 波面截线</p></header>
+  <h2>截线是圆，波面一定是球面吗？</h2>
+  <p class="cv-model">理想无限长同相线源</p>
+  <div class="cv-stage">
+    <canvas width="3200" height="900" role="img" aria-label="左图球面过球心的截线和右图圆柱面垂直于轴的截线都是圆。可转动视角观察金色截线和青色波面。"></canvas>
+    <div class="cv-label"><p>甲</p><p>球面波</p><p>点波源</p></div>
+    <div class="cv-label cv-right"><p>乙</p><p>柱面波</p><p>线波源</p></div>
+  </div>
+  <div class="cv-tools" data-no-advance>
+    <label for="cv-angle">转动视角</label><span>俯视</span>
+    <input id="cv-angle" type="range" min="0" max="90" value="0" aria-label="从俯视转向侧视的角度">
+    <span>侧视</span>
+    <button type="button" id="cv-surface" aria-pressed="false">显示波面</button>
+    <button type="button" id="cv-reset">复位</button>
+  </div>
+  <div class="cv-copy">
+    <p>两个波面的<strong>截线</strong>完全相同。仅凭这幅图，能区分它们吗？</p>
+    <p>球面和圆柱面都能截出<strong>圆</strong>。金线标出原来的截线。</p>
+    <p>球面上的点到<strong>源点</strong>等距，圆柱面上的点到<strong>源轴</strong>等距。</p>
+    <p>沿源轴俯视，<strong>线波源</strong>也投影成一个点。转到侧面再看。</p>
+  </div>
+  <div class="cv-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">参考课件第 8、11 页，补充柱面波。先给学生看两条圆形截线，让他们各自设想一种波面，再转动视角。金线是截线，旋转后在屏幕上的投影是椭圆，侧视时投影为线段。左侧截面过球心，右侧截面垂直于源轴。第三步看向外的波线，点源沿半径发散，理想无限长、均匀同相的直线波源沿垂直于源轴的径向发散。每条箭头都是波线的一段，不表示质点位移。右图只取圆柱侧面的一段，不含端盖。追问若用经过源轴的平面截圆柱面，得到什么？侧视时两条外轮廓线提示答案，即两条平行直线。实际有限长声源有端部效应。</aside>
 </section>
 </div></div>
 <script type="module" src="./pulse.js"></script>
