@@ -1,0 +1,21 @@
+#th-8-2-03{--tk-book:"Songti SC","Noto Serif CJK SC",serif;background:linear-gradient(112deg,#faf6e9,#f3ede0);color:#143442;font:40px/1.45 var(--tk-book)}
+#th-8-2-03>div,#th-8-2-03>p,#tk-title,#tk-ruler{position:absolute;left:86px}
+#tk-tag{top:60px;color:#9d401d;font-size:28px;letter-spacing:3px}
+#th-8-2-03 h1{top:109px;font:600 68px/1.3 var(--tk-book)}
+#tk-setup{top:209px}
+#tk-ruler{top:285px;width:1440px;display:block}
+#tk-ruler .tk-num{font-family:"KaTeX_Main",serif;font-variant-numeric:tabular-nums}
+#tk-controls,#tk-vote{display:flex;gap:12px;top:650px}
+#th-8-2-03 button{font:29px/1.4 system-ui;color:#173948;background:none;border:1.5px solid #6b8286;border-radius:4px;padding:8px 17px;cursor:pointer}
+#th-8-2-03 button[aria-pressed=true]{background:#153646;color:#fff8e9}
+#th-8-2-03 button:hover{outline:2px solid #ae4829;outline-offset:3px}
+#th-8-2-03 #tk-vote,#th-8-2-03>p:not(#tk-setup){left:auto;right:86px;color:#9c381a}
+#tk-vote{top:640px}
+#th-8-2-03 #tk-vote button{font:40px/1.4 var(--tk-book);color:#923411;border-color:#ac664a;padding:8px 24px}
+#tk-convert,#tk-double{top:644px}
+#tk-ratio{top:614px}
+#tk-foot{top:758px;right:86px;padding-top:20px;border-top:2px solid #98a69f}
+#tk-foot strong{color:#a33c1b}
+#tk-beats,#tk-foot p,#tk-ratio,#tk-convert,#tk-double,#th-8-2-03:not([data-scale="0"]) #tk-vote{display:none}
+#th-8-2-03[data-scale="0"] #tk-a,#th-8-2-03[data-scale="1"] :is(#tk-b,#tk-convert),#th-8-2-03[data-scale="2"] :is(#tk-c,#tk-double),#th-8-2-03[data-scale="3"] :is(#tk-d,#tk-ratio){display:block}
+#th-8-2-03 #tk-choice{left:auto;right:86px;top:56px;color:#9d401d;font-size:34px}
