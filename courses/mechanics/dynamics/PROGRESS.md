@@ -1,6 +1,6 @@
 # 第二章 牛顿运动定律
 
-首页与目录已建立。§2.1 已接入放映，P01 为气垫桌思想实验。§2.2 已接入放映，§2.3 至 §2.4 待发布。节名依据吴百诗主编《大学物理》彩色版修订本 B 上册目录，第 26、29、33、38 页。
+首页与目录已建立。§2.1 已接入放映，P01 为气垫桌思想实验。§2.2、§2.3 已接入放映，§2.4 待发布。节名依据吴百诗主编《大学物理》彩色版修订本 B 上册目录，第 26、29、33、38 页。
 
 ## 目录思想实验
 
@@ -316,3 +316,9 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 5. 用一轮口头配对收束本节。弹性力、摩擦力和黏滞阻力均涉及原子分子间的电磁作用与量子效应。比较作用范围时区分长程、核力的飞米量级与弱作用的约 10⁻¹⁸ m。原讲义未指定粒子状态和测量尺度，不把四种作用的强度写成四个固定的牛顿数。
 
 资料参考 [美国能源部强相互作用](https://www.energy.gov/science/doe-explainsthe-strong-force)、[弱相互作用](https://www.energy.gov/science/doe-explainsthe-weak-force)、[核子间作用](https://websites.umich.edu/~ners311/CourseLibrary/Lecture10.pdf)、[OpenStax 力程比较](https://openstax.org/books/physics/pages/23-1-the-four-fundamental-forces)、[质子链动画](https://astro.unl.edu/classaction/animations/sunsolarenergy/fusion01.html)、[隧穿与太阳聚变](https://web2.ph.utexas.edu/~vadim/Classes/2021f/WKB.pdf) 和 [Particle Adventure](https://particleadventure.org/color.html)。太阳的纹理和层次借鉴 [NASA 日冕环影像](https://science.nasa.gov/photojournal/stretched-loops/) 与 [Sonia Delaunay 的 Solar Prism](https://www.nga.gov/artworks/93265-solar-prism)。全部图像由本页程序绘制，无外部素材依赖。下一页转入 §2.3 牛顿运动定律的应用。
+
+## §2.3 P01　电梯里的滑轮
+
+- 依据原课件第 46–50 页和吴百诗上册 §2.3。只用一道题，先预测，隔离两物块，再从匀速特例过渡到一般绳长约束。地面近似惯性系，向上为正，绳绷紧，滑轮质量和轴摩擦忽略。图中为某一瞬时构型，受力与加速度分步显示。
+- 末步拖动电梯加速度。取 g = 10 m/s²，B 的对地加速度为 0.8a_E − 2，和相对电梯的 −0.2a_E − 2 区分开来（均用 SI 数值）。可停在 2.5 追问“此时 B 是否静止？”加速度为零不能确定速度。极小非零矢量保留方向箭头，数值以读数为准。
+- [爱荷华州立大学演示](https://learning.physics.iastate.edu/atwoods-machine)与[加速电梯例题](https://dabersela.com/mechanics/en/ch14/)用于对照模型。[oPhysics](https://www.ophysics.com/f.html)及[滑轮小游戏](https://actowise.itch.io/pulley)启发单参数挑战。装饰艺术门框参考 [The Architectural Forum 1929 年 5 月建筑图版](https://www.usmodernist.org/AF/AF-1929-05-1.pdf#page=123)。图形、交互均为本节原创，无外部运行时请求。

@@ -1,0 +1,24 @@
+.lift {position:absolute;inset:0;color:#fff2da;background:#091925;font:40px/1.54 "Noto Serif CJK SC",serif}
+#lift-art {position:absolute;left:0;top:0;width:760px;height:900px}
+#lift-art text {font:italic 45px KaTeX_Math,serif;text-anchor:middle}
+#lift-caption {position:absolute;top:735px;left:0;width:760px;text-align:center;color:#ffe2a3}
+.lift-text {position:absolute;left:795px;right:50px;top:49px}
+#lift-tag {font-size:28px;letter-spacing:4px;color:#e5bc7d}
+.reveal #lift-title {font:700 72px/1.48 "Noto Serif CJK SC",serif;letter-spacing:5px;margin:7px 0 16px;border-bottom:2px solid #a57e52;padding-bottom:10px}
+.lift-stage {display:none}
+.lift[data-step="0"] .lift-stage:nth-child(3),
+.lift[data-step="1"] .lift-stage:nth-child(4),
+.lift[data-step="2"] .lift-stage:nth-child(5),
+.lift[data-step="3"] .lift-stage:nth-child(6),
+.lift[data-step="4"] .lift-stage:nth-child(7) {display:block}
+.reveal .lift-stage h3 {color:#ffd38d;font:700 46px/1.5 "Noto Serif CJK SC",serif;margin:0}
+.lift-stage p {margin:20px 0}
+.lift-stage .katex {font-size:1.1em}
+#lift-given,#lift-fa,#lift-pair,#lift-sum,#lift-value {color:#81f1de}
+#lift-fb,#lift-t0,#lift-t {color:#ffab90}
+#lift-given,#lift-fa,#lift-fb {margin:32px 0;font-size:46px}
+#lift-result,.lift-controls {font:40px/1.45 Georgia,serif;font-variant-numeric:tabular-nums}
+.lift-controls {display:flex;align-items:center;gap:32px;color:#ffd38d}
+#lift-slider {width:358px;accent-color:#ffbd68;cursor:ew-resize}
+#lift-result {color:#87f0df}
+.lift[data-step="4"] p {margin:17px 0}
