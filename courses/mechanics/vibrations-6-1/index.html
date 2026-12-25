@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="./example.css">
   <link rel="stylesheet" href="./vertical.css">
   <link rel="stylesheet" href="./energy.css">
+  <link rel="stylesheet" href="./twice.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -820,6 +821,80 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 116 页式 6.17、6.18。理想水平弹簧振子，振幅非零。横轴是位移，纵向按机械能归一化。白点是势能曲线上的读数，不是球的轨迹。拖动球或时间条，沿同一竖线从下往上读势能与动能。每步先停在一个特定位置，文字讨论该位置，读数随运动更新。第三步先口头预测半振幅处的能量分配，再翻到第四步验证。演示一周期为 8 秒。</aside>
+</section>
+<section id="mv-6-1-16" data-background-color="#10232f" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　16　　 能量与时间</header>
+  <h1>振子往返一次，势能起伏几次？</h1>
+  <svg class="tw-plot" viewBox="0 0 945 550" role="img" aria-label="位移和能量共用时间轴。白线为位移，橙线为势能，青色虚线为动能。">
+    <defs>
+      <linearGradient id="tw-fire" x2="0" y2="1"><stop stop-color="#ff9955" stop-opacity=".36"/><stop offset="1" stop-color="#ff9955" stop-opacity=".02"/></linearGradient>
+      <linearGradient id="tw-ice" x2="0" y2="1"><stop stop-color="#46ded1" stop-opacity=".35"/><stop offset="1" stop-color="#46ded1" stop-opacity=".02"/></linearGradient>
+    </defs>
+    <g fill="none" stroke="#77969e" stroke-width="2">
+      <path d="M100 46V226M100 136H925l-14 -7m14 7-14 7"/>
+      <path id="tw-grid" stroke-dasharray="5 8"/>
+      <path class="tw-energy" d="M100 298V478H925l-14 -7m14 7-14 7M100 298H900"/>
+    </g>
+    <g fill="#fff4dc" text-anchor="end" font-style="italic"><text x="76" y="59">A</text><text x="76" y="148" font-style="normal">0</text><text x="76" y="238">−A</text>
+      <g class="tw-energy"><text x="76" y="311">E</text><text x="76" y="490" font-style="normal">0</text></g>
+    </g>
+    <g id="tw-scale" fill="#f5e7d1" text-anchor="middle" font-style="italic"><text x="100" y="532" font-style="normal">0</text><text x="300" y="532">T/4</text><text x="500" y="532">T/2</text><text x="700" y="532">3T/4</text><text x="900" y="532">T</text><text id="tw-t" x="932" y="464">t</text></g>
+    <g class="tw-energy"><path id="tw-warm" fill="url(#tw-fire)"/><path class="tw-motion" id="tw-cool" fill="url(#tw-ice)"/></g>
+    <g fill="none" stroke-width="7">
+      <path id="tw-x" stroke="#fff4dc"/>
+      <path id="tw-p" class="tw-energy" stroke="#ffab68"/>
+      <path id="tw-k" class="tw-motion" stroke="#67eee0" stroke-dasharray="17 6"/>
+    </g>
+    <g id="tw-pair" fill="#fff4dc" stroke="#fff4dc"><path d="M0 23V10H400V23M0 10V478M400 10V478" fill="none" stroke-width="2.5"/><rect x="145" y="0" width="110" height="39" fill="#10232f" stroke="none"/><text x="200" y="30" text-anchor="middle" stroke="none" font-style="italic">T/2</text></g>
+    <path id="tw-line" stroke="#e1ddc7" stroke-width="3"/>
+    <g id="tw-a" stroke="#10232f" stroke-width="4">
+      <circle r="13" fill="#fff4dc"/><circle class="tw-energy" r="14" fill="#ffab68"/><circle class="tw-motion" r="11" fill="#67eee0"/>
+    </g>
+    <g id="tw-b" stroke="#10232f" stroke-width="4">
+      <circle r="13" fill="#fff4dc"/><circle r="14" fill="#ffab68"/><circle r="11" fill="#67eee0"/>
+    </g>
+  </svg>
+  <div class="tw-vote" data-no-advance>
+    <p>从右端到左端，弹性势能怎样变化？</p>
+    <button>一直减小</button><button>先减后增</button><button>保持不变</button>
+    <output id="tw-hint">先预测，再用能量曲线验证。</output>
+  </div>
+  <div class="tw-notes">
+    <div>
+      <h2>位移随时间变化</h2>
+      <p>水平弹簧振子从右端<br>静止释放，忽略阻力。</p>
+      <p>\(x=A\cos\omega t\)</p>
+      <p>\(v=-A\omega\sin\omega t\)</p>
+      <p>半个周期后到达左端，<br>再过半个周期才回到右端。</p>
+    </div>
+    <div>
+      <h2 class="tw-orange">势能看位移的平方</h2>
+      <p>\(E=\tfrac12 kA^2\)</p>
+      <p>\(E_{\rm p}=\tfrac12 kx^2\)</p>
+      <p class="tw-orange">\(E_{\rm p}=E\cos^2\omega t\)</p>
+      <p>两端位移符号相反，<br>势能都等于 \(E\)。</p>
+      <p>经过平衡位置时，势能为零。</p>
+    </div>
+    <div>
+      <h2 class="tw-blue">动能看速度的平方</h2>
+      <p>\(E_{\rm k}=\tfrac12 mv^2,\quad m\omega^2=k\)</p>
+      <p class="tw-blue">\(E_{\rm k}=E\sin^2\omega t\)</p>
+      <p class="tw-orange">\(E_{\rm p}=E\cos^2\omega t\)</p>
+      <p>\(E_{\rm k}+E_{\rm p}=E\)</p>
+      <p>势能降到零时，<br>动能恰好达到最大值。</p>
+    </div>
+    <div>
+      <h2>相隔半周期再看</h2>
+      <p>位移、速度都反号，<br>平方却各自不变。</p>
+      <p class="tw-orange">\(E_{\rm p}=\tfrac E2(1+\cos 2\omega t)\)</p>
+      <p class="tw-blue">\(E_{\rm k}=\tfrac E2(1-\cos 2\omega t)\)</p>
+      <p>一次往返中，各起伏两次，<br>周期都是 \(\boldsymbol{T/2}\)。</p>
+      <p>总机械能始终不变。</p>
+    </div>
+  </div>
+  <div class="tw-tools" data-no-advance><button id="tw-play">播放</button><input id="tw-time" type="range" min="0" max="1200" value="0" aria-label="时间游标"><output id="tw-read"></output><button id="tw-reset">复位</button></div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 116 页图 6.6、式 6.17。沿用上页势能零点和非零振幅，改用时间轴。由右端静止释放，初相取零。先投票，再看实线势能、虚线动能。相邻交点间隔 T/4，但交点处的变化方向相反。第四步拖动左游标，右游标始终晚 T/2。一次往返中，势能转为动能再转回势能的完整过程发生两次，若按单向转化计则有四段。一般初相只使两条曲线一起平移，不改变周期。演示一周期八秒。</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>
