@@ -1,3 +1,4 @@
+import {bindBelt} from "./belt.js";
 import {bindFriction} from "./friction.js";
 import {bindHooke} from "./hooke.js";
 import {bindLantern} from "./lantern.js";
@@ -115,6 +116,7 @@ try{
   bindLantern(deck);
   bindHooke(deck);
   bindFriction(deck);
+  bindBelt(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }catch(error){
   document.documentElement.dataset.wuliStartup='error';
