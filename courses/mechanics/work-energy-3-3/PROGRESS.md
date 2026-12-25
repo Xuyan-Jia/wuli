@@ -36,3 +36,15 @@
 5. 每块向外的路程为横坐标，两图共用中间的纵轴，向两侧读数。每块走 s，压缩量减少 2s。将滑杆从 0 拖到 5 cm，再到 10 cm。每块获得的功等于阴影面积，分别为 0、1.5、2 J。最终两块共增加 4 J。追问弹簧恢复原长时，为什么弹力为零而动能最大。
 
 参考 [UCSD 质点系讲义](https://courses.physics.ucsd.edu/2022/Fall/physics110a/LECTURES/MECHANICS_110.pdf#page=86)、[气垫导轨实验](https://enjoyphysics.cn/Article2866)、[MIT 演示](https://www.youtube.com/watch?v=amfw2nABke4) 和 [Scikool 双车模拟](https://scikool.com/force-and-newtons-laws/explosion-and-momentum/)。以路程为控制量，便于对照变力做功。参考 [古根海姆康定斯基展览](https://www.guggenheim.org/wp-content/uploads/2021/10/guggenheim-press-kit-vasily-kandinsky-around-the-circle-20211005.pdf) 对圆、直线与色块的组织。图形及计算均为原创，无联网依赖。
+
+## P04 均质链条滑离桌面
+
+选取原课件第 28–30 页一题，串联静摩擦、变力功和质点系动能定理。取地面为惯性系。链条均匀、柔软、不可伸长，在理想的光滑固定导槽内转弯，忽略弧段长度、碰撞和弯曲损耗。导槽可保持竖直出链，不能把结果直接用于可能脱离桌边的真实链条。链环是连续链模型的示意，沿同一路径等弧长排布。
+
+1. 先比较桌面段与下垂段。图中示例总长 2 m，线密度 1 kg/m，g 取 10 m/s²。
+2. 改变初始下垂长度 b，对照 0.70、0.75、0.80 m。图示为松手前的比较，最大静摩擦力只表示上限。临界处两者均为 7.5 N，仍可平衡。严格超过临界值才必定起滑。
+3. 另取 b = 1 m，固定不变。滑杆改为选择运动中的下垂长度 y。桌面段的重力与位移垂直。下垂段重力做正功，桌面滑动摩擦力做负功。强调两项都有 g，以量纲检查原课件的摩擦元功。
+4. 全链各处速率相同，内张力的功率沿链相消，支持力不做功。将两项功分别从 b 积到 ℓ，动能项使用整条链的质量。
+5. 把滑杆从 1 m 推至 2 m，对照累计功和当前速率。最终重力做功 15 J，摩擦力做功 −2 J，末速率 √13 m/s。追问：若把摩擦力始终取成初值，为什么会把能量损失算成两倍？
+
+参考 [IIT Guwahati 链条例题](https://www.iitg.ernet.in/physics/fac/saurabh/ph101/PXRD_Physics.pdf#page=1)、[Physics Ninja 绳索演示](https://www.youtube.com/watch?v=XjGRgzgEUro)、[Dot Physics 的链条分析](https://www.youtube.com/watch?v=WkpUp4bGwIY) 和 [PhET 力与运动](https://www.compadre.org/portal/items/detail.cfm?ID=11483)，将临界比较与滑动过程分开操作。参考 [MoMA 的蓝晒资料](https://www.moma.org/collection/terms/cyanotype)，用深蓝网格、浅色尺寸线与金色链环区分固定约束和运动物体。原创 SVG，无外部资源依赖。

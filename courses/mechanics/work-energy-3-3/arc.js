@@ -1,3 +1,4 @@
+import {mountChain} from "./chain.js";
 import {mountPair} from "./pair.js";
 import {mountPort} from "./port.js";
 import {createSlides} from '../../../shared/components/slides.js';
@@ -44,3 +45,4 @@ update();
 for(const e of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(e,update);
 mountPort(deck);
 mountPair(deck);
+mountChain(deck);

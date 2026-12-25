@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./arc.css">
 <link rel="stylesheet" href="./port.css">
 <link rel="stylesheet" href="./pair.css">
+<link rel="stylesheet" href="./chain.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -271,6 +272,97 @@
       </div>
       <p class="pair-key" id="pair-total"></p>
     </article>
+  </div>
+</section>
+<section id="we-3-3-04" data-chain="0" aria-label="均质链条滑离桌面">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="chain-print" data-layout-unit>
+    <svg viewBox="0 0 800 900" role="img" aria-label="桌边导槽使链条由水平转为竖直。金色链条总长不变，桌面段缩短多少，下垂段就增长多少。">
+      <defs>
+        <pattern id="ch-grid" width="54" height="54" patternUnits="userSpaceOnUse" x="62" y="180">
+          <path d="M0 54V0H54" stroke="#76b7cd" stroke-opacity=".25" fill="none" stroke-width="2"/>
+        </pattern>
+        <pattern id="ch-grain" width="16" height="16" patternUnits="userSpaceOnUse">
+          <path d="M0 16L16 0" stroke="#a3daca" opacity=".38" stroke-width="3"/>
+        </pattern>
+        <linearGradient id="ch-brass" x2=".22" y2="1">
+          <stop stop-color="#b06325"/><stop offset=".23" stop-color="#fff4bf"/><stop offset=".62" stop-color="#ffbf54"/><stop offset="1" stop-color="#b86522"/>
+        </linearGradient>
+        <g id="ch-link" fill="none">
+          <rect x="-17" y="-11" width="34" height="22" rx="11" stroke="#061e30" stroke-width="10"/>
+          <rect x="-17" y="-11" width="34" height="22" rx="11" stroke="url(#ch-brass)" stroke-width="7"/>
+        </g>
+        <g id="ch-pin" stroke-linecap="round">
+          <path d="M-15 0H15" stroke="#0a2430" stroke-width="12"/>
+          <path d="M-15 0H15" stroke="#db8934" stroke-width="8"/>
+          <path d="M-14 -2H14" stroke="#ffe29a" stroke-width="3"/>
+        </g>
+      </defs>
+      <rect width="800" height="900" fill="url(#ch-grid)"/>
+      <path d="M0 198H565Q584 198 584 218V249H0Z" fill="#215d76"/>
+      <path d="M0 198H565Q584 198 584 218V249H0Z" fill="url(#ch-grain)" stroke="#b2dcdd" stroke-width="3"/>
+      <path d="M0 249H549V742H0Z" fill="#081f34" opacity=".65"/>
+      <path d="M549 249V742M0 260H549" stroke="#6099a9" stroke-width="3"/>
+      <path d="M556 153H582Q630 153 630 203V232" stroke="#98cbd5" fill="none" stroke-width="6"/>
+      <g id="ch-links"></g>
+      <path id="ch-dims" fill="none" stroke="#bae6ed" stroke-width="3"/>
+      <text id="ch-top" y="92"></text><text id="ch-side" x="723"></text>
+      <text x="275" y="722">ρ = 1 kg/m　g = 10 m/s²</text>
+      <g id="ch-info">
+        <text x="275" y="377" id="ch-name-a"></text>
+        <text x="275" y="457" id="ch-value-a"></text>
+        <path d="M90 503H460" stroke="#59869d" stroke-width="2"/>
+        <text x="275" y="572" id="ch-name-b"></text>
+        <text x="275" y="652" id="ch-value-b"></text>
+      </g>
+      <path d="M54 773H746" stroke="#80a5af" stroke-width="2"/>
+      <text x="400" y="849" id="ch-status"></text>
+    </svg>
+  </div>
+  <div class="chain-copy" data-layout-unit>
+    <header>§ 3.3　动能定理 <span>04</span></header>
+    <article>
+      <h1>链条会滑下去吗？</h1>
+      <p>一条长为 \(\ell\)、线密度为 \(\rho\) 的均质软链，初始下垂长度为 \(b\)。链条不可伸长。</p>
+      <p>桌面的静摩擦因数为 \(\mu_0\)，动摩擦因数为 \(\mu\)。桌边光滑导槽使链条竖直下垂，转弯半径忽略不计。</p>
+      <p class="ch-key">从静止释放，什么条件下会起滑？末端刚离开桌面时有多快？</p>
+    </article>
+    <article>
+      <h1>先判断能否静止</h1>
+      <p>静止时，所需摩擦力不能超过最大静摩擦力。</p>
+      <div class="ch-math">\(\rho gb\leqslant \mu_0\rho g(\ell-b)\)</div>
+      <p>等号对应临界状态。必定起滑时，</p>
+      <div class="ch-math">\(b>\dfrac{\mu_0}{1+\mu_0}\,\ell\)</div>
+      <p class="ch-key">取 \(\ell=2\,\mathrm m\)，\(\mu_0=0.60\)。</p>
+    </article>
+    <article>
+      <h1>两段链，两项功</h1>
+      <p>下垂长度从 \(y\) 增至 \(y+\mathrm dy\)，整条链上每一小段都前进 \(\mathrm dy\)。</p>
+      <p>下垂段的重力做正功。</p>
+      <div class="ch-math">\(\mathrm dA_g=\rho gy\,\mathrm dy\)</div>
+      <p>桌面段缩短，滑动摩擦力减小。</p>
+      <div class="ch-math">\(\mathrm dA_f=-\mu\rho g(\ell-y)\,\mathrm dy\)</div>
+    </article>
+    <article>
+      <h1>整条链，一起算</h1>
+      <p>链条各段速率相同。理想链的内力总功为零，支持力不做功。</p>
+      <div class="ch-math">\(A_g=\displaystyle\int_b^\ell\rho gy\,\mathrm dy=\tfrac12\rho g(\ell^2-b^2)\)</div>
+      <div class="ch-math">\(A_f=-\displaystyle\int_b^\ell\mu\rho g(\ell-y)\,\mathrm dy\)</div>
+      <div class="ch-math ch-friction">\(\displaystyle =-\tfrac12\mu\rho g(\ell-b)^2\)</div>
+      <div class="ch-key">\(A_g+A_f=\tfrac12\rho\ell v^2\)</div>
+    </article>
+    <article>
+      <h1>末端离桌的瞬间</h1>
+      <p>代入两项功，约去线密度。</p>
+      <div class="ch-math">\(v=\sqrt{\dfrac{g}{\ell}\big[\ell^2-b^2-\mu(\ell-b)^2\big]}\)</div>
+      <p>取 \(\ell=2\,\mathrm m\)，\(b=1\,\mathrm m\)，\(\mu=0.40\)。</p>
+      <p class="ch-key">末端离桌时，动能增加 13 J。</p>
+      <div class="ch-math">\(v=\sqrt{13}\,\mathrm{m/s}\approx3.61\,\mathrm{m/s}\)</div>
+    </article>
+    <div class="ch-control" data-layout-unit>
+      <label for="ch-length"><span id="ch-label"></span><output id="ch-read"></output></label>
+      <input type="range" id="ch-length" min="25" max="150" step="5" value="75" aria-label="下垂长度，厘米">
+    </div>
   </div>
 </section>
 </div></div>
