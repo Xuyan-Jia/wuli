@@ -1,3 +1,4 @@
+import {bindSolar} from "./solar.js";
 import {bindFluid} from "./fluid.js";
 import {bindHaul} from "./haul.js";
 import {bindBelt} from "./belt.js";
@@ -121,6 +122,7 @@ try{
   bindBelt(deck);
   bindHaul(deck);
   bindFluid(deck);
+  bindSolar(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }catch(error){
   document.documentElement.dataset.wuliStartup='error';
