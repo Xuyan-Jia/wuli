@@ -1,3 +1,4 @@
+import {mountHeat} from "./heat.js";
 
 // Integer tenths of a joule keep all displayed sums exact.
 export function split(tenths){
@@ -16,6 +17,7 @@ function band(y,h,shift){
 if(typeof document!=='undefined'){
   const {createSlides}=await import('../../../shared/components/slides.js');
   const deck=await createSlides();
+  mountHeat(deck);
   const page=document.getElementById('we-3-5-01'),el=id=>page.querySelector('#bal-'+id);
   const slider=el('range');
   const f=n=>(n/10).toFixed(1);

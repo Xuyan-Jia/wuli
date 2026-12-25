@@ -1,0 +1,15 @@
+#we-3-5-02{background:#fcf4e4;color:#14364c;font:40px/1.47 Georgia,"Noto Serif CJK SC",serif}
+#we-3-5-02 .heat-plate{width:900px;height:900px;background:radial-gradient(ellipse at 49% 42%,#204757,#0d273d 64%,#09192b)}
+#we-3-5-02 .heat-plate svg{display:block;width:900px;height:900px;max-height:none;max-width:none;margin:0}
+#we-3-5-02 .heat-plate text{font:43px Georgia,"Noto Serif CJK SC",serif;fill:#fff0d6;stroke:#112938;paint-order:stroke;stroke-width:6;stroke-linejoin:round;text-anchor:middle}
+#we-3-5-02 .heat-copy{position:absolute;left:944px;top:46px;width:612px}
+#we-3-5-02 header{display:flex;justify-content:space-between;font:30px/1.5 "Noto Sans CJK SC",sans-serif;border-bottom:2px solid #739499;padding-bottom:13px}
+#we-3-5-02 h1{font-size:59px;color:#123c55;margin:23px 0}
+#we-3-5-02 p,#we-3-5-02 article>div{margin:19px 0;text-wrap:pretty}
+#we-3-5-02 .katex{font-size:1.075em}
+#we-3-5-02 article>div{color:#a43519}
+#we-3-5-02 .heat-key{border-top:2px solid #729099;color:#04605b;padding-top:16px}
+#we-3-5-02 label{display:flex;justify-content:space-between}
+#we-3-5-02 input{width:100%;margin:10px 0;height:46px;accent-color:#ac3b19;cursor:pointer}
+#we-3-5-02 article,#we-3-5-02:not([data-heat="0"]) #heat-paddle,#we-3-5-02:not([data-heat="1"]) #heat-dam,#we-3-5-02:is([data-heat="0"],[data-heat="1"]) #heat-share{display:none}
+#we-3-5-02[data-heat="0"] article:nth-child(2),#we-3-5-02[data-heat="1"] article:nth-child(3),#we-3-5-02[data-heat="2"] article:nth-child(4),#we-3-5-02[data-heat="3"] article:nth-child(5){display:block}
