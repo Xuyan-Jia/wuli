@@ -1,3 +1,4 @@
+import {bindSpanner} from "./spanner.js";
 import {createSlides} from '../../../shared/components/slides.js';
 const el=id=>document.getElementById('door-'+id);
 const page=document.getElementById('rb-5-2-01'),slider=el('slider');
@@ -46,3 +47,4 @@ function sync(){
 slider.oninput=draw;
 for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
 sync();
+bindSpanner(deck);

@@ -1,0 +1,37 @@
+#rb-5-2-02{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;font:43px/1.5 var(--face);background:radial-gradient(ellipse at 75% 44%,#fffaf0,#f4eedf 75%);color:#133347;overflow:hidden}
+#rb-5-2-02 :is(h2,p),#sp-controls{position:absolute;left:80px}
+#sp-folio{top:61px;font-size:27px;letter-spacing:3px}
+#rb-5-2-02 h2{top:147px;font:600 74px/1.25 var(--face)}
+#sp-prompt,#sp-def{top:288px}
+#sp-ask{top:540px}
+#sp-answer,#sp-reading{top:741px;color:#a73319}
+#sp-angle{top:463px}
+#sp-sin{top:552px}
+#sp-mod{top:641px;color:#006c61;font-size:48px}
+#sp-equation{top:280px;color:#006c61;font-size:64px}
+#sp-hand{top:432px}
+#sp-result{top:613px;font-weight:600;color:#a73319}
+#sp-end{top:709px}
+#rb-5-2-02 #sp-plate{position:absolute;width:900px;height:690px;left:665px;top:43px;pointer-events:none}
+#sp-plate text{font:italic 52px KaTeX_Main,serif;text-anchor:middle;fill:#143649;stroke:#fbf6e9;paint-order:stroke;stroke-width:7px}
+#sp-plate #sp-d{fill:#00695d}
+#sp-plate #sp-F{fill:#ad3019}
+#sp-plate #sp-dim text{font:42px KaTeX_Main,serif}
+#rb-5-2-02 #sp-controls{left:1115px;transform:translateX(-50%);top:747px;white-space:nowrap}
+#sp-flip{background:#123b49;color:#fff4d9;border:0;border-radius:6px;font:42px var(--face);padding:10px 36px;cursor:pointer}
+#sp-input{width:307px;accent-color:#bb411e;height:46px;cursor:pointer;vertical-align:middle;margin:0 20px}
+#sp-degrees{display:inline-block;width:115px;font:47px KaTeX_Main,serif}
+.sp-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-2-02:not([data-step="0"]) .sp-intro,
+#rb-5-2-02:not([data-step="1"]) :is(.sp-size,#sp-range,#sp-wedge,#sp-alpha,#sp-distance,#sp-right,#sp-d),
+#rb-5-2-02:not([data-step="2"]) :is(.sp-vector,#sp-mark),
+#rb-5-2-02[data-step="1"] #sp-flip,
+#rb-5-2-02[data-step="0"] :is(#sp-radius,#sp-r){display:none}
+#rb-5-2-02[data-step="1"] #sp-dim{display:none}
+#sp-reading{font:43px KaTeX_Main,serif}
+#sp-angle{top:439px}
+#sp-sin{top:530px}
+#sp-mod{top:612px}
+#sp-reading{top:717px}
+#sp-plate #sp-data{font:41px KaTeX_Main,serif}
+#rb-5-2-02:not([data-step="1"]) #sp-data{display:none}
