@@ -1,3 +1,4 @@
+import {bindTrace} from "./trace.js";
 import {bindAtwood} from "./atwood.js";
 import {bindAnnulus} from "./annulus.js";
 import {bindBalance} from "./balance.js";
@@ -66,3 +67,4 @@ bindPivot(deck);
 bindBalance(deck);
 bindAnnulus(deck);
 bindAtwood(deck);
+bindTrace(deck);

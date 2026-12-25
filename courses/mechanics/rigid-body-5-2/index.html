@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="./balance.css">
   <link rel="stylesheet" href="./annulus.css">
   <link rel="stylesheet" href="./atwood.css">
+  <link rel="stylesheet" href="./trace.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -582,6 +583,39 @@
   </div>
   <div class="at-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">先遮住推导，请学生判断轻绳是否必然处处等张力。这里假定右侧已向下加速，重力差产生的力矩大于恒定阻力矩。绳与轮缘接触处有切向作用力，两侧自由绳段各自张力均匀。第二步只看重物，箭头示意方向。第三步以轮和包在轮缘上的轻绳为整体，图中仅画对轴有矩的作用。支持力和轮重不产生轴向力矩。绳不打滑使切向加速度等于绳的加速度。第四步把平动方程相加，代入张力差。角加速度为 a/R。末步点按轮质量和阻力矩可分别切换为零，按释放或拖动时间观察前半秒。零轮质量是忽略转动惯量的理想极限，图形仍保留。两个条件都关闭时两侧张力均为 24 牛，加速度为每二次方秒 2 米。可追问为什么两物体质量接近时适合用这种装置研究缓慢的匀加速运动，以及阻力矩会带来怎样的测量误差。</aside>
+</section>
+<section class="cover" id="rb-5-2-12" data-background-color="#f5efdd" data-step="0">
+  <p id="trace-folio">第五章　 /　 § 5.2　刚体绕定轴转动微分方程</p>
+  <h2 id="trace-title">有轴摩擦，还能测出重力加速度吗？</h2>
+  <p id="trace-given">模拟实验　\(m_1+m_2=1.80\,\mathrm{kg}\)　轮质量 \(M=0.40\,\mathrm{kg}\)　\(\Delta m=m_2-m_1\)</p>
+  <svg id="trace-plot" viewBox="0 0 850 610" role="img" aria-label="横轴是两侧质量差，纵轴是右侧向下的加速度。实线表示模拟数据范围，虚线是向零质量差方向的外推。"></svg>
+  <div class="tr-a">
+    <p id="trace-transfer">把一枚 \(50\,\mathrm g\) 的砝码从左盘<br>移到右盘，质量差增加多少？</p>
+    <div id="trace-lab" data-no-advance>
+      <svg id="trace-pans" viewBox="0 0 620 184" role="img" aria-label="两盘悬挂质量，四枚金色砝码可在两盘之间转移。"></svg>
+      <div><button id="trace-back">移回左盘</button><button id="trace-add">移到右盘</button></div>
+      <output id="trace-reading" aria-live="polite"></output>
+    </div>
+  </div>
+  <div class="tr-b">
+    <p id="trace-fixed">总质量不变，轴阻力矩恒定。</p>
+    <p id="trace-effective">\(\displaystyle m_* =m_1+m_2+\frac M2\)<br>\(\phantom{m_*}=2.00\,\mathrm{kg}\)</p>
+    <p id="trace-law">\(\displaystyle a=\frac{g}{m_*}\,\Delta m-\frac{\tau_f}{Rm_*}\)</p>
+    <p id="trace-slope">轴摩擦改变截距，斜率仍为 \(\dfrac{g}{m_*}\)。</p>
+  </div>
+  <div class="tr-c">
+    <p id="trace-read">从直线上取相距较远的两点</p>
+    <p id="trace-k">\(\displaystyle k=\frac{2.25-0.29}{0.50-0.10}\)<br>\(\phantom{k}=4.90\,\mathrm{m/(s^2\!\cdot kg)}\)</p>
+    <p id="trace-calc">\(g=m_*k\)<br>\(\phantom{g}=9.80\,\mathrm{m/s^2}\)</p>
+  </div>
+  <div class="tr-d">
+    <p id="trace-cut">为什么直线不过原点？</p>
+    <p id="trace-b">\(\displaystyle b=-\frac{\tau_f}{Rm_*}\)<br>\(\phantom b=-0.20\,\mathrm{m/s^2}\)</p>
+    <p id="trace-friction">\(\displaystyle \frac{\tau_f}{R}=-m_*b=0.40\,\mathrm N\)</p>
+    <p id="trace-note">虚线是外推。两侧等重时，<br>装置不会从静止自行加速。</p>
+  </div>
+  <div aria-hidden="true" class="trace-cues"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">沿用上一页的均匀圆盘与无滑动轻绳。左、右盘连同固定配重分别为 0.65、0.95 千克，另有四枚各 50 克的砝码，初始都在左盘。每次先停机再移动，重新释放，右侧向下为正。移动一枚，两侧质量一减一增，差值增加 0.10 千克。五组数据由 g 取 9.80、恒定阻力矩除以轮半径取 0.40 牛的模型生成，未加入测量噪声。实测可用光电门测加速度，再对多组数据做直线拟合。这里用首尾两点示范读斜率。斜率乘以包含轮转动惯量的等效质量才是 g。若误用两盘总质量，会得到 8.82 米每二次方秒。阻力矩恒定只适用于同向运动段。负截距是该段的数学外推，不据此判断静摩擦或启动条件。</aside>
 </section>
 </div></div>
 <script type="module" src="./door.js"></script>

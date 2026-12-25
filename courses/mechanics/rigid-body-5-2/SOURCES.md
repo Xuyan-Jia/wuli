@@ -65,3 +65,9 @@
 - 随课课件第 46–49 页。沿用 P10 均匀圆盘的惯量。选取重力差力矩大于阻力矩的参数，阻力矩取非负大小。第三步以圆盘和接触弧上的轻绳为整体，只画对轴有矩的作用。
 - 参考 [MIT 8.01 · Atwood Machine](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/31-4-worked-example-atwood-machine/)、[阿特伍德機演示](https://www.youtube.com/watch?v=JN543HEA1d8) 和 [Newton’s Playground](https://www.newtonsplayground.com/atwood)。将轮质量与轴摩擦拆成两个独立开关，分别检验张力差的来源。
 - [Science Museum Group · Breton Frères 阿特伍德机](https://collection.sciencemuseumgroup.org.uk/objects/co145680/atwood-machine-by-breton-freres)、[USF 仪器版画](https://etc.usf.edu/clipart/73000/73000/73000_atwood.htm) 与 [MoMA · La Marche des machines](https://www.moma.org/collection/works/299915) 用于研究竖向机架、轮缘细部和机械运动的节奏。原创矢量绘制，刻线仅为示踪标记。滑轮角位移与重物位移用同一时间参数计算，无外部媒体依赖。
+
+## P12 · 有轴摩擦，还能测出重力加速度吗？
+
+- 随课课件第 50 页。保持两盘质量之和不变，把质量差作为自变量。圆盘惯量计入等效质量，恒定阻力矩体现在负截距中。数据按模型生成，实线限制在五个模拟点之间，虚线仅表示数学外推。
+- [Illinois Tech · Atwood 实验讲义](https://www.iit.edu/sites/default/files/2019-11/atwood.pdf)、[Physics Aviary · Atwood Machine Lab](https://www.thephysicsaviary.com/Physics/Programs/Labs/AtwoodLab/) 与 [有质量滑轮的加速度演示](https://www.youtube.com/watch?v=MqyjR7e0U08) 启发了等总质量换码、逐点记录和斜率读数。砝码每次转移 50 g，两侧质量差每次改变 100 g。
+- 参照 [Science Museum Group · Chart recorder](https://collection.sciencemuseumgroup.org.uk/objects/co425043/chart-recorder) 的记录纸与 [MoMA · Agnes Martin, Mountain I](https://www.moma.org/collection/works/79468) 的疏密节奏，原创绘制方格纸、秤盘及黄铜砝码。无外部媒体依赖。

@@ -1,0 +1,27 @@
+#rb-5-2-12{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;color:#153545;background:#f5efdd;font:42px/1.5 var(--face);overflow:hidden}
+#rb-5-2-12 :is(h2,p),#trace-plot,#trace-lab{position:absolute;left:78px}
+#trace-folio{top:44px;font-size:25px;letter-spacing:2px}
+#rb-5-2-12 h2{top:92px;font:600 68px/1.22 var(--face)}
+#trace-given{top:183px;font-size:40px}
+#rb-5-2-12 #trace-plot{top:256px;left:38px;width:850px;height:610px}
+#trace-plot text,#trace-pans text{font:36px KaTeX_Main,serif;text-anchor:middle;fill:#153545;paint-order:stroke;stroke:#f5efdd;stroke-width:7px}
+#trace-plot .tr-tag{fill:#a53818;font-size:40px}
+#rb-5-2-12 :is(.tr-a,.tr-b,.tr-c,.tr-d) p,#rb-5-2-12 #trace-lab{left:904px;top:292px}
+#rb-5-2-12 #trace-lab{top:430px;width:620px}
+#trace-pans{width:620px;height:184px;display:block}
+#trace-pans text{font-size:40px}
+#trace-lab div{display:flex;justify-content:space-around;margin:18px 0 30px}
+#trace-lab button{background:#125354;color:#fff7da;font:40px/1.55 var(--face);border:2px solid #125354;border-radius:6px;padding:0 24px;cursor:pointer}
+#trace-lab button:disabled{color:#687579;background:transparent;border-color:#9baba9;cursor:default}
+#trace-lab output{display:block;color:#a53818;font:41px/1.5 KaTeX_Main,serif;text-align:center}
+#rb-5-2-12 :is(#trace-effective,#trace-k,#trace-b){top:397px;line-height:2.15}
+#rb-5-2-12 #trace-law{top:613px;font-size:46px;color:#006454}
+#rb-5-2-12 #trace-slope{top:759px;font-size:40px}
+#rb-5-2-12 #trace-calc{top:636px;font-size:49px;color:#006454}
+#rb-5-2-12 #trace-friction{top:602px;color:#a53818}
+#rb-5-2-12 #trace-note{top:711px;font-size:40px}
+.trace-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-2-12:not([data-step="0"]) .tr-a,
+#rb-5-2-12:not([data-step="1"]) .tr-b,
+#rb-5-2-12:not([data-step="2"]) .tr-c,
+#rb-5-2-12:not([data-step="3"]) .tr-d{display:none}
