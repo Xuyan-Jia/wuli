@@ -172,3 +172,7 @@
 ## §7.2 P10　翻转横轴，波也会掉头吗？
 
 精简版第 39–41 页。为隔离坐标轴方向的作用，固定原点，只翻转横轴。参考 [Transverse Wave Simulator](https://transversewaves.com/simulator) 的质点与波形对照、[Khan Academy](https://www.youtube.com/watch?v=9WZM68aVnGk) 的波函数讲解和 [Design Museum 导视设计](https://visuelle.co.uk/the-design-museum/) 的方向符号。原创离线绘图。屏幕向右为物理传播方向，坐标方向 d=±1，x=d(X−800)λ/800，P、Q 的屏幕坐标为 600、1000。两种写法的空间相位均为 −dk(x−x₀)。
+
+## §7.2 P11　波峰处斜率为零，加速度呢？
+
+精简版第 42 页。参考 [MIT 波方程动画](https://www.youtube.com/watch?v=9TQCKWWAVjM)、[简谐波二阶偏导推导](https://www.youtube.com/watch?v=aLW3AQDem7s) 与 [PhET 绳波](https://phet.colorado.edu/en/simulations/wave-on-a-string) 的定格观察。借鉴 [Barbara Hepworth 的弦线雕塑](https://www.metmuseum.org/art/collection/search/494589)，以细线表现从平衡位置到波形的位移。原创离线绘制，零时刻 y/A=cos(kx)，切线斜率为 −Ak sin(kx)，加速度为 −ω²y。图中纵坐标向上为正，画布坐标向下为正。

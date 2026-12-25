@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="./reference.css">
 <link rel="stylesheet" href="./rulers.css">
 <link rel="stylesheet" href="./axis.css">
+<link rel="stylesheet" href="./bend.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -226,6 +227,29 @@
   </div>
   <div class="ax-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">将讲义第 39–41 页的坐标比较改成只翻转横轴的实验，保持原点和计时起点不变。波沿屏幕右方传播，k 与 ω 都取正值，演示取 φ₀=0。金环连续追踪同一波峰。先把时间拖到半周期，观察它由 P 到 Q。第二步反复翻转横轴，用同一时刻的波形验证两种表达式。正向向右时 P 坐标为 −λ/4，正向向左时为 +λ/4。换向后 x 和 x₀ 同时变号。最后一步连续计算相位差，不取主值，判断先后依据是传播方向。相位差相同说明两种描述一致。</aside>
+</section>
+<section id="mw-7-2-11" data-background-color="#081724" data-step="0">
+  <header>§ 7.2　平面简谐波　 /　 一维波动方程</header>
+  <h2>波峰处斜率为零，加速度呢？</h2>
+  <p class="be-given">\(y=A\cos(\omega t-kx)\)</p>
+  <canvas width="3200" height="810" role="img" aria-label="零时刻的简谐横波。移动取样点，比较该点的切线、波形的凹凸和竖直加速度。"></canvas>
+  <div class="be-read">
+    <p>空间二阶导数</p><p>\(\dfrac{\partial^2 y}{\partial x^2}\)<span class="be-sign"></span></p>
+    <p>竖直加速度</p><p>\(\dfrac{\partial^2 y}{\partial t^2}\)<span class="be-sign"></span></p>
+  </div>
+  <div class="be-controls" data-no-advance>
+    <label for="be-x">移动取样点</label><input id="be-x" type="range" min="0" max="64" value="0" aria-label="在一个波长内选取位置"><output></output><button type="button">复位</button>
+  </div>
+  <div class="be-work">
+    <div><p>观察波峰附近的波形。切线水平，质点接下来向哪边加速？</p>
+      <p>固定位置看振动，固定时刻看波形。</p></div>
+    <div><p>分别对时间和位置求两次偏导，两个结果都含有位移 \(y\)。</p>
+      <p>\(\dfrac{\partial^2 y}{\partial t^2}=-\omega^2 y\qquad \dfrac{\partial^2 y}{\partial x^2}=-k^2 y\)</p></div>
+    <div><p>由 \(u=\omega/k\) 得到一维波动方程。波峰处加速度向下，波谷处向上。</p>
+      <p>\(\dfrac{\partial^2 y}{\partial t^2}=u^2\,\dfrac{\partial^2 y}{\partial x^2}\)</p></div>
+  </div>
+  <div class="be-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">精简版第 42 页。图示为均匀介质中沿正方向传播的简谐横波。取 t=0，P 初始在波峰。波峰处空间斜率和质点速度均为零，但加速度向下且大小最大。第二步保持在波峰，分别求导，强调对 t 求导固定 x，对 x 求导固定 t。第三步转到波谷，再拖到四分之一波长，观察斜率绝对值最大时加速度恰为零。金箭头表示竖直加速度，不是速度。空间二阶导数刻画凹凸，不等同于几何曲率。将空间二阶导数乘以 u² 即得时间二阶导数，无须除以可能为零的 y。这里验证了简谐波满足一维波动方程，方程也允许非正弦波形。</aside>
 </section>
 </div></div>
 <script type="module" src="./planes.js"></script>

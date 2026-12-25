@@ -1,0 +1,20 @@
+#mw-7-2-11{background:radial-gradient(ellipse at 35% 43%,#153e49,#071724 73%);color:#fff8ed;font-family:'Noto Serif CJK SC','Songti SC',serif}
+#mw-7-2-11 header{position:absolute;top:38px;left:85px;font:27px var(--r-main-font);letter-spacing:2px;color:#98efdf}
+#mw-7-2-11 h2{position:absolute;left:82px;top:88px;font-size:57px}
+#mw-7-2-11 .be-given{position:absolute;right:85px;top:99px;font-size:42px;color:#a1f5e5}
+#mw-7-2-11 canvas{position:absolute;top:164px;left:0;width:1600px;height:405px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-2-11 .be-read{position:absolute;left:1160px;top:188px;width:345px;text-align:center;font:34px var(--r-main-font)}
+#mw-7-2-11 .be-read p:nth-child(even){font-size:39px;margin:11px 0 23px;color:#9af4e4}
+#mw-7-2-11 .be-read p:last-child{color:#ffd28b}
+#mw-7-2-11 .be-read .be-sign{display:inline-block;min-width:120px;font:42px KaTeX_Main,serif}
+#mw-7-2-11 .be-controls{position:absolute;inset:574px 86px auto;display:flex;align-items:center;gap:35px;font:36px var(--r-main-font);color:#98efdf}
+#mw-7-2-11 input{flex:1;accent-color:#ffd28a;height:50px;cursor:ew-resize}
+#mw-7-2-11 output{width:300px;text-align:center;color:#ffd28a;font:40px KaTeX_Main,serif}
+#mw-7-2-11 button{background:none;color:inherit;cursor:pointer;font:inherit;border:0}
+#mw-7-2-11 .be-work{position:absolute;inset:647px 86px auto;border-top:1px solid #557d8a;padding-top:16px;text-align:center;font-size:36px}
+#mw-7-2-11 .be-work div{display:none}
+#mw-7-2-11[data-step="0"] .be-work div:first-child,
+#mw-7-2-11[data-step="1"] .be-work div:nth-child(2),
+#mw-7-2-11[data-step="2"] .be-work div:last-child{display:block}
+#mw-7-2-11 .be-work p+p{margin-top:16px;font-size:40px;color:#ffd28a}
+#mw-7-2-11 .be-steps{position:absolute;opacity:0;pointer-events:none}
