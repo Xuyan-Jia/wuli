@@ -1,10 +1,62 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§8.6 热力学第一定律对理想气体在典型准静态过程中的应用 · 悟理</title>
-<link rel="stylesheet" href="../thermodynamics/thermal.css"></head>
-<body class="pending"><article>
-<a class="back" href="../thermodynamics/index.html">←　热力学　/　章节目录</a>
-<p>§8.6　热力学第一定律对理想气体在典型准静态过程中的应用</p>
-<h1>气体持续吸热，温度能保持不变吗？</h1><div class="thought">让理想气体与恒温热源接触并缓慢膨胀。若气体温度不变，吸收的能量去了哪里？</div>
-<footer>课前思考　·　课件待发布</footer>
-</article></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./iso.css"></head>
+<body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="th-8-6-01" data-stage="0">
+<div id="iv-tag">§ 8.6　热力学第一定律的应用　 /　等容过程</div>
+<h1 id="iv-title">只读压力表，能算出气体吸了多少热吗？</h1>
+<svg id="iv-lab" viewBox="0 0 880 470" role="img" aria-label="绝压表和压强体积图同步显示十升刚性容器中氦气的状态，空心圆表示初态。">
+<defs>
+<linearGradient id="iv-brass" x2=".75" y2="1"><stop stop-color="#68442b"/><stop offset=".22" stop-color="#edd3a0"/><stop offset=".55" stop-color="#ad7541"/><stop offset=".78" stop-color="#f5dbab"/><stop offset="1" stop-color="#85572c"/></linearGradient>
+<radialGradient id="iv-face"><stop stop-color="#204c54"/><stop offset="1" stop-color="#0b2a36"/></radialGradient>
+</defs>
+<rect x="184" y="410" width="82" height="52" rx="5" fill="url(#iv-brass)"/>
+<path d="M168 463H282" stroke="#163740" stroke-width="12"/>
+<g transform="translate(225 225)">
+<circle r="220" fill="url(#iv-brass)"/><circle r="207" fill="url(#iv-face)" stroke="#553d2d" stroke-width="4"/>
+<circle r="198" fill="none" stroke="#997f5d" stroke-width="2"/>
+<g id="iv-scale" stroke="#ffeed0" fill="#ffeed0"></g>
+<text y="77" font-size="29" fill="#a4d8cc" text-anchor="middle">绝压 / kPa</text>
+<text id="iv-display" y="157" font-size="61" text-anchor="middle" fill="#fff4dd">100</text>
+<path id="iv-needle" d="M-6 34L0 -112L6 34Z M-7 -166L0 -189L7 -166Z" fill="#ff8252"/>
+<circle r="15" fill="url(#iv-brass)" stroke="#0f2932" stroke-width="4"/>
+</g>
+<g fill="none" stroke="#abc3b8" stroke-width="1.6"><path d="M562 96H841M562 171H841M562 246H841M562 321H841M637 70V396M712 70V396M787 70V396"/></g>
+<path d="M562 62V396H850M553 78L562 62L571 78M834 387L850 396L834 405" fill="none" stroke="#193b47" stroke-width="3"/>
+<g fill="#183943" font-size="32" text-anchor="end">
+<text x="643" y="41"><tspan font-style="italic">p</tspan> / kPa</text>
+<text x="870" y="370"><tspan font-style="italic">V</tspan> / L</text>
+<text x="544" y="107">200</text><text x="544" y="182">150</text><text x="544" y="257">100</text><text x="544" y="332">50</text><text x="546" y="409">0</text>
+<text x="646" y="435">5</text><text x="729" y="435">10</text><text x="804" y="435">15</text>
+</g>
+<path d="M562 246H712V396" fill="none" stroke="#126067" stroke-width="3" stroke-dasharray="7 7"/>
+<g id="iv-end"><path id="iv-guide" stroke="#b54521" stroke-dasharray="6 6" stroke-width="3"/><path id="iv-path" stroke-width="7" fill="none"/><circle id="iv-dot" cx="712" r="10"/></g>
+<circle cx="712" cy="246" r="10" stroke="#0d5a61" stroke-width="5" fill="#f9f5e9"/>
+</svg>
+<div id="iv-copy">
+<div><h2>给密闭的刚性容器加热</h2><p>容器内装有氦气，视为理想气体。<br>体积 10 L，初始压强 100 kPa。</p><p>缓慢加热到 150 kPa。<br>气体对外做的功是多少？</p>
+<div id="iv-vote" data-no-advance><button>正功</button><button>零功</button><button>负功</button></div></div>
+<div><h2>压强升高，体积不变</h2><p>图上的过程线竖直，<br>容器壁没有移动。</p><p class="iv-eq">\(A=\displaystyle\int_1^2 p\,\mathrm dV=0\)</p><p class="iv-eq">\(Q_V=\Delta E=nC_V\Delta T\)</p></div>
+<div><h2>由压强变化求热量</h2><p>\(pV=nRT\)，保持体积不变，</p><p class="iv-eq">\(V\Delta p=nR\Delta T\)</p><p class="iv-eq">\(Q_V=\dfrac{C_V}{R}V\Delta p\)</p><p>氦气的 \(C_V=\tfrac32R\)，代入得</p></div>
+<div><h2>换一个终压试试</h2><p>仍从 100 kPa 出发。<br>选择终压，观察热量的正负。</p>
+<div id="iv-choices" data-no-advance><button>50 kPa</button><button>100 kPa</button><button>150 kPa</button></div>
+<p class="iv-eq">\(Q_V=\tfrac32 V(p_2-p_1)\)</p><p id="iv-answer" aria-live="polite"></p></div>
+</div>
+<div id="iv-nav" data-no-advance><button>先判断</button><button>看过程</button><button>算热量</button><button>调终压</button></div>
+<div id="iv-status" aria-live="polite"></div>
+<div id="iv-foot">
+<p>只考虑体积功，忽略容器吸热。图中空心圆标出初态。</p>
+<p>等容时，气体吸收的热量全部用于增加内能。这里将定容摩尔热容视为常量。</p>
+<p>\(Q_V=\tfrac32\times10\,\mathrm L\times(150-100)\,\mathrm{kPa}=750\,\mathrm J\)　　\(1\,\mathrm{kPa}\cdot\mathrm L=1\,\mathrm J\)</p>
+<p>在同一刚性容器中，氦气压强每升高 1 kPa，内能就增加 15 J。</p>
+</div>
+<div id="iv-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材第169页式（8.21）至（8.23）。已知气体种类、体积和热容，读初末绝对压强即可，不需另测温度或物质的量。只有热量通过边界，容器体积含测量空间。温区内氦气按单原子理想气体处理。先让学生辨别 pΔV 和 VΔp 的区别。终压选50 kPa表示改为缓慢冷却，回到100 kPa表示初末相同。热容变化显著时应积分。</aside>
+</section></div></div>
+<script type="module" src="./iso.js"></script></body></html>

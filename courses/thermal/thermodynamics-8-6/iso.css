@@ -1,0 +1,24 @@
+#th-8-6-01{background:#f9f5e9;color:#153942;font:39px/1.54 "Songti SC","Noto Serif CJK SC",serif}
+#iv-tag,#iv-title,#iv-lab,#iv-copy,#iv-foot,#iv-nav,#iv-status{position:absolute;left:84px}
+#iv-tag{top:54px;font-size:29px;color:#935021;letter-spacing:2px}
+#th-8-6-01 h1{top:109px;font:600 66px/1.3 "Songti SC","Noto Serif CJK SC",serif}
+#iv-lab{top:222px;width:804px;display:block;font-family:KaTeX_Main,"Songti SC","Noto Serif CJK SC",serif}
+#iv-copy{left:918px;top:235px;width:652px}
+#th-8-6-01 h2{font:600 46px/1.4 "Songti SC","Noto Serif CJK SC",serif;color:#984220}
+#iv-copy p{margin-top:23px}
+#iv-copy .iv-eq{font-size:43px;color:#006366}
+#iv-answer{color:#943e19}
+#iv-nav,#iv-choices,#iv-vote{display:flex;gap:15px}
+#iv-vote,#iv-choices{margin-top:31px}
+#iv-nav{top:692px;left:170px}
+#th-8-6-01 button{border:1.5px solid #41666a;color:#113f43;background:transparent;font:29px/1.4 system-ui;padding:6px 21px;cursor:pointer;border-radius:5px}
+#th-8-6-01 #iv-copy button{font:37px/1.4 KaTeX_Main,"Songti SC","Noto Serif CJK SC",serif;padding:7px 22px}
+#th-8-6-01 button[aria-pressed=true]{background:#10484b;color:white}
+#th-8-6-01 button:hover{outline:2px solid #99481d;outline-offset:3px}
+#iv-status{left:auto;right:86px;top:55px;font-size:32px;color:#006468}
+#iv-foot{top:773px;width:1432px;border-top:2px solid #9baab3;padding-top:17px;font-size:37px}
+#iv-steps,#iv-copy>div,#iv-foot p{display:none}
+#th-8-6-01[data-stage="0"] :is(#iv-copy>div,#iv-foot p):nth-child(1){display:block}
+#th-8-6-01[data-stage="1"] :is(#iv-copy>div,#iv-foot p):nth-child(2){display:block}
+#th-8-6-01[data-stage="2"] :is(#iv-copy>div,#iv-foot p):nth-child(3){display:block}
+#th-8-6-01[data-stage="3"] :is(#iv-copy>div,#iv-foot p):nth-child(4){display:block}
