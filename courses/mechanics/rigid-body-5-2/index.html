@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="./annulus.css">
   <link rel="stylesheet" href="./atwood.css">
   <link rel="stylesheet" href="./trace.css">
+  <link rel="stylesheet" href="./brake.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -616,6 +617,48 @@
   </div>
   <div aria-hidden="true" class="trace-cues"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">沿用上一页的均匀圆盘与无滑动轻绳。左、右盘连同固定配重分别为 0.65、0.95 千克，另有四枚各 50 克的砝码，初始都在左盘。每次先停机再移动，重新释放，右侧向下为正。移动一枚，两侧质量一减一增，差值增加 0.10 千克。五组数据由 g 取 9.80、恒定阻力矩除以轮半径取 0.40 牛的模型生成，未加入测量噪声。实测可用光电门测加速度，再对多组数据做直线拟合。这里用首尾两点示范读斜率。斜率乘以包含轮转动惯量的等效质量才是 g。若误用两盘总质量，会得到 8.82 米每二次方秒。阻力矩恒定只适用于同向运动段。负截距是该段的数学外推，不据此判断静摩擦或启动条件。</aside>
+</section>
+<section class="cover" id="rb-5-2-13" data-background-color="#101f29" data-step="0">
+  <p id="brake-folio">第五章　 /　 § 5.2　刚体绕定轴转动微分方程</p>
+  <h2 id="brake-title">合摩擦力为零，圆盘为什么会停？</h2>
+  <svg id="brake-disc" viewBox="0 0 740 690" role="img" aria-label="从上方看水平圆盘。金点标记盘上固定位置，红色箭头表示桌面对圆盘的滑动摩擦力。"></svg>
+  <div class="bk-a">
+    <p id="brake-model">均匀圆盘平放在粗糙水平桌面上，<br>绕竖直中心轴逆时针旋转。</p>
+    <p id="brake-given">质量 \(m\)，半径 \(R\)，初角速度 \(\omega_0\)。<br>接触压强均匀，动摩擦因数为 \(\mu\)。</p>
+    <p id="brake-ask">圆盘要转多久才会停下？</p>
+  </div>
+  <div class="bk-b">
+    <p id="brake-pair">取关于圆心对称的两个等面积元。</p>
+    <p id="brake-force">两处滑动方向相反，<br>摩擦力等大反向。</p>
+    <p id="brake-couple">\(\displaystyle \mathrm d\vec F_1+\mathrm d\vec F_2=\vec 0\)</p>
+    <p id="brake-moment">力臂相同，两个力矩都沿顺时针。</p>
+    <p id="brake-sign">逆时针为正　\(\mathrm d\tau=-2r\,\mathrm dF\)</p>
+  </div>
+  <div class="bk-c">
+    <p id="brake-ring">把盘面分成同心薄环</p>
+    <p id="brake-p">压强　\(\displaystyle p=\frac{mg}{\pi R^2}\)</p>
+    <p id="brake-area">半径 \(r\) 处的薄环面积为 \(2\pi r\,\mathrm dr\)。</p>
+    <p id="brake-dt">\(\mathrm d\tau=-r\cdot\mu p\cdot 2\pi r\,\mathrm dr\)</p>
+    <p id="brake-sum">\(\displaystyle \tau=-2\pi\mu p\int_0^R r^2\,\mathrm dr\)<br>\(\displaystyle \phantom{\tau}=-\frac23\mu mgR\)</p>
+  </div>
+  <div class="bk-d">
+    <p id="brake-eqn">\(\displaystyle \frac12mR^2\alpha=-\frac23\mu mgR\)</p>
+    <p id="brake-alpha">\(\displaystyle \alpha=-\frac{4\mu g}{3R}\)</p>
+    <p id="brake-speed">\(\omega=\omega_0+\alpha t\)，直到 \(\omega=0\)</p>
+    <p id="brake-stop">\(\displaystyle t_{\rm s}=\frac{3R\omega_0}{4\mu g}\)</p>
+    <p id="brake-why">质量加倍，停转时间会变吗？</p>
+  </div>
+  <div class="bk-e">
+    <p id="brake-params">\(R=0.40\,\mathrm m\)　\(\omega_0=10\,\mathrm{rad/s}\)<br>取 \(g=10\,\mathrm{m/s^2}\)</p>
+    <div id="brake-controls" data-no-advance>
+      <div><button>μ = 0.10</button><button>μ = 0.20</button></div>
+      <output id="brake-number"></output>
+      <div><button id="brake-play">播放</button><input id="brake-t" type="range" aria-label="经过时间（秒）" min="0" max="3" value="0" step="0.01"><output id="brake-clock"></output></div>
+    </div>
+    <p id="brake-end">动摩擦因数加倍，停转时间减半。</p>
+  </div>
+  <div class="brake-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">俯视圆盘，金点随盘转动。质心静止，只考虑桌面的滑动摩擦。均匀压强是本题另作的理想化假设。请学生在盘的最右端画出速度，逆时针运动时速度向上，滑动摩擦力向下。对径两面元的力抵消，力矩却同号。第二步的 dF 是一小块所受摩擦力的大小，dτ 是一对面元的合力矩。第三步改取整条薄环，dτ 表示该环力矩，μp 乘面积得到各处摩擦力大小之和，不能当作矢量合力。环宽示意放大。也可取面积元 r dr dθ，先沿方位角积分。转动惯量与阻力矩都正比于质量，所以质量约掉。停止后不再使用滑动摩擦力矩，圆盘不会反转。末步两种设置均从同一初始角速度开始，共用三秒时间轴，可在一秒半处暂停比较。</aside>
 </section>
 </div></div>
 <script type="module" src="./door.js"></script>

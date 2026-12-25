@@ -71,3 +71,9 @@
 - 随课课件第 50 页。保持两盘质量之和不变，把质量差作为自变量。圆盘惯量计入等效质量，恒定阻力矩体现在负截距中。数据按模型生成，实线限制在五个模拟点之间，虚线仅表示数学外推。
 - [Illinois Tech · Atwood 实验讲义](https://www.iit.edu/sites/default/files/2019-11/atwood.pdf)、[Physics Aviary · Atwood Machine Lab](https://www.thephysicsaviary.com/Physics/Programs/Labs/AtwoodLab/) 与 [有质量滑轮的加速度演示](https://www.youtube.com/watch?v=MqyjR7e0U08) 启发了等总质量换码、逐点记录和斜率读数。砝码每次转移 50 g，两侧质量差每次改变 100 g。
 - 参照 [Science Museum Group · Chart recorder](https://collection.sciencemuseumgroup.org.uk/objects/co425043/chart-recorder) 的记录纸与 [MoMA · Agnes Martin, Mountain I](https://www.moma.org/collection/works/79468) 的疏密节奏，原创绘制方格纸、秤盘及黄铜砝码。无外部媒体依赖。
+
+## P13 · 合摩擦力为零，圆盘为什么会停？
+
+- 配套课件第 51–54 页。明确均匀压强和恒定动摩擦因数的假设。先取对径两面元，再按薄环积分。切向箭头表示等面积元所受的摩擦力。模型在角速度降为零时终止滑动，时间轴继续前进。
+- [Engineering Statics · Rotating Discs](https://engineeringstatics.org/Chapter_09-disc-friction.html)、[旋转圆盘与粗糙面视频](https://www.youtube.com/watch?v=XX97yccpVY0) 与 [oPhysics · Rotation](https://ophysics.com/r.html) 用于研究分布摩擦力矩和参数对照。共用时间轴便于在同一时刻比较两档角速度。
+- [大都会艺术博物馆 · Footed Tray with Stylized Waves](https://www.metmuseum.org/art/collection/search/77015) 的漆器波纹与 [MoMA · Anémic cinéma](https://www.moma.org/collection/works/304633) 的旋转图形启发了盘面的线条组织。以原创曲线和独立金点标记转角，图案随圆盘刚性旋转，无外部媒体依赖。
