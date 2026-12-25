@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./gravity.css">
+  <link rel="stylesheet" href="./atlas.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -63,6 +64,94 @@
           <p id="grav-opposite">\(\vec F_{12}=-\vec F_{21}\)</p>
           <h2 id="grav-sign">负号表示方向相反</h2>
           <p id="grav-meaning">单位矢量 \(\hat{\boldsymbol r}\) 从 1 指向 2。<br>2 受到 1 的引力 \(\vec F_{21}\)，由 2 指向 1。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-2-02" data-background-color="#071725" aria-label="万有引力的矢量形式与坐标分量">
+    <div class="atlas" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <div class="atlas-map">
+        <svg viewBox="0 0 808 900" role="img" aria-label="质点 M 在原点，质点 m 在第一象限">
+          <defs>
+            <radialGradient id="atlas-sky">
+              <stop stop-color="#15445a"/><stop offset=".78" stop-color="#0d293f"/><stop offset="1" stop-color="#071b30"/>
+            </radialGradient>
+            <linearGradient id="atlas-gold" x1="0" y1="0" x2=".65" y2="1">
+              <stop stop-color="#996634"/><stop offset=".28" stop-color="#ffe5a7"/><stop offset=".52" stop-color="#9a6538"/><stop offset=".83" stop-color="#f8c678"/><stop offset="1" stop-color="#9e7443"/>
+            </linearGradient>
+            <radialGradient id="atlas-orb" cx=".35" cy=".24" r=".73">
+              <stop stop-color="#fffcdf"/><stop offset=".42" stop-color="#ffc569"/><stop offset=".82" stop-color="#dc6333"/><stop offset="1" stop-color="#843729"/>
+            </radialGradient>
+          </defs>
+          <g transform="translate(404 413)">
+            <circle r="353" fill="url(#atlas-sky)" stroke="url(#atlas-gold)" stroke-width="5"/>
+            <circle r="343" fill="none" stroke="#c49356" stroke-width="1.5"/>
+            <g id="atlas-dust"/>
+            <path id="atlas-spokes" fill="none" stroke="#92b7bf" stroke-width="1.3" opacity=".23"/>
+            <path id="atlas-ticks" stroke="#f8d89a" stroke-width="2"/>
+            <g fill="none" stroke="#7097a5" opacity=".62">
+              <circle r="56"/><circle r="112"/><circle r="168"/><circle r="224"/>
+              <circle r="280" stroke="#fff1ba" stroke-width="2"/>
+            </g>
+            <path d="M-309 0H309M0 309V-309" stroke="#e6d9b4" stroke-width="2.5"/>
+            <path d="M315 0L294-7V7ZM0-315L-7-294H7Z" fill="#e6d9b4"/>
+            <path id="atlas-projections" fill="none" stroke-width="2.5" stroke-dasharray="7 7" stroke="#bbd8da"/>
+            <path id="atlas-radius" fill="#79e9e6"/>
+            <g id="atlas-components">
+              <path id="atlas-dash" fill="none" stroke-width="2" stroke-dasharray="6 6" stroke="#e2e4d0"/>
+              <path id="atlas-x" fill="#7defdf"/>
+              <path id="atlas-y" fill="#ffa584"/>
+            </g>
+            <path id="atlas-force" fill="#ffe282" stroke="#102236" stroke-width="2"/>
+            <circle r="26" fill="url(#atlas-orb)" stroke="#ffd895" stroke-width="2"/>
+            <circle id="atlas-dot" r="13" fill="#edfdfb" stroke="#379ea1" stroke-width="4"/>
+          </g>
+        </svg>
+        <span class="ax">x</span><span class="ay">y</span>
+        <span id="atlas-source">M</span><span id="atlas-body">m</span>
+        <span id="atlas-r">\(\vec r\)</span><span id="atlas-f">\(\vec F\)</span>
+        <span id="atlas-fx">\(F_x\)</span><span id="atlas-fy">\(F_y\)</span>
+        <p id="atlas-legend">位置矢量从原点指向质点 \(m\)</p>
+        <p id="atlas-pull">质点 \(m\) 受到的引力指向原点</p>
+        <p id="atlas-plane">平面示意　·　\(z=0\)</p>
+      </div>
+      <div class="atlas-page">
+        <p id="atlas-running">§ 2.2　万有引力　 /　矢量与分量</p>
+        <h2 id="atlas-title">分母为何变成 \(r^3\)？</h2>
+        <div class="atlas-notes">
+          <div>
+            <h3 id="atlas-origin">从位置矢量到单位矢量</h3>
+            <p id="atlas-given">取质点 \(M\) 所在处为原点。<br>质点 \(m\) 的位置矢量为 \(\vec r\)，长度为 \(r\)。</p>
+            <p id="atlas-unit">\(\displaystyle\hat{\boldsymbol r}=\frac{\vec r}{r},\qquad r>0\)</p>
+            <p id="atlas-hint">除以自身的长度，方向不变，<br>得到的单位矢量长度为 1。</p>
+          </div>
+          <div>
+            <h3 id="atlas-norm">把单位矢量代入引力公式</h3>
+            <p id="atlas-form">\(\displaystyle\vec F=-\frac{GMm}{r^2}\,\frac{\vec r}{r}=-\frac{GMm}{r^3}\,\vec r\)</p>
+            <p id="atlas-size">\(\displaystyle|\vec F|=\frac{GMm}{r^3}\,r=\frac{GMm}{r^2}\)</p>
+            <p id="atlas-rule">多出的 \(r\) 来自单位矢量。<br>引力大小仍与距离的平方成反比。</p>
+          </div>
+          <div>
+            <h3 id="atlas-project">沿三个坐标轴投影</h3>
+            <p id="atlas-coords">\(\vec r=(x,y,z),\quad r=\sqrt{x^2+y^2+z^2}\)</p>
+            <p id="atlas-system">\(\displaystyle F_x=-\frac{GMm}{r^3}\,x,\quad F_y=-\frac{GMm}{r^3}\,y\)</p>
+            <p id="atlas-z">\(\displaystyle F_z=-\frac{GMm}{r^3}\,z\)</p>
+            <p id="atlas-sign">\(x>0,\ y>0\)，故 \(F_x<0,\ F_y<0\)。</p>
+          </div>
+          <div>
+            <h3 id="atlas-try">换个象限，哪个分量变号？</h3>
+            <p id="atlas-fixed">保持距离不变，选择质点 \(m\) 的位置。</p>
+            <div class="atlas-choice" data-no-advance role="group" aria-label="选择所在象限">
+              <button type="button">第一</button><button type="button">第二</button>
+              <button type="button">第三</button><button type="button">第四</button>
+            </div>
+            <p id="atlas-position">\((x,y)/r\) <output id="atlas-xy"></output></p>
+            <p id="atlas-answer">\((F_x,F_y)/|\vec F|\) <output id="atlas-pair"></output></p>
+            <p id="atlas-check">位置矢量与引力方向始终相反。</p>
+          </div>
         </div>
       </div>
     </div>
