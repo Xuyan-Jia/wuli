@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P17 已制作。下一页建议回到单摆，建立小角度近似，再衔接复摆与能量法。单摆、复摆及其小角度近似仍待讲授。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
+§6.1 P01–P18 已制作。下一页建议从单摆过渡到复摆，再衔接能量法。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
 
 ## 对照资料
 
@@ -145,3 +145,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 吴百诗上册第 117 页。先区分四个交点和整周期平均，再从等面积矩形引入积分。拖动水平线比较盈亏，改变初相检验结论。纵轴以平衡位置为势能零点，面积的量纲为能量乘以时间。
 
 借鉴 [GeoGebra 平均值实验](https://www.geogebra.org/m/m7GGErDY) 的等面积构造、[PhET 能量滑板](https://psrc.aapt.org/items/detail.cfm?ID=4494) 的预测与反馈及[简谐振动图像视频](https://www.youtube.com/watch?v=swhnbdsj4rA) 的读图方法。参考 [Agnes Martin 的水平线](https://fisher.access.sfmoma.org/429/) 与[葛饰北斋《Wave》](https://www.metmuseum.org/art/collection/search/56186)，用橙色实面和蓝绿条纹区分水平线上下的面积。图形和交互均为本地实现。
+
+## P18　单摆总是做简谐振动吗？
+
+吴百诗上册第 115–116 页例 6.4、式 6.14–6.16。右偏为正。第一步在释放瞬间对悬点取矩，第二步按弧度展开。第三、四步叠放非线性数值解和线性近似，保留相同的时间读数切换 5° 与 60°。最后一幕停在 2.25 个小角度周期，虚环恰在中线，金球仍偏右。用算术几何平均求周期比，同时用数值积分、能量守恒和首次过零时间检验。
+
+参考 [myPhysicsLab 单摆](https://myphysicslab.com/pendulum/pendulum-en.html)、[PhET 摆实验室](https://clixplatform.tiss.ac.in/phet/en/simulation/legacy/pendulum-lab.html) 和[大小角度对照动画](https://www.youtube.com/watch?v=1TR856BWAX0)。借鉴[史密森尼馆藏摆的照片](https://siarchives.si.edu/collections/siris_arc_398143)中的金属质感与[莫霍利–纳吉的空间构成](https://www.guggenheim.org/artwork/2987)中的虚实对照。傅科摆仅作外形参考，演示模型限定在竖直平面内。图形、动画、刻度均在本节本地生成。
