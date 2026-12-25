@@ -1,0 +1,28 @@
+#sys-4-2-08{background:#f8f3e7;color:#172f3d}
+.freight{inset:48px 80px 54px;display:block;font:42px/1.49 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.freight .pair-folio{font:25px/1.45 "Noto Sans CJK SC",sans-serif}
+#sys-4-2-08 h1{font:700 67px/1.36 "Noto Serif CJK SC",serif;letter-spacing:1px;margin:10px 0}
+.fr-scene{position:absolute;top:153px;left:0;width:588px}
+.fr-scene svg{display:block;width:100%;font:44px KaTeX_Main,"Noto Sans CJK SC",sans-serif}
+.fr-copy{position:absolute;inset:142px 0 108px 638px}
+#sys-4-2-08[data-step="0"] .fr-scene{width:1440px}
+#sys-4-2-08[data-step="0"] .fr-copy{inset:475px 0 107px}
+.fr-copy>div,.fr-bar>div{height:100%;display:none}
+.fr-copy>div{flex-direction:column;justify-content:space-evenly}
+.fr-bar{position:absolute;inset:auto 0 0;height:101px;border-top:2px solid #96a4a2}
+.fr-bar>div,.fr-row{align-items:center;justify-content:space-between}
+.fr-row{display:flex;gap:20px}
+.fr-row output{margin-left:auto;font:48px KaTeX_Main,serif}
+.freight .katex{font-size:1.05em}
+.freight .fr-red,.freight .fr-red .katex{color:#a53817}
+.freight .fr-blue,.freight .fr-blue .katex{color:#00655c}
+.freight .fr-big{font-size:52px}
+.freight button{font:40px/1.4 "Noto Sans CJK SC",sans-serif;color:#153e44;border:2px solid #527476;border-radius:6px;background:#fffef6;padding:4px 21px 7px;cursor:pointer}
+.freight button:hover,.freight button[aria-pressed=true]{background:#115352;color:#fff}
+.freight :focus-visible{outline:4px solid #aa4017;outline-offset:4px}
+.freight [data-fr-mu],#fr-display{font:44px/1.32 KaTeX_Main,serif}
+#fr-display{width:150px;text-align:center}
+#fr-speed{width:345px;height:42px;accent-color:#00655c;cursor:ew-resize}
+#sys-4-2-08[data-step="0"] .f0,#sys-4-2-08[data-step="1"] .f1,#sys-4-2-08[data-step="2"] .f2,
+#sys-4-2-08[data-step="3"] .f3,#sys-4-2-08[data-step="4"] .f4{display:flex}
+.freight [role=group]{display:flex;gap:18px}
