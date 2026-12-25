@@ -180,3 +180,9 @@
 ## §7.2 P12　没有吸收，球面波为何越传越弱？
 
 精简版第 43 页。参考 [UT Austin 球面波推导](https://farside.ph.utexas.edu/teaching/315/Waves/node55.html)、[球面声波视频](https://www.youtube.com/watch?v=Ugx5uqc-GDQ) 和 [距离与强度探究](https://sites.google.com/a/kirbyx.com/waveadd/)。借鉴 [Naum Gabo 的线构成雕塑](https://chazen.wisc.edu/collection/21692/linear-construction-in-space-number-2/)，以正交投影的经纬线表现取样球面。原创离线绘制。图中以 λ 为距离单位，纵轴分别以 a/λ 和 a 为单位，ωt+φ₀=0。仅讨论 r>0 的外行标量球面波。
+
+## §7.3 P01 · 脉冲过去后，什么留在原地？
+
+精简版第 44 页。参考 [Dan Russell 纵波动画](https://www.acs.psu.edu/drussell/demos/waves/wavemotion.html) 的质点追踪、[PhET 教师指南](https://uploads.teachablecdn.com/attachments/fab00df265d94188a19af4d7136cecd2.pdf) 的暂停探究与 [弹簧演示](https://www.youtube.com/watch?v=xOAsekn-NTQ) 的疏密对照。借鉴 [Bridget Riley《Current》](https://www.moma.org/collection/works/79998) 的线条节奏。原创离线绘制，未嵌入外部素材。
+
+以 X 为平衡位置，z=(X−ut−X₀)/L。|z|≤1 内位移为 A(1+cos πz)/2，外部为零。在线性近似下 w=ρu²(∂ξ/∂X)²，故脉冲内 w/w_max=sin²(πz)。上图位移单独放大，下图按平衡位置取样。

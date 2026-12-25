@@ -1,0 +1,14 @@
+html,body.dark-slide,body.dark-slide .reveal{background:#071722}
+#mw-7-3-01{background:radial-gradient(ellipse at 50% 44%,#103743,transparent 69%),#071722;color:#fff8ec;font-family:'Noto Serif CJK SC','Songti SC',serif}
+#mw-7-3-01 header{position:absolute;inset:46px 84px auto;display:flex;justify-content:space-between;color:#92e4de;font:28px var(--r-main-font);letter-spacing:2px}
+#mw-7-3-01 h1{position:absolute;top:100px;left:80px;font-size:68px}
+#mw-7-3-01 canvas{position:absolute;left:0;top:200px;width:1600px;height:490px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-3-01 .transport{position:absolute;inset:676px 85px auto;display:flex;gap:36px;align-items:center}
+#mw-7-3-01 button{background:none;font:36px var(--r-main-font);color:#98eade;border:none;cursor:pointer}
+#mw-7-3-01 input{flex:1;accent-color:#ffca78;height:48px;cursor:ew-resize}
+#mw-7-3-01 .story{position:absolute;inset:740px 84px auto;font-size:44px;border-top:1px solid #4a7178;padding-top:28px;text-align:center}
+#mw-7-3-01 strong{color:#ffd082;font-weight:600}
+#mw-7-3-01 .story p{display:none}
+#mw-7-3-01[data-step="0"] .story p:first-child,
+#mw-7-3-01[data-step="1"] .story p:nth-child(2),
+#mw-7-3-01[data-step="2"] .story p:last-child{display:block}

@@ -1,18 +1,29 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-wuli-startup>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="../../../shared/themes/home.css">
-<link rel="stylesheet" href="../mechanical-waves/waves.css">
-<title>波的能量 · 悟理</title></head>
-<body>
-<header class="mw-shell mw-bar">
-<a class="wordmark" href="../../../index.html" aria-label="悟理首页"><span class="mark" aria-hidden="true">Φ</span><span class="name">悟理<small>WULI</small></span></a>
-<a href="../mechanical-waves/index.html#sections">第七章　机械波</a></header>
-<main class="mw-shell mw-pending">
-<p class="mw-kicker">§ 7.3　 /　 课件待发布</p>
-<h1>波的能量</h1>
-<p class="mw-question">绳上的质点只在原处附近振动，能量怎样传到远处？</p>
-<a class="mw-jump" href="../mechanical-waves/index.html#sections">←　返回分节目录</a>
-</main></body></html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§7.3 波的能量 · 悟理</title>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./pulse.css">
+</head>
+<body class="dark-slide">
+<a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="mw-7-3-01" data-step="0" data-background-color="#071722">
+<header><span>§ 7.3　波的能量</span><span>平面纵波　 /　 无耗散介质　 /　 位移放大</span></header>
+<h1>脉冲过去后，什么留在原地？</h1>
+<canvas width="3200" height="980" aria-label="青色截面表示介质薄层。金色薄层随纵波短暂移动后复位，下方为按平衡位置绘制的相对能量密度。"></canvas>
+<div class="transport"><button type="button">播放</button><input type="range" min="0" max="1000" value="0" aria-label="脉冲传播进度"><button type="button">复位</button></div>
+<div class="story">
+<p>盯住金色薄层。脉冲向右传播，它会跟着一直走吗？</p>
+<p>薄层运动，具有<strong>动能</strong>。相邻薄层间距改变，产生<strong>弹性势能</strong>。</p>
+<p>金色薄层回到原位，恢复静止。<strong>能量随脉冲继续向右传播。</strong></p>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">精简版第 44 页。先请学生预测，再播放。每个圆环标记同一批介质质点，虚线表示金色薄层的平衡位置。复位返回当前步骤的取样时刻。第二步停在压缩区，可拖动观察拉伸区。下图以平衡位置为横坐标，两峰分别对应拉伸与压缩。取线性无色散介质中的右行位移脉冲，支撑区内位移为余弦平方，区外为零。质点速度等于负波速乘位移的空间导数，故动能密度和弹性势能密度都正比于该导数的平方。中心位移最大，速度和应变却同时为零。能量由相邻介质层之间的弹性力做功传递。此处不推广到有残余位移的脉冲。</aside>
+</section></div></div>
+<script type="module" src="./pulse.js"></script>
+</body></html>
