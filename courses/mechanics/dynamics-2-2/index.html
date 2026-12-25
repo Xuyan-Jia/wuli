@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./lantern.css">
   <link rel="stylesheet" href="./hooke.css">
   <link rel="stylesheet" href="./friction.css">
+  <link rel="stylesheet" href="./belt.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -144,7 +145,7 @@
             <p id="atlas-coords">\(\vec r=(x,y,z),\quad r=\sqrt{x^2+y^2+z^2}\)</p>
             <p id="atlas-system">\(\displaystyle F_x=-\frac{GMm}{r^3}\,x,\quad F_y=-\frac{GMm}{r^3}\,y\)</p>
             <p id="atlas-z">\(\displaystyle F_z=-\frac{GMm}{r^3}\,z\)</p>
-            <p id="atlas-sign">\(x>0,\ y>0\)，故 \(F_x<0,\ F_y<0\)。</p>
+            <p id="atlas-sign">\(x>0,\ y>0\)，故 \(F_x&lt;0,\ F_y&lt;0\)。</p>
           </div>
           <div>
             <h3 id="atlas-try">换个象限，哪个分量变号？</h3>
@@ -478,7 +479,7 @@
       <div class="hk-copy">
         <div>
           <h3 id="hk-origin">先找原长，再定正负</h3>
-          <p id="hk-zero">以弹簧处于原长时的右端位置为原点，<br>向右为正。伸长时 \(x>0\)，压缩时 \(x<0\)。</p>
+          <p id="hk-zero">以弹簧处于原长时的右端位置为原点，<br>向右为正。伸长时 \(x>0\)，压缩时 \(x&lt;0\)。</p>
           <p id="hk-move">左右拖动红色滑块，观察指针经过零点。</p>
           <aside>
             <h3 id="hk-ask">压缩时，弹簧向哪边推滑块？</h3>
@@ -592,6 +593,101 @@
           <label for="fr-range" id="fr-caption">调节拉力</label>
           <input type="range" id="fr-range" min="0" max="6" step="0.1" value="3">
           <button id="fr-play">重播</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-2-08" data-background-color="#faf0dc" aria-label="传送带上的相对滑动与摩擦力方向">
+    <div class="bt" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <h2 id="bt-title">摩擦力也能向前吗？</h2>
+      <p id="bt-intro">§ 2.2　摩擦力　 /　水平传送带对地匀速向右</p>
+      <svg viewBox="0 0 1600 900" role="img" aria-label="行李箱在向右运行的水平传送带上平动">
+        <defs>
+          <linearGradient id="bt-enamel" x2=".17" y2="1">
+            <stop stop-color="#ff984a"/><stop offset=".42" stop-color="#f35a2f"/><stop offset="1" stop-color="#bc301e"/>
+          </linearGradient>
+          <pattern id="bt-dots" width="9" height="9" patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="4" r="1.6" fill="#ba5931" opacity=".38"/>
+          </pattern>
+          <g id="bt-wheel">
+            <circle r="38" fill="#9cbbc1"/>
+            <circle r="31" fill="#213958" stroke="#55728b" stroke-width="4"/>
+            <path d="M0 -31V31M-31 0H31" stroke="#94afb4" stroke-width="9"/>
+            <circle r="13" fill="#16263b"/><circle r="6" fill="#e2d5ba"/>
+          </g>
+          <path id="bt-loop" d="M130 398H1470a42 42 0 0 1 0 84H130a42 42 0 0 1 0-84Z"/>
+        </defs>
+        <circle cx="1375" cy="280" r="113" fill="#f6b849"/>
+        <path d="M910 390L1365 217H1600V400H910Z" fill="url(#bt-dots)"/>
+        <path d="M930 390L1370 313H1470L1600 276V397H930Z" fill="#81b6b5"/>
+        <path d="M1075 390L1410 341H1475L1600 315V397H1075Z" fill="#386886"/>
+        <path d="M1270 390L1600 351V398H1270Z" fill="#162c47"/>
+        <g stroke="#fdf4df" fill="none" stroke-width="5"><path d="M1280 248H1485M1220 266H1405M1345 288H1515"/></g>
+        <use href="#bt-loop" fill="#172a43" stroke="#14233c" stroke-width="16"/>
+        <g id="bt-wheels"></g>
+        <use href="#bt-loop" id="bt-stripes" fill="none" stroke="#99bfc0" stroke-width="7" stroke-dasharray="25 27"/>
+        <path id="bt-mark" d="M-11 408L0 392L11 408Z" fill="#ffd053"/>
+        <path id="bt-belt-arrow" fill="#12676c" transform="translate(130 326)"/>
+        <g id="bt-case">
+          <path d="M-39 238V208Q-39 199 -27 199H27Q39 199 39 208V238" fill="none" stroke="#2a2c39" stroke-width="12"/>
+          <rect x="-138" y="222" width="276" height="168" rx="24" fill="url(#bt-enamel)" stroke="#733428" stroke-width="4"/>
+          <rect x="-126" y="233" width="252" height="145" rx="17" fill="none" stroke="#ffb064" stroke-width="3"/>
+          <path d="M-91 222V388M91 222V388" stroke="#612d28" stroke-width="26"/>
+          <path d="M-90 222V388M92 222V388" stroke="#984632" stroke-width="17"/>
+          <path d="M-103 285h24v32h-24zM79 285h24v32H79Z" fill="none" stroke="#ffd673" stroke-width="5"/>
+          <g transform="rotate(-12 0 300)">
+            <circle cy="301" r="46" fill="#fff0c6"/>
+            <circle cy="301" r="40" fill="#175565"/>
+            <path d="M-34 316L-11 278L2 299L14 285L34 316Z" fill="#fbecd2"/>
+            <circle cx="17" cy="278" r="7" fill="#ffb634"/>
+          </g>
+          <path id="bt-v" fill="#a02d16" transform="translate(0 171)"/>
+          <path id="bt-force" fill="#ffd768" stroke="#112540" stroke-width="3"/>
+        </g>
+      </svg>
+      <p id="bt-u"></p>
+      <p id="bt-speed"></p>
+      <p id="bt-f"></p>
+      <div class="bt-panel">
+        <div>
+          <h3 id="bt-vote">箱子和带面都向右运动</h3>
+          <p id="bt-ask">图中速度均相对地面。此刻，<br>带面对箱子的摩擦力指向哪里？</p>
+        </div>
+        <div>
+          <h3 id="bt-rule">先看箱子相对带面怎样滑</h3>
+          <p id="bt-minus">取向右为正，箱子相对带面的速度为</p>
+          <p id="bt-equation">\(v_{\text{箱/带}}=v_{\text{箱}}-v_{\text{带}}= -2\,\mathrm{m/s}\)</p>
+        </div>
+        <div>
+          <h3 id="bt-race">箱子追上带速后会怎样？</h3>
+          <p id="bt-sync">除摩擦力外，箱子不受其他水平力。<br>一旦同速，维持匀速无需摩擦力。</p>
+        </div>
+        <div>
+          <h3 id="bt-switch">改变箱速，再判方向</h3>
+          <p id="bt-conclusion">带面对箱子的滑动摩擦力<br>与箱子相对带面的滑动方向相反。</p>
+        </div>
+      </div>
+      <div class="bt-options" data-no-advance data-prevent-swipe>
+        <div>
+          <div class="bt-row"><button>向左</button><button>向右</button><button>没有摩擦力</button></div>
+          <output id="bt-feedback" aria-live="polite"></output>
+        </div>
+        <div>
+          <div class="bt-row"><button>从地面看</button><button>随带面看</button></div>
+          <p id="bt-reason">箱子相对带面向左滑，<br>所以带面对箱子的滑动摩擦力向右。</p>
+        </div>
+        <div>
+          <div class="bt-row"><button id="bt-play">慢放</button><input id="bt-time" type="range" min="0" max="1.5" step="0.01" value="0" aria-label="实验时间，单位秒"></div>
+          <output id="bt-clock"></output>
+          <p id="bt-model">滑动时加速度为 \(2\,\mathrm{m/s^2}\)，向右。</p>
+        </div>
+        <div>
+          <p id="bt-choose">选择箱子的对地速度（m/s）</p>
+          <div class="bt-row"><button>1</button><button>3</button><button>5</button></div>
+          <output id="bt-result" aria-live="polite"></output>
         </div>
       </div>
     </div>

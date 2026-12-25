@@ -1,0 +1,29 @@
+.bt {position:absolute;inset:0;color:#162c47;background:#faf0dc;font-size:36px;line-height:1.55}
+.bt svg {position:absolute;inset:0;width:1600px;height:900px;pointer-events:none}
+.bt>p,.bt>div,.reveal #bt-title {position:absolute}
+.reveal #bt-title {left:78px;top:52px;font:700 62px/1.3 "Noto Serif CJK SC","Songti SC",serif}
+#bt-intro {right:75px;top:65px;letter-spacing:2px;font-size:27px}
+#bt-speed,#bt-u {font-size:34px;font-weight:600}
+#bt-speed {top:109px;color:#972b16}
+#bt-u {left:120px;top:252px;color:#095b5c}
+#bt-f {top:493px;color:#ffd768;font-size:32px;transform:translateX(-50%);white-space:nowrap}
+.bt::before {content:"";position:absolute;inset:490px 0 0;background:#112540}
+.bt-panel,.bt-options {top:589px;color:#fff3d7}
+.bt-panel {left:83px;width:730px}
+.bt-options {left:854px;right:54px}
+.bt-panel h3 {font:700 46px/1.45 "Noto Serif CJK SC",serif;color:#ffd179}
+.bt-panel p {margin-top:24px}
+#bt-equation {color:#99f0e5;margin-top:13px}
+.bt-row {display:flex;align-items:center;gap:23px;margin:7px 0 27px}
+.bt-options button {font:inherit;cursor:pointer;border:2px solid #8be5de;border-radius:6px;padding:6px 28px;background:none;color:#9defe7;min-width:110px}
+.bt-options button:hover {box-shadow:inset 0 0 0 2px #8be5de}
+.bt-options button[aria-pressed=true] {background:#96f2e3;color:#112540}
+.bt-options output {color:#9defe7}
+#bt-time {width:415px;accent-color:#ffd179;cursor:ew-resize}
+#bt-model {margin-top:12px;font-size:32px}
+#bt-choose {margin-bottom:14px}
+.bt-options>div,.bt-panel>div {display:none}
+.bt[data-step="0"] :is(.bt-options,.bt-panel)>div:first-child,
+.bt[data-step="1"] :is(.bt-options,.bt-panel)>div:nth-child(2),
+.bt[data-step="2"] :is(.bt-options,.bt-panel)>div:nth-child(3),
+.bt[data-step="3"] :is(.bt-options,.bt-panel)>div:last-child {display:block}

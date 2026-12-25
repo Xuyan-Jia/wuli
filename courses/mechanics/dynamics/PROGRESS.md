@@ -271,3 +271,14 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 4. 重播一次递增加载，暂停比较 6 N 与 6.1 N。理想干摩擦模型取动摩擦系数 0.40，滑动后摩擦力约为 4 N。图中空心点与实心点区分两支。回拖是查看历史帧，不是卸载。取 g = 10 m/s²、质量 1 kg，F 从零起每秒增加 2 N。滑动后经过 τ 秒，位移为 (τ² + τ³/3) m。位移按 108 px/m 示意，力箭头按 60 px/N 绘制。系数随材料、表面状态而变，不将小于 1 当作普遍限制。
 
 参考 [PhET 力和运动](https://phet.colorado.edu/en/simulations/forces-and-motion-basics?locale=en)、[木块测力实验视频](https://www.youtube.com/watch?v=zWaPU0V4OfY)、[Georgia Tech 摩擦仿真](https://www.physicsbook.gatech.edu/Friction)、[Vernier 实验木块](https://www.vernier.com/product/friction-block/) 与 [MoMA 图录](https://assets.moma.org/documents/moma_catalogue_2772_300198566.pdf#page=93)。借鉴实验木块的拉环和几何海报的色块对照，木纹、器材、箭头及图线由本页程序原创绘制。下页可用传送带辨析相对滑动与对地运动方向。
+
+### §2.2 P08　摩擦力也能向前吗？
+
+对应吴百诗《大学物理》上册第 32 页图 2.13。把叠放的两个物体换成无轮行李箱和水平传送带。只讨论平动，带面向右匀速，忽略空气阻力。速度箭头按每 1 m/s 对应 80 px 绘制，金黄色箭头只表示带面对箱子的摩擦力。
+
+1. 箱子对地向右 1 m/s，带面对地向右 3 m/s。投票后请学生说明依据，尤其要说清“谁相对谁”。
+2. 切换地面与带面视角。箱子相对带面向左滑，带面对箱子的滑动摩擦力向右。反过来，箱子对带面的摩擦力向左。
+3. 四分之一速回放。滑动时取 μₖ = 0.20、g = 10 m/s²。前 1 s 内箱子的位移为 (t + t²) m，此后为 (3t − 1) m。黄色三角跟踪带面上最初与箱子中心对齐的一点。同速后两者间距保持 1 m。此时无其他水平力，维持匀速无需摩擦。可追问带面若加速，能否在不打滑的情况下有静摩擦力。
+4. 同一条带上，分别选取 1、3、5 m/s 的独立瞬时状态，比较向右、零、向左三种结果。下一页可接原课件第 39 页斜拉物体的例题。
+
+参考 [SMU 传送带受力问题](https://www.physics.smu.edu/sdalley/1303_M17/Exemplary%20Solutions.pdf#page=6)、[传送带摩擦方向教学视频](https://www.youtube.com/watch?v=uJiN7wuOswM)、[GeoGebra 摩擦力交互](https://www.geogebra.org/m/ynATf9QU) 与 [Physics Classroom 相对速度图解](https://www.physicsclassroom.com/getattachment/Physics-Video-Tutorial/Vectors-and-Projectiles/Relative-Velocity/Lecture-Notes/LessonNotes.pdf)。构图参考 [MoMA 馆藏 Kauffer 交通海报](https://www.moma.org/collection/works/6554)。箱体、滚轮、山景及运动均由本页 SVG 和程序原创绘制，无外部运行依赖。
