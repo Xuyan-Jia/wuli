@@ -1,0 +1,25 @@
+#rb-5-1-13{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;background:#f6f1e3;color:#133447;overflow:hidden;font:43px/1.5 var(--face)}
+#rb-5-1-13 :is(h2,p),#rb13-disc,#rb13-controls,#rb13-vote{position:absolute;left:82px}
+#rb13-folio{top:58px;font-size:26px;letter-spacing:2px}
+#rb-5-1-13 h2{top:144px;font:600 75px/1.25 var(--face)}
+#rb13-prompt{top:401px}
+#rb13-vote,#rb13-controls{display:flex;gap:22px;top:590px}
+#rb13-result{top:718px;color:#a12d1f}
+#rb13-fingers,#rb13-radius{top:293px}
+#rb13-axis{top:470px}
+#rb13-sign{top:554px;font-weight:600;color:#ab3022}
+#rb13-test{top:681px}
+#rb13-eq{top:458px;font-size:61px;color:#006959}
+#rb13-tangent{top:600px}
+#rb13-flip{top:764px;color:#a12d1f}
+#rb13-disc{width:880px;height:728px;top:10px;left:723px}
+#rb13-disc text{font:italic 52px KaTeX_Main,serif}
+#rb13-controls{left:1163px;transform:translateX(-50%);top:757px;white-space:nowrap}
+#rb-5-1-13 button{background:transparent;border:2px solid #19394b;color:#15354a;border-radius:5px;font:40px var(--face);padding:8px 21px;cursor:pointer}
+#rb-5-1-13 button[aria-pressed=true]{background:#16354b;color:#fff7df}
+#rb-5-1-13 button:focus-visible{outline:4px solid #ce4929;outline-offset:5px}
+.rb13-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-1-13:not([data-step="0"]) .rb13-a,
+#rb-5-1-13:not([data-step="1"]) .rb13-b,
+#rb-5-1-13:not([data-step="2"]) :is(.rb13-c,#rb13-v,#rb13-r,#rb13-arm,#rb13-velocity),
+#rb-5-1-13[data-step="0"] :is(#rb13-reverse,#rb13-w,#rb13-spin){display:none}

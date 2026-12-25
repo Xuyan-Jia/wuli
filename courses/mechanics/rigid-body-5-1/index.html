@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="./components.css">
   <link rel="stylesheet" href="./area.css">
   <link rel="stylesheet" href="./flywheel.css">
+  <link rel="stylesheet" href="./axis.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -874,6 +875,59 @@
   </div>
   <div class="rb12-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 86 页例 5.1。表针指示转速，其偏转角不是飞轮的转角。先让学生用两个端点做界限估算，再问为什么能用算术平均值。第二步强调转速表的千倍刻度与分钟换秒。第三步左侧算完整的 12 秒，右侧拖动截线查看累计圈数。初速贡献 240 圈，转速增加又贡献 180 圈。6 秒时已转 165 圈，后 6 秒转 255 圈。若只知道初末转速而没有匀加速条件，就不能唯一确定总圈数。</aside>
+</section>
+<section class="cover" id="rb-5-1-13" data-background-color="#f6f1e3" data-step="0">
+  <p id="rb13-folio">第五章　 /　 § 5.1　刚体和刚体的基本运动</p>
+  <div class="rb13-a">
+    <h2 id="rb13-title">换一面看，<br>转盘反转了吗？</h2>
+    <p id="rb13-prompt">从轴的上端看，转盘逆时针转。<br>从下端看，会是什么转向？</p>
+    <div id="rb13-vote" data-no-advance><button>顺时针</button><button>逆时针</button></div>
+    <p id="rb13-result" aria-live="polite">先预测，再换到下端观察。</p>
+  </div>
+  <div class="rb13-b">
+    <h2 id="rb13-rule">角速度矢量</h2>
+    <p id="rb13-fingers">右手四指沿转向弯曲，<br>拇指就指向角速度 \(\vec\omega\) 的方向。</p>
+    <p id="rb13-axis">取转轴向上为正方向。</p>
+    <p id="rb13-sign"></p>
+    <p id="rb13-test">换一面看，再让转盘反转。<br>哪一次改变了角速度？</p>
+  </div>
+  <div class="rb13-c">
+    <h2 id="rb13-question">红点往哪儿走？</h2>
+    <p id="rb13-radius">从轴心引向红点的位置矢量<br>记作 \(\vec r\)。这一瞬间，</p>
+    <p id="rb13-eq">\(\vec v = \vec\omega \times \vec r\)</p>
+    <p id="rb13-tangent">速度沿圆周的切线方向，<br>同时垂直于转轴和半径。</p>
+    <p id="rb13-flip">在同一位置反转，速度也反向。</p>
+  </div>
+  <svg id="rb13-disc" viewBox="-440 -364 880 728" role="img" aria-label="从转轴上端或下端观察同一转盘，朱红标记在右侧，弧形箭头表示转向">
+    <defs>
+      <pattern id="rb13-hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(35)"><path d="M0 0V8" stroke="#f6f1e3" stroke-width="2"/></pattern>
+    </defs>
+    <path d="M0 -335V335" stroke="#6a685b" stroke-width="3" stroke-dasharray="10 11"/>
+    <g id="rb13-plane">
+      <circle r="342" fill="#f6f1e3" stroke="#183643" stroke-width="5"/>
+      <circle r="320" fill="none" stroke="#183643" stroke-width="13" stroke-dasharray="2 8.0531"/>
+      <circle r="298" fill="#133447"/>
+      <path d="M0 -298A298 298 0 0 0 0 298A149 149 0 0 0 0 0A149 149 0 0 1 0 -298" fill="#27556a"/>
+      <path d="M0 -298A298 298 0 0 1 298 0H0Z" fill="url(#rb13-hatch)" opacity=".28"/>
+      <circle r="222" stroke="#ffedd1" stroke-width="3" fill="none"/>
+      <circle r="102" fill="none" stroke="#fdc261" stroke-width="8"/>
+      <circle r="82" fill="#f6f1e3"/>
+      <g id="rb13-arc"><path d="M-79 137A158 158 0 0 1 -144 -65" fill="none" stroke="#ffbf50" stroke-width="15"/><path d="M-177 -49L-113 -111 -116 -19Z" fill="#ffbf50"/></g>
+    </g>
+    <path id="rb13-spin" fill="#b03122"/>
+    <path id="rb13-arm" d="M0 -5H166V-16L201 0 166 16V5H0Z" fill="#ffcf71"/>
+    <path id="rb13-velocity" fill="#008474" stroke="#f6f1e3" stroke-width="3" paint-order="stroke"/>
+    <circle r="10" fill="#122d3a"/>
+    <circle cx="222" r="22" fill="#db3e28" stroke="#fff4d4" stroke-width="5"/>
+    <text id="rb13-w" x="26" fill="#a7281c">ω</text>
+    <text id="rb13-r" x="123" y="-19" fill="#ffe29a">r</text>
+    <text id="rb13-v" x="246" fill="#006959">v</text>
+  </svg>
+  <div id="rb13-controls" data-no-advance>
+    <button id="rb13-upper">从上端看</button><button id="rb13-lower">从下端看</button><button id="rb13-reverse">反转</button>
+  </div>
+  <div class="rb13-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">先用手势投票。图为同一瞬间的正投影，切换观察位置时转轴的上端始终在画面上方。侧视瞬间圆盘投影成线，无法单凭转向判断。第二步让学生伸右手，比较换面与反转。第三步固定红点所在位置，比较两种转向下的瞬时速度。箭头为三维矢量的投影，屏幕上不一定呈直角。轴心静止，半径为 R 时速率为 |ω|R。</aside>
 </section>
 </div></div>
 <script type="module" src="./wheel.js"></script>

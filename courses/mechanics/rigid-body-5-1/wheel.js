@@ -1,3 +1,4 @@
+import {bindAxis} from "./axis.js";
 import {bindFlywheel} from "./flywheel.js";
 import {bindArea} from "./area.js";
 import {bindComponents} from "./components.js";
@@ -100,3 +101,4 @@ bindRecord(deck);
 bindComponents(deck);
 bindArea(deck);
 bindFlywheel(deck);
+bindAxis(deck);

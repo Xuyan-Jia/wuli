@@ -108,3 +108,9 @@
 - 吴百诗《大学物理》上册，第 86 页例 5.1。沿用原题数据，加入按初、末转速估算圈数的选择题和中途读数。
 - [Rotational Motion: Constant Angular Acceleration](https://www.youtube.com/watch?v=f839QLMo8EQ) 和 [Rotational Motion of a Rigid Body](https://joe-mccullough.com/physics/Physics/Rotation_Rigid_Body.html) 用于对照转动例题和匀加速演示。读数与阴影面积按同一时间计算。
 - [Peterson Instrument Co · Design and Print](https://petersoninstrumentco.com/design-and-print/) 用于研究仪表分度、数字排列与指针的层次。表盘、动画和图线均为本页原创，无外部媒体依赖。
+
+## P13 · 换一面看，转盘反转了吗？
+
+- 随课资料《第五章 刚体力学基础 动量矩》第 22–23 页与 [MIT 8.01SC 第 16 章](https://www.ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter16.pdf) 用于核对角速度、右手定则及点速度的叉乘次序。
+- [右手定则视频](https://www.youtube.com/watch?v=ESH46M49WC0)、[Rotation Axes](https://math.hws.edu/graphicsbook/demos/c3/rotation-axis.html) 和 [GeoGebra 三维叉乘](https://www.geogebra.org/m/d6n6rk9N) 启发了换面预测和反转验证。让学生在相同位置比较速度箭头。
+- [Whitney · Calder, Object with Red Discs](https://whitney.org/collection/works/5977) 用于研究红色圆形与细线的视觉平衡。图形及视角变换由本页独立绘制与计算，不加载外部资源。
