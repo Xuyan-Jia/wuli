@@ -1,3 +1,4 @@
+import {mountCurve} from "./curve.js";
 import {mountLevel} from "./level.js";
 import {mountField} from "./field.js";
 import {mountElastic} from "./elastic.js";
@@ -39,3 +40,4 @@ for(const name of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(name
 mountElastic(deck);
 mountField(deck);
 mountLevel(deck);
+mountCurve(deck);
