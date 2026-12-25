@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./slices.css">
   <link rel="stylesheet" href="./pivot.css">
   <link rel="stylesheet" href="./balance.css">
+  <link rel="stylesheet" href="./annulus.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -496,6 +497,45 @@
   </div>
   <div aria-hidden="true" class="balance-cues"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">先把刚架水平放置，忽略杆的质量。点击图中一点作为支点，橙色十字保留到第二步，与真正的质心比较。支点偏离质心时，质心所在一侧下沉。三个点没有对称伙伴，但从质心出发的位矢乘上各自质量后恰好闭合。下方小图的箭头与刚架上的三条位矢同色，长度按质量加权，再统一缩放。对三维物体，沿轴向投影到垂直轴的平面，质心也随之投影，故投影位矢的质量加权和仍为零。B 指向 C 的矢量为 h，C 指向任一质量元投影的矢量为 R，故 r 从 B 指向该点。将平方展开的三项逐一积分，分别得到质心轴转动惯量、总质量乘轴距平方和零。末问可用上一页左右端轴反证。它们的转动惯量相等，若直接加 ML² 就会矛盾。</aside>
+</section>
+<section class="cover" id="rb-5-2-10" data-background-color="#102b38" data-step="0">
+  <p id="ann-folio">第五章　 /　 § 5.2　刚体绕定轴转动微分方程</p>
+  <h2 id="ann-title">质量各占一半，转动惯量也各占一半吗？</h2>
+  <p id="ann-setup">均匀圆盘的质量为 \(M\)，半径为 \(R\)。转轴 \(z\) 通过圆心，垂直于盘面。</p>
+  <svg id="ann-disc" viewBox="0 0 720 620" role="img" aria-label="沿转轴看圆盘。金色为选取的圆环，中心圆点表示转轴。"></svg>
+  <div class="ann-a">
+    <p id="ann-split">沿半径为 \(a\) 的圆分成两部分。</p>
+    <p id="ann-equal">\(\displaystyle \pi a^2=\frac12\pi R^2\)</p>
+    <p id="ann-a">\(\displaystyle a=\frac{R}{\sqrt2}\)</p>
+    <p id="ann-ask">金色外环占总质量的一半。<br>它贡献了多少转动惯量？</p>
+  </div>
+  <div class="ann-b">
+    <p id="ann-ring">取半径为 \(r\)、宽为 \(\mathrm dr\) 的薄环</p>
+    <p id="ann-density">面密度　\(\displaystyle \sigma=\frac{M}{\pi R^2}\)</p>
+    <p id="ann-area">环面积　\(\mathrm dS=2\pi r\,\mathrm dr\)</p>
+    <p id="ann-mass">环质量　\(\displaystyle \mathrm dm=\frac{2M}{R^2}r\,\mathrm dr\)</p>
+    <p id="ann-weight">\(\displaystyle \mathrm dJ_z=r^2\,\mathrm dm=\frac{2M}{R^2}r^3\,\mathrm dr\)</p>
+  </div>
+  <div class="ann-c">
+    <p id="ann-accum">从圆心积到半径 \(a\)</p>
+    <p id="ann-part">\(\displaystyle J_{\text{内}}=\frac{2M}{R^2}\int_0^a r^3\,\mathrm dr=\frac{Ma^4}{2R^2}\)</p>
+    <p id="ann-full">取 \(a=R\)，得到整个圆盘的转动惯量</p>
+    <p id="ann-total">\(\displaystyle J_z=\frac12 MR^2\)</p>
+    <p id="ann-ratio">\(\displaystyle \frac{J_{\text{内}}}{J_z}=\left(\frac aR\right)^4\)</p>
+  </div>
+  <div class="ann-d">
+    <p id="ann-outer">金色外环　<output id="ann-bound"></output></p>
+    <p id="ann-fraction">\(\displaystyle \frac{M_{\text{外}}}M=1-\left(\frac aR\right)^2\)</p>
+    <p id="ann-share">\(\displaystyle \frac{J_{\text{外}}}{J_z}=1-\left(\frac aR\right)^4\)</p>
+    <div id="ann-controls" data-no-advance>
+      <label for="ann-range">外环质量占比</label>
+      <input id="ann-range" type="range" min="0" max="100" step="5" value="50">
+      <button>等质量</button>
+    </div>
+    <p id="ann-answer" aria-live="polite">质量占 <output id="ann-m"></output>，转动惯量占 <output id="ann-j"></output></p>
+  </div>
+  <div class="ann-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">先让学生估计外环的贡献。两部分等质量，分界半径约为总半径的 0.707 倍。第二步取同心薄环，环上各点到轴的距离相同。环宽在图中放大。也可把环切成小扇形，面积元为 r dr dθ，角度从零积到 2π 就得到环面积。等宽的环越靠外，周长越大，质量正比于半径，再乘轴距平方，贡献正比于半径的三次方。第三步只积到分界线，内盘半径变小，面密度仍由整盘决定。第四步用整盘减去内盘。质量各半时内盘贡献四分之一，外环贡献四分之三。拖动滑块只改变选取范围，圆盘本身始终不变。若外环仅占质量的四分之一，它仍贡献 43.75%。</aside>
 </section>
 </div></div>
 <script type="module" src="./door.js"></script>

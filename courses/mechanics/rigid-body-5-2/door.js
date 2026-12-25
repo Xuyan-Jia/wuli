@@ -1,3 +1,4 @@
+import {bindAnnulus} from "./annulus.js";
 import {bindBalance} from "./balance.js";
 import {bindPivot} from "./pivot.js";
 import {bindSlices} from "./slices.js";
@@ -62,3 +63,4 @@ bindTwins(deck);
 bindSlices(deck);
 bindPivot(deck);
 bindBalance(deck);
+bindAnnulus(deck);

@@ -1,0 +1,34 @@
+#rb-5-2-10{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--honey:#ffcc75;--ice:#8be2d8;color:#fff4dc;background:#102b38;font:42px/1.5 var(--face);overflow:hidden}
+#rb-5-2-10 :is(h2,p),#ann-disc,#ann-controls{position:absolute;left:78px}
+#ann-folio{top:44px;letter-spacing:2px;font-size:25px;color:var(--ice)}
+#rb-5-2-10 h2{top:92px;font:600 66px/1.22 var(--face)}
+#ann-setup{top:183px;font-size:40px}
+#rb-5-2-10 #ann-disc{top:241px;left:57px;width:720px;height:620px}
+#ann-disc text{fill:#fff6d9;paint-order:stroke;stroke:#102b38;stroke-width:8px;text-anchor:middle;font:italic 44px KaTeX_Main,serif}
+#rb-5-2-10 :is(.ann-a,.ann-b,.ann-c,.ann-d) p{left:811px;top:280px}
+#rb-5-2-10 #ann-equal{top:389px;font-size:48px}
+#rb-5-2-10 #ann-a{top:521px;color:var(--ice);font-size:48px}
+#rb-5-2-10 #ann-ask{top:678px;color:var(--honey);font-size:46px}
+#rb-5-2-10 #ann-density{top:375px}
+#rb-5-2-10 #ann-area{top:491px}
+#rb-5-2-10 #ann-mass{top:588px}
+#rb-5-2-10 #ann-weight{top:726px;color:var(--honey)}
+#rb-5-2-10 #ann-part{top:363px;color:var(--ice)}
+#rb-5-2-10 #ann-full{top:506px;font-size:40px}
+#rb-5-2-10 #ann-total{top:591px;color:var(--honey);font-size:50px}
+#rb-5-2-10 #ann-ratio{top:732px}
+#rb-5-2-10 #ann-outer{color:var(--honey);font-size:50px}
+#rb-5-2-10 #ann-fraction{top:367px}
+#rb-5-2-10 #ann-share{top:504px}
+#rb-5-2-10 #ann-controls{top:638px;left:811px;display:flex;align-items:center;gap:20px;font-size:40px}
+#ann-range{width:225px;accent-color:var(--honey);cursor:ew-resize;height:48px}
+#ann-controls button{background:transparent;color:var(--honey);border:2px solid var(--honey);border-radius:6px;font:40px/1.4 var(--face);padding:0 16px;cursor:pointer}
+#rb-5-2-10 #ann-answer{top:753px;font-size:40px}
+#ann-answer output{font:48px KaTeX_Main,serif;color:var(--honey)}
+.ann-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-2-10:not([data-step="0"]) .ann-a,
+#rb-5-2-10:not([data-step="1"]) .ann-b,
+#rb-5-2-10:not([data-step="2"]) .ann-c,
+#rb-5-2-10:not([data-step="3"]) .ann-d{display:none}
+
+#ann-bound{font:42px KaTeX_Main,serif;color:var(--ice)}
