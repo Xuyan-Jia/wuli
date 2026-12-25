@@ -1,3 +1,4 @@
+import {mountEnergy} from './energy.js';
 import {mountVertical} from './vertical.js';
 import {mountExample} from './example.js';
 import {mountGuess} from './guess.js';
@@ -100,4 +101,5 @@ mountInitial(deck);
 mountGuess(deck);
 mountExample(deck);
 mountVertical(deck);
+mountEnergy(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="./guess.css">
   <link rel="stylesheet" href="./example.css">
   <link rel="stylesheet" href="./vertical.css">
+  <link rel="stylesheet" href="./energy.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -758,6 +759,67 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 113 页想想看 6.7。轻弹簧满足胡克定律，忽略阻尼。a、c、b 自上而下，0&lt;Δl₁&lt;Δl。以球心读位置。第一步选段，第二步显示静平衡，第三步释放，演示一周期用八秒。注意经过 b 时合力为零但速度最大。第四步在任意时刻反转坐标轴，观察 x/A 变号。初相可加 2π 的整数倍。若从 b 静止释放，则无振动，初相无定义。</aside>
+</section>
+<section id="mv-6-1-15" data-background-color="#092831" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　15　　 振动的能量</header>
+  <h1>振子停下的一瞬，能量在哪里？</h1>
+  <svg class="en-map" viewBox="0 0 900 560" role="img" aria-label="水平弹簧振子和能量随位移的关系。竖线下段为势能，上段为动能。">
+    <defs>
+      <linearGradient id="en-sea" x2="0" y2="1"><stop stop-color="#186a72"/><stop offset="1" stop-color="#103f4b"/></linearGradient>
+      <linearGradient id="en-sand" x2="0" y2="1"><stop stop-color="#673a29"/><stop offset="1" stop-color="#af5528"/></linearGradient>
+      <radialGradient id="en-pearl" cx=".32" cy=".2" r=".8"><stop stop-color="white"/><stop offset=".53" stop-color="#ffe3ab"/><stop offset=".9" stop-color="#be652d"/><stop offset="1" stop-color="#ecaf77"/></radialGradient>
+    </defs>
+    <path fill="url(#en-sand)" d="M140 60H820V360H140Z"/>
+    <path fill="url(#en-sea)" d="M140 60H820Q480 660 140 60"/>
+    <path d="M140 60Q480 660 820 60" stroke="#ffb270" stroke-width="6" fill="none"/>
+    <path d="M140 60H820M140 360H864l-15 -8m15 8-15 8" stroke="#fff3d4" fill="none" stroke-width="3"/>
+    <path d="M140 60V510M480 60V510M820 60V510" stroke="#fffae7" opacity=".6" stroke-dasharray="6 9" stroke-width="2"/>
+    <g text-anchor="middle" fill="#fff3d4" font-style="italic"><text x="98" y="73">E</text><text x="140" y="42">−A</text><text x="480" y="42" font-style="normal">0</text><text x="820" y="42">A</text><text x="872" y="344">x</text></g>
+    <g id="en-track">
+      <path d="M0 60V442" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>
+      <path id="en-k" stroke="#71ffed" stroke-width="15"/>
+      <path id="en-u" stroke="#ffaf61" stroke-width="15"/>
+      <circle id="en-point" r="12" fill="white" stroke="#112e34" stroke-width="4"/>
+    </g>
+    <path d="M20 430V512H874" fill="none" stroke="#99c2bf" stroke-width="5"/>
+    <path id="en-coil" stroke="#c1ded7" fill="none" stroke-width="4"/>
+    <circle id="en-ball" cy="478" r="33" fill="url(#en-pearl)" data-no-advance/>
+    <text id="en-pos" x="480" y="555" text-anchor="middle" fill="#fff3d4"/>
+  </svg>
+  <div class="en-tools" data-no-advance><button id="en-play">释放</button><input type="range" id="en-time" min="0" max="1200" step="1" value="0" aria-label="一周期内的时刻"><output id="en-ratio"></output><button id="en-reset">复位</button></div>
+  <div class="en-panel">
+    <div class="en-values"><span>势能 <b id="en-pct"></b></span><span>动能 <b id="en-kct"></b></span></div>
+    <div class="en-copy">
+      <h2>从右端点释放</h2>
+      <p>光滑水平面上，轻弹簧满足<br>胡克定律。选平衡位置作为<br>势能零点。</p>
+      <p>在端点，速度为零。<br>能量全储存在弹簧中。</p>
+      <p class="en-em">\(E=\tfrac12 kA^2\)</p>
+    </div>
+    <div class="en-copy">
+      <h2>势能随位移怎样变？</h2>
+      <p>从平衡位置到 \(x\)，弹力做功</p>
+      <p>\(W=\int_0^x(-k\xi)\,\mathrm d\xi=-\tfrac12 kx^2\)</p>
+      <p class="en-em">\(E_{\mathrm p}=-W=\tfrac12 kx^2\)</p>
+      <p>橙色曲线左右对称。<br>伸长或压缩相同的长度，<br>弹簧储存的能量相同。</p>
+    </div>
+    <div class="en-copy">
+      <h2>经过平衡位置</h2>
+      <p>只有弹力做功，机械能守恒。</p>
+      <p>\(E_{\mathrm k}+E_{\mathrm p}=\tfrac12 kA^2\)</p>
+      <p class="en-cyan">\(\tfrac12 mv^2=\tfrac12 k(A^2-x^2)\)</p>
+      <p>当 \(x=0\) 时，动能最大。</p>
+      <p class="en-cyan">\(v_{\max}=A\sqrt{k/m}=\omega A\)</p>
+    </div>
+    <div class="en-copy">
+      <h2>走到一半，能量也各半？</h2>
+      <p>从端点出发，到 \(x=A/2\) 处，</p>
+      <p class="en-em">\(\dfrac{E_{\mathrm p}}{E}=\left(\dfrac{x}{A}\right)^2=\dfrac14\)</p>
+      <p class="en-cyan">\(\dfrac{E_{\mathrm k}}{E}=1-\dfrac14=\dfrac34\)</p>
+      <p>两者相等时，\(|x|=A/\sqrt2\)。</p>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 116 页式 6.17、6.18。理想水平弹簧振子，振幅非零。横轴是位移，纵向按机械能归一化。白点是势能曲线上的读数，不是球的轨迹。拖动球或时间条，沿同一竖线从下往上读势能与动能。每步先停在一个特定位置，文字讨论该位置，读数随运动更新。第三步先口头预测半振幅处的能量分配，再翻到第四步验证。演示一周期为 8 秒。</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>
