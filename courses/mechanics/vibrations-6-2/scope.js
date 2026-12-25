@@ -1,3 +1,4 @@
+import {mountLoom} from './loom.js';
 import {createSlides} from '../../../shared/components/slides.js';
 import {sample,amplitude} from './model.js';
 const el=id=>document.getElementById(id);
@@ -70,4 +71,5 @@ el('reset').onclick=sync;
 for(const e of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(e,sync);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 sync();
+mountLoom(deck);
 document.documentElement.removeAttribute('data-wuli-startup');
