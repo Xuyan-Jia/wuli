@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P05，§4.4 待发布（选学）。下一页衔接原课件第 45–46 页，讨论可移动半圆槽上的相对运动。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 待发布（选学）。已覆盖原课件第 45–46 页，第 47 页为作业清单，按需选用。下一页衔接第 48 页 §4.4 质心。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -245,3 +245,9 @@
 原课件第 43–44 页。用光滑轨道上的抛球车讲解反冲，区分速度矢量与速率。最后固定质量比和相对速率，改变仰角，核对三项水平分量和竖直抛出极限。
 
 参考 [马里兰大学小车演示](https://lecdem.physics.umd.edu/tools-and-resources/lecdem-blog/550-demo-highlight-funnel-cart-1-blog.html)、[抛物反冲视频](https://www.youtube.com/watch?v=OgKsuWl3b08)、[相对速度交互模拟](https://www.newtonsplayground.com/relative-motion) 的观察方法，结合 [Lissitzky 图形分析](https://www.museothyssen.org/sites/default/files/document/2023-02/03_El%20Lissitzky_OpenWindows_12.pdf) 与 [NASA 图形手册](https://www.nasa.gov/image-article/nasa-graphics-standards-manual/) 的方向构图和色彩区分。原创矢量图，无外部依赖。
+
+## §4.3 P06　沿圆槽下滑，速度一定沿切线吗？
+
+原课件第 45–46 页。先用速度三角形分清对槽与对地速度，再联立水平动量、机械能方程。末步等质量，角度从右侧水平半径向下量取，时间由相对速率积分得到。仅演示首次下降。与 P04 的可动悬点对照。
+
+参考 [滑碗教学视频](https://www.youtube.com/watch?v=VhH_Wc2mTOA)、[移动斜面演示讲解](https://www.youtube.com/watch?v=-NtG9cY5YHg) 与 [PhET 能量滑板公园](https://phet.colorado.edu/en/simulation/energy-skate-park)。借鉴 [莫霍利-纳吉的圆弧构成](https://www.museothyssen.org/en/collection/artists/moholy-nagy-laszlo/circle-segments) 和 [杉本博司的水平线构图](https://hirshhorn.si.edu/explore/in-depth-hiroshi-sugimoto/)，原创图形，离线计算。
