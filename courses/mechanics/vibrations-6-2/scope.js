@@ -1,3 +1,4 @@
+import {mountBeats} from './beats.js';
 import {mountBounds} from './bounds.js';
 import {mountLoom} from './loom.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -74,4 +75,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 sync();
 mountLoom(deck);
 mountBounds(deck);
+mountBeats(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

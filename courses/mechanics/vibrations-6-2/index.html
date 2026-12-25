@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./scope.css">
   <link rel="stylesheet" href="./loom.css">
   <link rel="stylesheet" href="./bounds.css">
+  <link rel="stylesheet" href="./beats.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -212,6 +213,56 @@
   <button id="bd-switch" data-no-advance>交换两个分振幅</button>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 120–121 页图 6.8、例 6.8；原课件第 44 页。取 Δφ=φ₂−φ₁。上图横轴不是时间，每个点都是一组独立的同频振动，改变参数会重绘整段时间记录。下图虚线为 ±A。先请学生找最低点，再比较 0°、360° 和 180°。最后仅交换分振幅，保留各自初相，观察 t=0 时的红点。反相时 x=(A₁−A₂)cos 3t，负号等价于相位增加 π；振幅按非负值取。交换是课堂变式。</aside>
+</section>
+<section id="mv-6-2-04" data-background-color="#0b1428" data-beat="0">
+  <header>§ 6.2　谐振动的合成　 /　拍</header>
+  <h1>两个稳定的纯音，为何忽强忽弱？</h1>
+  <div id="bt-freq">440 Hz　<span>＋</span>　<output id="bt-tone">442</output> Hz</div>
+  <svg id="bt-art" viewBox="0 0 1500 366" role="img" aria-label="两秒内等振幅双音的上下包络，竖线表示选定的时刻，不画快速振动">
+    <defs>
+      <linearGradient id="bt-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-120" y2="120">
+        <stop stop-color="#ffce80"/><stop offset=".5" stop-color="#e88579"/><stop offset="1" stop-color="#9087e8"/>
+      </linearGradient>
+    </defs>
+    <g transform="translate(98 169)">
+      <path d="M0 -120H1320M0 120H1320" stroke="#6d7997" stroke-dasharray="6 9" stroke-width="2"/>
+      <path id="bt-field" fill="url(#bt-ink)" opacity=".55"/>
+      <path id="bt-upper" fill="none" stroke="#ffda92" stroke-width="5"/>
+      <path id="bt-lower" fill="none" stroke="#baafff" stroke-width="4"/>
+      <path d="M0 -141V137 M0 0H1354" stroke="#e1e1ed" stroke-width="2"/>
+      <path d="M1359 0l-16 -6v12Z" fill="#e1e1ed"/>
+      <g text-anchor="end" font-style="italic"><text x="-14" y="-108">2a</text><text x="-14" y="132">−2a</text><text x="-14" y="12">0</text></g>
+      <g text-anchor="middle"><text x="0" y="178">0</text><text x="330" y="178">0.5</text><text x="660" y="178">1.0</text><text x="990" y="178">1.5</text><text x="1320" y="178">2.0</text></g>
+      <path d="M330 -6v12M660 -6v12M990 -6v12M1320 -6v12M330 128v13M660 128v13M990 128v13M1320 128v13" stroke="#dae2f4" stroke-width="3"/>
+      <text x="1365" y="12">t/s</text>
+      <g id="bt-bracket" fill="#ffda92"><path d="M330 -127V-151H432M558 -151H660V-127" fill="none" stroke="#ffda92" stroke-width="3"/><text x="495" y="-137" text-anchor="middle">0.5 s</text></g>
+      <g id="bt-pin"><path d="M0 -130V134" stroke="#fff9de" stroke-width="3"/><circle id="bt-dot" r="10" fill="#fff6e4" stroke="#b14d26" stroke-width="3"/></g>
+    </g>
+  </svg>
+  <div id="bt-copy">
+    <div>
+      <p>两列声波在同一点引起等幅、同向的振动，起初同相。</p>
+      <p class="bt-gold">听一听，两秒内声音由强变弱、再变强，共几次？</p>
+    </div>
+    <div>
+      <p>第二个振动每秒多振动两次，相位差每秒增加  \(4\pi\)。</p>
+      <p class="bt-gold">\(\Delta\varphi=2\pi(f_2-f_1)t\)　　\(0.25\,\mathrm{s}\) 时反相，\(0.50\,\mathrm{s}\) 时又同相。</p>
+    </div>
+    <div>
+      <p>频率相近时，合振幅随时间缓慢而周期性地变化，称为<strong>拍</strong>。</p>
+      <p class="bt-gold">相邻两次最强相隔 \(T_{\text{拍}}=0.5\,\mathrm{s}\)，拍频 \(f_{\text{拍}}=|f_2-f_1|=2\,\mathrm{Hz}\)。</p>
+    </div>
+    <div>
+      <p>保持第一个纯音为 440 Hz，怎样让两秒内出现六个完整的拍？</p>
+      <div data-no-advance id="bt-picks"><button data-diff="1">441 Hz</button><button data-diff="2">442 Hz</button><button data-diff="3">443 Hz</button><output class="bt-gold" id="bt-feedback"></output></div>
+    </div>
+  </div>
+  <div id="bt-tools" data-no-advance>
+    <button id="bt-go">试听</button><input id="bt-range" type="range" min="0" max="2000" step="1" value="0" aria-label="试听位置，毫秒"><output id="bt-time"></output><button id="bt-reset">复位</button>
+    <span id="bt-caption">图中仅画包络，分振幅均为 \(a\)</span>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 121–122 页图 6.10–6.12，原课件第 45–47 页。先小音量试听。金线是合振幅 2a|cos(πΔft)|，紫线是其相反数，渐变只作填色，不是瞬时位移或声强。对比上一页，频率不同使相位差自行变化。首尾都出现极大，数间隔才能得到四拍。第二步停在反相时刻，可拖到半秒观察恢复。播放时从所选时刻开始，复位可从头听。第三步从相位差每增加 2π 恢复一次推出拍频。末步仅在给出的三个频率中选择，如允许更低频率，437 Hz 也满足条件。声音为等幅双余弦，首尾短淡入淡出避免爆音。下一页用和差化积解释上下包络与拍频。</aside>
 </section>
 </div></div>
 <script type="module" src="./scope.js"></script>
