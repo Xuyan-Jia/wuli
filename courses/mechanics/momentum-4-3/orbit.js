@@ -1,3 +1,4 @@
+import {bindContact} from './contact.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 const root=document.getElementById('keep-4-3-01'),get=s=>root.querySelector(s);
@@ -100,6 +101,7 @@ for(const b of root.querySelectorAll('button'))b.addEventListener('click',e=>{if
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('pagehide',stop);
 createSlides().then(deck=>{
+  bindContact(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;

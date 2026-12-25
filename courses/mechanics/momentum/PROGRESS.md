@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01，§4.4 待发布（选学）。下一页衔接原课件第 40 页，讨论短时碰撞的近似守恒条件、惯性系与适用范围。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P02，§4.4 待发布（选学）。下一页衔接原课件第 41 页，讨论小球压缩弹簧时系统的动量与能量。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -221,3 +221,9 @@
 
 - [ESO 双星轨道视频](https://www.eso.org/public/videos/cs0007c/)、[Mount Royal 双星交互模型](https://modularphysics.mtroyal.ca/map/Classes/info/energy/OrbitApplet/normal/showme.html)、[PhET 碰撞实验室](https://phet.colorado.edu/en/simulations/collision-lab)启发相对绕转、动量箭头与分量表的同步对照。
 - [康定斯基《几个圆》](https://www.guggenheim.org/artwork/1992)和 [Marey 飞鸟连续摄影](https://www.metmuseum.org/art/collection/search/286544)启发明暗、冷暖与等时采样点。轨迹、箭头和星空均由本节 SVG 绘制，无外部依赖媒体。
+
+## §4.3 P02　碰撞只有一毫秒，重力可以忽略吗？
+
+原课件第 40 页。以两球初始总动量为零的特例区分方向守恒、近似守恒和误差尺度。第四步调节接触时间，白线为 1% 容差，非普适常数。最后回到惯性系和高速、微观适用范围。
+
+参考 [PhET 碰撞实验室](https://phet.colorado.edu/en/simulations/collision-lab) 的矢量对照、[冲量近似视频](https://www.youtube.com/watch?v=Zz96Q0KeIOo) 的量级讨论、[Edgerton 高速摄影](https://smarthistory.org/edgerton-milk/) 的瞬时定格和 [MoMA 现代海报图录](https://www.moma.org/documents/moma_catalogue_1804_300074240.pdf) 的几何构图。离线原创 SVG 和交互，不引入第三方媒体。

@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./orbit.css">
+<link rel="stylesheet" href="./contact.css">
 </head>
 <body>
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -71,6 +72,55 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
   <aside class="notes">教材印刷页 71 式（4.15）、（4.16），参考课件第 38–39 页。在固定惯性系观察理想牛顿双星。星体半径与光晕为示意，金、蓝只区分对象。白点是质心，T 是相对绕转周期，轨迹上的点按相同时间间隔采样。以单星质量乘相对质心的速率为动量单位。第 2 步先请学生任取一列相加，再换时刻核对。分量由未舍入值求和。第 3 步提醒总动量守恒并不要求总动量为零。第 4、5 步设想叠加空间均匀的竖直外场，不计潮汐效应。切换比较从同一初态出发的两次运动，保持观察时刻相同。图中的金蓝箭头始终代表各星动量。引导学生先选系统，再选方向，最后判断该方向的合外力。不要把一段时间的合外冲量为零与全过程合外力恒为零混为一谈。</aside>
+</section>
+<section id="keep-4-3-02" data-step="0" data-background-color="#071729">
+  <div class="lesson-frame contact">
+    <div class="or-folio"><span>第四章　冲量和动量</span><span>§4.3　质点系动量守恒定律</span></div>
+    <h1><span>碰撞只有一毫秒，重力可以忽略吗？</span><span>接触多久，重力就不能忽略了？</span><span>动量守恒定律也适用于微观世界吗？</span></h1>
+    <div class="ct-scene">
+      <svg viewBox="0 0 720 350" role="img" aria-label="刚接触时两球的水平动量等大反向，重力均竖直向下">
+        <defs>
+          <radialGradient id="ct-warm" cx=".88" cy=".38" r=".91">
+            <stop stop-color="#ffffde"/><stop offset=".25" stop-color="#ffc772"/><stop offset=".67" stop-color="#b54929"/><stop offset=".94" stop-color="#371d2c"/><stop offset="1" stop-color="#e78049"/>
+          </radialGradient>
+          <radialGradient id="ct-cold" cx=".12" cy=".38" r=".91">
+            <stop stop-color="white"/><stop offset=".25" stop-color="#90efff"/><stop offset=".68" stop-color="#237696"/><stop offset=".94" stop-color="#0b233f"/><stop offset="1" stop-color="#57beed"/>
+          </radialGradient>
+          <g id="ct-track" fill="none" stroke="currentColor">
+            <circle cx="120" cy="154" r="95" opacity=".22"/><circle cx="165" cy="154" r="95" opacity=".45"/><circle cx="210" cy="154" r="95" opacity=".8"/>
+            <path d="M14 125H240M0 154H240M14 183H240" opacity=".6"/>
+            <path d="M111 24H280" stroke-width="6"/><path d="M301 24L274 12V36Z" fill="currentColor"/>
+          </g>
+          <g id="ct-weight" fill="#fff4d7"><path d="M-3 0H3V139H13L0 164L-13 139H-3Z"/></g>
+        </defs>
+        <use href="#ct-track" color="#ffc075"/><use href="#ct-track" color="#89deff" transform="translate(720 0) scale(-1 1)"/>
+        <circle cx="265" cy="154" r="95" fill="url(#ct-warm)"/>
+        <circle cx="455" cy="154" r="95" fill="url(#ct-cold)"/>
+        <g class="ct-gravity">
+          <use href="#ct-weight" x="265" y="154"/><use href="#ct-weight" x="455" y="154"/>
+        </g>
+      </svg>
+      <div class="ct-gravity ct-mg">\(mg\)</div>
+      <div>空中正碰，忽略空气阻力</div>
+      <div>每球质量 \(0.5\,\mathrm{kg}\)，速率 \(4\,\mathrm{m/s}\)</div>
+    </div>
+    <div class="ct-text">
+      <div><span>两球刚接触时都沿水平方向运动。</span><strong>两球的总动量为零。</strong><span>分开时，总动量还会是零吗？</span></div>
+      <div><span>取两球为系统，竖直向上为正。</span><strong>水平方向严格守恒</strong><span>\(\Delta P_x=0\)</span><strong>竖直方向有重力冲量</strong><span>\(\Delta P_y=-Mg\,\Delta t\)</span></div>
+      <div><span>总质量 \(M=1\,\mathrm{kg}\)，取 \(g=10\,\mathrm{m/s^2}\)</span><strong>重力冲量有多大？</strong><span>\(Mg\,\Delta t=0.01\,\mathrm{N\,s}\)</span><span>用单球入射动量作比较</span><span>\(p_*=mv=2\,\mathrm{N\,s}\)</span></div>
+      <div><span>白线为单球入射动量的 1%（容差）</span><span>\(\dfrac{Mg\,\Delta t}{p_*}=\) <output id="ct-ratio"></output></span><div class="ct-meter"><div></div></div><strong id="ct-result" aria-live="polite"></strong></div>
+      <div><strong>先选定同一个惯性系</strong><span>把系统内各粒子的动量相加。</span><strong>孤立微观系统的总动量也守恒</strong><span>有质量的粒子高速运动时，动量为</span><span>\(\displaystyle\vec p=\frac{m\vec v}{\sqrt{1-v^2/c^2}}\)</span></div>
+    </div>
+    <div class="ct-foot">
+      <span>从刚接触到分开，历时 \(1\,\mathrm{ms}\)。</span>
+      <span>两球间的碰撞力相互抵消，重力却同向叠加。</span>
+      <span>一毫秒内，总动量的变化量大小仅为单球入射动量的 0.5%。</span>
+      <div>接触时长 <output id="ct-ms"></output><input id="ct-time" type="range" min="1" max="20" value="1" aria-label="接触时长，毫秒"><button id="ct-reset">复位</button></div>
+      <span>能否近似守恒，取决于外力冲量、比较尺度和所需精度。</span>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
+  <aside class="notes">原课件第 40 页，教材印刷页 71–72。地面近似惯性系。图定格在接触初始，淡圈只示意来向，动量箭头与重力箭头分属不同量纲。先请学生预测分开时总动量的方向。两球之间的内力在系统求和时抵消，每个球的动量却可以大幅改变。总动量初值为零，不能据此算相对误差。此处以单球入射动量为尺度，1% 是特设容差。滑杆比较不同接触时长的假想实验，不是碰撞回放。2 ms 恰好达标，3 ms 超出，20 ms 达 10%。若研究竖直下落，即使很短也要保留重力。末步强调孤立系统动量守恒，微观反应要计入全部产物，光子的动量大小为能量除以光速。</aside>
 </section>
 </div></div>
 <script type="module" src="./orbit.js"></script>
