@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P08（选学）。下一页衔接原课件第 59–60 页，推导质心运动定理。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P09（选学）。下一页参考原课件第 61 页，分析跳水运动员的质心轨迹。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -305,3 +305,10 @@
 
 - [质心速度与加速度视频](https://www.youtube.com/watch?v=QPV-DmpGXeQ)、[质点系演示](https://www.youtube.com/watch?v=Jo1exKB35NI)、[PhET Collision Lab](https://phet.colorado.edu/en/simulations/collision-lab) 启发隐藏质心先预测、单独改变质量再检验的实验。
 - [MIT 频闪摄影教学资料](https://ocw.mit.edu/courses/ec-050-recreate-experiments-from-history-inform-the-future-from-the-past-galileo-january-iap-2010/3cb4bd1fdb1a2429a1024722922dd3f0_MITEC_050IAP10_lec01.pdf) 与 [康定斯基《几个圆》](https://www.guggenheim.org/artwork/1992) 启发暗底上两组等时圆迹。轨迹、矢量和质心均由本页独立实现，无外部资源依赖。
+
+### §4.4 P09　质心运动定理
+
+原课件第 59–60 页。用两个质量相等的球和理想轻弹簧，先从单球的牛顿方程解释内力为何相消，再对总动量求导，推广到质量不变的质点系。末步保持时间进度，分别切换初始压缩与匀强重力场。时间归一化为半个振动周期，两球的半间距为 326 − 90 cos(πt)，下落距离为 200t²（画布单位）。两种力的箭头按同一比例绘制。关闭压缩时取原长，关闭重力时竖直位移为零。
+
+- [MIT Push Me, Pull You](https://www.youtube.com/watch?v=amfw2nABke4)、[弹簧双质点视频](https://www.youtube.com/watch?v=P9J3cJx_HiU) 和 [PhET 力与运动](https://phet.colorado.edu/en/simulations/forces-and-motion-basics) 启发控制变量和成对力箭头。
+- [嘉博的空间线构成](https://collections.lacma.org/object/37133) 与 [JPL 旅行者金唱片图像](https://www.jpl.nasa.gov/images/pia14113-voyagers-special-cargo-the-golden-record/) 启发金属线圈与标尺。全部为本页 SVG 与解析运动演示，无外链运行依赖。

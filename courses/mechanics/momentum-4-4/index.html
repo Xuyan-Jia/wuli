@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./wire.css">
 <link rel="stylesheet" href="./dome.css">
 <link rel="stylesheet" href="./drift.css">
+<link rel="stylesheet" href="./recoil.css">
 </head>
 <body>
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -552,6 +553,66 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
   <aside class="notes">原课件第 58 页。球按质点处理，箭头表示速度，v 为正的速率单位，s 表示下球走过的距离。先播放，不显示质心，再显示连线，提醒学生虚线仅辅助定位。上球走过三倍距离，质心的纵坐标也不变。推广到组成固定、各质量恒定的质点系，在同一惯性系中求导。总动量为零不代表每个质点都静止。最后每次更换下球都另起一次实验，不是研究变质量运动。比较 k 为 1、3、5 的速度，分别为向右 v、静止、向左 v/3。追问总动量改变时，谁决定质心的加速度？</aside>
+</section>
+<section id="mass-4-4-09" data-step="0" data-background-color="#071523">
+  <div class="lesson-frame recoil">
+    <div class="fl-folio"><span>第四章　冲量和动量</span><span>§4.4　质心　质心运动定理　·　选学</span></div>
+    <div class="rc-head">
+      <h1>弹簧能把质心推走吗？</h1>
+      <h1>先看每个球的受力</h1>
+      <h1>把两个球的方程相加</h1>
+      <h1>质心运动定理</h1>
+      <h1>改变内力，还是改变外力？</h1>
+    </div>
+    <div class="rc-key"><span>弹力</span><span>重力</span></div>
+    <svg class="rc-map" viewBox="0 0 1440 378" role="img" aria-label="轻弹簧连接两个等质量小球。金色箭头为水平弹力，蓝色箭头为重力。两球中点的圆环标记质心。">
+      <defs>
+        <radialGradient id="rc-sphere" cx=".3" cy=".25" r=".8">
+          <stop stop-color="#ffffe9"/><stop offset=".33" stop-color="#f9ce96"/><stop offset=".78" stop-color="#bc6456"/><stop offset=".94" stop-color="#532f41"/><stop offset="1" stop-color="#e8aa7a"/>
+        </radialGradient>
+        <linearGradient id="rc-metal" x2="0" y2="1">
+          <stop stop-color="#fff1c5"/><stop offset=".35" stop-color="#bc9678"/><stop offset=".5" stop-color="#fff5d8"/><stop offset=".9" stop-color="#977269"/><stop offset="1" stop-color="#ffc688"/>
+        </linearGradient>
+        <pattern id="rc-scale" width="24" height="20" patternUnits="userSpaceOnUse"><path d="M0 0h12M0 10h6" stroke="#7a94ad" stroke-width="2"/></pattern>
+      </defs>
+      <path d="M48 73H1392M48 273H1392" stroke="#618197" stroke-width="1.5" stroke-dasharray="4 9" opacity=".65"/>
+      <rect x="48" y="40" width="14" height="280" fill="url(#rc-scale)"/>
+      <rect width="14" height="280" fill="url(#rc-scale)" transform="translate(1392 40) scale(-1 1)"/>
+      <g id="rc-stills" fill="none" stroke="#e7d2c2" stroke-width="2"/>
+      <path id="rc-track" stroke="#a2fcf1" stroke-dasharray="5 7" stroke-width="3"/>
+      <g id="rc-now">
+        <path id="rc-coil" fill="none" stroke="url(#rc-metal)" stroke-width="4" stroke-linecap="round"/>
+        <g id="rc-a">
+          <circle r="37" fill="url(#rc-sphere)"/><text y="-49">A</text>
+          <path class="rc-g" d="M-3 0H3V55H10L0 72 -10 55H-3Z"/>
+          <path class="rc-f"/>
+        </g>
+        <g id="rc-b">
+          <circle r="37" fill="url(#rc-sphere)"/><text y="-49">B</text>
+          <path class="rc-g" d="M-3 0H3V55H10L0 72 -10 55H-3Z"/>
+          <path class="rc-f"/>
+        </g>
+        <circle cx="720" r="22" fill="#0d2434" stroke="#97ffec" stroke-width="3"/>
+        <circle cx="720" r="7" fill="#97ffec"/>
+        <text x="720" y="-34" style="fill:#97ffec">C</text>
+      </g>
+    </svg>
+    <div class="rc-copy">
+      <div><span>两球质量均为 \(m\)，用压缩的轻弹簧相连，在无外力时从静止释放。</span><strong>两球向两侧分开，质心 \(C\) 会加速吗？</strong></div>
+      <div><span>在匀强重力场中重新释放。记 \(\vec f_{AB}\) 为 B 通过弹簧对 A 的力。</span><strong>\(m\vec a_A=m\vec g+\vec f_{AB}\)　　 \(m\vec a_B=m\vec g+\vec f_{BA}\)</strong></div>
+      <div><span>弹力作用在不同小球上，把两式相加时，内力项成对相消。</span><strong>\(2m\vec a_C=m\vec a_A+m\vec a_B=2m\vec g+\underbrace{\vec f_{AB}+\vec f_{BA}}_{\vec 0}\)</strong></div>
+      <div><span>在惯性系中，定质量质点系的质心加速度由合外力决定。</span><strong>\(\displaystyle M\vec a_C=\frac{\mathrm d\vec P}{\mathrm dt}=\sum_i m_i\vec a_i=\sum_i\vec F_i^{\,\mathrm{ext}}\)</strong></div>
+      <div><span>从同一高度静止释放，比较同一时刻的球间距和质心位置。</span><strong id="rc-read"></strong></div>
+    </div>
+    <div class="rc-tools">
+      <button id="rc-play">播放</button><button id="rc-reset">复位</button>
+      <input type="range" id="rc-time" min="0" max="400" value="0" aria-label="从释放到半个振动周期的进度">
+      <span class="rc-hint">圆形残影按相等时间间隔记录</span>
+      <div class="rc-compare"><button id="rc-compress">压缩弹簧</button><button id="rc-field">重力场</button></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
+  <aside class="notes">原课件第 59–60 页。取两球与理想轻弹簧为系统，不计空气阻力。只演示半个振动周期，从最大压缩到最大伸长。水平弹力在原长处为零，之后改向。金色与蓝色力箭头共用比例尺。先在无外力时释放，再加匀强重力场。强调两球上的弹力不构成单球的平衡力。对一般定质量质点系，按牛顿第三定律将内力两两配对，得到合外力等于总质量乘质心加速度。给定初始条件及合外力随时间的变化，质心按一个质量为 M 的质点运动，这不能决定系统的转动或形变。末步开关亮起表示启用。切换时保留时间进度，比较不同初始条件的独立实验，并非中途撤去力。</aside>
 </section>
 </div></div>
 <script type="module" src="./flight.js"></script>
