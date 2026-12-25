@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./gravity.css">
   <link rel="stylesheet" href="./atlas.css">
   <link rel="stylesheet" href="./altitude.css">
+  <link rel="stylesheet" href="./flexure.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -232,6 +233,98 @@
         <h3 id="alt-still">离地 400 km，重力加速度仍有地表的约 89%</h3>
         <p id="alt-fall">空间站和航天员一起绕地球做自由落体运动，加速度几乎相同。</p>
         <p id="alt-floor">航天员不需要地板托住，支持力接近零，因而感到失重。</p>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-2-04" data-background-color="#f7f1df" aria-label="弹性力，接触形变与支持力">
+    <div class="flex-lab" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <div class="flex-scene">
+        <svg viewBox="0 0 852 900" role="img" aria-label="小球静放在两端支起的弹性薄板中央">
+          <defs>
+            <radialGradient id="flex-bg" cx=".49" cy=".45" r=".66">
+              <stop stop-color="#20555e"/><stop offset=".58" stop-color="#113342"/><stop offset="1" stop-color="#071826"/>
+            </radialGradient>
+            <radialGradient id="flex-ball" cx=".33" cy=".22" r=".81">
+              <stop stop-color="#fff5c1"/><stop offset=".09" stop-color="#ffa955"/><stop offset=".32" stop-color="#f45b2b"/><stop offset=".64" stop-color="#b12022"/><stop offset=".87" stop-color="#490e25"/><stop offset=".96" stop-color="#702233"/><stop offset="1" stop-color="#ea7547"/>
+            </radialGradient>
+            <linearGradient id="flex-glass" x2=".9" y2=".25">
+              <stop stop-color="#e7fefa"/><stop offset=".16" stop-color="#57888f"/><stop offset=".36" stop-color="#193049"/><stop offset=".75" stop-color="#356170"/><stop offset="1" stop-color="#acd0cd"/>
+            </linearGradient>
+            <linearGradient id="flex-edge" gradientUnits="userSpaceOnUse" x1="66" x2="786"><stop stop-color="#61b2bb"/><stop offset=".48" stop-color="#f2ffe7"/><stop offset="1" stop-color="#6bb8c2"/></linearGradient>
+            <g id="flex-stand">
+              <path d="M0 0L-40 172H40Z" fill="url(#flex-glass)" stroke="#83bdbf" stroke-width="2"/>
+              <path d="M0 0L12 172H40Z" fill="#97e8e5" opacity=".35"/>
+              <path d="M-51 172H51" stroke="#a6c9c1" stroke-width="6"/>
+            </g>
+          </defs>
+          <rect width="852" height="900" fill="url(#flex-bg)"/>
+          <g id="flex-fan" fill="none" stroke="#59afb7" stroke-width="1.3" opacity=".25"/>
+          <path d="M0 669H852" stroke="#649497" stroke-width="2"/>
+          <use href="#flex-stand" x="66" y="474"/>
+          <use href="#flex-stand" x="786" y="474"/>
+          <path d="M15 650H117V669H15Z" fill="url(#flex-glass)"/>
+          <g fill="url(#flex-glass)" stroke="#a2d3cd">
+            <circle cx="759" cy="659" r="9"/><circle cx="786" cy="659" r="9"/><circle cx="813" cy="659" r="9"/>
+          </g>
+          <path id="flex-rest" d="M40 410H812" stroke="#ffdb94" stroke-width="3" stroke-dasharray="11 10"/>
+          <g id="flex-board" fill="none" stroke="url(#flex-edge)"/>
+          <g id="flex-load">
+            <path id="flex-thread" d="M0-226V-560" stroke="#efd09b" stroke-width="4"/>
+            <circle cy="-115" r="115" fill="url(#flex-ball)"/>
+            <path d="M-105-157Q-69-247 22-226" fill="none" stroke="#ffe1a3" stroke-width="3"/>
+            <path d="M-85-48Q-26 15 65-25Q-27 7-85-48" fill="#9fc5b7" opacity=".68"/>
+          </g>
+          <g id="flex-pair" stroke="#071d2a" stroke-width="2">
+            <path id="flex-up" fill="#9afdf2"/>
+            <path id="flex-down" fill="#ffcb72"/>
+            <circle r="7" fill="white"/>
+          </g>
+        </svg>
+        <p id="flex-mode"></p>
+        <span id="flex-n">N</span><span id="flex-p">N′</span>
+        <p id="flex-foot"></p>
+      </div>
+      <div class="flex-copy">
+        <p id="flex-head">§ 2.2　力学中常见的几种力　 /　弹性力</p>
+        <h2 id="flex-title">薄板为何能托住球？</h2>
+        <div class="flex-parts">
+          <div>
+            <p id="flex-given">一颗重 \(10\,\mathrm N\) 的球静放在薄板中央。<br>两支点相距 \(1\,\mathrm m\)，忽略板的自重。</p>
+            <h3 id="flex-ask">板看起来是平的。<br>它真的没有弯曲吗？</h3>
+            <div class="flex-choices" data-no-advance>
+              <button type="button">没有弯曲</button><button type="button">弯曲了</button>
+            </div>
+            <output id="flex-feedback" aria-live="polite"></output>
+          </div>
+          <div>
+            <h3 id="flex-observe">放大竖直形变</h3>
+            <p id="flex-example">设这块板在球的压力下，中央下沉<br>\(0.50\,\mathrm{mm}\)，只有跨度的两千分之一。</p>
+            <div class="flex-switch" data-no-advance>
+              <button type="button">移走球</button><button type="button">放上球</button>
+            </div>
+            <p id="flex-restore">移走球，薄板恢复原状。<br>这种可恢复的形变称为<strong>弹性形变</strong>。</p>
+          </div>
+          <div>
+            <h3 id="flex-normal">支持力来自薄板的弹性形变</h3>
+            <p id="flex-contact">薄板有恢复原状的趋势，对球施加<br>垂直接触面、指向球的支持力。</p>
+            <p id="flex-onball">\(N\)　板对球的支持力，向上。</p>
+            <p id="flex-onboard">\(N'\)　球对板的压力，向下。</p>
+            <p id="flex-third">这两个力分别作用在球和板上，<br>是一对作用力与反作用力。</p>
+          </div>
+          <div>
+            <h3 id="flex-release">用细线向上提球</h3>
+            <p id="flex-static">比较球静止时的受力。设线的拉力为 \(T\)，<br>则 \(N+T=mg\)。</p>
+            <div class="flex-drag" data-no-advance>
+              <label for="flex-t">\(T\) <output id="flex-tension"></output></label>
+              <input id="flex-t" type="range" min="0" max="10" step="0.5" value="6" aria-label="细线拉力，单位牛顿">
+            </div>
+            <div class="flex-reading">\(N\) <output id="flex-values" aria-live="polite"></output></div>
+            <p id="flex-limit">当 \(T=10\,\mathrm N\) 时，球恰好接触薄板，<br>没有挤压，支持力为零。</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>

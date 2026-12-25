@@ -1,0 +1,35 @@
+.flex-lab {position:absolute;inset:0;background:#f7f1df;color:#132f3c;font-size:38px;line-height:1.62}
+.flex-scene,.flex-scene svg {position:absolute;inset:0;width:852px;height:900px}
+.flex-scene>p {position:absolute;left:0;width:100%;text-align:center;color:#fff0c7;font-size:34px;letter-spacing:2px}
+#flex-mode {top:74px}
+#flex-foot {top:754px;color:#bee2df}
+.flex-scene>span {position:absolute;left:454px;font:italic bold 48px Georgia,serif;text-shadow:0 2px 6px #102231}
+#flex-n {color:#9afdf2}
+#flex-p {color:#ffcb72}
+.flex-copy {position:absolute;top:62px;left:910px;right:44px}
+#flex-head {color:#456465;font-size:26px;letter-spacing:1px}
+.reveal #flex-title {font:700 63px/1.46 "Noto Serif CJK SC","Songti SC",serif;margin:22px 0 33px}
+.flex-parts {border-top:2px solid #c7b89d;padding-top:35px}
+.flex-parts h3 {font:700 44px/1.5 "Noto Serif CJK SC","Songti SC",serif;color:#952c1c}
+.flex-parts p {margin:24px 0}
+.flex-parts button {background:transparent;color:#125551;border:2px solid #156863;border-radius:5px;padding:6px 27px;cursor:pointer;font:inherit}
+.flex-parts button:hover {box-shadow:inset 0 0 0 2px #156863}
+.flex-parts button[aria-pressed=true] {background:#105b59;color:#fff5df}
+.flex-choices,.flex-switch,.flex-drag {display:flex;gap:28px;align-items:center;margin:38px 0}
+#flex-feedback,#flex-onball,#flex-values,.flex-parts strong {color:#00645c}
+#flex-onboard {color:#943618}
+#flex-given {margin-top:0;margin-bottom:38px}
+#flex-static {font-size:35px}
+.flex-drag label {width:220px}
+.flex-drag input {width:372px;accent-color:#125551;cursor:ew-resize}
+.flex-drag output,.flex-reading {font:42px Georgia,"Noto Serif CJK SC",serif}
+.flex-parts>div,.flex-lab[data-step="0"] #flex-rest,
+.flex-lab:not([data-step="3"]) #flex-thread {display:none}
+.flex-lab[data-step="0"] .flex-parts>div:first-child,
+.flex-lab[data-step="1"] .flex-parts>div:nth-child(2),
+.flex-lab[data-step="2"] .flex-parts>div:nth-child(3),
+.flex-lab[data-step="3"] .flex-parts>div:last-child {display:block}
+.flex-lab[data-step="3"] #flex-mode {background:#10303f;left:152px;width:548px}
+.flex-reading {color:#00645c}
+.flex-drag {margin:28px 0}
+.flex-drag label {white-space:nowrap}
