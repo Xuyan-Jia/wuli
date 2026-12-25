@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./altitude.css">
   <link rel="stylesheet" href="./flexure.css">
   <link rel="stylesheet" href="./lantern.css">
+  <link rel="stylesheet" href="./hooke.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -416,6 +417,95 @@
             <p id="ln-result">\(T=\dfrac{mg}{2\cos\theta}\) <output id="ln-value"></output></p>
             <output id="ln-tell" aria-live="polite"></output>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-2-06" data-background-color="#f5f2e8" aria-label="弹簧的弹力与胡克定律">
+    <div class="hk" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <h2 id="hk-title">弹簧的弹力</h2>
+      <p id="hk-tag">§ 2.2　弹性力　 /　胡克定律</p>
+      <p id="hk-read">\(x\) <output id="hk-x"></output> <span class="hk-force">\(F_x\) <output id="hk-f"></output></span></p>
+      <svg viewBox="0 0 1600 900" role="img" aria-label="左端固定的水平弹簧，右端与朱红色滑块相连">
+        <defs>
+          <linearGradient id="hk-steel" x2="0" y2="1">
+            <stop stop-color="#0b2531"/><stop offset=".09" stop-color="#83a7ae"/><stop offset=".18" stop-color="#faffff"/>
+            <stop offset=".26" stop-color="#9dbec5"/><stop offset=".53" stop-color="#366172"/><stop offset=".78" stop-color="#112d40"/>
+            <stop offset=".93" stop-color="#71949b"/><stop offset="1" stop-color="#1d404a"/>
+          </linearGradient>
+          <linearGradient id="hk-red" x2=".2" y2="1">
+            <stop stop-color="#ff9f64"/><stop offset=".14" stop-color="#ff5c22"/><stop offset=".68" stop-color="#dd3416"/><stop offset="1" stop-color="#872108"/>
+          </linearGradient>
+          <pattern id="hk-hatch" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M0 15L15 0" stroke="#607678" stroke-width="3"/></pattern>
+        </defs>
+        <path d="M90 356H1510" stroke="#273b40" stroke-width="7"/>
+        <path d="M90 364H1510" stroke="#b3b6a9" stroke-width="6"/>
+        <rect x="93" y="207" width="47" height="146" fill="url(#hk-hatch)"/>
+        <rect x="132" y="196" width="16" height="157" fill="#183843"/>
+        <path d="M820 202V397" stroke="#a63d22" stroke-width="3" stroke-dasharray="8 7"/>
+        <g id="hk-coil" stroke-linecap="round" fill="none" stroke-width="15"></g>
+        <g id="hk-cart">
+          <rect y="213" width="84" height="138" rx="13" fill="url(#hk-red)" stroke="#a6381a" stroke-width="3"/>
+          <path d="M29 258v48m13-48v48m13-48v48" stroke="#852414" stroke-width="5" stroke-linecap="round"/>
+          <path d="M0 351V383" stroke="#ab2d12" stroke-width="5"/>
+          <path d="M-10 373H10L0 392Z" fill="#ab2d12"/>
+        </g>
+        <g id="hk-arrow" fill="#00665f">
+          <path id="hk-vector"/>
+          <circle cy="174" r="7"/>
+        </g>
+        <path d="M290 398H1370" stroke="#23383e" stroke-width="3"/>
+        <path d="M1370 389L1393 398L1370 407Z" fill="#23383e"/>
+        <g id="hk-ticks"></g>
+        <g id="hk-chart" transform="translate(1240 660)">
+          <g id="hk-grid"></g>
+          <path d="M-245 0H246M0 173V-173" fill="none" stroke="#23383e" stroke-width="3"/>
+          <path d="M238 -8L260 0L238 8ZM-8 -162L0 -184L8 -162Z" fill="#23383e"/>
+          <path id="hk-line" stroke="#00665f" stroke-width="6"/>
+          <path id="hk-guide" stroke="#a83110" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+          <circle id="hk-dot" r="11" stroke="#f5f2e8" stroke-width="3" fill="#c6360e"/>
+        </g>
+      </svg>
+      <input id="hk-range" data-prevent-swipe type="range" min="-4" max="4" step=".5" value="0" aria-label="拖动滑块改变弹簧形变量，单位厘米">
+      <span id="hk-axis">\(x\,/\,\mathrm{cm}\)</span>
+      <span id="hk-flabel">\(F_x\)</span>
+      <span id="hk-yunit">\(F_x\,/\,\mathrm N\)</span>
+      <span id="hk-xunit">\(x\,/\,\mathrm{cm}\)</span>
+      <div class="hk-copy">
+        <div>
+          <h3 id="hk-origin">先找原长，再定正负</h3>
+          <p id="hk-zero">以弹簧处于原长时的右端位置为原点，<br>向右为正。伸长时 \(x>0\)，压缩时 \(x<0\)。</p>
+          <p id="hk-move">左右拖动红色滑块，观察指针经过零点。</p>
+          <aside>
+            <h3 id="hk-ask">压缩时，弹簧向哪边推滑块？</h3>
+            <div class="hk-buttons" data-no-advance><button>向左</button><button>向右</button></div>
+            <output id="hk-hint" aria-live="polite"></output>
+          </aside>
+        </div>
+        <div>
+          <h3 id="hk-back">弹力总指向原长位置</h3>
+          <p id="hk-target">只看弹簧对滑块的力。<br>伸长时向左拉，压缩时向右推。</p>
+          <p id="hk-swap">试着让滑块穿过零点，观察箭头换向。</p>
+          <aside>
+            <h3 id="hk-compare">比较同样大小的形变</h3>
+            <div class="hk-buttons" data-no-advance><button>压缩 3 cm</button><button>伸长 3 cm</button></div>
+            <output id="hk-sign"></output>
+          </aside>
+        </div>
+        <div>
+          <h3 id="hk-law">胡克定律　\(F_x=-kx\)</h3>
+          <p id="hk-linear">在线性弹性范围内，弹力大小与形变量成正比。<br>负号表示弹力方向与位移方向相反。</p>
+          <p id="hk-kdef">\(k\) 是劲度系数，图线斜率为 \(-k\)。<br>本例 \(1\,\mathrm{N/cm}=100\,\mathrm{N/m}\)。</p>
+          <p id="hk-kval">\(k=100\,\mathrm{N/m}\)</p>
+        </div>
+        <div>
+          <h3 id="hk-task">换一根更硬的弹簧</h3>
+          <p id="hk-goal">保持弹簧伸长 \(3\,\mathrm{cm}\)，让弹力大小达到 \(6\,\mathrm N\)。</p>
+          <div class="hk-buttons" data-no-advance><span>\(k\)</span><button>100 N/m</button><button>200 N/m</button></div>
+          <output id="hk-check" aria-live="polite"></output>
         </div>
       </div>
     </div>
