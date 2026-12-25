@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./grain.css">
   <link rel="stylesheet" href="./pairs.css">
   <link rel="stylesheet" href="./twins.css">
+  <link rel="stylesheet" href="./slices.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -397,6 +398,31 @@
   </div>
   <aside class="notes">甲乙不是同一根杆在运动中移动配重。每次实验均先锁紧两个配重，从静止开始。忽略杆和轴的转动惯量，合外力矩已计入所有外力，方向垂直纸面向外。选项用于预测，第三步拖动时间，观察红色一端是否越过正上方。甲乙转动惯量分别为 0.25 和 1 千克平方米，角加速度分别为 4 和 1 弧度每二次方秒。角位移等于二分之一乘角加速度乘时间平方，甲在约 0.886 秒时转过直角，乙需约 1.772 秒。画面只演示第一秒。可追问若平动时合外力相同，两杆质心加速度有何差别？</aside>
   <div class="twin-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+</section>
+<section class="cover" id="rb-5-2-07" data-background-color="#f6f2e5" data-step="0">
+  <p id="slices-folio">第五章　 /　 § 5.2　刚体绕定轴转动微分方程</p>
+  <h2 id="slices-title">一根细棒的转动惯量怎么算？</h2>
+  <p id="slices-set">均匀细棒长 \(L=2\,\mathrm m\)，质量 \(M=3\,\mathrm{kg}\)。转轴 \(z\) 过棒的中点，垂直纸面。</p>
+  <svg id="slices-plot" viewBox="0 0 1600 412" role="img" aria-label="横轴沿细棒。每段中点的轴距平方决定矩形高度，矩形面积乘线密度就是该段对转动惯量的近似贡献。"></svg>
+  <div class="sl-a">
+    <p id="slices-task">把棒四等分，先把每段的质量集中在它的中点。</p>
+    <p id="slices-ask">按这个近似，外段对转动惯量的贡献是内段的几倍？</p>
+  </div>
+  <div class="sl-b">
+    <p id="slices-nine">四等分时，中点轴距之比为 \(3:1\)，贡献之比近似为 \(9:1\)。</p>
+    <p id="slices-area">每个矩形的面积乘以线密度，就是这一段对转动惯量的近似贡献。</p>
+    <div id="slices-controls" data-no-advance>
+      <button>4 段</button><button>8 段</button><button>16 段</button><button>32 段</button>
+      <span>\(J_N=\displaystyle\sum_{i=1}^N x_i^2\,\frac{M}{N}=\)</span>
+      <output id="slices-value" aria-live="polite"></output><span>\(\mathrm{kg\,m^2}\)</span>
+    </div>
+  </div>
+  <div class="sl-c">
+    <p id="slices-element">轴距 \(r=|x|\)　　质量元 \(\mathrm dm=\dfrac{M}{L}\,\mathrm dx\)</p>
+    <p id="slices-limit">\(\displaystyle J_z=\lim_{N\to\infty}J_N=\int r^2\,\mathrm dm=\frac{M}{L}\int_{-L/2}^{L/2}x^2\,\mathrm dx=\frac{ML^2}{12}=1\,\mathrm{kg\,m^2}\)</p>
+  </div>
+  <aside class="notes">上一页忽略了杆的质量。现在撤去配重，只看棒自身。沿棒取 x 轴，原点在中点。第一步请学生指出内外两段的中点，轴距分别为四分之一米和四分之三米。九倍只适用于中点近似，不能把它当成两段精确贡献之比。第二步按键加密分段。矩形宽为每段长度，高为中点的轴距平方，面积乘线密度就是该段的近似贡献。总面积乘线密度逐渐逼近转动惯量。第三步让分段长度趋于零。均匀细棒的线密度恒定，可以提出积分号。利用对称性，只积右半棒再乘二，原函数为 x 的三次方除以三。若换成非均匀棒，质量元要怎样改写？</aside>
+  <div class="slices-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
 </section>
 </div></div>
 <script type="module" src="./door.js"></script>

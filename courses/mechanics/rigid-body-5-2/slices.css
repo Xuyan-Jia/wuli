@@ -1,0 +1,21 @@
+#rb-5-2-07{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;color:#17374a;background:#f6f2e5;font:42px/1.42 var(--face);overflow:hidden}
+#rb-5-2-07 :is(h2,p),#slices-plot,#slices-controls{position:absolute;left:78px}
+#slices-folio{top:44px;letter-spacing:2px;font-size:25px}
+#rb-5-2-07 h2{top:92px;font:600 70px/1.22 var(--face)}
+#slices-set{top:185px;font-size:40px}
+#rb-5-2-07 #slices-plot{left:0;top:252px;width:1600px;height:412px}
+#slices-plot text{font:38px KaTeX_Main,serif;fill:#17374a;text-anchor:middle}
+#rb-5-2-07 :is(.sl-a,.sl-b,.sl-c) p{width:1444px;text-align:center;top:651px}
+#rb-5-2-07 :is(#slices-ask,#slices-limit){top:766px;color:#00645a;font-size:47px}
+#rb-5-2-07 #slices-limit{font-size:39px;top:745px}
+#slices-controls{top:727px;display:flex;align-items:center;justify-content:center;width:1444px;gap:12px;font-size:39px}
+#slices-controls button{background:transparent;color:#17374a;font:36px/1.65 var(--face);border:2px solid #155558;width:118px;border-radius:6px;cursor:pointer}
+#slices-controls button[aria-pressed=true]{background:#00645a;color:white}
+#slices-controls button:last-of-type{margin-right:46px}
+#slices-value{font:50px KaTeX_Main,serif;color:#af3719}
+.slices-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-2-07:not([data-step="0"]) .sl-a,
+#rb-5-2-07:not([data-step="1"]) .sl-b,
+#rb-5-2-07:not([data-step="2"]) .sl-c{display:none}
+#slices-area{font-size:39px}
+#rb-5-2-07[data-parts="4"] #slices-area,#rb-5-2-07:not([data-parts="4"]) #slices-nine{display:none}

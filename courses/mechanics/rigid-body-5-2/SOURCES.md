@@ -35,3 +35,9 @@
 - 吴百诗《大学物理》上册第 90 页关于转动惯性和质量分布的讨论，随课资料第 35–37 页。保持合外力矩和每个配重的质量相同，只比较锁紧配重的半径。两根杆均以中心为固定轴，从静止起转，杆及轴的转动惯量忽略不计。
 - [UCSB · Angular acceleration](https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/28.24.html)、[Rotational Inertia Demonstrator 视频](https://www.youtube.com/watch?v=sptVeNr_MpQ) 和 [GeoGebra · Rotational Inertia Lab](https://www.geogebra.org/m/u3VWRUqy) 启发了双杆对照和共用时间轴。两个表盘均由相同的时间参数求解转角。
 - [MoMA · Max Bill, Wall Clock](https://www.moma.org/collection/works/3357) 及 [LACMA · Wall Clock with Timer](https://collections.lacma.org/object/147492) 用于研究分度、留白与读数位置。刻度、色块、配重和动画均为原创，不使用外部媒体文件。
+
+## P07 · 一根细棒的转动惯量怎么算？
+
+- 配套课件第 36–38 页，吴百诗《大学物理》上册 §5.2。用过中点的垂直轴串联质量元、轴距与积分。取 3 kg、2 m 便于口算极限值。中点近似的独立校验式为 J_N = (ML²/12)(1 − 1/N²)。
+- [MIT 8.01 · Moment of Inertia of a Rod](https://www.youtube.com/watch?v=1AJbVRQTZlA) 和 [GeoGebra · Explore Riemann Sums](https://www.geogebra.org/m/XESHEDDC) 启发了取元与加密分段的演示。刻度和面积图共用同一根棒的位置坐标。
+- 视觉参考 [Bridget Riley · Elapse](https://www.clevelandart.org/art/1982.174) 的色带节奏与 [Josef Albers · Structural Constellation](https://www.moma.org/collection/works/80447) 的线性构成。图形和交互用本地 SVG 与 JavaScript 原创实现，无外部媒体依赖。
