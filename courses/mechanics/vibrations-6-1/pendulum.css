@@ -1,0 +1,23 @@
+#mv-6-1-18{--pd-serif:"Songti SC","Noto Serif CJK SC",serif;background:radial-gradient(ellipse at 24% 49%,#154455,#081d2a 60%);color:#fff4dd;font:40px/1.48 Georgia,"Times New Roman",var(--pd-serif)}
+#mv-6-1-18 header{position:absolute;left:66px;top:38px;color:#afcecb;font-size:29px}
+#mv-6-1-18 h1{position:absolute;left:61px;top:86px;font:700 64px/1.36 var(--pd-serif)}
+#mv-6-1-18 .pd-map{position:absolute;left:18px;top:159px;width:860px;height:620px;fill:#ffdf9d;font-size:42px}
+#mv-6-1-18 .pd-page{position:absolute;left:900px;top:192px;width:670px}
+#mv-6-1-18 h2{font:700 46px/1.5 var(--pd-serif);border-bottom:2px solid #749697;padding-bottom:15px}
+#mv-6-1-18 .pd-page p,#mv-6-1-18 .pd-choice{margin-top:26px}
+#mv-6-1-18 .pd-gold,#pd-diff{color:#ffce80}
+#mv-6-1-18 .pd-mint{color:#74f3df}
+#mv-6-1-18 .pd-under{position:absolute;left:48px;top:763px;width:810px;text-align:center}
+#mv-6-1-18 button{background:none;color:#ffe2a4;border:2px solid #d7ba86;font:38px/1.5 Georgia,var(--pd-serif);padding:0 16px;cursor:pointer}
+#mv-6-1-18 button[aria-pressed=true],#mv-6-1-18 button:hover{color:#0b2a36;background:#ffda97}
+#mv-6-1-18 .pd-choice button{width:108px;margin-right:20px}
+#mv-6-1-18 .pd-control>div{display:flex;align-items:center;gap:16px}
+#pd-time{font-size:35px;width:214px;font-variant-numeric:tabular-nums}
+#pd-clock{width:300px;accent-color:#ffcd81;cursor:pointer}
+#mv-6-1-18 .pd-under>div,#mv-6-1-18 .pd-page>div,#mv-6-1-18:not([data-beat="0"]) :is(#pd-geometry,#pd-forces),
+#mv-6-1-18:is([data-beat="0"],[data-beat="1"]) :is(#pd-shadow,#pd-ring){display:none}
+#mv-6-1-18[data-beat="0"] :is(.pd-page,.pd-under)>div:first-child,
+#mv-6-1-18[data-beat="1"] :is(.pd-page,.pd-under)>div:nth-child(2),
+#mv-6-1-18:is([data-beat="2"],[data-beat="3"]) :is(.pd-page,.pd-under)>div:nth-child(3){display:block}
+#mv-6-1-18[data-beat="0"] :is(#pd-scale,#pd-degrees){display:none}
+#mv-6-1-18[data-beat="0"] #pd-arc{stroke-dasharray:8 8}

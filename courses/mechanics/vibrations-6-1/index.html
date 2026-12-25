@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="./energy.css">
   <link rel="stylesheet" href="./twice.css">
   <link rel="stylesheet" href="./mean.css">
+  <link rel="stylesheet" href="./pendulum.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -973,6 +974,80 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 117 页。沿用无阻尼水平弹簧振子，A 大于零，E = kA²/2。图的横轴是时间，面积量纲是能量乘时间。第一步的交点在 T/8、3T/8、5T/8、7T/8。第二步只保留势能。第三步拖线，比较多出的面积和缺口。最后把初相调到 90°，从动能最大处开始，观察平均值仍不变。区分速度的平方平均值与平均速度的平方。任意短时间内不一定等分。</aside>
+</section>
+<section id="mv-6-1-18" data-background-color="#081d2a" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　18　　 例 6.4　单摆</header>
+  <h1>单摆总是做简谐振动吗？</h1>
+  <svg class="pd-map" viewBox="0 0 860 620" role="img" aria-label="摆长从悬点量到球心。金球按非线性方程运动，青色虚线环表示小角度模型预测的位置。">
+    <defs>
+      <radialGradient id="pd-brass" cx=".32" cy=".21" r=".82">
+        <stop stop-color="#ffffef"/><stop offset=".15" stop-color="#ffeab1"/><stop offset=".39" stop-color="#e7a141"/><stop offset=".63" stop-color="#975128"/><stop offset=".84" stop-color="#50251d"/><stop offset="1" stop-color="#f1ba65"/>
+      </radialGradient>
+      <linearGradient id="pd-rail"><stop stop-color="#936136"/><stop offset=".43" stop-color="#fff2be"/><stop offset="1" stop-color="#986136"/></linearGradient>
+      <pattern id="pd-cut" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M0 11L11 0" stroke="#ccb589" stroke-width="2"/></pattern>
+    </defs>
+    <g fill="none">
+      <path id="pd-scale" stroke="#79a6ad" stroke-width="2"/>
+      <path id="pd-arc" stroke="#e7c184" stroke-width="3"/>
+      <path d="M425 66V510" stroke="#98c7c9" stroke-width="2" stroke-dasharray="9 9"/>
+      <path d="M297 38H553V57H297Z" fill="url(#pd-cut)"/>
+      <path d="M294 58H556" stroke="url(#pd-rail)" stroke-width="9"/>
+      <path id="pd-sector" fill="#ecc68c22" stroke="#ebc177" stroke-width="3"/>
+      <path id="pd-string" stroke="#f5deac" stroke-width="4"/>
+      <path id="pd-shadow" stroke="#64f2e1" stroke-width="4" stroke-dasharray="11 9"/>
+    </g>
+    <circle cx="425" cy="66" r="12" fill="url(#pd-brass)"/>
+    <text x="367" y="114" font-style="italic">O</text>
+    <g id="pd-geometry" font-style="italic">
+      <text x="538" y="201">ℓ</text><text x="468" y="223">θ</text>
+    </g>
+    <circle id="pd-ball" r="32" fill="url(#pd-brass)" stroke="#f7ce86" stroke-width="1.5"/>
+    <circle id="pd-ring" r="41" fill="none" stroke="#64f2e1" stroke-width="6" stroke-dasharray="12 6"/>
+    <g id="pd-forces">
+      <g id="pd-pull" fill="#71f4e5"><path d="M-3 0V-76H-11L0-100L11-76H3V0Z"/></g>
+      <g id="pd-weight" fill="#ff9d77"><path d="M-3 0V98H-11L0 122L11 98H3V0Z"/></g>
+      <text x="614" y="311" fill="#71f4e5" font-style="italic">F<tspan dy="9" font-size="28">T</tspan></text>
+      <text x="670" y="495" fill="#ffae88" font-style="italic">mg</text>
+    </g>
+    <g id="pd-degrees" text-anchor="middle" fill="#afd0cf" font-size="33"></g>
+  </svg>
+  <div class="pd-under">
+    <div>从竖直向下量起，向右偏为正。</div>
+    <div>最大摆角为 5°，约合 0.087 弧度。</div>
+    <div class="pd-control" data-no-advance>
+      <div><button id="pd-play">释放</button><input id="pd-clock" type="range" min="0" max="3000" value="0" aria-label="时间，以小角度周期的千分之一计"><output id="pd-time"></output><button id="pd-reset">复位</button></div>
+    </div>
+  </div>
+  <div class="pd-page">
+    <div>
+      <h2>回复力矩与摆角成正比吗？</h2>
+      <p>轻绳不可伸长，摆球视为质点，<br>忽略阻力。绳长为 \(\ell\)。</p>
+      <p>对悬点 \(O\) 取矩，拉力的力矩为零。</p>
+      <p>\(m\ell^2\ddot\theta=-mg\ell\sin\theta\)</p>
+      <p class="pd-gold">\(\displaystyle\ddot\theta+\frac g\ell\sin\theta=0\)</p>
+      <p>回复力矩正比于 \(-\sin\theta\)。</p>
+    </div>
+    <div>
+      <h2>最大摆角很小时</h2>
+      <p>角度用弧度表示，\(|\theta|\ll 1\)。</p>
+      <p>\(\sin\theta=\theta-\tfrac16\theta^3+\cdots\approx\theta\)</p>
+      <p class="pd-gold">\(\ddot\theta+\dfrac g\ell\theta=0\)</p>
+      <p>单摆近似做简谐振动。</p>
+      <p>\(\omega_0=\sqrt{g/\ell},\quad T_0=2\pi\sqrt{\ell/g}\)</p>
+      <p>\(\nu_0=1/T_0\)，与摆球质量无关。</p>
+    </div>
+    <div class="pd-lab">
+      <h2 id="pd-question">两种模型能同步多久？</h2>
+      <p class="pd-gold">金球　非线性方程的数值解</p>
+      <p class="pd-mint">虚环　\(\theta=\theta_0\cos\omega_0 t\)</p>
+      <div data-no-advance class="pd-choice">初始摆角　<button id="pd-five">5°</button><button id="pd-sixty">60°</button></div>
+      <p>两者从同一角度静止释放。</p>
+      <p id="pd-diff"></p>
+      <p id="pd-conclusion"></p>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 115–116 页例 6.4，式 6.14–6.16。第一步画出在右侧 35° 静止释放的瞬间，拉力大小 mg cos θ。第二步展示 5°，只保留泰勒展开的一次项。第三步按释放看两种模型。第四步预置 60°，暂停在 2.25 T₀，此时线性模型过平衡位置，非线性摆仍在右侧。切换角度保持同一时刻。周期差按 (T−T₀)/T₀ 计。5° 是教材示例，允许摆角取决于精度要求。演示采用无量纲时间，播放时每个小角度周期用 4 秒。两只摆是同一单摆的两种数学描述。</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>
