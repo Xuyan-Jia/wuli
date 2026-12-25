@@ -80,3 +80,14 @@
 4. 从 −0.95 J 逐步抬到 −0.40 J，比较两端点。每一档对应不同的初始条件，单次运动中机械能守恒。令 u=x/(1 m)，则势能的焦耳数为 (1/u−1)²−1。两端分别取 1/(1±√(1+E/J))，区间宽度由两端精确值之差取近似值。
 
 教学参考 [MIT 读势能图视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/25-2/)、[势能曲线模拟](https://valsamisphysics.com/study/simulations/potential-energy-curves.html) 和 [PhET 滑板能量活动](https://phet.colorado.edu/nn/activities/3489)。从 [歌川广重《Crane and Surf》](https://www.metmuseum.org/art/collection/search/36740) 的水纹与留白获得构图灵感。曲线、波纹与交互均为原创，离线运行。
+
+## P08 系统的功能原理
+
+对应原课件第 46–48 页。沿用 §3.3 的中文下标，外、内保、内非保分别对应原课件的 e、ic、id。用同一次牵引比较两个系统，避免把重力功和重力势能变化重复列入。
+
+1. 黄色虚线只圈住雪橇。先让学生列出所有外力。只看雪橇时，滑动摩擦力和重力也都是外力，支持力垂直于位移。下方只列做功不为零的力。
+2. 扩大到雪橇和地球（含雪坡），外部绞车经绳牵引。把雪坡看作固定，忽略地球反冲、绳质量和空气阻力，雪橇按质点处理。重力相互作用做功转为势能项；滑动摩擦力这一对内力做功之和为负。雪坡一侧的接触点不动，故此处摩擦内力功等于摩擦力对雪橇的功。不能把这一简化直接用于运动的传送带。
+3. 在惯性系中从系统动能定理出发。由保守内力功等于势能增量的负值，移项得系统的功能原理。只有系统内部已计入势能的相互作用才可如此移项。外力功与非保守内力功的和可正、可负、可为零。
+4. 取重力大小 20 N，坡角正弦 3/5。假设牵引能克服静摩擦，滑动后各力恒定，摩擦耗散全部留在系统内。拖动表示选取沿坡位移，不代表匀速运动。取 5 m，先遮住读数，问牵引功 90 J 中有多少成为动能。只看雪橇得 90−60−10=20 J。看系统得机械能增量 90−10=80 J，其中势能增加 60 J，动能增加 20 J，另有 10 J 转为内能。三条横条共用 90 J 满刻度，后两条相加为机械能增量。
+
+参考 [MIT 功与动能示例](https://www.ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/resources/example-2b-work-done-equals-the-change-in-kinetic-energy/)、[PhET 读图活动](https://phet.colorado.edu/hu/activities/2937) 和 [Physics Classroom 能量条形图](https://www.physicsclassroom.com/getattachment/Physics-Video-Tutorial/Work-Energy-and-Power/Energy-Bar-Charts/Lecture-Notes/LessonNotes.pdf)。构图借鉴 [广重的雪景版画](https://www.metmuseum.org/art/collection/search/56683) 及 [Herbert Bayer 的滑雪海报设计](https://www.cooperhewitt.org/event/herbert-bayer-behind-the-scenes-01-16-2020/)。山景、雪橇、图表与交互为原创，无在线媒体依赖。
