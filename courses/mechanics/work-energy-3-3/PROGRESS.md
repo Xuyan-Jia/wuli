@@ -12,3 +12,15 @@
 ### 参考与创作
 
 [MIT 摆球演示](https://www.youtube.com/watch?v=L2mdAvdPhT4)用于问题导入，[PhET 单摆实验](https://www.compadre.org/portal/items/detail.cfm?ID=8229)启发位置与读数联动。[Abbott 的运动摄影](https://collections.lacma.org/object/144658)启发等时记录，[Calder 的 Spider](https://www.moma.org/collection/works/81431)启发悬线和空间构图。图形及运算均为原创，不依赖外部媒体。
+
+## P02 换个视角，功会变号吗？
+
+对应原课件第 23 页，接回 §3.2 P04 的运动带面。这里始终是同一秒、同一个货箱。三次观察都在惯性系中，向右为正，初始位置都记作零。虚框属于观察坐标系，条纹随带面，起重机随地面。时间滑杆逐帧查看，读数从初态累计。只讨论货箱，重力和支持力不做功。
+
+1. 先让学生投票。摩擦力向右，做功一定为正吗？
+2. 地面系加速度为 1 m/s²，末速 3 m/s，平均速度 2.5 m/s，做功 +5 J。
+3. 沿带面直线段匀速跟拍，速度都减去 4 m/s。末速度 −1 m/s，位移 −1.5 m，做功 −3 J。避免把绕过滚轮的带面质点当成惯性观察者。
+4. 让学生找出做功为零的观察速度。取 2.5 m/s，先回拖至 0，再停在 0.50 s，最后回到 1 s。两段功分别为 −0.25 J 与 +0.25 J，末速度与初速度反向，动能相同。
+5. 横读每行，功与动能增量必须在同一惯性系内配对。纵读同一列，二者的数值都会随参考系改变。若改用加速参考系，需要另计惯性力的功。
+
+[MIT 参考系视频](https://www.youtube.com/watch?v=QCA3zOe2xdA)与[相对运动模拟](https://www.newtonsplayground.com/relative-motion)启发固定标尺、切换观察者的设计。参考 [MoMA 海报选集](https://www.moma.org/documents/moma_catalogue_2753_300299007.pdf#page=85) 的交通图形与色块组织。港口剪影、箱体、带面及计算由本节原创，无联网依赖。
