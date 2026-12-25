@@ -28,3 +28,6 @@ nav.forEach((b,i)=>b.onclick=()=>{b.blur();deck.slide(deck.getIndices(document.g
 toggle.forEach((b,i)=>b.onclick=()=>{b.blur();show(4,i===1)});
 for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
 sync();
+
+import { bindEngine } from "./engine.js";
+bindEngine(deck);

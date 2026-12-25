@@ -1,0 +1,22 @@
+#th-8-8-02{background:#102e3c;color:#fff5df;font:38px/1.52 "Noto Serif CJK SC",serif}
+#en-tag,#en-title,#en-plot,#en-flow,#en-copy,#en-nav,#en-foot{position:absolute;left:82px}
+#en-tag{top:49px;font-size:30px;letter-spacing:3px;color:#a9ded5}
+#th-8-8-02 h1{top:103px;font:600 58px/1.32 "Noto Serif CJK SC",serif}
+#en-plot,#en-flow{top:222px;width:745px;font-family:KaTeX_Main,"Noto Serif CJK SC",serif}
+#en-copy{left:850px;top:225px;width:680px}
+#th-8-8-02 h2{font:600 43px/1.45 "Noto Serif CJK SC",serif;color:#ffbf70}
+#en-copy p,#en-switch{margin-top:24px}
+#en-copy .eq{font-size:41px;color:#acede3}
+#en-nav,#en-switch{display:flex;gap:18px}
+#en-nav{top:730px;left:129px}
+#th-8-8-02 button{background:transparent;border:2px solid #97c3c3;border-radius:5px;padding:6px 24px;color:#fff5df;font:33px/1.35 system-ui;cursor:pointer}
+#th-8-8-02 button[aria-pressed=true]{background:#a8e2d8;color:#102e3c}
+#th-8-8-02 button:hover{outline:2px solid #ffbf70;outline-offset:3px}
+#en-foot{top:807px;font-size:34px}
+#en-cap,#en-eff{font-family:KaTeX_Main,serif}
+#en-cap sub{font-size:.65em;vertical-align:sub}
+#en-steps,#en-copy>div,#en-foot p,#th-8-8-02:is([data-frame="0"],[data-frame="1"]) #en-flow,#th-8-8-02:is([data-frame="2"],[data-frame="3"]) #en-plot{display:none}
+#th-8-8-02[data-frame="0"] :is(#en-copy>div,#en-foot p):nth-child(1){display:block}
+#th-8-8-02[data-frame="1"] :is(#en-copy>div,#en-foot p):nth-child(2){display:block}
+#th-8-8-02[data-frame="2"] :is(#en-copy>div,#en-foot p):nth-child(3){display:block}
+#th-8-8-02[data-frame="3"] :is(#en-copy>div,#en-foot p):nth-child(4){display:block}
