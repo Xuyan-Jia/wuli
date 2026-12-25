@@ -1,17 +1,115 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-wuli-startup>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>牛顿运动定律的应用 · 悟理</title>
-  <link rel="stylesheet" href="../dynamics/dynamics.css">
+  <title>2.3 牛顿运动定律的应用 · 悟理</title>
+  <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../shared/themes/optics.css">
+  <link rel="stylesheet" href="./lift.css">
 </head>
-<body class="pending">
-  <main>
-    <p class="kicker">第二章　/　§ 2.3</p>
-    <h1>牛顿运动定律的应用</h1>
-    <p>本节课件待发布</p>
-    <a href="../dynamics/index.html">← 返回第二章目录</a>
-  </main>
+<body class="dark-slide">
+<a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
+<div class="reveal"><div class="slides">
+<section id="dyn-2-3-01" data-background-color="#091925" aria-label="电梯里的滑轮">
+  <div class="lift" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <svg id="lift-art" viewBox="0 0 760 900" role="img" aria-label="电梯顶悬挂理想滑轮，左侧物块 A 较轻，右侧物块 B 较重">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#041424"/><stop offset=".56" stop-color="#2d5b71"/>
+          <stop offset=".78" stop-color="#ed9d71"/><stop offset="1" stop-color="#241f34"/>
+        </linearGradient>
+        <linearGradient id="brass">
+          <stop stop-color="#80513a"/><stop offset=".26" stop-color="#fff1b1"/>
+          <stop offset=".46" stop-color="#d09152"/><stop offset=".83" stop-color="#f8cf84"/><stop offset="1" stop-color="#72402c"/>
+        </linearGradient>
+        <pattern id="windows" width="15" height="27" patternUnits="userSpaceOnUse">
+          <path d="M4 0v15" stroke="#ffdc95" stroke-width="4" opacity=".45"/>
+        </pattern>
+        <g id="tower">
+          <path d="M0 0V-242h15v-42h15v-37h14l6-100 6 100h14v37h15v42h15V0Z" fill="#102638"/>
+          <path d="M7 0v-233h15v-42h15v-37h26v37h15v42h15V0Z" fill="url(#windows)"/>
+        </g>
+        <g id="rail">
+          <path d="M0 0h56v900H0Z" fill="#0b1722"/>
+          <path d="M10 0v900M42 0v900M52 0v900" stroke="#bd9156" stroke-width="2"/>
+          <path d="M20 0h12v900H20Z" fill="url(#brass)"/>
+          <path d="M56 206L191 71h36L56 242ZM56 735l94 94h-40L56 775Z" fill="#10202c" stroke="#d5ac71" stroke-width="3"/>
+        </g>
+      </defs>
+      <rect width="760" height="900" fill="url(#sky)"/>
+      <circle cx="380" cy="568" r="246" fill="#ffc881" opacity=".12"/>
+      <g id="skyline"></g>
+      <path d="M0 866H760" stroke="#e6b877" stroke-width="80"/>
+      <rect x="111" y="70" width="538" height="761" fill="#071624" fill-opacity=".69" stroke="url(#brass)" stroke-width="8"/>
+      <path d="M122 822V195L232 85H528L638 195V822Z" stroke="#936e47" stroke-width="2" fill="none"/>
+      <use href="#rail" x="46"/><use href="#rail" transform="translate(714) scale(-1 1)"/>
+      <path d="M0 828H760V900H0Z" fill="#091925"/>
+      <rect x="369" y="74" width="22" height="161" fill="url(#brass)"/>
+      <path d="M380 75V238" stroke="#cba26a" stroke-width="10"/>
+      <g id="wheel" stroke="url(#brass)" fill="#102332">
+        <circle cx="380" cy="235" r="111" stroke-width="10"/>
+        <g id="spokes"></g>
+        <circle cx="380" cy="235" r="30" stroke-width="7"/>
+        <circle cx="380" cy="235" r="11" fill="url(#brass)"/>
+      </g>
+      <path d="M260 417V235a120 120 0 0 1 240 0V494" fill="none" stroke="#fff0c8" stroke-width="5"/>
+      <g id="masses"></g>
+      <g id="vectors"></g>
+    </svg>
+    <div id="lift-caption" aria-live="polite"></div>
+    <div class="lift-text">
+      <div id="lift-tag">§ 2.3　牛顿运动定律的应用</div>
+      <h2 id="lift-title">电梯里的滑轮</h2>
+      <div class="lift-stage">
+        <h3 id="lift-question">两块重物能同时向上加速吗？</h3>
+        <p id="lift-model">电梯顶装有理想滑轮。不可伸长的轻绳跨过滑轮，两端各系一个物块。</p>
+        <p id="lift-given">\(m_A=2\,\mathrm{kg},\quad m_B=3\,\mathrm{kg}\)</p>
+        <p id="lift-start">电梯由匀速上升改为向上加速，<br>绳的张力和 A 的对地加速度<br>会怎样变化？</p>
+      </div>
+      <div class="lift-stage">
+        <h3 id="lift-frame">站在地面看，向上为正</h3>
+        <p id="lift-force">分别隔离 A、B。<br>绳两端张力大小相等，均为 \(T\)。</p>
+        <p id="lift-fa">\(T-m_Ag=m_Aa_A\)</p>
+        <p id="lift-fb">\(T-m_Bg=m_Ba_B\)</p>
+        <p id="lift-missing">两个方程，三个未知量。<br>绳子还给出了什么条件？</p>
+      </div>
+      <div class="lift-stage">
+        <h3 id="lift-uniform">匀速上升，滑轮加速度为零</h3>
+        <p id="lift-fixed">一侧绳缩短多少，另一侧就伸长多少。此时两物块的对地加速度满足</p>
+        <p id="lift-pair">\(a_A=-a_B\)</p>
+        <p id="lift-solve">联立受力方程，取 \(g=10\,\mathrm{m/s^2}\)，得</p>
+        <p id="lift-value">\(a_A=\dfrac{m_B-m_A}{m_A+m_B}\,g=2\,\mathrm{m/s^2}\)</p>
+        <p id="lift-t0">\(T=m_A(g+a_A)=24\,\mathrm{N}\)</p>
+      </div>
+      <div class="lift-stage">
+        <h3 id="lift-length">滑轮也在加速，绳长仍不变</h3>
+        <p id="lift-y">以地面为高度零点，E 为轮心。<br>绕轮的弧长不变，直绳总长恒定。</p>
+        <p id="lift-constraint">\((y_E-y_A)+(y_E-y_B)=\text{常量}\)</p>
+        <p id="lift-diff">对时间求两次导数，得到</p>
+        <p id="lift-sum">\(a_A+a_B=2a_E\)</p>
+        <p id="lift-relative">相对电梯，\(a_A-a_E=-(a_B-a_E)\)。</p>
+      </div>
+      <div class="lift-stage">
+        <h3 id="lift-test">让较重的 B 也向上加速</h3>
+        <p id="lift-a">\(a_A=\dfrac{(m_B-m_A)g+2m_Ba_E}{m_A+m_B}\)</p>
+        <p id="lift-t">\(T=\dfrac{2m_A m_B}{m_A+m_B}(g+a_E)\)</p>
+        <div class="lift-controls" data-no-advance data-prevent-swipe>
+          <label for="lift-slider">\(a_E\) = <output id="lift-e"></output> m/s²</label>
+          <input type="range" id="lift-slider" min="0" max="4" step="0.1" value="3" aria-label="电梯向上加速度，单位米每二次方秒">
+        </div>
+        <p id="lift-result" aria-live="polite"></p>
+        <p id="lift-limit">\(a_B=2a_E-a_A\)。两者都向上加速<br>需要 \(a_E&gt;2.5\,\mathrm{m/s^2}\)。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div></div>
+<script type="module" src="./lift.js"></script>
 </body>
 </html>
