@@ -1,0 +1,20 @@
+#mass-4-4-08{background:radial-gradient(ellipse at 28% 31%,#402a30,transparent 37%),radial-gradient(ellipse at 75% 47%,#153d54,transparent 40%),#081421;color:#f7f1df}
+.drift{inset:48px 80px 55px;display:block;font:39px/1.42 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+#mass-4-4-08 h1{font:700 60px/1.3 "Noto Serif CJK SC",serif;color:#fff4dc;letter-spacing:2px;margin:8px 0 0}
+.df-map{position:absolute;left:0;top:127px;width:1440px}
+.df-map text{font:italic 34px "KaTeX_Main",serif;fill:#11243b;text-anchor:middle}
+.drift .katex,.drift .katex *{color:inherit}
+.drift .katex{font-size:1.02em}
+.df-copy{position:absolute;inset:494px 0 96px}
+.df-copy>div{height:100%;flex-direction:column;justify-content:space-evenly;align-items:center}
+.drift strong{font-weight:400;color:#ffda90}
+.df-tools{position:absolute;inset:703px 0 0;border-top:1px solid #507384;display:flex;align-items:center;justify-content:center;gap:22px;font-size:33px;color:#bbe3ef}
+.df-tools button{background:#142e41;border:1px solid #78afbf;color:#fff3d3;font:32px "Noto Sans CJK SC",sans-serif;min-width:117px;height:58px;border-radius:30px;cursor:pointer}
+.df-tools input{width:485px;accent-color:#ffca7b;height:40px;cursor:ew-resize;touch-action:none}
+.df-choices{display:flex;gap:14px;align-items:center}
+.df-choices button{font:italic 36px "KaTeX_Main",serif;min-width:94px}
+.df-tools button[aria-pressed=true]{background:#8ce5ed;color:#102536}
+#df-answer{margin-left:50px;color:#9df2ed}
+#mass-4-4-08[data-step="0"] .df-show,#mass-4-4-08[data-step="4"] .df-hint,#mass-4-4-08:not([data-step="4"]) .df-choices{display:none}
+.df-map .df-speed{stroke:#0b1b29;stroke-width:9;paint-order:stroke fill;font-size:38px}
+.df-copy .katex .mop{color:inherit}

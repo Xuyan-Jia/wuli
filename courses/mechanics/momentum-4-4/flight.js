@@ -1,3 +1,4 @@
+import {bindDrift} from './drift.js';
 import {bindDome} from './dome.js';
 import {bindWire} from './wire.js';
 import {bindPrism} from './prism.js';
@@ -70,6 +71,7 @@ createSlides().then(deck=>{
   bindPrism(deck);
   bindWire(deck);
   bindDome(deck);
+  bindDrift(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;
