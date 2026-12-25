@@ -1,0 +1,37 @@
+#rb-5-2-13{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--amber:#ffd184;--ice:#93e2d6;color:#fff3db;background:#101f29;font:42px/1.58 var(--face);overflow:hidden}
+#rb-5-2-13 :is(h2,p),#brake-disc,#brake-controls{position:absolute;left:78px}
+#brake-folio{top:44px;letter-spacing:2px;font-size:25px;color:var(--ice)}
+#rb-5-2-13 h2{top:92px;font:600 68px/1.22 var(--face)}
+#rb-5-2-13 #brake-disc{left:40px;top:182px;width:740px;height:690px}
+#brake-disc text{font:italic 43px KaTeX_Main,serif;fill:#fff3db;text-anchor:middle;paint-order:stroke;stroke:#101f29;stroke-width:8px}
+#rb-5-2-13 :is(.bk-a,.bk-b,.bk-c,.bk-d,.bk-e) p,#rb-5-2-13 #brake-controls{left:795px;top:238px}
+#rb-5-2-13 #brake-model{top:280px}
+#rb-5-2-13 #brake-given{top:487px}
+#rb-5-2-13 #brake-ask{top:707px;font-size:51px;color:var(--amber)}
+#rb-5-2-13 #brake-force{top:344px}
+#rb-5-2-13 #brake-couple{top:498px;color:var(--ice);font-size:48px}
+#rb-5-2-13 #brake-moment{top:635px}
+#rb-5-2-13 #brake-sign{top:735px;color:var(--amber)}
+#rb-5-2-13 #brake-ring{top:205px;font-size:49px}
+#rb-5-2-13 #brake-p{top:304px}
+#rb-5-2-13 #brake-area{top:419px}
+#rb-5-2-13 #brake-dt{top:513px;color:var(--ice)}
+#rb-5-2-13 #brake-sum{top:606px;color:var(--amber);line-height:2.35}
+#rb-5-2-13 #brake-alpha{top:385px}
+#rb-5-2-13 #brake-speed{top:522px}
+#rb-5-2-13 #brake-stop{top:636px;font-size:51px;color:var(--amber)}
+#rb-5-2-13 #brake-why{top:782px;color:var(--ice)}
+#rb-5-2-13 #brake-controls{top:423px;width:740px}
+#brake-controls div{display:flex;align-items:center;gap:22px}
+#brake-controls button{background:transparent;color:var(--ice);font:42px/1.52 KaTeX_Main,var(--face);border:2px solid var(--ice);padding:0 24px;border-radius:6px;cursor:pointer}
+#brake-controls button[aria-pressed=true]{color:#102832;background:var(--ice)}
+#brake-controls output{font:44px/1.6 KaTeX_Main,serif}
+#brake-number{display:block;margin:22px 0 30px;color:var(--amber)}
+#brake-t{width:340px;accent-color:var(--amber);height:45px;cursor:pointer}
+#rb-5-2-13 #brake-end{top:755px}
+.brake-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-2-13:not([data-step="0"]) .bk-a,
+#rb-5-2-13:not([data-step="1"]) .bk-b,
+#rb-5-2-13:not([data-step="2"]) .bk-c,
+#rb-5-2-13:not([data-step="3"]) .bk-d,
+#rb-5-2-13:not([data-step="4"]) .bk-e{display:none}
