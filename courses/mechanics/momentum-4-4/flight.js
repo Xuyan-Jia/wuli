@@ -1,3 +1,4 @@
+import {bindPrism} from './prism.js';
 import {bindBalance} from './balance.js';
 import {bindSlice} from './slice.js';
 import {bindWeight} from './weight.js';
@@ -64,6 +65,7 @@ createSlides().then(deck=>{
   bindWeight(deck);
   bindSlice(deck);
   bindBalance(deck);
+  bindPrism(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;
