@@ -1,3 +1,4 @@
+import {bindRain} from './rain.js';
 import {bindSettling} from './settle.js';
 import {bindMobile} from './mobile.js';
 import katex from 'katex';
@@ -64,6 +65,7 @@ try{
   const deck=await createSlides();
   bindMobile(deck);
   bindSettling(deck);
+  bindRain(deck);
   function sync(){
     if(deck.getCurrentSlide()!==lab.closest('section'))return;
     const step=lab.querySelectorAll('.fragment.visible').length;

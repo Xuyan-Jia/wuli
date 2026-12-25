@@ -335,3 +335,9 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 原课件第 56–59 页。用一次沉降实验串起等时位置、受力、极限速度、分离变量和速度曲线。取下沉为正，小球从静止释放，完全浸没，mg > B。使用低雷诺数下的准稳态线性阻力模型，忽略边界、附加质量与流体历史效应。
 - 首屏为 5τ 时的记录，点重放或拖动时间轴。每 τ 记录一个球心，图中 B = 0.4mg，力箭头共用比例尺。动画按 y − y₀ = v_T τ (u − 1 + exp(−u)) 绘制，u = t/τ，球体大小为示意。末步停在 τ，追问“此刻还剩多少初始加速度？”在 5τ 时速度约为极限的 99.33%，仍有正加速度。
 - [哈佛黏性流体课堂演示](https://sciencedemonstrations.fas.harvard.edu/presentations/viscous-fluid)、[Physics Lens 运动图像模拟](https://physicslens.com/simulation-for-dropping-with-air-resistance/) 和 [Terminal Velocity 预测游戏](https://crazysciencegames.com/games/terminal-velocity/) 用于设计观察、同步读图与预测环节，阻力模型按本课题设。水下光影与明暗层次参考 [Monterey Bay Aquarium](https://www.montereybayaquarium.org/visit/schedule/mysteries-of-the-deep) 与 [Anna Atkins 蓝晒作品](https://www.moma.org/collection/works/109081)。全部画面由本节代码生成。
+
+## §2.3 P04　雨落有多快？
+
+- 原课件第 60–63 页。先预测由静止下落 500 m 的 2 mm 雨滴的落地速率，再比较只受重力的 99 m/s 与静止空气中的极限速度 6.49 m/s。假定近地面空气性质近似不变，不计蒸发、碰并和破碎。落地速率取极限速度近似，不能把它理解为精确积分结果。上页线性阻力模型不直接外推到毫米级雨滴。
+- 图中取 [Gunn & Kinzer 1949 实测表的 27 个采样值](https://asr.science.energy.gov/meetings/stm/presentations/2013/MC3E-DONG-UND-ASR201303.pdf#page=31)，直径指等体积球直径。末步空心圈固定在 2 mm，红点随滑杆移动。4 mm 时为 8.83 m/s，增幅约 36%。提问“速度为什么没有翻倍？”引导学生注意阻力还与迎风面积和形状有关。大滴受气流作用底部变平，更大的雨滴可能破碎。放大轮廓为定性示意，非等比例摄影。
+- 参考 [NASA 雨滴形态视频](https://gpm.nasa.gov/education/videos/anatomy-raindrop)、[NASA 速度说明](https://gpm.nasa.gov/resources/faq/how-fast-do-raindrops-fall)、[阿尔伯塔大学交互模拟](https://sites.ualberta.ca/~dnobes/Teaching_Section/NOBES_SIM_TermVel.html) 和 [Drop Zone](https://www.brainylemons.com/free-resources/physics-4ph1/drop-zone/) 的预测与受力观察。画面借鉴[广重的雨线](https://www.clevelandart.org/art/1985.318)与[夏圭山水的留白](https://www.dili360.com/ch/article/p6302fe035c2fe44.htm)，桥面、雨景和水滴以 Canvas 和 SVG 原创绘制。背景斜雨为画意，静止空气的计算只讨论竖直下落。
