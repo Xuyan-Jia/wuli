@@ -32,3 +32,14 @@
 4. 固定分支中 A 不变，核电荷数增加 1。连续谱本身不能单独证实新粒子的存在。1930 年泡利提出假说，1956 年反应堆实验通过逆 β 衰变探测电子反中微子。末步保留上一步的选择，回退可换一个事例。
 
 参考 [HyperPhysics 能谱](https://hyperphysics.gsu.edu/hbase/Nuclear/beta2.html)、[戴维斯的诺奖演讲](https://www.nobelprize.org/uploads/2018/06/davis-lecture.pdf)、[诺奖科普中的探测史](https://www.nobelprize.org/uploads/2018/06/popular-physicsprize2015.pdf)。从 [PhET β 衰变模拟](https://phet.colorado.edu/en/simulations/beta-decay) 和 [Particle Pursuit 视频](https://www.youtube.com/watch?v=LaMjElNVhEg) 借鉴从统计样本追问单个事例的方法。画面参考 [CERN 的 Image Capital 科学摄影展](https://home.cern/image-capital-new-exhibition-featuring-cern-science-and-history/) 的明暗对比和 [Musica Viva 展陈设计](https://www.sarah-carlson.com/musica-viva-exhibition-design/) 的重复线条。谱形、游标与色带均为本节代码绘制，未引入第三方媒体。
+
+## P04 水磨能自己供水吗？
+
+对应原课件第 59 页第二点。上一页用能量守恒寻找未观测到的粒子，本页用同一条定律检验机械构想。
+
+1. 沿图依次寻找上池、水轮、传动带、水泵和回水管。磨盘作为外部负载接在轮轴上，图中省略。先让学生提出改进方案。若回答减小摩擦，就把传动和水泵都理想化。
+2. 取等效落差 h，忽略两端水的动能差、管路损失及转动部件储能变化。理想水轮每批输出 mgh，理想泵送回同一批水也需要 mgh。100 J 是一次放水的示例预算。图示传动关系，不表示真实设备的尺寸、转速或自行启动过程。
+3. 两池足够大，一批水对应的水头变化可忽略。把 30 J 分给磨盘，剩下 70 J 只能送回 70% 的水。若接着磨粮，上池储水逐渐减少。滑块比较不同分配，回水管内青色线宽表示回水比例，双色条表示功。不能将每次试调理解为系统已经完成循环。非理想设备即使卸下磨盘，也无法无外援地全部回水。
+4. 系统包含水、地球和装置，不含磨盘。循环要求所有储能恢复，包括水的重力势能、飞轮动能和机器内能。没有外界能量输入仍能循环输出净功的装置叫作第一类永动机。理想飞轮可无负载匀速转动，但带动磨盘做功会消耗转动动能，转速降低。
+
+历史构想见 [伽利略博物馆的锡耶纳工程师手稿](https://mostre.museogalileo.it/motoperpetuo/en/before-leonardo/the-sienese-engineers.html)。对照 [抽水蓄能原理](https://www.energy.gov/cmei/water/how-pumped-storage-hydropower-works) 与 [Hydro Heights 视频](https://www.youtube.com/watch?v=57OFwhXQdYY)，借鉴 [PhET 能量转化活动](https://phet.colorado.edu/en/activities/6523) 的能量追踪方法。构图参考 [埃舍尔博物馆《瀑布》](https://www.escherinhetpaleis.nl/en/about-escher/masterpieces/waterfall?lang=en) 的循环视线，以可辨认的高差和回水管展示提升水所需的功。机械图和交互均为原创，不依赖外部媒体。
