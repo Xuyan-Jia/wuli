@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./lift.css">
+  <link rel="stylesheet" href="./mobile.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -107,6 +108,93 @@
         <p id="lift-limit">\(a_B=2a_E-a_A\)。两者都向上加速<br>需要 \(a_E&gt;2.5\,\mathrm{m/s^2}\)。</p>
       </div>
     </div>
+  </div>
+</section>
+<section id="dyn-2-3-02" data-background-color="#f6efdf" aria-label="双滑轮的平衡之谜">
+  <div class="mobile-lab" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <div class="mob-copy">
+      <div id="mob-tag">§ 2.3　牛顿运动定律的应用</div>
+      <h2 id="mob-title">双滑轮的平衡之谜</h2>
+      <div class="mob-step">
+        <h3 id="mob-ask">松手后，动滑轮 B 往哪儿走？</h3>
+        <p id="mob-model">上绳绕过定滑轮 A，<br>一端挂物块 1，另一端吊动滑轮 B。<br>下绳绕过 B，两端挂物块 2 和 3。</p>
+        <p id="mob-ideal">两根轻绳均不可伸长，滑轮理想。<br>三个物块同时从静止释放。</p>
+        <div class="mob-vote" data-no-advance data-prevent-swipe>
+          <button aria-pressed="false">向上</button><button aria-pressed="false">静止</button><button aria-pressed="false">向下</button>
+        </div>
+      </div>
+      <div class="mob-step">
+        <h3 id="mob-tensions">两根绳，张力有何关系？</h3>
+        <p id="mob-wheel">隔离动滑轮 B。忽略它的质量，<br>上绳向上拉，下绳两侧各向下拉。</p>
+        <p id="mob-ratio">\(T_1=2T_2\)</p>
+        <p id="mob-ground">以地面为参考系，向上为正。</p>
+        <p id="mob-laws">\(\begin{aligned}2T_2-m_1g&amp;=m_1a_1\\T_2-m_2g&amp;=m_2a_2\\T_2-m_3g&amp;=m_3a_3\end{aligned}\)</p>
+      </div>
+      <div class="mob-step">
+        <h3 id="mob-length">每根绳各给出一个约束</h3>
+        <p id="mob-upper">物块 1 和轮心 B 的高度之和恒定。</p>
+        <p id="mob-one">\(a_1+a_B=0\)</p>
+        <p id="mob-lower">下绳总长也不变。由上一页可知，轮心加速度是两端加速度的平均值。</p>
+        <p id="mob-two">\(a_2+a_3=2a_B\)</p>
+        <p id="mob-combine">消去 \(a_B\)，得 \(2a_1+a_2+a_3=0\)。</p>
+      </div>
+      <div class="mob-step">
+        <h3 id="mob-solve">先求张力，再判断方向</h3>
+        <p id="mob-sub">把三个加速度代入绳长约束，得</p>
+        <p id="mob-eqn">\(\left(\dfrac4{m_1}+\dfrac1{m_2}+\dfrac1{m_3}\right)T_2=4g\)</p>
+        <p id="mob-numbers">代入图中质量，取 \(g=10\,\mathrm{m/s^2}\)。</p>
+        <p id="mob-ts">\(T_2=15\,\mathrm N,\quad T_1=30\,\mathrm N\)</p>
+        <p id="mob-zero">\(T_1=m_1g\)，所以 \(a_1=a_B=0\)。</p>
+        <p id="mob-rest">动滑轮 B 保持静止。</p>
+      </div>
+      <div class="mob-step">
+        <h3 id="mob-ending">轮心静止，绳却在走</h3>
+        <p id="mob-acc">\(a_2=+5\,\mathrm{m/s^2},\quad a_3=-5\,\mathrm{m/s^2}\)</p>
+        <p id="mob-why">右侧两块共重 40 N，为什么下绳<br>对滑轮 B 的拉力合计只有 30 N？</p>
+        <p id="mob-centre">把物块 2 和 3 看成整体，合力向下。<br>\(m_2a_2+m_3a_3=5\,\mathrm N-15\,\mathrm N=-10\,\mathrm N\)</p>
+        <div class="mob-play" data-no-advance data-prevent-swipe>
+          <button id="mob-run">慢放</button>
+          <input id="mob-time" type="range" min="0" max="60" step="1" value="0" aria-label="释放后的时间，单位百分之一秒">
+          <output id="mob-read" for="mob-time">0.00 s</output>
+        </div>
+      </div>
+    </div>
+    <svg id="mob-art" viewBox="0 0 770 900" role="img" aria-label="上绳左端物块1为3千克，右端吊动滑轮B。下绳左端物块2为1千克，右端物块3为3千克">
+      <defs>
+        <pattern id="mob-lines" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+          <path d="M1 0V8" stroke="#193940" stroke-width="1.8"/>
+        </pattern>
+        <g id="mob-wheel-art">
+          <circle r="106" fill="#19373d"/>
+          <circle r="96" fill="none" stroke="#f6efdf" stroke-width="2"/>
+          <path d="M-85 0a85 85 0 0 1 170 0Z" fill="#ebbc56"/>
+          <path d="M-85 0a85 85 0 0 0 170 0Z" fill="#fcf5df"/>
+          <circle r="54" fill="#19373d"/>
+          <circle r="44" fill="none" stroke="#fcf5df" stroke-width="2"/>
+        </g>
+      </defs>
+      <circle cx="486" cy="431" r="426" fill="#ecdfc6"/>
+      <circle cx="486" cy="431" r="405" fill="none" stroke="#f6efdf" stroke-width="3"/>
+      <circle cx="703" cy="102" r="171" fill="url(#mob-lines)" opacity=".35"/>
+      <path d="M6 835L770 689V900H6Z" fill="#d7c5a6" opacity=".48"/>
+      <path d="M0 836L770 688" stroke="#8e7b5b" stroke-width="2"/>
+      <path d="M180 30H506M343 30V168" stroke="#19373d" stroke-width="10"/>
+      <path d="M180 0H506V25H180Z" fill="url(#mob-lines)"/>
+      <path d="M227 414V168a116 116 0 0 1 232 0V430" fill="none" stroke="#b8321d" stroke-width="8"/>
+      <use href="#mob-wheel-art" transform="translate(343 168)"/>
+      <text x="343" y="184" fill="#fff4de">A</text>
+      <path id="mob-cord" fill="none" stroke="#006964" stroke-width="8"/>
+      <g transform="translate(459 430)">
+        <use id="mob-turn" href="#mob-wheel-art"/>
+        <text y="16" fill="#fff4de">B</text>
+      </g>
+      <g id="mob-blocks"></g>
+      <g id="mob-marks"></g>
+    </svg>
   </div>
 </section>
 </div></div>

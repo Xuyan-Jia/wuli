@@ -322,3 +322,10 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 依据原课件第 46–50 页和吴百诗上册 §2.3。只用一道题，先预测，隔离两物块，再从匀速特例过渡到一般绳长约束。地面近似惯性系，向上为正，绳绷紧，滑轮质量和轴摩擦忽略。图中为某一瞬时构型，受力与加速度分步显示。
 - 末步拖动电梯加速度。取 g = 10 m/s²，B 的对地加速度为 0.8a_E − 2，和相对电梯的 −0.2a_E − 2 区分开来（均用 SI 数值）。可停在 2.5 追问“此时 B 是否静止？”加速度为零不能确定速度。极小非零矢量保留方向箭头，数值以读数为准。
 - [爱荷华州立大学演示](https://learning.physics.iastate.edu/atwoods-machine)与[加速电梯例题](https://dabersela.com/mechanics/en/ch14/)用于对照模型。[oPhysics](https://www.ophysics.com/f.html)及[滑轮小游戏](https://actowise.itch.io/pulley)启发单参数挑战。装饰艺术门框参考 [The Architectural Forum 1929 年 5 月建筑图版](https://www.usmodernist.org/AF/AF-1929-05-1.pdf#page=123)。图形、交互均为本节原创，无外部运行时请求。
+
+## §2.3 P02　双滑轮的平衡之谜
+
+- 原课件第 52–55 页。沿用 P01 向上为正和动滑轮约束。保留一般质量的张力方程，取 3、1、3 kg 形成可检验的反例。投票后追问“为什么不能把下绳两端当作一个 4 kg 的砝码？”两物块间距变化，不能假定它们与轮心有相同的加速度。
+- 两绳绷紧，忽略绳与轮的质量和轴摩擦，轮与绳无相对滑动。匀加速运动从静止开始。上绳张力 30 N，下绳张力 15 N。右侧物块合力的竖直分量为 −10 N。B 的加速度为零结合初速度为零，才能断定 B 静止。
+- 第五步慢放 0.60 s 或拖动时间轴。两端各走 0.90 m，图中位移按 100 px/m 绘制，物块尺寸为示意。换页自动复位。
+- 对照 [双滑轮演示视频](https://www.youtube.com/watch?v=19VP8WS_fjM)、[GeoGebra 滑轮实验](https://www.geogebra.org/m/bKk9x6WF) 和 [Pulley Picnic](https://www.gamepix.com/play/pulley-picnic) 的观察与预测方式。参考 [MoMA 的 Calder 活动雕塑教学卡](https://www.moma.org/momaorg/shared/pdfs/docs/learn/ArtCard_MOVEMENT_CALDER.pdf) 与 [Norton Simon Museum 藏 Proun](https://www.nortonsimon.org/art/detail/P.1953.284) 的悬挂构成与几何平面。本站使用原创矢量装置和运动计算，无网络依赖。

@@ -1,0 +1,26 @@
+.mobile-lab {position:absolute;inset:0;background:#f6efdf;color:#132f36;font:40px/1.54 "Noto Serif CJK SC",serif;overflow:hidden}
+.mob-copy {position:absolute;top:59px;left:82px;width:762px}
+#mob-tag {font:27px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:4px}
+.reveal #mob-title {font:900 74px/1.5 "Noto Serif CJK SC",serif;margin:8px 0 19px}
+#mob-title::after {content:"";display:block;margin-top:12px;width:112px;height:9px;background:#ba361f}
+.reveal .mob-step h3 {font:700 45px/1.46 "Noto Serif CJK SC",serif;color:#ab321f}
+.mob-step p {margin:17px 0}
+.mob-step {display:none}
+.mobile-lab[data-step="0"] .mob-step:nth-child(3),
+.mobile-lab[data-step="1"] .mob-step:nth-child(4),
+.mobile-lab[data-step="2"] .mob-step:nth-child(5),
+.mobile-lab[data-step="3"] .mob-step:nth-child(6),
+.mobile-lab[data-step="4"] .mob-step:nth-child(7) {display:block}
+#mob-ratio,#mob-one,#mob-rest {color:#ae301c;font-weight:700}
+#mob-two,#mob-ts,#mob-acc {color:#00645d}
+#mob-art {position:absolute;right:0;top:0;width:770px;height:900px}
+#mob-art text {text-anchor:middle;font:italic 47px KaTeX_Math,serif}
+#mob-art .mob-kg {font:44px KaTeX_Main,serif}
+.mob-vote,.mob-play {margin-top:32px;display:flex;gap:25px;align-items:center}
+.mobile-lab button {background:transparent;color:#19373d;font:700 38px/1.5 "Noto Serif CJK SC",serif;cursor:pointer;border:2px solid;padding:6px 35px}
+.mobile-lab button:hover,.mobile-lab button[aria-pressed=true],#mob-run {background:#17383e;color:#fff6e2;border-color:#17383e}
+#mob-time {width:326px;accent-color:#ae301c;cursor:ew-resize}
+#mob-read {font:44px KaTeX_Main,serif}
+.mobile-lab[data-step="3"] p {margin:13px 0}
+#mob-centre .katex {font-size:1.01em}
+.mob-step p:last-child {margin-bottom:0}

@@ -1,3 +1,4 @@
+import {bindMobile} from './mobile.js';
 import katex from 'katex';
 import {createSlides} from '../../../shared/components/slides.js';
 
@@ -60,6 +61,7 @@ function render(step){
 try{
   draw();
   const deck=await createSlides();
+  bindMobile(deck);
   function sync(){
     if(deck.getCurrentSlide()!==lab.closest('section'))return;
     const step=lab.querySelectorAll('.fragment.visible').length;
