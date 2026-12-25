@@ -69,3 +69,14 @@
 4. 先让学生在八分之一和四分之一之间选择。向量式中还有一个长度为 r 的位置矢量。将初始距离 r₀ 加倍，箭长按同一比例缩至四分之一。环半径按 8r₀/n 绘制，n 取连续整数 4 到 32，故相邻环间的势能差相等。近处更密，势能对距离的变化率绝对值更大。不同步骤的箭长单独选尺。
 
 教学参考 [MIT 梯度与等值线视频](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/resources/clip-definition-perpendicular-to-level-curves/)、[Math Insight 山地等高线交互](https://www.mathinsight.org/applet/gradient_directional_derivative_mountain_level_curves) 和 [PhET 场与等势线活动](https://phet.colorado.edu/km/activities/5368)。借鉴 [USGS 地形图](https://www.usgs.gov/faqs/what-a-topographic-map) 的等间隔取值方式和 [Josef Albers《Circle》](https://www.metmuseum.org/art/collection/search/373201) 的圆形构成。图形和交互均为原创，无外部媒体请求。
+
+## P07 势阱中的质点
+
+对应原课件第 43–45 页。用一道例题串联 P05、P06。势能在无穷远趋于零，质点仅受给定的保守力作用。图示横坐标截取 0.45 到 4.50 m，左端以外势能在 x 趋近 0⁺ 时趋于正无穷。蓝色纹样只标明曲线下侧，区域面积不表示能量。
+
+1. 请学生从图上读出过零点和最低点。x=0.5 m 时势能为零。向右无限远处势能趋近 0，而总能量只有 −0.50 J，故不能逃逸。
+2. 左侧力向右，右侧力向左。井底处合力为零，本题质点却以最大速率通过。若在井底静止释放，机械能才是 −1 J。
+3. 先画水平线读图，再由动能为零求两个交点。注意勘误：原表 x=0.2 m 处应为 25−10=15 J，非 1.5 J。右端点 (2+√2) m 约为 3.41 m，非 3.14 m。图中的交点、下方区间与标签共用未舍入的根。
+4. 从 −0.95 J 逐步抬到 −0.40 J，比较两端点。每一档对应不同的初始条件，单次运动中机械能守恒。令 u=x/(1 m)，则势能的焦耳数为 (1/u−1)²−1。两端分别取 1/(1±√(1+E/J))，区间宽度由两端精确值之差取近似值。
+
+教学参考 [MIT 读势能图视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/25-2/)、[势能曲线模拟](https://valsamisphysics.com/study/simulations/potential-energy-curves.html) 和 [PhET 滑板能量活动](https://phet.colorado.edu/nn/activities/3489)。从 [歌川广重《Crane and Surf》](https://www.metmuseum.org/art/collection/search/36740) 的水纹与留白获得构图灵感。曲线、波纹与交互均为原创，离线运行。
