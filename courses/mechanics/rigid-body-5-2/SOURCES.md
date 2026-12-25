@@ -11,3 +11,9 @@
 - 吴百诗《大学物理》上册第 88 页图 5.6、式（5.17），以及随课资料《第五章 刚体力学基础 动量矩》第 25 页。保留课件的夹角符号 α。先比较同一作用线上的反向力，再由垂足说明力臂，最后用叉乘确定方向。
 - [Flipping Physics · The Right Hand Rule for Torque](https://www.flippingphysics.com/torque-right-hand-rule.html) 和 [Stuck Bolt 交互练习](https://phisicos.com/games/torque-and-rotation/stuck-bolt/) 启发了手势判断与改变施力夹角的实验。以反向施力和角度滑块进行演示，不另列习题。
 - [1893 年组合扳手专利图](https://museumofhopefulmachines.com/patents/wrenches/patent/496913/) 用于研究工具轮廓和刻线。扳手、螺母、尺寸线及力矩方向标记均为自绘 SVG，未引入外部素材依赖。
+
+## P03 · 力对轴的力矩
+
+- 吴百诗《大学物理》上册第 89 页，图 5.7、5.8 和式（5.18）至（5.20）。随课资料第 26–27 页。轴向分力对轴的力矩为零，但对轴上一点的力矩可以非零。图中取 O 为手轮中心，切向正方向由右手定则给出。
+- [GeoGebra · Moment Projection on an Axis](https://www.geogebra.org/m/hn4xzdw2)、[Torque and Moment about an Axis Example](https://www.youtube.com/watch?v=Uyfz_FX_1bk) 与 [PhET · Torque](https://clixplatform.tiss.ac.in/phet/en/simulation/torque.html) 用于研究矢量投影、改变分力和比较读数。保留同一镜头与比例尺，方便切换前后对照。
+- [Science Museum Group · Inverted Vertical Steam Engine](https://collection.sciencemuseumgroup.org.uk/objects/co51058) 和 [Smithsonian · Model Steam Engine](https://www.si.edu/object/model-steam-engine%3Anmah_847228) 用于观察轮辐、轴套与金属表面。手轮为原创 SVG，力与力矩采用同一正投影变换，未引入外部媒体文件。
