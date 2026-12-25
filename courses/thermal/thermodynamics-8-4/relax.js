@@ -1,3 +1,4 @@
+import {bindPaths} from './paths.js';
 import {bindWork} from './work.js';
 import {createSlides} from '../../../shared/components/slides.js';
 const root=document.getElementById('th-8-4-01');
@@ -51,3 +52,5 @@ for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(eve
 sync();
 
 bindWork(deck);
+
+bindPaths(deck);
