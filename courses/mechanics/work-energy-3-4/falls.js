@@ -1,3 +1,4 @@
+import {mountLevel} from "./level.js";
 import {mountField} from "./field.js";
 import {mountElastic} from "./elastic.js";
 import {createSlides} from '../../../shared/components/slides.js';
@@ -37,3 +38,4 @@ update();
 for(const name of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(name,update);
 mountElastic(deck);
 mountField(deck);
+mountLevel(deck);

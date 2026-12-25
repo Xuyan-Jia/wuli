@@ -36,3 +36,14 @@
 5. 联结 P01。地表上方 h 处相对地表的势能差为 mgh/(1+h/R)。以精确值为分母，近似 mgh 的相对误差恰为 h/R。图中高度为半径的 1%，不是一般意义下地表实验的实际高度。
 
 [Georgia Tech 引力势能](https://physicsbook.gatech.edu/Gravitational_Potential_Energy)、[MIT 近地势能视频](https://www.youtube.com/watch?v=ThZH56PUwNc) 和 [NASA 太阳系交互展示](https://www.nasa.gov/interactives/) 启发了尺度切换与位置联动。参考 [NASA/JPL Grand Tour 海报](https://science.nasa.gov/wp-content/uploads/2023/09/grand_tour.pdf) 的色彩与空间构图。星空、地球、探测器和函数图均为原创矢量图，不依赖外部媒体。
+
+## P04 等势面
+
+对应原课件第 37 页。沿用 P03 的地球模型和无穷远零点。比较同一探测器在不同位置与地球组成的系统的势能。
+
+1. 近地匀强场中，A、B 同高。让学生指出竖直的重力与水平位移垂直。
+2. 对照球壳看“向下”如何随地点改变。地球外部，固定 r 就固定了势能。网格仅用于显示曲面。
+3. 切到经过地心 O 的截面，R 为地球半径。拖动角度，观察引力始终垂直于切线。箭头表示方向，切向位移放大示意。推广到光滑等势面上保守力非零的点，力沿法线方向。
+4. 翻步前追问，若只知道两端等势，能否断言每一段的功都为零？先看终点，再把滑块拉回 A 分段走。以 GMm/R 为单位，三段引力功为 −1/6、0、+1/6，累计值由 1/(r/R) − 1/2 给出，非零读数取三位小数。路径由外力控制，滑块表示路径进度，不代表时间。两条路径只比较引力的功。
+
+参考 [PhET 等势线探测](https://clixplatform.tiss.ac.in/phet/en/simulation/charges-and-fields.html) 的位置联动、[引力势视频](https://www.youtube.com/watch?v=G9pjSUCPor0) 的径向分析、[科学博物馆浑仪](https://collection.sciencemuseumgroup.org.uk/objects/co56979/armillary-sphere) 的球环结构及 [莫霍利·纳吉](https://bauhauskooperation.de/en/the-centenary/projekte/das-eroeffnungsfestival/artists/laszlo-moholy-nagy) 的透明层次。图形与交互均为原创，离线运行。
