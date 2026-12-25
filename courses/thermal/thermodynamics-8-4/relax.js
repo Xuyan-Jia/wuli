@@ -1,3 +1,4 @@
+import {bindHeat} from './heat.js';
 import {bindPaths} from './paths.js';
 import {bindWork} from './work.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -54,3 +55,5 @@ sync();
 bindWork(deck);
 
 bindPaths(deck);
+
+bindHeat(deck);
