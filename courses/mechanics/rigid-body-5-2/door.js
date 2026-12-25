@@ -1,3 +1,4 @@
+import {bindHandwheel} from "./handwheel.js";
 import {bindSpanner} from "./spanner.js";
 import {createSlides} from '../../../shared/components/slides.js';
 const el=id=>document.getElementById('door-'+id);
@@ -48,3 +49,4 @@ slider.oninput=draw;
 for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
 sync();
 bindSpanner(deck);
+bindHandwheel(deck);

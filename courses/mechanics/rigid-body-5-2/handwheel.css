@@ -1,0 +1,26 @@
+#rb-5-2-03{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;background:radial-gradient(ellipse at 70% 48%,#203e4c,#071c2b 73%);color:#fff3de;overflow:hidden;font:43px/1.5 var(--face)}
+#rb-5-2-03 :is(h2,p),#ax-machine,#ax-vote,#ax-switch{position:absolute;left:80px}
+#ax-folio{top:58px;letter-spacing:2px;font-size:27px;color:#b6ccd2}
+#rb-5-2-03 h2{top:139px;font:600 72px/1.23 var(--face)}
+#ax-stem,#ax-def,#ax-view{top:264px}
+#ax-choice{top:497px}
+#ax-vote{display:flex;gap:22px;top:590px}
+#ax-answer{top:708px;color:#8defdf}
+#ax-eq{top:415px;font-size:51px;color:#ffda89}
+#ax-break{top:523px}
+#ax-report{top:757px;font:45px KaTeX_Main,serif;color:#8defdf;white-space:pre}
+#ax-radius{top:445px}
+#ax-calc{top:612px;font-size:52px}
+#ax-product{top:708px;font:48px KaTeX_Main,serif;color:#ffda89}
+#ax-sense{top:784px;color:#8defdf}
+#rb-5-2-03 #ax-machine{left:691px;top:38px;width:900px;height:700px;pointer-events:none}
+#ax-machine text{font:italic 49px KaTeX_Main,serif;fill:#fff3de;paint-order:stroke;stroke:#102432;stroke-width:6px;text-anchor:middle}
+#ax-machine tspan{font-size:32px}
+#rb-5-2-03 #ax-switch{top:747px;left:1080px;transform:translateX(-50%)}
+#rb-5-2-03 button{padding:8px 27px;cursor:pointer;font:40px var(--face);border-radius:6px;background:#112f3c;border:2px solid #eaba71;color:#ffda91}
+#rb-5-2-03 button[aria-pressed=true]{color:#082331;background:#ffda91}
+.ax-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-2-03:not([data-step="0"]) .ax-first,
+#rb-5-2-03:not([data-step="1"]) :is(.ax-second,#ax-remove),
+#rb-5-2-03:not([data-step="2"]) :is(.ax-third,#ax-reverse){display:none}
+#rb-5-2-03 sub{font-size:.68em;vertical-align:sub}

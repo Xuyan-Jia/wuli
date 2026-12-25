@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./door.css">
   <link rel="stylesheet" href="./spanner.css">
+  <link rel="stylesheet" href="./handwheel.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -169,6 +170,83 @@
   </div>
   <div class="sp-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">把扳手固定在图示姿态，分两次比较。先让学生用手势预测，不讨论螺纹旋向。取 OA 为 0.30 米，力为 10 牛。第二步沿 OA 正向的延长线量夹角，比较 60 度和 120 度，再试 90 度及两个共线位置。力矩单位是牛米。第三步点表示箭头朝向我们，叉表示箭尾朝向我们。反向后，力与位矢的夹角从 120 度变成 60 度。零力矩没有方向。这里求的是对点的力矩，下一页再讨论对轴的力矩。</aside>
+</section>
+<section class="cover" id="rb-5-2-03" data-background-color="#071c2b" data-step="0">
+  <p id="ax-folio">第五章　 /　 § 5.2　力矩</p>
+  <div class="ax-first">
+    <h2 id="ax-ask">向上提，轮会转吗？</h2>
+    <p id="ax-stem">手轮只能绕竖直的 \(z\) 轴转动。<br>在轮缘 \(A\) 点竖直向上提，<br>力的大小为 \(6\,\mathrm N\)。</p>
+    <p id="ax-choice">这个力对轴心 \(O\) 有力矩吗？</p>
+    <div id="ax-vote" data-no-advance><button>有</button><button>没有</button></div>
+    <p id="ax-answer" aria-live="polite">再想一想，它能让静止的轮<br>绕 \(z\) 轴转起来吗？</p>
+  </div>
+  <div class="ax-second">
+    <h2 id="ax-proj">力对轴的力矩</h2>
+    <p id="ax-def">力对轴的力矩，等于它对轴上<br>一点的力矩在该轴上的投影。</p>
+    <p id="ax-eq">\(M_z=(\vec r\times\vec F)\cdot\hat{\boldsymbol z}\)</p>
+    <p id="ax-break">在 \(A\) 点再沿切线施力 \(8\,\mathrm N\)。<br>保持切向分力不变，<br>试着撤去竖直向上的分力。</p>
+    <p id="ax-report" aria-live="polite"></p>
+  </div>
+  <div class="ax-third">
+    <h2 id="ax-signed">力矩的正负</h2>
+    <p id="ax-view">从 \(z\) 轴正端向下看，<br>逆时针为正，顺时针为负。</p>
+    <p id="ax-radius">轮缘半径 \(r=0.30\,\mathrm m\)。<br>沿逆时针切线取正，分量记作 \(F_t\)。</p>
+    <p id="ax-calc">\(M_z=rF_t\)</p>
+    <p id="ax-product"></p>
+    <p id="ax-sense"></p>
+  </div>
+  <svg id="ax-machine" viewBox="0 0 900 700" role="img" aria-label="竖直轴上的手轮。橙色表示力，青色表示力对点的力矩，金色表示力矩的轴向分量。">
+    <defs>
+      <linearGradient id="ax-bronze">
+        <stop stop-color="#64432b"/><stop offset=".13" stop-color="#d39852"/><stop offset=".29" stop-color="#815133"/><stop offset=".53" stop-color="#ffce83"/><stop offset=".79" stop-color="#855333"/><stop offset=".92" stop-color="#d7a25c"/><stop offset="1" stop-color="#664129"/>
+      </linearGradient>
+      <linearGradient id="ax-rim" x2=".7" y2="1">
+        <stop stop-color="#f7cd86"/><stop offset=".25" stop-color="#a57140"/><stop offset=".48" stop-color="#e9b46e"/><stop offset=".63" stop-color="#9f6c40"/><stop offset="1" stop-color="#ffdf9e"/>
+      </linearGradient>
+      <linearGradient id="ax-shaft">
+        <stop stop-color="#193546"/><stop offset=".3" stop-color="#618790"/><stop offset=".46" stop-color="#daece4"/><stop offset=".69" stop-color="#617783"/><stop offset="1" stop-color="#142e40"/>
+      </linearGradient>
+      <g id="ax-cast">
+        <circle r="285" fill="none" stroke-width="52"/>
+        <g id="ax-spokes" stroke-width="32"/>
+        <circle r="75" stroke-width="30" fill="#264350"/>
+      </g>
+    </defs>
+    <g transform="translate(371 357)">
+      <ellipse rx="358" ry="179" fill="none" stroke="#536875" stroke-width="2" stroke-dasharray="9 11"/>
+      <path d="M-38 0H38V235H-38Z" fill="url(#ax-shaft)"/>
+      <ellipse cy="235" rx="38" ry="19" fill="#273f48"/>
+      <path d="M-64 212v34a64 32 0 0 0 128 0v-34Z" fill="url(#ax-bronze)"/>
+      <ellipse cy="212" rx="64" ry="32" fill="url(#ax-rim)"/>
+      <ellipse cy="212" rx="39" ry="19" fill="#203c49"/>
+      <path d="M-38 0H38V212a38 19 0 0 1 -76 0Z" fill="url(#ax-shaft)"/>
+      <g transform="scale(1 .5)">
+        <use href="#ax-cast" y="52" stroke="#483021"/>
+        <use href="#ax-cast" y="39" stroke="#825333"/>
+        <use href="#ax-cast" y="22" stroke="#aa7540"/>
+        <use href="#ax-cast" stroke="url(#ax-rim)"/>
+        <circle r="310" fill="none" stroke="#ffdf99" stroke-width="3"/>
+        <circle r="285" fill="none" stroke="#755132" stroke-width="13" stroke-dasharray="2 12.441"/>
+        <circle r="259" fill="none" stroke="#734522" stroke-width="5"/>
+        <circle r="54" fill="#172e3d" stroke="#efcb8a" stroke-width="4"/>
+      </g>
+      <path d="M0 309V-306" stroke="#d4dfe0" stroke-width="3" stroke-dasharray="10 9"/>
+      <path d="M-10 -294L0 -325 10 -294Z" fill="#e2e5df"/>
+      <text x="35" y="-292">z</text>
+      <path d="M0 0L228 85.5" stroke="#102633" stroke-width="11"/>
+      <path d="M0 0L228 85.5" stroke="#fff9e6" stroke-width="5"/>
+      <path d="M181 54L222 83 173 77Z" fill="#fff9e6"/>
+      <text x="112" y="96">r</text>
+      <text x="-86" y="-28">O</text>
+      <text x="253" y="134">A</text>
+      <g id="ax-lines"></g>
+      <circle r="9" fill="#fff9e5"/>
+      <circle cx="228" cy="85.5" r="11" fill="#ffe6ad" stroke="#723727" stroke-width="4"/>
+    </g>
+  </svg>
+  <div id="ax-switch" data-no-advance><button id="ax-remove">撤去轴向分力</button><button id="ax-reverse">反向施力</button></div>
+  <div class="ax-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">轴取竖直向上，手轮起初静止，忽略摩擦。半径 0.30 米，第一步向上提对 O 的力矩大小 1.80 牛米，方向水平，轴承提供约束。第二步合力大小为 10 牛，力矩大小为 3 牛米，撤去竖直分力后变为 2.40 牛米，轴向投影不变。图中力和力矩采用各自的比例尺，投影后的箭头长度不能直接比较。第三步只保留切向力。一般情形下径向分力也不贡献轴力矩。沿轴另选参考点只改变垂直于轴的力矩分量。</aside>
 </section>
 </div></div>
 <script type="module" src="./door.js"></script>
