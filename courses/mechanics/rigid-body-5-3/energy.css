@@ -1,0 +1,32 @@
+#rb-5-3-01{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;color:#112e48;background:#f7f0df;font:43px/1.52 var(--face);overflow:hidden}
+#rb-5-3-01 :is(h2,p),#en-plate,#en-vote,#en-controls{position:absolute;left:78px}
+#en-folio{top:44px;letter-spacing:2px;font-size:25px}
+#rb-5-3-01 h2{top:92px;font:600 71px/1.22 var(--face)}
+#rb-5-3-01 #en-plate{left:0;top:0;width:1600px;height:900px;pointer-events:none}
+#en-plate text{font:44px KaTeX_Main,var(--face);fill:#112e48;text-anchor:middle}
+#en-plate .en-letter{font:italic 43px KaTeX_Main;fill:#fff6db;paint-order:stroke;stroke:#153f61;stroke-width:6px}
+#en-given,#en-test{top:187px;font-size:40px}
+#rb-5-3-01 :is(#en-vote,#en-controls){left:0;top:761px;width:1600px;display:flex;align-items:center;justify-content:center;gap:36px}
+#rb-5-3-01 button{font:40px/1.52 var(--face);background:transparent;border:2px solid #193c55;color:#13334e;border-radius:5px;padding:0 28px;cursor:pointer}
+#rb-5-3-01 button:is(:hover,[aria-pressed=true]),#rb-5-3-01 #en-play{background:#14344f;color:#fff3cf}
+#rb-5-3-01 :is(.en-b,.en-c) p{left:822px;top:240px}
+#rb-5-3-01 #en-distance{top:337px}
+#rb-5-3-01 #en-speed{top:453px}
+#rb-5-3-01 #en-double{top:550px}
+#rb-5-3-01 #en-four{top:670px;color:#ac321d;font-size:51px}
+#rb-5-3-01 #en-sum{top:301px}
+#rb-5-3-01 #en-expand{top:427px}
+#rb-5-3-01 #en-result{top:659px;color:#ac321d;font-size:45px}
+#rb-5-3-01 #en-why,#rb-5-3-01 #en-answer{left:80px;width:1440px;text-align:center;top:788px}
+#rb-5-3-01 :is(#en-hoop,#en-disc){left:100px;top:618px;width:640px;text-align:center}
+#rb-5-3-01 #en-disc{left:860px}
+#en-answer{color:#ac321d;font-size:48px}
+#en-range{width:405px;height:50px;accent-color:#ba4027;cursor:pointer}
+#en-omega{font:45px KaTeX_Main;min-width:202px}
+.en-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-3-01:not([data-step="0"]) .en-a,
+#rb-5-3-01:not([data-step="1"]) .en-b,
+#rb-5-3-01:not([data-step="2"]) .en-c,
+#rb-5-3-01:not([data-step="3"]) .en-d,
+#rb-5-3-01:not([data-step="4"]) .en-e{display:none}
+#rb-5-3-01 #en-add{top:204px}

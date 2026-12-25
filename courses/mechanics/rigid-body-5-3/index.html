@@ -1,13 +1,55 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>§5.3 绕定轴转动刚体的动能　动能定理 · 悟理</title>
-<link rel="stylesheet" href="../../../shared/themes/home.css">
-<link rel="stylesheet" href="../rigid-body/pending.css">
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>§5.3 绕定轴转动刚体的动能　动能定理 · 悟理</title>
+  <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../shared/themes/optics.css">
+  <link rel="stylesheet" href="./energy.css">
 </head>
-<body><main class="page-width">
-<p class="eyebrow">第五章　 /　 §5.3　 ·　 课件待发布</p>
-<h1><span>绕定轴转动刚体的动能</span><span>动能定理</span></h1>
-<p>质量和半径相同的圆环与均匀圆盘，绕中心轴以相同的角速度转动，谁的动能更大？</p>
-<a class="course-action" href="../rigid-body/index.html#sections-title">← 回到第五章目录</a>
-</main></body></html>
+<body>
+<a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section class="cover" id="rb-5-3-01" data-background-color="#f7f0df" data-step="0">
+  <p id="en-folio">第五章　 /　 § 5.3　绕定轴转动刚体的动能　动能定理</p>
+  <h2 id="en-title">转得一样快，谁的动能更大？</h2>
+  <svg id="en-plate" viewBox="0 0 1600 900" role="img" aria-label="薄圆环与均匀圆盘都绕垂直纸面的中心轴转动。金点标记转角，圆盘上的切向箭头表示线速度。"></svg>
+  <div class="en-a">
+    <p id="en-given">质量同为 \(M\)，半径同为 \(R\)，均绕垂直盘面的中心轴以相同的角速度 \(\omega&gt;0\) 转动。</p>
+    <div id="en-vote" data-no-advance><button>薄圆环更大</button><button>一样大</button><button>均匀圆盘更大</button></div>
+  </div>
+  <div class="en-b">
+    <p id="en-sample">先看圆盘上两个等质量微元</p>
+    <p id="en-distance">\(r_B=2r_A\)</p>
+    <p id="en-speed">角速度相同，速率 \(v_i=\omega r_i\)。</p>
+    <p id="en-double">\(v_B=2v_A\)</p>
+    <p id="en-four">\(\displaystyle \frac{\Delta E_B}{\Delta E_A}=\frac{v_B^2}{v_A^2}=4\)</p>
+  </div>
+  <div class="en-c">
+    <p id="en-add">把所有质量元的动能相加</p>
+    <p id="en-sum">\(\displaystyle E_k=\sum_i\frac12\,\Delta m_i\,v_i^2\)</p>
+    <p id="en-expand">\(\displaystyle \phantom{E_k}=\frac12\underbrace{\left(\sum_i\Delta m_i\,r_i^2\right)}_{J_z}\omega^2\)</p>
+    <p id="en-result">转动动能　\(\displaystyle E_k=\frac12 J_z\omega^2\)</p>
+    <p id="en-why">各点共用同一个 \(\omega\)，所以 \(\omega^2\) 可以移到求和号外。</p>
+  </div>
+  <div class="en-d">
+    <p id="en-hoop">薄圆环　\(\displaystyle J_z=MR^2\)</p>
+    <p id="en-disc">均匀圆盘　\(\displaystyle J_z=\frac12 MR^2\)</p>
+    <p id="en-answer">同样的角速度下，薄圆环的动能是均匀圆盘的两倍。</p>
+  </div>
+  <div class="en-e">
+    <p id="en-test">\(M=2\,\mathrm{kg}\)　\(R=1\,\mathrm m\)　　角速度加倍，动能变成几倍？</p>
+    <div id="en-controls" data-no-advance>
+      <button id="en-play">播放</button>
+      <label for="en-range">\(\omega\)</label><input id="en-range" type="range" min="0" max="4" step="0.5" value="2" aria-label="共同角速度，单位弧度每秒">
+      <output id="en-omega"></output>
+    </div>
+  </div>
+  <div class="en-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">俯视两物体，轴穿过各自圆心，均无平动。先请学生投票，选择只做标记。圆环按理想细环计算，图中线宽仅为便于观察。金点是角度标记，不是额外配重。第二步比较同一条半径上距轴分别为 0.4R 和 0.8R 的两块等质量微元，箭头的长度与速率成正比。第三步将刚体划分成微元，求和取极限得到积分，轴距为到固定轴的垂直距离。转动惯量与角速度必须对应同一根轴。第四步回到最初的投票，说明圆盘上大部分质量的轴距小于 R。末步可先设为每秒 1 弧度，再调到 2，两个物体的动能均变为四倍。滑块由外界控制角速度，不表示自由运动。两条能量条共用从 0 到 16 焦耳的标尺。</aside>
+</section>
+</div></div>
+<script type="module" src="./energy.js"></script>
+</body></html>
