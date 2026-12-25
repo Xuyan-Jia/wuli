@@ -1,3 +1,4 @@
+import {bindIsotherm} from './isotherm.js';
 import {bindIsobar} from './isobar.js';
 import {createSlides} from '../../../shared/components/slides.js';
 const deck=await createSlides();
@@ -41,3 +42,5 @@ for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(eve
 sync();
 
 bindIsobar(deck);
+
+bindIsotherm(deck);
