@@ -168,3 +168,7 @@
 ## §7.2 P09　原点右移 2 m，波函数怎样变？
 
 精简版第 32–38 页同一例题。依第 37 页与图示，修正第 36 页的符号，S 的新坐标为 −2 m。参考 [Wave Basics](https://www.geogebra.org/m/nTeKMhr9)、[MIT 波方程演示](https://www.youtube.com/watch?v=9TQCKWWAVjM) 的移动波形和 [字体设计中的网格](https://www.oreilly.com/library/view/typographic-design-form/9780470648216/13_ch05.html)，用两排共用投影线的标尺对齐同一空间位置。原创离线绘制。波形 y/A=sin[2π(t/T−x/λ)]，切换标尺不改变物理状态。
+
+## §7.2 P10　翻转横轴，波也会掉头吗？
+
+精简版第 39–41 页。为隔离坐标轴方向的作用，固定原点，只翻转横轴。参考 [Transverse Wave Simulator](https://transversewaves.com/simulator) 的质点与波形对照、[Khan Academy](https://www.youtube.com/watch?v=9WZM68aVnGk) 的波函数讲解和 [Design Museum 导视设计](https://visuelle.co.uk/the-design-museum/) 的方向符号。原创离线绘图。屏幕向右为物理传播方向，坐标方向 d=±1，x=d(X−800)λ/800，P、Q 的屏幕坐标为 600、1000。两种写法的空间相位均为 −dk(x−x₀)。

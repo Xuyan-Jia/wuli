@@ -1,0 +1,18 @@
+#mw-7-2-10{background:radial-gradient(ellipse at 39% 41%,#123c49,#071824 76%);color:#fff9ec;font-family:'Noto Serif CJK SC','Songti SC',serif}
+#mw-7-2-10 header{position:absolute;top:38px;left:85px;font:27px var(--r-main-font);letter-spacing:2px;color:#98efdf}
+#mw-7-2-10 h2{position:absolute;left:82px;top:94px;font-size:56px}
+#mw-7-2-10 .ax-given{position:absolute;right:85px;top:107px;font-size:36px;color:#a1f5e5}
+#mw-7-2-10 canvas{position:absolute;top:165px;left:0;width:1600px;height:400px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-2-10 .ax-tools{position:absolute;inset:586px 86px auto;display:flex;align-items:center;gap:35px;font:36px var(--r-main-font);color:#98efdf}
+#mw-7-2-10 input{flex:1;accent-color:#ffd28a;height:50px;cursor:ew-resize}
+#mw-7-2-10 output{width:256px;text-align:center;color:#ffd28a;font:40px KaTeX_Main,serif}
+#mw-7-2-10 button{background:none;color:inherit;cursor:pointer;font:inherit;border:0}
+#mw-7-2-10 .ax-work{position:absolute;inset:657px 86px auto;border-top:1px solid #557d8a;padding-top:24px;text-align:center;font-size:36px}
+#mw-7-2-10 .ax-work div{display:none}
+#mw-7-2-10[data-step="0"] .ax-work div:first-child,
+#mw-7-2-10[data-step="1"] .ax-work div:nth-child(2),
+#mw-7-2-10[data-step="2"] .ax-work div:last-child{display:block}
+#mw-7-2-10 .ax-work p+p{margin-top:20px;font-size:42px;color:#ffd28a}
+#mw-7-2-10 .ax-steps{position:absolute;opacity:0;pointer-events:none}
+#mw-7-2-10[data-dir="1"] .ax-minus,
+#mw-7-2-10[data-dir="-1"] .ax-plus{display:none}

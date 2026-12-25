@@ -1,3 +1,4 @@
+import { bindAxis } from './axis.js';
 import { bindRulers } from './rulers.js';
 import { bindReference } from './reference.js';
 import { bindTwins } from './twins.js';
@@ -107,5 +108,6 @@ createSlides().then(deck=>{
   bindTwins(deck);
   bindReference(deck);
   bindRulers(deck);
+  bindAxis(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }).catch(error=>{document.documentElement.dataset.wuliStartup='error';console.error(error)});
