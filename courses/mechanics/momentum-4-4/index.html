@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./flight.css">
+<link rel="stylesheet" href="./weight.css">
 </head>
 <body>
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -75,6 +76,83 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
   <aside class="notes">吴百诗《大学物理》上册第 76 页图 4.4，原课件第 48–49 页。两球视为质点，轻杆刚性且质量不计。地面惯性系，均匀重力场，无空气阻力。先让学生选球心或杆中点。第二步追踪同一球心，第三步揭示质心，强调它是由质量分布确定的空间点，不必有物质恰好位于该点。第四步两段距离均从质心量至球心，质量越大，距离越短。末步让学生在同一时刻切换转速，观察球心改变位置而白点不动。不转时两球也作抛体运动。模型取杆长 2.4 m，重力加速度 10 m/s²，质心初速度水平分量 40/3 m/s，竖直向上分量 10 m/s。只观察 2 s 内的自由飞行，按钮表示这段时间内转过的圈数。图像为模拟等时曝光，球的图示半径不表示质量。</aside>
+</section>
+<section id="mass-4-4-02" data-step="0" data-background-color="#071523">
+  <div class="lesson-frame weight">
+    <div class="fl-folio"><span>第四章　冲量和动量</span><span>§4.4　质心　质心运动定理　·　选学</span></div>
+    <h1>质心的位置，怎样算出来？</h1>
+    <svg class="wt-map" viewBox="0 0 760 540" role="img" aria-label="两个质点的质量分别为一和三，横坐标分别为一和七">
+      <defs>
+        <radialGradient id="wt-coral" cx=".27" cy=".2" r=".86">
+          <stop stop-color="#fff3d9"/><stop offset=".42" stop-color="#ff927e"/><stop offset=".87" stop-color="#c64f62"/><stop offset="1" stop-color="#ff9787"/>
+        </radialGradient>
+        <pattern id="wt-grid" width="84" height="84" x="66" y="43" patternUnits="userSpaceOnUse">
+          <path d="M0 84V0H84" fill="none" stroke="#648ca2" stroke-width="2" opacity=".6"/>
+        </pattern>
+      </defs>
+      <g id="wt-plane">
+        <rect x="65" y="42" width="674" height="422" fill="url(#wt-grid)"/>
+        <path d="M66 463V24M66 463H742" stroke="#cce3e8" stroke-width="2.5"/>
+        <path d="M66 10L58 31H74ZM755 463L735 455V471Z" fill="#cce3e8"/>
+        <g class="wt-labels">
+          <text x="28" y="42">y</text><text x="739" y="510">x</text><text x="36" y="502">O</text>
+          <text x="29" y="393">1</text><text x="29" y="309">2</text><text x="29" y="225">3</text><text x="29" y="141">4</text>
+          <text x="150" y="511">1</text><text x="402" y="511">4</text><text x="486" y="511">5</text><text x="654" y="511">7</text>
+        </g>
+        <path d="M150 379L402 127L654 379Z" fill="#31798e" fill-opacity=".21" stroke="#73acbd" stroke-width="2"/>
+        <path d="M528 379L402 127" stroke="#ffac98" stroke-width="3" stroke-dasharray="8 8"/>
+        <circle cx="528" cy="379" r="9" stroke="#d6e9ef" stroke-width="3" fill="#102c40"/>
+        <text x="541" y="432">C₁₂</text>
+        <circle id="wt-halo" cx="402" cy="127" fill="#f79281" opacity=".15"/>
+        <circle id="wt-top" cx="402" cy="127" fill="url(#wt-coral)"/>
+        <text id="wt-k" x="508" y="108" style="fill:#ffb6a0"/>
+      </g>
+      <g id="wt-base">
+        <path d="M150 379H654" stroke="#92bcca" stroke-width="3"/>
+        <circle cx="150" cy="379" r="36" fill="#8bdeff" opacity=".16"/>
+        <circle cx="150" cy="379" r="20" fill="url(#fl-ice)"/>
+        <circle cx="654" cy="379" r="53" fill="#ffbd5f" opacity=".15"/>
+        <circle cx="654" cy="379" r="34.641" fill="url(#fl-amber)"/>
+        <text id="wt-blue" x="123" y="309" style="fill:#99e5ff">m</text>
+        <text id="wt-gold" x="681" y="292" style="fill:#ffcf89">3m</text>
+      </g>
+      <g id="wt-line">
+        <path d="M66 339H739M150 267V352M654 287V352" stroke="#b6d7df" stroke-width="2"/>
+        <path d="M752 339L731 331V347Z" fill="#b6d7df"/>
+        <path d="M66 330V348M234 330V348M318 330V348M402 330V348M486 330V348M570 330V348" stroke="#b6d7df" stroke-width="2"/>
+        <text x="66" y="396">0</text><text x="150" y="396">1</text><text x="654" y="396">7</text><text x="739" y="396">x</text>
+        <g id="wt-middle">
+          <path d="M402 208V339" stroke="#96b3c4" stroke-width="2" stroke-dasharray="7 8"/>
+          <text x="402" y="187" style="font-style:normal">中点</text><text x="402" y="396">4</text>
+        </g>
+        <g id="wt-split">
+          <path d="M528 248V352M150 146V116H654V146M528 116V149" stroke="#f6dba5" fill="none" stroke-width="3"/>
+          <text x="339" y="95">4.5</text><text x="591" y="95">1.5</text><text x="528" y="396">5.5</text>
+        </g>
+      </g>
+      <path id="wt-guide" stroke="#fff1c9" stroke-width="2.5" stroke-dasharray="5 7" fill="none"/>
+      <g id="wt-centre">
+        <circle r="17" fill="#0c2739" stroke="#fffce2" stroke-width="2"/><circle r="9" fill="#fffce2"/>
+        <text x="42" y="-9" class="wt-c">C</text>
+      </g>
+    </svg>
+    <div class="wt-copy">
+      <div><strong>先看直线上的两个质点</strong><span>蓝球在 \(x=1\)，金球在 \(x=7\)。</span><span>两球的中点在 \(x=4\)。<br>质心也在这里吗？</span></div>
+      <div><strong>质量越大，坐标的权重越大</strong><span>\(m(x_C-1)=3m(7-x_C)\)</span><span>\(\displaystyle x_C=\frac{m\cdot1+3m\cdot7}{m+3m}=5.5\)</span></div>
+      <div><strong>再加一个质量为 \(2m\) 的质点</strong><span>两球移至 \(y=1\)，质心在 \((5.5,1)\)，<br>新质点在 \((4,4)\)。</span><span>\(\displaystyle x_C=\frac{4\times5.5+2\times4}{6}=5\)</span><span>\(\displaystyle y_C=\frac{4\times1+2\times4}{6}=2\)</span></div>
+      <div><strong>推广到 \(N\) 个质点</strong><span>\(\displaystyle M=\sum_{i=1}^N m_i\)</span><span>\(\displaystyle q_C=\frac{1}{M}\sum_{i=1}^N m_i q_i\)　\(q=x,y,z\)</span><span class="wt-vector">\(\displaystyle \vec r_C=\frac{1}{M}\sum_{i=1}^N m_i\vec r_i\)</span></div>
+      <div><strong>只改变上方质点的质量</strong><span>第三个质点的质量为 \(km\)。<br>质心会沿哪条线移动？</span><span>\(\displaystyle \vec r_C=\frac{4\vec r_{12}+k\vec r_3}{4+k}\)</span><output id="wt-coords"></output></div>
+    </div>
+    <div class="wt-foot">
+      <span>若两个质点质量相等，质心就在中点。</span>
+      <span>质心坐标是按质量加权的平均值　\(\displaystyle x_C=\frac{m_1x_1+m_2x_2}{m_1+m_2}\)</span>
+      <span>可以先把前两个质点看作集中在 \(C_{12}\) 的一个质量为 \(4m\) 的质点。</span>
+      <span>每个质点的权重为 \(m_i/M\)，所有权重之和为 1。</span>
+      <div>上方质点　\(km=\) <output id="wt-mass"></output><input id="wt-slider" type="range" min="1" max="8" step="1" value="2" aria-label="上方质点质量为基本质量的几倍"><button id="wt-reset">复位</button></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
+  <aside class="notes">教材第 76 页式（4.21）至（4.23），原课件第 50 页。坐标采用同一长度单位。先问普通平均为什么失效，再用上一页的质量与距离反比关系。第三步把原先的数轴整体放在 y=1 处，两个质点的横坐标不变。分组时把前两项的质量矩相加，等效只针对质心计算。三维各分量用同一组质量权重。末步 k 为上方质量与 m 的比值，质心位于 C₁₂ 与第三个质点的连线上。可先让学生预测 k=4 时的位置，再操作验证两组等质量，质心恰在连线中点。点心表示位置，实心圆面积与质量成正比。读数保留两位小数。</aside>
 </section>
 </div></div>
 <script type="module" src="./flight.js"></script>

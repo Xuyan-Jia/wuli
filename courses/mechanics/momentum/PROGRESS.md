@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01（选学）。下一页衔接原课件第 50 页，推导质心坐标与矢量表达式。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P02（选学）。已覆盖原课件第 50 页，第 51 页等质量三角形可作口头迁移，后续衔接连续质量分布。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -257,3 +257,9 @@
 教材印刷页 76 图 4.4，原课件第 48–49 页。以不等质量的两球区分杆中点与质心。前四步展示 2 秒内转一圈半的连续曝光，末步改变自转并保持质心初态相同。无外部资源依赖。
 
 参考 [MIT 质心轨迹演示](https://www.youtube.com/watch?v=DY3LYQv22qY)、[Baton Throw Model](https://www.compadre.org/Portal/items/detail.cfm?ID=8245) 和 [PhET 平衡实验](https://phet.colorado.edu/en/simulations/balancing-act)。借鉴 [连续摄影装置](https://collection.sciencemuseumgroup.org.uk/objects/co18358/chronophotographic-camera) 的等时曝光与 [Calder 动态雕塑](https://www.moma.org/collection/works/81431) 的轻重对照，原创矢量图按运动方程绘制。
+
+## §4.4 P02　质心的位置，怎样算出来？
+
+教材印刷页 76，原课件第 50 页。从双球的分点关系过渡到按质量加权，合并前两球后加入第三个质点，最后比较质量比对质心位置的影响。
+
+参考 [MIT 三物体质心例题](https://learn.mit.edu/video/9421/17-2-worked-example-center-of-mass-of-3-objects?playlist=9328)、[PhET 平衡实验](https://phet.colorado.edu/en/simulations/balancing-act) 的预测与验证环节。圆的面积编码与色彩层次参考 [康定斯基《几个圆》](https://www.guggenheim.org/artwork/1992) 和 [Albers 的色彩研究](https://yalebooks.yale.edu/book/9780300146936/interaction-of-color/)。图形、滑杆与坐标计算均为本节原创，离线使用。

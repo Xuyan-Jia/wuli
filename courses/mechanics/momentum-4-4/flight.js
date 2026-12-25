@@ -1,3 +1,4 @@
+import {bindWeight} from './weight.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 const root=document.getElementById('mass-4-4-01');
@@ -58,6 +59,7 @@ for(const b of root.querySelectorAll('button'))b.addEventListener('click',e=>{if
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('pagehide',stop);
 createSlides().then(deck=>{
+  bindWeight(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;
