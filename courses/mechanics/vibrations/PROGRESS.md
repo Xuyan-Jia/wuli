@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P04 已制作。下一页建议由和差化积解释等幅拍的快速振动和慢变包络，辨析余弦因子与绝对值的周期。
+§6.1 P01–P24、§6.2 P01–P05 已制作。下一页建议用教材想想看 6.17 做调音判断，再进入互相垂直的振动合成。
 
 ## 对照资料
 
@@ -211,3 +211,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 121–122 页图 6.10–6.12、式 6.21，原课件第 45–47 页。先试听两秒，数强到强的间隔。再停在 0.25 s 观察相消，比较 0.50 s 恢复同相，得到拍频。最后保持 440 Hz，从三种较高频率中选出两秒六拍的组合。初相均取零，两个余弦同幅。主图只画正负包络，避免在投影上混叠。声音用 Web Audio 合成，点击才发声，首尾 8 ms 渐变，切步、离页或隐藏时停止。
 
 参考 [双音模拟](https://www.physicsoftheuniverse.com/sim/sound-beats.html)、[音叉演示视频](https://www.youtube.com/watch?v=yia8spG8OmA)、[圣母大学实验](https://sites.google.com/nd.edu/ndphysicsdemos/oscillations-waves/wave-motion/tuning-fork-beats) 及 [NEXUS 练习](https://compadre.org/nexusph/course/Workout_Beats)。借鉴[计算机历史博物馆电子图像](https://www.computerhistory.org/revolution/artifact/208/563)和[加博的动态构成](https://www.guggenheim.org/artwork/1383)对线与面的处理。图像、听辨题、双音均自行实现，不嵌入外部媒体。
+
+## §6.2 P05　慢变因子是 1 Hz，为什么每秒有两拍？
+
+教材第 122 页图 6.12 与式 6.21、原课件第 45–47 页。用上一页的 440 Hz 和 442 Hz 推导和差化积。上图一秒，下图只看选定时刻起的十毫秒，避免整段快速振动挤成色块。先看两分振动，再与快速余弦参考线比较。0.50 s 的负号使快速振动反相。翻转负半波时保持实际位移不变，从绝对值的周期直接读出拍频。
+
+参考 [伊利诺伊大学讲义](https://courses.physics.illinois.edu/phys406/sp2017/Lecture_Notes/P406POM_Lecture_Notes/Beats_Phenomenon.pdf)、[GeoGebra 拍演示](https://www.geogebra.org/m/aWFtx69x)、[Khan Academy 推导](https://www.youtube.com/watch?v=BZDVrfAFs64) 与 [Exploratorium 的 Oscylinderscope](https://annex.exploratorium.edu/xref/exhibits/oscylinderscope.html)。借鉴 [Getty 的包豪斯纸构成练习](https://www.getty.edu/research/exhibitions_events/exhibitions/bauhaus/new_artist/img/albers_3D_exercise_freeform_pattern.pdf) 设计负半波的折叠对照。曲线和交互独立实现，无外部媒体依赖。

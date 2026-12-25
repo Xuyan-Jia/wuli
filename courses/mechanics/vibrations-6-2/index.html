@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./loom.css">
   <link rel="stylesheet" href="./bounds.css">
   <link rel="stylesheet" href="./beats.css">
+  <link rel="stylesheet" href="./fold.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -263,6 +264,78 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 121–122 页图 6.10–6.12，原课件第 45–47 页。先小音量试听。金线是合振幅 2a|cos(πΔft)|，紫线是其相反数，渐变只作填色，不是瞬时位移或声强。对比上一页，频率不同使相位差自行变化。首尾都出现极大，数间隔才能得到四拍。第二步停在反相时刻，可拖到半秒观察恢复。播放时从所选时刻开始，复位可从头听。第三步从相位差每增加 2π 恢复一次推出拍频。末步仅在给出的三个频率中选择，如允许更低频率，437 Hz 也满足条件。声音为等幅双余弦，首尾短淡入淡出避免爆音。下一页用和差化积解释上下包络与拍频。</aside>
+</section>
+<section id="mv-6-2-05" data-background-color="#071d29" data-beat="0" data-fold="no">
+  <header>§ 6.2　谐振动的合成　 /　拍的周期</header>
+  <h1>慢变因子是 1 Hz，为什么每秒有两拍？</h1>
+  <svg id="fd-plot" viewBox="0 0 820 540" role="img" aria-label="上图为一秒内的慢变因子或其绝对值，下图为从选定时刻起十毫秒内的局部波形">
+    <defs>
+      <linearGradient id="fd-warm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd089" stop-opacity=".45"/><stop offset="1" stop-color="#ffd089" stop-opacity=".03"/></linearGradient>
+      <linearGradient id="fd-cool" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#53d6cc" stop-opacity=".04"/><stop offset="1" stop-color="#53d6cc" stop-opacity=".5"/></linearGradient>
+    </defs>
+    <g transform="translate(85 151)">
+      <path d="M0 -101H650M0 101H650M162.5 -101V112M325 -101V112M487.5 -101V112M650 -101V112" fill="none" stroke="#577483" stroke-width="2" stroke-dasharray="5 6"/>
+      <path d="M0 -119V112M0 0H676" fill="none" stroke="#d7e7ed" stroke-width="2"/>
+      <path d="M682 0l-15 -6v12Z"/>
+      <g text-anchor="end"><text x="-12" y="-90">2a</text><text x="-12" y="113">−2a</text><text x="-12" y="11">0</text></g>
+      <g text-anchor="middle"><text x="0" y="148">0</text><text x="162.5" y="148">0.25</text><text x="325" y="148">0.5</text><text x="487.5" y="148">0.75</text><text x="650" y="148">1</text></g>
+      <text x="688" y="12">t/s</text>
+      <path id="fd-fill" fill="url(#fd-warm)"/>
+      <path id="fd-plus" fill="none" stroke="#ffcf85" stroke-width="5"/>
+      <path id="fd-minus" fill="url(#fd-cool)" stroke="#6cddd5" stroke-width="5"/>
+      <path id="fd-up" fill="url(#fd-warm)" stroke="#ffcf85" stroke-width="5"/>
+      <path id="fd-pin" stroke="#faf3dd" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle id="fd-point" r="10" stroke="#071d29" stroke-width="3" fill="#fff9df"/>
+      <g id="fd-span" fill="#ffcf85" text-anchor="middle"><path d="M0 -118V-136H104M221 -136H325V-118M325 -136H429M546 -136H650V-118" stroke="#ffcf85" stroke-width="3" fill="none"/><text x="162.5" y="-123">0.5 s</text><text x="487.5" y="-123">0.5 s</text></g>
+    </g>
+    <text x="84" y="358" id="fd-label"></text>
+    <g transform="translate(85 449)">
+      <path d="M0 -71H650M0 71H650M650 -71V71" fill="none" stroke="#577483" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M0 -81V81M0 0H670" stroke="#b2ccd7" stroke-width="2"/>
+      <path d="M678 0l-15 -6v12Z"/>
+      <text x="686" y="11" font-style="italic">t</text>
+      <g text-anchor="end"><text x="-12" y="-60">2a</text><text x="-12" y="82">−2a</text></g>
+      <path id="fd-ref" fill="none" stroke="#90aabe" stroke-dasharray="7 7" stroke-width="3"/>
+      <path id="fd-first" fill="none" stroke="#ffcf85" stroke-width="5"/>
+      <path id="fd-second" fill="none" stroke="#60ede3" stroke-dasharray="10 9" stroke-width="4"/>
+    </g>
+  </svg>
+  <div id="fd-copy">
+    <div>
+      <h2>上图画的是振幅吗？</h2>
+      <p>沿用刚才的两个纯音。<br>两者等幅，初相都取零。</p>
+      <p class="fd-gold">\(x_1=a\cos(2\pi\cdot440t)\)</p>
+      <p class="fd-blue">\(x_2=a\cos(2\pi\cdot442t)\)</p>
+      <p>切换时刻，看下图两条曲线。<br>半秒后，两者又同相了。<br>上图的曲线却落到了最低点。</p>
+    </div>
+    <div>
+      <h2>和差化积，把快慢分开</h2>
+      <p>频差　\(\Delta f=|f_2-f_1|=2\,\mathrm{Hz}\)<br>均值　\(\bar f=(f_1+f_2)/2=441\,\mathrm{Hz}\)</p>
+      <p>\(x=x_1+x_2\)</p>
+      <p>\(=2a\cos(\pi\Delta f\,t)\cos(2\pi\bar f t)\)</p>
+      <p class="fd-gold">慢变因子　\(B(t)=2a\cos(2\pi t)\)</p>
+      <p>慢变因子的频率为 \(\Delta f/2=1\,\mathrm{Hz}\)。</p>
+    </div>
+    <div>
+      <h2>负号让相位相差半周</h2>
+      <p>\(-\cos\theta=\cos(\theta+\pi)\)</p>
+      <p>当 \(B(t)&lt;0\) 时，合位移与虚线<br>所示的快速余弦反相。</p>
+      <p class="fd-gold">合振幅　\(A(t)=|B(t)|\)</p>
+      <p>取绝对值，把负半波向上翻。</p>
+      <button data-no-advance id="fd-flip">查看振幅</button>
+    </div>
+    <div>
+      <h2>一个慢周期里有两拍</h2>
+      <p>\(A(t)=2a\,|\cos(\pi\Delta f\,t)|\)</p>
+      <p>余弦的自变量每增加 \(\pi\)，<br>绝对值就重复一次。</p>
+      <p>\(\pi\Delta f\, T_{\text{拍}}=\pi\)</p>
+      <p class="fd-gold">\(T_{\text{拍}}=1/\Delta f=0.5\,\mathrm{s}\)</p>
+      <p class="fd-gold">\(f_{\text{拍}}=\Delta f=2\,\mathrm{Hz}\)</p>
+    </div>
+  </div>
+  <div id="fd-tools" data-no-advance>起点<button data-ms="0">0 s</button><button data-ms="250">0.25 s</button><button data-ms="500">0.50 s</button></div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 122 页图 6.12 与式 6.21，原课件第 45–47 页。上图先给出有正负的慢变因子，金色为正，青色为负。下图取从所选时刻向后 10 ms 的真实时间窗，纵轴比例固定。第一步注意只有在窗口起点严格同相或反相。第二步起灰虚线是 2a cos(2π·441t)，实线为合位移。在 0.25 s 时两分量瞬时抵消，随后又分开。0.50 s 时慢因子为负，快速余弦也为负，合位移为正的最大值。第三步切换绝对值，不改下图的实际位移。等振幅、同初相、频率接近但不等；三角恒等式本身不要求频率接近。</aside>
 </section>
 </div></div>
 <script type="module" src="./scope.js"></script>
