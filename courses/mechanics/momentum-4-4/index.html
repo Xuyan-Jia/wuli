@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./flight.css">
 <link rel="stylesheet" href="./weight.css">
 <link rel="stylesheet" href="./slice.css">
+<link rel="stylesheet" href="./balance.css">
 </head>
 <body>
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -211,6 +212,77 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
   <aside class="notes">教材第 77 页（4.24）至（4.25）、例 4.7，原课件第 52 页。横轴沿细杆，颜色由冷到暖表示线密度增大，图像高度不表示杆的粗细。先让学生从图上比较两半面积，左半质量为 M/4。用每段中点近似代表段内各点的位置。线密度为一次函数，矩形面积正好等于该段质量，但质量矩仍是近似值。每次加倍分段数，质心估计误差缩至四分之一。极限就是按质量积分。末步比较同长同质量的两杆，选择均匀杆回到教材例题。三个坐标分量分别用 x、y、z 替换位置矢量，积分范围覆盖整个物体。</aside>
+</section>
+<section id="mass-4-4-04" data-step="0" data-background-color="#071523">
+  <div class="lesson-frame balance">
+    <div class="fl-folio"><span>第四章　冲量和动量</span><span>§4.4　质心　质心运动定理　·　选学</span></div>
+    <svg class="ba-art" viewBox="0 0 750 700" role="img" aria-label="均匀圆环上相对的质量元成对抵消质量矩。双球模型中青色标质心，金色标重力合力的作用线。">
+      <defs>
+        <linearGradient id="ba-metal" x2=".82" y2="1">
+          <stop stop-color="#85562e"/><stop offset=".13" stop-color="#ffcf83"/><stop offset=".24" stop-color="#fff6cb"/><stop offset=".43" stop-color="#ad7242"/><stop offset=".57" stop-color="#392c2e"/><stop offset=".7" stop-color="#266582"/><stop offset=".91" stop-color="#87e6ed"/><stop offset="1" stop-color="#e4fdff"/>
+        </linearGradient>
+        <radialGradient id="ba-ball" cx=".32" cy=".24" r=".8"><stop stop-color="white"/><stop offset=".28" stop-color="#a0e8ee"/><stop offset=".8" stop-color="#245571"/><stop offset=".95" stop-color="#102834"/><stop offset="1" stop-color="#88cfdf"/></radialGradient>
+        <marker id="ba-tip" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path fill="#ffca7d" d="M0 1L12 6 0 11Z"/></marker>
+      </defs>
+      <g class="ba-ring" transform="translate(365 345)">
+        <g fill="none">
+          <circle r="295" stroke="#80acbc" stroke-width="12" stroke-dasharray="1 9.297"/>
+          <circle r="308" stroke="#587481"/>
+          <circle r="234" stroke="url(#ba-metal)" stroke-width="78"/>
+          <circle r="234" stroke="#031829" stroke-width="69" stroke-dasharray="0.95 3.134" opacity=".55"/>
+          <circle r="259" stroke="#fff5d5"/><circle r="209" stroke="#fff5d5"/>
+          <circle r="193" stroke="url(#ba-metal)" stroke-width="3"/>
+        </g>
+        <g class="ba-pair">
+          <g id="ba-diam">
+            <path d="M-273 0H273" stroke="#faffed" stroke-width="3" stroke-dasharray="10 8"/>
+            <path d="M-234 -12v24M234 -12v24" stroke="#062032" stroke-width="24"/>
+            <path d="M-234 -9v18M234 -9v18" stroke="#fffdeb" stroke-width="18"/>
+          </g>
+          <text x="78" y="-60">r</text><text x="-103" y="87">−r</text>
+        </g>
+        <g class="ba-origin" stroke="#ffca7d" stroke-width="4" marker-end="url(#ba-tip)">
+          <path d="M-155 63L-11 5"/><path d="M87 135L7 10"/>
+        </g>
+        <g class="ba-origin"><text x="-160" y="100">O</text><text x="98" y="132">O′</text></g>
+        <g class="ba-center"><circle r="11" fill="#8ffbf2"/><text x="-15" y="-26">C</text></g>
+      </g>
+      <g class="ba-rod">
+        <path d="M110 157H640M110 143v28M640 143v28" stroke="#b2d4e2" stroke-width="2"/>
+        <text x="363" y="135">L</text>
+        <path d="M110 252H640" stroke="#75a2ad" stroke-width="12"/>
+        <path d="M110 248H640" stroke="white" stroke-width="2"/>
+        <circle cx="110" cy="252" r="42" fill="url(#ba-ball)"/><circle cx="640" cy="252" r="42" fill="url(#ba-ball)"/>
+        <text x="39" y="219">m</text><text x="679" y="219">m</text>
+        <g stroke="#ffca7d" stroke-width="6" marker-end="url(#ba-tip)">
+          <path d="M110 252v120"/><path id="ba-right" d="M640 252v120"/>
+        </g>
+        <text x="134" y="364">mg₁</text><text x="545" y="364">mg₂</text>
+        <circle cx="375" cy="252" r="12" fill="#86f8eb" stroke="#103644" stroke-width="3"/>
+        <text x="362" y="224" style="fill:#86f8eb">C</text>
+        <g id="ba-G"><path d="M0 237V477" stroke="#ffca7d" stroke-width="3" stroke-dasharray="9 7"/>
+          <circle cy="252" r="18" fill="none" stroke="#ffca7d" stroke-width="4"/>
+          <text x="13" y="318" style="fill:#ffca7d">G</text>
+        </g>
+      </g>
+    </svg>
+    <div class="ba-copy">
+      <div><h1>质心一定在<br>物体上吗？</h1><span>想象一只厚度和密度均匀的<br>圆环。环心是空的。</span><strong>把圆环转过半圈，<br>质量分布变了吗？</strong></div>
+      <div><h1>空处也有质心</h1><span>以环心为原点。每个质量元<br>都有一个等质量的伙伴。</span><span>\(\vec r\,\mathrm dm+(-\vec r)\,\mathrm dm=\vec 0\)</span><strong>各对质量矩相消，<br>质心 \(C\) 就在环心。</strong></div>
+      <div><h1>换个原点呢？</h1><span>从 \(O\) 改到 \(O'\)，坐标轴方向不变。</span><span>\(\vec r'_C=\vec r_C-\overrightarrow{OO'}\)</span><strong>位矢变了，质心仍在环心。</strong></div>
+      <div><h1>质心与重心</h1><span>轻杆连接两个等质量小球。<br>从左球起算，质心在中点。</span><span>\(\displaystyle x_C=\frac{mL}{m+m}=\frac L2\)</span><strong>匀强重力场中，重心 \(G\)<br>与质心 \(C\) 重合。</strong></div>
+      <div><h1>只改变重力</h1><span>此时两力平行。对左端取矩，<br>重力合力的作用线在 \(G\) 处交杆。</span><span>\((mg_1+mg_2)x_G=mg_2 L\)</span><span>\(\displaystyle x_G=\frac{g_2}{g_1+g_2}L\)　\(\displaystyle x_C=\frac L2\)</span></div>
+    </div>
+    <div class="ba-foot">
+      <div>若质心在环带上，它会随圆环转到哪里？</div>
+      <div>只要质量分布关于一点中心对称，质心就在该点。</div>
+      <div>刚体的质量分布相对自身不变，质心相对刚体的位置也不变。</div>
+      <div>若右球受到的重力加倍，哪个点会移动？</div>
+      <div><span>\(g_2/g_1\)</span><button>1</button><button>2</button><button>3</button><output aria-live="polite"></output></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
+  <aside class="notes">原课件第 53 页，教材第 77 页。先用半转不变性定位，再用质量矩证明。环的明暗表示金属反光。均匀球、长方体也有中心对称性。两箭头从各自原点指向同一质心。双球按质点处理，杆质量忽略，重力箭头共用比例尺。通常地面附近小物体可近似使用匀强重力场。末步是夸张的平行力模型，G 只表示当前姿态下合力作用线与杆的交点，不能把它当作一般非均匀场中固连于物体的点。切回 1 验证极限情形。</aside>
 </section>
 </div></div>
 <script type="module" src="./flight.js"></script>

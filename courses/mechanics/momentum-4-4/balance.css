@@ -1,0 +1,21 @@
+#mass-4-4-04{background:radial-gradient(ellipse at 28% 49%,#154153,#081d2d 42%,#061320 78%);color:#f6f0e1}
+.balance{inset:48px 80px 55px;display:block;font:41px/1.5 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.ba-art{position:absolute;left:0;top:31px;width:750px}
+.ba-art text{font:italic 38px "KaTeX_Math",serif;fill:#fff3d7}
+.ba-copy{position:absolute;left:778px;right:0;top:82px;height:560px}
+.ba-copy>div{height:100%;flex-direction:column;justify-content:space-evenly;align-items:flex-start;text-align:left}
+#mass-4-4-04 h1{font:700 66px/1.36 "Noto Serif CJK SC",serif;color:#fff4dc;letter-spacing:2px;margin:0}
+.balance strong{font-weight:400;color:#ffcf88}
+.balance .katex,.balance .katex *{color:inherit}
+.balance .katex{font-size:1.04em}
+.ba-foot{position:absolute;inset:699px 0 0;border-top:1px solid #547687}
+.ba-foot>div{height:100%;align-items:center;justify-content:center;gap:26px;color:#aeedea}
+.ba-foot button{background:transparent;color:#fff4dc;font:38px "KaTeX_Main",serif;border:1px solid #6294aa;border-radius:32px;width:98px;height:62px;cursor:pointer}
+.ba-foot button[aria-pressed=true]{color:#08202d;background:#ffd08c}
+.ba-foot output{width:448px;text-align:left;color:#ffda9e;margin-left:36px}
+#ba-diam{transform:rotate(-28deg)}
+#mass-4-4-04:not([data-step="1"]) .ba-pair,
+#mass-4-4-04:not([data-step="2"]) .ba-origin,
+#mass-4-4-04[data-step="0"] .ba-center,
+#mass-4-4-04:is([data-step="3"],[data-step="4"]) .ba-ring,
+#mass-4-4-04:is([data-step="0"],[data-step="1"],[data-step="2"]) .ba-rod{display:none}
