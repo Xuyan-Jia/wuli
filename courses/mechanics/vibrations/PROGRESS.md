@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P20 已制作。下一页建议进入 §6.1.5 旋转矢量表示法。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
+§6.1 P01–P21 已制作。下一页建议按图 6.7(b) 补充速度与加速度的旋转矢量。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
 
 ## 对照资料
 
@@ -163,3 +163,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 117 页例 6.5。用最低点与端点两幅图确定能量，强调两根弹簧一伸一压都储能，按二次近似得到弹性势能 ka²θ²。撤去弹簧作用的极限回到单摆。末步将连接点从 0.2ℓ 下移至 0.8ℓ，分别从 5° 释放，比较频率和能量占比。移动连接点会重置时间，避免把改变约束的过程误读为自由振动。
 
 参考 [PhET 摆实验室](https://www.compadre.org/portal/items/detail.cfm?ID=8229)、[弹簧实验](https://www.compadre.org/portal/items/detail.cfm?ID=14757) 与[弹簧摆实验视频](https://www.youtube.com/watch?v=M1_56LgqcQc) 的参数控制与观察方式，运动方程按本题独立建立。参考[史密森尼伽利略摆钟模型](https://americanhistory.si.edu/collections/object/nmah_856876)与[宝玑座钟](https://www.rct.uk/collection/2767/floor-standing-clock)的支承结构和材质对比。装置与能量条均在本节本地绘制。
+
+## P21　匀速转动，投影也匀速吗？
+
+教材第 118 页图 6.7(a)，原课件第 25–26 页。把初始方向、当前方向及投影分步呈现。水平投影和曲线纵坐标等比例，末步切换初相 ±60°，先隐藏曲线再播放，区分同一位置的两种运动方向。
+
+参考[哈佛圆周运动投影实验](https://sciencedemonstrations.fas.harvard.edu/presentations/circular-motion-and-simple-harmonic-motion)、[演示视频](https://www.youtube.com/watch?v=J2gpEgjy1qg)、[交互单位圆](https://www.analyzemath.com/unitcircle/unit_circle_applet.html)与 [Physics High](https://www.physicshigh.com/shminteractive) 的运动和图像对照。借鉴[古根海姆康定斯基展览](https://www.guggenheim.org/wp-content/uploads/2021/10/guggenheim-press-kit-vasily-kandinsky-around-the-circle-20211005.pdf)的圆形构图与色块关系，金色标示辅助旋转，青色标示位移。图形和交互均在本节本地实现。

@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="./pendulum.css">
   <link rel="stylesheet" href="./compound.css">
   <link rel="stylesheet" href="./springpend.css">
+  <link rel="stylesheet" href="./rotor.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -1224,6 +1225,89 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 117 页例 6.5。摆球视为质点，取右偏为正。只保留能量中摆角的二次项，弹簧连接点的竖直位移是二阶小量，不改变这一阶的弹性势能。教材端点势能化简处 k² 应为 k，角速度取大小，最终频率与教材末式一致。图中能量条为各项占当前系统总能量的比例。第五步每次移动安装位置都让两侧支座同步调整，重新从 5° 静止释放，每次实验内安装位置保持不动。播放采用模拟时间 1 秒对应实际 1 秒。可比较相同时间内 0.2ℓ 和 0.8ℓ 两种设置的往返次数。</aside>
+</section>
+<section id="mv-6-1-21" data-background-color="#0c2030" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　21　　 旋转矢量表示法</header>
+  <h1>匀速转动，投影也匀速吗？</h1>
+  <svg class="rv21-orbit" viewBox="0 0 720 560" role="img" aria-label="矢量从正 x 轴逆时针转动。金色端点在圆周上运动，青色投影点沿水平直径往返。">
+    <defs>
+      <radialGradient id="rv21-light" cx=".32" cy=".21" r=".8"><stop stop-color="#fffdf1"/><stop offset=".52" stop-color="#ffd270"/><stop offset="1" stop-color="#c46726"/></radialGradient>
+      <radialGradient id="rv21-face"><stop stop-color="#21495b"/><stop offset="1" stop-color="#11303f"/></radialGradient>
+    </defs>
+    <circle cx="351" cy="278" r="210" fill="url(#rv21-face)" stroke="#a9c7c8" stroke-width="2"/>
+    <g fill="none">
+      <path id="rv21-ticks" stroke="#95b8bd" stroke-width="2"/>
+      <path d="M351 68V488" stroke="#7a989f" stroke-width="2" stroke-dasharray="6 9"/>
+      <path d="M45 278H662l-17 -9m17 9-17 9" stroke="#f9e9c8" stroke-width="3"/>
+      <path d="M546.39 114.04A255 255 0 0 0 458.77 46.89l11 15m-11-15 19 0" stroke="#ffd07a" stroke-width="4"/>
+      <path id="rv21-initial" stroke="#f6deac" stroke-width="3" stroke-dasharray="10 8"/>
+      <path id="rv21-angle" stroke="#ffc777" stroke-width="4"/>
+      <path id="rv21-guide" stroke="#a2ffed" stroke-width="3" stroke-dasharray="7 6"/>
+      <path id="rv21-span" stroke="#6be9d6" stroke-width="10"/>
+    </g>
+    <g fill="#ffefd2" text-anchor="middle" font-style="italic" font-size="41">
+      <text x="685" y="290">x</text><text id="rv21-origin" x="351" y="329">O</text>
+      <text x="96" y="330">−A</text><text x="600" y="330">A</text>
+      <text x="547" y="65" fill="#ffd07a">ω</text>
+    </g>
+    <g id="rv21-hand"><path d="M0 0H-185" stroke="#ffcd78" stroke-width="6"/><path d="M-176 -12L-204 0L-176 12Z" fill="#ffcd78"/></g>
+    <circle cx="351" cy="278" r="7" fill="#fff2cd"/>
+    <circle id="rv21-M" r="12" fill="url(#rv21-light)"/>
+    <circle id="rv21-P" cy="278" r="12" stroke="#082839" stroke-width="3" fill="#70fce4"/>
+    <g id="rv21-letters" font-size="41" font-style="italic">
+      <text id="rv21-ml" fill="#ffcd78">M</text><text id="rv21-pl" y="330" fill="#7bf2dc">P</text>
+      <text id="rv21-phi" x="426" y="237" fill="#ffd48d">φ</text>
+    </g>
+  </svg>
+  <div class="rv21-explain">
+    <div>
+      <h2>先定初相</h2>
+      <p>从 \(O\) 画一根长度为 \(A\) 的矢量，<br>端点记作 \(M\)。</p>
+      <p>从 \(x\) 轴正向量起，逆时针为正。<br>初始时刻的角度为 \(\varphi\)。</p>
+      <p>把 \(M\) 投影到 \(x\) 轴上，得到 \(P\)。</p>
+      <p class="rv21-cyan">\(x(0)=A\cos\varphi\)</p>
+    </div>
+    <div>
+      <h2>再让矢量匀速旋转</h2>
+      <p>虚线标出初始方向。经过时间 \(t\)，<br>矢量逆时针转过 \(\omega t\)。</p>
+      <p class="rv21-gold">\(\theta=\omega t+\varphi\)</p>
+      <p>投影点 \(P\) 的位移为</p>
+      <p class="rv21-cyan">\(x=A\cos(\omega t+\varphi)\)</p>
+      <p>矢量的长度是振幅，<br>旋转的角速度就是振动的角频率。</p>
+    </div>
+  </div>
+  <div class="rv21-lab">
+    <svg viewBox="0 0 785 540" role="img" aria-label="余弦曲线，横轴为时间，纵轴为投影点位移。青色实线记录已经过的时间。">
+      <g fill="none" stroke-width="2">
+        <path d="M90 68H710M90 488H710M245 68V488M400 68V488M555 68V488M710 68V488" stroke="#729398" stroke-dasharray="6 9"/>
+        <path d="M90 501V29l-8 16m8-16 8 16M70 278H754l-17 -8m17 8-17 8" stroke="#f4e6cb" stroke-width="3"/>
+        <path id="rv21-ref" stroke="#87acae" stroke-dasharray="10 10" stroke-width="4"/>
+        <path id="rv21-trace" stroke="#75f0d9" stroke-width="7"/>
+        <path id="rv21-timebar" stroke="#ffcc7c" stroke-width="3"/>
+        <path id="rv21-height" stroke="#76eddb" stroke-width="9"/>
+      </g>
+      <circle id="rv21-dot" r="11" fill="#82ffe6" stroke="#0c2030" stroke-width="3"/>
+      <g font-size="36" fill="#fff1d5" font-style="italic" text-anchor="middle">
+        <text x="53" y="39">x</text><text x="53" y="81">A</text><text x="44" y="500">−A</text>
+        <text x="51" y="291" font-style="normal">0</text><text x="768" y="262">t</text>
+        <text x="90" y="533" font-style="normal">0</text><text x="245" y="533">T/4</text><text x="400" y="533">T/2</text><text x="555" y="533">3T/4</text><text x="710" y="533">T</text>
+      </g>
+    </svg>
+    <div id="rv21-law">\(x=A\cos(\omega t+\varphi)\)　　 \(T=2\pi/\omega\)</div>
+    <div id="rv21-choices" data-no-advance>初相　<button id="rv21-pos">+60°</button><button id="rv21-neg">−60°</button></div>
+  </div>
+  <div class="rv21-caption">
+    <div>金色端点 \(M\)　<span class="rv21-cyan">青色投影 \(P\)</span></div>
+    <div>图中 \(\varphi=60^\circ\)，转过 \(90^\circ\)。</div>
+    <div>投影过原点最快，到端点时速率为零。</div>
+    <div><span id="rv21-prompt"></span></div>
+  </div>
+  <div class="rv21-controls" data-no-advance>
+    <button id="rv21-play">播放</button><input type="range" id="rv21-clock" min="0" max="1200" value="0" aria-label="一周期内的时间游标">
+    <output id="rv21-time"></output><output id="rv21-value"></output><button id="rv21-reset">复位</button>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 118 页图 6.7(a)，原课件第 25–26 页。端点 M 是辅助几何点，沿直径往返的 P 表示振动物体。第二步先看虚线初始方向，四分之一周期后相位为 150°，位移为负。第三步从初相 60° 开始，比较左图水平投影与右图同一时刻的纵坐标。演示一周期用 8 秒。第四步先猜，再切换初相，时间归零。+60° 时投影向左，−60° 时向右，初速度分别为负、正。追问如何从旋转矢量直接读出速度。</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>
