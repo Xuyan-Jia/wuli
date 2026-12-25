@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P15 已制作。下一页建议用时间曲线讨论动能与势能的周期。单摆、复摆及其小角度近似仍待讲授。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
+§6.1 P01–P16 已制作。下一页建议讨论周期平均动能与平均势能，区分瞬时等分与平均等分。单摆、复摆及其小角度近似仍待讲授。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
 
 ## 对照资料
 
@@ -133,3 +133,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 吴百诗上册第 116 页式 6.17、6.18。先以位移为横轴，沿同一条竖线读出动能和势能。让学生预测半振幅处的占比，再把球拖到另一侧验证对称性。下一页改用时间轴，区分势能抛物线和势能随时间的曲线。
 
 参考 [OpenStax](https://openstax.org/books/college-physics-2e/pages/16-5-energy-and-the-simple-harmonic-oscillator)、[oPhysics](https://ophysics.com/w1.html) 和 [Energy Skate Park 演示](https://www.youtube.com/watch?v=0N134Nria3Q)，把读能量条的操作移入势能图。借鉴 [Kelly《Green Curves》](https://www.moma.org/collection/works/109764) 的曲线分色和 [Albers 的色彩研究](https://www.sfmoma.org/artwork/79.122/)，用两种深色衬托亮色读数。全部以本地 SVG 与解析式实现。
+
+## P16　振子往返一次，势能起伏几次？
+
+吴百诗上册第 116 页图 6.6、式 6.17。沿用 P15 的理想弹簧振子与能量函数，将位移图与能量图按时间对齐。先预测半程变化，再逐条揭示势能与动能。用双游标检验任意相隔半周期的状态，最后以降幂公式说明最小正周期。一般初相只使曲线平移。
+
+参考 [The Physics Classroom 弹簧实验](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Waves-and-Sound/Mass-on-a-Spring/Exercise-2/MassOnaSpring2.pdf?lang=en-US)、[Mount Royal 能量演示](https://modularphysics.mtroyal.ca/map/Classes/info/shm/springEnergy/showme.html) 和 [Khan Academy 图像教学](https://www.youtube.com/watch?v=zJtCmpH--70)，将预测与检验放在同一页。借鉴 [Bridget Riley《Current》](https://www.moma.org/collection/works/79998) 的线条节奏和 [Anni Albers《Tapestry》](https://www.moma.org/collection/works/2613) 的经纬组织，以纵向游标贯穿曲线。图形和交互均为本地实现。

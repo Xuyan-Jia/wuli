@@ -1,0 +1,24 @@
+#mv-6-1-16{--tw-font:"Songti SC","Noto Serif CJK SC",serif;color:#fff4df;background:linear-gradient(105deg,#10232f 60%,#12323d);font:40px/1.48 Georgia,"Times New Roman",var(--tw-font)}
+#mv-6-1-16 header{position:absolute;top:37px;left:65px;font-size:29px;color:#abccc9}
+#mv-6-1-16 h1{position:absolute;top:86px;left:60px;font:700 66px/1.35 var(--tw-font)}
+#mv-6-1-16 .tw-plot{position:absolute;left:33px;top:191px;width:945px;height:550px;font-size:36px}
+#mv-6-1-16 .tw-notes{position:absolute;left:1008px;top:200px;width:568px}
+#mv-6-1-16 .tw-notes>div{display:none}
+#mv-6-1-16[data-beat="0"] .tw-notes>div:first-child,#mv-6-1-16[data-beat="1"] .tw-notes>div:nth-child(2),#mv-6-1-16[data-beat="2"] .tw-notes>div:nth-child(3),#mv-6-1-16[data-beat="3"] .tw-notes>div:nth-child(4){display:block}
+#mv-6-1-16 h2{font:700 47px/1.5 var(--tw-font);border-bottom:2px solid #6b8f95;padding-bottom:12px}
+#mv-6-1-16 .tw-notes p{margin-top:24px}
+#mv-6-1-16 .tw-orange{color:#ffb16d}
+#mv-6-1-16 .tw-blue{color:#71eadb}
+#mv-6-1-16 .tw-tools{position:absolute;top:778px;left:68px;display:flex;align-items:center;gap:20px}
+#mv-6-1-16 button{font:40px/1.5 var(--tw-font);color:#ffdfac;background:transparent;border:2px solid #a69b83;padding:0 18px;cursor:pointer}
+#mv-6-1-16 button:hover,#mv-6-1-16 button[aria-pressed=true]{background:#ffdcab;color:#172c33}
+#tw-time{width:384px;accent-color:#ffb472;cursor:pointer}
+#tw-read{width:215px;text-align:center;font-size:36px}
+#mv-6-1-16 .tw-vote{position:absolute;left:92px;top:499px}
+#mv-6-1-16 .tw-vote button{margin:24px 28px 24px 0}
+#tw-hint{display:block;color:#78e7d9}
+#mv-6-1-16[data-beat="0"] #tw-scale{transform:translateY(-253px)}
+#mv-6-1-16[data-beat="0"] .tw-energy,#mv-6-1-16[data-beat="0"] .tw-motion,#mv-6-1-16[data-beat="1"] .tw-motion,#mv-6-1-16:not([data-beat="0"]) .tw-vote,#mv-6-1-16:not([data-beat="3"]) #tw-b,#mv-6-1-16:not([data-beat="3"]) #tw-pair,#mv-6-1-16[data-beat="3"] #tw-line{display:none}
+#mv-6-1-16[data-beat="0"] #tw-t{transform:translateY(-89px)}
+#tw-time{color-scheme:dark}
+#mv-6-1-16 .tw-vote button[aria-pressed=true]{box-shadow:0 4px #78e7d9}
