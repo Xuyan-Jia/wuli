@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P07，§4.3 与 §4.4 待发布，§4.4 是选学。下一页按原课件第 36–37 页，求匀速装煤列车的牵引力。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 与 §4.4 待发布，§4.4 是选学。下一页进入 §4.3 质点系的动量守恒定律，对应原课件第 38–39 页。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -199,3 +199,14 @@
 
 - [落链实验视频](https://www.youtube.com/watch?v=bG7oOWfndpo)、[交互实验](https://sandboxphysics.com/labs/falling-chain-scale/)、[Wesleyan 演示](https://physicsdemos.site.wesleyan.edu/home/mechanics/1q/1q20-60-falling-chain/)启发先预测再读秤、让示数与曲线联动的设计。[Hamm 与 Géminard 的实验](https://arxiv.org/abs/1005.2887)提醒区分理想模型和实际链节的弯曲效应。
 - [Dieter Rams 的 HW1 秤](https://www.moma.org/collection/works/3850)、[Ladislav Sutnar 的目录设计](https://www.moma.org/collection/works/129024)和 [Marey 连续摄影](https://www.metmuseum.org/art/collection/search/265892)启发独立读数窗、同轴比较和释放位置标记。链条、秤和图像均为本节原创矢量绘制。
+
+## §4.2 P08　列车匀速装煤，需要多大牵引力？（选讲）
+
+对应参考课件第 36–37 页，承接教材印刷页 70 的质点系动量定理。此例兼顾水平动量输入和竖直冲击，故本页只选这一题。与 P05 的接雨车比较，先问去掉阻力后能否不牵引。记被牵引车列和已装煤总质量为 M，机车不在系统内。每次比较都把即将加入的同一小份煤包括在初末态内。向下、向左分别取正。理想化处理煤的入车过程，忽略飞溅和车内相对运动。竖直动量变化率是 −αv₁，轨道支持力比 Mg 多 αv₁。水平动量变化率为 αv₂，故牵引力为 αv₂ + μ(Mg + αv₁)。μ 是题设等效阻力系数。动量和力的箭头均只示方向。
+
+末步固定 M=5000 kg、α=1000 kg/s、v₂=1 m/s 和 g=10 m/s²，比较 v₁ 从 1 到 10 m/s 的瞬时工况。用两段同尺度色条分别编码 αv₂ 和 μN。μ=0 时无论落速如何都需要 1000 N。恢复 μ=0.02 后，每增加 1 m/s 的竖直入车速率，所需牵引力增加 20 N。默认 v₁=5 m/s 时，N=55 kN，f=1100 N，F=2100 N。
+
+### 教学与美术参考
+
+- [IIT Guwahati 变质量讲义](https://www.iitg.ac.in/physics/fac/saurabh/ph101/Lecture6.pdf)、[Glidepath Science 输送带交互模型](https://glidepathscience.org/simulations/variable-mass-systems/)与[矿区列车装煤视频](https://www.youtube.com/watch?v=9ObLkRVFGTg)启发装入前后切换和控制变量实验。
+- [美国国会图书馆装煤塔照片](https://www.loc.gov/item/2018652543/)、[芝加哥艺术博物馆 Charles Sheeler 专题](https://archive.artic.edu/sheeler/overview.html)与 [MoMA 卡桑德尔铁路海报](https://www.moma.org/collection/works/105963/)用于研究工业剪影、斜向桁架与连续车列。装煤场景、受力图和力的色条均用本节 SVG 原创绘制，无外部媒体依赖。

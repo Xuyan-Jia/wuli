@@ -1,3 +1,4 @@
+import {bindFreight} from "./freight.js";
 import {bindLanding} from "./landing.js";
 import {bindChain} from "./chain.js";
 import {bindRain} from "./rain.js";
@@ -119,6 +120,7 @@ createSlides().then(deck=>{
   bindRain(deck);
   bindChain(deck);
   bindLanding(deck);
+  bindFreight(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;
