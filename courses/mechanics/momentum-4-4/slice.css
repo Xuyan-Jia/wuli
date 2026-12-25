@@ -1,0 +1,18 @@
+#mass-4-4-03{background:radial-gradient(ellipse at 27% 46%,#19394c,#0a2032 55%,#06131f);color:#f4f0df}
+.slice{inset:48px 80px 55px;display:block;font:41px/1.46 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+#mass-4-4-03 h1{font:700 66px/1.36 "Noto Serif CJK SC",serif;color:#fff5d9;letter-spacing:2px;margin:13px 0 0}
+.slice .katex,.slice .katex *{color:inherit}
+.slice .katex{font-size:1.03em}
+.sl-map{position:absolute;top:150px;left:0;width:760px;height:530px}
+.sl-map text{font:italic 42px Georgia,serif;text-anchor:middle;fill:#f4f3e0}
+.sl-copy{position:absolute;inset:142px 0 115px 788px}
+.sl-copy>div{display:none;flex-direction:column;justify-content:space-evenly;height:100%}
+.sl-copy strong,.sl-result{color:#ffd592;font-weight:600}
+.sl-foot{position:absolute;bottom:0;width:100%;border-top:1px solid #52768a}
+.sl-foot>*{display:none;align-items:center;justify-content:center;gap:23px;height:108px}
+.sl-foot button{cursor:pointer;font:40px "Zhuque Fangsong",serif;color:#ebf8ff;background:#103048;border:1px solid #95bacc;border-radius:8px;padding:3px 24px}
+.sl-foot button[aria-pressed=true]{background:#ffd592;color:#092034}
+#sl-n{width:825px;accent-color:#ffbf70;cursor:pointer;height:52px;margin-right:35px}
+#sl-read,#sl-count{font:47px "Noto Sans CJK SC",sans-serif;color:#ffdb9c;font-variant-numeric:tabular-nums}
+#sl-count{width:105px;text-align:center}
+.sl-foot>div>span{margin-left:46px}
