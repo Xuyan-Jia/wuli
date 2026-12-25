@@ -1,0 +1,32 @@
+#keep-4-3-01{background:radial-gradient(ellipse at 26% 52%,#143951,#071729 65%);color:#f6f1df}
+.orbit{inset:48px 80px 55px;display:block;font:41px/1.48 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.or-folio,.or-bar,.or-values{display:flex;align-items:center;justify-content:space-between}
+.or-folio{font:25px/1.45 "Noto Sans CJK SC",sans-serif;color:#c3dae5;letter-spacing:3px}
+.or-folio span+span{color:#ffd59a}
+#keep-4-3-01 h1{font:700 70px/1.36 "Noto Serif CJK SC",serif;color:#fff5d9;letter-spacing:2px;margin:13px 0 0}
+.or-sky{position:absolute;top:158px;left:0;width:748px;height:457px;isolation:isolate}
+.or-sky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.or-copy{position:absolute;inset:143px 0 111px 783px}
+.or-copy>div{flex-direction:column;justify-content:space-evenly;height:100%}
+.orbit .katex,.orbit .katex *{color:inherit}
+.orbit .katex{font-size:1.05em}
+.orbit .or-eq{font-size:46px}
+.orbit .or-gold{color:#ffce85}
+.or-caption{position:absolute;top:620px;left:0;width:748px;text-align:center;color:#c5e3ec;font-size:40px}
+.or-bar{position:absolute;inset:auto 0 0;height:101px;border-top:1.5px solid #7996a6;gap:32px}
+.orbit button{background:#0e3046;color:#eafaff;border:2px solid #80b8c9;border-radius:6px;cursor:pointer;padding:4px 25px 8px;font:40px/1.38 "Noto Sans CJK SC",sans-serif}
+.orbit button:hover{color:#071729;background:#b4e8f7}
+.orbit :focus-visible{outline:4px solid #ffe39b;outline-offset:3px}
+#or-clock{flex:1;min-width:0;height:46px;cursor:ew-resize;accent-color:#ffc673}
+.orbit output{font:44px KaTeX_Main,serif;font-variant-numeric:tabular-nums}
+#or-time{min-width:220px;text-align:center}
+.or-table{display:grid;grid-template-columns:1.12fr 1fr 1fr;align-items:center;text-align:right;line-height:1.5}
+.or-table>*:nth-child(3n+1){text-align:left}
+.or-table>*:nth-child(n+4):nth-child(-n+6){color:#ffcd83}
+.or-table>*:nth-child(n+7):nth-child(-n+9){color:#8adeff}
+.or-table>*:nth-child(n+10){border-top:2px solid #9dbac6;line-height:68px;align-self:stretch}
+.or-values{color:#ffcf83;font-size:44px}
+.orbit :is(.s0,.s1,.s2,.s3,.s4){display:none}
+#keep-4-3-01[data-step="0"] .or-sky{width:1440px;height:385px;top:147px}
+#keep-4-3-01[data-step="0"] .or-copy{inset:535px 0 111px;text-align:center}
+#keep-4-3-01[data-step="0"] .s0,#keep-4-3-01[data-step="1"] .s1,#keep-4-3-01[data-step="2"] .s2,#keep-4-3-01[data-step="3"] .s3,#keep-4-3-01[data-step="4"] .s4{display:flex}

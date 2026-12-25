@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 与 §4.4 待发布，§4.4 是选学。下一页进入 §4.3 质点系的动量守恒定律，对应原课件第 38–39 页。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01，§4.4 待发布（选学）。下一页衔接原课件第 40 页，讨论短时碰撞的近似守恒条件、惯性系与适用范围。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -210,3 +210,14 @@
 
 - [IIT Guwahati 变质量讲义](https://www.iitg.ac.in/physics/fac/saurabh/ph101/Lecture6.pdf)、[Glidepath Science 输送带交互模型](https://glidepathscience.org/simulations/variable-mass-systems/)与[矿区列车装煤视频](https://www.youtube.com/watch?v=9ObLkRVFGTg)启发装入前后切换和控制变量实验。
 - [美国国会图书馆装煤塔照片](https://www.loc.gov/item/2018652543/)、[芝加哥艺术博物馆 Charles Sheeler 专题](https://archive.artic.edu/sheeler/overview.html)与 [MoMA 卡桑德尔铁路海报](https://www.moma.org/collection/works/105963/)用于研究工业剪影、斜向桁架与连续车列。装煤场景、受力图和力的色条均用本节 SVG 原创绘制，无外部媒体依赖。
+
+## §4.3 P01　双星在转，什么没有变？
+
+教材印刷页 71 式（4.15）、（4.16），原课件第 38–39 页。开场只做一个判断，后面通过暂停和切换外场检验，不另加计算题。两颗星各自的动量都在改变，整体有非零的平动速度。先看分量相加，再由质点系动量定理给出合外力始终为零时的结论。最后只改变竖直方向的受力，让学生说出哪一分量仍然守恒。取固定惯性系，金蓝按星体区分，白点表示质心。轨迹细线展示一周期内的完整路径，亮线为已经过的部分。末步按钮比较从同一初态出发的两种情况。
+
+以每颗星的质量、绕质心轨道半径和圆周运动角速度为单位。每星质量为 1，间距为 2，取 G=4，彼此引力恰好提供单位向心加速度。相对质心位置为 ±(cos t, sin t)。质心位置为 (0.75t, −at²/2)，其中 a=0 或 0.08。两动量分别为 (0.75 ∓ sin t, −at ± cos t)，相加为 (1.50, −2at)。总动量以未舍入数值计算。切换后只改变共同加速度，理想均匀外场无梯度。光晕与星体大小不作测量。下一页需区分全过程严格守恒、首末动量相等和短时近似守恒。
+
+### 教学与美术参考
+
+- [ESO 双星轨道视频](https://www.eso.org/public/videos/cs0007c/)、[Mount Royal 双星交互模型](https://modularphysics.mtroyal.ca/map/Classes/info/energy/OrbitApplet/normal/showme.html)、[PhET 碰撞实验室](https://phet.colorado.edu/en/simulations/collision-lab)启发相对绕转、动量箭头与分量表的同步对照。
+- [康定斯基《几个圆》](https://www.guggenheim.org/artwork/1992)和 [Marey 飞鸟连续摄影](https://www.metmuseum.org/art/collection/search/286544)启发明暗、冷暖与等时采样点。轨迹、箭头和星空均由本节 SVG 绘制，无外部依赖媒体。
