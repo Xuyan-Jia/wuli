@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="./balance.css">
 <link rel="stylesheet" href="./prism.css">
 <link rel="stylesheet" href="./wire.css">
+<link rel="stylesheet" href="./dome.css">
 </head>
 <body>
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -432,6 +433,65 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
   <aside class="notes">原课件第 55 页。强调铁丝只有弧线，直径没有质量。先预测，再比较 30° 与 150° 的弧元，二者等高。滑杆用角度方便读数，计算弧长和积分时用弧度。青色弧元为放大示意，点取其中点。下图横轴是角度，上图横轴是位置，两图纵向比例尺不同。下图的面积是高度对角度的积分，不是半圆板面积。最后从等面积矩形读出平均值，回到开头的判断。</aside>
+</section>
+<section id="mass-4-4-07" data-step="0" data-background-color="#081320">
+  <div class="lesson-frame dome">
+    <div class="fl-folio"><span>第四章　冲量和动量</span><span>§4.4　质心　质心运动定理　·　选学</span></div>
+    <svg class="hm-map" viewBox="0 0 760 640" role="img" aria-label="实心半球的水平切片。黄色圆盘越接近球顶越小。质心在对称轴上，距底面八分之三个半径。">
+      <defs>
+        <radialGradient id="hm-stone" cx=".26" cy=".2" r=".81">
+          <stop stop-color="#c0fff2"/><stop offset=".19" stop-color="#69d0cb"/><stop offset=".46" stop-color="#308da5"/><stop offset=".81" stop-color="#253353"/><stop offset=".96" stop-color="#422d53"/><stop offset="1" stop-color="#965778"/>
+        </radialGradient>
+        <linearGradient id="hm-rim"><stop stop-color="#76e4ed"/><stop offset=".52" stop-color="#b7fff0"/><stop offset="1" stop-color="#fbacba"/></linearGradient>
+        <linearGradient id="hm-gold" x2=".7" y2="1"><stop stop-color="#ff9d58"/><stop offset=".48" stop-color="#fff0ae"/><stop offset="1" stop-color="#ffa25d"/></linearGradient>
+        <radialGradient id="hm-aura"><stop stop-color="#6de7fa" stop-opacity=".52"/><stop offset="1" stop-color="#68bed9" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="380" cy="515" rx="375" ry="125" fill="url(#hm-aura)"/>
+      <ellipse cx="380" cy="470" rx="300" ry="84" fill="#172f49" stroke="#72c9d3" stroke-dasharray="6 6" stroke-width="2"/>
+      <path id="hm-surface" d="M80 470A300 300 0 0 1 680 470A300 84 0 0 1 80 470Z" fill="url(#hm-stone)" stroke="url(#hm-rim)" stroke-width="3"/>
+      <g id="hm-stack" fill="none" stroke="url(#hm-rim)" stroke-width="1.6"></g>
+      <path d="M80 470A300 84 0 0 0 680 470" stroke="url(#hm-rim)" stroke-width="3" fill="none"/>
+      <path d="M380 470V96M80 470H680" stroke="#daedf8" stroke-width="2" stroke-dasharray="8 6"/>
+      <path d="M380 78l-7 20h14Z" fill="#daedf8"/>
+      <text x="400" y="101">y</text>
+      <g class="hm-cut">
+        <ellipse id="hm-side" cx="380" fill="#c66e43" stroke="#ffc584" stroke-width="2"/>
+        <ellipse id="hm-disc" cx="380" fill="url(#hm-gold)" stroke="#fff1c2" stroke-width="3"/>
+        <path id="hm-tri" stroke="#122f42" stroke-width="5" fill="none"/>
+        <path id="hm-outline" stroke="#152638" stroke-width="6" fill="none"/><path id="hm-trace" fill="none" stroke="#fff9df" stroke-width="2.7"/>
+        <path id="hm-right" fill="none" stroke="#162e3b" stroke-width="2.5"/>
+        <text id="hm-r">r</text><text id="hm-radius">R</text><text id="hm-y" x="336">y</text>
+      </g>
+      <g class="hm-level">
+        <path d="M112 326H652" stroke="#e2f7ff" stroke-width="2" stroke-dasharray="7 7"/>
+        <text x="670" y="338">R/2</text>
+        <g id="hm-guess"><path d="M188 0H380" stroke="#ffb98e" stroke-width="3"/><circle r="12" cx="380" stroke="#ffb98e" stroke-width="4" fill="none"/></g>
+      </g>
+      <g class="hm-final">
+        <path d="M380 362H538" stroke="#8affeb" stroke-width="3"/>
+        <text x="550" y="375" style="fill:#96ffef">C</text>
+        <circle cx="380" cy="362" r="9" fill="#8affeb" stroke="#122637" stroke-width="2"/>
+      </g>
+      <text id="hm-origin" x="335" y="510">O</text>
+      <circle cx="380" cy="470" r="7" stroke="#122a3b" stroke-width="3" fill="#fff9df"/>
+    </svg>
+    <div class="hm-copy">
+      <div><h1>半球的质心有多高？</h1><span>半径为 \(R\) 的均匀实心半球，<br>底面圆心为 \(O\)。</span><span>绕竖直轴旋转，质量分布不变。<br>质心一定在这条轴上。</span><strong>它在半高处，还是偏向一端？</strong></div>
+      <div><h1>把半球切成薄圆盘</h1><span>从底面向上量，在高度 \(y\) 处<br>取厚度为 \(\mathrm dy\) 的水平薄片。</span><span>由轴截面内的直角三角形，</span><strong>\(r^2+y^2=R^2\)</strong><span>圆盘面积 \(A(y)=\pi(R^2-y^2)\)。</span></div>
+      <div><h1>等厚的薄片一样重吗？</h1><span>半球的体密度 \(\rho\) 处处相同。<br>每片的质量取决于它的体积。</span><span>\(\mathrm dV=A(y)\,\mathrm dy\)</span><strong>\(\mathrm dm=\rho\pi(R^2-y^2)\,\mathrm dy\)</strong></div>
+      <div><h1>按质量求平均高度</h1><span>每个薄圆盘的质心都在轴上。</span><span>\(\displaystyle M=\rho\cdot\frac{2}{3}\pi R^3\)</span><span>\(\displaystyle y_C=\frac{1}{M}\int_0^R y\,\rho\pi(R^2-y^2)\,\mathrm dy\)</span><strong>\(\displaystyle \phantom{y_C}=\frac{3}{2R^3}\left[\frac{R^2y^2}{2}-\frac{y^4}{4}\right]_0^R\)</strong></div>
+      <div><h1>质心偏向底面</h1><span>\(\displaystyle y_C=\frac{3}{2R^3}\cdot\frac{R^4}{4}\)</span><strong>\(\displaystyle y_C=\frac{3R}{8}\)</strong><span>取关于半高对称的等厚薄片，<br>下层更重。每一对的质心都<br>在半高以下。</span></div>
+    </div>
+    <div class="hm-foot">
+      <div><label for="hm-mark">预测高度</label><input type="range" id="hm-mark" min="0" max="40" value="20"><output for="hm-mark" id="hm-pred"></output></div>
+      <div>圆盘越靠近球顶，半径 \(r\) 怎样变化？</div>
+      <div><label for="hm-pos">移动切片</label><input type="range" id="hm-pos" min="1" max="9" value="6"><output for="hm-pos" id="hm-read"></output></div>
+      <div>积分下限是底面，上限是球顶。为什么体密度会约掉？</div>
+      <div><span id="hm-answer"></span><span>质心高度　\(0.375R\)</span></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
+  <aside class="notes">原课件第 56–57 页。橙色空圈允许学生先猜，末步与青色实点比较。底面圆心也是球心。图为正投影，半透明显示内部以显示实心体的水平圆盘，投影后的椭圆代表圆，薄片厚度夸张。滑杆的面积读数以底面积为单位。可对比 0.2R 与 0.8R，等厚微元的质量比为 0.96 比 0.36。提醒学生与上一页等角度等质量的铁丝对比。最后用关于半高成对的薄片复核方向。均匀实心半球的结论不适用于薄球壳。</aside>
 </section>
 </div></div>
 <script type="module" src="./flight.js"></script>
