@@ -1,0 +1,26 @@
+#keep-4-3-05{background:#f7f3e8;color:#142e40}
+.launch{inset:48px 80px 55px;display:block;font:41px/1.5 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.ln-folio{display:flex;justify-content:space-between;font:25px/1.45 "Noto Sans CJK SC",sans-serif;letter-spacing:3px;color:#345365}
+.ln-folio span+span,.ln-copy strong{color:#ad371b}
+#keep-4-3-05 h1{font:700 68px/1.36 "Noto Serif CJK SC",serif;color:#142e40;letter-spacing:2px;margin:13px 0 0}
+.launch .katex,.launch .katex *{color:inherit}
+.launch .katex{font-size:1.06em}
+.ln-stage{position:absolute;left:0;top:150px;width:748px;height:550px}
+.ln-stage text{font:italic 43px Georgia,serif;fill:#142e40;text-anchor:middle}
+.ln-copy{position:absolute;inset:153px 0 123px 782px}
+.ln-copy>div{display:none;flex-direction:column;justify-content:space-evenly;height:100%}
+.ln-copy strong{font-weight:600}
+.ln-copy .ln-answer{font-size:49px;color:#096454}
+.ln-read{display:flex;align-items:center;justify-content:space-between}
+.ln-read output,#ln-angle{font:40px "Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+.ln-read:nth-child(3),.ln-key b:first-child{color:#b33515}
+.ln-read:nth-child(4),.ln-key b:nth-child(2){color:#126e9a}
+.ln-read:nth-child(5),.ln-key b:last-child{color:#08705c}
+.ln-bottom{position:absolute;bottom:0;width:100%;border-top:1px solid #859696}
+.ln-bottom>*{display:none;align-items:center;justify-content:center;height:99px}
+.ln-bottom .ln-key{gap:110px}
+.ln-key b{font-weight:600}
+.ln-bottom button{cursor:pointer;background:#173e55;border:0;border-radius:8px;color:#fff9e6;font:40px "Zhuque Fangsong",serif;padding:5px 20px;margin-left:24px}
+#ln-angle{text-align:center;width:123px}
+#ln-dial{width:790px;accent-color:#b33515;cursor:pointer;height:52px}
+#ln-theta{paint-order:stroke;stroke:#f7f3e8;stroke-width:7px}

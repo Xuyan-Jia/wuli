@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P04，§4.4 待发布（选学）。下一页衔接原课件第 43–44 页，区分相对速度与对地速度。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P05，§4.4 待发布（选学）。下一页衔接原课件第 45–46 页，讨论可移动半圆槽上的相对运动。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -239,3 +239,9 @@
 原课件第 42 页。先判断方向，再在最低点联立水平动量与机械能方程，最后改变车球质量比，对比位移。地面系中球心走椭圆弧。各次实验对齐系统初始质心的水平坐标。时间由能量积分反解，非匀速扫角。
 
 参照 [摆车实验视频](https://www.youtube.com/watch?v=KDUqxEVM4uQ)、[myPhysicsLab 车摆模拟](https://www.myphysicslab.com/pendulum/cart-pendulum-en.html)、[Cartpole Balance](https://cuyo.ai/engineering/cartpole) 的运动观察与交互方式，取 [Calder《Spider》](https://www.moma.org/collection/works/81431) 的悬挂线条和 [施莱默舞台造型](https://germanhistorydocs.org/en/weimar-germany-1918-1933/oskar-schlemmer-triadic-ballet-costumes-from-the-revue-wieder-metropol-1926.pdf) 的几何色块。无驱动、无阻尼，离线原创图形。
+
+## §4.3 P05　球斜着抛出，车退得多快？
+
+原课件第 43–44 页。用光滑轨道上的抛球车讲解反冲，区分速度矢量与速率。最后固定质量比和相对速率，改变仰角，核对三项水平分量和竖直抛出极限。
+
+参考 [马里兰大学小车演示](https://lecdem.physics.umd.edu/tools-and-resources/lecdem-blog/550-demo-highlight-funnel-cart-1-blog.html)、[抛物反冲视频](https://www.youtube.com/watch?v=OgKsuWl3b08)、[相对速度交互模拟](https://www.newtonsplayground.com/relative-motion) 的观察方法，结合 [Lissitzky 图形分析](https://www.museothyssen.org/sites/default/files/document/2023-02/03_El%20Lissitzky_OpenWindows_12.pdf) 与 [NASA 图形手册](https://www.nasa.gov/image-article/nasa-graphics-standards-manual/) 的方向构图和色彩区分。原创矢量图，无外部依赖。
