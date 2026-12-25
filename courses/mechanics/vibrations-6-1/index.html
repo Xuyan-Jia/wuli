@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="./springs.css">
   <link rel="stylesheet" href="./initial.css">
   <link rel="stylesheet" href="./guess.css">
+  <link rel="stylesheet" href="./example.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -628,6 +629,73 @@
     <div data-no-advance><button id="gs-play">同步检验</button><input type="range" min="0" max="100" step=".1" id="gs-time" value="0" aria-label="两图的共同周期进度百分比"><span>初相相差 \(\pi\)。同周期、等振幅时，位移互为相反数。</span></div>
   </div>
   <aside class="notes">教材第 113 页想想看 6.6。取 A、ω 为正，两图各自归一化，横向均画 4/3 周期。第二步可分别选角，虚线表示候选解，重复点击可取消。图 a 的两个候选角余弦均为 −1/2，速度为正，故选 −2π/3（等价于 4π/3）。图 b 的两个候选角余弦均为 1/2，速度为负，故选 π/3。初相均可加 2kπ。题目没有要求两振动同频；最后用相同周期与振幅作图核验，不由初相差推断任意两振动始终反相。</aside>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+</section>
+<section id="mv-6-1-13" data-background-color="#081d2a" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　 13　　 教材例 6.1</header>
+  <h1>同一段振动，两个计时起点</h1>
+  <div class="ex-data">\(A=12\,\mathrm{cm}\)　　 \(T=2\,\mathrm{s}\)　　 \(x_0=6\,\mathrm{cm}\)　　 \(v_0\gt0\)</div>
+  <svg class="ex-map" viewBox="0 0 890 505" role="img" aria-label="上方为振子的实际运动，下方为位移时间图。第二把时间尺从向左过零的一刻开始计时。">
+    <defs>
+      <radialGradient id="ex-orb" cx=".3" cy=".2" r=".85"><stop stop-color="#fffada"/><stop offset=".45" stop-color="#ffc873"/><stop offset="1" stop-color="#b44d1c"/></radialGradient>
+      <pattern id="ex-grid" x="88" y="166" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H60" stroke="#42616e" stroke-width="1.4" fill="none"/></pattern>
+    </defs>
+    <path d="M88 67H846l-14-6m14 6-14 6M88 56v22M448 56v22M808 56v22" stroke="#a2c0c6" stroke-width="3" fill="none"/>
+    <g text-anchor="middle"><text x="88" y="115">−12</text><text x="448" y="115">0</text><text x="808" y="115">12</text></g>
+    <text x="855" y="76">x</text><text x="10" y="145" font-size="27">x / cm</text>
+    <path id="ex-vector" fill="#ffce85"/>
+    <circle id="ex-bead" cy="67" r="20" fill="url(#ex-orb)" stroke="#ffe5b2" stroke-width="2"/>
+    <rect x="88" y="166" width="720" height="240" fill="url(#ex-grid)" stroke="#4d6a73"/>
+    <path d="M88 420V138l-6 14m6-14 6 14M88 286H841l-14-6m14 6-14 6" fill="none" stroke="#a1b9c4" stroke-width="2.5"/>
+    <g text-anchor="end"><text x="69" y="176">12</text><text x="69" y="236">6</text><text x="69" y="296">0</text><text x="69" y="416">−12</text></g>
+    <g text-anchor="middle"><text x="88" y="450">0</text><text x="268" y="450">0.5</text><text x="448" y="450">1</text><text x="628" y="450">1.5</text><text x="808" y="450">2</text></g>
+    <text x="815" y="334">t / s</text>
+    <path id="ex-area" fill="#7fefde" opacity=".11"/>
+    <path id="ex-curve" stroke="#86ede0" fill="none" stroke-width="6"/>
+    <g id="ex-origin" fill="#ffcb82">
+      <path d="M388 154V463M88 463H816M208 454v18M568 454v18M748 454v18" fill="none" stroke="#ffcb82" stroke-width="3" stroke-dasharray="7 4"/>
+      <g text-anchor="middle"><text x="208" y="500">−0.5</text><text x="388" y="500">0</text><text x="568" y="500">0.5</text><text x="748" y="500">1</text></g>
+      <text x="790" y="500">τ / s</text>
+    </g>
+    <path id="ex-cursor" stroke="#fff5d7" stroke-width="2.5"/>
+    <circle id="ex-dot" r="11" fill="#ffc46f" stroke="#112d3d" stroke-width="3"/>
+  </svg>
+  <output id="ex-feedback"></output>
+  <div class="ex-tools" data-no-advance><button id="ex-run">播放</button><input id="ex-clock" type="range" min="0" max="240" step="1" aria-label="原计时进度，每格一百二十分之一秒"><output id="ex-read"></output><button id="ex-reset">复位</button></div>
+  <div class="ex-panel">
+    <div>
+      <h2>从初始状态出发</h2>
+      <p>物体沿 \(x\) 轴做简谐振动，<br>初始时向右运动。</p>
+      <p>①　求初相和振动方程。<br>②　求 \(0.5\,\mathrm s\) 时的位移、<br>　　 速度和加速度。<br>③　向左过零时重新计时，<br>　　 方程怎样变？</p>
+      <p>哪条曲线从起点向上走？</p>
+      <div data-no-advance><button id="ex-plus">\( +\pi/3 \)</button><button id="ex-minus">\( -\pi/3 \)</button></div>
+    </div>
+    <div>
+      <h2>①　初速度定方向</h2>
+      <p>\(\omega=2\pi/T=\pi\,\mathrm{rad/s}\)</p>
+      <p>\(\cos\varphi=6/12=1/2\)</p>
+      <p>\(v_0=-A\omega\sin\varphi\gt0\)<br>所以 \(\sin\varphi\lt0\)。</p>
+      <p>\(\varphi=-\pi/3\equiv 5\pi/3\pmod{2\pi}\)</p>
+      <p class="ex-eq">\(x=12\cos(\pi t-\pi/3)\,\mathrm{cm}\)</p>
+    </div>
+    <div>
+      <h2>②　经过四分之一周期</h2>
+      <p>\(t=0.5\,\mathrm s,\quad\theta=\pi/6\)</p>
+      <p>\(x=12\cos\theta=6\sqrt3\,\mathrm{cm}\)</p>
+      <p>\(v=-12\pi\sin\theta\)<br>\(\phantom{v}=-6\pi\,\mathrm{cm/s}\)</p>
+      <p>\(a=-\pi^2x\)<br>\(\phantom{a}=-6\sqrt3\pi^2\,\mathrm{cm/s^2}\)</p>
+      <p class="ex-eq">此时物体已折返，向左加速。</p>
+    </div>
+    <div>
+      <h2>③　向左过零，重新计时</h2>
+      <p>\(x=0,\ v\lt0\)，故新初相<br>\(\varphi'=\pi/2\)。</p>
+      <p>\(\pi t-\pi/3=\pi/2\)<br>首次向左过零在 \(t=5/6\,\mathrm s\)。</p>
+      <p>\(\tau=t-5/6\)　（时间用秒）</p>
+      <p class="ex-eq">\(x=12\cos(\pi\tau+\pi/2)\,\mathrm{cm}\)</p>
+      <p>拖动游标，比较两只钟。</p>
+    </div>
+  </div>
+  <aside class="notes">吴百诗上册例 6.1，第 113–114 页。两种候选曲线的初位移相同，轨道上保留题设向右的初速度。t、τ 取秒数。第一问初相与教材相差整周。第二问近似值 10.4 cm、−18.8 cm/s、−103 cm/s²。第三问 πt−π/3=π/2 给出第一次向左过零的 t=5/6 s。复位可回到各步指定时刻。播放用八秒演示两秒，箭头表示速度方向。追问 τ 为负有何含义？</aside>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 </section>
 </div></div>
