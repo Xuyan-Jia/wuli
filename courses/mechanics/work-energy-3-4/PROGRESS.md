@@ -24,3 +24,15 @@
 4. 比较同样长的两段。弹力大小随拉伸量线性增加，两段对位移的平均力大小为 10 N 和 30 N。弹性势能分别增加 1 J 和 3 J。一般式还适用于跨过原长的过程。追问从 −10 cm 到 +10 cm，弹力总功为零是否意味着每一段都不做功。
 
 [MIT 弹性势能视频](https://www.youtube.com/watch?v=_7JPHNCT1Qo)、[PhET 胡克定律活动](https://phet.colorado.edu/en/activities/6022) 与[中文弹簧势能演示](https://www.youtube.com/watch?v=Cc9jlWoayqA) 启发了力图和势能图的切换。参考 [Naum Gabo 的线构成雕塑](https://chazen.wisc.edu/collection/21692/linear-construction-in-space-number-2/) 的空间层次，分别绘制铜色簧圈的前后两面。图形和交互为本节原创，无外部媒体依赖。
+
+## P03 万有引力势能
+
+对应原课件第 35–36 页。只讨论地表及其外部，地球球对称，忽略自转和其他天体，近似固定地心。探测器视为质点，白点表示位置，图标放大。首图是指定路径示意，不表示只受引力的自由轨道。后图只选择位置，不模拟时间演化。
+
+1. 先预测：从 A 到 B，地心距增大，引力大小和引力势能会一起减小吗？势能属于地球与探测器组成的系统。
+2. 引力沿径向向内，弯路上也只有有符号的径向位移 dr 参与做功。沿弧线运动时，dr 不能换成路程元。积分结果只含始末地心距。
+3. 取无穷远为零点。对 −GMm/s² 从 r 积到无穷远，原函数为 GMm/s。负号来自向外移动时引力做负功。改变参考点会整体平移势能曲线，不改变势能差。
+4. 用地球半径 R 和正量 E₀ = GMm/R 作单位。探测器与图上标记共用地心距横坐标。依次看 R、2R、5R，引力大小为地表的 100%、25%、4%，势能为 −E₀、−0.5E₀、−0.2E₀。图只画到 5R，不把有限距离当作无穷远。
+5. 联结 P01。地表上方 h 处相对地表的势能差为 mgh/(1+h/R)。以精确值为分母，近似 mgh 的相对误差恰为 h/R。图中高度为半径的 1%，不是一般意义下地表实验的实际高度。
+
+[Georgia Tech 引力势能](https://physicsbook.gatech.edu/Gravitational_Potential_Energy)、[MIT 近地势能视频](https://www.youtube.com/watch?v=ThZH56PUwNc) 和 [NASA 太阳系交互展示](https://www.nasa.gov/interactives/) 启发了尺度切换与位置联动。参考 [NASA/JPL Grand Tour 海报](https://science.nasa.gov/wp-content/uploads/2023/09/grand_tour.pdf) 的色彩与空间构图。星空、地球、探测器和函数图均为原创矢量图，不依赖外部媒体。
