@@ -41,3 +41,9 @@
 - 配套课件第 36–38 页，吴百诗《大学物理》上册 §5.2。用过中点的垂直轴串联质量元、轴距与积分。取 3 kg、2 m 便于口算极限值。中点近似的独立校验式为 J_N = (ML²/12)(1 − 1/N²)。
 - [MIT 8.01 · Moment of Inertia of a Rod](https://www.youtube.com/watch?v=1AJbVRQTZlA) 和 [GeoGebra · Explore Riemann Sums](https://www.geogebra.org/m/XESHEDDC) 启发了取元与加密分段的演示。刻度和面积图共用同一根棒的位置坐标。
 - 视觉参考 [Bridget Riley · Elapse](https://www.clevelandart.org/art/1982.174) 的色带节奏与 [Josef Albers · Structural Constellation](https://www.moma.org/collection/works/80447) 的线性构成。图形和交互用本地 SVG 与 JavaScript 原创实现，无外部媒体依赖。
+
+## P08 · 转轴从中点移到棒端
+
+- 原课件第 38–41 页，沿用 P07 的均匀细棒。端轴取左端为原点，偏轴推导改以质心为原点。对称质量元配对消去一次项。末步滑块每格 0.05 m，对应不同的平行固定轴。
+- [MIT 8.01 · Parallel Axis Theorem](https://www.youtube.com/watch?v=r2Qb0vsxa8Y)、[GeoGebra · Parallel Axis Theorem](https://www.geogebra.org/m/wAyfVQuy) 用于研究移轴推导和参数实验。可请学生在两侧分别找到同一转动惯量，再比较相应轴距。
+- [大都会艺术博物馆 · Étienne-Jules Marey, Chronophotograph](https://www.metmuseum.org/art/collection/search/265892) 启发了深底多重曝光构图。SVG 绕选定位置作刚体旋转，弧线对应端点轨迹。各帧按等角度排列，仅用于比较几何关系。图形和交互均为原创，不加载站外资源。

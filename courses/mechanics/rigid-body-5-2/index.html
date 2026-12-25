@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./pairs.css">
   <link rel="stylesheet" href="./twins.css">
   <link rel="stylesheet" href="./slices.css">
+  <link rel="stylesheet" href="./pivot.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -423,6 +424,44 @@
   </div>
   <aside class="notes">上一页忽略了杆的质量。现在撤去配重，只看棒自身。沿棒取 x 轴，原点在中点。第一步请学生指出内外两段的中点，轴距分别为四分之一米和四分之三米。九倍只适用于中点近似，不能把它当成两段精确贡献之比。第二步按键加密分段。矩形宽为每段长度，高为中点的轴距平方，面积乘线密度就是该段的近似贡献。总面积乘线密度逐渐逼近转动惯量。第三步让分段长度趋于零。均匀细棒的线密度恒定，可以提出积分号。利用对称性，只积右半棒再乘二，原函数为 x 的三次方除以三。若换成非均匀棒，质量元要怎样改写？</aside>
   <div class="slices-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+</section>
+<section class="cover" id="rb-5-2-08" data-background-color="#0a2635" data-step="0">
+  <p id="pivot-folio">第五章　 /　 § 5.2　刚体绕定轴转动微分方程</p>
+  <h2 id="pivot-title">转轴从中点移到棒端</h2>
+  <p id="pivot-set">同一根均匀细棒，\(M=3\,\mathrm{kg}\)，\(L=2\,\mathrm m\)。各转轴均垂直纸面。</p>
+  <svg id="pivot-field" viewBox="0 0 840 510" role="img" aria-label="金色圆心为固定转轴，青色弧线表示棒端转过相同角度时的轨迹。"></svg>
+  <div class="pv-a">
+    <p id="pivot-start">轴过中点 \(C\)</p>
+    <p id="pivot-center">\(\displaystyle J_C=\frac{ML^2}{12}=1\,\mathrm{kg\,m^2}\)</p>
+    <p id="pivot-predict">换到左端 \(A\)，<br>转动惯量会变成原来的几倍？</p>
+    <p id="pivot-legend">金色圆心标出转轴，弧线记录棒端的轨迹。</p>
+  </div>
+  <div class="pv-b">
+    <p id="pivot-end">从左端 \(A\) 沿棒量出距离 \(r\)</p>
+    <p id="pivot-integral">\(\displaystyle J_A=\frac{M}{L}\int_0^L r^2\,\mathrm dr\)</p>
+    <p id="pivot-four">\(\displaystyle =\frac{ML^2}{3}=4J_C\)</p>
+    <p id="pivot-question">右端到轴的距离加倍了。其他位置到轴的距离也都加倍了吗？</p>
+  </div>
+  <div class="pv-c">
+    <p id="pivot-pair">从中点向左移 \(h\)</p>
+    <p id="pivot-sym">取坐标为 \(\pm x\) 的等质量元。</p>
+    <p id="pivot-cancel">\((x+h)^2+(x-h)^2\)<br>\(\quad=2x^2+2h^2\)</p>
+    <p id="pivot-odd">一次项成对抵消。</p>
+    <p id="pivot-sum">\(\displaystyle J_B=\int_{-L/2}^{L/2}(x+h)^2\,\frac{M}{L}\,\mathrm dx=J_C+Mh^2\)</p>
+  </div>
+  <div class="pv-d">
+    <p id="pivot-try">拖动滑块，寻找最小值。</p>
+    <p id="pivot-rule">\(\displaystyle J=J_C+Mh^2\)</p>
+    <p id="pivot-distance">两轴间距　<output id="pivot-h"></output></p>
+    <p id="pivot-read">转动惯量　<output id="pivot-j"></output></p>
+    <div id="pivot-controls" data-no-advance>
+      <input id="pivot-range" aria-label="沿棒选择转轴位置" type="range" min="-100" max="100" value="-50" step="5">
+      <div><button>左端</button><button>中点</button><button>右端</button></div>
+    </div>
+    <p id="pivot-conclusion">在这组平行轴中，过质心的轴对应的转动惯量最小。</p>
+  </div>
+  <div class="pivot-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">每幅图都是先固定转轴，再把棒转过同样的角度。残影按等角度绘制，不表示相同力矩下的等时位置。先请学生猜几倍。换到端点后，原来在左端的质量元反而到了轴上，不能说所有轴距都加倍。端轴积分得到四倍。第三步重新以质心 C 为原点，向右为正，轴 B 在 −h 处。标出的两小段各有质量 dm，到轴的距离为 |x+h| 和 |x−h|。每一对都增加 2h² dm，沿半棒把各对相加就是 Mh²。末步拖动滑块，每次选择一根新的固定轴，h 取非负值。可请学生寻找 J 等于 1.75 千克平方米的两个位置。所谓容易转动，指合外力矩相同时角加速度的大小更大。</aside>
 </section>
 </div></div>
 <script type="module" src="./door.js"></script>

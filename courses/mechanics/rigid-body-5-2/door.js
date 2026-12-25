@@ -1,3 +1,4 @@
+import {bindPivot} from "./pivot.js";
 import {bindSlices} from "./slices.js";
 import {bindTwins} from "./twins.js";
 import {bindPairs} from "./pairs.js";
@@ -58,3 +59,4 @@ bindGrain(deck);
 bindPairs(deck);
 bindTwins(deck);
 bindSlices(deck);
+bindPivot(deck);
