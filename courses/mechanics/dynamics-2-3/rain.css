@@ -1,0 +1,29 @@
+.rain {position:absolute;inset:0;overflow:hidden;color:#13353e;font:40px/1.55 "Noto Serif CJK SC",serif}
+#rain-land {position:absolute;inset:0;width:100%;height:100%}
+.rain-copy {position:absolute;left:84px;top:53px;width:842px}
+#rain-tag {font:27px/1.6 "Noto Sans CJK SC",sans-serif;letter-spacing:4px;color:#49656b}
+.reveal #rain-title {font:900 84px/1.4 "Noto Serif CJK SC",serif;letter-spacing:5px;margin:13px 0 30px}
+.reveal .rain-step h3 {font:700 47px/1.5 "Noto Serif CJK SC",serif;color:#a23324}
+.rain-step p {margin:30px 0}
+.rain-step,.rain-data,#rain-lens,#rain-source,#rain-arrows {display:none}
+.rain[data-step="0"] .rain-step:nth-child(3),.rain[data-step="1"] .rain-step:nth-child(4),.rain[data-step="2"] .rain-step:nth-child(5),.rain[data-step="3"] .rain-step:nth-child(6),.rain[data-step="4"] .rain-step:nth-child(7),
+.rain[data-step="2"] #rain-arrows,.rain:not([data-step="0"]) #rain-lens,
+.rain[data-step="3"] .rain-data,.rain[data-step="4"] .rain-data,
+.rain:is([data-step="1"],[data-step="3"],[data-step="4"]) #rain-source {display:block}
+#rain-assume,#rain-guess {margin:46px 0}
+.rain-votes,.rain-range {display:flex;gap:24px;align-items:center}
+.rain-votes button {font:43px/1.5 KaTeX_Main,serif;background:transparent;border:2px solid #275360;color:#13353e;padding:8px 28px;cursor:pointer}
+.rain-votes button:is(:hover,[aria-pressed=true]) {background:#193e4e;color:#fff6e6}
+#rain-six {font-size:47px;color:#a23324}
+#rain-motion,#rain-terminal {color:#006256}
+.rain[data-step="2"] p {margin:17px 0}
+#rain-lens {position:absolute;top:32px;right:68px;width:500px;color:#fff8dc;text-align:center}
+#rain-lens svg {display:block;width:500px;height:365px}
+#rain-reading {font:45px/1.3 KaTeX_Main,"Noto Serif CJK SC",serif;text-shadow:0 2px 6px #102f3e}
+#rain-source {position:absolute;left:92px;bottom:41px;font:26px KaTeX_Main,serif;color:#445b63}
+#rain-chart {display:block;width:810px;height:330px;overflow:visible}
+#rain-chart text {font:36px KaTeX_Main,serif;fill:#163f47}
+#rain-size+p,#rain-flat+p {margin:12px 0}
+#rain-dia {width:440px;accent-color:#aa3220;cursor:ew-resize}
+#rain-mm {font:44px KaTeX_Main,serif}
+.rain[data-step="1"] p {margin:22px 0}

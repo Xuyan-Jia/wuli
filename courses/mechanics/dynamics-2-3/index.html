@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./lift.css">
   <link rel="stylesheet" href="./mobile.css">
   <link rel="stylesheet" href="./settle.css">
+  <link rel="stylesheet" href="./rain.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -283,6 +284,82 @@
       <input id="sed-time" type="range" min="0" max="500" value="0" aria-label="时间，以时间常量的百分之一为单位">
       <output id="sed-read" for="sed-time"></output>
     </div>
+  </div>
+</section>
+<section id="dyn-2-3-04" data-background-color="#f5f1e6" aria-label="雨落有多快">
+  <div class="rain" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <canvas id="rain-land" width="3200" height="1800" aria-hidden="true"></canvas>
+    <div class="rain-copy">
+      <div id="rain-tag">§ 2.3　牛顿运动定律的应用</div>
+      <h2 id="rain-title">雨落有多快？</h2>
+      <div class="rain-step">
+        <h3 id="rain-q">一滴雨，从五百米高处落下。</h3>
+        <p id="rain-assume">假设雨滴从静止开始下落，<br>直径为 2 mm，周围空气静止。</p>
+        <p id="rain-guess">它落地时的速率更接近哪一个？</p>
+        <div class="rain-votes" data-no-advance data-prevent-swipe>
+          <button aria-pressed="false">6 m/s</button><button aria-pressed="false">30 m/s</button><button aria-pressed="false">100 m/s</button>
+        </div>
+      </div>
+      <div class="rain-step">
+        <h3 id="rain-free">如果只受重力</h3>
+        <p id="rain-given">取 \(g=9.8\,\mathrm{m/s^2}\)，由静止下落。</p>
+        <p id="rain-vac">\(v=\sqrt{2gh}\approx99\,\mathrm{m/s}\)</p>
+        <p id="rain-real">而在近地面的静止空气中，<br>直径 2 mm 的雨滴落下 500 m 后，<br>速率已很接近它的极限速度。</p>
+        <p id="rain-six">最接近 6 m/s。</p>
+      </div>
+      <div class="rain-step">
+        <h3 id="rain-forces">雨滴越落越快，阻力怎样变？</h3>
+        <p id="rain-down">向下为正，忽略空气浮力。</p>
+        <p id="rain-motion">\(m\dfrac{\mathrm dv}{\mathrm dt}=mg-R(v)\)</p>
+        <p id="rain-force">速度增大，阻力随之增大。<br>当两力平衡，雨滴就以恒定速度下落。</p>
+        <p id="rain-terminal">\(R(v_T)=mg\)</p>
+        <p id="rain-caution">毫米级雨滴通常不满足线性阻力模型。</p>
+      </div>
+      <div class="rain-step">
+        <h3 id="rain-size">大雨滴，落得快多少？</h3>
+        <p id="rain-measure">拖动滑杆，观察雨滴形状和极限速度。</p>
+      </div>
+      <div class="rain-step">
+        <h3 id="rain-flat">直径翻倍，速度也翻倍吗？</h3>
+        <p id="rain-compare">以直径 2 mm 的雨滴为参照。</p>
+      </div>
+      <div class="rain-data">
+        <svg id="rain-chart" viewBox="0 0 810 330" role="img" aria-label="雨滴极限速度随等体积球直径增大而上升，曲线逐渐变平"></svg>
+        <div class="rain-range" data-no-advance data-prevent-swipe>
+          <label for="rain-dia">直径</label>
+          <input type="range" min="0" max="26" step="1" value="8" id="rain-dia" aria-label="选择雨滴等体积球直径">
+          <output id="rain-mm" for="rain-dia"></output>
+        </div>
+      </div>
+    </div>
+    <div id="rain-lens">
+      <svg viewBox="0 0 500 365" role="img" aria-label="放大的雨滴剖面示意，小滴近球形，大滴底部趋平">
+        <defs>
+          <radialGradient id="rain-glass" cx=".48" cy=".17" r=".85">
+            <stop stop-color="#f1ffff"/><stop offset=".43" stop-color="#8fb5bc"/>
+            <stop offset=".66" stop-color="#244b5f"/><stop offset=".83" stop-color="#538396"/>
+            <stop offset="1" stop-color="#e4ffff"/>
+          </radialGradient>
+        </defs>
+        <g id="rain-drop">
+          <path id="rain-edge" stroke="#e5ffff" stroke-width="3" fill="url(#rain-glass)"/>
+          <ellipse cx="-37" cy="-53" rx="27" ry="10" transform="rotate(-29 -37 -53)" fill="white" opacity=".87"/>
+          <path d="M-65 40Q-15 75 44 52" fill="none" stroke="#def7f7" stroke-width="5" opacity=".65"/>
+        </g>
+        <g id="rain-arrows" stroke="#fff5cd" stroke-width="6" fill="none">
+          <path d="M250 97V12m-13 21 13-21 13 21M250 262V347m-13-21 13 21 13-21"/>
+          <g stroke="none" fill="#fff5cd" font-size="44" font-family="KaTeX_Math" font-style="italic">
+            <text x="282" y="66">R</text><text x="282" y="328">mg</text>
+          </g>
+        </g>
+      </svg>
+      <div id="rain-reading"></div>
+    </div>
+    <div id="rain-source">Gunn &amp; Kinzer · 1949</div>
   </div>
 </section>
 </div></div>
