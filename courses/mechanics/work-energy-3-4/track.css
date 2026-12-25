@@ -1,0 +1,22 @@
+#we-3-4-09{background:#faf4e5;color:#153949;font:40px/1.48 Georgia,"Noto Serif CJK SC",serif}
+#we-3-4-09 .tr-plate{width:880px;height:900px;background:radial-gradient(ellipse at 55% 40%,#173b4b,#091b2a)}
+#we-3-4-09 .tr-plate svg{display:block;width:880px;height:900px;max-width:none;max-height:none;margin:0}
+#we-3-4-09 .tr-plate text{fill:#ffedc7;stroke:#102839;stroke-width:8;stroke-linejoin:round;paint-order:stroke;text-anchor:middle;font:italic 46px Georgia,"Noto Serif CJK SC",serif}
+#we-3-4-09 #tr-meter text,#we-3-4-09 #tr-note,#we-3-4-09 #tr-drop text{font:40px Georgia,"Noto Serif CJK SC",serif}
+#we-3-4-09 #tr-meter #tr-K{fill:#103944;stroke:none;font-weight:bold}
+#we-3-4-09 .tr-copy{position:absolute;top:45px;left:930px;width:621px}
+#we-3-4-09 header{display:flex;justify-content:space-between;border-bottom:2px solid #789395;font:30px/1.5 "Noto Sans CJK SC",sans-serif;padding-bottom:13px}
+#we-3-4-09 h1{font-size:59px;margin:22px 0;color:#103c51}
+#we-3-4-09 p,#we-3-4-09 article>div{margin:17px 0;text-wrap:pretty}
+#we-3-4-09 .katex{font-size:1.08em}
+#we-3-4-09 article>div{color:#a33316}
+#we-3-4-09 article .tr-key{color:#00615e;border-top:2px solid #789395;padding-top:21px}
+#we-3-4-09 label{display:flex;justify-content:space-between}
+#we-3-4-09 input{width:100%;height:46px;margin:10px 0;accent-color:#ae3619;cursor:pointer}
+#we-3-4-09 article,#we-3-4-09:not([data-track="0"]) #tr-drop,#we-3-4-09:not([data-track="1"]) #tr-forces,#we-3-4-09:is([data-track="0"],[data-track="1"]) #tr-meter,#we-3-4-09:is([data-track="2"],[data-track="3"]) #tr-arc{display:none}
+#we-3-4-09[data-track="0"] article:nth-child(2),#we-3-4-09[data-track="1"] article:nth-child(3),#we-3-4-09[data-track="2"] article:nth-child(4),#we-3-4-09[data-track="3"] article:nth-child(5){display:block}
+#we-3-4-09[data-track="1"] :is(#tr-rim,#tr-marks){opacity:.23}
+#we-3-4-09 #tr-f{fill:#ffa37e}
+#we-3-4-09 #tr-v{fill:#a4e0ff}
+#we-3-4-09 #tr-N{fill:#8df3dd}
+#we-3-4-09 #tr-G{fill:#ffdc74}

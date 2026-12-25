@@ -1,3 +1,4 @@
+import {mountTrack} from "./track.js";
 import {mountHaul} from "./haul.js";
 import {mountWell} from "./well.js";
 import {mountGradient} from "./gradient.js";
@@ -47,3 +48,4 @@ mountCurve(deck);
 mountGradient(deck);
 mountWell(deck);
 mountHaul(deck);
+mountTrack(deck);

@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./gradient.css">
 <link rel="stylesheet" href="./well.css">
 <link rel="stylesheet" href="./haul.css">
+<link rel="stylesheet" href="./track.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -793,6 +794,110 @@
         <output id="haul-total"></output>
       </div>
       <p class="haul-key"><output id="haul-heat"></output>已算势能变化，就不再加重力功。</p>
+    </article>
+  </div>
+</section>
+<section id="we-3-4-09" data-track="0" aria-label="圆弧滑道上的摩擦功">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="tr-plate" data-layout-unit>
+    <svg viewBox="0 0 880 900" role="img" aria-label="四分之一圆弧滑道与受力方向。后两步比较起点和终点的机械能，虚线表示起点能量。">
+      <defs>
+        <linearGradient id="tr-metal" x2=".85" y2="1">
+          <stop stop-color="#c78544"/><stop offset=".29" stop-color="#ffe3a3"/>
+          <stop offset=".56" stop-color="#b87636"/><stop offset=".85" stop-color="#fff1bc"/><stop offset="1" stop-color="#ba7635"/>
+        </linearGradient>
+        <linearGradient id="tr-dial" x2=".65" y2="1">
+          <stop stop-color="#0c2736"/><stop offset=".75" stop-color="#165060"/><stop offset="1" stop-color="#267678"/>
+        </linearGradient>
+        <radialGradient id="tr-ball" cx=".3" cy=".22" r=".8">
+          <stop stop-color="#fff7ce"/><stop offset=".46" stop-color="#ffaf57"/><stop offset="1" stop-color="#bc4528"/>
+        </radialGradient>
+        <pattern id="tr-hatch" width="14" height="14" patternUnits="userSpaceOnUse">
+          <path d="M0 14L14 0" stroke="#ffbf83" stroke-width="4"/>
+        </pattern>
+      </defs>
+      <g id="tr-arc">
+        <path d="M660 150H170A490 490 0 0 0 660 640Z" fill="url(#tr-dial)"/>
+        <path d="M170 150A490 490 0 0 0 660 640V718A568 568 0 0 1 92 150Z" fill="#142d37" stroke="url(#tr-metal)" stroke-width="5"/>
+        <path id="tr-rim" d="M161 150A499 499 0 0 0 660 649" fill="none" stroke="url(#tr-metal)" stroke-width="17"/>
+        <g id="tr-marks" stroke="#ffd590"></g>
+        <path d="M170 150H660V640" stroke="#e0e5cf" stroke-width="3" stroke-dasharray="9 9" fill="none"/>
+        <path d="M631 150V179H660" stroke="#f5d38a" stroke-width="4" fill="none"/>
+        <circle cx="660" cy="150" r="10" fill="#fadb96"/>
+        <circle cx="170" cy="150" r="10" fill="#ffdc92"/>
+        <circle cx="660" cy="640" r="10" fill="#ffdc92"/>
+        <text x="690" y="120">O</text><text x="166" y="106">A</text><text x="683" y="699">B</text>
+        <text x="411" y="122">R</text>
+        <g id="tr-drop">
+          <path d="M723 150H799M723 640H799M760 150V640M747 174L760 150L773 174M747 616L760 640L773 616" stroke="#91e1d2" stroke-width="4" fill="none"/>
+          <text x="760" y="411">4 m</text>
+          <path d="M660 640H845l-26-14m26 14-26 14" stroke="#ffad6d" stroke-width="8" fill="none"/>
+          <text x="793" y="717">6 m/s</text>
+        </g>
+        <g id="tr-forces">
+          <g id="tr-frame" fill="none" stroke-width="8" stroke-linejoin="round">
+            <path d="M0 0H145l-22-13m22 13-22 13" stroke="#88ebda"/>
+            <path d="M0 0V-132l-13 22m13-22 13 22" stroke="#ff996b"/>
+            <path d="M0 0V124l-13-22m13 22 13-22" stroke="#98d5ff"/>
+            <path d="M0 25H25V0" stroke="#fff5d4" stroke-width="4"/>
+          </g>
+          <path id="tr-weight" stroke="#ffdc74" stroke-width="8" fill="none"/>
+          <text id="tr-N">N</text><text id="tr-f">f</text><text id="tr-G">G</text><text id="tr-v">v</text>
+        </g>
+        <circle id="tr-bead" r="19" fill="url(#tr-ball)" stroke="#ffe7b0" stroke-width="3"/>
+        <text x="440" y="824" id="tr-note"></text>
+      </g>
+      <g id="tr-meter">
+        <text x="422" y="100">机械能 / J</text>
+        <g id="tr-rule"></g>
+        <rect x="240" y="280.96" width="138" height="439.04" fill="url(#tr-metal)"/>
+        <rect id="tr-kin" x="562" width="138" fill="#6ed4cc"/>
+        <rect id="tr-diff" x="562" width="138" fill="url(#tr-hatch)" opacity=".78"/>
+        <path d="M149 280.96H770" stroke="#ffe6b4" stroke-width="4" stroke-dasharray="10 9"/>
+        <text x="309" y="248">78.4</text>
+        <text x="631" id="tr-K"></text>
+        <text x="309" y="785">A　势能</text>
+        <text x="631" y="785">B　动能</text>
+        <text x="442" y="854" id="tr-gap"></text>
+      </g>
+    </svg>
+  </div>
+  <div class="tr-copy" data-layout-unit>
+    <header>§ 3.4　势能　机械能守恒定律 <span>09</span></header>
+    <article>
+      <h1>圆弧滑道上的摩擦功</h1>
+      <p>质量为 \(2\,\mathrm{kg}\) 的滑块从 A 点静止下滑，沿固定的四分之一圆弧到达 B 点。</p>
+      <div>\(R=4\,\mathrm m,\quad v_B=6\,\mathrm{m/s}\)</div>
+      <p>忽略空气阻力，取 \(g=9.8\,\mathrm{m/s^2}\)。</p>
+      <p class="tr-key">没有给出摩擦系数，能求出摩擦力在这一路上做的功吗？</p>
+    </article>
+    <article>
+      <h1>沿途的力在变</h1>
+      <p>支持力垂直于速度，不做功。滑动摩擦力与速度反向。</p>
+      <div>\(A_f=-\displaystyle\int_A^B f\,\mathrm ds\)</div>
+      <p>只知道两端的速率，怎样绕开这个积分？</p>
+      <div class="tr-control" data-layout-unit>
+        <label for="tr-angle">从 A 转过的圆心角 <output id="tr-deg"></output></label>
+        <input type="range" min="25" max="65" value="45" id="tr-angle">
+      </div>
+    </article>
+    <article>
+      <h1>只看起点和终点</h1>
+      <p>取滑块和地球（含滑道）为系统，以 B 为零势能点。</p>
+      <div>\(E_A=mgR=78.4\,\mathrm J\)</div>
+      <div>\(E_B=\tfrac12mv_B^2=36\,\mathrm J\)</div>
+      <p>外力不做功，滑道固定。摩擦力对滑块做的功等于机械能增量。</p>
+      <div class="tr-key">\(A_f=E_B-E_A=-42.4\,\mathrm J\)</div>
+    </article>
+    <article>
+      <h1>测速读数可信吗？</h1>
+      <p>仍从 A 点静止释放。若只改变滑道的粗糙程度，B 点速率能有多大？</p>
+      <div class="tr-control" data-layout-unit>
+        <label for="tr-speed">假设的末速 <output id="tr-reading"></output></label>
+        <input type="range" min="40" max="100" value="100" id="tr-speed">
+      </div>
+      <div>\(v_B\le\sqrt{2gR}\approx8.85\,\mathrm{m/s}\)</div>
+      <p class="tr-key" id="tr-answer"></p>
     </article>
   </div>
 </section>
