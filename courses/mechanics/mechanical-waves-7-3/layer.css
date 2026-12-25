@@ -1,0 +1,18 @@
+#mw-7-3-02{background:radial-gradient(ellipse at 25% 44%,#133848,transparent 55%),#071722;color:#fff9ef;font-family:'Noto Serif CJK SC','Songti SC',serif}
+#mw-7-3-02 header{position:absolute;inset:43px 84px auto;display:flex;justify-content:space-between;color:#9be6dc;font:27px var(--r-main-font);letter-spacing:2px}
+#mw-7-3-02 h2{position:absolute;left:80px;top:98px;font-size:65px}
+#mw-7-3-02 canvas{position:absolute;top:203px;left:73px;width:700px;height:435px;max-height:none;max-width:none;pointer-events:none}
+#mw-7-3-02 .en-tools{position:absolute;inset:652px 837px auto 83px;display:flex;align-items:center;gap:18px;color:#99eddf;font:35px var(--r-main-font)}
+#mw-7-3-02 button{font:inherit;border:none;color:inherit;background:none;cursor:pointer;padding:0}
+#mw-7-3-02 output{width:100px;color:#ffcf83;font:39px KaTeX_Main,serif;text-align:center}
+#mw-7-3-02 input{flex:1;accent-color:#ffce81;cursor:ew-resize}
+#mw-7-3-02 .en-proof{position:absolute;inset:215px 40px 183px 809px;border-left:1px solid #39616a;padding-left:57px;font-size:41px}
+#mw-7-3-02 .en-proof>div{height:100%;flex-direction:column;justify-content:space-evenly;align-items:flex-start}
+#mw-7-3-02 .en-proof p:first-child{color:#99eddf}
+#mw-7-3-02 .en-proof p:last-child{color:#ffd184}
+#mw-7-3-02 .en-conclusion{position:absolute;inset:751px 84px auto;border-top:1px solid #51757d;text-align:center;padding-top:26px;font-size:42px}
+#mw-7-3-02 :is(.en-proof,.en-conclusion)>*{display:none}
+#mw-7-3-02[data-step="0"] :is(.en-proof,.en-conclusion)>:first-child,
+#mw-7-3-02[data-step="1"] :is(.en-proof,.en-conclusion)>:nth-child(2),
+#mw-7-3-02[data-step="2"] :is(.en-proof,.en-conclusion)>:nth-child(3),
+#mw-7-3-02[data-step="3"] :is(.en-proof,.en-conclusion)>:nth-child(4){display:flex;justify-content:space-evenly}

@@ -1,3 +1,4 @@
+import {bindLayer} from './layer.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 const page=document.getElementById('mw-7-3-01');
@@ -72,6 +73,7 @@ slider.oninput=()=>{stop();draw()};
 slider.onpointerup=()=>slider.blur();
 reset.onclick=()=>{reset.blur();sample()};
 createSlides().then(deck=>{
+  bindLayer(deck);
   function sync(){
     if(deck.getCurrentSlide()!==page){stop();return}
     page.dataset.step=page.querySelectorAll('.fragment.visible').length;sample();

@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./pulse.css">
+<link rel="stylesheet" href="./layer.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -24,6 +25,48 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">精简版第 44 页。先请学生预测，再播放。每个圆环标记同一批介质质点，虚线表示金色薄层的平衡位置。复位返回当前步骤的取样时刻。第二步停在压缩区，可拖动观察拉伸区。下图以平衡位置为横坐标，两峰分别对应拉伸与压缩。取线性无色散介质中的右行位移脉冲，支撑区内位移为余弦平方，区外为零。质点速度等于负波速乘位移的空间导数，故动能密度和弹性势能密度都正比于该导数的平方。中心位移最大，速度和应变却同时为零。能量由相邻介质层之间的弹性力做功传递。此处不推广到有残余位移的脉冲。</aside>
+</section>
+<section id="mw-7-3-02" data-step="0" data-background-color="#071722">
+<header><span>§ 7.3　波的能量</span><span>均匀线性介质　 /　 右行平面简谐纵波　 /　 位移放大</span></header>
+<h2>位移最大时，弹性势能也最大吗？</h2>
+<canvas width="1400" height="870" aria-label="竖线标出介质各截面，金色为取样薄层，虚线为平衡位置。两条能量尺共用相同的满量程。"></canvas>
+<div class="en-tools"><button type="button">播放</button><input type="range" min="0" max="360" value="0" aria-label="取样点相位（度）"><output></output><button type="button">复位</button></div>
+<div class="en-proof">
+<div>
+<p>取一薄层，质量 \( \mathrm dm=\rho\,\mathrm dV \)</p>
+<p>\(\xi(x,t)=A\cos\theta\)</p>
+<p>\(\theta=\omega t-kx,\quad k=\omega/u\)</p>
+<p>看金色薄层的两个端面。</p>
+<p>它们移动时，间距变了吗？</p>
+</div>
+<div>
+<p>动能密度取决于质点速度</p>
+<p>\(\displaystyle v=\frac{\partial \xi}{\partial t}=-A\omega\sin\theta\)</p>
+<p>\(\displaystyle w_{\rm k}=\frac{\mathrm dE_{\rm k}}{\mathrm dV}=\frac12\rho v^2\)</p>
+<p>\(\displaystyle \phantom{w_{\rm k}}=\frac12\rho A^2\omega^2\sin^2\theta\)</p>
+</div>
+<div>
+<p>弹性势能密度取决于应变</p>
+<p>\(\displaystyle \varepsilon=\frac{\partial \xi}{\partial x}=Ak\sin\theta\)</p>
+<p>\(\displaystyle w_{\rm p}=\frac{\mathrm dE_{\rm p}}{\mathrm dV}=\frac12\rho u^2\varepsilon^2\)</p>
+<p>\(\displaystyle \phantom{w_{\rm p}}=\frac12\rho A^2\omega^2\sin^2\theta\)</p>
+</div>
+<div>
+<p>对这列行波，\(v=-u\varepsilon\)</p>
+<p>\(\displaystyle w_{\rm k}=w_{\rm p}=\frac12\rho v^2\)</p>
+<p>单位体积内的波动能量</p>
+<p>\(w=w_{\rm k}+w_{\rm p}\)</p>
+<p>\(\phantom{w}=\rho A^2\omega^2\sin^2\theta\)</p>
+</div>
+</div>
+<div class="en-conclusion">
+<p>位移看薄层偏离原位多远，形变看两端间距改变了多少。</p>
+<p>质点经过平衡位置时，速率最大，动能密度也最大。</p>
+<p>拉伸和压缩都能储能。应变的绝对值越大，弹性势能密度越大。</p>
+<p>两种能量密度同步变化。位移的绝对值最大时，两者都为零。</p>
+</div>
+<div hidden><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">讲义第 45–46 页。固定薄层的平衡坐标 x，以该点相位控制时间。先在 0° 看两个金色端面同移，再比较 90° 拉伸与 270° 压缩。竖线指示物质截面，图中只放大位移，能量按中心点的局部导数算。ρ 为平衡密度，u 为纵波波速，v 为质点速度。小应变下单轴有效纵向模量 M=ρu²，应力从零线性增加，故单位体积储能为 Mε²/2。两尺满量程均为 ρA²ω²/2，百分数并非占总能量的比例。薄层两种能量分别为相应密度乘 dV，单位焦耳，密度单位 J/m³。取 45° 检验。能量可通过两端做功进出，勿套用孤立谐振子模型，也不要把瞬时相等推广到驻波。</aside>
 </section></div></div>
 <script type="module" src="./pulse.js"></script>
 </body></html>

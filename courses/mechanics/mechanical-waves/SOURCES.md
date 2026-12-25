@@ -186,3 +186,9 @@
 精简版第 44 页。参考 [Dan Russell 纵波动画](https://www.acs.psu.edu/drussell/demos/waves/wavemotion.html) 的质点追踪、[PhET 教师指南](https://uploads.teachablecdn.com/attachments/fab00df265d94188a19af4d7136cecd2.pdf) 的暂停探究与 [弹簧演示](https://www.youtube.com/watch?v=xOAsekn-NTQ) 的疏密对照。借鉴 [Bridget Riley《Current》](https://www.moma.org/collection/works/79998) 的线条节奏。原创离线绘制，未嵌入外部素材。
 
 以 X 为平衡位置，z=(X−ut−X₀)/L。|z|≤1 内位移为 A(1+cos πz)/2，外部为零。在线性近似下 w=ρu²(∂ξ/∂X)²，故脉冲内 w/w_max=sin²(πz)。上图位移单独放大，下图按平衡位置取样。
+
+## §7.3 P02 · 位移最大时，弹性势能也最大吗？
+
+精简版第 45–46 页。参考 [NPS 声学课：平面波与能量密度](https://www.youtube.com/watch?v=4NCRVJmuFoI)、[Falstad 波场交互](https://www.falstad.com/wavebox/) 和 [Wolfram 纵驻波演示](https://demonstrations.wolfram.com/LongitudinalStandingWaves/)，将时间控制改为固定材料点的相位扫描，仅推导单向行波。借鉴 [Soto《Double Transparency》](https://www.moma.org/collection/works/205998) 的线层叠置，以静止虚线和运动截面区分平移与应变。原创离线绘制。
+
+放大后的截面横坐标为 350+X+72 cos(θ−X/145)，X 是相对取样中心的平衡坐标，金色边缘取 ±40。间距变化为 144 sin(40/145) sin θ。能量尺取中心点的局域密度，与放大倍率无关，读数四舍五入至整数百分比。
