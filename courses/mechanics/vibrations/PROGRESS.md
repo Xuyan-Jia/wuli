@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P12 已制作。下一页衔接教材例 6.1。想想看 6.4、6.7 与学校习题第 1 题待安排。
+§6.1 P01–P13 已制作。下一页可结合想想看 6.7 引入竖直弹簧的平衡位置。例 6.2、想想看 6.4 与学校习题第 1 题待安排。
 
 ## 对照资料
 
@@ -113,3 +113,11 @@ node --test initial.test.mjs 检查三组角频率下 189 组初始条件的反�
 借鉴 [TI 函数配图练习](https://education.ti.com/-/media/9250171FE98948348C52CBDC48544B60)、[Desmos 振动模拟](https://www.desmos.com/calculator/l2drxpbzqi)和[初相教学视频](https://www.youtube.com/watch?v=5G7SVg3-_Ng)设计试画与检验。参考 [Munari 正负构成](https://catalogo.beniculturali.it/detail/HistoricOrArtisticProperty/1201351831)与[Abbott 摆动摄影](https://www.americanhistory.si.edu/collections/object/nmah_1321952)的对照和轨迹表达。原生 SVG，无外部媒体请求。
 
 node --test guess.test.mjs 验证初位移、候选曲线导数与 401 对采样点。浏览器核验分步、改选、同步播放暂停与回退。
+
+## §6.1 P13　教材例 6.1
+
+印刷第 113–114 页。以 x₀=6 cm、向右运动选取 −π/3（与教材 5π/3 等价）。保留原题三问，第二问给出精确值，近似值在讲者备注中。第三问在同一图上增加 τ=t−5/6 的时间尺，负数表示新计时起点之前。慢放一周期用八秒，轨道箭头标示运动方向。
+
+参考 [TI 配图活动](https://education.ti.com/-/media/9250171FE98948348C52CBDC48544B60)、[初相视频](https://www.youtube.com/watch?v=_WTvmO6mX6I)、[简谐运动讲义](https://sibor.physics.tamu.edu/wp-content/uploads/sites/15/2022/03/chapter11HASversion42.pdf)，结合[时刻表图形设计](https://informationandvisualization.de/blog/travel-information-visualization)和[高速摄影](https://smarthistory.org/edgerton-milk/)的时刻对照方法。SVG 本地绘制，无外部媒体依赖。
+
+node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 481 个采样点的新旧时间表达与导数。浏览器实拍候选曲线、三问、播放暂停、拖动与 4:3 回退。

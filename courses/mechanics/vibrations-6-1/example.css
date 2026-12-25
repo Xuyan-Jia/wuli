@@ -1,0 +1,23 @@
+#mv-6-1-13{--song:"Songti SC","Noto Serif CJK SC",serif;font:36px/1.58 Georgia,"Times New Roman",var(--song);background:radial-gradient(ellipse at 27% 40%,#153844,#081926 63%);color:#f9f4de}
+#mv-6-1-13 header{position:absolute;left:57px;top:48px;color:#b7cfd3;font-size:29px}
+#mv-6-1-13 h1{position:absolute;left:54px;top:95px;font:600 57px/1.4 var(--song)}
+#mv-6-1-13 .ex-data{position:absolute;top:185px;left:57px;font-size:31px;color:#ffda94}
+#mv-6-1-13 .ex-map{position:absolute;left:27px;top:251px;width:890px;height:505px;font-size:31px;fill:#dbe5e1;overflow:visible}
+#mv-6-1-13 .ex-panel{position:absolute;left:926px;right:0;top:0;bottom:0;background:#faf3e4;color:#113a3d;padding:78px 40px 0 44px}
+#mv-6-1-13 h2{font:600 45px/1.5 var(--song);color:#00635b;border-bottom:2px solid #97aaa1;padding-bottom:20px}
+#mv-6-1-13 .ex-panel p{margin:33px 0}
+#mv-6-1-13 .ex-eq{color:#aa3815}
+#mv-6-1-13 button{font:32px/1.45 var(--song);cursor:pointer;color:#ffcf88;background:none;border:none;padding:0}
+#mv-6-1-13 .ex-panel button{border:2px solid #17645c;color:#00635b;padding:5px 35px;margin-right:25px;font-size:38px}
+#mv-6-1-13 .ex-panel button[aria-pressed=true]{color:#fff9ec;background:#00635b}
+#mv-6-1-13 .ex-tools{position:absolute;top:784px;left:55px;width:816px;display:flex;align-items:center;gap:20px;font-size:31px;border-top:2px solid #617c81;padding-top:15px}
+#ex-clock{width:238px;appearance:none;background:transparent;cursor:pointer;height:36px}
+#ex-clock::-webkit-slider-runnable-track{height:6px;background:#a9c8c9}
+#ex-clock::-webkit-slider-thumb{appearance:none;background:#ffdb90;width:25px;height:25px;border-radius:50%;margin-top:-10px}
+#ex-read{flex:1;white-space:pre}
+#mv-6-1-13 .ex-panel>div,#mv-6-1-13:not([data-beat="3"]) #ex-origin,#mv-6-1-13[data-beat="0"] .ex-tools{display:none}
+#mv-6-1-13[data-beat="0"] .ex-panel>div:nth-child(1){display:block}
+#mv-6-1-13[data-beat="1"] .ex-panel>div:nth-child(2){display:block}
+#mv-6-1-13[data-beat="2"] .ex-panel>div:nth-child(3){display:block}
+#mv-6-1-13[data-beat="3"] .ex-panel>div:nth-child(4){display:block}
+#mv-6-1-13 #ex-feedback{position:absolute;left:61px;top:757px;color:#ffda94;font-size:34px}
