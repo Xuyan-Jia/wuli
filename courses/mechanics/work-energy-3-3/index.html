@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./arc.css">
 <link rel="stylesheet" href="./port.css">
+<link rel="stylesheet" href="./pair.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -182,6 +183,94 @@
     </table>
     <p>功描述一段过程，动能描述一个状态。换一个惯性系，两者的数值都可能改变。</p>
     <p class="rule">在同一惯性系中计算，合力做的功始终等于动能的增量。</p>
+  </div>
+</section>
+<section id="we-3-3-03" data-pair="0" aria-label="质点系的动能定理">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="pair-figure" data-layout-unit>
+    <svg viewBox="0 0 830 900" role="img" aria-label="俯视光滑气垫导轨。压缩弹簧把两个等质量滑块推向两侧。各自沿运动方向取正时，力与路程图下的两块面积都是正功。">
+      <defs>
+        <pattern id="pairTicks" width="14" height="20" patternUnits="userSpaceOnUse" x="415" y="438">
+          <path d="M0 0V12" stroke="#486068" stroke-width="3"/>
+        </pattern>
+        <g id="pairDisk">
+          <circle r="66" stroke="#14283a" stroke-width="4"/>
+          <circle r="55" fill="none" stroke="#fff1cb" stroke-width="2"/>
+          <circle r="46" fill="#102332" fill-opacity=".22"/>
+        </g>
+      </defs>
+      <circle cx="415" cy="337" r="296" fill="#f4d58f"/>
+      <circle cx="415" cy="337" r="252" fill="none" stroke="#d59c50" stroke-width="2"/>
+      <path d="M415 68V112M415 185V239" stroke="#8c6839" stroke-width="2" stroke-dasharray="6 9"/>
+      <rect x="0" y="247" width="830" height="190" fill="#fef7e6"/>
+      <path d="M0 247H830M0 437H830" stroke="#17333d" stroke-width="7"/>
+      <rect y="441" width="830" height="18" fill="url(#pairTicks)"/>
+      <g id="pair-start" fill="none" stroke="#8c836e" stroke-width="3" stroke-dasharray="7 6">
+        <circle cx="255" cy="342" r="66"/><circle cx="575" cy="342" r="66"/>
+      </g>
+      <path id="pair-coil" fill="none" stroke="#203c47" stroke-width="7" stroke-linejoin="round"/>
+      <g id="pair-blue"><use href="#pairDisk" fill="#117e82"/><text y="18">1</text></g>
+      <g id="pair-red"><use href="#pairDisk" fill="#c04423"/><text y="18">2</text></g>
+      <g id="pair-forces"></g>
+      <g id="pair-motion"></g>
+      <g class="pair-intro">
+        <text x="415" y="572">光滑水平导轨　·　俯视</text>
+        <path d="M100 682H730" stroke="#8f826b" stroke-width="2"/>
+        <text x="415" y="768" id="pair-caption"></text>
+      </g>
+      <g class="pair-plot">
+        <rect x="0" y="552" width="830" height="348" fill="#f9efda"/>
+        <text x="415" y="596">阴影面积表示弹力做的功</text>
+        <path id="area1" fill="#137b80" fill-opacity=".76"/>
+        <path id="area2" fill="#bc4527" fill-opacity=".76"/>
+        <path d="M335 628V766H39l13-8m-13 8 13 8M495 628V766H791l-13-8m13 8-13 8" stroke="#183741" stroke-width="4" fill="none"/>
+        <path d="M335 640L55 766M495 640L775 766" stroke="#183741" stroke-width="5" fill="none"/>
+        <text x="415" y="660">40 N</text><text x="415" y="778">0</text>
+        <text x="130" y="817">10 cm</text><text x="700" y="817">10 cm</text>
+        <text x="224" y="873" id="pair-w1"></text><text x="606" y="873" id="pair-w2"></text>
+      </g>
+    </svg>
+  </div>
+  <div class="pair-copy" data-layout-unit>
+    <header>§ 3.3　动能定理 <span>03</span></header>
+    <article>
+      <h1>内力做功会抵消吗？</h1>
+      <p>两块等质量滑块夹着一根压缩的轻弹簧。把它们和弹簧看作一个系统。</p>
+      <p>同时从静止释放。弹簧把滑块推向两侧，外力都不做功。</p>
+      <p class="pair-key">两端的弹力等大反向。系统的总动能会改变吗？</p>
+    </article>
+    <article>
+      <h1>力相反，位移也相反</h1>
+      <p>在弹簧恢复原长的过程中，左边的滑块向左，右边的滑块向右。</p>
+      <p>每个滑块受到的弹力都与自己的位移同向。</p>
+      <div class="pair-eq">\(A_{内,1}>0,\qquad A_{内,2}>0\)</div>
+      <p class="pair-key">两端弹力之和为零，做功之和却为正。</p>
+    </article>
+    <article>
+      <h1>分别列式，再相加</h1>
+      <p>在同一惯性系中，分别对两个质点应用动能定理。</p>
+      <div class="pair-eq">\(A_{外,1}+A_{内,1}=\Delta E_{k1}\)</div>
+      <div class="pair-eq">\(A_{外,2}+A_{内,2}=\Delta E_{k2}\)</div>
+      <p>把两式相加，按外力和内力归类。</p>
+      <div class="pair-key">\(A_{外}+A_{内}=\Delta(E_{k1}+E_{k2})\)</div>
+    </article>
+    <article>
+      <h1>质点系的动能定理</h1>
+      <p>推广到多个质点，系统总动能是各质点动能之和。</p>
+      <div class="pair-eq">\(E_k=\displaystyle\sum_i \tfrac12 m_i v_i^2\)</div>
+      <div class="pair-eq">\(A_{外}+A_{内}=\Delta E_k\)</div>
+      <p class="pair-key">所有外力和所有内力做功的总和，等于系统总动能的增量。</p>
+    </article>
+    <article>
+      <h1>动能增加了多少？</h1>
+      <p>每块质量为 1 kg。弹簧的劲度系数为 200 N/m，初始压缩量为 20 cm。</p>
+      <p>弹力随路程线性减小。每块走过 10 cm 时，弹簧恢复原长。</p>
+      <div class="pair-adjust" data-layout-unit>
+        <label for="pair-s">各自走过的路程 <output id="pair-read"></output></label>
+        <input type="range" min="0" max="10" value="10" id="pair-s" aria-label="每块滑块走过的路程，单位厘米">
+      </div>
+      <p class="pair-key" id="pair-total"></p>
+    </article>
   </div>
 </section>
 </div></div>

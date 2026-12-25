@@ -24,3 +24,15 @@
 5. 横读每行，功与动能增量必须在同一惯性系内配对。纵读同一列，二者的数值都会随参考系改变。若改用加速参考系，需要另计惯性力的功。
 
 [MIT 参考系视频](https://www.youtube.com/watch?v=QCA3zOe2xdA)与[相对运动模拟](https://www.newtonsplayground.com/relative-motion)启发固定标尺、切换观察者的设计。参考 [MoMA 海报选集](https://www.moma.org/documents/moma_catalogue_2753_300299007.pdf#page=85) 的交通图形与色块组织。港口剪影、箱体、带面及计算由本节原创，无联网依赖。
+
+## P03 质点系的动能定理
+
+对应原课件第 24–27 页。地面视为惯性系，滑块视为质点，系统包含理想无质量弹簧。忽略阻力，重力和支持力均不做功。只研究解除约束后到弹簧首次恢复原长的过程。
+
+1. 先预测系统总动能。若学生认为内力抵消，追问每个力的作用点朝哪边移动。
+2. 红箭头表示弹力，青箭头从各自初始位置起画，表示位移。两种箭头各有比例。弹簧对两个滑块的力等大反向源于理想弹簧质量为零。它们并非直接的作用力与反作用力。把轻弹簧等效为两质点间的弹性相互作用，弹簧自身动能为零。
+3. 两个质点分别列式，按内外力分组相加。一对相互作用力的元功之和为 f₁₂ · (dr₁ − dr₂)，取决于相对位移在力方向上的投影。
+4. 推广到多个质点。总动能逐项相加，外力的功也须按各作用点计算。不要把本例的正功推广到所有内力。
+5. 每块向外的路程为横坐标，两图共用中间的纵轴，向两侧读数。每块走 s，压缩量减少 2s。将滑杆从 0 拖到 5 cm，再到 10 cm。每块获得的功等于阴影面积，分别为 0、1.5、2 J。最终两块共增加 4 J。追问弹簧恢复原长时，为什么弹力为零而动能最大。
+
+参考 [UCSD 质点系讲义](https://courses.physics.ucsd.edu/2022/Fall/physics110a/LECTURES/MECHANICS_110.pdf#page=86)、[气垫导轨实验](https://enjoyphysics.cn/Article2866)、[MIT 演示](https://www.youtube.com/watch?v=amfw2nABke4) 和 [Scikool 双车模拟](https://scikool.com/force-and-newtons-laws/explosion-and-momentum/)。以路程为控制量，便于对照变力做功。参考 [古根海姆康定斯基展览](https://www.guggenheim.org/wp-content/uploads/2021/10/guggenheim-press-kit-vasily-kandinsky-around-the-circle-20211005.pdf) 对圆、直线与色块的组织。图形及计算均为原创，无联网依赖。
