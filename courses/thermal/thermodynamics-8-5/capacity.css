@@ -1,0 +1,23 @@
+#th-8-5-02{background:#faf6eb;color:#102e50;font:38px/1.52 "Songti SC","Noto Serif CJK SC",serif}
+#cv-tag,#cv-title,#cv-fig,#cv-copy,#cv-foot,#cv-nav{position:absolute;left:82px}
+#cv-tag{top:56px;font-size:29px;color:#925023;letter-spacing:2px}
+#th-8-5-02 h1{top:110px;font:600 65px/1.3 "Songti SC","Noto Serif CJK SC",serif}
+#cv-fig{top:221px;width:738px;display:block}
+#cv-fig text{font-family:KaTeX_Main,"Songti SC","Noto Serif CJK SC",serif}
+#cv-copy{left:858px;top:238px;width:720px}
+#th-8-5-02 h2{font:600 48px/1.4 "Songti SC","Noto Serif CJK SC",serif;color:#97441e}
+#cv-copy p{margin-top:25px}
+#cv-copy .cv-eq,#cv-out{font-size:45px;color:#006468}
+#cv-nav,#cv-at,#cv-to{display:flex;gap:16px}
+#cv-at,#cv-to{margin-top:28px}
+#cv-nav{top:705px}
+#th-8-5-02 button{border:1.5px solid #395d74;color:#103151;background:transparent;font:29px/1.4 system-ui;padding:6px 23px;cursor:pointer;border-radius:5px}
+#th-8-5-02 #cv-copy button{font:39px/1.4 KaTeX_Main,serif}
+#th-8-5-02 button[aria-pressed=true]{background:#103151;color:white}
+#th-8-5-02 button:hover{outline:2px solid #99481d;outline-offset:3px}
+#cv-foot{top:779px;width:1436px;border-top:2px solid #9baab3;padding-top:18px;font-size:37px}
+#cv-steps,#cv-copy>div,#cv-foot p,#th-8-5-02:not([data-mode="1"]) #cv-slope{display:none}
+#th-8-5-02[data-mode="0"] :is(#cv-copy>div,#cv-foot p):nth-child(1){display:block}
+#th-8-5-02[data-mode="1"] :is(#cv-copy>div,#cv-foot p):nth-child(2){display:block}
+#th-8-5-02[data-mode="2"] :is(#cv-copy>div,#cv-foot p):nth-child(3){display:block}
+#th-8-5-02[data-mode="3"] :is(#cv-copy>div,#cv-foot p):nth-child(4){display:block}

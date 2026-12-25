@@ -1,3 +1,4 @@
+import {bindCapacity} from './capacity.js';
 import {createSlides} from '../../../shared/components/slides.js';
 const deck=await createSlides();
 const root=document.getElementById('th-8-5-01'),el=id=>root.querySelector('#je-'+id);
@@ -28,3 +29,5 @@ nav.forEach((b,i)=>b.onclick=()=>go(b,i));
 for(const b of el('vote').children)b.onclick=()=>{vote=b.textContent;go(b,1)};
 for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
 sync();
+
+bindCapacity(deck);
