@@ -1,0 +1,16 @@
+#mw-7-2-08{background:radial-gradient(ellipse at 27% 48%,#113846,#071825 74%);color:#fff9ed;font-family:'Noto Serif CJK SC','Songti SC',serif}
+#mw-7-2-08 header{position:absolute;top:42px;left:85px;font:27px var(--r-main-font);letter-spacing:2px;color:#97f2e1}
+#mw-7-2-08 h2{position:absolute;left:82px;top:99px;font-size:50px}
+#mw-7-2-08 .rf-given{position:absolute;right:85px;top:115px;font-size:31px;color:#99f4e1}
+#mw-7-2-08 canvas{position:absolute;top:175px;left:0;width:1600px;height:400px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-2-08 .rf-controls{position:absolute;inset:581px 86px auto;display:flex;align-items:center;gap:32px;font:37px var(--r-main-font);color:#9af0df}
+#mw-7-2-08 input{flex:1;height:52px;accent-color:#ffd18c;cursor:ew-resize}
+#mw-7-2-08 output{width:346px;text-align:center;color:#ffd18c;font:40px KaTeX_Main,serif}
+#mw-7-2-08 button{background:none;color:inherit;cursor:pointer;font:inherit;border:0}
+#mw-7-2-08 .rf-work{position:absolute;inset:659px 86px auto;border-top:1px solid #527c86;padding-top:23px;text-align:center;font-size:37px}
+#mw-7-2-08 .rf-work div{display:none}
+#mw-7-2-08[data-step="0"] .rf-work div:first-child,
+#mw-7-2-08[data-step="1"] .rf-work div:nth-child(2),
+#mw-7-2-08[data-step="2"] .rf-work div:last-child{display:block}
+#mw-7-2-08 .rf-work p+p{margin-top:20px;font-size:43px;color:#ffd18c}
+#mw-7-2-08 .rf-steps{position:absolute;opacity:0;pointer-events:none}

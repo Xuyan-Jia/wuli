@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./snapshot.css">
 <link rel="stylesheet" href="./crest.css">
 <link rel="stylesheet" href="./twins.css">
+<link rel="stylesheet" href="./reference.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -160,6 +161,26 @@
   </div>
   <div class="tw-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">上下是两个独立实验，取同一个初相位零，时间同步。金环追踪初始在 O 的波峰，白点 P 在 x=λ/4。先让学生投票。第二步停在 T/4，观察上图 P 到波峰、下图 P 到波谷。下图金环所在的波峰在 −T/4 时曾经过 P。第三步从 P 处的波谷出发，继续播放到 T/2，波谷到达 O，验证 yP(T/4)=yO(T/2)。加号来自已知下游 O 的振动，向上游反推。写成 kx−ωt 时仍为右行波，判断依据是相位不变时 x 随时间的变化。</aside>
+</section>
+<section id="mw-7-2-08" data-background-color="#071b26" data-step="0">
+  <header>§ 7.2　平面简谐波　 /　 由一点求整列波</header>
+  <h2>参考点不在原点，怎样写波函数？</h2>
+  <p class="rf-given">右行波　\(y(x_0,t)=A\cos(\omega t+\varphi(x_0))\)</p>
+  <canvas width="3200" height="800" role="img" aria-label="固定参考点在四分之一波长处。移动观察点，左侧相位盘表示观察点相位减去参考点相位，右侧曲线为同一时刻的波形。"></canvas>
+  <div class="rf-controls" data-no-advance>
+    <label for="rf-x">移动观察点</label><input id="rf-x" type="range" min="-8" max="8" value="4" aria-label="观察点相对参考点的位置">
+    <output for="rf-x"></output><button type="button">复位</button>
+  </div>
+  <div class="rf-work">
+    <div><p>从参考点到观察点，相位改变了多少？把观察点移到左侧再判断。</p>
+      <p>\(\Delta x=x-x_0\qquad\Delta\varphi=\varphi(x)-\varphi(x_0)\)</p></div>
+    <div><p>右行波中，右侧相位滞后，左侧相位超前。　\(\Delta\varphi=-k(x-x_0)\)</p>
+      <p>\(y(x,t)=A\cos[\omega t+\varphi(x_0)-k(x-x_0)]\)</p></div>
+    <div><p>原点初相位 \(\varphi(0)=\varphi(x_0)+kx_0\)。代回 \(x=x_0\) 检验。</p>
+      <p>\(y(x,t)=A\cos(\omega t-kx+\varphi(0))\)</p></div>
+  </div>
+  <div class="rf-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">精简版第 30 页。取 k=2π/λ 为已知量。φ(x) 为位置 x 处的初相位，讲义给定的 φ₀ 即 φ(x₀)。图示取 x₀=λ/4，定格在 ωt+φ(x₀)=π/2 的瞬间。相位盘只显示两点相位之差，从正上方起算，逆时针为正。先猜怎样使观察点超前 π/2，再向左拖到原点验证。移到参考点时相位差必须为零。两端 ±π 在圆盘上方向相同，连续计数的符号相反。第三步展开括号，恢复原点形式，代回已知点消去 kx₀。若改为左行波，空间项须整体变号。</aside>
 </section>
 </div></div>
 <script type="module" src="./planes.js"></script>

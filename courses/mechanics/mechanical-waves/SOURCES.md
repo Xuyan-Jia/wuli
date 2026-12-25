@@ -160,3 +160,7 @@
 ## §7.2 P07　哪一个波峰会向左走？
 
 精简版第 27–29 页。参考 [GeoGebra 的反向行波模拟](https://www.geogebra.org/m/szhn8Tdq) 和 [波动方程读图视频](https://www.youtube.com/watch?v=8bbnPYVELR0)，将两列波分开展示，先预测再验证。借鉴 [Julio Le Parc 的双重光动作品](https://www.moma.org/collection/works/81125)，以对称光迹对照两个传播方向。原创离线绘制，金环的坐标为 ±ut，白点的横坐标固定为 λ/4，位移分别为 ±A sin(ωt)。
+
+## §7.2 P08　已知振动的点不在原点，怎么办？
+
+精简版第 30 页。参考 [Wave Basics](https://www.geogebra.org/m/nTeKMhr9) 的测点移动、[相位差视频](https://www.youtube.com/watch?v=v_oujF9RHK8) 的圆周表示和 [Sine 的相位匹配玩法](https://apps.apple.com/jp/app/sine-the-oscilloscope-puzzle/id6756984657)，把超前 π/2 设为口头挑战。相位盘借鉴 [Müller-Brockmann 海报](https://collections.si.edu/search/detail/edanmdm%3Achndm_2019-22-6) 的同心弧构成。原创离线绘图。参考点 x₀=λ/4，ωt+φ₀=π/2，y/A=sin[k(x−x₀)]。相位盘表示 −k(x−x₀)，逆时针为正。
