@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="./well.css">
 <link rel="stylesheet" href="./haul.css">
 <link rel="stylesheet" href="./track.css">
+<link rel="stylesheet" href="./bowl.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -898,6 +899,106 @@
       </div>
       <div>\(v_B\le\sqrt{2gR}\approx8.85\,\mathrm{m/s}\)</div>
       <p class="tr-key" id="tr-answer"></p>
+    </article>
+  </div>
+</section>
+<section id="we-3-4-10" data-bowl="0" aria-label="机械能守恒定律">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="bowl-scene" data-layout-unit>
+    <svg viewBox="0 0 900 900" role="img" aria-label="竖直平面内的半圆滑道，A 和 C 等高，B 为最低点。全程光滑时滑块由 A 静止滑到 C；若在 B 的速率只有每秒六米，右侧最多升高约一点八四米。">
+      <defs>
+        <radialGradient id="bowl-night" cx=".5" cy=".34" r=".68">
+          <stop stop-color="#235567"/><stop offset=".62" stop-color="#102a46"/><stop offset="1" stop-color="#09152b"/>
+        </radialGradient>
+        <linearGradient id="bowl-rim" x2=".12" y2="1">
+          <stop stop-color="#ffdd99"/><stop offset=".51" stop-color="#ffae6f"/><stop offset="1" stop-color="#6ddcd3"/>
+        </linearGradient>
+        <radialGradient id="bowl-moon" cx=".3" cy=".25" r=".8">
+          <stop stop-color="#fffdf1"/><stop offset=".6" stop-color="#ffda7b"/><stop offset="1" stop-color="#e37444"/>
+        </radialGradient>
+        <radialGradient id="bowl-glow">
+          <stop stop-color="#ffd783" stop-opacity=".58"/><stop offset="1" stop-color="#ffbd5c" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path fill="url(#bowl-night)" d="M0 0H900V900H0Z"/>
+      <g id="bowl-sky"></g>
+      <g stroke="#89c8db" fill="none" opacity=".26" stroke-width="2">
+        <circle cx="450" cy="175" r="119"/>
+        <circle cx="450" cy="175" r="218"/>
+        <circle cx="450" cy="175" r="294"/>
+        <path d="M58 175A392 392 0 0 0 842 175"/>
+      </g>
+      <path d="M105 175H795" stroke="#e3e6d1" stroke-width="3" stroke-dasharray="10 10"/>
+      <path d="M98 175A352 352 0 0 0 802 175" stroke="url(#bowl-rim)" stroke-width="14" fill="none"/>
+      <circle cx="105" cy="175" r="8" fill="#ffda95"/>
+      <circle cx="795" cy="175" r="8" fill="#ffda95"/>
+      <circle cx="450" cy="520" r="8" fill="#bafbf1"/>
+      <text x="105" y="120">A</text><text x="795" y="120">C</text><text x="450" y="596">B</text>
+      <g class="bowl-radius">
+        <path d="M450 175V520M438 199L450 175L462 199M438 496L450 520L462 496" stroke="#edd6a1" fill="none" stroke-width="4"/>
+        <text x="450" y="361">4 m</text>
+      </g>
+      <g id="bowl-trail"></g>
+      <g id="bowl-rise">
+        <path d="M105 175A345 345 0 0 0 450 520" fill="none" stroke="#ff9473" stroke-width="9" stroke-dasharray="8 11"/>
+        <path id="bowl-height" stroke="#99e9de" stroke-width="4" stroke-dasharray="8 6" fill="none"/>
+        <text x="543" y="337">1.84 m</text>
+        <text x="334" y="446">6 m/s</text>
+      </g>
+      <g id="bowl-dot">
+        <circle r="71" fill="url(#bowl-glow)"/>
+        <circle r="21" fill="url(#bowl-moon)" stroke="#ffebbf" stroke-width="3"/>
+      </g>
+      <g id="bowl-data">
+        <path d="M65 636H835" stroke="#7092a4" stroke-width="2"/>
+        <text id="bowl-top" x="450" y="705"></text>
+        <rect x="78" y="747" width="744" height="31" fill="#354660"/>
+        <rect id="bowl-U" x="78" y="747" height="31" fill="#ffca7a"/>
+        <rect id="bowl-K" y="747" height="31" fill="#71e3d7"/>
+        <text id="bowl-Utext" x="242" y="849" style="fill:#ffcf86"></text>
+        <text id="bowl-Ktext" x="658" y="849" style="fill:#82e7dc"></text>
+      </g>
+      <g id="bowl-question">
+        <text x="450" y="718">从 A 静止释放</text>
+        <text x="450" y="804" style="fill:#ffd088">滑块能回到原来的高度吗？</text>
+      </g>
+    </svg>
+  </div>
+  <div class="bowl-copy" data-layout-unit>
+    <header>§ 3.4　势能　机械能守恒定律 <span>10</span></header>
+    <article>
+      <h1>再接一段滑道</h1>
+      <p>把上一页的滑道延长成半圆。现在两侧都光滑，忽略空气阻力。</p>
+      <p>质量为 \(2\,\mathrm{kg}\) 的滑块沿固定滑道下滑，取 B 点为零势能点。</p>
+      <div>\(E_A=mgR=78.4\,\mathrm J\)</div>
+      <p class="bowl-key">滑块到达 B 时，支持力很大。它会对滑块做功吗？</p>
+    </article>
+    <article>
+      <h1>机械能守恒定律</h1>
+      <p>取滑块与地球（含滑道）为系统。支持力不做功，只有重力做功。</p>
+      <div>\(\Delta E=A_{外}+A_{内非保}\)</div>
+      <p>若在任意一段过程中，外力功与非保守内力功之和为零，则</p>
+      <div>\(E_k+E_p=E=\text{常量}\)</div>
+      <p class="bowl-key">动能和势能可以相互转化，机械能的总量保持不变。</p>
+    </article>
+    <article>
+      <h1>从一侧到另一侧</h1>
+      <div>\(E_{kA}+E_{pA}=E_k+E_p\)</div>
+      <div>\(\Delta E_k=-\Delta E_p\)</div>
+      <p>下降时，势能转化为动能。经过 B 时速率最大，随后滑块上升，直到 C 点瞬时静止。</p>
+      <div class="bowl-control" data-layout-unit data-no-advance>
+        <label for="bowl-angle">偏离竖直方向 <output id="bowl-deg"></output></label>
+        <input id="bowl-angle" type="range" min="-90" max="90" value="-60">
+        <button id="bowl-play" type="button">播放 A → C</button>
+      </div>
+    </article>
+    <article>
+      <h1>若左侧有摩擦呢？</h1>
+      <p>沿用上一页的条件，滑块经过 B 时速率为 \(6\,\mathrm{m/s}\)。右侧仍然光滑。</p>
+      <div>\(E_B=\tfrac12mv_B^2=36\,\mathrm J\)</div>
+      <p>从 B 到右侧最高点，机械能守恒。</p>
+      <div>\(h=\dfrac{v_B^2}{2g}\approx1.84\,\mathrm m\)</div>
+      <p class="bowl-key">左侧减少的 \(42.4\,\mathrm J\) 机械能去了哪里？</p>
     </article>
   </div>
 </section>
