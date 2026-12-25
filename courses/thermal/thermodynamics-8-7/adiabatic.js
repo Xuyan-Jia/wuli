@@ -1,3 +1,4 @@
+import {bindWorkIntegral} from './integral.js';
 import {bindSlopes} from './slopes.js';
 import {bindPoisson} from './poisson.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -56,3 +57,5 @@ sync();
 bindPoisson(deck);
 
 bindSlopes(deck);
+
+bindWorkIntegral(deck);
