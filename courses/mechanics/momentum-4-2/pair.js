@@ -1,3 +1,4 @@
+import {bindLanding} from "./landing.js";
 import {bindChain} from "./chain.js";
 import {bindRain} from "./rain.js";
 import {bindPulley} from "./pulley.js";
@@ -117,6 +118,7 @@ createSlides().then(deck=>{
   bindPulley(deck);
   bindRain(deck);
   bindChain(deck);
+  bindLanding(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;

@@ -1,0 +1,26 @@
+#sys-4-2-07{background:#f7f3e9;color:#142f39}
+.landing{display:block;inset:48px 80px 56px;font:42px/1.46 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.landing .pair-folio{font:25px/1.45 "Noto Sans CJK SC",sans-serif}
+#sys-4-2-07 h1{font:700 67px/1.37 "Noto Serif CJK SC",serif;letter-spacing:1px;margin:9px 0}
+.ld-stage{position:absolute;top:149px;left:0;width:535px;background:radial-gradient(ellipse at 49% 50%,#395560,#102732 80%)}
+.landing svg{width:100%;display:block;font:42px KaTeX_Main,"Noto Sans CJK SC",sans-serif}
+.ld-copy{position:absolute;inset:142px 0 106px 605px}
+.ld-copy>div,.ld-foot>div{height:100%;display:none}
+.ld-copy>div{flex-direction:column;justify-content:space-evenly}
+.ld-choices,.ld-foot>div{align-items:center;justify-content:space-between}
+.ld-choices{display:flex;gap:14px}
+.ld-choices span{margin-left:auto;color:#973713}
+.ld-foot{position:absolute;inset:auto 0 0;height:95px;border-top:2px solid #9bada8}
+.landing .katex{font-size:1.05em}
+.landing .ld-hot,.landing .ld-hot .katex{color:#a03816}
+.landing .ld-ink,.landing .ld-ink .katex{color:#00655d}
+.landing .l2 .ld-hot,.landing .l3 .ld-hot,.landing .l1 .ld-ink{font-size:51px}
+.landing button{background:#fffdf6;color:#173940;cursor:pointer;border-radius:5px;border:2px solid #557776;font:40px/1.36 "Noto Sans CJK SC",sans-serif;padding:5px 17px 7px}
+.landing button:hover,.landing button[aria-pressed=true],.landing button[aria-pressed=true] .katex,.landing button:hover .katex{background:#135352;color:white}
+.landing button[data-gap]{min-width:174px}
+.landing :focus-visible{outline:4px solid #a84317;outline-offset:3px}
+#ld-pos{width:390px;height:46px;accent-color:#06695e;cursor:ew-resize}
+#ld-ratio{min-width:133px;text-align:center;font:42px KaTeX_Main,serif}
+#sys-4-2-07[data-step="0"] .l0,#sys-4-2-07[data-step="1"] .l1,#sys-4-2-07[data-step="2"] .l2,#sys-4-2-07[data-step="3"] .l3,#sys-4-2-07[data-step="4"] .l4{display:flex}
+.landing button[data-gap]{font:44px/1.3 KaTeX_Main,serif}
+.landing [role=group]{display:flex;gap:12px}

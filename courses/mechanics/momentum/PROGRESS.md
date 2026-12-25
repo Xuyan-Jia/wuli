@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P06，§4.3 与 §4.4 待发布，§4.4 是选学。下一页衔接原课件第 30、33 页，研究下落链条对地面的作用力。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P07，§4.3 与 §4.4 待发布，§4.4 是选学。下一页按原课件第 36–37 页，求匀速装煤列车的牵引力。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -188,3 +188,14 @@
 
 - [SimPHY 变质量模拟](https://www.simphy.org/simulation/variable-mass-systems-jets-rockets-and-falling-chains)、[OSP 链条模型](https://www.compadre.org/OSP/items/detail.cfm?ID=11056)启发逐时观察与复位。[链条喷泉视频](https://www.youtube.com/watch?v=S5a8wUu1YjQ)作为讨论真实链节与理想柔链差别的延伸，勿把喷泉的支承条件套入本题。
 - [大都会博物馆藏链条](https://www.metmuseum.org/art/collection/search/471614)、[理查德·塞拉《Equal》](https://www.moma.org/collection/works/193590)、[赫伯特·拜耶的平面设计](https://www.moma.org/collection/works/7437)分别启发金属环的侧向交替、深色背景里的重量感和按比例排列的色条。图形由本节 SVG 绘制，不引用外部媒体。
+
+## §4.2 P07　链条落在秤上，读数有多大？（选讲）
+
+教材印刷页 68–69 例 4.2 取 h=0。原课件第 30、33–35 页把初始间隙推广为 h。统一用整条链作系统，向下为正。已停下的链段动量为零，空中段长度 L−ℓ，P=λ(L−ℓ)v。以 mg−F 表示合外力，求导得到 F=λℓg+λv²。提醒学生区分支持力与压力，两者大小相等，方向相反。力箭头只标方向。
+
+演示采用去皮理想秤，忽略堆积高度、反弹、弯折张力和响应延迟。先让学生猜测压力会不会超过自重，再比较刚接触后与落完前两个单侧极限。末步滑块按长度分格，慢放以自由落体时间推进并在落完前停住。横轴 ℓ/L，纵轴 F/(mg)，斜率为 3。h 从 0 切换到 L/2 时截距从 0 变到 1，落完前极限从 3 变到 4。空心点表示落完前的极限，实心青点表示全部静止。虚线只作引导。问学生两种高度各在何时开始超过自重。
+
+### 教学与美术参考
+
+- [落链实验视频](https://www.youtube.com/watch?v=bG7oOWfndpo)、[交互实验](https://sandboxphysics.com/labs/falling-chain-scale/)、[Wesleyan 演示](https://physicsdemos.site.wesleyan.edu/home/mechanics/1q/1q20-60-falling-chain/)启发先预测再读秤、让示数与曲线联动的设计。[Hamm 与 Géminard 的实验](https://arxiv.org/abs/1005.2887)提醒区分理想模型和实际链节的弯曲效应。
+- [Dieter Rams 的 HW1 秤](https://www.moma.org/collection/works/3850)、[Ladislav Sutnar 的目录设计](https://www.moma.org/collection/works/129024)和 [Marey 连续摄影](https://www.metmuseum.org/art/collection/search/265892)启发独立读数窗、同轴比较和释放位置标记。链条、秤和图像均为本节原创矢量绘制。
