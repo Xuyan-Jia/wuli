@@ -1,3 +1,4 @@
+import {bindSweep} from "./sweep.js";
 import {createSlides} from '../../../shared/components/slides.js';
 
 const page=document.getElementById('rb-5-3-01');
@@ -101,3 +102,4 @@ function sync(){
 for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 sync();
+bindSweep(deck);
