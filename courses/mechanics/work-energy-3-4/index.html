@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./field.css">
 <link rel="stylesheet" href="./level.css">
 <link rel="stylesheet" href="./curve.css">
+<link rel="stylesheet" href="./gradient.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -529,6 +530,94 @@
       <input type="range" id="pc-slider" min="-20" max="20" value="10">
       <output id="pc-reading"></output>
     </div>
+  </div>
+</section>
+<section id="we-3-4-06" data-grad="0" aria-label="保守力与势能的负梯度">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="gd-map" data-layout-unit>
+    <svg viewBox="0 0 850 900" role="img" aria-label="中心引力的等势线图，等势线间势能差相等。观察点处的引力沿径向向内，梯度沿径向向外。">
+      <defs>
+        <radialGradient id="gd-light">
+          <stop stop-color="#ffce84"/><stop offset=".17" stop-color="#a84f36"/>
+          <stop offset=".34" stop-color="#75313d"/><stop offset=".67" stop-color="#1b3351"/>
+          <stop offset="1" stop-color="#08192e"/>
+        </radialGradient>
+        <radialGradient id="gd-dot" cx=".7" cy=".2" r=".86">
+          <stop stop-color="#ffffea"/><stop offset=".6" stop-color="#ffca71"/><stop offset="1" stop-color="#b6482c"/>
+        </radialGradient>
+        <clipPath id="gd-frame"><circle r="387"/></clipPath>
+      </defs>
+      <g transform="translate(422 410)">
+        <circle r="387" fill="url(#gd-light)"/>
+        <g id="gd-rings" clip-path="url(#gd-frame)"></g>
+        <g class="gd-components">
+          <path stroke="#edf7ff" stroke-width="3" fill="none" d="M-334 0H344l-18-9m18 9-18 9M0 334V-344l-9 18m9-18 9 18"/>
+          <text x="370" y="15">x</text><text x="-35" y="-341">y</text>
+          <path stroke="#e7fcff" stroke-width="4" stroke-dasharray="8 7" fill="none" d="M80-144V-60H192"/>
+          <path stroke="#9ae9ed" stroke-width="6" fill="none" d="M192-144H80l16-10m-16 10 16 10M192-144V-60l-10-16m10 16 10-16"/>
+          <text x="124" y="-169">Fₓ</text><text x="245" y="-80">Fᵧ</text>
+        </g>
+        <g id="gd-spin">
+          <g class="gd-normal">
+            <path stroke="#faf7dc" stroke-width="4" stroke-dasharray="9 8" d="M240-118V118"/>
+            <path stroke="#fffbd9" stroke-width="3" d="M240-23H217V0" fill="none"/>
+            <path stroke="#65f8ff" stroke-width="9" d="M240 0H360l-22-13m22 13-22 13" fill="none"/>
+          </g>
+          <path id="gd-position" stroke="#86f4fc" stroke-width="6" fill="none"/>
+          <path id="gd-shadow" stroke="#481831" stroke-width="16" stroke-linejoin="round" fill="none"/>
+          <path id="gd-vector" stroke="#ffb645" stroke-width="10" stroke-linejoin="round" fill="none"/>
+          <circle id="gd-mass" r="13" fill="#fff" stroke="#a84c28" stroke-width="5"/>
+        </g>
+        <circle r="23" fill="url(#gd-dot)" stroke="#fff9d0" stroke-width="3"/>
+        <text class="gd-fixed" x="-52" y="51">M</text>
+        <text class="gd-fixed" id="gd-label">m</text>
+        <text class="gd-radius" x="72" y="-96">r</text>
+      </g>
+      <text id="gd-note" x="422" y="856"></text>
+    </svg>
+  </div>
+  <div class="gd-copy" data-layout-unit>
+    <header>§ 3.4　势能　机械能守恒定律 <span>06</span></header>
+    <article>
+      <h1>从斜率到梯度</h1>
+      <p>在空间中，怎样由势能求出力的三个分量？</p>
+      <p>只沿 \(x\) 方向移动，保持 \(y,z\) 不变。由 \(F_x\,\mathrm dx=-\mathrm dE_p\) 得</p>
+      <div>\(F_x=-\dfrac{\partial E_p}{\partial x}\)</div>
+      <p>同理，沿另外两个方向有</p>
+      <div>\(F_y=-\dfrac{\partial E_p}{\partial y},\quad F_z=-\dfrac{\partial E_p}{\partial z}\)</div>
+    </article>
+    <article>
+      <h1>负号决定方向</h1>
+      <div>\(\nabla E_p=\left(\dfrac{\partial E_p}{\partial x},\dfrac{\partial E_p}{\partial y},\dfrac{\partial E_p}{\partial z}\right)\)</div>
+      <div>\(\vec F=-\nabla E_p\)</div>
+      <p>梯度指向势能上升最快的方向，保守力指向下降最快的方向。</p>
+      <p>转动观察点。引力始终垂直于等势线，指向圆心。</p>
+      <div class="gd-control" data-layout-unit>
+        <label for="gd-angle">方位角 <output id="gd-deg"></output></label>
+        <input id="gd-angle" type="range" min="0" max="360" value="37">
+      </div>
+    </article>
+    <article>
+      <h1>从势能求引力</h1>
+      <p>取质点 \(M\) 为原点，质点 \(m\) 到原点的距离为 \(r\)。</p>
+      <div>\(r=\sqrt{x^2+y^2+z^2}\)</div>
+      <div>\(E_p=-\dfrac{GMm}{r}\)</div>
+      <p>用链式法则求引力分量。</p>
+      <div>\(F_x=-\dfrac{\mathrm dE_p}{\mathrm dr}\dfrac{\partial r}{\partial x}\)</div>
+      <div>\(\phantom{F_x}=-\dfrac{GMm}{r^2}\cdot\dfrac{x}{r}\)</div>
+    </article>
+    <article>
+      <h1>距离加倍，力呢？</h1>
+      <p>三个分量合起来，得到</p>
+      <div>\(\vec F=-\dfrac{GMm}{r^3}\,\vec r\)</div>
+      <p>位置矢量的长度为 \(r\)，所以</p>
+      <div>\(|\vec F|=\dfrac{GMm}{r^2}\)</div>
+      <div class="gd-control" data-layout-unit>
+        <label for="gd-distance">两质点间距 <output id="gd-r"></output></label>
+        <input id="gd-distance" type="range" min="10" max="20" value="10">
+        <output id="gd-ratio"></output>
+      </div>
+    </article>
   </div>
 </section>
 </div></div>

@@ -58,3 +58,14 @@
 4. 一维保守力等于势能对位置的负导数。对照左右两侧等高的两点，势能相同，弹力方向相反。读数看坐标单位，不能直接把画面角度当作力。推广到多维，各分量取势能对相应直角坐标的负偏导，即保守力是势能的负梯度。
 
 参考 [MIT 读势能图视频](https://www.ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/25-2/)、[PhET 滑板能量读图活动](https://phet.colorado.edu/hu/activities/2937) 的位置与能量联动，以及 [Albers 色彩实验](https://yalebooks.yale.edu/book/9780300179354/interaction-of-color/) 的并置比较。几何图形、色块和交互为本页原创，无外部运行依赖。
+
+## P06 保守力与势能的负梯度
+
+对应原课件第 41–42 页。接 P05 的一维负斜率，回看 P04 的球面截线。图为过引力源的 xy 截面，取 z=0，右、上分别为 x、y 的正方向。M、m 是质点，图标放大，中心奇点不取值。位置由教师选择，不模拟轨道。
+
+1. 只改变一个坐标，势能改变量和保守力做功互为相反数。沿三个直角坐标方向分别做这个实验，得到三个分量。图中观察点在第一象限，两个非零分量都为负。
+2. 在势能可微且梯度非零处，梯度垂直于等势面，沿它的反方向走单位距离，局部势能下降最快。拖动方位角，让学生预判在正 y 轴上哪个分量为零。切向虚线与两色箭头正交。
+3. 固定 M 在原点，取无穷远为零点。对 r 求导得到正的 GMm/r²，乘以 x/r 再取负号。轮换坐标即可得到另两项，三维结果并不限于图示截面。
+4. 先让学生在八分之一和四分之一之间选择。向量式中还有一个长度为 r 的位置矢量。将初始距离 r₀ 加倍，箭长按同一比例缩至四分之一。环半径按 8r₀/n 绘制，n 取连续整数 4 到 32，故相邻环间的势能差相等。近处更密，势能对距离的变化率绝对值更大。不同步骤的箭长单独选尺。
+
+教学参考 [MIT 梯度与等值线视频](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/resources/clip-definition-perpendicular-to-level-curves/)、[Math Insight 山地等高线交互](https://www.mathinsight.org/applet/gradient_directional_derivative_mountain_level_curves) 和 [PhET 场与等势线活动](https://phet.colorado.edu/km/activities/5368)。借鉴 [USGS 地形图](https://www.usgs.gov/faqs/what-a-topographic-map) 的等间隔取值方式和 [Josef Albers《Circle》](https://www.metmuseum.org/art/collection/search/373201) 的圆形构成。图形和交互均为原创，无外部媒体请求。
