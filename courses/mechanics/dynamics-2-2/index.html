@@ -1,17 +1,73 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-wuli-startup>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>力学中常见的几种力 · 悟理</title>
-  <link rel="stylesheet" href="../dynamics/dynamics.css">
+  <title>2.2 力学中常见的几种力 · 悟理</title>
+  <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../shared/themes/optics.css">
+  <link rel="stylesheet" href="./gravity.css">
 </head>
-<body class="pending">
-  <main>
-    <p class="kicker">第二章　/　§ 2.2</p>
-    <h1>力学中常见的几种力</h1>
-    <p>本节课件待发布</p>
-    <a href="../dynamics/index.html">← 返回第二章目录</a>
-  </main>
+<body class="dark-slide">
+<a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
+<div class="reveal"><div class="slides">
+  <section id="dyn-2-2-01" data-background-color="#060f20" aria-label="万有引力定律">
+    <div class="grav-lab" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <canvas id="grav-stars" width="1600" height="900" aria-hidden="true"></canvas>
+      <p id="grav-head">§ 2.2　力学中常见的几种力</p>
+      <h1 id="grav-title">万有引力</h1>
+      <p id="grav-model">质量分布球对称，两天体互不重叠　·　示意图</p>
+      <div id="grav-pair">
+        <canvas id="grav-sun" width="480" height="480" aria-label="左侧较重的天体"></canvas>
+        <canvas id="grav-moon" width="256" height="256" aria-label="右侧较轻的天体"></canvas>
+        <svg viewBox="0 0 1600 580" role="img" aria-label="两天体的引力沿球心连线，大小相等，方向相反">
+          <path id="grav-line" stroke="#d7e1eb" stroke-dasharray="5 9" stroke-width="2"/>
+          <g id="grav-forces" fill="#fff1a5" stroke="#172038" stroke-width="2.5">
+            <path id="grav-left"/><path id="grav-right"/>
+          </g>
+          <path id="grav-rule" stroke="#b2c5d3" stroke-width="2" fill="none"/>
+          <path id="grav-r" fill="#8ee8e9"/>
+        </svg>
+        <span id="grav-m1">\(m_1\)</span><span id="grav-m2">\(m_2\)</span>
+        <span id="grav-f12">\(\vec F_{12}\)</span><span id="grav-f21">\(\vec F_{21}\)</span>
+        <span id="grav-dist">\(r\)</span><span id="grav-unit">\(\hat{\boldsymbol r}\)</span>
+      </div>
+      <div class="grav-parts">
+        <div>
+          <h2 id="grav-q">左边的天体质量更大，它对右边天体的引力也更大吗？</h2>
+          <div class="grav-vote" data-no-advance><button type="button">更大</button><button type="button">一样大</button><button type="button">更小</button></div>
+          <output id="grav-reply" aria-live="polite">先判断，再说说你的依据。</output>
+        </div>
+        <div>
+          <p id="grav-eq">\(\displaystyle F=G\,\frac{m_1m_2}{r^2}\)</p>
+          <p id="grav-g">\(G\approx6.67\times10^{-11}\,\mathrm{N\,m^2/kg^2}\)</p>
+          <h2 id="grav-law">两力沿球心连线，等大反向。</h2>
+          <p id="grav-text">任何两个有质量的物体都相互吸引。<br>计算时可把质量看作集中在各自球心。</p>
+        </div>
+        <div>
+          <h2 id="grav-double">质量不变，球心距加倍，引力还剩多少？</h2>
+          <div class="grav-controls" data-no-advance>
+            <label for="grav-slider">\(r/r_0\) <output id="grav-ratio"></output></label>
+            <input type="range" min="100" max="200" value="200" id="grav-slider" aria-label="当前球心距与初始球心距之比">
+            <button type="button" id="grav-reset">复位</button>
+          </div>
+          <p id="grav-factor">\(\displaystyle\frac{F}{F_0}=\left(\frac{r_0}{r}\right)^2\) <output id="grav-result"></output></p>
+          <p id="grav-ref">\(F_0\) 为球心距 \(r_0\) 时的引力大小。</p>
+        </div>
+        <div>
+          <p id="grav-vector">\(\displaystyle \vec F_{21}=-G\,\frac{m_1m_2}{r^2}\,\hat{\boldsymbol r}\)</p>
+          <p id="grav-opposite">\(\vec F_{12}=-\vec F_{21}\)</p>
+          <h2 id="grav-sign">负号表示方向相反</h2>
+          <p id="grav-meaning">单位矢量 \(\hat{\boldsymbol r}\) 从 1 指向 2。<br>2 受到 1 的引力 \(\vec F_{21}\)，由 2 指向 1。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div></div>
+<script type="module" src="./gravity.js"></script>
 </body>
 </html>
