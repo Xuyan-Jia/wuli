@@ -201,3 +201,16 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 参考 [PhET 引力实验室](https://phet.colorado.edu/sims/html/gravity-force-lab/2.2.22/gravity-force-lab_all.html)、[Physics Classroom 引力探究](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Circular-and-Satellite-Motion/Gravitational-Fields/Gravitational-Fields-Exercise/Gravitation.pdf) 与[万有引力课堂演示](https://www.youtube.com/watch?v=xNT-mtkBMDs)。冷暖对照参考 [NASA 卡西尼号《Fire and Ice》](https://science.nasa.gov/photojournal/fire-and-ice/)，云带参考[科学博物馆木星彩色石版画](https://collection.sciencemuseumgroup.org.uk/objects/co8014363/colour-lithograph-of-jupiter-print)。星空与天体纹理由本页代码生成，未嵌入外部素材。
 
 下一页可将单位矢量写成位置矢量除以距离，再衔接重力和高度变化，避免重复机械计算。
+
+### P02 分母为何变成 r³？
+
+承接教材第 29 页式（2.9b），对应原课件第 31、32 页。令 M = m₁、m = m₂，图中 F 是 M 对 m 的引力，即上页的 F₂₁。取 M 所在点为原点，讨论同一时刻的相对位置，不要求 M 固定不动。两质点不重合。
+
+1. 位置矢量从 M 指向 m。先问用什么量除，能把它的长度变成 1，同时保留方向。
+2. 将单位矢量换成位置矢量除以距离。取模时位置矢量贡献一个 r，所得仍为平方反比。图上位置与力采用不同标度。
+3. 逐轴投影。一般式含三个分量，图示取 z = 0。青色和珊瑚色箭头表示金色引力的两个分量，不额外计入受力。
+4. 初始展示第二象限，请学生先判断从第一象限移到第二象限，哪个分量改变符号，再逐个切换检验。位置方向取 (±4/5, ±3/5)，归一化引力分量恰好相反。四次为等距取样，不表示运动轨道。可追问在坐标轴上一个分量为零是否表示合力为零。
+
+教学参考 [MIT 引力讲义](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/759e65e66759922ddcb596c3c9e392e1_gravitnl_attracn.pdf)、[矢量形式讲解](https://www.youtube.com/watch?v=e9i07ExRUf0) 与 [PhET 分量实验](https://phet.colorado.edu/en/simulations/vector-addition)。刻度盘与深色图版参考[大都会艺术博物馆星盘](https://www.metmuseum.org/audio-guide/6694)和[美国国会图书馆星图](https://www.loc.gov/resource/g3190.ct003802/)。图形为原创 SVG，星点仅作背景，无外部运行依赖。
+
+后续回到地球附近，讨论重力与高度变化，并区分引力质量、惯性质量的物理含义。

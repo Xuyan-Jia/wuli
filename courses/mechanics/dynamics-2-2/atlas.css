@@ -1,0 +1,31 @@
+.atlas {position:absolute;inset:0;background:linear-gradient(108deg,#061525,#092438 56%,#071725);color:#f6f1dc;font-size:38px;line-height:1.57}
+.atlas-map,.atlas-map svg {position:absolute;inset:0;width:808px;height:900px}
+.atlas-map>span {position:absolute;transform:translate(-50%,-50%);font:italic 40px Georgia,"Times New Roman",serif}
+.atlas-map .ax {top:378px;left:693px}
+.atlas-map .ay {top:135px;left:442px}
+#atlas-source {top:456px;left:361px;color:#ffdc90}
+#atlas-r,#atlas-f,#atlas-fx,#atlas-fy {font:normal 35px serif}
+#atlas-r,#atlas-fx,#atlas-unit,#atlas-size {color:#7defdf}
+#atlas-f,#atlas-form,#atlas-answer {color:#ffe282}
+#atlas-fy {color:#ffa584}
+.atlas-map>p {position:absolute;top:790px;width:100%;text-align:center;color:#bbd9db;font-size:34px}
+.atlas-page {position:absolute;top:67px;left:844px;right:50px}
+#atlas-running {color:#a9ced4;font-size:28px;letter-spacing:3px}
+.reveal #atlas-title {font:700 66px/1.45 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:2px;margin:18px 0 25px}
+.atlas-notes {border-top:2px solid #496272;padding-top:27px}
+.atlas-notes h3 {font:700 46px/1.4 "Noto Serif CJK SC","Songti SC",serif;color:#ffda8f}
+.atlas-notes p {margin-top:28px}
+#atlas-unit,#atlas-size,#atlas-form {font-size:45px;margin:35px 0}
+#atlas-system,#atlas-z {color:#8eefe3}
+.atlas-choice {display:flex;gap:18px;margin-top:28px}
+.atlas-choice button {font:inherit;background:#0b2433;border:2px solid #8dbdbb;color:#eef9eb;border-radius:6px;padding:6px 30px;cursor:pointer}
+.atlas-choice button:is(:hover,[aria-pressed=true]) {background:#9ceadb;color:#071725}
+.atlas-notes output {font:44px Georgia,"Times New Roman",serif}
+.atlas-notes>div,.atlas-map>p,.atlas:not([data-step="0"]) :is(#atlas-r,#atlas-radius),
+.atlas[data-step="0"] :is(#atlas-f,#atlas-force),
+.atlas:is([data-step="0"],[data-step="1"]) :is(#atlas-components,#atlas-fx,#atlas-fy) {display:none}
+.atlas[data-step="0"] :is(.atlas-notes>div:first-child,#atlas-legend),
+.atlas[data-step="1"] :is(.atlas-notes>div:nth-child(2),#atlas-pull),
+.atlas[data-step="2"] .atlas-notes>div:nth-child(3),
+.atlas[data-step="3"] .atlas-notes>div:last-child,
+.atlas:is([data-step="2"],[data-step="3"]) #atlas-plane {display:block}
