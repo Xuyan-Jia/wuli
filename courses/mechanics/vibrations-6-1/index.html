@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="./compound.css">
   <link rel="stylesheet" href="./springpend.css">
   <link rel="stylesheet" href="./rotor.css">
+  <link rel="stylesheet" href="./tangent.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -1308,6 +1309,82 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 118 页图 6.7(a)，原课件第 25–26 页。端点 M 是辅助几何点，沿直径往返的 P 表示振动物体。第二步先看虚线初始方向，四分之一周期后相位为 150°，位移为负。第三步从初相 60° 开始，比较左图水平投影与右图同一时刻的纵坐标。演示一周期用 8 秒。第四步先猜，再切换初相，时间归零。+60° 时投影向左，−60° 时向右，初速度分别为负、正。追问如何从旋转矢量直接读出速度。</aside>
+</section>
+<section id="mv-6-1-22" data-background-color="#f6f1e5" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　22　　 旋转矢量表示法</header>
+  <h1>速度为什么比位移超前四分之一周？</h1>
+  <svg class="rt22-fig" viewBox="0 0 760 660" role="img" aria-label="匀速圆周运动端点的速度沿切线，加速度指向圆心。下方三条标尺分别显示位移、速度和加速度的水平分量。">
+    <circle cx="370" cy="240" r="171" fill="#eee5cf" stroke="#44626a" stroke-width="2.5"/>
+    <path id="rt22-ticks" stroke="#718583" stroke-width="2"/>
+    <path d="M370 48V431M86 240H659l-15 -7m15 7-15 7" stroke="#597270" fill="none" stroke-width="2"/>
+    <path id="rt22-turn" d="M195 131A206 206 0 0 0 166 211l-6 -18m6 18 12-15" stroke="#173f47" fill="none" stroke-width="4"/>
+    <g font-size="38" fill="#173f47" font-style="italic"><text id="rt22-omega" x="124" y="155">ω</text><text x="675" y="252">x</text><text x="326" y="285" id="rt22-o">O</text></g>
+    <g id="rt22-lines" fill="none" stroke-dasharray="7 7" stroke-width="2.5">
+      <path id="rt22-xg" stroke="#ae500e"/><path id="rt22-vg" stroke="#007770"/><path id="rt22-ag" stroke="#983964"/>
+    </g>
+    <g id="rt22-radius" fill="#ba550e"><path d="M0 -4H147V-12L171 0L147 12V4H0Z"/></g>
+    <g id="rt22-v" fill="#007770"><path d="M0 -4H100V-12L124 0L100 12V4H0Z"/></g>
+    <g id="rt22-a" fill="#983964"><path d="M0 -5H70V-12L94 0L70 12V5H0Z"/></g>
+    <path id="rt22-square" d="M-26 0V-26H0" stroke="#24474a" stroke-width="3" fill="none"/>
+    <circle cx="370" cy="240" r="7" fill="#173f47"/>
+    <circle id="rt22-m" r="8" fill="#b64b0e" stroke="#fff3dc" stroke-width="2"/>
+    <g id="rt22-labels" font-size="40" font-style="italic">
+      <text x="535" y="140" fill="#a34200">M</text>
+      <text x="431" y="160" fill="#994410">A</text>
+      <text x="475" y="47" fill="#006760">ωA</text>
+      <text id="rt22-alabel" x="464" y="236" fill="#8c2456">ω²A</text>
+    </g>
+    <g id="rt22-options" fill="#163f45" font-size="37">
+      <path d="M284.5 91.91V388.09" stroke="#984918" stroke-dasharray="6 6" stroke-width="3"/>
+      <circle cx="284.5" cy="91.91" r="11"/><circle cx="284.5" cy="388.09" r="11"/>
+      <text x="222" y="89">甲</text><text x="221" y="424">乙</text>
+    </g>
+    <g id="rt22-rails" font-size="36" font-style="italic">
+      <g fill="#a34200"><text x="49" y="489">x</text><path d="M199 478H541" stroke="currentColor" stroke-width="2"/><path id="rt22-xbar" stroke="#ba550e" stroke-width="10" stroke-linecap="round"/></g>
+      <g fill="#006760"><text x="49" y="556">v</text><path d="M246 545H494" stroke="currentColor" stroke-width="2"/><path id="rt22-vbar" stroke="#007770" stroke-width="10" stroke-linecap="round"/></g>
+      <g id="rt22-arail" fill="#8c2456"><text x="49" y="623">a</text><path d="M276 612H464" stroke="currentColor" stroke-width="2"/><path id="rt22-abar" stroke="#983964" stroke-width="10" stroke-linecap="round"/></g>
+      <path d="M370 450V637" stroke="#294b50" stroke-width="2"/>
+      <g font-style="normal" font-size="33" text-anchor="end"><text id="rt22-xnum" x="737" y="489" fill="#a34200"/><text id="rt22-vnum" x="737" y="556" fill="#006760"/><text id="rt22-anum" x="737" y="623" fill="#8c2456"/></g>
+    </g>
+  </svg>
+  <div class="rt22-side">
+    <div>
+      <h2>沿切线读出速度</h2>
+      <p>端点 \(M\) 逆时针匀速转动，<br>半径为 \(A\)，相位 \(\theta=\omega t+\varphi\)。</p>
+      <p class="rt22-rust">\(x=A\cos\theta\)</p>
+      <p>切向速度的大小为 \(\omega A\)，方向<br>比半径逆时针多转 \(90^\circ\)。</p>
+      <p class="rt22-green">\(v=\omega A\cos(\theta+\pi/2)\)</p>
+      <p class="rt22-green">\(\phantom{v}=-\omega A\sin\theta\)</p>
+    </div>
+    <div>
+      <h2>向心加速度指向圆心</h2>
+      <p>端点 \(M\) 的加速度大小为 \(\omega^2 A\)，<br>方向与半径相反。</p>
+      <p class="rt22-pink">\(a=\omega^2 A\cos(\theta+\pi)\)</p>
+      <p class="rt22-pink">\(\phantom{a}=-\omega^2 A\cos\theta\)</p>
+      <p>与 \(x=A\cos\theta\) 对照，得到</p>
+      <p class="rt22-pink">\(a=-\omega^2x\)。</p>
+    </div>
+    <div>
+      <h2>把箭尾移到圆心</h2>
+      <p>平移不改变水平分量。<br>三根箭头以相同角速度旋转。</p>
+      <p class="rt22-rust">位移　\(\theta\)</p>
+      <p class="rt22-green">速度　\(\theta+\pi/2\)</p>
+      <p class="rt22-pink">加速度　\(\theta+\pi\)</p>
+      <div data-no-advance><button id="rt22-atM">移到端点</button><button id="rt22-atO">移到圆心</button></div>
+    </div>
+    <div>
+      <h2>想想看 6.14　选哪个起点？</h2>
+      <p>从这一刻开始计时，已知</p>
+      <p>\(x_0=-A/2,\qquad v_0\lt 0\)。</p>
+      <p>甲、乙两点的水平投影相同。<br>哪一点的切向速度有向左的分量？</p>
+      <div data-no-advance><button id="rt22-upper">甲　上半圆</button><button id="rt22-lower">乙　下半圆</button></div>
+      <p id="rt22-answer" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="rt22-note">各标尺独立定标，中线表示零。</div>
+  <div class="rt22-tools" data-no-advance><button id="rt22-play">播放</button><input id="rt22-phase" type="range" min="0" max="360" value="35" aria-label="位移相位，单位为度"><output id="rt22-read"></output><button id="rt22-reset">复位</button></div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 118 页图 6.7(b)、想想看 6.14 第二问。圆周运动是辅助模型。三条标尺上的有符号读数分别以 A、ωA、ω²A 为单位，长度不可跨量比较。箭头在端点时看方向和水平分量，移到圆心后可直接投影。投影在正半轴表示正值。播放一圈用八秒。末步先判断速度符号，初相相差 2π 的整数倍均等价。</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>
