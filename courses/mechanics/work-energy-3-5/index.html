@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./balance.css">
 <link rel="stylesheet" href="./heat.css">
+<link rel="stylesheet" href="./beta.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -228,6 +229,76 @@
       <div>\(\Delta U=U_2-U_1\)</div>
       <p>功和热量取决于具体过程，分别量度通过做功和传热转移的能量。</p>
       <p class="heat-key">只知道水温升高了多少，能判断桨叶做了多少功吗？</p>
+    </article>
+  </div>
+</section>
+<section id="we-3-5-03" data-beta="0" aria-label="β 负衰变与连续能谱">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="beta-plate" data-layout-unit>
+    <svg viewBox="0 0 900 900" role="img" aria-label="电子动能分布示意，从两体预言的单线谱到三体衰变的连续谱">
+      <defs>
+        <linearGradient id="beta-ink" x2="0" y2="1">
+          <stop stop-color="#84fff0"/><stop offset="1" stop-color="#12709b" stop-opacity=".25"/>
+        </linearGradient>
+        <pattern id="beta-grid" width="72" height="72" patternUnits="userSpaceOnUse" x="90" y="194">
+          <path d="M72 0H0V72" stroke="#96cbda" fill="none" opacity=".28" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <text x="90" y="111" class="beta-caption">电子动能谱</text>
+      <text x="810" y="111" text-anchor="end" id="beta-kind">两体预言</text>
+      <rect x="90" y="194" width="720" height="432" fill="url(#beta-grid)"/>
+      <text x="90" y="178">相对计数</text>
+      <path d="M90 194V626H846" stroke="#dceff1" stroke-width="3" fill="none"/>
+      <g text-anchor="middle">
+        <text x="90" y="677">0</text><text x="450" y="677">0.50</text><text x="810" y="677">1.00</text>
+        <text x="450" y="744">电子动能（MeV）</text>
+      </g>
+      <g class="beta-line">
+        <path d="M810 626V222" stroke="#ffcc74" stroke-width="18" opacity=".19"/>
+        <path d="M810 626V222" stroke="#ffcc74" stroke-width="5"/>
+        <path d="M552 310H785" stroke="#ffcc74" stroke-width="2"/>
+        <text x="530" y="321" text-anchor="end">固定值</text>
+      </g>
+      <g id="beta-curve"></g>
+      <g class="beta-scan">
+        <path id="beta-ray" stroke="#ffd176" stroke-width="5" stroke-dasharray="14 8"/>
+        <circle id="beta-dot" r="13" fill="#ffd176" stroke="#092132" stroke-width="4"/>
+        <path id="beta-range" stroke="#ffd176" stroke-width="12"/>
+        <path id="beta-rest" stroke="#f38ea1" stroke-width="12"/>
+        <text x="90" y="843" id="beta-e" style="fill:#ffda8e"></text>
+        <text x="810" y="843" text-anchor="end" id="beta-nu" style="fill:#ffadbd"></text>
+      </g>
+      <text class="beta-note" x="450" y="843" text-anchor="middle">设 Q = 1.00 MeV · 忽略反冲能</text>
+    </svg>
+  </div>
+  <div class="beta-copy" data-layout-unit>
+    <header>§ 3.5　能量守恒定律 <span>03</span></header>
+    <article>
+      <h1>电子能带走多少能量？</h1>
+      <p>静止的母核发生 \(\beta^-\) 衰变。选定同一衰变分支，每次释放的能量 \(Q\) 相同。</p>
+      <p>假如只产生子核和电子，二者动量大小相等、方向相反。能量守恒便确定了电子的动能。</p>
+      <p class="beta-key">重复测量，应该只看到一条谱线。</p>
+    </article>
+    <article>
+      <h1>实验却给出连续谱</h1>
+      <p>逐个测量电子的动能，把落在相同宽度的能量区间内的电子分别计数。</p>
+      <p>有的电子几乎带走了全部能量，有的只带走很少一部分。</p>
+      <p class="beta-key">子核的反冲能很小。剩下的能量由谁带走了？</p>
+    </article>
+    <article>
+      <h1>第三个粒子</h1>
+      <p>电子和另一个粒子分享释放的能量。这个粒子叫作电子反中微子。</p>
+      <div>\(Q\simeq K_e+E_{\bar\nu_e}\)</div>
+      <p>设 \(Q=1.00\,\mathrm{MeV}\)，忽略子核反冲能。</p>
+      <label for="beta-input">选取一次衰变的电子动能</label>
+      <input type="range" id="beta-input" min="5" max="95" value="35" step="5">
+    </article>
+    <article>
+      <h1>从预言到探测</h1>
+      <p>1930 年，泡利提出一种电中性的轻粒子来解释连续谱。</p>
+      <div>\({}^{A}_{Z}X\to{}^{A}_{Z+1}Y+e^-+\bar\nu_e\)</div>
+      <p>1956 年，莱因斯和考恩等人在反应堆旁探测到了电子反中微子。</p>
+      <p class="beta-key">每次衰变中，电子少带走的能量，都能在其他产物中找到。</p>
     </article>
   </div>
 </section>
