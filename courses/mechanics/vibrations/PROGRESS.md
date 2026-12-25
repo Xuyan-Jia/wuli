@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P21 已制作。下一页建议按图 6.7(b) 补充速度与加速度的旋转矢量。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
+§6.1 P01–P22 已制作。已选想想看 6.14 第二问。下一页建议结合教材例 6.6 用旋转矢量求时间间隔。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
 
 ## 对照资料
 
@@ -169,3 +169,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 118 页图 6.7(a)，原课件第 25–26 页。把初始方向、当前方向及投影分步呈现。水平投影和曲线纵坐标等比例，末步切换初相 ±60°，先隐藏曲线再播放，区分同一位置的两种运动方向。
 
 参考[哈佛圆周运动投影实验](https://sciencedemonstrations.fas.harvard.edu/presentations/circular-motion-and-simple-harmonic-motion)、[演示视频](https://www.youtube.com/watch?v=J2gpEgjy1qg)、[交互单位圆](https://www.analyzemath.com/unitcircle/unit_circle_applet.html)与 [Physics High](https://www.physicshigh.com/shminteractive) 的运动和图像对照。借鉴[古根海姆康定斯基展览](https://www.guggenheim.org/wp-content/uploads/2021/10/guggenheim-press-kit-vasily-kandinsky-around-the-circle-20211005.pdf)的圆形构图与色块关系，金色标示辅助旋转，青色标示位移。图形和交互均在本节本地实现。
+
+## P22　速度为什么比位移超前四分之一周？
+
+教材第 118 页图 6.7(b)，想想看 6.14 第二问。P09 从求导引出相位差，本页从端点的切向速度和向心加速度出发。切换箭尾位置时三条独立标尺上的水平分量不变。最后由速度符号在两个候选点中选出初相，按逆时针方向读图。
+
+参考 [GeoGebra 单位圆互动图](https://www.geogebra.org/m/QeWCAmWD)、[UPV 运动学演示](https://www.youtube.com/watch?v=jqpSkWQAzq8) 和 [Phase Match](https://ludo.prismtic.com/sim/phase-match/) 的预测与验证方式。借鉴[包豪斯档案馆海报](https://www.bauhaus.de/en/discover/article/our-history-part-4-a-statement-with-a-message-the-poster-collection/)和[阿尔伯斯色彩研究](https://www.nga.gov/artworks/55903-interaction-color)，用暖白底和三色箭头区分物理量。所有几何与交互在本节独立实现。
