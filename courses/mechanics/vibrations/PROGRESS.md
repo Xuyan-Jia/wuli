@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P14 已制作。下一页建议进入简谐振动的能量。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
+§6.1 P01–P15 已制作。下一页建议用时间曲线讨论动能与势能的周期。单摆、复摆及其小角度近似仍待讲授。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
 
 ## 对照资料
 
@@ -127,3 +127,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 吴百诗上册第 113 页「想想看 6.7」。先让学生选 ac、ab 或 cb，辨认伸长量与振幅的起点。用静平衡消去重力项，再从 c 静止释放，拖到半个周期处比较两端点。最后在运动中切换正方向，观察同一位置的读数反号，余弦初相相差 π。
 
 量尺和预测交互参考 [PhET 教师指南](https://stemonline.cachefly.net/wp-content/uploads/2021/03/masses-and-springs-basics-html-guide_en.pdf)、[Mount Royal 弹簧模拟](https://modularphysics.mtroyal.ca/map/Classes/info/shm/spring/info.html)与[竖直振子视频](https://www.youtube.com/watch?v=97IRsLPd-ac)。造型参考[昆士兰大学弹簧秤](https://physicsmuseum.uq.edu.au/spring-balance)与[考尔德《Four Directions》](https://www.metmuseum.org/art/collection/search/490231)的悬挂与留白。图形、动画和交互均在本节实现，无外部媒体依赖。
+
+## P15　振子停下的一瞬，能量在哪里？
+
+吴百诗上册第 116 页式 6.17、6.18。先以位移为横轴，沿同一条竖线读出动能和势能。让学生预测半振幅处的占比，再把球拖到另一侧验证对称性。下一页改用时间轴，区分势能抛物线和势能随时间的曲线。
+
+参考 [OpenStax](https://openstax.org/books/college-physics-2e/pages/16-5-energy-and-the-simple-harmonic-oscillator)、[oPhysics](https://ophysics.com/w1.html) 和 [Energy Skate Park 演示](https://www.youtube.com/watch?v=0N134Nria3Q)，把读能量条的操作移入势能图。借鉴 [Kelly《Green Curves》](https://www.moma.org/collection/works/109764) 的曲线分色和 [Albers 的色彩研究](https://www.sfmoma.org/artwork/79.122/)，用两种深色衬托亮色读数。全部以本地 SVG 与解析式实现。
