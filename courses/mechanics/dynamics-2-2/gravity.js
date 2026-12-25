@@ -1,3 +1,4 @@
+import {bindFriction} from "./friction.js";
 import {bindHooke} from "./hooke.js";
 import {bindLantern} from "./lantern.js";
 import {bindFlexure} from './flexure.js';
@@ -113,6 +114,7 @@ try{
   bindFlexure(deck);
   bindLantern(deck);
   bindHooke(deck);
+  bindFriction(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }catch(error){
   document.documentElement.dataset.wuliStartup='error';

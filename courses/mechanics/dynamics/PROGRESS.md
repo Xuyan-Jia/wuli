@@ -260,3 +260,14 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 4. 固定伸长 3 cm，更换同原长的弹簧。k 从 100 N/m 增至 200 N/m 时，力的分量由 −3 N 变为 −6 N，大小加倍。下一页衔接摩擦力。
 
 教学参考 [PhET 胡克定律活动](https://phet.colorado.edu/en/activities/6022)、[实验视频](https://www.youtube.com/watch?v=QQCJeAqBumE) 和 [OpenStax 常见力](https://openstax.org/books/university-physics-volume-1/pages/5-6-common-forces)。刻度、仪器配色与留白参考 [科学博物馆弹簧秤](https://collection.sciencemuseumgroup.org.uk/objects/co57442/small-spring-pocket-balance-with-hook-balance) 和 [MoMA 馆藏 T3 收音机](https://www.moma.org/collection/works/4134)。螺旋线按前后半圈分层投影，仪器和图线均为原创 SVG，无外部素材依赖。
+
+### §2.2 P07　木块刚要滑动时
+
+原课件第 37 页，吴百诗《大学物理》上册第 31–32 页。固定的粗糙水平面与木块相互挤压。先只研究台面对木块的摩擦力，方向沿接触面，阻碍接触处的相对滑动或相对滑动趋势。木块对台面的摩擦力方向相反。图中 F、f 均取大小。
+
+1. 3 N 水平拉力下木块静止，投票判断摩擦力。未揭示答案时有意隐去摩擦箭头。
+2. 调节拉力，静摩擦力随之改变。调到零，检查能否仅凭接触和挤压判断一定有摩擦力。
+3. 法向支持力 10 N，本例静摩擦系数 0.60。静摩擦力只有达到上限时才等于 6 N，此时仍可静止。
+4. 重播一次递增加载，暂停比较 6 N 与 6.1 N。理想干摩擦模型取动摩擦系数 0.40，滑动后摩擦力约为 4 N。图中空心点与实心点区分两支。回拖是查看历史帧，不是卸载。取 g = 10 m/s²、质量 1 kg，F 从零起每秒增加 2 N。滑动后经过 τ 秒，位移为 (τ² + τ³/3) m。位移按 108 px/m 示意，力箭头按 60 px/N 绘制。系数随材料、表面状态而变，不将小于 1 当作普遍限制。
+
+参考 [PhET 力和运动](https://phet.colorado.edu/en/simulations/forces-and-motion-basics?locale=en)、[木块测力实验视频](https://www.youtube.com/watch?v=zWaPU0V4OfY)、[Georgia Tech 摩擦仿真](https://www.physicsbook.gatech.edu/Friction)、[Vernier 实验木块](https://www.vernier.com/product/friction-block/) 与 [MoMA 图录](https://assets.moma.org/documents/moma_catalogue_2772_300198566.pdf#page=93)。借鉴实验木块的拉环和几何海报的色块对照，木纹、器材、箭头及图线由本页程序原创绘制。下页可用传送带辨析相对滑动与对地运动方向。

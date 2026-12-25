@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./flexure.css">
   <link rel="stylesheet" href="./lantern.css">
   <link rel="stylesheet" href="./hooke.css">
+  <link rel="stylesheet" href="./friction.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -506,6 +507,91 @@
           <p id="hk-goal">保持弹簧伸长 \(3\,\mathrm{cm}\)，让弹力大小达到 \(6\,\mathrm N\)。</p>
           <div class="hk-buttons" data-no-advance><span>\(k\)</span><button>100 N/m</button><button>200 N/m</button></div>
           <output id="hk-check" aria-live="polite"></output>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-2-07" data-background-color="#0b252e" aria-label="静摩擦力、最大静摩擦力与滑动摩擦力">
+    <div class="fr-lab" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <h2 id="fr-title">木块刚要滑动时</h2>
+      <p id="fr-tag">§ 2.2　摩擦力</p>
+      <p id="fr-note">粗糙水平台面　 /　木块重 \(10\,\mathrm N\)　 /　只讨论木块的水平受力</p>
+      <svg viewBox="0 0 1600 900" role="img" aria-label="在固定的粗糙水平面上，向右拉木块">
+        <defs>
+          <linearGradient id="fr-wood" x2=".18" y2="1">
+            <stop stop-color="#ffdc91"/><stop offset=".53" stop-color="#e9a74f"/><stop offset="1" stop-color="#c87531"/>
+          </linearGradient>
+          <linearGradient id="fr-side">
+            <stop stop-color="#a25425"/><stop offset=".85" stop-color="#723818"/><stop offset="1" stop-color="#cc7832"/>
+          </linearGradient>
+          <linearGradient id="fr-desk" x2="0" y2="1">
+            <stop stop-color="#51757a"/><stop offset="1" stop-color="#0b252e"/>
+          </linearGradient>
+          <pattern id="fr-groove" width="17" height="22" patternUnits="userSpaceOnUse">
+            <path d="M0 22L17 0" stroke="#9db9b4" stroke-width="2"/>
+          </pattern>
+          <clipPath id="fr-cut"><rect x="-158" y="167" width="286" height="180" rx="6"/></clipPath>
+        </defs>
+        <path d="M72 348H1528V403H72Z" fill="url(#fr-desk)"/>
+        <rect x="72" y="350" width="1456" height="22" fill="url(#fr-groove)"/>
+        <path d="M72 348H1528" stroke="#dfe3cb" stroke-width="4"/>
+        <path id="fr-trace" d="M492 345V167H808V345" stroke="#add4c5" fill="none" stroke-dasharray="9 8" stroke-width="3"/>
+        <g id="fr-block">
+          <rect x="-158" y="167" width="316" height="179" rx="6" fill="url(#fr-side)"/>
+          <rect x="-158" y="167" width="286" height="179" rx="6" fill="url(#fr-wood)"/>
+          <g id="fr-grain" fill="none" stroke="#873414" clip-path="url(#fr-cut)"></g>
+          <path d="M-153 168H123" stroke="#ffebbb" stroke-width="4"/>
+          <path d="M158 255h22" stroke="#e6dab2" stroke-width="10"/>
+          <circle cx="192" cy="255" r="14" stroke="#efdfb9" stroke-width="7" fill="none"/>
+          <path id="fr-pull" fill="#7df8e2" transform="translate(206 255)"/>
+          <path id="fr-drag" fill="#ff926e" stroke="#0b252e" stroke-width="2" transform="translate(0 347) scale(-1 1)"/>
+        </g>
+        <g id="fr-plot" transform="translate(165 774)">
+          <g id="fr-grid"></g>
+          <path d="M0 -282V0H565" stroke="#e4eee5" stroke-width="3" fill="none"/>
+          <path d="M-8 -275L0 -295L8 -275ZM560 -8L582 0L560 8Z" fill="#e4eee5"/>
+          <path id="fr-rise" stroke="#ff9879" stroke-width="6" fill="none"/>
+          <path id="fr-flat" stroke="#ff9879" stroke-width="6" fill="none"/>
+          <path id="fr-guides" stroke="#a4c3ca" stroke-width="3" fill="none" stroke-dasharray="7 7"/>
+          <circle id="fr-peak" cx="384" cy="-234" r="8" fill="#ff9879"/>
+          <circle id="fr-open" cx="384" cy="-156" r="8" stroke="#ff9879" stroke-width="4" fill="#0b252e"/>
+          <circle id="fr-point" r="11" fill="#7df8e2" stroke="#112c36" stroke-width="3"/>
+        </g>
+      </svg>
+      <div id="fr-state"></div>
+      <p id="fr-force">\(F\) <output id="fr-F"></output></p>
+      <p id="fr-friction">\(f\) <output id="fr-f"></output></p>
+      <span id="fr-y">\(f\,/\,\mathrm N\)</span><span id="fr-x">\(F\,/\,\mathrm N\)</span>
+      <div class="fr-question">
+        <h3 id="fr-prompt">木块没动，摩擦力有多大？</h3>
+        <p id="fr-given">用 \(3\,\mathrm N\) 的水平力向右拉，木块仍静止。</p>
+        <div class="fr-choices" data-no-advance><button>零</button><button>3 N，向左</button><button>3 N，向右</button></div>
+        <output id="fr-hint" aria-live="polite"></output>
+      </div>
+      <div class="fr-copy">
+        <div>
+          <h3 id="fr-static">静摩擦力随拉力而变</h3>
+          <p id="fr-dir">拉力向右，木块相对台面趋于右滑，<br>静摩擦力沿台面向左。</p>
+          <p id="fr-balance">水平受力平衡，\(f_{\mathrm s}=F\)。</p>
+        </div>
+        <div>
+          <h3 id="fr-max">静摩擦力有上限</h3>
+          <p id="fr-threshold">本例 \(\mu_{\mathrm s}=0.60\)，支持力 \(N=10\,\mathrm N\)。</p>
+          <p id="fr-law">\(0\le f_{\mathrm s}\le f_{\mathrm{s,max}}=\mu_{\mathrm s}N=6\,\mathrm N\)</p>
+          <p id="fr-more">再增大一点拉力，木块还能静止吗？</p>
+        </div>
+        <div>
+          <h3 id="fr-kinetic">滑动后，摩擦力怎样变？</h3>
+          <p id="fr-slip">拉力超过 6 N，木块相对台面右滑。<br>滑动摩擦力向左，取 \(\mu_{\mathrm k}=0.40\)。</p>
+          <p id="fr-model">\(f_{\mathrm k}=\mu_{\mathrm k}N=4\,\mathrm N\)</p>
+        </div>
+        <div id="fr-control" data-no-advance data-prevent-swipe>
+          <label for="fr-range" id="fr-caption">调节拉力</label>
+          <input type="range" id="fr-range" min="0" max="6" step="0.1" value="3">
+          <button id="fr-play">重播</button>
         </div>
       </div>
     </div>
