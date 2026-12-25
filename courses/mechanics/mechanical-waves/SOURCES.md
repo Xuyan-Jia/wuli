@@ -152,3 +152,7 @@
 ## §7.2 P05　相邻两个过零点，相距一个波长吗？
 
 精简版第 22–23 页。参考 [Virtual Science Teachers 的绳波测量活动](https://virtualscienceteachers.org/activities/phet/wave-on-a-string/05-measure-the-wavelength.html) 和 [相位差读图视频](https://www.youtube.com/watch?v=v_oujF9RHK8)，将测量改成两种尺长的预测与验证。借鉴 [Len Lye《Fountain III》](https://govettbrewster.com/collection/77-2) 平行金属杆的光影节奏，用细线标出各点位移。波形与量尺为原创离线绘制。右行波零时刻 y/A=cos(2πx/λ)，速度 v/(Aω)=sin(2πx/λ)，箭头向上表示正速度。
+
+## §7.2 P06　一个周期后，波峰走了多远？
+
+精简版第 24–25 页。参考 [Open University 波动视频](https://www.youtube.com/watch?v=y53z2zVipAs) 和 [NEXUS 波速测量活动](https://compadre.org/nexusph/course/Workout_Wave_speed)，把测距与计时联动。借鉴 [Berenice Abbott 的摆球多重曝光](https://www.themorgan.org/photographs/436963)，以间隔 T/8 的光点保留同一波峰的经过位置。原创离线绘制。右行横波 y/A=sin[2π(x/λ−t/T)]，追踪 x/λ=1/4+t/T 的波峰，P 固定在 x/λ=1/4，yP/A=cos(2πt/T)。

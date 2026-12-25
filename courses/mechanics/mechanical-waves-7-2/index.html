@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./phase.css">
 <link rel="stylesheet" href="./trace.css">
 <link rel="stylesheet" href="./snapshot.css">
+<link rel="stylesheet" href="./crest.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -115,6 +116,26 @@
   </div>
   <div class="sn-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">沿用上一页零时刻的右行波。横轴是平衡位置，纵轴是瞬时位移，细竖线表示从平衡位置到质点的位移。先让学生在相邻过零点和相邻波峰之间选一组量波长。第二步看金箭头。想象波形略向右移，P 处随后升高，Q 处随后降低。第三步让 Q 再向右移半个波长。拖动整把尺检验非特殊位置，观察两点的位移及速度是否一致。箭长按速度大小缩放，在极值处速度为零。相位差按 Q 减 P 连续计数，右行波为 −2πΔx/λ。对比上一页，固定位置读时间周期 T，固定时刻读空间周期 λ。单张波形图本身不能确定传播方向。</aside>
+</section>
+<section id="mw-7-2-06" data-background-color="#061623" data-step="0">
+  <header>§ 7.2　平面简谐波　 /　 行波</header>
+  <p class="cr-rate">每隔 \(T/8\) 记录一次波峰位置</p>
+  <h2>一个周期后，波峰走了多远？</h2>
+  <div class="cr-key"><span>◎　追踪波峰</span><span>●　质点 P</span></div>
+  <canvas width="3200" height="820" role="img" aria-label="虚线为初始波形，实线为当前波形。金环追踪向右移动的波峰，红点表示初始在该波峰处、始终在原横坐标振动的质点。"></canvas>
+  <div class="cr-controls" data-no-advance>
+    <button type="button">播放</button><input type="range" min="0" max="200" value="0" aria-label="从初始时刻起经过的时间"><output></output><button type="button">复位</button>
+  </div>
+  <div class="cr-text">
+    <div><p>给右行横波的一个波峰套上金环，标出此刻位于波峰的质点 P。</p>
+      <p>过四分之一周期，金环和 P 还在一起吗？</p></div>
+    <div><p>沿同一波峰追踪，相位不变。质点 P 只在竖直方向振动。</p>
+      <p>\(\Delta\varphi=\omega\Delta t-k\Delta x=0\quad\Rightarrow\quad\Delta x=\dfrac{\omega}{k}\Delta t\)</p></div>
+    <div><p>经过一个周期，波形与原图重合，追踪的波峰却已向右移动一个波长。</p>
+      <p>波速　\(u=\dfrac{\Delta x}{\Delta t}=\dfrac{\omega}{k}=\dfrac{\lambda}{T}\)</p></div>
+  </div>
+  <div class="cr-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">固定位置看振动，固定时刻看波形，现在让位置和时间一起变。演示取 y=A sin(kx−ωt)，初始 P 在 x=λ/4 的波峰。先预测，再进第二步，P 已向下回到平衡位置，波峰向右移 λ/4。虚线保留初始波形，淡金点每隔 T/8 记录同一波峰。沿同一个波峰连续追踪，按上一页的余弦相位 ωt−kx+φ₀ 记，保持相位本身不变，不能中途换到相邻波峰。第三步对照两个重合的波形，拖动回看或从头播放。只给首尾两张照片不能判断经过了多少个周期。此处波形不变地平移，波速是相位传播速度，质点的横向振动速度随时间改变。</aside>
 </section>
 </div></div>
 <script type="module" src="./planes.js"></script>

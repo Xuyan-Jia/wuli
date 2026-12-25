@@ -1,3 +1,4 @@
+import { bindCrest } from './crest.js';
 import { bindSnapshot } from './snapshot.js';
 import { bindTrace } from './trace.js';
 import { bindPhase } from './phase.js';
@@ -99,5 +100,6 @@ createSlides().then(deck=>{
   bindPhase(deck);
   bindTrace(deck);
   bindSnapshot(deck);
+  bindCrest(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }).catch(error=>{document.documentElement.dataset.wuliStartup='error';console.error(error)});
