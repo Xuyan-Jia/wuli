@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./door.css">
   <link rel="stylesheet" href="./spanner.css">
   <link rel="stylesheet" href="./handwheel.css">
+  <link rel="stylesheet" href="./grain.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -247,6 +248,57 @@
   <div id="ax-switch" data-no-advance><button id="ax-remove">撤去轴向分力</button><button id="ax-reverse">反向施力</button></div>
   <div class="ax-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">轴取竖直向上，手轮起初静止，忽略摩擦。半径 0.30 米，第一步向上提对 O 的力矩大小 1.80 牛米，方向水平，轴承提供约束。第二步合力大小为 10 牛，力矩大小为 3 牛米，撤去竖直分力后变为 2.40 牛米，轴向投影不变。图中力和力矩采用各自的比例尺，投影后的箭头长度不能直接比较。第三步只保留切向力。一般情形下径向分力也不贡献轴力矩。沿轴另选参考点只改变垂直于轴的力矩分量。</aside>
+</section>
+<section class="cover" id="rb-5-2-04" data-background-color="#f6f0e0" data-step="0">
+  <p id="grain-folio">第五章　 /　 § 5.2　刚体绕定轴转动微分方程</p>
+  <div class="grain-a">
+    <h2 id="grain-title">从一小块开始</h2>
+    <p id="grain-cut">圆盘绕固定轴转动，轴心为 \(O\)。<br>取一小块，质量为 \(\Delta m_i\)，<br>它到转轴的距离为 \(r_i\)。</p>
+    <p id="grain-external">\(\vec F_i\)　外界对它的合力</p>
+    <p id="grain-internal">\(\vec f_i\)　盘内其余部分对它的合力</p>
+    <p id="grain-newton">\(\vec F_i+\vec f_i=\Delta m_i\,\vec a_i\)</p>
+  </div>
+  <div class="grain-b">
+    <h2 id="grain-tan">沿切线看</h2>
+    <p id="grain-positive">取逆时针方向为正。<br>将牛顿第二定律投影到切线上，</p>
+    <p id="grain-project">\(F_{it}+f_{it}=\Delta m_i\,a_{it}\)</p>
+    <p id="grain-shared">各处的角加速度 \(\alpha\) 相同，<br>切向加速度却随半径而变。</p>
+    <p id="grain-link">\(a_{it}=r_i\alpha\)</p>
+  </div>
+  <div class="grain-c">
+    <h2 id="grain-square">为什么有两个 \(r_i\)？</h2>
+    <p id="grain-recall">由切向加速度引入第一个 \(r_i\)，</p>
+    <p id="grain-first">\(F_{it}+f_{it}=\Delta m_i\,r_i\alpha\)</p>
+    <p id="grain-multiply">两边再乘力臂 \(r_i\)，得到</p>
+    <p id="grain-second">\(r_i F_{it}+r_i f_{it}=\Delta m_i\,r_i^2\alpha\)</p>
+    <p id="grain-total">左边是外力与内力对轴的力矩之和。</p>
+    <p id="grain-compare">质量和角加速度相同，半径加倍，<br>切向合力加倍，合力矩变为四倍。</p>
+  </div>
+  <svg id="grain-plate" viewBox="0 0 820 685" role="img" aria-label="俯视转盘，蓝色同心圆表示不同半径。切换两个等质量的质量元，比较其受力和加速度。">
+    <defs>
+      <pattern id="grain-hatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(32)"><path d="M0 0V7" stroke="#193c56" stroke-width="2"/></pattern>
+    </defs>
+    <g transform="translate(369 339)">
+      <circle r="318" fill="#e8dfc9" stroke="#12374d" stroke-width="3"/>
+      <circle r="307" fill="none" stroke="#1e4056" stroke-width="13" stroke-dasharray="2 8.7165"/>
+      <circle r="291" fill="#173f58"/>
+      <g id="grain-bands"></g>
+      <circle r="248" fill="none" stroke="#f9e8bc" stroke-width="2" stroke-dasharray="7 7"/>
+      <circle r="124" fill="none" stroke="#f9e8bc" stroke-width="2" stroke-dasharray="7 7"/>
+      <path d="M-172 -94A196 196 0 0 0 -186 61" fill="none" stroke="#ffe098" stroke-width="6"/>
+      <path d="M-201 56L-174 91 -172 46Z" fill="#ffe098"/>
+      <circle r="32" fill="#f0cc83" stroke="#fff0d4" stroke-width="4"/>
+      <circle r="11" fill="#183748"/>
+      <text x="-32" y="67">O</text>
+      <path id="grain-radius" stroke="#fff4d5" stroke-width="4"/>
+      <text id="grain-r" y="53">r<tspan dy="8" font-size="30">i</tspan></text>
+      <g id="grain-forces"></g>
+    </g>
+  </svg>
+  <p id="grain-fixed">\(\Delta m_i=0.10\,\mathrm{kg}\quad \alpha=5\,\mathrm{rad/s^2}\)</p>
+  <div id="grain-controls" data-no-advance><button id="grain-near">内圈</button><button id="grain-far">外圈</button><output id="grain-value"></output></div>
+  <div class="grain-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">从轴的正端俯视。切换的是同一时刻、同一条半径上的两个等质量小块，每块 0.10 kg，半径分别为 0.20 m、0.40 m。角加速度为 5 rad/s²，角速度为 2 rad/s。受力图给出一组可能的瞬时合力分解。外力沿切向，内力有向心分量和负切向分量，内力对单个质量元的力矩可以不为零。第二步比较切向加速度 1 和 2 m/s²。第三步比较合力矩 0.020 和 0.080 N·m。最后追问，把各块的方程相加时，内力矩怎么办？</aside>
 </section>
 </div></div>
 <script type="module" src="./door.js"></script>

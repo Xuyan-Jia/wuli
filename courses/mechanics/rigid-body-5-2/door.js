@@ -1,3 +1,4 @@
+import {bindGrain} from "./grain.js";
 import {bindHandwheel} from "./handwheel.js";
 import {bindSpanner} from "./spanner.js";
 import {createSlides} from '../../../shared/components/slides.js';
@@ -50,3 +51,4 @@ for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(eve
 sync();
 bindSpanner(deck);
 bindHandwheel(deck);
+bindGrain(deck);

@@ -17,3 +17,9 @@
 - 吴百诗《大学物理》上册第 89 页，图 5.7、5.8 和式（5.18）至（5.20）。随课资料第 26–27 页。轴向分力对轴的力矩为零，但对轴上一点的力矩可以非零。图中取 O 为手轮中心，切向正方向由右手定则给出。
 - [GeoGebra · Moment Projection on an Axis](https://www.geogebra.org/m/hn4xzdw2)、[Torque and Moment about an Axis Example](https://www.youtube.com/watch?v=Uyfz_FX_1bk) 与 [PhET · Torque](https://clixplatform.tiss.ac.in/phet/en/simulation/torque.html) 用于研究矢量投影、改变分力和比较读数。保留同一镜头与比例尺，方便切换前后对照。
 - [Science Museum Group · Inverted Vertical Steam Engine](https://collection.sciencemuseumgroup.org.uk/objects/co51058) 和 [Smithsonian · Model Steam Engine](https://www.si.edu/object/model-steam-engine%3Anmah_847228) 用于观察轮辐、轴套与金属表面。手轮为原创 SVG，力与力矩采用同一正投影变换，未引入外部媒体文件。
+
+## P04 · 从一小块开始
+
+- 吴百诗《大学物理》上册第 89–90 页，图 5.9 及式（5.21）前的单个质量元方程，随课资料第 30–31 页。切向分量取代三角函数记号，内力矩留到全体求和时再处理。
+- [MIT · 自然坐标系](https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/resources/definition-of-normal-and-tangential-coordinates/)、[Rotations, Part I: Dynamics of Rigid Bodies](https://www.youtube.com/watch?v=mx2P1_M-7UA) 与 [PhET · Torque](https://clixplatform.tiss.ac.in/phet/en/simulation/torque.html) 用于研究加速度的分解、单个质点到刚体的过渡及控制变量的切换。
+- [Centre Pompidou · Paysage au disque](https://www.centrepompidou.fr/en/ressources/oeuvre/cGbREG) 启发了盘面冷暖色块的处理。色带是盘面涂装，虚线表示两个不同半径。全部图形按本页参数自绘，不加载第三方媒体。
