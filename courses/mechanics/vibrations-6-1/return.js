@@ -1,3 +1,4 @@
+import {mountTangent} from './tangent.js';
 import {mountRotor} from './rotor.js';
 import {mountSpringPend} from './springpend.js';
 import {mountCompound} from './compound.js';
@@ -114,4 +115,5 @@ mountPendulum(deck);
 mountCompound(deck);
 mountSpringPend(deck);
 mountRotor(deck);
+mountTangent(deck);
 document.documentElement.removeAttribute('data-wuli-startup');
