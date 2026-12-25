@@ -173,3 +173,16 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 参考 [PhET 矢量加法](https://phet.colorado.edu/en/simulations/vector-addition-equations) 的分量与图形对照、[力桌实验](https://www.youtube.com/watch?v=S_Hg6L_tT0U) 的平衡判据、[Physics Classroom 二维力教学资料](https://www.physicsclassroom.com/getattachment/Teacher-Toolkits/Forces-in-2-Dimensions/Forces-in-2-Dimensions-PDF-Version/Forces2Dim.pdf) 与 [MoMA 馆藏 Lissitzky 石版画](https://www.moma.org/collection/works/86779) 的斜线与几何构成。刻度盘和闭合图均为本页原创，无外部运行依赖。
 
 下一页建议用复习思考题 2.5 的斜拉与水平反向拉力，区分保持匀速需要的水平平衡和竖直支持力变化。
+
+### P13 小象要更用力吗？
+
+据吴百诗《大学物理》上册第 29 页复习思考题 2.5 改编。P12 讨论矢量闭合，本页固定斜拉力的大小，改变方向。地面为近似惯性系，木箱按质点处理，水平地面光滑，箱子始终与地面接触。动物只表示施力者，情境插画不按比例，受力图每牛顿对应 2.5 像素。
+
+1. 请学生投票并解释直觉。追问大象的拉力大小不变，向右的分量是否不变。
+2. 只分析木箱，取向右、向上为正。匀速直线运动要求 F₂ = F₁ cos θ。在锐角范围内，角度减小时，小象应增大拉力。
+3. 为便于比较，补设 F₁ = 100 N，mg = 120 N。滑杆表示不同角度下各自的平衡状态。由 60° 到 30°，水平拉力从 50 N 增至约 86.6 N。沿圆弧看斜拉力的端点，再看两个投影。
+4. 竖直平衡要求 N = mg − F₁ sin θ。绳向上提的分量减小，支持力从约 33.4 N 增至 70 N。整个区间支持力为正。可追问若小象暂时保持原来的力，箱子的加速度指向哪里。
+
+参考 [PhET 矢量加法](https://phet.colorado.edu/en/simulations/vector-addition)、[斜拉木箱视频](https://www.youtube.com/watch?v=ZZP9mTgcM8s) 与 [Physics Classroom 受力图](https://www.physicsclassroom.com/getattachment/Physics-Video-Tutorial/Newtons-Laws/Force-Diagrams/Lecture-Notes/ForceDsLessonNotes.pdf) 的分量和隔离思路。象毯纹样和队列构图参考[大都会艺术博物馆藏印度细密画](https://www.metmuseum.org/art/collection/search/457983)。插画、四力图和投票均为本页原创，不依赖联网。
+
+下一步核对 §2.1 覆盖后转入 §2.2 力学中常见的几种力，优先衔接万有引力，不必逐题穷举。

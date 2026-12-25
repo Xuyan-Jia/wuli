@@ -1,3 +1,4 @@
+import {bindTusk} from './tusk.js';
 import {bindSum} from './sum.js';
 import {bindCoast} from './coast.js';
 import {bindTurn} from './turn.js';
@@ -89,6 +90,7 @@ try {
   bindTurn(deck);
   bindCoast(deck);
   bindSum(deck);
+  bindTusk(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 } catch (error) {
   document.documentElement.dataset.wuliStartup = 'error';

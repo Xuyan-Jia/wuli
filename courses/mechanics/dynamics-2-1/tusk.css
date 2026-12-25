@@ -1,0 +1,43 @@
+.tusk-lab {position:absolute;inset:0;background:#fff3d8;color:#193d41;font-size:38px;line-height:1.58}
+.tusk-scene,.tusk-parts>div,.tusk-lab[data-step="0"] .tusk-figure {display:none}
+.tusk-lab[data-step="0"] .tusk-scene,
+.tusk-lab[data-step="0"] .tusk-parts>div:first-child,
+.tusk-lab[data-step="1"] .tusk-parts>div:nth-child(2),
+.tusk-lab[data-step="2"] .tusk-parts>div:nth-child(3),
+.tusk-lab[data-step="3"] .tusk-parts>div:last-child {display:block}
+.tusk-scene img {position:absolute;inset:0;width:1600px;height:470px;margin:0}
+.tusk-scene span,.tusk-figure span {position:absolute;font:italic 46px/1 Georgia,"Times New Roman",serif}
+#tusk-left {left:462px;top:250px}
+#tusk-right {left:846px;top:207px}
+#tusk-theta {left:944px;top:266px;color:#193d41;font-size:39px}
+.tusk-figure {position:absolute;inset:0 auto 0 0;width:760px;background:radial-gradient(circle,#164953,#102f3d);color:#fff4d3}
+.tusk-figure svg {width:760px;height:900px}
+.tusk-figure p {position:absolute;width:100%;text-align:center;letter-spacing:3px;font-size:34px}
+#tusk-free {top:70px}
+#tusk-scale {bottom:54px}
+#tusk-f1,#tusk-angle {color:#ffc267}
+#tusk-f2,#tusk-normal {color:#81ebdc}
+#tusk-weight {left:375px;top:696px;color:#ff9872}
+.tusk-copy {position:absolute;top:53px;left:814px;right:48px}
+#tusk-head {font-size:27px;letter-spacing:2px;color:#59605a}
+.reveal #tusk-title {font:700 74px/1.4 "Noto Serif CJK SC","Songti SC",serif;margin:18px 0 27px}
+.tusk-parts h3 {font:700 46px/1.45 "Noto Serif CJK SC","Songti SC",serif;color:#91391e}
+.tusk-parts p {margin:23px 0}
+.tusk-lab[data-step="0"] .tusk-copy {left:78px;right:70px;top:0}
+.tusk-lab[data-step="0"] #tusk-title {position:absolute;top:39px;margin:0;font-size:64px}
+.tusk-lab[data-step="0"] #tusk-head {position:absolute;top:505px}
+.tusk-lab[data-step="0"] .tusk-parts {position:absolute;top:555px;left:0;right:0}
+.tusk-lab[data-step="0"] p {margin:0}
+#tusk-question {color:#91391e;font-weight:600;padding-top:14px}
+.tusk-vote {display:inline-flex;gap:20px;margin:25px 30px 0 0}
+.tusk-vote button {cursor:pointer;font:inherit;border:2px solid #17615c;background:none;color:#15504b;padding:4px 26px;border-radius:5px}
+.tusk-vote button:is(:hover,[aria-pressed=true]) {background:#15504b;color:#fff3d8}
+#tusk-reply {font-size:35px}
+#tusk-sum,#tusk-cos,#tusk-expression,#tusk-y,#tusk-law {font-size:46px;color:#00605d}
+#tusk-answer,#tusk-end,#tusk-ask {color:#92391e}
+.tusk-drag {display:flex;gap:35px;align-items:center;margin:22px 0}
+.tusk-drag label,#tusk-data {font:44px Georgia,"Times New Roman","Noto Serif CJK SC",serif}
+.tusk-drag label {width:170px}
+.tusk-drag input {width:460px;accent-color:#12645e;cursor:ew-resize}
+#tusk-data {color:#00605d}
+.tusk-lab[data-step="3"] .tusk-parts p {margin:14px 0}

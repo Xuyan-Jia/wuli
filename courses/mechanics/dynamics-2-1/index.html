@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="./turn.css">
   <link rel="stylesheet" href="./coast.css">
   <link rel="stylesheet" href="./sum.css">
+  <link rel="stylesheet" href="./tusk.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -884,6 +885,73 @@
             <p id="sum-add">\((-3,4)+(3,0)+(0,-4)=(0,0)\)</p>
             <p id="sum-why">合力持续为零，速度保持不变。</p>
             <p id="sum-initial">初速度为零，物块保持静止。<br>初速度不为零，物块做匀速直线运动。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-1-13" data-background-color="#fff3d8" aria-label="斜拉木箱，拉力的水平和竖直分量">
+    <div class="tusk-lab" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <div class="tusk-scene">
+        <img src="./procession.svg" alt="小象水平向左拉，大象斜向右上拉，木箱在光滑水平面上运动">
+        <span id="tusk-left">F₂</span><span id="tusk-right">F₁</span><span id="tusk-theta">θ</span>
+      </div>
+      <div class="tusk-figure">
+        <p id="tusk-free">木箱的受力图</p>
+        <svg viewBox="0 0 760 900" role="img" aria-label="四力平衡，斜拉力分解为水平与竖直分量">
+          <circle cx="352" cy="440" r="250" fill="none" stroke="#517678" stroke-width="2" stroke-dasharray="3 10"/>
+          <path id="tusk-guide" fill="none" stroke="#f5eacf" stroke-width="3" stroke-dasharray="9 8"/>
+          <path id="tusk-arc" stroke="#ffce69" stroke-width="4" fill="none"/>
+          <path id="tusk-one" fill="#ffc267"/>
+          <path id="tusk-two" fill="#81ebdc"/>
+          <path id="tusk-n" fill="#81ebdc"/>
+          <path id="tusk-g" fill="#ff9872"/>
+          <circle cx="352" cy="440" r="11" fill="#fff8e2"/>
+        </svg>
+        <span id="tusk-f1">F₁</span><span id="tusk-f2">F₂</span><span id="tusk-angle">θ</span><span id="tusk-normal">N</span><span id="tusk-weight">mg</span>
+        <p id="tusk-scale">虚线辅助分解斜拉力</p>
+      </div>
+      <div class="tusk-copy">
+        <p id="tusk-head">§ 2.1　牛顿运动三定律　 /　复习思考题 2.5</p>
+        <h2 id="tusk-title">小象要更用力吗？</h2>
+        <div class="tusk-parts">
+          <div>
+            <p id="tusk-stem">木箱在光滑水平面上做匀速直线运动。<br>大象的拉力 \(F_1\) 大小不变，绳与水平面的夹角 \(\theta\) 减小。</p>
+            <p id="tusk-question">为了保持匀速，小象的水平拉力 \(F_2\) 应怎样改变？</p>
+            <div class="tusk-vote" data-no-advance>
+              <button type="button">增大</button><button type="button">减小</button><button type="button">不变</button>
+            </div>
+            <output id="tusk-reply" aria-live="polite"></output>
+          </div>
+          <div>
+            <h3 id="tusk-isolate">沿水平方向列平衡方程</h3>
+            <p id="tusk-axes">把木箱视为质点，向右、向上为正。<br>匀速直线运动时，合力为零。</p>
+            <p id="tusk-sum">\(F_1\cos\theta-F_2=0\)</p>
+            <p id="tusk-cos">\(F_2=F_1\cos\theta\)</p>
+            <p id="tusk-answer">绳越接近水平，向右的分量越大。<br>小象也要增大拉力。</p>
+          </div>
+          <div>
+            <h3 id="tusk-try">把绳放低，比较两次平衡</h3>
+            <p id="tusk-fixed">设 \(F_1=100\,\mathrm N\)，木箱重 \(120\,\mathrm N\)。</p>
+            <p id="tusk-expression">\(F_2=100\cos\theta\ \mathrm N\)</p>
+            <p id="tusk-base">夹角为 60° 时，小象拉力为 50 N。</p>
+            <div class="tusk-drag" data-no-advance>
+              <label for="tusk-slider">θ = <output id="tusk-deg"></output></label>
+              <input id="tusk-slider" type="range" min="15" max="60" value="30" aria-label="绳与水平面的夹角，单位度">
+            </div>
+            <output id="tusk-data"></output>
+            <p id="tusk-ask">地面对木箱的支持力也会变吗？</p>
+          </div>
+          <div>
+            <h3 id="tusk-vertical">再看竖直方向</h3>
+            <p id="tusk-y">\(N+F_1\sin\theta=mg\)</p>
+            <p id="tusk-law">\(N=mg-F_1\sin\theta\)</p>
+            <p id="tusk-reason">夹角减小，绳向上提的分量减小，<br>地面对木箱的支持力随之增大。</p>
+            <p id="tusk-values">从 60° 降到 30°，支持力由<br>\(33.4\,\mathrm N\) 增至 \(70.0\,\mathrm N\)。</p>
+            <p id="tusk-end">水平分量增大，竖直分量减小。</p>
           </div>
         </div>
       </div>
