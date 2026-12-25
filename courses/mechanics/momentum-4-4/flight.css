@@ -1,0 +1,16 @@
+#mass-4-4-01{background:radial-gradient(ellipse at 52% 45%,#173e50,#0a2032 55%,#06131f);color:#f4f0df}
+.flight{inset:48px 80px 55px;display:block;font:41px/1.45 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.fl-folio{display:flex;justify-content:space-between;font:25px/1.45 "Noto Sans CJK SC",sans-serif;letter-spacing:3px;color:#c2d9e6}
+.fl-folio span+span,.fl-copy strong{color:#ffd28d}
+#mass-4-4-01 h1{font:700 68px/1.36 "Noto Serif CJK SC",serif;color:#fff5d9;letter-spacing:2px;margin:13px 0 0}
+.flight .katex,.flight .katex *{color:inherit}
+.flight .katex{font-size:1.05em}
+.fl-sky{position:absolute;top:155px;left:0;width:1440px;height:450px}
+.fl-copy{position:absolute;inset:616px 0 0;border-top:1px solid #52768a}
+.fl-copy>div{height:100%;display:none;flex-direction:column;align-items:center;justify-content:space-evenly}
+.fl-copy>div>span+span{color:#ffdaab}
+.fl-controls{display:flex;width:100%;align-items:center;justify-content:space-between}
+.fl-controls button{font:40px "Zhuque Fangsong",serif;color:#ebf8ff;border:1px solid #7eb8ca;border-radius:9px;background:#0f2d42;padding:1px 22px;cursor:pointer}
+.fl-controls button[aria-pressed=true]{color:#0b2939;background:#ffd28d}
+#fl-time{width:515px;accent-color:#ffd28d;height:50px;cursor:pointer}
+#fl-clock{font:40px "Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums;width:173px;text-align:center}
