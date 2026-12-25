@@ -47,3 +47,14 @@
 4. 翻步前追问，若只知道两端等势，能否断言每一段的功都为零？先看终点，再把滑块拉回 A 分段走。以 GMm/R 为单位，三段引力功为 −1/6、0、+1/6，累计值由 1/(r/R) − 1/2 给出，非零读数取三位小数。路径由外力控制，滑块表示路径进度，不代表时间。两条路径只比较引力的功。
 
 参考 [PhET 等势线探测](https://clixplatform.tiss.ac.in/phet/en/simulation/charges-and-fields.html) 的位置联动、[引力势视频](https://www.youtube.com/watch?v=G9pjSUCPor0) 的径向分析、[科学博物馆浑仪](https://collection.sciencemuseumgroup.org.uk/objects/co56979/armillary-sphere) 的球环结构及 [莫霍利·纳吉](https://bauhauskooperation.de/en/the-centenary/projekte/das-eroeffnungsfestival/artists/laszlo-moholy-nagy) 的透明层次。图形与交互均为原创，离线运行。
+
+## P05 势能曲线
+
+对应原课件第 38–40 页。开场横向比较，后三步用一个系统连续读图。请先问学生，弹簧滑块真的走抛物线吗？
+
+1. 三幅图各用独立比例，色块只突出曲线形状，面积不表示功。近地匀强场取 h=0 为零势能面，两质点的引力势能取无穷远为零，弹簧在原长处势能为零。图中只画有限范围。
+2. 忽略摩擦和空气阻力，轻弹簧满足胡克定律。以原长时滑块的位置为原点，向右为正。选取足够的原长和弹性限度。机械能守恒作为已知条件。先读 x=1 m 时的势能 1 J，再由橙线读动能 3 J。上下图共用位置轴，拖动表示选点，不表示运动的时间过程。
+3. 动能非负限制可达范围。两端速度为零，弹力却指向原点。反过来在原点，弹力为零，速率最大。迁移到竖直上抛，若只有重力做功，最高点满足 mgH=E。
+4. 一维保守力等于势能对位置的负导数。对照左右两侧等高的两点，势能相同，弹力方向相反。读数看坐标单位，不能直接把画面角度当作力。推广到多维，各分量取势能对相应直角坐标的负偏导，即保守力是势能的负梯度。
+
+参考 [MIT 读势能图视频](https://www.ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/25-2/)、[PhET 滑板能量读图活动](https://phet.colorado.edu/hu/activities/2937) 的位置与能量联动，以及 [Albers 色彩实验](https://yalebooks.yale.edu/book/9780300179354/interaction-of-color/) 的并置比较。几何图形、色块和交互为本页原创，无外部运行依赖。
