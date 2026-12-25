@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./contact.css">
 <link rel="stylesheet" href="./press.css">
 <link rel="stylesheet" href="./carriage.css">
+<link rel="stylesheet" href="./launch.css">
 </head>
 <body>
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -230,6 +231,69 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
   <aside class="notes">对应原课件第 42 页。小车含支架，轮子只作示意，不计转动惯量。支架位于摆动平面后方。先猜方向，再观察第二步下降途中的水平分量，勿以竖直方向动量守恒列式。轻绳拉力是内力，球和车之间交换能量，系统机械能守恒。第三、四步图按 M=3m 绘制，箭头为对地速度。最低点绳竖直，球相对车水平向左。末步将水平动量方程对时间积分，球对地位移为 ΔX−L，故 MΔX+m(ΔX−L)=0。切换质量后重新释放。动画只演示第一次下降，时间等比例放慢，金线标示地面系轨迹。以 L 为长度单位，对地轨迹的水平半轴为 M/(M+m)，竖直半轴为 1。</aside>
+</section>
+<section id="keep-4-3-05" data-step="0" data-background-color="#f7f3e8">
+  <div class="lesson-frame launch">
+    <div class="ln-folio"><span>第四章　冲量和动量</span><span>§4.3　质点系动量守恒定律</span></div>
+    <h1>球斜着抛出，车退得多快？</h1>
+    <svg class="ln-stage" viewBox="0 0 748 550" role="img" aria-label="小车向左反冲，球相对车向右上方抛出。图中线段为速度矢量。">
+      <defs>
+        <pattern id="ln-grid" width="35" height="35" patternUnits="userSpaceOnUse">
+          <path d="M0 35V0H35" fill="none" stroke="#c1ccc6" stroke-width="1.4"/>
+        </pattern>
+        <radialGradient id="ln-gold" cx=".27" cy=".23" r=".8">
+          <stop stop-color="#ffec96"/><stop offset=".45" stop-color="#ff8a3f"/><stop offset="1" stop-color="#b42d16"/>
+        </radialGradient>
+        <g id="ln-wheel">
+          <circle r="26" fill="#172e41"/><circle r="15" fill="#f7f3e8"/><circle r="7" fill="#46778a"/>
+        </g>
+      </defs>
+      <rect x="0" y="0" width="735" height="525" fill="url(#ln-grid)"/>
+      <path d="M210 35A350 350 0 0 1 560 385" fill="none" stroke="#b3aaa0" stroke-width="2" stroke-dasharray="4 8"/>
+      <path d="M210 385H692" stroke="#52636a" stroke-width="2.5"/>
+      <path d="M690 377L710 385L690 393Z" fill="#52636a"/>
+      <text x="684" y="362">x</text>
+      <path id="ln-wedge" fill="#efab623d" stroke="#b38958" stroke-width="2"/>
+      <text id="ln-theta">θ</text>
+      <path d="M0 525H735" stroke="#172e41" stroke-width="4"/>
+      <use href="#ln-wheel" x="112" y="497"/><use href="#ln-wheel" x="308" y="497"/>
+      <path d="M45 433H375L353 480H67Z" fill="#193e55"/>
+      <path d="M45 433H375" stroke="#39869b" stroke-width="7"/>
+      <path d="M170 429L200 397H220L250 429Z" fill="#46778a"/>
+      <text x="210" y="471" style="fill:#fff6da">M</text>
+      <circle cx="210" cy="385" r="26" fill="url(#ln-gold)"/>
+      <text x="156" y="392">m</text>
+      <path id="ln-guide" fill="none" stroke="#59717d" stroke-width="2.5" stroke-dasharray="6 7"/>
+      <g id="ln-rel" fill="#c63f1b"><path/><path/></g>
+      <g id="ln-car" fill="#126e9a"><path/><path/></g>
+      <g id="ln-land" fill="#08705c"><path/><path/></g>
+      <path id="ln-overlap" d="M210 385V57" stroke="#08705c" stroke-width="8" stroke-dasharray="18 18" style="display:none"/>
+      <g id="ln-back" fill="#126e9a"><path/><path/></g>
+      <text id="ln-v" style="fill:#b33515">v</text>
+      <text id="ln-V" style="fill:#126e9a">V</text>
+      <text id="ln-u" style="fill:#08705c">u</text>
+    </svg>
+    <div class="ln-copy">
+      <div><strong>球和车原来都静止</strong><span>小车质量为 \(M\)，球质量为 \(m\)。<br>球向右上方抛出，仰角为 \(\theta\)。</span><span>已知球相对车的速率为 \(v\)，<br>求球离车时车的反冲速率 \(V\)。</span></div>
+      <div><strong>选球和车为系统</strong><span>竖直方向，球获得向上的动量，<br>支持力与重力的冲量不抵消。</span><span>水平方向没有外力，取向右为正。</span><span>\(mu_x-MV=0\)</span></div>
+      <div><strong>球对地的速度怎样画？</strong><span>从球对车的速度箭头末端，<br>向左接上车对地的速度。</span><span>\(\vec u=\vec v+\vec V\)</span><span>\(u_x=v\cos\theta-V\)</span></div>
+      <div><strong>把对地速度代入动量方程</strong><span>\(m(v\cos\theta-V)-MV=0\)</span><span class="ln-answer">\(\displaystyle V=\frac{m}{M+m}v\cos\theta\)</span><span>车向左退，球对地的水平速度<br>也随之减小。</span></div>
+      <div><strong>竖直抛球，车还会后退吗？</strong><span>\(M=2m\)　　 \(v=6\,\mathrm{m/s}\)</span>
+        <div class="ln-read"><span>球对车　\(v\cos\theta\)</span><output id="ln-a"></output></div>
+        <div class="ln-read"><span>车对地　\(-V\)</span><output id="ln-b"></output></div>
+        <div class="ln-read"><span>球对地　\(u_x\)</span><output id="ln-c"></output></div>
+      </div>
+    </div>
+    <div class="ln-bottom">
+      <span>轨道水平光滑。图中箭头表示球离车瞬间相对车的速度。</span>
+      <span>\(u_x\) 是球对地的水平速度。它等于 \(v\cos\theta\) 吗？</span>
+      <span class="ln-key"><b>球对车　\(v\)</b><b>车对地　\(V\)（向左）</b><b>球对地　\(u\)</b></span>
+      <span>若已知的是球对地的水平速度 \(u_x\)，则直接用 \(V=mu_x/M\)。</span>
+      <div>仰角 <output id="ln-angle"></output><input type="range" min="15" max="90" value="45" id="ln-dial" aria-label="相对车的抛出仰角，单位度"><button id="ln-up">竖直抛出</button><button id="ln-reset">复位</button></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
+  <aside class="notes">原课件第 43–44 页的反冲问题，改为车载装置抛球。M 含装置，不含小球。车只沿水平轨道平动，忽略滚动阻力。在地面惯性系，对整个抛出过程应用水平方向动量守恒。相对速度关系只取分离瞬间，不在加速车系中列动量方程。图示 M=2m，蓝箭头从车体旁平移到橙箭头末端，绿箭头为合速度。请学生先猜误用 v cosθ 会高估还是低估 V。末步读数均为水平分量，分别舍入至两位小数。竖直时两支竖直矢量重合，水平分量全为零。图中弧线仅标示相对速度端点随角度的变化，不是飞行轨迹。</aside>
 </section>
 </div></div>
 <script type="module" src="./orbit.js"></script>
