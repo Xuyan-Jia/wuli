@@ -1,3 +1,4 @@
+import {mountBounds} from './bounds.js';
 import {mountLoom} from './loom.js';
 import {createSlides} from '../../../shared/components/slides.js';
 import {sample,amplitude} from './model.js';
@@ -72,4 +73,5 @@ for(const e of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(e,sync)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 sync();
 mountLoom(deck);
+mountBounds(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

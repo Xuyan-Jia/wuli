@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P02 已制作。下一页建议用相位差讨论合振幅的上下界，并以不等振幅的反相情况判断合振动的初相。
+§6.1 P01–P24、§6.2 P01–P03 已制作。下一页建议进入教材第 121 页 §6.2.2，从相位差随时间变化引出拍。
 
 ## 对照资料
 
@@ -199,3 +199,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材印刷第 120 页式 6.19、6.20，原课件第 41–42 页。先从两根矢量的共同转动理解频率不变，再由点积与初始分量求振幅和初相。投影采用有向线段，分行显示以免正负抵消时相互遮挡。等幅 120° 接续 P01 挑战；等幅 180° 时不为零矢量指定初相。采用 atan2(S,C) 处理象限及 C=0 的情形。
 
 教学参考 [UNSW Physclips 矢量合成动画](https://animations.physics.unsw.edu.au/jw/phasor-addition.html)、[同频正弦量合成视频](https://www.youtube.com/watch?v=NguxRMsawJU) 和 [PhET 矢量相加互动实验](https://clixplatform.tiss.ac.in/phet/en/simulation/legacy/vector-addition.html)。参考古根海姆馆藏 [加博的线构成](https://www.guggenheim.org/artwork/1383) 与 [康定斯基《构成第八号》](https://www.guggenheim.org/artwork/1924)。细线连接平行四边形两组邻边，转动时帮助观察形状不变；读分量时减弱细线。图形及交互均独立实现。
+
+## §6.2 P03　反相时，为什么还在振动？
+
+教材第 120–121 页图 6.8、例 6.8，课件第 44 页。以两分振幅 4 cm 和 2 cm 为例。横轴分别为相位差和时间，前者比较不同的稳态，后者只画所选的一种。上图细线以色彩和长度表示合振幅，下图标出初始位置及振幅界线。极值邻近若按两位小数会误读为端点，则用严格不等号。末步交换分振幅，对照初相 0 与 π。此变式只改变一个条件，不另加习题。
+
+参考 [Khan Academy 干涉演示](https://www.khanacademy.org/science/physics/waves-and-optics/interference-of-waves/a/constructive-and-destructive-interference)、[波形实验](https://www.popfun.org/learn/waveform/) 与 [交互模拟](https://tootangy.com/tools/wave-interference/)，将调参设计成寻找最小值的挑战。借鉴 [Bridget Riley 的 Elapse](https://www.clevelandart.org/art/1982.174) 与 [Müller-Brockmann 的 Musica Viva](https://www.moma.org/collection/works/4885) 的线条节律和版面秩序。图表和交互独立实现，无外部媒体依赖。
