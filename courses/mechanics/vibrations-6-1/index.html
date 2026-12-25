@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="./mean.css">
   <link rel="stylesheet" href="./pendulum.css">
   <link rel="stylesheet" href="./compound.css">
+  <link rel="stylesheet" href="./springpend.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -1135,6 +1136,94 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">原课件第 37 页。首步先投票，圆心标记为质心，细环的直径虚线仅为读角辅助线。第二步以圆盘示意一般复摆，放大偏角以辨认力臂，右偏为正，支点约束力对轴力矩为零。第三步 J_C 为绕过质心、平行于悬轴的轴的转动惯量。末步按 5° 小角度模型播放，时间以圆盘周期为单位，每个圆盘周期用 4 秒。先停在一个圆盘周期，再拖到三个周期，观察累计差异。图中细环线宽仅为显示需要。</aside>
+</section>
+<section id="mv-6-1-20" data-background-color="#0a2330" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　20　　 例 6.5　能量法</header>
+  <h1>给摆加上两根弹簧</h1>
+  <svg class="ep20-rig" viewBox="0 0 835 512" role="img" aria-label="轻杆上距悬点 a 的连接点由左右两根弹簧牵引，摆球距悬点为 ℓ。下方能量条依次表示动能、重力势能和两根弹簧的弹性势能。">
+    <defs>
+      <linearGradient id="ep20-brass"><stop stop-color="#784326"/><stop offset=".28" stop-color="#ffd888"/><stop offset=".58" stop-color="#fff4d4"/><stop offset="1" stop-color="#b96c36"/></linearGradient>
+      <linearGradient id="ep20-chrome" x2="0" y2="1"><stop stop-color="#488c93"/><stop offset=".4" stop-color="#d6fff6"/><stop offset="1" stop-color="#6faca7"/></linearGradient>
+      <radialGradient id="ep20-ball" cx=".33" cy=".23" r=".79"><stop stop-color="#fffdf1"/><stop offset=".16" stop-color="#ffe6ab"/><stop offset=".51" stop-color="#cc7938"/><stop offset=".84" stop-color="#6a311e"/><stop offset="1" stop-color="#f0b05a"/></radialGradient>
+      <pattern id="ep20-wall" patternUnits="userSpaceOnUse" width="13" height="13"><path d="M0 13L13 0" stroke="#8eb5ae" stroke-width="2"/></pattern>
+    </defs>
+    <g fill="none" stroke="#719692" stroke-width="2">
+      <path d="M165 34H665M165 424H665M415 34V466" stroke-dasharray="8 8"/>
+      <path id="ep20-dim" stroke="#d9c396" stroke-width="3"/>
+      <path id="ep20-guide" stroke-dasharray="6 8"/>
+    </g>
+    <g fill="#ffe2a1" font-style="italic" font-size="43" text-anchor="middle">
+      <text x="350" y="73">O</text><text x="56" y="242">ℓ</text><text id="ep20-a" x="773">a</text>
+      <text id="ep20-k1" x="253">k</text><text id="ep20-k2" x="584">k</text>
+    </g>
+    <path d="M291 6H539V31H291Z" fill="url(#ep20-wall)"/>
+    <path d="M286 30H544" stroke="url(#ep20-brass)" stroke-width="9"/>
+    <g id="ep20-anchor">
+      <path d="M108 -50H137V50H108ZM693 -50H722V50H693Z" fill="url(#ep20-wall)"/>
+      <path d="M137 -50V50M693 -50V50" stroke="#bed6c8" stroke-width="8"/>
+    </g>
+    <path id="ep20-rod" stroke="#edce91" stroke-width="8"/>
+    <path id="ep20-coils" fill="none" stroke="url(#ep20-chrome)" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/>
+    <circle cx="415" cy="34" r="15" fill="url(#ep20-ball)"/>
+    <circle id="ep20-joint" r="12" fill="#9cf3db" stroke="#164f54" stroke-width="4"/>
+    <circle id="ep20-bob" r="34" fill="url(#ep20-ball)" stroke="#f8ca86" stroke-width="1.5"/>
+    <text id="ep20-mass" font-style="italic" font-size="43" fill="#ffdea3">m</text>
+    <g id="ep20-vel" fill="#76f4dd"><path d="M370 420H212V411L180 424L212 437V428H370Z"/><text x="224" y="399" font-size="41" font-style="italic">v<tspan dy="8" font-size="29">max</tspan></text></g>
+    <g id="ep20-stretch" text-anchor="middle" font-size="39" fill="#8df5df"><text x="260" y="309">伸长</text><text x="580" y="309">压缩</text></g>
+
+  </svg>
+  <div class="ep20-foot">
+    <div class="ep20-origin">摆球最低时，取重力势能为零。</div>
+    <div class="ep20-balance">
+      <div class="ep20-bar"><i id="ep20-ke"></i><i id="ep20-gr"></i><i id="ep20-el"></i></div>
+      <div class="ep20-key"><span>动能</span><span>重力势能</span><span>弹性势能</span></div>
+      <p class="ep20-note">图示取 \(a=\ell/2,\quad k\ell=mg\)。</p>
+    </div>
+    <div class="ep20-controls" data-no-advance><button id="ep20-play">释放</button><input id="ep20-time" type="range" min="0" max="6000" aria-label="从释放起的时间，毫秒"><output id="ep20-read"></output><button id="ep20-reset">复位</button></div>
+  </div>
+  <div class="ep20-page">
+    <div>
+      <h2>怎样求固有频率？</h2>
+      <p>长为 \(\ell\) 的轻杆绕 \(O\) 摆动，<br>下端固定质量为 \(m\) 的小球。</p>
+      <p>距 \(O\) 为 \(a\) 处接两根轻弹簧，<br>劲度系数均为 \(k\)。杆竖直时，<br>两根弹簧均水平且处于原长。</p>
+      <p>忽略阻力，小角度摆动满足</p>
+      <p class="ep20-gold">\(\theta=\theta_{\max}\cos(\omega t+\varphi)\)。</p>
+    </div>
+    <div>
+      <h2>经过最低点，能量全是动能</h2>
+      <p>此时两根弹簧都恢复原长，<br>球速达到最大值。</p>
+      <p>\(|\dot\theta|_{\max}=\omega\theta_{\max}\)</p>
+      <p>\(v_{\max}=\ell\omega\theta_{\max}\)</p>
+      <p class="ep20-mint">\(E_1=\tfrac12 mv_{\max}^2\)</p>
+      <p class="ep20-mint">\(\phantom{E_1}=\tfrac12 m\ell^2\omega^2\theta_{\max}^2\)</p>
+    </div>
+    <div>
+      <h2>到达端点，哪根弹簧储能？</h2>
+      <p>球速为零。小角度下，连接点<br>水平移动约 \(a\theta_{\max}\)。</p>
+      <p class="ep20-gold">\(E_{\rm g}=mg\ell(1-\cos\theta_{\max})\)</p>
+      <p class="ep20-gold">\(\phantom{E_{\rm g}}\approx\tfrac12 mg\ell\theta_{\max}^2\)</p>
+      <p class="ep20-rose">\(E_{\rm s}\approx 2\times\tfrac12 k(a\theta_{\max})^2\)</p>
+      <p>一伸一压，两份弹性势能相加。</p>
+    </div>
+    <div>
+      <h2>令两处的机械能相等</h2>
+      <p>\(E_1=E_2=E_{\rm g}+E_{\rm s}\)</p>
+      <p>两边同除以 \(\tfrac12\theta_{\max}^2\)，得到</p>
+      <p>\(m\ell^2\omega^2=mg\ell+2ka^2\)</p>
+      <p class="ep20-gold">\(\displaystyle\nu=\frac{1}{2\pi}\sqrt{\frac{mg\ell+2ka^2}{m\ell^2}}\)</p>
+      <p>若 \(a=0\)，弹簧不起作用，<br>结果回到单摆的小角度公式。</p>
+    </div>
+    <div>
+      <h2>把连接点下移，频率怎样变？</h2>
+      <p>摆角相同时，\(a\) 越大，<br>弹簧形变量越大，力臂也越长。</p>
+      <p class="ep20-gold">\(\displaystyle\omega^2=\frac g\ell+\frac{2ka^2}{m\ell^2}\)</p>
+      <div class="ep20-set" data-no-advance><label>连接位置　<input id="ep20-position" type="range" min="20" max="80" step="5" value="50" aria-label="连接点距离占杆长百分比"></label><output id="ep20-ratio"></output></div>
+      <p class="ep20-mint" id="ep20-result"></p>
+      <p class="ep20-data">\(m=1\,\mathrm{kg},\quad\ell=1\,\mathrm m,\quad\theta_{\max}=5^\circ\)<br>\(k=9.8\,\mathrm{N/m},\quad g=9.8\,\mathrm{m/s^2}\)</p>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 117 页例 6.5。摆球视为质点，取右偏为正。只保留能量中摆角的二次项，弹簧连接点的竖直位移是二阶小量，不改变这一阶的弹性势能。教材端点势能化简处 k² 应为 k，角速度取大小，最终频率与教材末式一致。图中能量条为各项占当前系统总能量的比例。第五步每次移动安装位置都让两侧支座同步调整，重新从 5° 静止释放，每次实验内安装位置保持不动。播放采用模拟时间 1 秒对应实际 1 秒。可比较相同时间内 0.2ℓ 和 0.8ℓ 两种设置的往返次数。</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>
