@@ -1,3 +1,4 @@
+import {bindAverage} from './average.js';
 import {bindLayer} from './layer.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
@@ -74,6 +75,7 @@ slider.onpointerup=()=>slider.blur();
 reset.onclick=()=>{reset.blur();sample()};
 createSlides().then(deck=>{
   bindLayer(deck);
+  bindAverage(deck);
   function sync(){
     if(deck.getCurrentSlide()!==page){stop();return}
     page.dataset.step=page.querySelectorAll('.fragment.visible').length;sample();

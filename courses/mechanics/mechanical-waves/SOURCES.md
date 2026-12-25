@@ -192,3 +192,9 @@
 精简版第 45–46 页。参考 [NPS 声学课：平面波与能量密度](https://www.youtube.com/watch?v=4NCRVJmuFoI)、[Falstad 波场交互](https://www.falstad.com/wavebox/) 和 [Wolfram 纵驻波演示](https://demonstrations.wolfram.com/LongitudinalStandingWaves/)，将时间控制改为固定材料点的相位扫描，仅推导单向行波。借鉴 [Soto《Double Transparency》](https://www.moma.org/collection/works/205998) 的线层叠置，以静止虚线和运动截面区分平移与应变。原创离线绘制。
 
 放大后的截面横坐标为 350+X+72 cos(θ−X/145)，X 是相对取样中心的平衡坐标，金色边缘取 ±40。间距变化为 144 sin(40/145) sin θ。能量尺取中心点的局域密度，与放大倍率无关，读数四舍五入至整数百分比。
+
+## §7.3 P03 · 同样做简谐运动，机械能都不变吗？
+
+精简版第 46 页。参考 [Khan Academy 振子能量图](https://www.youtube.com/watch?v=zJtCmpH--70)、[MIT 8.03 行波与能量](https://www.youtube.com/watch?v=Tul2JfUEnpA) 与 [PhET 滑板公园能量探究](https://psrc.aapt.org/psrc/items/detail.cfm?ID=4494)，把能量柱沿时间轴展开。借鉴 [Albers 的色彩研究](https://whc.yale.edu/interaction-of-color-by-josef-albers)，保持相邻色带的物理含义不变，用白边界和斜线突出总量与周期平均。图形均由本地代码绘制。
+
+取同质量、同振幅和同频率，初相均为零，以振子的恒定机械能为单位。两图下层均为 sin²(ωt)，上层厚度左为 cos²(ωt)、右为 sin²(ωt)。右图总量与均值之差为 −cos(2ωt)，一周期积分为零。按无穷小薄层近似，忽略层内相位差。

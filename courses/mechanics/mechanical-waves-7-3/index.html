@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./pulse.css">
 <link rel="stylesheet" href="./layer.css">
+<link rel="stylesheet" href="./average.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -67,6 +68,26 @@
 </div>
 <div hidden><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">讲义第 45–46 页。固定薄层的平衡坐标 x，以该点相位控制时间。先在 0° 看两个金色端面同移，再比较 90° 拉伸与 270° 压缩。竖线指示物质截面，图中只放大位移，能量按中心点的局部导数算。ρ 为平衡密度，u 为纵波波速，v 为质点速度。小应变下单轴有效纵向模量 M=ρu²，应力从零线性增加，故单位体积储能为 Mε²/2。两尺满量程均为 ρA²ω²/2，百分数并非占总能量的比例。薄层两种能量分别为相应密度乘 dV，单位焦耳，密度单位 J/m³。取 45° 检验。能量可通过两端做功进出，勿套用孤立谐振子模型，也不要把瞬时相等推广到驻波。</aside>
+</section>
+<section id="mw-7-3-03" data-step="0" data-background-color="#071722">
+<header><span>§ 7.3　波的能量</span><span>单向平面简谐波　 /　 同质量、同振幅、同频率　 /　 初相均为零</span></header>
+<h2>同样做简谐运动，机械能都不变吗？</h2>
+<div class="av-key"><span>动能</span><span>势能</span><span>总能量</span></div>
+<div class="av-names"><p>独立谐振子</p><p>行波中的薄层</p></div>
+<canvas width="3200" height="640" aria-label="两幅堆叠面积图。下层为动能，上层厚度为弹性势能，白色上边界为两者之和。竖线标出同一时刻。"></canvas>
+<div class="av-tools"><button type="button">播放</button><input type="range" min="0" max="1000" value="0" aria-label="一个振动周期内的时间"><output></output><button type="button">复位</button></div>
+<div class="av-story">
+<div><p>取谐振子的机械能为标尺　\(\displaystyle E_0=\tfrac12 m\omega^2 A^2\)</p>
+<p>初始时，两者位移都最大。谐振子只有势能，薄层的机械能为零。</p></div>
+<div><p>\(E=E_0\)　　　 \(\Delta E=2E_0\sin^2\omega t\)</p>
+<p>薄层经过平衡位置时，动能和势能同时最大。能量通过两端做功进出。</p></div>
+<div><p>\(\displaystyle \overline{\Delta E}=2E_0\,\underbrace{\langle\sin^2\omega t\rangle_T}_{1/2}=E_0\)</p>
+<p>一个周期内，薄层能量曲线在虚线上方多出的面积，恰好补足下方的空缺。</p></div>
+<div><p>\(\displaystyle \bar w=\frac{\overline{\Delta E}}{\Delta V}=\frac{m\omega^2 A^2}{2\Delta V}=\frac12\rho\omega^2 A^2\)</p>
+<p>平均能量密度与振幅的平方、频率的平方成正比。　单位　\(\mathrm{J/m^3}\)</p></div>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">精简版第 46 页。先说明两图的时间起点都选在正向最大位移处，横轴 T 是振动周期。取理想无阻尼弹簧振子与平衡体积 ΔV 的微小介质元，质量均为 m=ρΔV，位移均为 A cos ωt。图中青色高度表示动能，金色厚度才是势能。薄层按局部密度乘平衡体积计算，忽略高阶小量。独立振子与薄层的动能相同，前者势能正比于位移平方，后者取决于应变平方。薄层的机械能随两侧弹性力做功而变，整个无耗散系统仍满足能量守恒。拖动游标比较 T/8 与 3T/8。第三步对右图总能量取时间平均，阴影表示差额，利用 sin²θ=(1−cos 2θ)/2，振动一周期能量起伏两次。最后除以 ΔV，ρ 是平衡密度。这里的守恒问题仅针对图示对象自身的机械能。</aside>
 </section></div></div>
 <script type="module" src="./pulse.js"></script>
 </body></html>

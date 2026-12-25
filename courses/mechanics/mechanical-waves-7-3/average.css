@@ -1,0 +1,20 @@
+#mw-7-3-03{background:radial-gradient(ellipse at 70% 36%,#123343,transparent 64%),#071722;color:#fff9ed;font-family:'Noto Serif CJK SC','Songti SC',serif;--mint:#92f4de;--sun:#ffd085}
+#mw-7-3-03 header{position:absolute;inset:42px 84px auto;display:flex;justify-content:space-between;color:var(--mint);font:27px var(--r-main-font);letter-spacing:2px}
+#mw-7-3-03 h2{position:absolute;top:98px;left:80px;font-size:58px}
+#mw-7-3-03 .av-key{position:absolute;right:84px;top:118px;display:flex;align-items:center;gap:28px;font:34px var(--r-main-font)}
+#mw-7-3-03 .av-key span::before{content:'';display:inline-block;width:33px;height:20px;margin-right:12px;background:var(--mint)}
+#mw-7-3-03 .av-key span:nth-child(2)::before{background:var(--sun)}
+#mw-7-3-03 .av-key span:last-child::before{height:4px;vertical-align:middle;background:#fff}
+#mw-7-3-03 .av-names{position:absolute;inset:198px 87px auto 92px;display:grid;grid-template-columns:1fr 1fr;column-gap:80px;font-size:42px}
+#mw-7-3-03 canvas{position:absolute;top:191px;left:0;width:1600px;height:320px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-3-03 .av-tools{position:absolute;inset:539px 90px auto;display:flex;gap:32px;align-items:center;font:36px var(--r-main-font);color:var(--mint)}
+#mw-7-3-03 button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer}
+#mw-7-3-03 input{flex:1;accent-color:var(--sun);cursor:ew-resize;height:44px}
+#mw-7-3-03 output{width:195px;text-align:center;color:var(--sun);font:39px KaTeX_Main,serif}
+#mw-7-3-03 .av-story{position:absolute;inset:608px 74px auto;text-align:center;border-top:1px solid #507583;font-size:41px}
+#mw-7-3-03 .av-story div{display:none}
+#mw-7-3-03 .av-story p:first-child{display:flex;align-items:center;justify-content:center;height:162px;color:var(--sun);white-space:pre}
+#mw-7-3-03[data-step="0"] .av-story div:first-child,
+#mw-7-3-03[data-step="1"] .av-story div:nth-child(2),
+#mw-7-3-03[data-step="2"] .av-story div:nth-child(3),
+#mw-7-3-03[data-step="3"] .av-story div:last-child{display:block}
