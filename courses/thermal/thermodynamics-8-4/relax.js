@@ -1,3 +1,4 @@
+import {bindWork} from './work.js';
 import {createSlides} from '../../../shared/components/slides.js';
 const root=document.getElementById('th-8-4-01');
 const el=id=>root.querySelector('#rx-'+id);
@@ -48,3 +49,5 @@ nav.forEach((b,i)=>b.onclick=()=>{vote=null;go(b,i)});
 times.forEach((b,i)=>b.onclick=()=>{b.blur();compare(i)});
 for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
 sync();
+
+bindWork(deck);

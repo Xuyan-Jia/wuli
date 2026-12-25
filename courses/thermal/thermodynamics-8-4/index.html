@@ -5,7 +5,8 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./relax.css"></head>
+<link rel="stylesheet" href="./relax.css">
+<link rel="stylesheet" href="./work.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-4-01" data-relax="0">
@@ -75,5 +76,76 @@
 </div>
 <div id="rx-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">吴百诗上册第165页8.4.1，原课件17–19页。端点等温不保证全程等温。忽略重力，活塞无摩擦，容器与恒温热源接触。快压时取压缩扰动未传遍全缸的快照，末态待其与热源重新平衡后取得。两幅气缸均在体积为初值的四分之三时截取。图中点数守恒，疏密只示意局部密度，并非压强测量。慢压时热交换也充分，pV 为常量。各点等体积间隔。时间比较采用同一行程平稳驱动、忽略启动和停机瞬态，假定最慢相关弛豫时间为1 ms；该数值非普适常量。三角标记给出两幅气缸图的共同体积。准静态不自动意味着可逆。下页再问同样的端点沿不同路径做功是否相同。</aside>
-</section></div></div>
+</section>
+<section id="th-8-4-02" class="cover" data-work="0">
+<div id="wk-tag">§ 8.4　准静态过程中的体积功</div>
+<h1 id="wk-title">活塞移动一小步，气体做了多少功？</h1>
+<svg id="wk-figure" viewBox="0 0 850 570" role="img" aria-label="上方气缸活塞与下方压强体积图共用体积刻度。等温过程中压强乘以体积等于三百焦耳。">
+<defs>
+<linearGradient id="wk-metal" x2="0" y2="1"><stop stop-color="#274959"/><stop offset=".28" stop-color="#eaecd9"/><stop offset=".52" stop-color="#809698"/><stop offset="1" stop-color="#385361"/></linearGradient>
+<linearGradient id="wk-brass"><stop stop-color="#f5af58"/><stop offset=".5" stop-color="#ffe5ad"/><stop offset="1" stop-color="#bf6a30"/></linearGradient>
+<linearGradient id="wk-wash" x2="0" y2="1"><stop stop-color="#56e5d2" stop-opacity=".8"/><stop offset="1" stop-color="#2c9aaa" stop-opacity=".26"/></linearGradient>
+<pattern id="wk-mesh" width="46" height="42" x="119" y="246" patternUnits="userSpaceOnUse"><path d="M46 0H0V42" stroke="#7ab5b9" opacity=".42" fill="none"/></pattern>
+<pattern id="wk-grain" width="23" height="21" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r="1.7" fill="#c3faf1"/><circle cx="16" cy="17" r="1.2" fill="#89e9dc"/></pattern>
+</defs>
+<path d="M734 34H114V141H734" stroke="url(#wk-metal)" stroke-width="11" fill="none"/>
+<rect x="119" y="40" height="95" id="wk-gas" fill="#14606c"/>
+<rect x="119" y="40" height="95" id="wk-dots" fill="url(#wk-grain)"/>
+<g id="wk-head"><rect x="18" y="76" width="141" height="23" fill="url(#wk-metal)"/><rect width="24" y="40" height="95" fill="url(#wk-brass)"/><path d="M5 40V135M19 40V135" stroke="#8e491d" stroke-width="2"/></g>
+<g id="wk-slice">
+<rect x="487" y="40" width="30" height="95" fill="#ffd284" opacity=".9"/>
+<path d="M487 36V498M517 36V498" stroke="#ffdb98" stroke-width="2" stroke-dasharray="7 6" opacity=".8"/>
+<path d="M487 20H517l-9-7m9 7-9 7" stroke="#ffdc96" fill="none" stroke-width="3"/>
+<text x="541" y="24" fill="#ffdc96" font-size="37" font-family="KaTeX_Main,serif">dℓ</text>
+<path d="M365 87H478l-19-12m19 12-19 12" fill="none" stroke="#ffdb91" stroke-width="6"/>
+<text x="317" y="102" stroke="#135a64" stroke-width="6" paint-order="stroke" fill="#ffdf98" font-family="KaTeX_Main,serif" font-style="italic" font-size="45">F</text>
+</g>
+<rect x="119" y="204" width="598" height="294" fill="url(#wk-mesh)"/>
+<g id="wk-fill"></g>
+<path d="M119 180V498H750M109 201L119 180 129 201M730 488L750 498 730 508" stroke="#f6ebd3" fill="none" stroke-width="3"/>
+<g stroke="#a4c5c5" stroke-width="2" stroke-dasharray="6 7" fill="none"><path d="M119 246H303V498M119 414H671V498"/></g>
+<path id="wk-line" fill="none" stroke="#92f1dd" stroke-width="5"/>
+<g fill="#ffe4ac"><circle cx="303" cy="246" r="9"/><circle cx="671" cy="414" r="9"/></g>
+<g fill="#f9f3df" font-family="KaTeX_Main,serif" font-size="37" text-anchor="middle">
+<text x="205" y="187"><tspan font-style="italic">p</tspan> / kPa</text>
+<text x="789" y="545"><tspan font-style="italic">V</tspan> / L</text>
+<text x="62" y="257">300</text><text x="62" y="425">100</text>
+<text x="87" y="545">0</text><text x="303" y="545">1</text><text x="487" y="545">2</text><text x="671" y="545">3</text>
+<text x="303" y="220">M</text><text x="679" y="390">N</text>
+</g>
+<g id="wk-direction"><path id="wk-arrow" d="M-16 -12L0 0 -16 12" stroke="#fff1cd" stroke-width="5" fill="none"/></g>
+</svg>
+<div id="wk-copy">
+<div id="wk-force"><h2>从力和位移出发</h2>
+<p>活塞横截面积为 \(S\)，<br>气体压强为 \(p\)。</p>
+<p class="wk-math">\(F=pS\)</p>
+<p>向右移动 \(\mathrm d\ell\)，气体体积增加</p>
+<p class="wk-math">\(\mathrm dV=S\,\mathrm d\ell\)</p></div>
+<div id="wk-strip"><h2>一小步，一个窄条</h2>
+<p>气体对活塞做的元功</p>
+<p class="wk-math">\(\begin{aligned}\delta A&=F\,\mathrm d\ell\\&=pS\,\mathrm d\ell\\&=p\,\mathrm dV\end{aligned}\)</p>
+<p>窄条的高是压强，宽是体积增量。</p></div>
+<div id="wk-sum"><h2>把小步累加起来</h2>
+<p>从 1 L 等温膨胀到 3 L，<br>每段取左端点的压强。</p>
+<p class="wk-math">\(\displaystyle A\approx\sum_i p_i\,\Delta V_i\)</p>
+<div id="wk-parts" data-no-advance><button>4 等分</button><button>16 等分</button><button>64 等分</button></div>
+<p id="wk-estimate" aria-live="polite"></p></div>
+<div id="wk-integral"><h2>沿原路返回，功会怎样？</h2>
+<p class="wk-math">\(\displaystyle A=\int_{V_1}^{V_2}p\,\mathrm dV\)</p>
+<div id="wk-way" data-no-advance><button>膨胀　M → N</button><button>压缩　N → M</button></div>
+<p id="wk-forward">\(A=(300\ln 3)\,\mathrm J\approx329.6\,\mathrm J\)</p>
+<p id="wk-back">\(A=-(300\ln 3)\,\mathrm J\approx-329.6\,\mathrm J\)</p>
+<p id="wk-explain" aria-live="polite"></p></div>
+</div>
+<div id="wk-nav" data-no-advance><button>活塞位移</button><button>元功</button><button>分段求和</button><button>积分与方向</button></div>
+<div id="wk-foot">
+<p>以理想气体的准静态等温膨胀为例。活塞无摩擦，过程中 \(pV=300\,\mathrm J\)。</p>
+<p>图上窄条的面积对应这一步的功。单位换算为 \(1\,\mathrm{kPa}\cdot1\,\mathrm L=1\,\mathrm J\)。</p>
+<p>曲线下降，左端点的压强偏大。分得越细，矩形总面积越接近曲线下的面积。</p>
+<p>同一条路径，反向走时功的大小不变，符号相反。膨胀做正功，压缩做负功。</p>
+</div>
+<div id="wk-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材第165页式（8.8）、（8.9），原课件第23页。选取定量理想气体准静态等温过程，压强为绝对压强，M 和 N 表示两个平衡态。图示微元放大，金色为扫过体积，活塞虚线为初位置；点纹不表示粒子数。第三步展示膨胀终点。将 300 J 除以体积代入积分，得到 300 J 乘以体积比的自然对数。δA 依赖过程。不能将一般非平衡过程的任意插值线用于计算体积功。下一页比较相同端点、不同路径的功。</aside>
+</section>
+</div></div>
 <script type="module" src="./relax.js"></script></body></html>

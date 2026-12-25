@@ -1,0 +1,30 @@
+#th-8-4-02{--wk-book:"Songti SC","Noto Serif CJK SC",serif;background:radial-gradient(ellipse at 25% 50%,#143e4a,#081e2b 72%);color:#fff4de;font:40px/1.5 var(--wk-book)}
+#wk-tag,#wk-title,#wk-figure,#wk-nav,#wk-copy,#wk-foot{position:absolute;left:86px}
+#wk-tag{top:58px;letter-spacing:3px;font-size:28px;color:#ffc789}
+#th-8-4-02 h1{top:107px;font:600 68px/1.32 var(--wk-book)}
+#wk-figure{left:43px;top:202px;width:740px;display:block;overflow:visible}
+#wk-copy{left:852px;top:232px;width:710px}
+#th-8-4-02 h2{color:#ffca88;font:600 48px/1.42 var(--wk-book)}
+#wk-copy p{margin-top:23px}
+#th-8-4-02 .wk-math{font-size:47px;color:#98ede1;margin:20px 0}
+#wk-nav,#wk-parts,#wk-way{display:flex;gap:14px}
+#wk-nav{top:703px;left:113px}
+#wk-parts,#wk-way{margin:30px 0}
+#th-8-4-02 button{font:27px/1.4 system-ui;background:transparent;border:1px solid #92b4ba;border-radius:5px;color:#fff3dd;padding:5px 16px;cursor:pointer}
+#th-8-4-02 #wk-copy button{font:40px/1.4 var(--wk-book);padding:7px 21px}
+#th-8-4-02 button[aria-pressed=true]{background:#ffdb9c;color:#122f3b}
+#th-8-4-02 button:hover{outline:2px solid #f4a857;outline-offset:3px}
+#wk-estimate,#wk-forward,#wk-back{color:#ffda9e}
+#wk-foot{top:769px;right:86px;border-top:2px solid #698390;padding-top:18px}
+#wk-steps,#wk-copy>div,#wk-foot p,#th-8-4-02:is([data-work="2"],[data-work="3"]) #wk-slice,#th-8-4-02:not([data-work="3"]) #wk-direction,
+#th-8-4-02[data-reverse="true"] #wk-forward,#th-8-4-02[data-reverse="false"] #wk-back{display:none}
+#th-8-4-02[data-work="0"] :is(#wk-force,#wk-foot p:first-child),
+#th-8-4-02[data-work="1"] :is(#wk-strip,#wk-foot p:nth-child(2)),
+#th-8-4-02[data-work="2"] :is(#wk-sum,#wk-foot p:nth-child(3)),
+#th-8-4-02[data-work="3"] :is(#wk-integral,#wk-foot p:last-child){display:block}
+#th-8-4-02 #wk-sum .wk-math{font-size:43px;margin:12px 0}
+#th-8-4-02 #wk-sum p{margin-top:15px}
+#th-8-4-02 #wk-parts{margin:18px 0}
+#th-8-4-02 #wk-way{margin:22px 0}
+#th-8-4-02 #wk-explain{margin-top:15px}
+#th-8-4-02 #wk-figure{top:211px;width:729px}
