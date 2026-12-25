@@ -1,3 +1,4 @@
+import {bindBalance} from "./balance.js";
 import {bindPivot} from "./pivot.js";
 import {bindSlices} from "./slices.js";
 import {bindTwins} from "./twins.js";
@@ -60,3 +61,4 @@ bindPairs(deck);
 bindTwins(deck);
 bindSlices(deck);
 bindPivot(deck);
+bindBalance(deck);

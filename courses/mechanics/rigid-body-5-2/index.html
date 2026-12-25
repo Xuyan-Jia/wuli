@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./twins.css">
   <link rel="stylesheet" href="./slices.css">
   <link rel="stylesheet" href="./pivot.css">
+  <link rel="stylesheet" href="./balance.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -462,6 +463,39 @@
   </div>
   <div class="pivot-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">每幅图都是先固定转轴，再把棒转过同样的角度。残影按等角度绘制，不表示相同力矩下的等时位置。先请学生猜几倍。换到端点后，原来在左端的质量元反而到了轴上，不能说所有轴距都加倍。端轴积分得到四倍。第三步重新以质心 C 为原点，向右为正，轴 B 在 −h 处。标出的两小段各有质量 dm，到轴的距离为 |x+h| 和 |x−h|。每一对都增加 2h² dm，沿半棒把各对相加就是 Mh²。末步拖动滑块，每次选择一根新的固定轴，h 取非负值。可请学生寻找 J 等于 1.75 千克平方米的两个位置。所谓容易转动，指合外力矩相同时角加速度的大小更大。</aside>
+</section>
+<section class="cover" id="rb-5-2-09" data-background-color="#f6f2e5" data-step="0">
+  <p id="balance-folio">第五章　 /　 § 5.2　刚体绕定轴转动微分方程</p>
+  <h2 id="balance-title">没有对称性，交叉项还会消失吗？</h2>
+  <div id="balance-scene" data-no-advance>
+    <svg id="balance-plate" viewBox="0 0 790 650" role="img" aria-label="三根轻杆把质量分别为 m、2m、3m 的质点连成刚架，圆面积代表质量。"></svg>
+  </div>
+  <div class="bal-a">
+    <p id="balance-model">三根轻杆连着三个质点。<br>圆的面积代表质量。</p>
+    <p id="balance-guess">试着点出刚架的质心。</p>
+    <p id="balance-response" aria-live="polite">若支点偏离质心，<br>哪一侧会下沉？</p>
+  </div>
+  <div class="bal-b">
+    <p id="balance-origin">以质心 \(C\) 为原点</p>
+    <p id="balance-first">将各质点的位矢乘以相应质量，<br>再把它们首尾相接。</p>
+    <p id="balance-zero">\(\displaystyle \sum_i m_i\vec R_i=\vec 0\)</p>
+    <svg id="balance-loop" viewBox="0 0 620 220" role="img" aria-label="三个按质量加权的位置矢量首尾相接，恰好闭合。"></svg>
+  </div>
+  <div class="bal-c">
+    <p id="balance-projection">沿两条平行轴的方向看，<br>两轴投影为 \(B\) 和 \(C\)。</p>
+    <p id="balance-vector">\(\vec r=\vec h+\vec R\)</p>
+    <p id="balance-square">\(r^2=R^2+h^2+2\vec h\cdot\vec R\)</p>
+    <p id="balance-cross">对整个刚体积分，交叉项为</p>
+    <p id="balance-integral">\(\displaystyle 2\vec h\cdot\underbrace{\int\vec R\,\mathrm dm}_{\vec 0}=0\)</p>
+  </div>
+  <div class="bal-d">
+    <p id="balance-law">平行轴定理</p>
+    <p id="balance-result">\(\displaystyle J_B=J_C+Mh^2\)</p>
+    <p id="balance-condition">\(C\) 轴通过质心，\(B\) 轴与它平行。<br>\(h\) 是两轴间的垂直距离，<br>\(M\) 是刚体的总质量。</p>
+    <p id="balance-warning">能从任意一条非质心轴出发，直接加上 \(Mh^2\) 吗？</p>
+  </div>
+  <div aria-hidden="true" class="balance-cues"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">先把刚架水平放置，忽略杆的质量。点击图中一点作为支点，橙色十字保留到第二步，与真正的质心比较。支点偏离质心时，质心所在一侧下沉。三个点没有对称伙伴，但从质心出发的位矢乘上各自质量后恰好闭合。下方小图的箭头与刚架上的三条位矢同色，长度按质量加权，再统一缩放。对三维物体，沿轴向投影到垂直轴的平面，质心也随之投影，故投影位矢的质量加权和仍为零。B 指向 C 的矢量为 h，C 指向任一质量元投影的矢量为 R，故 r 从 B 指向该点。将平方展开的三项逐一积分，分别得到质心轴转动惯量、总质量乘轴距平方和零。末问可用上一页左右端轴反证。它们的转动惯量相等，若直接加 ML² 就会矛盾。</aside>
 </section>
 </div></div>
 <script type="module" src="./door.js"></script>

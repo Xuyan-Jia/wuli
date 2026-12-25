@@ -1,0 +1,30 @@
+#rb-5-2-09{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;color:#142f42;background:#f6f2e5;font:42px/1.52 var(--face);overflow:hidden}
+#rb-5-2-09 :is(h2,p),#balance-scene,#balance-loop{position:absolute;left:78px}
+#balance-folio{top:44px;letter-spacing:2px;font-size:25px}
+#rb-5-2-09 h2{top:92px;font:600 67px/1.22 var(--face)}
+#rb-5-2-09 #balance-scene{left:42px;top:197px;width:790px;height:650px}
+#balance-plate{display:block;width:100%;height:100%}
+#rb-5-2-09[data-step="0"] #balance-plate{cursor:crosshair}
+#balance-plate text,#balance-loop text{font:italic 40px KaTeX_Main,serif;text-anchor:middle;paint-order:stroke;stroke:#f6f2e5;stroke-width:8px}
+#rb-5-2-09 :is(.bal-a,.bal-b,.bal-c,.bal-d) p{left:866px;top:265px}
+#rb-5-2-09 #balance-guess{top:470px;color:#a03921;font-size:50px}
+#rb-5-2-09 #balance-response{top:602px;color:#075f59}
+#rb-5-2-09 #balance-first{top:353px}
+#rb-5-2-09 #balance-zero{top:506px;font-size:46px;color:#075f59}
+#rb-5-2-09 #balance-loop{top:627px;left:865px;width:620px;height:220px}
+#rb-5-2-09 #balance-projection{top:211px}
+#rb-5-2-09 #balance-vector{top:375px;color:#a03921;font-size:48px}
+#rb-5-2-09 #balance-square{top:483px}
+#rb-5-2-09 #balance-cross{top:584px}
+#rb-5-2-09 #balance-integral{top:670px;color:#075f59}
+#rb-5-2-09 #balance-law{font-size:55px}
+#rb-5-2-09 #balance-result{top:375px;font-size:56px;color:#a03921}
+#rb-5-2-09 #balance-condition{top:527px;line-height:1.8;font-size:40px}
+#rb-5-2-09 #balance-warning{left:75px;top:776px;width:1450px;text-align:center;color:#075f59}
+#rb-5-2-09[data-step="3"] #balance-scene{top:171px;transform:scale(.91);transform-origin:top center}
+.balance-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-2-09:not([data-step="0"]) .bal-a,
+#rb-5-2-09:not([data-step="1"]) .bal-b,
+#rb-5-2-09:not([data-step="2"]) .bal-c,
+#rb-5-2-09:not([data-step="3"]) .bal-d{display:none}
+#balance-response{width:640px}

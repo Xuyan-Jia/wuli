@@ -47,3 +47,9 @@
 - 原课件第 38–41 页，沿用 P07 的均匀细棒。端轴取左端为原点，偏轴推导改以质心为原点。对称质量元配对消去一次项。末步滑块每格 0.05 m，对应不同的平行固定轴。
 - [MIT 8.01 · Parallel Axis Theorem](https://www.youtube.com/watch?v=r2Qb0vsxa8Y)、[GeoGebra · Parallel Axis Theorem](https://www.geogebra.org/m/wAyfVQuy) 用于研究移轴推导和参数实验。可请学生在两侧分别找到同一转动惯量，再比较相应轴距。
 - [大都会艺术博物馆 · Étienne-Jules Marey, Chronophotograph](https://www.metmuseum.org/art/collection/search/265892) 启发了深底多重曝光构图。SVG 绕选定位置作刚体旋转，弧线对应端点轨迹。各帧按等角度排列，仅用于比较几何关系。图形和交互均为原创，不加载站外资源。
+
+## P09 · 没有对称性，交叉项还会消失吗？
+
+- 原课件第 42–43 页。三质点刚架打破上一页细棒的镜面对称性，按质量计算质心，用加权矢量闭合解释交叉项消失。三维证明中所有位矢都取垂直于两轴的平面投影。
+- 参考 [MIT 8.01 · Derivation of the Parallel Axis Theorem](https://www.youtube.com/watch?v=cMu0hsvgkGk)、[GeoGebra · Parallel Axis Theorem](https://www.geogebra.org/m/wAyfVQuy) 与 [PhET Balancing Act 教师指南](https://demo-clix.tiss.edu/phet/files/teachers-guide/balancing-act-html-guide_en.pdf)。把支点预测、揭晓、推导分步呈现。末问回扣上一页的左右端轴。
+- [MoMA · Calder 活动卡](https://www.moma.org/momaorg/shared/pdfs/docs/learn/ArtCard_MOVEMENT_CALDER.pdf) 与 [Guggenheim · Kandinsky, Composition 8](https://www.guggenheim.org/artwork/1924) 用于研究悬挂平衡、色面和线的组织。三个圆的外面积按质量编码，图形、矢量与交互为本页原创，无外部媒体依赖。
