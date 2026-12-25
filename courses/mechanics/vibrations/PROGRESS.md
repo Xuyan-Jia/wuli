@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24 已制作。已选想想看 6.14 第二问及教材例 6.6、6.7。下一页建议进入 §6.2。
+§6.1 P01–P24 已制作。§6.2 P01 已制作，下一页由旋转矢量推导一般情形的合振幅和初相，注意相位象限及零振幅。
 
 ## 对照资料
 
@@ -187,3 +187,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 119 页例 6.7。由两初态画矢量，再量出相位差。先看 0.625 s 和 1.25 s 的反向过零，再比较 1.25 s 和 3.125 s 的同向过零。两条轨道自上而下对应①、②，箭头只表示方向。播放在三个事件和周期末暂停，允许拖动复查。
 
 参考 [Physics Lens 相位差模拟](https://www.physicslens.com/phase-difference-simulation/)、[相位匹配挑战](https://www.sahyun.net/physics/html5/sincosplot.htm)与[相位差教学视频](https://www.youtube.com/watch?v=v_oujF9RHK8)，把匹配曲线改为匹配同向过零。借鉴 [MACBA 藏杜尚旋转圆片](https://www.macba.cat/en/obra/r3392-rotoreliefs/)和[阿尔伯斯的色彩构成](https://www.themodern.org/collection/2066)，以双色矢量和随动斜纹扇形表现相位差不变。图形及交互均独立实现。
+
+## §6.2 P01　两列声波相遇，空气质点能静止吗？
+
+教材印刷第 120 页、图 6.8，原课件第 41 页。聚焦一个质点的小振幅同向、同频运动，先取等振幅。第一步预测，第二步按同一时刻相加，第三步比较瞬间过零与持续静止，第四步在 0° 至 180° 内寻找合振幅等于分振幅的相位差。调相改变整个稳态解，不模拟调节时的瞬态。后续从一般振幅、初相推导到相位差特例，再转入拍与正交振动。
+
+教学参考 [双扬声器干涉演示](https://www.youtube.com/watch?v=b87QZtYKmqo)、[oPhysics](https://ophysics.com/waves4.html) 和 [Physics Classroom 逐点叠加练习](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Waves-and-Sound/Wave-Addition/Wave-Addition-Exercise/WaveAddition.pdf?lang=en-US)。借鉴 [Ben Laposky 的电子图像](https://digitalartmuseum.org/laposky/index.html)与 [Lines Vertical](https://www.nfb.ca/film/lines_vertical/) 的线条节奏。共用时间游标和等比例纵轴，轨迹、目标线和相位挑战均由本节代码绘制，不加载外部媒体。课堂可拖到 T/4，先问零位移能否说明质点静止。

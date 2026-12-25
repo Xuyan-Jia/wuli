@@ -1,0 +1,20 @@
+#mv-6-2-01{--song:"Songti SC","Noto Serif CJK SC",serif;color:#fff6e2;background:radial-gradient(ellipse at 25% 55%,#10394a,#071524 70%);font:40px/1.52 Georgia,"Times New Roman",var(--song)}
+#mv-6-2-01 header{position:absolute;top:38px;left:74px;font-size:29px;letter-spacing:2px;color:#b1d4d8}
+#mv-6-2-01 h1{position:absolute;top:86px;left:69px;font:700 67px/1.3 var(--song)}
+#mv-6-2-01 #scope{position:absolute;width:930px;height:560px;top:188px;left:31px;fill:#fff6e2;font-family:Georgia,"Times New Roman",serif}
+#lesson{position:absolute;top:211px;left:978px;width:598px}
+#lesson h2{font:700 46px/1.48 var(--song);padding-bottom:14px;border-bottom:1px solid #7093a0}
+#lesson p,#lesson #tune{margin-top:27px}
+#lesson .gold,#tune output{color:#ffd180}
+#lesson>div,#mv-6-2-01[data-beat="0"] .sum,#mv-6-2-01:not([data-beat="3"]) #target{display:none}
+#mv-6-2-01[data-beat="0"] #lesson>div:first-child,
+#mv-6-2-01[data-beat="1"] #lesson>div:nth-child(2),
+#mv-6-2-01[data-beat="2"] #lesson>div:nth-child(3),
+#mv-6-2-01[data-beat="3"] #lesson>div:nth-child(4){display:block}
+#transport{position:absolute;top:779px;left:110px;display:flex;gap:23px;align-items:center}
+#transport button{font:40px/1.43 var(--song);border:2px solid #98c4c8;background:none;color:#e1fbf4;padding:0 18px;cursor:pointer}
+#transport button:hover{background:#195062}
+#mv-6-2-01 input{width:312px;accent-color:#ffce79;cursor:pointer}
+#transport #time{width:172px;text-align:center}
+#tune #phase{display:block;width:512px;margin-top:20px}
+#mv-6-2-01:not([data-beat="0"]) #mystery{display:none}
