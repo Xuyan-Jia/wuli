@@ -1,0 +1,32 @@
+.hk {position:absolute;inset:0;background:#f5f2e8;color:#182f39;font-size:36px;line-height:1.6}
+.hk svg {position:absolute;inset:0;width:1600px;height:900px;pointer-events:none}
+.hk svg text {font:32px Georgia,serif;fill:#192f3c;text-anchor:middle}
+.reveal #hk-title,#hk-tag,#hk-read,.hk>span,.hk-copy,#hk-range,#hk-kval {position:absolute}
+.reveal #hk-title {left:90px;top:53px;font:700 65px/1.25 "Noto Serif CJK SC",serif}
+#hk-tag {top:67px;left:472px;font-size:25px;color:#405963}
+#hk-read {top:52px;left:905px;font:42px/1.45 Georgia,serif;color:#a02e11}
+#hk-read .hk-force {position:absolute;left:340px;white-space:nowrap;color:#00665f}
+#hk-axis {left:1410px;top:375px}
+.hk>span {font-size:31px}
+#hk-flabel {top:127px;color:#00665f;transform:translateX(-50%)}
+#hk-range {left:420px;top:212px;width:884px;height:140px;margin:0;opacity:0;appearance:none;cursor:ew-resize;touch-action:none}
+#hk-range::-webkit-slider-thumb {appearance:none;width:84px;height:140px}
+#hk-range::-moz-range-thumb {width:84px;height:140px;border:none}
+.hk:has(#hk-range:focus-visible) #hk-cart rect {stroke:#033e62;stroke-width:6}
+#hk-yunit {left:1310px;top:458px}
+#hk-xunit {left:1467px;top:665px}
+.hk-copy {left:92px;right:70px;top:503px}
+.hk-copy h3 {font:700 46px/1.5 "Noto Serif CJK SC",serif;color:#943311}
+.hk-copy p {margin:24px 0}
+.hk-copy aside {position:absolute;left:840px;top:0}
+.hk-copy aside h3 {font-size:41px;color:#00665f}
+.hk-buttons {display:flex;gap:22px;align-items:center;margin:24px 0}
+.hk-buttons button {font:inherit;color:#045a55;cursor:pointer;border:2px solid #036962;background:transparent;border-radius:6px;padding:6px 29px}
+.hk-buttons button:hover {box-shadow:inset 0 0 0 2px #036962}
+.hk-buttons button[aria-pressed=true] {background:#005c58;color:white}
+.hk-copy output,#hk-swap,#hk-move,#hk-kdef {color:#00665f}
+#hk-kval {left:541px;top:0;font-size:32px}
+.hk-copy>div,.hk[data-step="0"] :is(#hk-arrow,#hk-read .hk-force,#hk-flabel),
+.hk:is([data-step="0"],[data-step="1"]) :is(#hk-chart,#hk-yunit,#hk-xunit) {display:none}
+.hk[data-step="0"] .hk-copy>div:first-child,.hk[data-step="1"] .hk-copy>div:nth-child(2),
+.hk[data-step="2"] .hk-copy>div:nth-child(3),.hk[data-step="3"] .hk-copy>div:last-child {display:block}

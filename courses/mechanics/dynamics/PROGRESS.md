@@ -249,3 +249,14 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 4. 在 20° 至 75° 间调节，找出 T = mg 的状态。60° 时每根绳的张力都是 10 N。再拉至 75°，张力达到约 19.32 N。有限张力的水平绳无法支承这盏灯。
 
 借鉴 [Wesleyan 双绳实验](https://physicsdemos.site.wesleyan.edu/home/mechanics/1j/1j30-20-tension-in-a-string/)、[GeoGebra 悬灯交互](https://www.geogebra.org/m/D2mb65JN)、[MIT 8.01x 张力视频](https://www.youtube.com/watch?v=F6t_fckEpbc) 与 [Physics Classroom 平衡教学图解](https://www.physicsclassroom.com/getattachment/Physics-Video-Tutorial/Forces-in-Two-Dimensions/Equilibrium/Lecture-Notes/LessonNotes.pdf)。纸灯的透光感和骨架节奏参考 [野口勇美术馆 Akari](https://shop.noguchi.org/products/akari-1a)。灯体、山景及受力图用本页 SVG 与程序原创绘制，无外链依赖。下一页接弹簧弹力与胡克定律。
+
+### §2.2 P06　弹簧的弹力
+
+衔接原课件第 36 页。与上一页柔绳对照，水平轻弹簧左端固定，右端连接滑块，既可拉也可推。仅研究线性弹性区内的理想模型，忽略弹簧自重、初张力和迟滞。拖动指定位置，箭头只表示弹簧对滑块的力，松手时保留选定位置供讨论。
+
+1. 以原长时右端位置为零点，以向右为正。先问压缩时弹力指向哪里。红色指针标记连接点。
+2. 对照压缩与伸长各 3 cm。弹力沿轴线指向原长位置，比较的是力与位移的方向，切勿把负号解读为阻碍运动。
+3. 拖动时尺上每厘米占 100 px，力箭头每牛顿占 40 px。Fₓ = −kx，横轴以 cm 标度，计算时除以 100 换算成 m。图线斜率 −1 N/cm 对应 −100 N/m。
+4. 固定伸长 3 cm，更换同原长的弹簧。k 从 100 N/m 增至 200 N/m 时，力的分量由 −3 N 变为 −6 N，大小加倍。下一页衔接摩擦力。
+
+教学参考 [PhET 胡克定律活动](https://phet.colorado.edu/en/activities/6022)、[实验视频](https://www.youtube.com/watch?v=QQCJeAqBumE) 和 [OpenStax 常见力](https://openstax.org/books/university-physics-volume-1/pages/5-6-common-forces)。刻度、仪器配色与留白参考 [科学博物馆弹簧秤](https://collection.sciencemuseumgroup.org.uk/objects/co57442/small-spring-pocket-balance-with-hook-balance) 和 [MoMA 馆藏 T3 收音机](https://www.moma.org/collection/works/4134)。螺旋线按前后半圈分层投影，仪器和图线均为原创 SVG，无外部素材依赖。
