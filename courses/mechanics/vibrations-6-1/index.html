@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="./springpend.css">
   <link rel="stylesheet" href="./rotor.css">
   <link rel="stylesheet" href="./tangent.css">
+  <link rel="stylesheet" href="./fork.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -1385,6 +1386,90 @@
   <div class="rt22-tools" data-no-advance><button id="rt22-play">播放</button><input id="rt22-phase" type="range" min="0" max="360" value="35" aria-label="位移相位，单位为度"><output id="rt22-read"></output><button id="rt22-reset">复位</button></div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 118 页图 6.7(b)、想想看 6.14 第二问。圆周运动是辅助模型。三条标尺上的有符号读数分别以 A、ωA、ω²A 为单位，长度不可跨量比较。箭头在端点时看方向和水平分量，移到圆心后可直接投影。投影在正半轴表示正值。播放一圈用八秒。末步先判断速度符号，初相相差 2π 的整数倍均等价。</aside>
+</section>
+<section id="mv-6-1-23" data-background-color="#0b202b" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　23　　 例 6.6　旋转矢量法</header>
+  <h1>从音叉尖端的运动读出初相</h1>
+  <svg class="fk23-art" viewBox="0 0 830 555" role="img" aria-label="金色标记跟随右叉齿尖端，右侧旋转矢量在水平轴上的投影与尖端位移同步。">
+    <defs>
+      <linearGradient id="fk23-steel" x1="0" x2="0" y1="0" y2="1">
+        <stop stop-color="#d8e8e6"/><stop offset=".19" stop-color="#5d858e"/><stop offset=".46" stop-color="#bed8d9"/><stop offset=".73" stop-color="#48747e"/><stop offset="1" stop-color="#a9c3c4"/>
+      </linearGradient>
+      <linearGradient id="fk23-brass"><stop stop-color="#83512d"/><stop offset=".4" stop-color="#fff0bb"/><stop offset=".7" stop-color="#d29b56"/><stop offset="1" stop-color="#75472a"/></linearGradient>
+      <radialGradient id="fk23-disc"><stop stop-color="#214554"/><stop offset="1" stop-color="#0c2736"/></radialGradient>
+    </defs>
+    <rect x="158.5" y="391" width="33" height="125" fill="url(#fk23-steel)"/>
+    <path d="M165 402V497" stroke="#d8e5da" stroke-width="4"/>
+    <path d="M145 425H205V445H145ZM133 493H217V522H133Z" fill="url(#fk23-brass)"/>
+    <path d="M97 140V320Q97 394 175 394Q253 394 253 320V140" fill="none" stroke="#9bb9bb" stroke-width="2" stroke-dasharray="6 6"/>
+    <g fill="none" stroke-linejoin="round">
+      <path id="fk23-body" stroke="#2e4d5a" stroke-width="37" transform="translate(5 4)"/>
+      <path id="fk23-face" stroke="url(#fk23-steel)" stroke-width="34"/>
+      <path id="fk23-edge" stroke="#ddf3ee" stroke-width="4" transform="translate(-11 0)"/>
+      <path id="fk23-groove" stroke="#183a46" stroke-width="3" transform="translate(12 0)"/>
+    </g>
+    <g stroke="#a9cdc5" fill="none" stroke-width="2.5">
+      <path d="M147 86H367l-16 -8m16 8-16 8M253 72V134" />
+      <path d="M219 79V93M287 79V93"/>
+    </g>
+    <text x="253" y="56" text-anchor="middle" font-size="36" fill="#e3f3e6">0</text>
+    <text x="377" y="97" font-style="italic" font-size="40" fill="#e3f3e6">x</text>
+    <path id="fk23-tipline" stroke="#ffcb71" stroke-width="3" stroke-dasharray="6 5"/>
+    <circle id="fk23-tip" cy="140" r="12" stroke="#533b29" stroke-width="3" fill="#ffce77"/>
+    <circle id="fk23-marker" cy="86" r="8" fill="#ffce77"/>
+    <circle cx="583" cy="244" r="161" fill="url(#fk23-disc)" stroke="#8eafb5" stroke-width="2"/>
+    <path id="fk23-dial" stroke="#709aa1" stroke-width="2"/>
+    <path d="M583 83V405" stroke="#9cbbba" stroke-width="2" stroke-dasharray="7 8"/>
+    <path d="M378 244H792l-16 -8m16 8-16 8" stroke="#e3f3e6" stroke-width="3" fill="none"/>
+    <path d="M748 145A192 192 0 0 0 660 68l12 16m-12-16 19-2" stroke="#ffce77" stroke-width="4" fill="none"/>
+    <g fill="#e3f3e6" font-size="39" font-style="italic" text-anchor="middle"><text x="808" y="258">x</text><text x="397" y="298">−A</text><text x="769" y="298">A</text><text x="735" y="82" fill="#ffce77">ω</text></g>
+    <g id="fk23-pair" stroke="#ffd07a" stroke-width="3" fill="none"><path d="M663.5 104.57V383.43" stroke-dasharray="7 7"/><circle cx="663.5" cy="104.57" r="11"/><circle cx="663.5" cy="383.43" r="11"/></g>
+    <path id="fk23-drop" stroke="#81edda" stroke-dasharray="8 7" stroke-width="3"/>
+    <g id="fk23-hand" fill="#ffd07a"><path d="M0 -3H135V-12L161 0L135 12V3H0Z"/></g>
+    <path id="fk23-span" stroke="#73efd7" stroke-width="8"/>
+    <circle cx="583" cy="244" r="7" fill="#fcecd0"/>
+    <circle id="fk23-proj" cy="244" r="10" stroke="#06222e" stroke-width="2" fill="#80f4df"/>
+    <g fill="#93e8d8" font-size="38" text-anchor="middle">
+      <text id="fk23-x" x="583" y="470"/>
+      <text id="fk23-v" x="583" y="528"/>
+    </g>
+  </svg>
+  <div class="fk23-tools" data-no-advance><button id="fk23-play">播放</button><input id="fk23-clock" type="range" min="0" max="1200" value="0" aria-label="一周期内的时间"><output id="fk23-time"></output><button id="fk23-reset">复位</button></div>
+  <div class="fk23-scale">右侧叉齿　·　形变放大　·　慢放一周期</div>
+  <div class="fk23-page">
+    <div>
+      <h2>盯住右边的尖端</h2>
+      <p>取平衡位置为原点，向右为正。<br>忽略衰减，尖端做简谐振动。</p>
+      <p>\(A=1.0\,\mathrm{mm}\)<br>\(\omega=6.28\times10^2\,\mathrm{rad/s}\)</p>
+      <p class="fk23-gold">\(x=A\cos(\omega t+\varphi)\)</p>
+      <p>计时起点可以任选。<br>怎样根据位置和运动方向，<br>确定初相 \(\varphi\)？</p>
+    </div>
+    <div>
+      <h2>①　经过原点，向右运动</h2>
+      <p>\(x_0=0,\qquad v_0\gt0\)</p>
+      <p>矢量竖直时，水平投影为零。<br>要使投影向右移动，<br>矢量起初应当朝下。</p>
+      <p class="fk23-gold">\(\varphi=3\pi/2\)</p>
+      <p class="fk23-eq">\(x=1.0\cos(628t+3\pi/2)\)</p>
+    </div>
+    <div>
+      <h2>②　位于负向端点</h2>
+      <p>\(x_0=-A,\qquad v_0=0\)</p>
+      <p>矢量指向左方。<br>此刻速度为零，加速度向右，<br>接下来尖端将向右运动。</p>
+      <p class="fk23-gold">\(\varphi=\pi\)</p>
+      <p class="fk23-eq">\(x=1.0\cos(628t+\pi)\)</p>
+    </div>
+    <div>
+      <h2>③　在右侧，向原点运动</h2>
+      <p>\(x_0=A/2,\qquad v_0\lt0\)</p>
+      <p>两个初相都能给出相同的位置。<br>哪一个能让尖端向左运动？</p>
+      <div class="fk23-choices" data-no-advance><button id="fk23-plus">\(+\pi/3\)</button><button id="fk23-minus">\(-\pi/3\)</button></div>
+      <p id="fk23-comment"></p>
+      <p class="fk23-eq" id="fk23-eq3">\(x=1.0\cos(628t+\pi/3)\)</p>
+    </div>
+    <footer>式中 \(t\) 以秒计，\(x\) 以毫米计。</footer>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 118–119 页例 6.6。以右侧尖端为研究对象，初相可加 2π 的整数倍。第一幕任选正向端点开始计时。演示采用基频弯曲形态示意，忽略衰减，叉齿振幅夸大；只给定尖端运动，不作实际弹性体计算。一个周期约 10.005 ms，慢放用 8 秒。时间读数用毫秒，代入方程需换为秒。第三问先选再播，复位回到所选初态。负初相对应向右运动，不满足题设。</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>
