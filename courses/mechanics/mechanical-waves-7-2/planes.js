@@ -1,3 +1,4 @@
+import { bindTwins } from './twins.js';
 import { bindCrest } from './crest.js';
 import { bindSnapshot } from './snapshot.js';
 import { bindTrace } from './trace.js';
@@ -101,5 +102,6 @@ createSlides().then(deck=>{
   bindTrace(deck);
   bindSnapshot(deck);
   bindCrest(deck);
+  bindTwins(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }).catch(error=>{document.documentElement.dataset.wuliStartup='error';console.error(error)});

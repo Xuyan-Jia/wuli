@@ -1,0 +1,21 @@
+#mw-7-2-07{background:radial-gradient(ellipse at 63% 28%,#123e4b,transparent 49%),radial-gradient(ellipse at 64% 62%,#302745,#061523 65%);color:#fff8ed;font-family:'Noto Serif CJK SC','Songti SC',serif}
+#mw-7-2-07 header{position:absolute;top:42px;left:86px;font:27px var(--r-main-font);letter-spacing:2px;color:#9aeee0}
+#mw-7-2-07 h2{position:absolute;left:82px;top:90px;font-size:59px}
+#mw-7-2-07 .tw-case{position:absolute;right:86px;top:109px;font-size:34px}
+#mw-7-2-07 canvas{position:absolute;top:158px;left:0;width:1600px;height:440px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-2-07 .tw-pair{position:absolute;top:207px;left:85px;font-size:42px;color:#96f7df}
+#mw-7-2-07 .tw-pair div{height:210px}
+#mw-7-2-07 .tw-pair div+div{color:#e1bbff}
+#mw-7-2-07 .tw-pair p+p{font-size:33px;color:#fff8ed;margin-top:14px}
+#mw-7-2-07[data-step="0"] .tw-pair p+p{visibility:hidden}
+#mw-7-2-07 .tw-controls{position:absolute;inset:596px 86px auto;display:flex;align-items:center;gap:32px;font:36px var(--r-main-font);color:#98eee2}
+#mw-7-2-07 input{flex:1;accent-color:#ffd186;height:52px;cursor:ew-resize}
+#mw-7-2-07 output{width:245px;text-align:center;color:#ffd186;font:40px KaTeX_Main,serif}
+#mw-7-2-07 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#mw-7-2-07 .tw-text{position:absolute;inset:670px 86px auto;border-top:1px solid #537e89;padding-top:23px;text-align:center;font-size:37px}
+#mw-7-2-07 .tw-text div{display:none}
+#mw-7-2-07[data-step="0"] .tw-text div:first-child,
+#mw-7-2-07[data-step="1"] .tw-text div:nth-child(2),
+#mw-7-2-07[data-step="2"] .tw-text div:last-child{display:block}
+#mw-7-2-07 .tw-text p+p{color:#ffd186;font-size:43px;margin-top:18px}
+#mw-7-2-07 .tw-steps{position:absolute;opacity:0;pointer-events:none}

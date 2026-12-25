@@ -156,3 +156,7 @@
 ## §7.2 P06　一个周期后，波峰走了多远？
 
 精简版第 24–25 页。参考 [Open University 波动视频](https://www.youtube.com/watch?v=y53z2zVipAs) 和 [NEXUS 波速测量活动](https://compadre.org/nexusph/course/Workout_Wave_speed)，把测距与计时联动。借鉴 [Berenice Abbott 的摆球多重曝光](https://www.themorgan.org/photographs/436963)，以间隔 T/8 的光点保留同一波峰的经过位置。原创离线绘制。右行横波 y/A=sin[2π(x/λ−t/T)]，追踪 x/λ=1/4+t/T 的波峰，P 固定在 x/λ=1/4，yP/A=cos(2πt/T)。
+
+## §7.2 P07　哪一个波峰会向左走？
+
+精简版第 27–29 页。参考 [GeoGebra 的反向行波模拟](https://www.geogebra.org/m/szhn8Tdq) 和 [波动方程读图视频](https://www.youtube.com/watch?v=8bbnPYVELR0)，将两列波分开展示，先预测再验证。借鉴 [Julio Le Parc 的双重光动作品](https://www.moma.org/collection/works/81125)，以对称光迹对照两个传播方向。原创离线绘制，金环的坐标为 ±ut，白点的横坐标固定为 λ/4，位移分别为 ±A sin(ωt)。
