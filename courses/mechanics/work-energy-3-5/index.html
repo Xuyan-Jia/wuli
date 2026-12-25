@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./balance.css">
 <link rel="stylesheet" href="./heat.css">
 <link rel="stylesheet" href="./beta.css">
+<link rel="stylesheet" href="./mill.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -299,6 +300,95 @@
       <div>\({}^{A}_{Z}X\to{}^{A}_{Z+1}Y+e^-+\bar\nu_e\)</div>
       <p>1956 年，莱因斯和考恩等人在反应堆旁探测到了电子反中微子。</p>
       <p class="beta-key">每次衰变中，电子少带走的能量，都能在其他产物中找到。</p>
+    </article>
+  </div>
+</section>
+<section id="we-3-5-04" data-mill="0" aria-label="循环水磨与第一类永动机">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="mill-plate" data-layout-unit>
+    <svg viewBox="0 0 900 900" role="img" aria-label="上池放水驱动水轮，传动带将功传给水泵。水泵从下池抽水送回上池。">
+      <defs>
+        <linearGradient id="mill-metal" x2="1" y2=".8">
+          <stop stop-color="#a55f34"/><stop offset=".26" stop-color="#ffe1a3"/><stop offset=".55" stop-color="#c37e42"/><stop offset=".82" stop-color="#fff2bf"/><stop offset="1" stop-color="#975128"/>
+        </linearGradient>
+        <linearGradient id="mill-blue" x2="0" y2="1">
+          <stop stop-color="#92ffeb"/><stop offset="1" stop-color="#1686a4"/>
+        </linearGradient>
+        <pattern id="mill-cut" width="10" height="10" patternUnits="userSpaceOnUse">
+          <path d="M0 10L10 0" stroke="#a7d5d4" opacity=".36"/>
+        </pattern>
+        <g id="mill-pulley">
+          <circle r="48" fill="#112739" stroke="url(#mill-metal)" stroke-width="10"/>
+          <circle r="30" fill="url(#mill-metal)"/><circle r="13" fill="#143348"/>
+        </g>
+      </defs>
+      <circle cx="328" cy="393" r="246" stroke="#9abcb9" fill="none" opacity=".26"/>
+      <circle cx="328" cy="393" r="239" stroke="#91beba" stroke-width="9" stroke-dasharray="2 10.51" fill="none" opacity=".4"/>
+      <path d="M55 128H510L548 654H450V602H113V654H55Z" fill="url(#mill-cut)" opacity=".55"/>
+      <path d="M55 68V132H528V68M55 612V686H824V612" stroke="#ffe0ab" stroke-width="9" fill="#102a40"/>
+      <path d="M60 83H523V127H60Z" fill="url(#mill-blue)"/>
+      <path d="M60 638H819V681H60Z" fill="#82e6dd"/>
+      <path d="M192 120Q189 174 148 242T106 423Q108 568 194 646" fill="none" stroke="url(#mill-blue)" stroke-width="37"/>
+      <path d="M195 117Q191 178 151 245T109 423Q111 568 197 646" fill="none" stroke="#d6fff6" stroke-width="4" stroke-dasharray="22 13"/>
+      <g transform="translate(328 393)">
+        <circle r="196" stroke="#bb874d" stroke-width="14" fill="#0c263b"/>
+        <circle r="157" stroke="#ffe2a8" stroke-width="5" fill="none"/>
+        <g id="mill-spokes"></g>
+        <circle r="139" stroke="url(#mill-metal)" stroke-width="12" fill="none"/>
+        <path d="M-70-94A118 118 0 0 0-115 27L-132 23L-98 65L-90 12L-105 22A106 106 0 0 1-70-94" fill="#fff2c7"/>
+      </g>
+      <g id="mill-pipe">
+        <path d="M713 665V46H475V100" stroke="#b68451" stroke-width="42" fill="none" stroke-linejoin="round"/>
+        <path d="M713 665V46H475V100" stroke="#10283b" stroke-width="31" fill="none" stroke-linejoin="round"/>
+        <path id="mill-flow" d="M713 665V46H475V100" stroke="#77f5e3" stroke-width="21" fill="none" stroke-linejoin="round"/>
+        <path id="mill-up" d="M684 228L713 191L742 228M684 569L713 532L742 569" fill="none" stroke="#ffecbf" stroke-width="8"/>
+      </g>
+      <circle cx="713" cy="393" r="81" fill="#24536a" stroke="url(#mill-metal)" stroke-width="12"/>
+      <path d="M328 340H713A53 53 0 0 1 713 446H328A53 53 0 0 1 328 340Z" fill="none" stroke="#e7c291" stroke-width="7"/>
+      <use href="#mill-pulley" x="328" y="393"/><use href="#mill-pulley" x="713" y="393"/>
+      <text x="287" y="108" class="mill-dark">上池</text>
+      <text x="442" y="662" class="mill-dark">下池</text>
+      <text x="792" y="279">水泵</text>
+      <text x="328" y="505">水轮</text>
+      <text x="586" y="296">传动带</text>
+      <g id="mill-budget">
+        <rect x="55" y="751" width="769" height="25" fill="#ffc078"/>
+        <rect id="mill-return" x="55" y="751" width="769" height="25" fill="#7de7dd"/>
+        <text id="mill-pump" x="55" y="834" text-anchor="start" style="fill:#95fff2"></text>
+        <text id="mill-load" x="824" y="834" text-anchor="end" style="fill:#ffcb8b"></text>
+      </g>
+      <text class="mill-intro" x="450" y="797">循环水磨　·　设计构想</text>
+    </svg>
+  </div>
+  <div class="mill-copy" data-layout-unit>
+    <header>§ 3.5　能量守恒定律 <span>04</span></header>
+    <article>
+      <h1>水磨能自己供水吗？</h1>
+      <p>让上池的水落下，带动水轮。再用水轮驱动水泵，把下池的水抽回去。</p>
+      <p>假定传动无损，水轮和水泵的效率都是 100%。</p>
+      <p class="mill-key">不从外界输入能量，能把水全部送回原处，还能磨粮吗？</p>
+    </article>
+    <article>
+      <h1>把水送回原处</h1>
+      <p>一批水落下高度 \(h\)，重力势能减少 \(100\,\mathrm J\)。水轮最多能做多少功？</p>
+      <div>\(W_{\text{水轮}}=mgh=100\,\mathrm J\)</div>
+      <p>把这批水提升同样的高度，理想水泵也需要 \(100\,\mathrm J\) 的功。</p>
+      <p class="mill-key">水回到了原处，留给磨盘的功恰好为零。</p>
+    </article>
+    <article>
+      <h1>分一点功给磨盘</h1>
+      <p>若水轮仍做 \(100\,\mathrm J\) 的功，分给磨盘的越多，水泵得到的就越少。</p>
+      <label for="mill-input">磨粮用功 <output id="mill-value"></output></label>
+      <input type="range" id="mill-input" min="0" max="100" value="30" step="5">
+      <p>两池高度差不变。<br>最多能抽回这批水的 <strong id="mill-share"></strong>。</p>
+      <p class="mill-key">怎样分配功，才能把这批水全部送回上池？</p>
+    </article>
+    <article>
+      <h1>第一类永动机</h1>
+      <p>取水、地球和机器为系统（不含磨盘）。一个循环后，系统回到初态。</p>
+      <div>\(\Delta E=E_{\text{入}}-E_{\text{出}}=0\)</div>
+      <p>没有能量输入，就不能循环做功。第一类永动机违背能量守恒。</p>
+      <p class="mill-key">理想飞轮能一直空转。带动磨盘做功时，它还能匀速转吗？</p>
     </article>
   </div>
 </section>
