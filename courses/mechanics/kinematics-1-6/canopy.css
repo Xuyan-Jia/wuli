@@ -37,3 +37,6 @@
 
 .cp-vote button{padding:10px 16px}
 .cp-story .cp-proof{line-height:1.65}
+
+.cp-story>div:nth-child(4) :is(small,p,strong){margin:13px 0}
+.cp-pair{font-size:28px;line-height:1.45;margin-top:13px;color:#125551}

@@ -18,7 +18,7 @@ for(let i=0;i<5;i++){
  await p.locator('#mk-1-6-11[data-step="'+i+'"]').waitFor();
  await shot(i);
  if(!i){await slide.locator('.cp-vote button').nth(1).click();await play.click();await range.fill('6');await shot(5);await play.click()}
- if(i===3){for(let [v,re] of [['2',/\+4.0/],['6',/0.0/],['10',/-4.0/]]){await range.fill(v);assert.match(await slide.locator('.cp-status').innerText(),re)}await range.press('Escape')}
+ if(i===3){for(let [v,re] of [['2',/\+4.0/],['6',/0.0/],['10',/-4.0/]]){await range.fill(v);assert.match(await slide.locator('.cp-status').innerText(),re)}await range.press('Escape');await slide.locator('.cp-compare').click();await shot(8)}
  if(i===4){await range.fill('18');await shot(6);await range.fill('12');assert.match(await live.innerText(),/都不进雨/);await slide.locator('.cp-check').click();await shot(7);await slide.locator('.cp-reset').click();assert.equal(await range.inputValue(),'6')}
  if(i<4)await p.keyboard.press('ArrowRight');
 }

@@ -97,8 +97,8 @@ function vectors(c,p,u){
   for(let j=-2;j<=9;j++)line(0,Y+j*45,850,Y+j*45,'#8ac8c333',1);
   line(X,Y,770,Y,'#badada',2,[9,7]);line(B,Y,B,Q,'#badada',2,[7,7]);
   arrow(X,Y,A,Y,gold);arrow(X,Y,B,Q,ivory);arrow(A,Y,B,Q,aqua);
-  c.beginPath();c.arc(X,Y,75,0,Math.atan2(8,6));c.strokeStyle=gold;c.lineWidth=3;c.stroke();
-  label('α',X+95,Y+49,gold,32);
+  c.beginPath();c.arc(X,Y,43,0,Math.atan2(8,6));c.strokeStyle=gold;c.lineWidth=3;c.stroke();
+  label('α',X+58,Y+28,gold,26);
   disc(X,Y,5,ivory);label('O',X-27,Y-16);
   label('车对地  '+u,Math.max(210,(X+A)/2),60,gold);
   label('雨对地  10',155,300);line(233,300,274,300,ivory);
@@ -125,7 +125,7 @@ export function bindCanopy(deck){
   function setSpeed(v){
     u=v;range.value=u;get('output').textContent=u.toFixed(1)+' m/s';
     const x=(step===4?12:6)-u;
-    get('.cp-status').textContent=step===0?'青色区域表示雨滴能直接飘入的范围':step===2?'车速 6 m/s　　雨滴相对车厢的速率 8 m/s':
+    get('.cp-status').textContent=step===0?(x?'青色区域表示雨滴能直接飘入的范围':'车篷截住雨滴，两个开口都不进雨'):step===3?'水平分量 '+(x>0?'+':'')+x.toFixed(1)+' m/s　　'+(x===0?'雨线竖直':'偏离竖直向'+(x>0?'右':'左')+' '+(Math.atan(Math.abs(x)/8)*180/Math.PI).toFixed(1)+'°'):step===2?'车速 6 m/s　　雨滴相对车厢的速率 8 m/s':
       '雨对车的水平分量　'+(x>0?'+':'')+x.toFixed(1)+' m/s　　向右为正';
     get('.cp-live').textContent=x>0?'雨从后端飘入，试着加快一些。':x<0?'雨从前端飘入，试着放慢一些。':'两个开口都不进雨。还剩哪个速度分量？';
     draw();
@@ -144,6 +144,12 @@ export function bindCanopy(deck){
     get('.cp-story small').textContent=['把车速调到最大，看看车厢前端。','对。找一找，哪一档能让雨线竖直？','如果雨滴相对车只向下落，车篷能挡住它吗？'][i];
   });
   el.addEventListener('click',e=>{if(e.detail)e.target.closest('button,input')?.blur()});
+  const compare=get('.cp-compare'),pair=get('.cp-pair');
+  function compareSpeeds(show){
+    pair.hidden=!show;compare.textContent=show?'收起比较':'比较两档';
+    compare.setAttribute('aria-expanded',String(show));
+  }
+  compare.onclick=()=>compareSpeeds(pair.hidden);
   function update(){
     stop();if(deck.getCurrentSlide()!==el)return;
     step=el.querySelectorAll('.fragment.visible').length;el.dataset.step=step;
@@ -151,7 +157,7 @@ export function bindCanopy(deck){
     get('.cp-controls').hidden=step===2;play.hidden=step===1;
     votes.forEach(b=>b.removeAttribute('aria-pressed'));
     get('.cp-story small').textContent='车篷恰好盖住整个车厢。拖动滑块，观察篷下的雨线。';
-    range.max=step===4?18:12;range.min=step===1?1:0;explain(false);reset();
+    range.max=step===4?18:12;range.min=step===1?2:0;explain(false);compareSpeeds(false);reset();
   }
   for(const name of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(name,update);
   update();
