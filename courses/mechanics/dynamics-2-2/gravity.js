@@ -1,3 +1,4 @@
+import {bindAltitude} from './altitude.js';
 import {bindAtlas} from './atlas.js';
 import {createSlides} from '../../../shared/components/slides.js';
 const el=id=>document.getElementById('grav-'+id);
@@ -105,6 +106,7 @@ try{
   const deck=await createSlides();
   bindGravity(deck);
   bindAtlas(deck);
+  bindAltitude(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }catch(error){
   document.documentElement.dataset.wuliStartup='error';

@@ -214,3 +214,16 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 教学参考 [MIT 引力讲义](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/759e65e66759922ddcb596c3c9e392e1_gravitnl_attracn.pdf)、[矢量形式讲解](https://www.youtube.com/watch?v=e9i07ExRUf0) 与 [PhET 分量实验](https://phet.colorado.edu/en/simulations/vector-addition)。刻度盘与深色图版参考[大都会艺术博物馆星盘](https://www.metmuseum.org/audio-guide/6694)和[美国国会图书馆星图](https://www.loc.gov/resource/g3190.ct003802/)。图形为原创 SVG，星点仅作背景，无外部运行依赖。
 
 后续回到地球附近，讨论重力与高度变化，并区分引力质量、惯性质量的物理含义。
+
+### P03 失重时，引力去哪儿了？
+
+对应教材第 30 页图 2.6、式（2.10）至（2.12）和原课件第 33 页。用空间站里漂浮的现象提出一个估算问题。地球质量分布取球对称，忽略地球自转、其他天体及空气阻力。插画以教学示意为目的，空间站构型、云纹和地貌均非实测。
+
+1. 请学生先投票，说明自己是在判断引力还是支持力。400 km 是设定的近地轨道高度。
+2. 地心距为 R+h。牛顿第二定律中惯性质量衡量加速的难易，万有引力公式中引力质量表征引力相互作用的强弱。实验支持二者成正比，在采用同一质量单位时取相等，故可约去 m。由 P=mg 得 g(h)=GM/(R+h)²。考虑自转时，地表有效重力还需计入自转效应。
+3. R 取 6370 km，g₀ 取 9.80 m/s²。横轴 h/R，纵轴 g(h)/g₀。0 至 6370 km 每 10 km 一档。先看 400 km，再对照 h=R 时地心距加倍，引力加速度为地表的四分之一。图上点表示不同高度的取样，不是运动轨迹。
+4. 返回空间站。航天员与舱体在地心惯性系中都在近似自由落体。相邻位置处引力加速度几乎相同，人在舱中自由漂浮时受到的支持力近于零。可追问假如站在同高度悬停的平台上，秤会怎样读数。
+
+教学参考 [NASA 微重力教师指南](https://www.nasa.gov/pdf/62474main_Microgravity_Teachers_Guide.pdf)、[ESA 失重视频](https://www.esa.int/esatv/Videos/2003/07/How_to_Switch_off_Gravity2) 与 [PhET 引力与轨道活动](https://phet.colorado.edu/files/guides/Activities/GravityAndOrbits-AnnotatedActivity.pdf)。构图参考 [NASA 轨道日出摄影](https://www.nasa.gov/image-article/soaring-into-an-orbital-sunrise/) 和 [JPL 地球旅行海报](https://www.jpl.nasa.gov/images/earth-jpl-travel-poster/)。地球、日出、空间站和曲线由本页代码绘制，无外部运行依赖。
+
+下一页衔接 §2.2.2 弹性力，借助接触形变解释支持力，随后区分绳的张力与弹簧的弹力。
