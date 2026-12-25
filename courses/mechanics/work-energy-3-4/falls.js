@@ -1,3 +1,4 @@
+import {mountBowl} from "./bowl.js";
 import {mountTrack} from "./track.js";
 import {mountHaul} from "./haul.js";
 import {mountWell} from "./well.js";
@@ -49,3 +50,4 @@ mountGradient(deck);
 mountWell(deck);
 mountHaul(deck);
 mountTrack(deck);
+mountBowl(deck);

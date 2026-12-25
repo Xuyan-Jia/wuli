@@ -102,3 +102,14 @@
 4. 默认给出 10 m/s 这一假设读数，请学生指出多出的 21.6 J 缺少来源。拖动至 8.9 和 8.8 m/s 比较，判据用未舍入的能量差。能量图的斜线区表示差额，正差额不解释为摩擦做正功。取光滑极限得到最高速率约 8.85 m/s。滑块从同一高度静止出发，假设各次都能到达 B；通过上限检验只是必要条件。
 
 参考 [MIT 非保守力视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-7-kinetic-energy-and-work/22-4-non-conservative-forces/)、[PhET 滑板能量活动](https://phet.colorado.edu/nn/activities/7363) 及 [Physics Classroom 过山车实验](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Work-and-Energy/Roller-Coaster-Model/Roller-Coaster-Model-Exercise-1/CoasterEnergy.pdf)。铜色刻度和深色扇面借鉴 [科学博物馆象限仪](https://collection.sciencemuseumgroup.org.uk/objects/co56337/english-horary-quadrant-1623-1700-horary-quadrant-gunter) 的构造。图形及交互均为原创，无外部运行依赖。
+
+## P10 机械能守恒定律
+
+对应原课件第 54 页，结束 §3.4。将 P09 的固定滑道延长成半圆。图中发光点是只做平动的质点，忽略空气阻力，地球近似不动，g 取 9.8 m/s²。以最低点为零势能点，金色是势能，青色是动能，条形图的满刻度为 78.4 J。
+
+1. 先问能否回到原来的高度。滑道光滑，支持力瞬时垂直于速度，虽改变速度方向却不做功。不要把“不做功”误说成“不受力”。
+2. 选滑块与地球（含滑道）为系统。只有保守内力做功是充分条件。更一般地，对任意一段过程，外力功与非保守内力功之和为零。若只知道整段总功之和为零，只能断定两端的机械能相等。
+3. 先把滑块放在偏离竖直方向 60° 的位置，检查两种能量是否各占一半。再播放 A 到 C 的单程动画，或拖动角度逐点观察。沿轨迹等时间隔取样，点越疏速率越大。θ 从竖直向下算起，向右为正。按 θ″=−(g/R)sinθ 做四阶龙格–库塔积分，利用最低点两侧的对称性绘制回升段。B 点速率约 8.85 m/s。C 点只是瞬时静止，若继续运动会滑回去。
+4. 红色虚线标出有摩擦的左半段。沿用 P09 的 B 点速率，右侧仍光滑，所以只对 B 到右侧最高点使用守恒关系。灰色表示相对初始值减少的机械能。若系统与外界没有能量交换，42.4 J 转化为系统内能。由此转入 §3.5 的能量守恒定律。
+
+参考 [MIT 机械能守恒视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/24/)、[PhET 滑板能量读图活动](https://phet.colorado.edu/hu/activities/2937) 和 [Physics Classroom 光滑碗形轨道问题](https://www.physicsclassroom.com/getattachment/Teacher-Toolkits/Work-Energy-Relationship/Work-Energy-Fundamentals-PDF-Version/WorkEnergy2.pdf)。参考 [康定斯基《Several Circles》](https://www.guggenheim.org/artwork/1992) 的深色空间与圆形层次。星点、轨迹、等时图和能量条均为原创，离线运行。
