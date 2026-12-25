@@ -1,0 +1,29 @@
+.settle {position:absolute;inset:0;background:#031421;color:#f3f8f5;font:40px/1.5 "Noto Serif CJK SC",serif}
+#sed-water,#sed-scene {position:absolute;top:0;left:0;height:900px;width:900px}
+#sed-scene {width:700px}
+#sed-scene text {font:italic 47px KaTeX_Math,serif}
+#sed-forces path {fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.settle[data-step="0"] #sed-forces {display:none}
+.sed-panel {position:absolute;top:49px;left:735px;width:815px}
+#sed-tag {color:#8fcad3;font:28px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:4px}
+.reveal #sed-title {font:700 74px/1.46 "Noto Serif CJK SC",serif;letter-spacing:6px;margin:9px 0 24px}
+.sed-step {display:none}
+.settle[data-step="0"] .sed-step:nth-child(3),
+.settle[data-step="1"] .sed-step:nth-child(4),
+.settle[data-step="2"] .sed-step:nth-child(5),
+.settle[data-step="3"] .sed-step:nth-child(6),
+.settle[data-step="4"] .sed-step:nth-child(7) {display:block}
+.reveal .sed-step h3 {color:#ffce91;font:700 48px/1.45 "Noto Serif CJK SC",serif}
+.sed-step p {margin:18px 0}
+#sed-init,#sed-observe,#sed-predict {margin:48px 0}
+#sed-predict,#sed-law,#sed-terminal,#sed-exp,#sed-now {color:#82f4e3}
+#sed-plot {width:800px;height:325px;margin-top:19px}
+#sed-plot text {fill:#edf8fa;font:italic 40px KaTeX_Main,serif;text-anchor:end}
+#sed-now {font:43px/1.3 KaTeX_Main,serif}
+#sed-now sub {font-size:.7em;vertical-align:sub}
+.sed-controls {position:absolute;left:66px;top:756px;display:flex;gap:28px;align-items:center}
+#sed-run {background:#042132;color:#91ffed;border:2px solid #85ded7;border-radius:38px;font:40px/1.5 "Noto Serif CJK SC",serif;width:150px;cursor:pointer}
+#sed-run:hover {background:#104552}
+#sed-time {width:275px;accent-color:#ffd091;cursor:ew-resize}
+#sed-read {font:44px KaTeX_Main,serif}
+.sed-step p:last-child {margin-bottom:0}

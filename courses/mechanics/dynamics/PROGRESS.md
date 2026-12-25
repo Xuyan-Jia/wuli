@@ -329,3 +329,9 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 两绳绷紧，忽略绳与轮的质量和轴摩擦，轮与绳无相对滑动。匀加速运动从静止开始。上绳张力 30 N，下绳张力 15 N。右侧物块合力的竖直分量为 −10 N。B 的加速度为零结合初速度为零，才能断定 B 静止。
 - 第五步慢放 0.60 s 或拖动时间轴。两端各走 0.90 m，图中位移按 100 px/m 绘制，物块尺寸为示意。换页自动复位。
 - 对照 [双滑轮演示视频](https://www.youtube.com/watch?v=19VP8WS_fjM)、[GeoGebra 滑轮实验](https://www.geogebra.org/m/bKk9x6WF) 和 [Pulley Picnic](https://www.gamepix.com/play/pulley-picnic) 的观察与预测方式。参考 [MoMA 的 Calder 活动雕塑教学卡](https://www.moma.org/momaorg/shared/pdfs/docs/learn/ArtCard_MOVEMENT_CALDER.pdf) 与 [Norton Simon Museum 藏 Proun](https://www.nortonsimon.org/art/detail/P.1953.284) 的悬挂构成与几何平面。本站使用原创矢量装置和运动计算，无网络依赖。
+
+## §2.3 P03　水中的极限速度
+
+- 原课件第 56–59 页。用一次沉降实验串起等时位置、受力、极限速度、分离变量和速度曲线。取下沉为正，小球从静止释放，完全浸没，mg > B。使用低雷诺数下的准稳态线性阻力模型，忽略边界、附加质量与流体历史效应。
+- 首屏为 5τ 时的记录，点重放或拖动时间轴。每 τ 记录一个球心，图中 B = 0.4mg，力箭头共用比例尺。动画按 y − y₀ = v_T τ (u − 1 + exp(−u)) 绘制，u = t/τ，球体大小为示意。末步停在 τ，追问“此刻还剩多少初始加速度？”在 5τ 时速度约为极限的 99.33%，仍有正加速度。
+- [哈佛黏性流体课堂演示](https://sciencedemonstrations.fas.harvard.edu/presentations/viscous-fluid)、[Physics Lens 运动图像模拟](https://physicslens.com/simulation-for-dropping-with-air-resistance/) 和 [Terminal Velocity 预测游戏](https://crazysciencegames.com/games/terminal-velocity/) 用于设计观察、同步读图与预测环节，阻力模型按本课题设。水下光影与明暗层次参考 [Monterey Bay Aquarium](https://www.montereybayaquarium.org/visit/schedule/mysteries-of-the-deep) 与 [Anna Atkins 蓝晒作品](https://www.moma.org/collection/works/109081)。全部画面由本节代码生成。

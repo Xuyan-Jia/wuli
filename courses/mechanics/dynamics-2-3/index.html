@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./lift.css">
   <link rel="stylesheet" href="./mobile.css">
+  <link rel="stylesheet" href="./settle.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -195,6 +196,93 @@
       <g id="mob-blocks"></g>
       <g id="mob-marks"></g>
     </svg>
+  </div>
+</section>
+<section id="dyn-2-3-03" data-background-color="#031421" aria-label="水中的极限速度">
+  <div class="settle" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <canvas id="sed-water" width="1800" height="1800" aria-hidden="true"></canvas>
+    <svg id="sed-scene" viewBox="0 0 700 900" role="img" aria-label="从静止下沉的小球，重力向下，浮力向上，下沉时阻力向上">
+      <defs>
+        <radialGradient id="sed-pearl" cx=".33" cy=".2" r=".81">
+          <stop stop-color="white"/><stop offset=".2" stop-color="#ffefcc"/>
+          <stop offset=".57" stop-color="#e5ae75"/><stop offset=".83" stop-color="#8c5039"/>
+          <stop offset=".96" stop-color="#d38c54"/><stop offset="1" stop-color="#ffdfb5"/>
+        </radialGradient>
+        <radialGradient id="sed-glow"><stop stop-color="#ffdfaf" stop-opacity=".32"/><stop offset="1" stop-color="#ffc271" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g id="sed-trace"></g>
+      <g id="sed-ball">
+        <circle r="124" fill="url(#sed-glow)"/>
+        <circle r="54" fill="url(#sed-pearl)" stroke="#fff4dd" stroke-width="1.8"/>
+        <ellipse cx="-18" cy="-34" rx="16" ry="6" fill="#fff" opacity=".78" transform="rotate(-31 -18 -34)"/>
+        <g id="sed-forces">
+          <path d="M0 56v120m-11-19 11 19 11-19" stroke="#ffc07b"/>
+          <text x="33" y="152" fill="#ffcb8e">mg</text>
+          <path d="M-27-47v-48m-11 19 11-19 11 19" stroke="#8cf7ec"/>
+          <text x="-94" y="-62" fill="#9ffff4">B</text>
+          <path id="sed-drag" stroke="#ffe985"/>
+          <text id="sed-r" x="57" y="-61" fill="#ffea8b">Kv</text>
+        </g>
+      </g>
+    </svg>
+    <div class="sed-panel">
+      <div id="sed-tag">§ 2.3　牛顿运动定律的应用</div>
+      <h2 id="sed-title">水中的极限速度</h2>
+      <div class="sed-step">
+        <h3 id="sed-q">越沉越快，会有多快？</h3>
+        <p id="sed-init">一颗小球完全浸没在静水中，<br>重力大于浮力。从静止释放小球。</p>
+        <p id="sed-observe">亮点记录等时间间隔的球心位置。</p>
+        <p id="sed-predict">相邻两个亮点的间距，<br>会无限增大吗？</p>
+      </div>
+      <div class="sed-step">
+        <h3 id="sed-model">阻力随速度增大</h3>
+        <p id="sed-assume">取竖直向下为正。在低雷诺数下，<br>采用线性阻力模型，阻力大小 \(R=Kv\)。</p>
+        <p id="sed-law">\(m\dfrac{\mathrm dv}{\mathrm dt}=mg-B-Kv\)</p>
+        <p id="sed-k">\(B\) 为浮力，\(K&gt;0\) 为阻力系数。</p>
+        <p id="sed-max">释放瞬间阻力为零，加速度最大。</p>
+        <p id="sed-a">\(a_{\max}=g-\dfrac Bm\)</p>
+      </div>
+      <div class="sed-step">
+        <h3 id="sed-limit">先找合力为零时的速度</h3>
+        <p id="sed-balance">\(mg-B-Kv_T=0\)</p>
+        <p id="sed-terminal">\(v_T=\dfrac{mg-B}{K}\)</p>
+        <p id="sed-sub">将 \(mg-B=Kv_T\) 代回运动方程。</p>
+        <p id="sed-gap">\(\dfrac{\mathrm dv}{\mathrm dt}=\dfrac Km(v_T-v)\)</p>
+        <p id="sed-insight">下沉速度越接近 \(v_T\)，加速度就越小。</p>
+      </div>
+      <div class="sed-step">
+        <h3 id="sed-integral">小球多快接近极限速度？</h3>
+        <p id="sed-separate">分离变量，利用初始条件 \(v(0)=0\)。</p>
+        <p id="sed-int">\(\displaystyle\int_0^v\dfrac{\mathrm du}{v_T-u}=\dfrac Km\int_0^t\mathrm dt'\)</p>
+        <p id="sed-log">\(\ln\dfrac{v_T}{v_T-v}=\dfrac Km\,t\)</p>
+        <p id="sed-exp">\(v(t)=v_T\!\left(1-e^{-t/\tau}\right)\)</p>
+        <p id="sed-tau">时间常量 \(\tau=m/K\)，决定接近的快慢。</p>
+      </div>
+      <div class="sed-step">
+        <h3 id="sed-curve">速度趋近极限，斜率趋近零</h3>
+        <svg id="sed-plot" viewBox="0 0 800 325" role="img" aria-label="速度随时间呈指数规律趋近极限速度，一个时间常量后约达百分之六十三点二">
+          <path d="M163 12V265H764M154 28l9-16 9 16M747 256l17 9-17 9" stroke="#e6f4fc" stroke-width="3" fill="none"/>
+          <path d="M163 53H754M163 131H275V265" stroke="#9bbec6" stroke-width="2" stroke-dasharray="7 7" fill="none"/>
+          <text x="138" y="62">v<tspan dy="9" font-size="28">T</tspan></text>
+          <text x="139" y="144">0.632v<tspan dy="9" font-size="28">T</tspan></text>
+          <text x="144" y="288">0</text><text x="286" y="310">τ</text><text x="733" y="310">5τ</text><text x="784" y="250">t</text>
+          <path id="sed-line" fill="none" stroke="#78eee2" stroke-width="5"/>
+          <circle cx="275" cy="131" r="6" fill="#ffcd8a"/>
+          <circle id="sed-dot" r="10" fill="#ffba72" stroke="#fff" stroke-width="3"/>
+        </svg>
+        <p id="sed-fraction">\(v(\tau)=(1-e^{-1})v_T\approx0.632v_T\)</p>
+        <p id="sed-now" aria-live="off"></p>
+      </div>
+    </div>
+    <div class="sed-controls" data-no-advance data-prevent-swipe>
+      <button id="sed-run">释放</button>
+      <input id="sed-time" type="range" min="0" max="500" value="0" aria-label="时间，以时间常量的百分之一为单位">
+      <output id="sed-read" for="sed-time"></output>
+    </div>
   </div>
 </section>
 </div></div>

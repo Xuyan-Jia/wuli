@@ -1,3 +1,4 @@
+import {bindSettling} from './settle.js';
 import {bindMobile} from './mobile.js';
 import katex from 'katex';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -62,6 +63,7 @@ try{
   draw();
   const deck=await createSlides();
   bindMobile(deck);
+  bindSettling(deck);
   function sync(){
     if(deck.getCurrentSlide()!==lab.closest('section'))return;
     const step=lab.querySelectorAll('.fragment.visible').length;
