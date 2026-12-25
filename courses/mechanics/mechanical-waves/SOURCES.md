@@ -164,3 +164,7 @@
 ## §7.2 P08　已知振动的点不在原点，怎么办？
 
 精简版第 30 页。参考 [Wave Basics](https://www.geogebra.org/m/nTeKMhr9) 的测点移动、[相位差视频](https://www.youtube.com/watch?v=v_oujF9RHK8) 的圆周表示和 [Sine 的相位匹配玩法](https://apps.apple.com/jp/app/sine-the-oscilloscope-puzzle/id6756984657)，把超前 π/2 设为口头挑战。相位盘借鉴 [Müller-Brockmann 海报](https://collections.si.edu/search/detail/edanmdm%3Achndm_2019-22-6) 的同心弧构成。原创离线绘图。参考点 x₀=λ/4，ωt+φ₀=π/2，y/A=sin[k(x−x₀)]。相位盘表示 −k(x−x₀)，逆时针为正。
+
+## §7.2 P09　原点右移 2 m，波函数怎样变？
+
+精简版第 32–38 页同一例题。依第 37 页与图示，修正第 36 页的符号，S 的新坐标为 −2 m。参考 [Wave Basics](https://www.geogebra.org/m/nTeKMhr9)、[MIT 波方程演示](https://www.youtube.com/watch?v=9TQCKWWAVjM) 的移动波形和 [字体设计中的网格](https://www.oreilly.com/library/view/typographic-design-form/9780470648216/13_ch05.html)，用两排共用投影线的标尺对齐同一空间位置。原创离线绘制。波形 y/A=sin[2π(t/T−x/λ)]，切换标尺不改变物理状态。

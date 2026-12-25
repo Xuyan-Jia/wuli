@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./crest.css">
 <link rel="stylesheet" href="./twins.css">
 <link rel="stylesheet" href="./reference.css">
+<link rel="stylesheet" href="./rulers.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -181,6 +182,28 @@
   </div>
   <div class="rf-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">精简版第 30 页。取 k=2π/λ 为已知量。φ(x) 为位置 x 处的初相位，讲义给定的 φ₀ 即 φ(x₀)。图示取 x₀=λ/4，定格在 ωt+φ(x₀)=π/2 的瞬间。相位盘只显示两点相位之差，从正上方起算，逆时针为正。先猜怎样使观察点超前 π/2，再向左拖到原点验证。移到参考点时相位差必须为零。两端 ±π 在圆盘上方向相同，连续计数的符号相反。第三步展开括号，恢复原点形式，代回已知点消去 kx₀。若改为左行波，空间项须整体变号。</aside>
+</section>
+<section id="mw-7-2-09" data-background-color="#071b25" data-step="0">
+  <header>§ 7.2　平面简谐波　 /　 例题</header>
+  <h2>原点右移 2 m，波函数怎样变？</h2>
+  <p class="ru-data">右行横波　\(u=400\,\mathrm{m/s}\)　\(T=0.01\,\mathrm{s}\)　\(A=0.01\,\mathrm m\)</p>
+  <canvas width="3200" height="800" role="img" aria-label="上尺以波源 S 为原点，下尺以距波源两米的 Q 为原点。P 距波源一米。时间改变时两把尺固定，波形向右传播。"></canvas>
+  <div class="ru-tools" data-no-advance>
+    <label for="ru-time">观察时刻</label><input id="ru-time" type="range" min="0" max="100" value="0" aria-label="从零到十毫秒"><output for="ru-time"></output>
+    <button type="button">双尺</button><button type="button">复位</button>
+  </div>
+  <div class="ru-work">
+    <div><p>计时开始时，波源 S 向上通过平衡位置。以 S 为原点，怎样写出波函数？</p>
+      <p>\(y_S(0)=0,\quad v_{Sy}(0)&gt;0\qquad \varphi_S=+\pi/2\ \quad\text{还是}\quad\ -\pi/2\,?\)</p></div>
+    <div><p>波源向上过零，取 \(\varphi_S=-\pi/2\)。　\(\lambda=uT=4\,\mathrm m\)，\(k=\pi/2\,\mathrm{rad/m}\)。</p>
+      <p>\(y=0.01\cos(200\pi t-\tfrac{\pi}{2}x-\tfrac{\pi}{2})\quad\mathrm{(SI)}\)</p></div>
+    <div><p>以 Q 为原点，代入 \(x=x'+2\)。再令 \(x'=-2\)，检验波源的振动。</p>
+      <p>\(y=0.01\cos(200\pi t-\tfrac{\pi}{2}x'-\tfrac{3\pi}{2})\quad\mathrm{(SI)}\)</p></div>
+    <div><p>P、Q 的间距仍为 \(1\,\mathrm m\)。Q 比 P 晚四分之一周期到达同一振动状态。</p>
+      <p>\(\varphi_Q-\varphi_P=-k(x_Q-x_P)=-\tfrac{\pi}{2}\qquad\Delta t=2.5\,\mathrm{ms}\)</p></div>
+  </div>
+  <div class="ru-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">精简版第 32–38 页。取竖直向上为正，波已稳定传播，零时刻只是计时起点。先由 vSy=−Aω sin φS 判断余弦初相位，ω=2π/T=200π rad/s。图中每个小格为 0.1 m。第三步先读下尺波源坐标，再把 x=x′+2 代入旧式，常数项减少 π。−3π/2 与 π/2 等价。将 x′=−2 代回，恢复波源方程。按单尺或双尺只改变刻度的显示，弦和时刻都不动。最后把时间从零拖到 2.5 ms，观察 P 处的波谷传到 Q。这里比较的是 Q 减 P 的相位，传播用时为正。</aside>
 </section>
 </div></div>
 <script type="module" src="./planes.js"></script>
