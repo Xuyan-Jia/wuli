@@ -1,3 +1,4 @@
+import {mountWell} from "./well.js";
 import {mountGradient} from "./gradient.js";
 import {mountCurve} from "./curve.js";
 import {mountLevel} from "./level.js";
@@ -43,3 +44,4 @@ mountField(deck);
 mountLevel(deck);
 mountCurve(deck);
 mountGradient(deck);
+mountWell(deck);

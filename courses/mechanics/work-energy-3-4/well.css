@@ -1,0 +1,17 @@
+#we-3-4-07{background:#fbf3df;color:#143653;font:40px/1.5 Georgia,"Noto Serif CJK SC",serif}
+#we-3-4-07 .well-figure{width:920px;height:900px}
+#we-3-4-07 .well-figure svg{width:920px;height:900px;max-width:none;max-height:none;display:block;margin:0}
+#we-3-4-07 .well-figure text{font:40px Georgia,"Noto Serif CJK SC",serif;text-anchor:middle;fill:#143653;paint-order:stroke;stroke:#fbf3df;stroke-width:7;stroke-linejoin:round}
+#we-3-4-07 #well-bounds text{fill:#983019}
+#we-3-4-07 #well-bounds circle{fill:#fff1ba;stroke:#ab3217;stroke-width:6}
+#we-3-4-07 .well-copy{position:absolute;left:938px;top:47px;width:610px}
+#we-3-4-07 header{border-bottom:2px solid #759392;display:flex;justify-content:space-between;font:30px/1.5 "Noto Sans CJK SC",sans-serif;padding-bottom:12px}
+#we-3-4-07 h1{font-size:60px;color:#153b56;margin:24px 0}
+#we-3-4-07 p,#we-3-4-07 article>div{margin:16px 0}
+#we-3-4-07 .katex{font-size:1.04em}
+#we-3-4-07 article>div{color:#a2381d}
+#we-3-4-07 .well-key{padding-top:17px;border-top:2px solid #769793;color:#00605f}
+#we-3-4-07 label{display:flex;justify-content:space-between}
+#we-3-4-07 input{width:100%;height:48px;margin:10px 0;accent-color:#ae381b;cursor:pointer}
+#we-3-4-07 article,#we-3-4-07:not([data-well="1"]) #well-min,#we-3-4-07:is([data-well="0"],[data-well="1"]) :is(#well-bounds,#well-area){display:none}
+#we-3-4-07[data-well="0"] article:nth-child(2),#we-3-4-07[data-well="1"] article:nth-child(3),#we-3-4-07[data-well="2"] article:nth-child(4),#we-3-4-07[data-well="3"] article:nth-child(5){display:block}
