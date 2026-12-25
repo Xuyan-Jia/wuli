@@ -1,0 +1,37 @@
+#mv-6-1-20{--ep20-song:"Songti SC","Noto Serif CJK SC",serif;font:40px/1.45 Georgia,"Times New Roman",var(--ep20-song);color:#fff4db;background:radial-gradient(ellipse at 25% 44%,#154750,#081e2c 72%)}
+#mv-6-1-20 header{position:absolute;left:65px;top:42px;font-size:29px;color:#bdd9cd}
+#mv-6-1-20 h1{position:absolute;left:61px;top:90px;font:700 66px/1.4 var(--ep20-song)}
+#mv-6-1-20 .ep20-rig{position:absolute;left:12px;top:191px;width:835px;height:512px}
+#mv-6-1-20 .ep20-page{position:absolute;left:876px;top:104px;width:689px}
+#mv-6-1-20 h2{font:700 46px/1.5 var(--ep20-song);border-bottom:2px solid #799994;padding-bottom:18px}
+#mv-6-1-20 .ep20-page p,#mv-6-1-20 .ep20-set{margin-top:32px}
+#mv-6-1-20 .ep20-gold,#mv-6-1-20 .ep20-key span:nth-child(2){color:#ffce82}
+#mv-6-1-20 .ep20-mint,#mv-6-1-20 .ep20-key span:first-child{color:#7cecd8}
+#mv-6-1-20 .ep20-rose,#mv-6-1-20 .ep20-key span:last-child{color:#ffa19a}
+#mv-6-1-20 .ep20-foot{position:absolute;left:65px;top:682px;width:733px;text-align:center}
+#mv-6-1-20 .ep20-bar{display:flex;height:20px}
+#ep20-ke{background:#7cecd8}
+#ep20-gr{background:#ffce82}
+#ep20-el{background:#ffa19a}
+#mv-6-1-20 .ep20-key{display:flex;justify-content:space-between;margin-top:9px}
+#mv-6-1-20 .ep20-controls{margin-top:17px;display:flex;align-items:center;gap:17px}
+#mv-6-1-20 button{background:transparent;color:#ffdc99;border:2px solid #b69868;cursor:pointer;font:37px/1.5 var(--ep20-song);padding:0 15px}
+#mv-6-1-20 button:hover{background:#ffdc99;color:#0c323c}
+#mv-6-1-20 input{cursor:pointer;accent-color:#f7c16c;vertical-align:middle}
+#ep20-time{width:279px}
+#ep20-read{width:166px;font-size:36px}
+#ep20-position{width:242px;margin-right:16px}
+#mv-6-1-20 .ep20-set{border-block:1px solid #769b96;padding:16px 0}
+#mv-6-1-20 .ep20-data{line-height:1.75}
+#mv-6-1-20 .ep20-page>div,#mv-6-1-20:not([data-beat="0"]) .ep20-origin,#mv-6-1-20[data-beat="0"] .ep20-balance,
+#mv-6-1-20:not([data-beat="1"]) #ep20-vel,#mv-6-1-20:not([data-beat="2"]) #ep20-stretch,
+#mv-6-1-20:not([data-beat="4"]) .ep20-controls{display:none}
+#mv-6-1-20[data-beat="0"] .ep20-page>div:first-child,
+#mv-6-1-20[data-beat="1"] .ep20-page>div:nth-child(2),
+#mv-6-1-20[data-beat="2"] .ep20-page>div:nth-child(3),
+#mv-6-1-20[data-beat="3"] .ep20-page>div:nth-child(4),
+#mv-6-1-20[data-beat="4"] .ep20-page>div:last-child{display:block}
+#mv-6-1-20 .ep20-note{font-size:36px;color:#c8e0dc;margin-top:15px}
+#mv-6-1-20[data-beat="4"] .ep20-note{display:none}
+#mv-6-1-20 .ep20-data{font-size:39px}
+#mv-6-1-20[data-beat="4"] .ep20-page p{margin-top:25px}

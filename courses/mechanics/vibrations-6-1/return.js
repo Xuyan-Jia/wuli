@@ -1,3 +1,4 @@
+import {mountSpringPend} from './springpend.js';
 import {mountCompound} from './compound.js';
 import {mountPendulum} from './pendulum.js';
 import {mountMean} from './mean.js';
@@ -110,4 +111,5 @@ mountTwice(deck);
 mountMean(deck);
 mountPendulum(deck);
 mountCompound(deck);
+mountSpringPend(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

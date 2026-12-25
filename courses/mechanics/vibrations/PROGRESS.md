@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P19 已制作。下一页建议用教材例 6.5 讲能量法求固有频率。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
+§6.1 P01–P20 已制作。下一页建议进入 §6.1.5 旋转矢量表示法。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
 
 ## 对照资料
 
@@ -157,3 +157,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 原课件第 37 页复摆。控制质量、半径、初始摆角和悬挂方式，只改变质量分布。先预测，再用转动定律、平行轴定理求出周期比。动画按小角度模型演示，在圆盘第一次回到起点时自动停下，可拖动到三个圆盘周期。注意相同摆角下比较重力矩，不能把同一时刻当作同一摆角。
 
 参考 [UFC 复摆虚拟实验](https://www.laboratoriovirtual.fisica.ufc.br/pendulo-fisico?lang=en)、[PASCO 复摆实验手册](https://cdn.pasco.com/product_document/Physical-Pendulum-Set-Manual-ME-9833.pdf)、[中央大学环摆演示](https://www.youtube.com/watch?v=OyUZVa66JKM) 与 [ComPADRE 复摆模拟](https://www.compadre.org/introphys/items/detail.cfm?ID=7244)。借鉴莫霍利–纳吉[《Circle Segments》](https://www.museothyssen.org/en/collection/artists/moholy-nagy-laszlo/circle-segments)中圆形与留白的关系，把质量分布的差异直接画成实面和空环。全部图形与联动均在本节实现。
+
+## P20　给摆加上两根弹簧
+
+教材第 117 页例 6.5。用最低点与端点两幅图确定能量，强调两根弹簧一伸一压都储能，按二次近似得到弹性势能 ka²θ²。撤去弹簧作用的极限回到单摆。末步将连接点从 0.2ℓ 下移至 0.8ℓ，分别从 5° 释放，比较频率和能量占比。移动连接点会重置时间，避免把改变约束的过程误读为自由振动。
+
+参考 [PhET 摆实验室](https://www.compadre.org/portal/items/detail.cfm?ID=8229)、[弹簧实验](https://www.compadre.org/portal/items/detail.cfm?ID=14757) 与[弹簧摆实验视频](https://www.youtube.com/watch?v=M1_56LgqcQc) 的参数控制与观察方式，运动方程按本题独立建立。参考[史密森尼伽利略摆钟模型](https://americanhistory.si.edu/collections/object/nmah_856876)与[宝玑座钟](https://www.rct.uk/collection/2767/floor-standing-clock)的支承结构和材质对比。装置与能量条均在本节本地绘制。
