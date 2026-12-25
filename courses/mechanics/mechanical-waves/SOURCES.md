@@ -140,3 +140,7 @@
 
 - [Doc Physics 行波视频](https://www.youtube.com/watch?v=GxAyRJjCAsQ)、[GeoGebra 行波模型](https://www.geogebra.org/m/Sphdazej)和[波动配对游戏](https://www.physicscore.online/games/waves/memory-match-waves/)启发从两个时刻寻找同一相位的任务。
 - 借鉴 [Marey 与 Demeny 的运动摄影](https://www.moma.org/collection/works/50087)及 [Edgerton 的高速摄影](https://www.metmuseum.org/art/collection/search/265359)，采用固定取景、分时曝光的双幅构图。波形和光迹由本页代码原创绘制。
+
+## §7.2 P03　沿波的传播方向，相位怎样变化？
+
+精简版第 20 页。参考 [Khan Academy 的波方程讲解](https://www.youtube.com/watch?v=9WZM68aVnGk)、[GeoGebra 行波模型](https://www.geogebra.org/m/Sphdazej)、[PhET 绳波活动](https://phet.colorado.edu/en_CA/activities/5118)，把参数观察改为定时取样，比较两个零位移点的相位。借鉴 [Bridget Riley《Current》](https://www.moma.org/collection/works/79998) 的重复线条，以疏密表现波形。原创离线绘制，只有亮线表示位移。圆上角度从正上方逆时针为正，取 φ=−2πx/λ，竖直投影为 A cos φ。

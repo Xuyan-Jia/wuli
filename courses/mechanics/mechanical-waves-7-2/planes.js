@@ -1,3 +1,4 @@
+import { bindPhase } from './phase.js';
 import {bindDelay} from './delay.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
@@ -93,5 +94,6 @@ createSlides().then(deck=>{
   for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
   sync();
   bindDelay(deck);
+  bindPhase(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }).catch(error=>{document.documentElement.dataset.wuliStartup='error';console.error(error)});

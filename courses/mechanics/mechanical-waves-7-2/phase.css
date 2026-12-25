@@ -1,0 +1,16 @@
+#mw-7-2-03{background:radial-gradient(ellipse at 25% 41%,#123b48,#071923 76%);color:#fff8e9;font-family:'Noto Serif CJK SC','Songti SC',serif}
+#mw-7-2-03 header{position:absolute;top:42px;left:86px;font:27px var(--r-main-font);letter-spacing:2px;color:#90eee1}
+#mw-7-2-03 h2{position:absolute;top:94px;left:82px;font-size:55px}
+#mw-7-2-03 .ph-time{position:absolute;top:116px;right:85px;font-size:32px;color:#90eee1}
+#mw-7-2-03 canvas{position:absolute;left:0;top:183px;width:1600px;height:360px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-2-03 .ph-control{position:absolute;inset:553px 86px auto;display:flex;align-items:center;gap:32px;color:#93eee1;font:37px/1.5 var(--r-main-font)}
+#mw-7-2-03 input{flex:1;accent-color:#ffd18a;height:50px;cursor:ew-resize}
+#mw-7-2-03 output{width:535px;font:42px KaTeX_Main,serif;color:#ffd18a;text-align:center}
+#mw-7-2-03 button{color:inherit;background:none;border:0;font:inherit;cursor:pointer}
+#mw-7-2-03 .ph-work{position:absolute;inset:636px 86px auto;border-top:1px solid #57818b;text-align:center;padding-top:18px;font-size:36px}
+#mw-7-2-03 .ph-work div{display:none}
+#mw-7-2-03[data-step="0"] .ph-work div:first-child,
+#mw-7-2-03[data-step="1"] .ph-work div:nth-child(2),
+#mw-7-2-03[data-step="2"] .ph-work div:last-child{display:block}
+#mw-7-2-03 .ph-work p+p{margin-top:16px;font-size:44px;color:#ffd18a}
+#mw-7-2-03 .ph-steps{position:absolute;opacity:0;pointer-events:none}

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./planes.css">
 <link rel="stylesheet" href="./delay.css">
+<link rel="stylesheet" href="./phase.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -51,6 +52,26 @@
   </div>
   <div class="dl-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">对应精简版第 18、19 页。沿一条波线取坐标，O 是参考点，P 的平衡位置为 x，取 x 大于零。两图是同一列波的空间快照，横向都是位置。取下图时刻使 O 正经过平衡位置向下运动。先由距离和波速求传播时间，再揭示上图的时刻。金色连线连接同一相位的两个事件，不是质点的运动轨迹。沿传播方向把上图波形向右平移 x 即得下图。改变 P 的位置时，下图时刻固定，上图取样时刻随之改变。请把 P 移到半个波长处，比较 O 与 P 此刻的运动方向；再移到一个波长处，说明同相仍有传播延迟。最后把 O 的振动式中的时间整体换成 t−x/u。图中以一个具体相位作示范，推导适用于任意时刻。</aside>
+</section>
+<section id="mw-7-2-03" data-background-color="#071923" data-step="0">
+  <header>§ 7.2　平面简谐波　　 /　　 角波数</header>
+  <h2>沿波的传播方向，相位怎样变化？</h2>
+  <p class="ph-time">固定时刻　\(\omega t+\varphi_0=0\)</p>
+  <canvas width="3200" height="720" role="img" aria-label="相位从正上方起算，顺时针为负。取样点向右移动时，相位圆上半径的竖直投影与波形上取样点的位移相等。"></canvas>
+  <div class="ph-control" data-no-advance>
+    <label for="ph-distance">取样位置</label><input id="ph-distance" type="range" min="0" max="8" value="2" step="1">
+    <output for="ph-distance"></output><button type="button">复位</button>
+  </div>
+  <div class="ph-work">
+    <div><p>由 \(uT=\lambda\)，把传播时间换成周期数</p>
+      <p>\(\omega(t-x/u)=2\pi\left(\dfrac tT-\dfrac x\lambda\right)\)</p></div>
+    <div><p>角波数 \(k\) 表示单位长度内相位变化的大小，单位为 \(\mathrm{rad/m}\)</p>
+      <p>\(k=\dfrac{2\pi}{\lambda}=\dfrac{\omega}{u}\)　　 \(\Delta\varphi=-k\,\Delta x\)</p></div>
+    <div><p>\(\omega=2\pi\nu\) 描述相位随时间的变化，\(k=2\pi/\lambda\) 描述相位随位置的变化</p>
+      <p>\(y(x,t)=A\cos(\omega t-kx+\varphi_0)\)</p></div>
+  </div>
+  <div class="ph-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">延续上一页的右行波，取原点相位为零的瞬间。相位圆从正上方起算，逆时针为正，半径的竖直投影给出位移。改变的是取样位置，不是时间。请先预测走到四分之三波长处的位移，与四分之一波长处相比，位移相同是否就同相？用半径方向判别。相位差取当前位置减原点，连续计数，不折回主值。一个波长后相位少了 2π，振动状态相同。用 ω=2π/T 和 λ=uT 把上一页的式子改写成 y=A cos[2π(t/T−x/λ)+φ₀]=A cos[2π(νt−x/λ)+φ₀]。再定义正的角波数 k，注意空间项前的负号。最后恢复任意时刻，引向下一页的定点观察。</aside>
 </section>
 </div></div>
 <script type="module" src="./planes.js"></script>
