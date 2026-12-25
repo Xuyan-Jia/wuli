@@ -29,3 +29,9 @@
 - 吴百诗《大学物理》上册第 89–90 页式（5.21）至（5.23）与随课资料第 31–32 页。先在同一转轴下比较一对共线内力，再对全部质量元求和。采用教材的质点模型，强调共线条件。
 - [MIT 8.01SC · Internal Torques Cancel in Pairs](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/31-1/) 与 [PhET · Torque](https://clixplatform.tiss.ac.in/phet/en/simulation/torque.html) 启发了共同力臂的作图与控制合外力矩的演示。初始静止，一秒内的角位移按恒角加速度积分计算。
 - [MoMA · El Lissitzky, Proun 19D](https://www.moma.org/collection/works/79040) 用于研究圆形、直线与斜纹的平衡。图形均为本页自绘，未嵌入外部素材。
+
+## P06 · 哪根杆先转过直角？
+
+- 吴百诗《大学物理》上册第 90 页关于转动惯性和质量分布的讨论，随课资料第 35–37 页。保持合外力矩和每个配重的质量相同，只比较锁紧配重的半径。两根杆均以中心为固定轴，从静止起转，杆及轴的转动惯量忽略不计。
+- [UCSB · Angular acceleration](https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/28.24.html)、[Rotational Inertia Demonstrator 视频](https://www.youtube.com/watch?v=sptVeNr_MpQ) 和 [GeoGebra · Rotational Inertia Lab](https://www.geogebra.org/m/u3VWRUqy) 启发了双杆对照和共用时间轴。两个表盘均由相同的时间参数求解转角。
+- [MoMA · Max Bill, Wall Clock](https://www.moma.org/collection/works/3357) 及 [LACMA · Wall Clock with Timer](https://collections.lacma.org/object/147492) 用于研究分度、留白与读数位置。刻度、色块、配重和动画均为原创，不使用外部媒体文件。
