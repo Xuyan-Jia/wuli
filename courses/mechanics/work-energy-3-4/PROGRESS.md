@@ -91,3 +91,14 @@
 4. 取重力大小 20 N，坡角正弦 3/5。假设牵引能克服静摩擦，滑动后各力恒定，摩擦耗散全部留在系统内。拖动表示选取沿坡位移，不代表匀速运动。取 5 m，先遮住读数，问牵引功 90 J 中有多少成为动能。只看雪橇得 90−60−10=20 J。看系统得机械能增量 90−10=80 J，其中势能增加 60 J，动能增加 20 J，另有 10 J 转为内能。三条横条共用 90 J 满刻度，后两条相加为机械能增量。
 
 参考 [MIT 功与动能示例](https://www.ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/resources/example-2b-work-done-equals-the-change-in-kinetic-energy/)、[PhET 读图活动](https://phet.colorado.edu/hu/activities/2937) 和 [Physics Classroom 能量条形图](https://www.physicsclassroom.com/getattachment/Physics-Video-Tutorial/Work-Energy-and-Power/Energy-Bar-Charts/Lecture-Notes/LessonNotes.pdf)。构图借鉴 [广重的雪景版画](https://www.metmuseum.org/art/collection/search/56683) 及 [Herbert Bayer 的滑雪海报设计](https://www.cooperhewitt.org/event/herbert-bayer-behind-the-scenes-01-16-2020/)。山景、雪橇、图表与交互为原创，无在线媒体依赖。
+
+## P09 圆弧滑道上的摩擦功
+
+选原课件第 52–53 页。前页已经比较了上坡时的两种系统选法，故略过第 49–51 页汽车上坡的相似练习。保留这一题来讨论变力，最后改变假设读数，衔接机械能守恒。滑块视为质点，只做平动，固定滑道与地球视为一体，不计空气阻力和其他能量输入。
+
+1. 从 A 静止下滑，落差等于半径 4 m，B 点速度水平向右。先问需要知道摩擦系数吗？不要用弧长代替高度差。
+2. 只拖动观察位置，图示 25° 至 65° 的中段。速度 v 沿切线，摩擦力 f 反向，支持力 N 径向向内，重力 G 竖直向下。示意箭长不表示大小。即使动摩擦因数恒定，支持力也会随位置改变，不能直接用某一点的摩擦力乘全程弧长。
+3. 系统为滑块、滑道和地球。地面固定，接触面上摩擦力对滑道做功为零，所以这一对摩擦力的总功就是摩擦力对滑块做的功。取 B 点势能为零，A、B 机械能分别为 78.4 J 与 36 J。以滑块为研究对象也得到 78.4 J + A_f = 36 J。负号表示机械能减少；若耗散全部留在系统，内能增加 42.4 J。
+4. 默认给出 10 m/s 这一假设读数，请学生指出多出的 21.6 J 缺少来源。拖动至 8.9 和 8.8 m/s 比较，判据用未舍入的能量差。能量图的斜线区表示差额，正差额不解释为摩擦做正功。取光滑极限得到最高速率约 8.85 m/s。滑块从同一高度静止出发，假设各次都能到达 B；通过上限检验只是必要条件。
+
+参考 [MIT 非保守力视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-7-kinetic-energy-and-work/22-4-non-conservative-forces/)、[PhET 滑板能量活动](https://phet.colorado.edu/nn/activities/7363) 及 [Physics Classroom 过山车实验](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Work-and-Energy/Roller-Coaster-Model/Roller-Coaster-Model-Exercise-1/CoasterEnergy.pdf)。铜色刻度和深色扇面借鉴 [科学博物馆象限仪](https://collection.sciencemuseumgroup.org.uk/objects/co56337/english-horary-quadrant-1623-1700-horary-quadrant-gunter) 的构造。图形及交互均为原创，无外部运行依赖。
