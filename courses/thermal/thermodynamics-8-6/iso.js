@@ -1,3 +1,4 @@
+import {bindNitrogen} from './nitrogen.js';
 import {bindIsotherm} from './isotherm.js';
 import {bindIsobar} from './isobar.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -44,3 +45,5 @@ sync();
 bindIsobar(deck);
 
 bindIsotherm(deck);
+
+bindNitrogen(deck);

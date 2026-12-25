@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./iso.css"><link rel="stylesheet" href="./isobar.css"><link rel="stylesheet" href="./isotherm.css"></head>
+<link rel="stylesheet" href="./iso.css"><link rel="stylesheet" href="./isobar.css"><link rel="stylesheet" href="./isotherm.css"><link rel="stylesheet" href="./nitrogen.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-6-01" data-stage="0">
@@ -163,6 +163,48 @@
 <p>等温线上 \(p_1V_1=p_2V_2\)。体积比相同，功就相同。逆向走同一段，功变号。</p></div>
 <div id="it-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">教材第170页图8.7与式（8.30）、（8.31）。封闭系统，准静态、无摩擦，导热壁与恒温热源间温差取无穷小极限。热量来自热源，非内能减少。先问压强降低是否代表降温。比较上页时同初态同末体积，末态不同。最后一步比较同一等温线上两段等体积比的过程。颜色较淡的区域用作参照，斜纹标出所选区间。压缩时外界做正功，气体等量放热。自由膨胀不可直接使用这条准静态功公式。</aside>
+</section>
+<section id="th-8-6-04" data-step="0">
+<div id="np-tag">§ 8.6　典型准静态过程　 /　例 8.2</div>
+<h1 id="np-title">压到同一末态，哪条路径放热更多？</h1>
+<svg id="np-map" viewBox="0 0 790 510" role="img" aria-label="从右下角的甲态压缩至左上角的丙态。路径一为等温线，路径二先等压到乙再等容升压。">
+<defs>
+<pattern id="np-lines" patternUnits="userSpaceOnUse" width="11" height="11" patternTransform="rotate(32)"><path d="M0 0V11" stroke="#fff7dd" stroke-width="3" opacity=".48"/></pattern>
+</defs>
+<rect width="790" height="510" fill="#f4eddc"/>
+<g stroke="#d9dacb" stroke-width="1.5"><path d="M90 75H733M90 147H733M90 219H733M90 291H733M90 363H733M206 47V435M322 47V435M438 47V435M554 47V435M670 47V435"/></g>
+<path id="np-fill"/><path id="np-hatch" fill="url(#np-lines)"/>
+<path d="M90 35V435H751M80 52L90 35L100 52M734 425L751 435L734 445" stroke="#193f49" stroke-width="3" fill="none"/>
+<g fill="#193f49" font-size="32" text-anchor="middle">
+<text x="39" y="37" font-style="italic">p/p<tspan dy="7" font-size="24">1</tspan></text>
+<text x="60" y="86">5</text><text x="60" y="158">4</text><text x="60" y="230">3</text><text x="60" y="302">2</text><text x="60" y="374">1</text><text x="64" y="458">0</text>
+<text x="206" y="477">20</text><text x="322" y="477">40</text><text x="438" y="477">60</text><text x="554" y="477">80</text><text x="670" y="477">100</text>
+<text x="727" y="410"><tspan font-style="italic">V</tspan> / cm³</text>
+</g>
+<g id="np-low" stroke="#00615e" stroke-width="6" fill="none"><path d="M670 363H206V75M451 349L433 363L451 377M192 233L206 215L220 233"/></g>
+<g id="np-high" stroke="#a83a19" stroke-width="6" fill="none"><path id="np-curve"/><path d="M18 -14L0 0L18 14" transform="translate(380 291) rotate(26.4)"/></g>
+<g fill="#173b46" stroke="#fff5df" stroke-width="3"><circle cx="670" cy="363" r="11"/><circle cx="206" cy="363" r="11"/><circle cx="206" cy="75" r="11"/></g>
+<g font-size="38" fill="#153942"><text x="683" y="350">甲</text><text x="148" y="355">乙</text><text x="153" y="68">丙</text></g>
+<g font-size="36"><text id="np-label1" x="387" y="108" fill="#a83a19">Ⅰ　等温压缩</text><text id="np-label2" x="387" y="168" fill="#00615e">Ⅱ　先等压，后等容</text></g>
+<text id="np-reading" x="386" y="238" fill="#153942" font-size="38"></text>
+</svg>
+<div id="np-copy">
+<div><h2>同一份理想氮气</h2><p>初压 \(p_1=1.013\times10^5\,\mathrm{Pa}\)，<br>从 100 cm³ 缓慢压缩到 20 cm³。</p><p>两条路径的末压都是 \(5p_1\)。<br>哪条路径的净放热量更大？</p>
+<div id="np-vote" data-no-advance><button>Ⅰ 更大</button><button>Ⅱ 更大</button><button>一样大</button></div></div>
+<div><h2>先看两个端点</h2><p>压强变为 5 倍，体积减至原来的 1/5。</p><p class="np-eq">\(p_1V_1=p_2V_2\Rightarrow T_1=T_2\)</p><p>两条路径都有 \(\Delta E=0\)，所以</p><p class="np-eq">\(Q=\Delta E+A=A\)</p></div>
+<div><h2>Ⅰ　沿等温线压缩</h2><p>体积越小，压强越大。</p><p class="np-eq">\(A_{\rm I}=p_1V_1\ln\dfrac{V_2}{V_1}\)</p><p>\(=10.13\ln(0.2)\,\mathrm J\)</p><p class="np-eq">\(Q_{\rm I}=A_{\rm I}\approx-16.3\,\mathrm J\)</p></div>
+<div><h2>Ⅱ　先压缩，再升压</h2><p>甲到乙等压压缩，乙到丙等容升压。</p><p class="np-eq">\(A_{\rm II}=p_1(V_2-V_1)+0\)</p><p>\(=1.013\times10^5\times(-80\times10^{-6})\,\mathrm J\)</p><p class="np-eq">\(Q_{\rm II}=A_{\rm II}\approx-8.1\,\mathrm J\)</p></div>
+<div><h2>两条路径相差多少？</h2><p>沿等温线压缩，外界多做的功<br>恰好等于氮气多放出的热量。</p><div id="np-compare" data-no-advance><button>路径 Ⅰ</button><button>路径 Ⅱ</button><button>看差值</button></div><p id="np-result" aria-live="polite"></p></div>
+</div>
+<div id="np-nav" data-no-advance><button>预测</button><button>端点</button><button>路径 Ⅰ</button><button>路径 Ⅱ</button><button>比较</button></div>
+<div id="np-status" aria-live="polite"></div>
+<div id="np-foot"><p>只计体积功。图中箭头由甲指向丙，纵轴表示压强与初压之比。</p>
+<p>初末温度相同，途中温度却可以变化。乙态温度只有初温的五分之一。</p>
+<p>压缩时气体做负功。图中每一大格对应外界做功约 2.03 J。</p>
+<p>甲到乙放热，乙到丙吸热。两段合起来，氮气净放热约 8.1 J。</p>
+<p>相同的初末态决定了相同的内能变化。功和热量还取决于路径。</p></div>
+<div id="np-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材第170页例8.2、图8.8。甲乙丙依次对应教材 I、II、III。按题设始终采用理想气体模型，忽略相变，压缩准静态。A 取气体对外做功为正；Q 为气体净吸热量。外界对气体的功与净放热量分别为 −A、−Q。每个纵轴单位乘以 1 cm³ 折合 0.1013 J。用未舍入值相减得 8.20 J。可追问乙态的温度为何低于甲态。</aside>
 </section>
 </div></div>
 <script type="module" src="./iso.js"></script></body></html>
