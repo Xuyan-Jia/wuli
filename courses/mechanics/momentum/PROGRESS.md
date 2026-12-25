@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P07（选学）。下一页衔接原课件第 58 页，由质心速度引入质心运动定理。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P08（选学）。下一页衔接原课件第 59–60 页，推导质心运动定理。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -298,3 +298,10 @@
 
 - [半球质心推导视频](https://www.youtube.com/watch?v=Vme88hf5ErU)、[GeoGebra 球体截面](https://www.geogebra.org/m/thtsfj7w)、[PhET 平衡游戏](https://clixplatform.tiss.ac.in/phet/en/simulation/legacy/balancing-act.html) 启发先标记、再移动切面、最后检验的课堂活动。
 - [杉本博司的数学模型摄影](https://www.phillipscollection.org/event/2015-02-06-hiroshi-sugimoto-conceptual-forms-and-mathematical-models) 与 [James Turrell 的 Aural](https://www.jmberlin.de/en/exhibition-james-turrell-aural) 启发实体轮廓和色光分层。图形均为独立实现，无外部运行依赖。
+
+### §4.4 P08　两球都在动，质心呢？
+
+原课件第 58 页。先观察两条平行轨迹，再显示两球连线与质心。质量不变时对位置求导，得到总动量等于总质量乘质心速度。上球、下球的有向速度分别为 3v、−v，等时位移之比为 −3。末步在三个独立实验中比较速度相同而质量比不同的系统。演示进度归一化，球按质点处理，尺寸仅用于辨认。
+
+- [质心速度与加速度视频](https://www.youtube.com/watch?v=QPV-DmpGXeQ)、[质点系演示](https://www.youtube.com/watch?v=Jo1exKB35NI)、[PhET Collision Lab](https://phet.colorado.edu/en/simulations/collision-lab) 启发隐藏质心先预测、单独改变质量再检验的实验。
+- [MIT 频闪摄影教学资料](https://ocw.mit.edu/courses/ec-050-recreate-experiments-from-history-inform-the-future-from-the-past-galileo-january-iap-2010/3cb4bd1fdb1a2429a1024722922dd3f0_MITEC_050IAP10_lec01.pdf) 与 [康定斯基《几个圆》](https://www.guggenheim.org/artwork/1992) 启发暗底上两组等时圆迹。轨迹、矢量和质心均由本页独立实现，无外部资源依赖。
