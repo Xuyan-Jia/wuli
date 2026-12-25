@@ -1,0 +1,23 @@
+#keep-4-3-06{background:#f7f3e8;color:#142e40}
+.trough{inset:48px 80px 55px;display:block;font:41px/1.48 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+#keep-4-3-06 h1{font:700 68px/1.36 "Noto Serif CJK SC",serif;color:#142e40;letter-spacing:2px;margin:13px 0 0}
+.trough .katex,.trough .katex *{color:inherit}
+.trough .katex{font-size:1.04em}
+.tr-stage{position:absolute;top:163px;left:0;width:755px;height:540px}
+.tr-stage text{font:italic 43px Georgia,serif;text-anchor:middle;fill:#142e40}
+.tr-copy{position:absolute;inset:144px 0 114px 773px}
+.tr-copy>div{display:none;flex-direction:column;justify-content:space-evenly;height:100%}
+.tr-copy strong{color:#ab361b;font-weight:600}
+.tr-read{display:flex;align-items:center;justify-content:space-between}
+.tr-read output,#tr-angle{font:40px "Noto Sans CJK SC",sans-serif;color:#125c64;font-variant-numeric:tabular-nums}
+.tr-foot{position:absolute;bottom:0;width:100%;border-top:1px solid #859696}
+.tr-foot>*{display:none;align-items:center;justify-content:center;height:102px}
+.tr-legend{gap:90px}
+.tr-legend span{display:flex;align-items:center;gap:18px}
+.tr-legend span:before{content:"";width:66px;height:30px;background:#ffcd70;clip-path:polygon(0 36%,68% 36%,68% 0,100% 50%,68% 100%,68% 64%,0 64%)}
+.tr-legend span:nth-child(2):before{background:#92ecff}
+.tr-legend span:last-child:before{background:white}
+.tr-foot .tr-legend{background:#12374b;color:#fff7df;height:91px}
+.tr-foot button{cursor:pointer;background:#173e55;border:0;border-radius:8px;color:#fff9e6;font:40px "Zhuque Fangsong",serif;padding:5px 22px;margin:0 14px}
+#tr-dial{width:765px;accent-color:#bc3917;cursor:pointer;height:52px;margin-right:15px}
+#tr-angle{text-align:center;width:115px}

@@ -1,3 +1,4 @@
+import {bindTrough} from './trough.js';
 import {bindLaunch} from './launch.js';
 import {bindCarriage} from './carriage.js';
 import {bindPress} from './press.js';
@@ -108,6 +109,7 @@ createSlides().then(deck=>{
   bindPress(deck);
   bindCarriage(deck);
   bindLaunch(deck);
+  bindTrough(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;
