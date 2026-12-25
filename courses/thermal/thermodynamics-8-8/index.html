@@ -1,10 +1,69 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§8.8 循环过程 · 悟理</title>
-<link rel="stylesheet" href="../thermodynamics/thermal.css"></head>
-<body class="pending"><article>
-<a class="back" href="../thermodynamics/index.html">←　热力学　/　章节目录</a>
-<p>§8.8　循环过程</p>
-<h1>气体回到初态，为什么还能对外做净功？</h1><div class="thought">在压强与体积关系图上画一个闭合回路。沿相反方向走一圈，净功的符号会不会改变？</div>
-<footer>课前思考　·　课件待发布</footer>
-</article></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./cycle.css"></head>
+<body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="th-8-8-01" data-step="0">
+<div id="cy-tag">§ 8.8　循环过程　 /　一个循环的净功</div>
+<h1 id="cy-title">气体回到初态，为什么还能对外做净功？</h1>
+<svg id="cy-plot" viewBox="0 0 810 560" role="img" aria-label="矩形准静态循环。压强为100与300千帕，体积为2与5升。">
+<defs>
+<pattern id="cy-grid" width="155" height="130" x="195" y="100" patternUnits="userSpaceOnUse"><path d="M0 130V0H155" stroke="#bcb39d" stroke-width="2" fill="none"/></pattern>
+<pattern id="cy-stripe" width="14" height="14" patternTransform="rotate(32)" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#ffe2b0"/><rect width="5" height="14" fill="#efb25c"/></pattern>
+</defs>
+<rect width="810" height="560" fill="#faf1dc"/>
+<rect x="195" y="100" width="465" height="390" fill="url(#cy-stripe)"/>
+<rect id="cy-net" x="195" y="100" width="465" height="260" fill="#f4b452"/>
+<rect x="110" y="68" width="620" height="422" fill="url(#cy-grid)"/>
+<path d="M110 60V490H765M101 74L110 58 119 74M750 481L765 490 750 499" stroke="#17394a" stroke-width="4" fill="none"/>
+<g fill="#17394a" font-size="35">
+<text x="22" y="41"><tspan font-style="italic">p</tspan> / kPa</text><text x="705" y="542"><tspan font-style="italic">V</tspan> / L</text>
+<text x="34" y="111">300</text><text x="34" y="371">100</text><text x="73" y="501">0</text><path d="M137 490H167" stroke="#faf1dc" stroke-width="9"/><path d="M138 501l10 -22M154 501l10 -22" stroke="#17394a" stroke-width="4"/>
+<text x="186" y="536">2</text><text x="650" y="536">5</text>
+<g font-style="italic"><text x="150" y="376">a</text><text x="150" y="98">b</text><text x="681" y="98">c</text><text x="681" y="376">d</text></g>
+</g>
+<g fill="none" stroke-width="9"><path stroke="#b84023" d="M195 360V100H660"/><path stroke="#076579" d="M660 100V360H195"/></g>
+<g id="cy-arrows" fill="#b84023"><path d="M410 82L449 100 410 118Z M177 248L195 209 213 248Z"/><path fill="#076579" d="M445 342L406 360 445 378Z M642 212L660 251 678 212Z"/></g>
+<g fill="#17394a"><circle cx="195" cy="360" r="11"/><circle cx="195" cy="100" r="11"/><circle cx="660" cy="100" r="11"/><circle cx="660" cy="360" r="11"/></g>
+<circle id="cy-point" cx="195" cy="360" r="17" stroke="#17394a" stroke-width="6" fill="white"/>
+<g text-anchor="middle" fill="#17394a" stroke="#faf1dc" stroke-width="10" paint-order="stroke">
+<text id="cy-label" x="427" y="208" font-size="38"></text>
+<text id="cy-value" x="427" y="287" font-size="73"></text>
+<text id="cy-back" x="427" y="442" font-size="44">压缩功 −300 J</text>
+</g></svg>
+<div id="cy-copy">
+<div><h2>走一圈，什么回到了原值？</h2>
+<p>一定量气体经历一系列状态变化，又回到初态，就完成了一个循环。</p>
+<p class="eq">\(a\to b\to c\to d\to a\)</p>
+<p>内能是状态函数，故 \(\Delta E=0\)。</p>
+<p>气体做的功也会抵消吗？</p></div>
+<div><h2>去程　高压下膨胀</h2>
+<p>从 a 到 b，体积不变，不做功。<br>从 b 到 c，在 300 kPa 下膨胀。</p>
+<p class="eq">\(A_{bc}=300\times(5-2)\,\mathrm J\)</p>
+<p class="eq">\(=+900\,\mathrm J\)</p>
+<p>斜纹覆盖的面积表示膨胀功。</p></div>
+<div><h2>回程　低压下压缩</h2>
+<p>从 c 到 d，体积不变，不做功。<br>从 d 到 a，在 100 kPa 下压缩。</p>
+<p class="eq">\(A_{da}=100\times(2-5)\,\mathrm J\)</p>
+<p class="eq">\(=-300\,\mathrm J\)</p>
+<p>两程的功相加，斜纹部分恰好抵消。</p></div>
+<div><h2>一圈下来，气体对外做功</h2>
+<p class="eq">\(A=900\,\mathrm J-300\,\mathrm J\)</p>
+<p class="eq">\(=600\,\mathrm J\)</p>
+<p>完成一个循环后，内能回到原值。<br>所以净吸热量等于净功。</p>
+<p class="eq">\(Q=\Delta E+A=A\)</p></div>
+<div><h2>沿同一条路，反向走一圈</h2>
+<div id="cy-switch" data-no-advance><button>顺时针</button><button>逆时针</button></div>
+<p id="cy-route"></p><p id="cy-sum" class="eq"></p><p id="cy-result"></p></div>
+</div>
+<div id="cy-nav" data-no-advance><button>初态</button><button>膨胀</button><button>压缩</button><button>净功</button><button>反向</button></div>
+<div id="cy-foot">图中各段均为准静态过程，只计体积功。气体对外做功取正。</div>
+<div id="cy-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">先问内能、功和热量中哪一项一定为零。横轴未从零开始，纵轴从零开始。每格 1 L × 100 kPa 代表 100 J。顺时针为正循环，逆时针为逆循环。Q 表示全循环热量的代数和，不能把净吸热量当成各吸热阶段的总吸热量。末步反向时先低压膨胀，后高压压缩。</aside>
+</section></div></div>
+<script type="module" src="./cycle.js"></script></body></html>

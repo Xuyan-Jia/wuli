@@ -1,0 +1,22 @@
+#th-8-8-01{background:#102e3c;color:#fff5df;font:38px/1.53 "Noto Serif CJK SC",serif}
+#cy-tag,#cy-title,#cy-plot,#cy-copy,#cy-nav,#cy-foot{position:absolute;left:82px}
+#cy-tag{top:49px;font-size:30px;letter-spacing:3px;color:#a9ded5}
+#th-8-8-01 h1{top:103px;font:600 60px/1.32 "Noto Serif CJK SC",serif}
+#cy-plot{top:211px;width:735px;font-family:KaTeX_Main,"Noto Serif CJK SC",serif}
+#cy-copy{left:866px;top:225px;width:658px}
+#th-8-8-01 h2{font:600 44px/1.5 "Noto Serif CJK SC",serif;color:#ffbf70}
+#cy-copy p,#cy-switch{margin-top:23px}
+#cy-copy .eq{font-size:43px;color:#acede3}
+#cy-nav,#cy-switch{display:flex;gap:16px}
+#cy-nav{top:742px}
+#th-8-8-01 button{background:transparent;border:2px solid #97c3c3;border-radius:5px;padding:6px 24px;color:#fff5df;font:32px/1.35 system-ui;cursor:pointer}
+#th-8-8-01 button[aria-pressed=true]{background:#a8e2d8;color:#102e3c}
+#th-8-8-01 button:hover{outline:2px solid #ffbf70;outline-offset:3px}
+#cy-foot{top:811px;font-size:34px}
+#cy-steps,#cy-copy>div,#cy-back,#cy-net,#cy-plot>rect:nth-of-type(2){display:none}
+#th-8-8-01[data-step="2"] #cy-back,#th-8-8-01:is([data-step="1"],[data-step="2"]) #cy-plot>rect:nth-of-type(2),#th-8-8-01:not([data-step="0"],[data-step="1"]) #cy-net{display:block}
+#th-8-8-01[data-step="0"] #cy-copy>div:nth-child(1){display:block}
+#th-8-8-01[data-step="1"] #cy-copy>div:nth-child(2){display:block}
+#th-8-8-01[data-step="2"] #cy-copy>div:nth-child(3){display:block}
+#th-8-8-01[data-step="3"] #cy-copy>div:nth-child(4){display:block}
+#th-8-8-01[data-step="4"] #cy-copy>div:nth-child(5){display:block}
