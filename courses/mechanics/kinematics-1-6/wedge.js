@@ -42,7 +42,7 @@ function rig(c,p,offset){
   poly([[0,0],[500,-375],[500,0]],g);
   poly([[0,0],[500,-375],[500,-351],[32,0]],'#7cc6bd');
   poly([[0,0],[500,-375],[500,-367],[11,0]],cream);
-  poly([[0,0],[500,0],[500,-12],[16,-12]],'#0e4457');
+  poly([[0,0],[500,0],[500,-12],[16,-12]],'#428989');
   for(let i=0;i<20;i++)line(46+i*22,-13,46+i*22,-26,'#a0dace',2);
   for(let i=0;i<7;i++)disc(471,-46-i*41,4,'#bfe4ca88');
   label('B',395,-107,cream,43);
@@ -84,8 +84,11 @@ function showMotion(c,p,step,t,follow){
   }else label('水平面',425,513,cream);
   if(t>.25)block(c,p,X,Y,true);
   if(combine){
+    c.save();c.translate(x,y);c.rotate(-Math.atan2(3,4));
+    c.fillStyle='#ec753952';c.fillRect(-51,-35,102,70);
+    c.strokeStyle='#ffa76d';c.lineWidth=3;c.strokeRect(-51,-35,102,70);c.restore();
     arrow(X,Y,rx,y,aqua);arrow(rx,y,x,y,gold);arrow(X,Y,x,y,cream);
-    disc(rx,y,5,gold);
+    disc(rx,y,4,gold);disc(x,y,4,cream);
     if(t>.87){
       label('相对',277,216,aqua);
       label('牵连',(rx+x)/2,y+35,gold);
@@ -99,19 +102,19 @@ function showMotion(c,p,step,t,follow){
       disc(X-(follow?328:123)*s,Y+246*s,5,color);
     }
   }
-  block(c,p,x,y,false);
+  if(!combine)block(c,p,x,y,false);
 }
 function showTriangle(p,accel){
   const {line,label,arrow,disc}=p;
-  const k=accel?1:.5,unit=accel?'m/s²':'m/s';
+  const [left,down,right,net]=accel?[-8,-6,5,-3]:[-3.2,-2.4,2,-1.2],unit=accel?'m/s²':'m/s';
   label(accel?'加速度合成':'速度合成',133,52,cream,31);
-  label('t = 0.50 s',711,52);
+  label('t = 0.40 s',711,52);
   line(148,122,548,122,'#8ce3d082',2,[8,6]);line(148,122,148,422,'#8ce3d082',2,[8,6]);
   arrow(548,122,148,422,aqua);arrow(148,422,398,422,gold);arrow(548,122,398,422,cream);
   disc(548,122,6,cream);
-  label('相对',173,210,aqua,30);label('('+(-8*k)+', '+(-6*k)+')',173,250,aqua);
-  label('牵连  ('+5*k+', 0)',273,473,gold,29);
-  label('绝对',646,257,cream,30);label('('+(-3*k)+', '+(-6*k)+')',646,300);
+  label('相对',173,210,aqua,30);label('('+left+', '+down+')',173,250,aqua);
+  label('牵连  ('+right+', 0)',273,473,gold,29);
+  label('绝对',646,257,cream,30);label('('+net+', '+down+')',646,300);
   label('单位　'+unit,703,482,cream,24);
 }
 export function bindWedge(deck){
