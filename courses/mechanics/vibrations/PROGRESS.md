@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24 已制作。§6.2 P01 已制作，下一页由旋转矢量推导一般情形的合振幅和初相，注意相位象限及零振幅。
+§6.1 P01–P24、§6.2 P01–P02 已制作。下一页建议用相位差讨论合振幅的上下界，并以不等振幅的反相情况判断合振动的初相。
 
 ## 对照资料
 
@@ -193,3 +193,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材印刷第 120 页、图 6.8，原课件第 41 页。聚焦一个质点的小振幅同向、同频运动，先取等振幅。第一步预测，第二步按同一时刻相加，第三步比较瞬间过零与持续静止，第四步在 0° 至 180° 内寻找合振幅等于分振幅的相位差。调相改变整个稳态解，不模拟调节时的瞬态。后续从一般振幅、初相推导到相位差特例，再转入拍与正交振动。
 
 教学参考 [双扬声器干涉演示](https://www.youtube.com/watch?v=b87QZtYKmqo)、[oPhysics](https://ophysics.com/waves4.html) 和 [Physics Classroom 逐点叠加练习](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Waves-and-Sound/Wave-Addition/Wave-Addition-Exercise/WaveAddition.pdf?lang=en-US)。借鉴 [Ben Laposky 的电子图像](https://digitalartmuseum.org/laposky/index.html)与 [Lines Vertical](https://www.nfb.ca/film/lines_vertical/) 的线条节奏。共用时间游标和等比例纵轴，轨迹、目标线和相位挑战均由本节代码绘制，不加载外部媒体。课堂可拖到 T/4，先问零位移能否说明质点静止。
+
+## §6.2 P02　两根矢量一起转，合振动为何同频？
+
+教材印刷第 120 页式 6.19、6.20，原课件第 41–42 页。先从两根矢量的共同转动理解频率不变，再由点积与初始分量求振幅和初相。投影采用有向线段，分行显示以免正负抵消时相互遮挡。等幅 120° 接续 P01 挑战；等幅 180° 时不为零矢量指定初相。采用 atan2(S,C) 处理象限及 C=0 的情形。
+
+教学参考 [UNSW Physclips 矢量合成动画](https://animations.physics.unsw.edu.au/jw/phasor-addition.html)、[同频正弦量合成视频](https://www.youtube.com/watch?v=NguxRMsawJU) 和 [PhET 矢量相加互动实验](https://clixplatform.tiss.ac.in/phet/en/simulation/legacy/vector-addition.html)。参考古根海姆馆藏 [加博的线构成](https://www.guggenheim.org/artwork/1383) 与 [康定斯基《构成第八号》](https://www.guggenheim.org/artwork/1924)。细线连接平行四边形两组邻边，转动时帮助观察形状不变；读分量时减弱细线。图形及交互均独立实现。

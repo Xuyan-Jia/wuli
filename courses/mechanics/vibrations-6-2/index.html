@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./scope.css">
+  <link rel="stylesheet" href="./loom.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -64,6 +65,74 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 120 页，参考课件第 41 页。只考察某处空气质点沿传播方向的位移，图的横轴为时间。假设线性声学、相位差稳定，忽略反射。三条轨道每两小格表示 a。亮点是同一时刻的位移。先猜，再揭开下方轨道。可拖到 T/4 区分瞬时过零和一直静止。第四步每次调相均重绘整段稳态记录，不表示传播过程中的突然变相。等幅时合振幅为 2a|cos(Δφ/2)|，在 0° 至 180° 内答案为 120°。零振幅时合振动的初相没有定义。下一页推导一般式。</aside>
+</section>
+<section id="mv-6-2-02" data-background-color="#071524" data-beat="0">
+  <header>§ 6.2　谐振动的合成　 /　旋转矢量法</header>
+  <h1>两根矢量一起转，合振动为何同频？</h1>
+  <svg id="loom" viewBox="0 0 740 602" role="img" aria-label="两分矢量构成平行四边形，金色对角线为合矢量。虚线标出水平投影。">
+    <g transform="translate(350 261)">
+      <circle r="245" fill="#0b2334" stroke="#467085" stroke-width="2"/>
+      <path id="lm-ticks" stroke="#7293a1" stroke-width="2"/>
+      <path d="M-302 0H305l-16 -6v12l16 -6M0 -252V256" stroke="#99b5c1" stroke-width="2" fill="#99b5c1"/>
+      <text x="319" y="12" font-style="italic">x</text>
+      <g id="lm-weave"></g>
+      <path id="lm-ghost" fill="none" stroke="#ccdee6" stroke-dasharray="8 6" stroke-width="3"/>
+      <path id="lm-angle" fill="#ffc56426" stroke="#ffcc71" stroke-width="3"/>
+      <g id="lm-components">
+        <path id="lm-legs" stroke="#ffdf9d" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+        <g font-style="italic" fill="#ffdf9d"><text x="43" y="48">C</text><text x="-40" y="-112">S</text></g>
+      </g>
+      <g id="lm-proj">
+        <path d="M-250 260H250M-250 295H250M-250 330H250" stroke="#7293a1" stroke-width="2"/>
+        <path id="lm-guides" stroke="#bed8df" stroke-dasharray="6 6" stroke-width="2" fill="none"/>
+        <path id="lm-x1" fill="#62ead7"/><path id="lm-x2" fill="#ff9888"/><path id="lm-x" fill="#ffd180"/>
+        <g font-style="italic"><text x="-316" y="270" fill="#62ead7">x₁</text><text x="-316" y="305" fill="#ff9888">x₂</text><text x="-316" y="340" fill="#ffd180">x</text></g>
+      </g>
+      <path id="lm-u" fill="#62ead7"/><path id="lm-v" fill="#ff9888"/><path id="lm-w" fill="#ffd180"/>
+      <circle r="7" fill="#fffbeb"/>
+    </g>
+  </svg>
+  <div id="lm-copy">
+    <div>
+      <h2>先把两个分振动画在一起</h2>
+      <p>取 \(t=0\)，从同一原点画出两根矢量。</p>
+      <p class="lm-a">\(x_1=A_1\cos(\omega t+\varphi_1)\)</p>
+      <p class="lm-b">\(x_2=A_2\cos(\omega t+\varphi_2)\)</p>
+      <p>矢量的长度表示振幅，<br>从 \(x\) 轴正向量起的有向角表示初相。</p>
+      <p class="lm-g">怎样让一根矢量的投影等于 \(x_1+x_2\)？</p>
+    </div>
+    <div>
+      <h2>对角线的投影就是合位移</h2>
+      <p>把第二根矢量平移到第一根的末端。</p>
+      <p class="lm-g">\(\vec A=\vec A_1+\vec A_2\)</p>
+      <p>两根矢量都以角速度 \(\omega\) 逆时针转动，<br>夹角不变，平行四边形整体旋转。</p>
+      <p class="lm-g">\(x=x_1+x_2=A\cos(\omega t+\varphi)\)</p>
+      <p>只要 \(A\ne0\)，合振动仍是同频简谐振动。</p>
+    </div>
+    <div>
+      <h2>对角线有多长？</h2>
+      <p>相位差 \(\Delta\varphi=\varphi_2-\varphi_1\) 不随时间改变。</p>
+      <p>\(A^2=(\vec A_1+\vec A_2)\cdot(\vec A_1+\vec A_2)\)</p>
+      <p class="lm-g">\(A=\sqrt{A_1^2+A_2^2+2A_1 A_2\cos\Delta\varphi}\)</p>
+      <p>回到上一页，取 \(A_1=A_2=a\)。</p>
+      <p id="lm-special"></p>
+    </div>
+    <div>
+      <h2>初相由两个分量一起确定</h2>
+      <p>初始时，取合矢量的水平、竖直分量。</p>
+      <p>\(C=A_1\cos\varphi_1+A_2\cos\varphi_2\)</p>
+      <p>\(S=A_1\sin\varphi_1+A_2\sin\varphi_2\)</p>
+      <p class="lm-g">\(C=A\cos\varphi,\quad S=A\sin\varphi\)</p>
+      <p>若 \(A\ne0\)，则 \(\varphi=\operatorname{atan2}(S,C)\)。</p>
+      <p id="lm-phase"></p>
+    </div>
+  </div>
+  <div id="lm-timebar" data-no-advance>
+    <button id="lm-play">播放</button><input id="lm-time" aria-label="时间，单位为千分之一周期" type="range" min="0" max="1000" value="0"><output id="lm-out"></output><button id="lm-reset">复位</button>
+  </div>
+  <div id="lm-choices" data-no-advance><button id="lm-120">等幅　120°</button><button id="lm-180">等幅　180°</button></div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 120 页式 6.19、6.20，参考课件第 42 页。前两步示例初相为 −20°、100°，两振幅不等。先请学生沿直径看投影。第二步下方青色和红色有向线段分行首尾相接，投影有正负；金色为代数和。第三步改为等幅，初相 0°、120°，点积中的余弦为 −1/2。反相时平行四边形退化，零矢量没有方向。第四步以 atan2(S,C) 取主值，角可相差 2π 的整数倍。C=0 时按 S 的正负取 ±π/2，不能直接除以 C。可把两分量代入 x=C cos ωt−S sin ωt，与教材三角展开对照。</aside>
 </section>
 </div></div>
 <script type="module" src="./scope.js"></script>
