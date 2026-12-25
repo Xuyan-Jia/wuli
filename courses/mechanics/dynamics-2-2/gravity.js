@@ -1,3 +1,4 @@
+import {bindFlexure} from './flexure.js';
 import {bindAltitude} from './altitude.js';
 import {bindAtlas} from './atlas.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -107,6 +108,7 @@ try{
   bindGravity(deck);
   bindAtlas(deck);
   bindAltitude(deck);
+  bindFlexure(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }catch(error){
   document.documentElement.dataset.wuliStartup='error';

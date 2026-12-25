@@ -227,3 +227,14 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 教学参考 [NASA 微重力教师指南](https://www.nasa.gov/pdf/62474main_Microgravity_Teachers_Guide.pdf)、[ESA 失重视频](https://www.esa.int/esatv/Videos/2003/07/How_to_Switch_off_Gravity2) 与 [PhET 引力与轨道活动](https://phet.colorado.edu/files/guides/Activities/GravityAndOrbits-AnnotatedActivity.pdf)。构图参考 [NASA 轨道日出摄影](https://www.nasa.gov/image-article/soaring-into-an-orbital-sunrise/) 和 [JPL 地球旅行海报](https://www.jpl.nasa.gov/images/earth-jpl-travel-poster/)。地球、日出、空间站和曲线由本页代码绘制，无外部运行依赖。
 
 下一页衔接 §2.2.2 弹性力，借助接触形变解释支持力，随后区分绳的张力与弹簧的弹力。
+
+### §2.2 P04　薄板为何能托住球？
+
+对应吴百诗《大学物理》上册 §2.2.2 图 2.7、原课件第 35 页。承接上页自由漂浮时支持力近于零的讨论。
+
+1. 先按跨度与下沉量的实际比例投票。看不出板弯曲，能否断言板没有形变？
+2. 只放大竖直位移 250 倍，移走球再放回，用虚线对照恢复情况。取跨度 1 m，忽略板重，视为两端简支的窄梁，在小挠度线弹性范围内，假设跨中集中载荷 10 N 使中央下沉 0.50 mm。此为教学设定，非实测。左半段以 t = 2x/L 计，相对挠度为 (3t − t³)/2，右半段镜像。
+3. 接触点只画相互作用的一对法向力。追问两支箭头能否在球的受力方程中抵消，请学生分别指出受力物体。
+4. 缓慢提球，逐个比较静止状态。细线竖直，接触面无黏附。拉力每增加 0.5 N，支持力减小 0.5 N，中央回升 0.025 mm。拉力达到球重时恰好不再挤压，接触力消失。下一页转入绳的张力。
+
+参考 [爱荷华大学光杠杆演示](https://instructional-resources.physics.uiowa.edu/1r2015-youngs-modulus)、[桌面微小形变视频](https://www.bilibili.com/video/BV1fA411L7Ua/)、[简支梁互动演示](https://bidsimp.com/simply-supported-beam-simulator) 和 [伊利诺伊大学梁挠度表](https://courses.grainger.illinois.edu/tam251/fa2016/BeamDeflectionTables.pdf)。支架之间的线束借鉴 [MoMA 加博作品图录](https://www.moma.org/documents/moma_catalogue_3228_300062058.pdf#page=50) 的透明构成，仅为装饰。图与交互均为本页原创，无外链依赖。
