@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="./rotor.css">
   <link rel="stylesheet" href="./tangent.css">
   <link rel="stylesheet" href="./fork.css">
+  <link rel="stylesheet" href="./crossing.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -1470,6 +1471,74 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 118–119 页例 6.6。以右侧尖端为研究对象，初相可加 2π 的整数倍。第一幕任选正向端点开始计时。演示采用基频弯曲形态示意，忽略衰减，叉齿振幅夸大；只给定尖端运动，不作实际弹性体计算。一个周期约 10.005 ms，慢放用 8 秒。时间读数用毫秒，代入方程需换为秒。第三问先选再播，复位回到所选初态。负初相对应向右运动，不满足题设。</aside>
+</section>
+<section id="mv-6-1-24" data-background-color="#f6f1e4" data-beat="0">
+  <header>6.1　简谐振动　 /　例 6.7</header>
+  <h1>相位超前，就一定先过零吗？</h1>
+  <svg class="cr24-dial" viewBox="0 0 750 636" role="img" aria-label="同频矢量逆时针旋转，两条横轴显示各自的水平投影">
+    <defs>
+      <pattern id="cr24-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V7" stroke="#ad884b" stroke-width="3"/></pattern>
+    </defs>
+    <g transform="translate(364 260)">
+      <circle r="225" fill="#fffdf4" stroke="#655e52" stroke-width="2"/>
+      <g id="cr24-ticks" stroke="#655e52"/>
+      <g id="cr24-sector"><path d="M0 0L125.16 -125.16A177 177 0 0 0 -177 0Z" fill="url(#cr24-hatch)" opacity=".5"/>
+        <path d="M125.16 -125.16A177 177 0 0 0 -176 -19" fill="none" stroke="#79541c" stroke-width="5"/><path d="M-177 0l-8 -24 19 2Z" fill="#79541c"/></g>
+      <path d="M-290 0H290 M0 -247V350 M-225 284H225 M-225 347H225" stroke="#58574d" stroke-width="2"/>
+      <path d="M290 0l-16 -6v12Z" fill="#58574d"/>
+      <text x="301" y="12" font-style="italic">x</text>
+      <path d="M225 0V351M-225 0V351" stroke="#938677" stroke-width="2" stroke-dasharray="4 8"/>
+      <g id="cr24-one" color="#006976">
+        <path class="drop"/><path class="arm" d="M0 -4H193V-13L225 0 193 13V4H0Z"/>
+        <text x="-341" y="297">①</text><circle cy="284" r="13"/><path class="motion"/>
+      </g>
+      <g id="cr24-two" color="#bc4021">
+        <path class="drop"/><path class="arm" d="M0 -4H193V-13L225 0 193 13V4H0Z"/>
+        <text x="-341" y="360">②</text><circle cy="347" r="13"/><path class="motion"/>
+      </g>
+      <circle r="8" fill="#252c30"/>
+      <path d="M-253 233h56v32h-56Z M-13 233h26v32h-26Z M208 233h34v32h-34Z" fill="#f6f1e4"/>
+      <g font-style="italic" stroke="#f6f1e4" stroke-width="6" paint-order="stroke" text-anchor="middle"><text x="-225" y="263">−A</text><text x="225" y="263">A</text><text x="0" y="263">0</text></g>
+    </g>
+  </svg>
+  <div class="cr24-copy">
+    <div>
+      <h2>两质点沿 \(x\) 轴做简谐振动</h2>
+      <p>初始时刻取 \(t=0\)。<br>振幅均为 \(A\)，周期均为 \(5\,\mathrm{s}\)。</p>
+      <p class="cr24-a">①　\(x_{10}=A/\sqrt{2}\)，向左运动</p>
+      <p class="cr24-b">②　\(x_{20}=-A\)，速度为零</p>
+      <p>谁的相位超前？超前多少？<br>谁先经过平衡位置？</p>
+    </div>
+    <div>
+      <h2>从 ① 逆时针量到 ②</h2>
+      <p>\(x_i=A\cos(\omega t+\varphi_i)\)</p>
+      <p class="cr24-a">①　向左运动，取 \(\varphi_1=\pi/4\)</p>
+      <p class="cr24-b">②　从负端点出发，\(\varphi_2=\pi\)</p>
+      <p>\(\Delta\varphi=\varphi_2-\varphi_1=3\pi/4\)</p>
+      <p>两矢量同速转动，② 始终超前。</p>
+    </div>
+    <div>
+      <h2>第一次过零，要转过多大的角？</h2>
+      <p class="cr24-a">①　转到正上方，转过 \(\pi/4\)</p>
+      <p>\(t_1=\dfrac{T}{8}=0.625\,\mathrm{s}\)　向左</p>
+      <p class="cr24-b">②　转到正下方，转过 \(\pi/2\)</p>
+      <p>\(t_2=\dfrac{T}{4}=1.25\,\mathrm{s}\)　向右</p>
+      <p>① 先过零，两次过零的方向相反。</p>
+    </div>
+    <div>
+      <h2>再比一次，都向右过零</h2>
+      <p>两根矢量都要转到正下方。</p>
+      <p class="cr24-b">②　\(t_2=T/4=1.25\,\mathrm{s}\)</p>
+      <p class="cr24-a">①　\(t'_1=5T/8=3.125\,\mathrm{s}\)</p>
+      <p>② 早了 \(3T/8\)，恰好对应 \(3\pi/4\)。</p>
+      <p>比较相位，要看同一运动状态。<br>只看位置，还少了速度方向。</p>
+    </div>
+  </div>
+  <div class="cr24-tools" data-no-advance>
+    <button id="cr24-play">播放</button><input type="range" min="0" max="5000" step="1" id="cr24-clock" aria-label="时间（毫秒）"><output id="cr24-time"></output><button id="cr24-reset">复位</button>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 119 页例 6.7。两条轴共用原点刻度和正方向，小箭头仅表示运动方向。先预测，第二步取相位差在 (−π,π] 内。第三步停在①首次过零，按播放停在②首次过零。第四步从②向右过零开始，播放到①向右过零。问为什么第三步不能直接把两个时刻相减来算相位差。两次向右过零的时间差乘角频率正好是 3π/4。演示按模拟时间运行，在关键时刻自动暂停。</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>

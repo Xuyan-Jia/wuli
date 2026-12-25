@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P23 已制作。已选想想看 6.14 第二问及教材例 6.6。下一页建议用两个同频旋转矢量讨论相位差，衔接 §6.2。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
+§6.1 P01–P24 已制作。已选想想看 6.14 第二问及教材例 6.6、6.7。下一页建议进入 §6.2。
 
 ## 对照资料
 
@@ -181,3 +181,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 118–119 页例 6.6。先指明右叉齿尖端、正方向和零点，再分别讨论正向过零、负端点、正半振幅向左三个初态。末步先只显示两个候选位置，再用速度判别。振幅统一以毫米表示。慢放中叉齿反向弯曲为示意，位移、速度、相位、模拟时间共用题给的运动方程。
 
 参考[宾州州立大学振型动画](https://www.acs.psu.edu/drussell/Demos/TuningFork/fork-modes.html)、[音叉慢动作](https://www.youtube.com/watch?v=1SLMovzIw6E)、[GeoGebra 振子](https://www.geogebra.org/m/Hr33B5Bt)及[爱荷华大学课堂演示](https://instructional-resources.physics.uiowa.edu/3d4630-tuning-fork-motion)。取材于[剑桥惠普尔博物馆](https://www.whipplemuseum.cam.ac.uk/explore-whipple-collections/acoustics/lissajous-tuning-forks-standardisation-musical-sound)及[科学博物馆馆藏音叉与底座](https://collection.sciencemuseumgroup.org.uk/objects/co5935)的金属光泽和支架比例。图形与交互均为独立实现，无外部媒体依赖。
+
+## P24　相位超前，就一定先过零吗？
+
+教材第 119 页例 6.7。由两初态画矢量，再量出相位差。先看 0.625 s 和 1.25 s 的反向过零，再比较 1.25 s 和 3.125 s 的同向过零。两条轨道自上而下对应①、②，箭头只表示方向。播放在三个事件和周期末暂停，允许拖动复查。
+
+参考 [Physics Lens 相位差模拟](https://www.physicslens.com/phase-difference-simulation/)、[相位匹配挑战](https://www.sahyun.net/physics/html5/sincosplot.htm)与[相位差教学视频](https://www.youtube.com/watch?v=v_oujF9RHK8)，把匹配曲线改为匹配同向过零。借鉴 [MACBA 藏杜尚旋转圆片](https://www.macba.cat/en/obra/r3392-rotoreliefs/)和[阿尔伯斯的色彩构成](https://www.themodern.org/collection/2066)，以双色矢量和随动斜纹扇形表现相位差不变。图形及交互均独立实现。

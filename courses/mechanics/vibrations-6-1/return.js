@@ -1,3 +1,4 @@
+import {mountCrossing} from './crossing.js';
 import {mountFork} from './fork.js';
 import {mountTangent} from './tangent.js';
 import {mountRotor} from './rotor.js';
@@ -118,4 +119,5 @@ mountSpringPend(deck);
 mountRotor(deck);
 mountTangent(deck);
 mountFork(deck);
+mountCrossing(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

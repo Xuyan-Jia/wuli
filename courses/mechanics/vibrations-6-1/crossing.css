@@ -1,0 +1,21 @@
+#mv-6-1-24{--paper:"Songti SC","Noto Serif CJK SC",serif;color:#252c30;background:#f6f1e4;font:40px/1.46 Georgia,"Times New Roman",var(--paper)}
+#mv-6-1-24 header{position:absolute;left:68px;top:32px;font-size:29px;color:#745125}
+#mv-6-1-24 h1{position:absolute;left:65px;top:75px;font:700 66px/1.35 var(--paper)}
+#mv-6-1-24 .cr24-dial{position:absolute;left:22px;top:161px;width:750px;height:636px;font-size:40px}
+.cr24-dial g[color]>*{fill:currentColor}
+.cr24-dial g[color] .drop{stroke:currentColor;fill:none;stroke-width:3;stroke-dasharray:8 6}
+#mv-6-1-24 .cr24-copy{position:absolute;left:774px;top:205px;width:776px}
+#mv-6-1-24 h2{font:700 45px/1.5 var(--paper);border-bottom:2px solid #a29171;padding-bottom:14px}
+#mv-6-1-24 .cr24-copy p{margin-top:30px}
+#mv-6-1-24 .cr24-a{color:#006976}
+#mv-6-1-24 .cr24-b{color:#bc4021}
+#mv-6-1-24 .cr24-tools{position:absolute;top:800px;left:68px;display:flex;align-items:center;gap:18px}
+#mv-6-1-24 button{font:40px/1.4 var(--paper);color:inherit;border:2px solid #947246;background:none;padding:0 14px;cursor:pointer}
+#mv-6-1-24 button:hover{background:#eadfca}
+#cr24-clock{width:208px;accent-color:#006976;cursor:pointer}
+#cr24-time{width:163px;text-align:center}
+.cr24-copy>div,#mv-6-1-24:is([data-beat="0"],[data-beat="1"]) .cr24-tools,#mv-6-1-24[data-beat="0"] #cr24-sector{display:none}
+#mv-6-1-24[data-beat="0"] .cr24-copy>div:first-child,
+#mv-6-1-24[data-beat="1"] .cr24-copy>div:nth-child(2),
+#mv-6-1-24[data-beat="2"] .cr24-copy>div:nth-child(3),
+#mv-6-1-24[data-beat="3"] .cr24-copy>div:nth-child(4){display:block}
