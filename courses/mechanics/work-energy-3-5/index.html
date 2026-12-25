@@ -1,13 +1,100 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§3.5 能量守恒定律 · 悟理</title>
-<link rel="stylesheet" href="../work-energy/chapter.css"></head>
-<body class="pending"><main>
-<a href="../work-energy/index.html#sections">← 返回第三章目录</a>
-<p class="label">§3.5　·　课件待发布</p>
-<h1>能量守恒定律</h1>
-<h2>真实的摆越摆越低。减少的机械能去了哪里？</h2>
-<details><summary>思考提示</summary><p>把摆、悬点和周围空气一起纳入研究系统。</p></details>
-</main></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./balance.css">
+</head>
+<body>
+<a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="we-3-5-01" data-balance="0" aria-label="能量守恒定律">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="balance-art" data-layout-unit>
+    <svg viewBox="0 0 900 900" role="img" aria-label="初始势能分成末动能和内能增量，色带宽度与能量成正比。最后比较摆球在两个转折点的高度。">
+      <defs>
+        <linearGradient id="bal-cool">
+          <stop stop-color="#ffcf79"/><stop offset=".22" stop-color="#ffdf91"/>
+          <stop offset=".55" stop-color="#9be8cf"/><stop offset="1" stop-color="#4bd7d2"/>
+        </linearGradient>
+        <linearGradient id="bal-warm">
+          <stop stop-color="#ffcf79"/><stop offset=".22" stop-color="#ffdf91"/>
+          <stop offset=".6" stop-color="#ff9768"/><stop offset="1" stop-color="#f15f52"/>
+        </linearGradient>
+        <radialGradient id="bal-orb" cx=".29" cy=".21" r=".82">
+          <stop stop-color="#fff7b6"/><stop offset=".46" stop-color="#fdb964"/><stop offset=".9" stop-color="#c15a38"/><stop offset="1" stop-color="#713d45"/>
+        </radialGradient>
+      </defs>
+      <g id="bal-map">
+        <g id="bal-grid"></g>
+        <path id="bal-k" fill="url(#bal-cool)"/>
+        <path id="bal-u" fill="url(#bal-warm)"/>
+        <g id="bal-etch" stroke="#15253d" stroke-width="2" opacity=".28" fill="none"></g>
+        <g class="bal-label">
+          <text x="58" y="209">A 点势能</text>
+          <text class="bal-value" x="54" y="286" style="fill:#ffda8a">78.4 J</text>
+          <text x="840" y="102" text-anchor="end">B 点动能</text>
+          <text class="bal-value" id="bal-final" x="843" y="176" text-anchor="end" style="fill:#82eee3"></text>
+          <text id="bal-name" x="840" y="766" text-anchor="end"></text>
+          <text class="bal-value" id="bal-change" x="843" y="843" text-anchor="end" style="fill:#ff9c78"></text>
+        </g>
+        <path d="M57 646H285" stroke="#7098ab" stroke-width="2"/>
+        <text x="57" y="709" id="bal-caption"></text>
+        <text x="57" y="775" id="bal-sub"></text>
+      </g>
+      <g id="bal-pend">
+        <path d="M325 106H575" stroke="#d3dee4" stroke-width="10"/>
+        <path d="M450 116V680M55 680H815" stroke="#8bafb7" stroke-width="3" stroke-dasharray="8 9" fill="none"/>
+        <path id="bal-arc" stroke="#7addd5" stroke-width="5" fill="none"/>
+        <g id="bal-ghosts"></g>
+        <path id="bal-cord" stroke="#ffdb97" stroke-width="5" fill="none"/>
+        <circle cx="450" cy="116" r="14" fill="#ffde91"/>
+        <g id="bal-points"></g>
+        <text x="450" y="70" text-anchor="middle">悬点</text>
+        <text x="450" y="795" text-anchor="middle">两次到达最高点时，速率都为零。</text>
+      </g>
+    </svg>
+  </div>
+  <div class="balance-copy" data-layout-unit>
+    <header>第三章　功和能 <span>§ 3.5　　01</span></header>
+    <article>
+      <h1>能量守恒定律</h1>
+      <p>上一节，滑块从 A 点静止下滑。到达最低点 B 时，速率为 \(6\,\mathrm{m/s}\)。</p>
+      <div>\(E_A=78.4\,\mathrm J\)</div>
+      <div>\(E_B=36.0\,\mathrm J\)</div>
+      <p class="bal-key">以 B 点为零势能点。减少的 \(42.4\,\mathrm J\) 机械能去了哪里？</p>
+    </article>
+    <article>
+      <h1>摩擦改变了什么？</h1>
+      <p>把滑块、滑道和地球看作孤立系统。假设摩擦耗散的机械能全部转化为内能。</p>
+      <div>\(\Delta E_{机}=-42.4\,\mathrm J\)</div>
+      <div>\(\Delta U=+42.4\,\mathrm J\)</div>
+      <p class="bal-key">滑块和滑道的接触面发热。两者的内能增量之和，恰好等于机械能的减少量。</p>
+    </article>
+    <article>
+      <h1>总能量保持不变</h1>
+      <p>孤立系统不与外界交换物质和能量。能量可以转移或转化，总量不变。</p>
+      <div>\(\Delta E_{总}=0\)</div>
+      <div class="bal-control" data-layout-unit>
+        <label for="bal-range">试调内能增量 <output id="bal-read"></output></label>
+        <input id="bal-range" type="range" min="0" max="784" value="424">
+        <output id="bal-sum"></output>
+      </div>
+      <p class="bal-key">初态相同，内能多增加 1 J，末动能就少 1 J。</p>
+    </article>
+    <article>
+      <h1>摆为什么越摆越低？</h1>
+      <p>摆球从 A 点静止释放，到另一侧的 B 点时，高度降低了。</p>
+      <div>\(\Delta E_{机}=mg(h_B-h_A)&lt;0\)</div>
+      <p>摆球推动空气，悬点处有摩擦。空气获得动能，接触处发热。</p>
+      <p class="bal-key">若摆、支架、地球和周围空气组成孤立系统，总能量仍守恒。</p>
+    </article>
+  </div>
+</section>
+</div></div>
+<script type="module" src="./balance.js"></script>
+</body></html>
