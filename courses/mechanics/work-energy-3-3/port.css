@@ -1,0 +1,31 @@
+#we-3-3-02{background:#0b2030;color:#fff5df;font:40px/1.48 Georgia,"Noto Serif CJK SC",serif}
+#we-3-3-02 header,#we-3-3-02 .view-title,#we-3-3-02 .clock,#we-3-3-02 .values{display:flex;align-items:center;justify-content:space-between}
+#we-3-3-02 header{margin:25px 76px 0 216px;color:#afcecd;font:29px/1.4 "Noto Sans CJK SC",sans-serif}
+#we-3-3-02 .view-title{margin:16px 76px 26px}
+#we-3-3-02 h1{font-size:65px;color:#ffdb98}
+#we-3-3-02 .port{display:block;width:1600px;height:340px;margin:0;max-width:none;max-height:none}
+#we-3-3-02 .port text{font:42px Georgia,"Noto Serif CJK SC",serif;text-anchor:middle;paint-order:stroke;stroke:#0b2030;stroke-width:5px}
+#parcel text{stroke:#ffe1ae!important;stroke-width:7px!important}
+#we-3-3-02 .clock{margin:6px 76px 0;gap:38px;border-bottom:1px solid #63838d;padding-bottom:17px}
+#we-3-3-02 .clock label{width:250px}
+#elapsed{accent-color:#ffbf63;flex:1;height:42px;cursor:pointer}
+#distance{width:410px;text-align:right;color:#ffdb98}
+#we-3-3-02 .notes{margin:20px 76px 0}
+#we-3-3-02 .values{margin-bottom:12px;color:#ffdb98;font-size:45px}
+#we-3-3-02 .values span{width:49%}
+#we-3-3-02 .lesson{margin-top:18px;color:#98efdf}
+#we-3-3-02 h1,#we-3-3-02 .lesson,#we-3-3-02 article,#we-3-3-02[data-scene="0"] .values{display:none}
+#we-3-3-02[data-scene="0"] :is(h1:first-child,article,article .lesson),
+#we-3-3-02[data-scene="1"] :is(h1:nth-child(2),.notes>p:nth-of-type(1)),
+#we-3-3-02[data-scene="2"] :is(h1:nth-child(3),.notes>p:nth-of-type(2)),
+#we-3-3-02[data-scene="3"] :is(h1:nth-child(4),.notes>p:nth-of-type(3)){display:block}
+#we-3-3-02 .ledger,#we-3-3-02[data-scene="4"] :is(.notes,.port,.clock){display:none}
+#we-3-3-02[data-scene="4"] :is(.ledger,h1:nth-child(5)){display:block}
+#we-3-3-02 .ledger{margin:36px 76px 0}
+#we-3-3-02 table{border-collapse:collapse;width:100%;margin-bottom:35px}
+#we-3-3-02 :is(th,td){padding:16px 10px;border-bottom:1px solid #58838b;text-align:center;font-size:45px}
+#we-3-3-02 th{font-size:40px;background:#204450;font-weight:500}
+#we-3-3-02 td:is(:nth-child(3),:nth-child(5)){color:#ffdb98}
+#we-3-3-02 .rule{color:#98efdf;margin-top:20px}
+#we-3-3-02 .values{font-size:42px;margin-bottom:8px}
+#we-3-3-02 .lesson{margin-top:13px}

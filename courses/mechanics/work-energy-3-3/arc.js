@@ -1,3 +1,4 @@
+import {mountPort} from "./port.js";
 import {createSlides} from '../../../shared/components/slides.js';
 import {state,position,exposures} from './motion.js';
 const deck=await createSlides();
@@ -40,3 +41,4 @@ function update(){
 input.oninput=draw;
 update();
 for(const e of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(e,update);
+mountPort(deck);
