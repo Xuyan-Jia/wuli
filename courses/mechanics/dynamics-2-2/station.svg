@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380">
+ <defs>
+  <linearGradient id="alloy" x2="0" y2="1"><stop stop-color="#8696aa"/><stop offset=".24" stop-color="#fff2c8"/><stop offset=".4" stop-color="#c3cad0"/><stop offset=".77" stop-color="#43526b"/><stop offset="1" stop-color="#151b29"/></linearGradient>
+  <linearGradient id="foil"><stop stop-color="#76321c"/><stop offset=".5" stop-color="#dc893c"/><stop offset="1" stop-color="#632827"/></linearGradient>
+  <pattern id="cell" width="10" height="13" patternUnits="userSpaceOnUse"><path d="M10 0H0V13" fill="none" stroke="#311526" stroke-width="2"/></pattern>
+  <pattern id="girder" width="21" height="16" patternUnits="userSpaceOnUse"><path d="M0 0L21 16M0 16L21 0" stroke="#8192a8" stroke-width="2"/></pattern>
+  <g id="array">
+   <rect width="64" height="136" fill="url(#foil)"/><rect width="64" height="136" fill="url(#cell)" stroke="#ffc274" stroke-width="2"/>
+   <path d="M32 0V150M0 68H64" stroke="#ffdc91" stroke-width="3"/>
+  </g>
+  <g id="row"><use href="#array"/><use href="#array" x="76"/><use href="#array" x="460"/><use href="#array" x="536"/></g>
+  <g id="lab"><rect x="-47" y="-23" width="94" height="46" rx="9" fill="url(#alloy)" stroke="#3b4961" stroke-width="2"/><path d="M-34-22V22M33-22V22" stroke="#303b55" stroke-width="6"/><rect x="-15" y="-10" width="30" height="12" fill="#374660"/><path d="M-2-10V2" stroke="#d5d6b8" stroke-width="2"/></g>
+ </defs>
+ <g transform="translate(340 190) rotate(-14) skewX(12) scale(.93 .8)">
+  <use href="#row" x="-300" y="-161"/><use href="#row" x="-300" y="-161" transform="scale(1 -1)"/>
+  <rect x="-285" y="-11" width="570" height="22" fill="#13263a" stroke="#abbaca" stroke-width="3"/>
+  <rect x="-285" y="-11" width="570" height="22" fill="url(#girder)"/>
+  <path d="M-268-22V22M-192-22V22M192-22V22M268-22V22" stroke="#efcb8f" stroke-width="10"/>
+  <g transform="rotate(90)"><use href="#lab" x="-59"/><use href="#lab" x="35"/><use href="#lab" x="115" transform="scale(.86)"/></g>
+  <use href="#lab" x="-67" y="42"/><use href="#lab" x="67" y="42"/>
+  <path d="M-52 20L-88-55L-57-93M33-18L110-63L141-42" stroke="#adb4bc" stroke-width="6" fill="none"/>
+  <circle cx="-88" cy="-55" r="8" fill="#d8904b"/>
+  <ellipse cx="144" cy="-46" rx="9" ry="24" transform="rotate(-30 144 -46)" fill="url(#alloy)"/>
+ </g>
+</svg>

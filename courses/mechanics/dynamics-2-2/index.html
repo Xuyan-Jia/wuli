@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./gravity.css">
   <link rel="stylesheet" href="./atlas.css">
+  <link rel="stylesheet" href="./altitude.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -153,6 +154,84 @@
             <p id="atlas-check">位置矢量与引力方向始终相反。</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-2-03" data-background-color="#071425" aria-label="重力加速度随高度的变化与失重">
+    <div class="alt-lab" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <div class="alt-view">
+        <canvas id="alt-dawn" width="1600" height="540" aria-hidden="true"></canvas>
+        <img id="alt-station" src="./station.svg" alt="地球上空的空间站示意图">
+        <p id="alt-head">§ 2.2　重力加速度与高度</p>
+        <h2 id="alt-title">失重时，引力去哪儿了？</h2>
+      </div>
+      <div class="alt-question">
+        <p id="alt-scene">航天员漂浮在距地面约 400 km 的空间站里。</p>
+        <h3 id="alt-ask">那里的重力加速度约为地表的多少？</h3>
+        <div class="alt-vote" data-no-advance>
+          <button type="button">接近零</button><button type="button">一半</button><button type="button">九成</button>
+        </div>
+        <output id="alt-reply" aria-live="polite"></output>
+      </div>
+      <div class="alt-model">
+        <canvas id="alt-earth" width="500" height="500" aria-label="球形地球"></canvas>
+        <svg viewBox="0 0 770 900" role="img" aria-label="从地心到物体的距离等于地球半径加离地高度">
+          <path d="M365 530V300" stroke="#ffdf96" stroke-width="5"/>
+          <path d="M409 300V129" stroke="#88f5e5" stroke-width="5"/>
+          <path d="M348 300H527M365 129H527M365 530H527" stroke="#e4eef4" stroke-width="2" stroke-dasharray="7 8"/>
+          <path d="M516 129V530M506 129H526M506 530H526" fill="none" stroke="#eef6ff" stroke-width="3"/>
+          <circle cx="365" cy="129" r="14" fill="#ffdc80"/>
+          <circle cx="365" cy="530" r="9" fill="white"/>
+          <path d="M370 129V224H381L365 255L349 224H360V129Z" fill="#ffbb60"/>
+        </svg>
+        <span id="alt-o">O</span><span id="alt-r">R</span><span id="alt-h">h</span>
+        <span id="alt-m">m</span><span id="alt-f">F</span><span id="alt-distance">R + h</span>
+        <p id="alt-diagram">地球质量为 \(M\)，半径为 \(R\)</p>
+      </div>
+      <div class="alt-equations">
+        <p id="alt-step">§ 2.2　从引力到重力</p>
+        <h2 id="alt-where">距离从地心算起</h2>
+        <p id="alt-assume">把地球视为球对称天体，忽略自转。<br>距地面高度为 \(h\) 时，重力等于地球引力。</p>
+        <p id="alt-weight">\(\displaystyle mg(h)=G\,\frac{Mm}{(R+h)^2}\)</p>
+        <p id="alt-cancel">约去物体的质量 \(m\)，得到</p>
+        <p id="alt-law">\(\displaystyle g(h)=\frac{GM}{(R+h)^2}\)</p>
+        <p id="alt-surface">地表处 \(h=0\)，记 \(g_0=GM/R^2\)。</p>
+      </div>
+      <div class="alt-graph">
+        <svg viewBox="0 0 800 900" role="img" aria-label="随高度增加，重力加速度按地心距的平方反比减小">
+          <defs><linearGradient id="alt-wash" x2="0" y2="1"><stop stop-color="#4ac9c9" stop-opacity=".36"/><stop offset="1" stop-color="#4ac9c9" stop-opacity=".02"/></linearGradient></defs>
+          <g stroke="#3e6173" stroke-width="2" stroke-dasharray="6 7" id="alt-grid"></g>
+          <path id="alt-fill" fill="url(#alt-wash)"/>
+          <path d="M115 140V705H743" stroke="#c7dfe5" fill="none" stroke-width="3"/>
+          <path d="M115 125L107 149H123ZM754 705L730 697V713Z" fill="#c7dfe5"/>
+          <g id="alt-marks"></g>
+          <path id="alt-path" fill="none" stroke="#7ee8e2" stroke-width="6"/>
+          <path id="alt-cross" fill="none" stroke="#ffd382" stroke-width="3" stroke-dasharray="9 6"/>
+          <circle id="alt-point" r="11" fill="#ffd382" stroke="#132640" stroke-width="3"/>
+        </svg>
+        <p id="alt-vertical">\(g(h)/g_0\)</p>
+        <p id="alt-horizontal">\(h/R\)</p>
+        <p id="alt-plot-caption">横轴表示离地高度与地球半径之比</p>
+      </div>
+      <div class="alt-trial">
+        <h2 id="alt-compare">海拔升高，重力减弱</h2>
+        <p id="alt-ratio">\(\displaystyle\frac{g(h)}{g_0}=\left(\frac{R}{R+h}\right)^2\)</p>
+        <p id="alt-units">取 \(R=6370\,\mathrm{km}\)，\(g_0=9.80\,\mathrm{m/s^2}\)。</p>
+        <div class="alt-controls" data-no-advance>
+          <label for="alt-slider">\(h\) <output id="alt-height"></output></label>
+          <input type="range" min="0" max="6370" step="10" value="400" id="alt-slider" aria-label="离地高度，单位千米">
+          <div><button type="button">地表</button><button type="button">400 km</button><button type="button">一倍半径</button></div>
+        </div>
+        <p id="alt-current">\(g(h)\) <output id="alt-value"></output></p>
+        <output id="alt-percent" aria-live="polite"></output>
+      </div>
+      <div class="alt-end">
+        <h3 id="alt-still">离地 400 km，重力加速度仍有地表的约 89%</h3>
+        <p id="alt-fall">空间站和航天员一起绕地球做自由落体运动，加速度几乎相同。</p>
+        <p id="alt-floor">航天员不需要地板托住，支持力接近零，因而感到失重。</p>
       </div>
     </div>
   </section>
