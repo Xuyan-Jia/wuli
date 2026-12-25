@@ -1,0 +1,26 @@
+#th-8-7-03{background:#103441;color:#fff3dc;font:38px/1.52 "Songti SC","Noto Serif CJK SC",serif}
+#sl-tag,#sl-title,#sl-graph,#sl-copy,#sl-foot,#sl-nav,#sl-status{position:absolute;left:84px}
+#sl-tag{top:54px;font-size:29px;color:#9fdad2;letter-spacing:2px}
+#th-8-7-03 h1{top:108px;font:600 61px/1.3 "Songti SC","Noto Serif CJK SC",serif}
+#sl-graph{top:210px;width:741px;display:block;font-family:KaTeX_Main,"Songti SC","Noto Serif CJK SC",serif}
+#sl-copy{left:868px;top:230px;width:693px}
+#th-8-7-03 h2{font:600 45px/1.4 "Songti SC","Noto Serif CJK SC",serif;color:#ffb678}
+#sl-copy p{margin-top:22px}
+#sl-copy .sl-eq,#sl-result{font-size:43px;color:#b1ece1}
+#sl-nav,#sl-choices,#sl-vote{display:flex;gap:15px}
+#sl-choices,#sl-vote{margin:32px 0}
+#sl-nav{top:698px;left:126px}
+#th-8-7-03 button{border:1.5px solid #99c9c3;color:#fdf1d8;background:transparent;font:29px/1.4 system-ui;padding:6px 21px;cursor:pointer;border-radius:5px}
+#th-8-7-03 #sl-copy button{font:37px/1.4 KaTeX_Main,"Songti SC","Noto Serif CJK SC",serif;padding:7px 24px}
+#th-8-7-03 button[aria-pressed=true]{background:#afe6db;color:#103541}
+#th-8-7-03 button:hover{outline:2px solid #ffb678;outline-offset:3px}
+#sl-status{left:auto;right:86px;top:55px;font-size:32px;color:#b1ece1}
+#sl-foot{top:775px;width:1432px;border-top:2px solid #638886;padding-top:18px;font-size:36px}
+#sl-steps,#sl-copy>div,#sl-foot p,#th-8-7-03:not([data-mode="2"]) #sl-tangents,#th-8-7-03[data-mode="2"] #sl-target,#th-8-7-03[data-mode="0"] :is(#sl-key path:nth-child(2),#sl-key text:nth-child(4),#sl-s,#sl-adi,#sl-cold,#sl-gap){display:none}
+#th-8-7-03[data-mode="2"] #sl-curves{opacity:.26}
+#th-8-7-03[data-mode="0"] :is(#sl-copy>div,#sl-foot p):nth-child(1){display:block}
+#th-8-7-03[data-mode="1"] :is(#sl-copy>div,#sl-foot p):nth-child(2){display:block}
+#th-8-7-03[data-mode="2"] :is(#sl-copy>div,#sl-foot p):nth-child(3){display:block}
+#th-8-7-03[data-mode="3"] :is(#sl-copy>div,#sl-foot p):nth-child(4){display:block}
+#th-8-7-03[data-mode="2"] #sl-copy p{margin-top:17px}
+#sl-why{max-width:635px}

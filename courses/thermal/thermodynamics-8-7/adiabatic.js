@@ -1,3 +1,4 @@
+import {bindSlopes} from './slopes.js';
 import {bindPoisson} from './poisson.js';
 import {createSlides} from '../../../shared/components/slides.js';
 const deck=await createSlides();
@@ -53,3 +54,5 @@ for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(eve
 sync();
 
 bindPoisson(deck);
+
+bindSlopes(deck);

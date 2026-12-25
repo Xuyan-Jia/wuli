@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./adiabatic.css"><link rel="stylesheet" href="./poisson.css"></head>
+<link rel="stylesheet" href="./adiabatic.css"><link rel="stylesheet" href="./poisson.css"><link rel="stylesheet" href="./slopes.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-7-01" data-phase="0">
@@ -112,6 +112,61 @@
 </div>
 <div id="po-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">教材第171–172页式（8.32）至（8.36）。上页快速打气给出近似绝热的直觉，本页采用绝热壁和无摩擦准静态活塞。体积比0.75时，300×(4/3)^0.4≈336.6 K。淡线代表相同热容比、不同初温的可逆绝热曲线，亮线为本例。各式常量互不相同。可让学生从第一式消去温度得到第二式，再消去体积得到第三式。教材第三式也可取倒数。若热容随温度显著改变，不能直接使用常指数幂律。</aside>
+</section>
+<section id="th-8-7-03" data-mode="0">
+<div id="sl-tag">§ 8.7　绝热过程　 /　等温线与绝热线</div>
+<h1 id="sl-title">从同一状态膨胀，哪条路径的压强降得更多？</h1>
+<svg id="sl-graph" viewBox="0 0 820 520" role="img" aria-label="压强体积图。初态为十升、一百千帕。等温线与可逆绝热线在初态相交。">
+<rect width="820" height="520" rx="5" fill="#f7f0de"/>
+<g stroke="#a2b4a6" stroke-width="1.5" opacity=".57">
+<path d="M104 75H785M104 165H785M104 255H785M104 345H785M165 48V435M270 48V435M375 48V435M480 48V435M585 48V435M690 48V435"/>
+</g>
+<path d="M104 40V435H795M94 57L104 40L114 57M778 425L795 435L778 445" stroke="#173e49" stroke-width="3" fill="none"/>
+<g fill="#173e49" font-size="32" text-anchor="middle">
+<text x="55" y="34"><tspan font-style="italic">p</tspan> / kPa</text>
+<text x="61" y="86">200</text><text x="61" y="176">150</text><text x="61" y="266">100</text><text x="61" y="356">50</text><text x="72" y="449">0</text>
+<text x="165" y="480">7.5</text><text x="270" y="480">10</text><text x="480" y="480">15</text><text x="690" y="480">20</text>
+<text x="761" y="411"><tspan font-style="italic">V</tspan> / L</text>
+</g>
+<path d="M104 255H270V435" fill="none" stroke="#38575b" stroke-width="2.5" stroke-dasharray="7 6"/>
+<g id="sl-curves" fill="none">
+<path id="sl-iso" stroke="#a84320" stroke-width="6"/>
+<path id="sl-adi" stroke="#006566" stroke-width="6" stroke-dasharray="15 6"/>
+</g>
+<g id="sl-key" font-size="32" stroke="#f7f0de" stroke-width="7" paint-order="stroke" fill="#153941">
+<path d="M398 78H471" stroke="#a84320" stroke-width="6"/>
+<path d="M398 136H471" stroke="#006566" stroke-width="6" stroke-dasharray="15 6"/>
+<text x="487" y="89">等温</text><text x="487" y="147">绝热</text>
+<text id="sl-t" x="595" y="89" fill="#953511"></text><text id="sl-s" x="595" y="147" fill="#006566"></text>
+</g>
+<g id="sl-target"><path id="sl-guide" fill="none" stroke="#143e4f" stroke-width="3" stroke-dasharray="6 7"/>
+<path id="sl-gap" stroke="#173e49" stroke-width="4"/>
+<circle id="sl-hot" r="9" fill="#a84320" stroke="#fff8df" stroke-width="2"/>
+<rect id="sl-cold" width="17" height="17" fill="#006566" stroke="#fff8df" stroke-width="2"/></g>
+<g id="sl-tangents" stroke-width="5" fill="none">
+<path d="M120 190.714L648 417" stroke="#a84320"/>
+<path d="M120 165L540 417" stroke="#006566" stroke-dasharray="16 7"/>
+</g>
+<circle cx="270" cy="255" r="10" fill="#fff5da" stroke="#163844" stroke-width="5"/>
+<text x="282" y="226" font-size="33" fill="#153941">初态</text>
+</svg>
+<div id="sl-copy">
+<div><h2>同一份理想气体</h2><p>从 100 kPa、10 L 出发，<br>分别等温和绝热膨胀到 20 L。</p><p>等温末压为 50 kPa。<br>哪种过程的末压更低？</p><div id="sl-vote" data-no-advance><button>等温</button><button>绝热</button><button>一样低</button></div></div>
+<div><h2>绝热膨胀时，气体还会降温</h2><p>等温膨胀，热源补充所需能量。</p><p class="sl-eq">\(p_T=p_1\dfrac{V_1}{V}\)</p><p>绝热膨胀，气体靠减少内能做功。</p><p class="sl-eq">\(p_S=p_1\left(\dfrac{V_1}{V}\right)^\gamma\)</p></div>
+<div><h2>在交点处比较切线</h2><p>分别对两条过程方程求导，</p><p class="sl-eq">\(\left(\dfrac{\mathrm dp}{\mathrm dV}\right)_T=-\dfrac pV\)</p><p class="sl-eq">\(\left(\dfrac{\mathrm dp}{\mathrm dV}\right)_S=-\gamma\dfrac pV\)</p><p>两条切线的斜率都为负。</p></div>
+<div><h2>如果改为压缩呢？</h2><p>仍从 10 L 出发，选择末体积。</p><div id="sl-choices" data-no-advance><button>7.5 L</button><button>15 L</button><button>20 L</button></div>
+<p id="sl-result" aria-live="polite"></p><p id="sl-why"></p></div>
+</div>
+<div id="sl-nav" data-no-advance><button>预测</button><button>比较末压</button><button>看切线</button><button>换体积</button></div>
+<div id="sl-status" aria-live="polite"></div>
+<div id="sl-foot">
+<p>两种过程均可逆，只计体积功，取热容比 \(\gamma=1.40\)。虚线标出末体积。</p>
+<p>下标 \(S\) 表示可逆绝热过程。末体积相同，温度越低，压强越低。</p>
+<p>在同一状态点，绝热线更陡，斜率的绝对值是等温线的 \(\gamma\) 倍。</p>
+<p>从交点向左看，绝热线在上方。向右看，绝热线在下方。</p>
+</div>
+<div id="sl-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材第172页图8.8，讲义“绝热线”。定量理想气体，热容比恒定。下标 T 指等温，S 指可逆绝热，即等熵。分别微分 pV=常量与 pV^γ=常量。强调斜率比较必须在同一状态；不能从曲线上下位置直接断定任意两点的斜率。末压差用未舍入值计算。为看清交点，横轴左端截取在约6.05 L，纵轴从零开始。</aside>
 </section>
 </div></div>
 <script type="module" src="./adiabatic.js"></script></body></html>

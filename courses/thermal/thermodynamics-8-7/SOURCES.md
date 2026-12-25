@@ -7,3 +7,8 @@
 教材第171–172页和原课件绝热过程方程。采用恒定热容比 1.40，体积以初态为单位。曲线和读数由同一幂律生成。
 - [MIT 热力学讲义](https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/ab10710189fe5c16622dfa772a3c3edd_lec_5.pdf)、[绝热方程视频](https://www.youtube.com/watch?v=1mYlmtalI-U) 与 [LearnChemE](https://learncheme.github.io/demos/ReversibleAdiabaticExpansionCompressionWork/dist/) 启发微分、积分与读数验证的安排。
 - [美国国会图书馆早期等温线地图](https://blogs.loc.gov/maps/2018/04/the-first-isothermic-world-maps/) 启发曲线族的层次处理。图中为绝热线，原创 SVG，离线运行。
+
+## P03 等温线和可逆绝热线
+教材第172页图8.8与原课件“绝热线”。选择相同的初态和末体积，比较状态和交点斜率。原创 SVG，无外部媒体依赖。
+- [LearnChemE](https://learncheme.com/quiz-yourself/interactive-self-study-modules/reversible-irreversible-expansion-compression/reversible-irreversible-expansion-compression-quiz-yourself/)、[过程比较视频](https://www.youtube.com/watch?v=ySAXJXVKTAE) 与 [大学讲义](https://goldphysics.unm.edu/phys301/lec-extra1.pdf) 启发压缩与膨胀切换。
+- [工程曲线制图](https://victoriancollections.net.au/items/5ab9d0f921ea670bbce70bd0) 与 [Hepworth 曲面作品](https://www.si.edu/object/curved-form-bryher%3Ahmsg_66.2446) 启发直线与曲线的叠印。
