@@ -1,0 +1,14 @@
+#mw-7-3-04{background:radial-gradient(ellipse at 51% 37%,#113342,transparent 66%),#071722;color:#fff9ed;font-family:'Noto Serif CJK SC','Songti SC',serif}
+#mw-7-3-04 header{position:absolute;inset:40px 84px auto;display:flex;justify-content:space-between;color:#9be6dc;font:27px var(--r-main-font);letter-spacing:2px}
+#mw-7-3-04 h2{position:absolute;top:90px;left:80px;font-size:64px}
+#mw-7-3-04 canvas{position:absolute;top:77px;left:0;width:1600px;height:555px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-3-04 .fl-tools{position:absolute;inset:624px 90px auto;display:flex;gap:32px;align-items:center;font:36px var(--r-main-font);color:#9deddf}
+#mw-7-3-04 button{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer}
+#mw-7-3-04 input{flex:1;accent-color:#ffd085;cursor:ew-resize;height:44px}
+#mw-7-3-04 output{width:195px;text-align:center;color:#ffd085;font:39px KaTeX_Main,serif}
+#mw-7-3-04 .fl-steps{position:absolute;inset:686px 70px auto;text-align:center;border-top:1px solid #507583;font-size:41px}
+#mw-7-3-04 .fl-steps div{display:none}
+#mw-7-3-04 .fl-steps p:first-child{display:flex;align-items:center;justify-content:center;height:114px;color:#ffd085;white-space:pre}
+#mw-7-3-04[data-step="0"] .fl-steps div:first-child,
+#mw-7-3-04[data-step="1"] .fl-steps div:nth-child(2),
+#mw-7-3-04[data-step="2"] .fl-steps div:last-child{display:block}

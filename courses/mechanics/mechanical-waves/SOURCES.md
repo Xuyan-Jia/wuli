@@ -198,3 +198,9 @@
 精简版第 46 页。参考 [Khan Academy 振子能量图](https://www.youtube.com/watch?v=zJtCmpH--70)、[MIT 8.03 行波与能量](https://www.youtube.com/watch?v=Tul2JfUEnpA) 与 [PhET 滑板公园能量探究](https://psrc.aapt.org/psrc/items/detail.cfm?ID=4494)，把能量柱沿时间轴展开。借鉴 [Albers 的色彩研究](https://whc.yale.edu/interaction-of-color-by-josef-albers)，保持相邻色带的物理含义不变，用白边界和斜线突出总量与周期平均。图形均由本地代码绘制。
 
 取同质量、同振幅和同频率，初相均为零，以振子的恒定机械能为单位。两图下层均为 sin²(ωt)，上层厚度左为 cos²(ωt)、右为 sin²(ωt)。右图总量与均值之差为 −cos(2ωt)，一周期积分为零。按无穷小薄层近似，忽略层内相位差。
+
+## §7.3 P04 · 一个波长内，有几个能量峰？
+
+精简版第 47 页。参考 [UCL 波能量讲义](https://uclnatsci.github.io/2021/Electromagnetism-Fluids-and-Waves/waves/dispersionrelations.html)、[波动演示器](https://www.youtube.com/watch?v=VE520z_ugcU) 和 [PhET 弦波教师指南](https://clixplatform.tiss.ac.in/phet/files/teachers-guide/wave-on-a-string-html-guide_en.pdf)，采用可暂停的时间扫描、等距取样与随峰标尺。借鉴 [Len Lye 动力雕塑的线阵研究](https://www.designsociety.org/download-publication/32171/feasibility_of_building_len_lye%E2%80%99s_kinetic_sculpture_sun_land_and_sea) 的密集竖线，以柱高表示局域能量密度。原创离线渲染。
+
+以 λ、T 为横坐标与时间单位。上下图共用相位 2π(t/T−x/λ)。能量密度峰值为 ρA²ω²，标记 P 锁定 −π/2 相位，空心圈保留初始位置。仅讨论无耗散、无色散的单向平面简谐波。

@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./pulse.css">
 <link rel="stylesheet" href="./layer.css">
 <link rel="stylesheet" href="./average.css">
+<link rel="stylesheet" href="./flow.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -88,6 +89,22 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">精简版第 46 页。先说明两图的时间起点都选在正向最大位移处，横轴 T 是振动周期。取理想无阻尼弹簧振子与平衡体积 ΔV 的微小介质元，质量均为 m=ρΔV，位移均为 A cos ωt。图中青色高度表示动能，金色厚度才是势能。薄层按局部密度乘平衡体积计算，忽略高阶小量。独立振子与薄层的动能相同，前者势能正比于位移平方，后者取决于应变平方。薄层的机械能随两侧弹性力做功而变，整个无耗散系统仍满足能量守恒。拖动游标比较 T/8 与 3T/8。第三步对右图总能量取时间平均，阴影表示差额，利用 sin²θ=(1−cos 2θ)/2，振动一周期能量起伏两次。最后除以 ΔV，ρ 是平衡密度。这里的守恒问题仅针对图示对象自身的机械能。</aside>
+</section>
+<section id="mw-7-3-04" data-step="0" data-background-color="#071722">
+<header><span>§ 7.3　波的能量</span><span>单向平面简谐波　 /　 无耗散、无色散　 /　 同一时刻的空间分布</span></header>
+<h2>一个波长内，有几个能量峰？</h2>
+<canvas width="3200" height="1110" aria-label="上图显示介质位移，下图显示能量密度。两图横轴均为平衡位置，虚线对应同一位置。"></canvas>
+<div class="fl-tools"><button type="button">播放</button><input type="range" min="0" max="500" value="0" aria-label="从零到半个振动周期"><output></output><button type="button">复位</button></div>
+<div class="fl-steps">
+<div><p>\(\xi=A\cos(\omega t-kx)\)　　 \(w=\rho\omega^2 A^2\sin^2(\omega t-kx)\)</p>
+<p>对准同一位置看两幅图。位移为零时，能量密度有多大？</p></div>
+<div><p>\(\displaystyle w_{\max}=\rho\omega^2A^2\)　　 \(\displaystyle \Delta x=\frac{\pi}{k}=\frac{\lambda}{2}\)</p>
+<p>位移为零处，能量密度最大。一个波长内有两个能量峰。</p></div>
+<div><p>\(\displaystyle x_{\rm P}=\frac{\lambda}{4}+ut\)　　 \(\displaystyle u=\frac{\lambda}{T}\)</p>
+<p>追踪白点标出的能量峰。经过四分之一周期，它向右移动四分之一波长。</p></div>
+</div>
+<div hidden><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">精简版第 47 页。上一页固定 x 看时间，本页固定 t 看空间。上图是位移函数，纵坐标并非质点运动轨迹。横轴取平衡位置，纵轴各按峰值标度。先让学生用手指出能量峰，再显示对应线。位移为零的相邻两点相位相差 π，速度和应变各自反号，平方相等。最后一步，空心圈标出 t=0 的起点，跟踪其中一条等相位线 ωt−kx=−π/2。复位回到 T/4，可拖到 T/2，此时能量分布与最初重合，但白点到达了原来相邻峰的位置。各质元与相邻质元通过弹性力做功交换能量。此处限于非色散单向行波，不把能量峰当成一团跟着走的物质。</aside>
 </section></div></div>
 <script type="module" src="./pulse.js"></script>
 </body></html>
