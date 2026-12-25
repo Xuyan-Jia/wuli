@@ -1,3 +1,4 @@
+import {mountMean} from './mean.js';
 import {mountTwice} from './twice.js';
 import {mountEnergy} from './energy.js';
 import {mountVertical} from './vertical.js';
@@ -104,4 +105,5 @@ mountExample(deck);
 mountVertical(deck);
 mountEnergy(deck);
 mountTwice(deck);
+mountMean(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

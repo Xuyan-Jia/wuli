@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="./vertical.css">
   <link rel="stylesheet" href="./energy.css">
   <link rel="stylesheet" href="./twice.css">
+  <link rel="stylesheet" href="./mean.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -895,6 +896,83 @@
   <div class="tw-tools" data-no-advance><button id="tw-play">播放</button><input id="tw-time" type="range" min="0" max="1200" value="0" aria-label="时间游标"><output id="tw-read"></output><button id="tw-reset">复位</button></div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 116 页图 6.6、式 6.17。沿用上页势能零点和非零振幅，改用时间轴。由右端静止释放，初相取零。先投票，再看实线势能、虚线动能。相邻交点间隔 T/4，但交点处的变化方向相反。第四步拖动左游标，右游标始终晚 T/2。一次往返中，势能转为动能再转回势能的完整过程发生两次，若按单向转化计则有四段。一般初相只使两条曲线一起平移，不改变周期。演示一周期八秒。</aside>
+</section>
+<section id="mv-6-1-17" data-background-color="#f6f1e4" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　17　　 周期平均值</header>
+  <h1>动能和势能，平均各占多少？</h1>
+  <svg class="av-chart" viewBox="0 0 924 450" role="img" aria-label="一个振动周期内的能量曲线与水平参考线。橙色为线上多出的面积，蓝色为线下不足的面积。">
+    <defs>
+      <pattern id="av-weft" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M0 0H10" stroke="#fff7db" stroke-width="3"/></pattern>
+    </defs>
+    <g fill="none" stroke="#97aaa6" stroke-width="1.5">
+      <path d="M100 48H868M100 208H868M292 48V368M484 48V368M676 48V368M868 48V368" stroke-dasharray="5 8"/>
+      <path d="M100 24V368H906l-14 -7m14 7-14 7" stroke="#29484c" stroke-width="3"/>
+    </g>
+    <g fill="#173c43" text-anchor="middle" font-style="italic">
+      <text x="60" y="60">E</text><text x="50" y="220">E/2</text><text x="100" y="422" font-style="normal">0</text><text x="292" y="422">T/4</text><text x="484" y="422">T/2</text><text x="676" y="422">3T/4</text><text x="868" y="422">T</text><text x="902" y="346">t</text>
+    </g>
+    <g class="av-areas">
+      <path id="av-over" fill="#ed9848"/><path id="av-under" fill="#28777b"/>
+      <path id="av-hatch" fill="url(#av-weft)"/>
+    </g>
+    <path id="av-p" fill="none" stroke="#b04418" stroke-width="7"/>
+    <path id="av-k" stroke="#006d76" fill="none" stroke-width="7" stroke-dasharray="17 9"/>
+    <g id="av-meet" fill="#fff8e5" stroke="#172f36" stroke-width="5">
+      <circle cx="196" cy="208" r="12"/><circle cx="388" cy="208" r="12"/><circle cx="580" cy="208" r="12"/><circle cx="772" cy="208" r="12"/>
+    </g>
+    <g id="av-rule" data-no-advance>
+      <path d="M100 0H868" stroke="#112e3a" stroke-width="4"/>
+      <path d="M100 0H868" stroke="transparent" stroke-width="40"/>
+      <circle cx="868" r="16" fill="#143643" stroke="#fff4db" stroke-width="4"/>
+    </g>
+  </svg>
+  <div class="av-caption">
+    <div><span class="av-rust"><i aria-hidden="true"></i>势能</span>　　 <span class="av-jade"><i aria-hidden="true"></i>动能</span><p>一个周期内，两者只在四个时刻相等。</p></div>
+    <div><span class="av-rust">阴影面积</span>　\(=\displaystyle\int_0^T E_{\rm p}(t)\,\mathrm dt\)<p>等面积矩形的高度就是平均势能。</p></div>
+    <div data-no-advance>
+      <label>试选高度　<input type="range" id="av-level" min="0" max="100" value="30" aria-label="参考线高度占总能量的百分比"></label>
+      <output id="av-value"></output>
+      <p id="av-feedback" aria-live="polite"></p>
+    </div>
+    <div data-no-advance>
+      <label>初相　<input type="range" id="av-phase" min="0" max="360" value="0" aria-label="初相角度"></label>
+      <output id="av-angle"></output><button id="av-reset">复位</button>
+      <p>改变初相，整周期的平均值不变。</p>
+    </div>
+  </div>
+  <div class="av-proof">
+    <div>
+      <h2>先看瞬时值</h2>
+      <p>从右端静止释放，<br>取平衡位置为势能零点。</p>
+      <p class="av-rust">\(E_{\rm p}=E\cos^2\omega t\)</p>
+      <p class="av-jade">\(E_{\rm k}=E\sin^2\omega t\)</p>
+      <p>在一个周期内，<br>哪一种能量的平均值更大？</p>
+    </div>
+    <div>
+      <h2>把曲线下的面积摊平</h2>
+      <p>取一个完整的振动周期，<br>用面积除以时间。</p>
+      <p class="av-rust">\(\displaystyle\overline{E_{\rm p}}=\frac1T\int_0^T E_{\rm p}(t)\,\mathrm dt\)</p>
+      <p>设等面积矩形的高度为 \(h\)，</p>
+      <p>\(\displaystyle hT=\int_0^T E_{\rm p}(t)\,\mathrm dt\)</p>
+    </div>
+    <div>
+      <h2>把水平线移到哪里？</h2>
+      <p>拖动水平线，让两种颜色<br>所占的面积相等。</p>
+      <p class="av-rust">橙色　高出水平线的部分</p>
+      <p class="av-jade">条纹　低于水平线的缺口</p>
+      <p>当多出的面积刚好补满<br>缺口时，\(h=\overline{E_{\rm p}}\)。</p>
+    </div>
+    <div>
+      <h2>整周期平均，各占一半</h2>
+      <p>\(E_{\rm p}=\tfrac E2[1+\cos(2\omega t+2\varphi)]\)</p>
+      <p>余弦项在 \(T\) 内走完两周期，<br>正负面积相消。</p>
+      <p class="av-rust">\(\overline{E_{\rm p}}=\tfrac12 E\)</p>
+      <p class="av-jade">\(\overline{E_{\rm k}}=E-\overline{E_{\rm p}}=\tfrac12 E\)</p>
+      <p>\(\displaystyle\overline{E_{\rm k}}=\overline{E_{\rm p}}=\frac14 kA^2\)</p>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 117 页。沿用无阻尼水平弹簧振子，A 大于零，E = kA²/2。图的横轴是时间，面积量纲是能量乘时间。第一步的交点在 T/8、3T/8、5T/8、7T/8。第二步只保留势能。第三步拖线，比较多出的面积和缺口。最后把初相调到 90°，从动能最大处开始，观察平均值仍不变。区分速度的平方平均值与平均速度的平方。任意短时间内不一定等分。</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>

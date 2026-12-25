@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P16 已制作。下一页建议讨论周期平均动能与平均势能，区分瞬时等分与平均等分。单摆、复摆及其小角度近似仍待讲授。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
+§6.1 P01–P17 已制作。下一页建议回到单摆，建立小角度近似，再衔接复摆与能量法。单摆、复摆及其小角度近似仍待讲授。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
 
 ## 对照资料
 
@@ -139,3 +139,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 吴百诗上册第 116 页图 6.6、式 6.17。沿用 P15 的理想弹簧振子与能量函数，将位移图与能量图按时间对齐。先预测半程变化，再逐条揭示势能与动能。用双游标检验任意相隔半周期的状态，最后以降幂公式说明最小正周期。一般初相只使曲线平移。
 
 参考 [The Physics Classroom 弹簧实验](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Waves-and-Sound/Mass-on-a-Spring/Exercise-2/MassOnaSpring2.pdf?lang=en-US)、[Mount Royal 能量演示](https://modularphysics.mtroyal.ca/map/Classes/info/shm/springEnergy/showme.html) 和 [Khan Academy 图像教学](https://www.youtube.com/watch?v=zJtCmpH--70)，将预测与检验放在同一页。借鉴 [Bridget Riley《Current》](https://www.moma.org/collection/works/79998) 的线条节奏和 [Anni Albers《Tapestry》](https://www.moma.org/collection/works/2613) 的经纬组织，以纵向游标贯穿曲线。图形和交互均为本地实现。
+
+## P17　动能和势能，平均各占多少？
+
+吴百诗上册第 117 页。先区分四个交点和整周期平均，再从等面积矩形引入积分。拖动水平线比较盈亏，改变初相检验结论。纵轴以平衡位置为势能零点，面积的量纲为能量乘以时间。
+
+借鉴 [GeoGebra 平均值实验](https://www.geogebra.org/m/m7GGErDY) 的等面积构造、[PhET 能量滑板](https://psrc.aapt.org/items/detail.cfm?ID=4494) 的预测与反馈及[简谐振动图像视频](https://www.youtube.com/watch?v=swhnbdsj4rA) 的读图方法。参考 [Agnes Martin 的水平线](https://fisher.access.sfmoma.org/429/) 与[葛饰北斋《Wave》](https://www.metmuseum.org/art/collection/search/56186)，用橙色实面和蓝绿条纹区分水平线上下的面积。图形和交互均为本地实现。

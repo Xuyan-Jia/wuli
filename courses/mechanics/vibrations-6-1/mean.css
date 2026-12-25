@@ -1,0 +1,27 @@
+#mv-6-1-17{--av-song:"Songti SC","Noto Serif CJK SC",serif;font:40px/1.5 Georgia,"Times New Roman",var(--av-song);color:#153942;background:#f6f1e4}
+#mv-6-1-17 header{position:absolute;left:67px;top:41px;font-size:29px;letter-spacing:1px}
+#mv-6-1-17 h1{position:absolute;left:60px;top:88px;font:700 65px/1.4 var(--av-song)}
+#mv-6-1-17 .av-chart{position:absolute;left:26px;top:191px;width:924px;height:450px;font-size:36px}
+#mv-6-1-17 .av-rust{color:#a63811}
+#mv-6-1-17 .av-jade{color:#00636a}
+#mv-6-1-17 .av-proof{position:absolute;left:975px;top:200px;width:601px}
+#mv-6-1-17 h2{font:700 47px/1.45 var(--av-song);border-bottom:2px solid #799897;padding-bottom:14px}
+#mv-6-1-17 .av-proof p{margin-top:28px}
+#mv-6-1-17 .av-caption{position:absolute;left:84px;top:665px;width:850px}
+#mv-6-1-17 .av-caption p{margin-top:20px}
+#mv-6-1-17 .av-caption input{width:367px;accent-color:#14646b;vertical-align:middle;cursor:pointer}
+#mv-6-1-17 output{display:inline-block;width:168px;text-align:center;font-variant-numeric:tabular-nums}
+#mv-6-1-17 button{font:36px/1.4 var(--av-song);color:#0c5458;border:2px solid #467675;padding:1px 20px;background:none;cursor:pointer}
+#mv-6-1-17 button:hover{background:#d6e6de}
+#mv-6-1-17[data-beat="2"] #av-rule{cursor:ns-resize;touch-action:none}
+#mv-6-1-17 .av-caption>div,#mv-6-1-17 .av-proof>div,
+#mv-6-1-17[data-beat="0"] .av-areas,#mv-6-1-17:not([data-beat="0"]) #av-meet,#mv-6-1-17:not([data-beat="0"]) #av-k,
+#mv-6-1-17[data-beat="0"] #av-rule,#mv-6-1-17[data-beat="1"] #av-rule{display:none}
+#mv-6-1-17[data-beat="0"] :is(.av-caption,.av-proof)>div:nth-child(1),
+#mv-6-1-17[data-beat="1"] :is(.av-caption,.av-proof)>div:nth-child(2),
+#mv-6-1-17[data-beat="2"] :is(.av-caption,.av-proof)>div:nth-child(3),
+#mv-6-1-17[data-beat="3"] :is(.av-caption,.av-proof)>div:nth-child(4){display:block}
+#mv-6-1-17[data-beat="3"] #av-rule circle{display:none}
+#mv-6-1-17 .av-caption i{display:inline-block;vertical-align:middle;width:90px;border-top:7px solid currentColor;margin-right:20px}
+#mv-6-1-17 .av-jade i{border-top-style:dashed}
+#mv-6-1-17 .av-caption label{cursor:pointer}
