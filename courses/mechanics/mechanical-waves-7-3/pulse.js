@@ -1,3 +1,4 @@
+import {bindFlux} from './flux.js';
 import {bindFlow} from './flow.js';
 import {bindAverage} from './average.js';
 import {bindLayer} from './layer.js';
@@ -78,6 +79,7 @@ createSlides().then(deck=>{
   bindLayer(deck);
   bindAverage(deck);
   bindFlow(deck);
+  bindFlux(deck);
   function sync(){
     if(deck.getCurrentSlide()!==page){stop();return}
     page.dataset.step=page.querySelectorAll('.fragment.visible').length;sample();

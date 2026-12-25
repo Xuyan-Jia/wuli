@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./layer.css">
 <link rel="stylesheet" href="./average.css">
 <link rel="stylesheet" href="./flow.css">
+<link rel="stylesheet" href="./flux.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -105,6 +106,50 @@
 </div>
 <div hidden><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">精简版第 47 页。上一页固定 x 看时间，本页固定 t 看空间。上图是位移函数，纵坐标并非质点运动轨迹。横轴取平衡位置，纵轴各按峰值标度。先让学生用手指出能量峰，再显示对应线。位移为零的相邻两点相位相差 π，速度和应变各自反号，平方相等。最后一步，空心圈标出 t=0 的起点，跟踪其中一条等相位线 ωt−kx=−π/2。复位回到 T/4，可拖到 T/2，此时能量分布与最初重合，但白点到达了原来相邻峰的位置。各质元与相邻质元通过弹性力做功交换能量。此处限于非色散单向行波，不把能量峰当成一团跟着走的物质。</aside>
+</section>
+<section id="mw-7-3-05" data-step="0" data-background-color="#071722">
+<header><span>§ 7.3　波的能量　 /　 能流与波强</span><span>均匀平面简谐行波　 /　 无耗散、无色散　 /　 截面垂直于传播方向</span></header>
+<h2>截面积加倍，波就更强吗？</h2>
+<canvas width="1580" height="950" aria-label="平行光丝示意波的传播方向。金色柱体长为波速乘微小时间，右端圆形截面积可调。"></canvas>
+<div class="flux-tools"><output></output><input type="range" min="10" max="40" step="1" value="10" aria-label="截面积，单位为十分之一平方米"><button type="button">复位</button></div>
+<div class="flux-proof">
+<div>
+<p>在 \(\mathrm dt\) 内，波向右传播 \(u\,\mathrm dt\)</p>
+<p>对应的体积</p>
+<p>\(\mathrm dV=S\,u\,\mathrm dt\)</p>
+<p>通过截面的能量</p>
+<p>\(\mathrm dW=w\,S\,u\,\mathrm dt\)</p>
+</div>
+<div>
+<p>能流　单位时间通过的能量</p>
+<p>\(\displaystyle P=\frac{\mathrm dW}{\mathrm dt}=wuS\)</p>
+<p>一个周期内的平均能流</p>
+<p>\(\bar P=\bar w\,uS\)</p>
+<p>\(\displaystyle \phantom{\bar P}=\tfrac12\rho u\omega^2 A^2 S\)</p>
+</div>
+<div>
+<p>波强　单位面积上的平均能流</p>
+<p>\(\displaystyle I=\frac{\bar P}{S}=\bar w\,u\)</p>
+<p>\(\displaystyle I=\tfrac12\rho u\omega^2 A^2\)</p>
+<p>引入介质的特性阻抗 \(z=\rho u\)</p>
+<p>\(I=\tfrac12 z\omega^2 A^2\)</p>
+</div>
+<div>
+<p>同一列波，改变取样面积</p>
+<p>\(\bar P=I S\)</p>
+<p>当 \(S=1\,\mathrm{m^2}\) 时，\(\bar P=2\,\mathrm W\)</p>
+<p>平均能流 <span class="flux-power"></span></p>
+<p>波的强度 <span class="flux-intensity"></span></p>
+</div>
+</div>
+<div class="flux-note">
+<p>金色圆柱内的能量将在 \(\mathrm dt\) 内通过右端面。这里的 \(w\) 是瞬时能量密度。</p>
+<p>平均能流是通过整个截面的平均功率，单位为瓦特（\(\mathrm W\)）。</p>
+<p>波强是平均能流密度，单位为 \(\mathrm{W/m^2}\)。其中 \(A\) 是质点的位移振幅。</p>
+<p>截面积加倍，通过的平均功率也加倍。单位面积上的平均功率不变。</p>
+</div>
+<div hidden><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">精简版第 48–49 页。先把取样面当成一只虚拟的圆框，它不吸收波，也不改变波源。青色线条示意传播方向，非质点轨迹。圆柱长度为放大的微元示意，颜色不表示能量密度大小。单向、无色散的行波以 u 平移，截面上 w 均匀，薄柱内的能量取一阶微量 wSu dt。P 是瞬时功率，平均以后才用 I 表示波强。此处 z 为平面行波的特性阻抗，单位 kg/(m²·s)。最后一步取波强 2 W/m²，先比较 1 与 2 平方米，再拖到 4 平方米。提醒学生，扩大取样范围与把固定总功率分摊到更大的球面是两个问题。此页只改变前者。</aside>
 </section></div></div>
 <script type="module" src="./pulse.js"></script>
 </body></html>

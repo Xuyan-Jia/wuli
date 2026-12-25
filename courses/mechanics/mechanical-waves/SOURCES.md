@@ -204,3 +204,7 @@
 精简版第 47 页。参考 [UCL 波能量讲义](https://uclnatsci.github.io/2021/Electromagnetism-Fluids-and-Waves/waves/dispersionrelations.html)、[波动演示器](https://www.youtube.com/watch?v=VE520z_ugcU) 和 [PhET 弦波教师指南](https://clixplatform.tiss.ac.in/phet/files/teachers-guide/wave-on-a-string-html-guide_en.pdf)，采用可暂停的时间扫描、等距取样与随峰标尺。借鉴 [Len Lye 动力雕塑的线阵研究](https://www.designsociety.org/download-publication/32171/feasibility_of_building_len_lye%E2%80%99s_kinetic_sculpture_sun_land_and_sea) 的密集竖线，以柱高表示局域能量密度。原创离线渲染。
 
 以 λ、T 为横坐标与时间单位。上下图共用相位 2π(t/T−x/λ)。能量密度峰值为 ρA²ω²，标记 P 锁定 −π/2 相位，空心圈保留初始位置。仅讨论无耗散、无色散的单向平面简谐波。
+
+## §7.3 P05 · 截面积加倍，波就更强吗？
+
+精简版第 48–49 页。参考 [Duke 声波强度](https://webhome.phy.duke.edu/~rgb/Class/phy51/phy51/node41.html)、[声强与功率教学视频](https://www.youtube.com/watch?v=fxlsFSoB_pM) 与 [强度探究模拟](https://sites.google.com/a/kirbyx.com/waveadd/)，把变量控制在取样截面，排除球面扩散。借鉴 [Anthony McCall 的实体光作品](https://whitney.org/artists/7728) 以光线界定体积的手法，原创离线绘制。取样圆面斜投影，长短半轴均正比于面积平方根，背景波场和柱长不随面积改变。截面为虚拟取样面。第四步假设 I=2 W/m²，对照 P̄=IS。

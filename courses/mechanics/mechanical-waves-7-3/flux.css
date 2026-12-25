@@ -1,0 +1,20 @@
+#mw-7-3-05{background:radial-gradient(ellipse at 29% 48%,#113846,transparent 58%),#071722;color:#fff9ed;font-family:'Noto Serif CJK SC','Songti SC',serif;--sea:#9deedf;--amber:#ffd589}
+#mw-7-3-05 header{position:absolute;inset:41px 84px auto;display:flex;justify-content:space-between;color:var(--sea);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-3-05 h2{position:absolute;left:80px;top:98px;font-size:66px}
+#mw-7-3-05 canvas{position:absolute;top:179px;left:45px;width:790px;height:475px;max-height:none;max-width:none;pointer-events:none}
+#mw-7-3-05 .flux-tools{position:absolute;inset:662px 801px auto 85px;display:flex;align-items:center;gap:24px;color:var(--sea);font:36px var(--r-main-font)}
+#mw-7-3-05 button{font:inherit;border:none;color:inherit;background:none;cursor:pointer;padding:0}
+#mw-7-3-05 output{width:230px;color:var(--amber);font:41px KaTeX_Main,serif}
+#mw-7-3-05 input{flex:1;accent-color:var(--amber);cursor:ew-resize;height:44px}
+#mw-7-3-05 .flux-proof{position:absolute;inset:197px 35px 180px 849px;border-left:1px solid #45616a;padding-left:57px;font-size:41px}
+#mw-7-3-05 .flux-proof>div{height:100%;flex-direction:column;justify-content:space-evenly;align-items:flex-start}
+#mw-7-3-05 .flux-proof p:first-child{color:var(--sea)}
+#mw-7-3-05 .flux-proof p:last-child{color:var(--amber)}
+#mw-7-3-05 .flux-power,#mw-7-3-05 .flux-intensity{font:56px KaTeX_Main,serif;display:inline-block;margin-left:30px;color:var(--amber)}
+#mw-7-3-05 .flux-note{position:absolute;inset:751px 73px auto;border-top:1px solid #51757d;text-align:center;padding-top:26px;font-size:41px}
+#mw-7-3-05 :is(.flux-proof,.flux-note)>*{display:none}
+#mw-7-3-05[data-step="0"] :is(.flux-proof,.flux-note)>:first-child,
+#mw-7-3-05[data-step="1"] :is(.flux-proof,.flux-note)>:nth-child(2),
+#mw-7-3-05[data-step="2"] :is(.flux-proof,.flux-note)>:nth-child(3),
+#mw-7-3-05[data-step="3"] :is(.flux-proof,.flux-note)>:last-child{display:flex}
+#mw-7-3-05 .flux-note p{align-items:center;justify-content:center;white-space:pre}
