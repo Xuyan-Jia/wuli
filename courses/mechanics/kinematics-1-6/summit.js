@@ -1,3 +1,4 @@
+import {bindOrbit} from './orbit.js';
 import {bindWedge} from './wedge.js';
 import {bindCanopy} from './canopy.js';
 import {bindSonic} from './sonic.js';
@@ -201,6 +202,6 @@ function bind(deck){
   for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,update);
   update();
 }
-createSlides().then(deck=>{bind(deck);bindMap(deck);bindRain(deck);bindStrobe(deck);bindShelter(deck);bindWind(deck);bindFerry(deck);bindDrift(deck);bindBearing(deck);bindSonic(deck);bindCanopy(deck);bindWedge(deck)}).catch(e=>{
+createSlides().then(deck=>{bind(deck);bindMap(deck);bindRain(deck);bindStrobe(deck);bindShelter(deck);bindWind(deck);bindFerry(deck);bindDrift(deck);bindBearing(deck);bindSonic(deck);bindCanopy(deck);bindWedge(deck);bindOrbit(deck)}).catch(e=>{
   const node=document.querySelector('#failure');node.hidden=false;node.textContent=e.message;console.error(e);
 });

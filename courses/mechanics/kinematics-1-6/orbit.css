@@ -1,0 +1,26 @@
+.reveal .slides .orbit{background:radial-gradient(ellipse at 20% 90%,#193a4b,transparent 64%),#0c1c2c;color:#f5efdf;text-align:left;font:34px/1.5 "PingFang SC","Noto Sans CJK SC",sans-serif}
+.orbit *{box-sizing:border-box}
+.orbit [hidden]{display:none!important}
+.orbit header{position:absolute;top:33px;left:62px;right:62px;border-bottom:2px solid #608089;padding-bottom:13px;font-size:24px;letter-spacing:3px;color:#b3d2d5}
+.orbit header span{float:right}
+.reveal .orbit h1{position:absolute;top:91px;left:53px;font:600 78px/1.3 "Zhuque Fangsong","Songti SC",serif;letter-spacing:4px;color:#fff1cd}
+.orb-lab{position:absolute;left:58px;top:202px;width:850px}
+.orbit canvas{display:block;width:850px;height:550px;border-radius:8px;border:1px solid #43606c}
+.orb-controls{display:flex;align-items:center;gap:16px;margin-top:20px}
+.orb-controls input{flex:1;min-width:0;accent-color:#ffbf66;cursor:ew-resize}
+.orb-controls label,.orb-controls output{font-size:27px}
+.orb-controls output{min-width:85px;text-align:center}
+.orb-status{font-size:26px;text-align:center;margin-top:14px;color:#bbd9d7}
+.orbit button{font:500 28px/1.4 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#112336;background:#ffcf84;border:0;padding:8px 19px;border-radius:5px;cursor:pointer}
+.orbit button:hover{background:#ffecbf}
+.orbit .orb-alt{color:#c2f0e9;background:#244657;border:1px solid #699699}
+.orbit .orb-alt:hover{background:#325973}
+.orb-story{position:absolute;left:951px;top:212px;width:592px}
+.reveal .orbit h2{font:600 38px/1.4 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#ffca78;margin:0 0 26px}
+.reveal .orbit p{font:inherit;margin:20px 0}
+.orbit strong{display:block;font:500 37px/1.45 serif;color:#84eadb;margin:23px 0}
+.orbit .katex{font-size:1.05em}
+.orbit small{display:block;font:29px/1.5 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#b3d2d5;margin:20px 0}
+.orbit b{color:#ffcc7b}
+.orb-story>div:last-child :is(p,strong,small){margin:16px 0}
+.orb-story>div:last-child h2{margin-bottom:18px}
