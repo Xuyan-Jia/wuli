@@ -1,0 +1,26 @@
+#mv-6-1-14{--song:"Songti SC","Noto Serif CJK SC",serif;font:37px/1.6 Georgia,"Times New Roman",var(--song);background:#f6f1e3;color:#163e3d}
+#mv-6-1-14 header{position:absolute;top:48px;left:72px;font-size:29px}
+#mv-6-1-14 h1{position:absolute;top:96px;left:66px;font:700 60px/1.35 var(--song)}
+#mv-6-1-14 .vt-rig{position:absolute;top:174px;left:30px;width:800px;height:610px;font-size:37px}
+#mv-6-1-14 .vt-pane{position:absolute;left:856px;right:0;top:0;bottom:0;background:radial-gradient(ellipse at 0 45%,#163b47,#091d2c 84%);padding:80px 43px 0 52px;color:#fff7e4}
+#mv-6-1-14 h2{font:600 47px/1.5 var(--song);padding-bottom:18px;margin-bottom:36px;color:#8ae9d4;border-bottom:2px solid #64898b}
+#mv-6-1-14 .vt-pane p{margin:35px 0}
+#mv-6-1-14 .vt-gold{color:#ffcf8d;font-size:41px}
+#mv-6-1-14 button{cursor:pointer;background:none;font:34px/1.5 var(--song);color:#ffe0ae;padding:4px 24px;border:2px solid #9ab7b4;margin-right:20px}
+#mv-6-1-14 button[aria-pressed=true],#mv-6-1-14 .vt-pane button:hover{color:#143a3c;background:#ffdb9b;border-color:#ffdb9b}
+#mv-6-1-14 .vt-vote button{width:138px;font-size:40px}
+#mv-6-1-14 .vt-tools{position:absolute;left:70px;top:784px;display:flex;align-items:center;width:725px;gap:19px;border-top:2px solid #85a19a;padding-top:15px;font-size:32px}
+#mv-6-1-14 .vt-tools button{color:#a43e14;padding:0;margin:0;border:none}
+#vt-clock{width:215px;appearance:none;background:transparent;cursor:pointer;height:36px}
+#vt-clock::-webkit-slider-runnable-track{height:6px;background:#6b9087}
+#vt-clock::-webkit-slider-thumb{appearance:none;background:#b8421d;width:24px;height:24px;border-radius:50%;margin-top:-9px}
+#vt-read{flex:1;white-space:pre}
+#mv-6-1-14 .vt-pane>div,#mv-6-1-14:is([data-beat="0"],[data-beat="1"]) :is(.vt-A,.vt-tools),#mv-6-1-14[data-beat="0"] #vt-axis,#mv-6-1-14[data-sign="1"] .vt-negative,#mv-6-1-14[data-sign="-1"] .vt-positive{display:none}
+#mv-6-1-14[data-beat="0"] .vt-pane>div:nth-child(1){display:block}
+#mv-6-1-14[data-beat="1"] .vt-pane>div:nth-child(2){display:block}
+#mv-6-1-14[data-beat="2"] .vt-pane>div:nth-child(3){display:block}
+#mv-6-1-14[data-beat="3"] .vt-pane>div:nth-child(4){display:block}
+#vt-comment{position:absolute;top:705px;left:73px;font-size:34px;color:#99401d;border-top:2px solid #92aca0;padding-top:17px;width:710px}
+#mv-6-1-14:not([data-beat="0"]) #vt-comment{display:none}
+#mv-6-1-14 .vt-rig{top:183px;height:593px}
+#mv-6-1-14 .vt-pane>div:last-child p{margin:30px 0}

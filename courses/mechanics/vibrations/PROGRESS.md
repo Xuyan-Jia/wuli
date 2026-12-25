@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P13 已制作。下一页可结合想想看 6.7 引入竖直弹簧的平衡位置。例 6.2、想想看 6.4 与学校习题第 1 题待安排。
+§6.1 P01–P14 已制作。下一页建议进入简谐振动的能量。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
 
 ## 对照资料
 
@@ -121,3 +121,9 @@ node --test guess.test.mjs 验证初位移、候选曲线导数与 401 对采样
 参考 [TI 配图活动](https://education.ti.com/-/media/9250171FE98948348C52CBDC48544B60)、[初相视频](https://www.youtube.com/watch?v=_WTvmO6mX6I)、[简谐运动讲义](https://sibor.physics.tamu.edu/wp-content/uploads/sites/15/2022/03/chapter11HASversion42.pdf)，结合[时刻表图形设计](https://informationandvisualization.de/blog/travel-information-visualization)和[高速摄影](https://smarthistory.org/edgerton-milk/)的时刻对照方法。SVG 本地绘制，无外部媒体依赖。
 
 node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 481 个采样点的新旧时间表达与导数。浏览器实拍候选曲线、三问、播放暂停、拖动与 4:3 回退。
+
+## P14　振幅从哪里量起？
+
+吴百诗上册第 113 页「想想看 6.7」。先让学生选 ac、ab 或 cb，辨认伸长量与振幅的起点。用静平衡消去重力项，再从 c 静止释放，拖到半个周期处比较两端点。最后在运动中切换正方向，观察同一位置的读数反号，余弦初相相差 π。
+
+量尺和预测交互参考 [PhET 教师指南](https://stemonline.cachefly.net/wp-content/uploads/2021/03/masses-and-springs-basics-html-guide_en.pdf)、[Mount Royal 弹簧模拟](https://modularphysics.mtroyal.ca/map/Classes/info/shm/spring/info.html)与[竖直振子视频](https://www.youtube.com/watch?v=97IRsLPd-ac)。造型参考[昆士兰大学弹簧秤](https://physicsmuseum.uq.edu.au/spring-balance)与[考尔德《Four Directions》](https://www.metmuseum.org/art/collection/search/490231)的悬挂与留白。图形、动画和交互均在本节实现，无外部媒体依赖。
