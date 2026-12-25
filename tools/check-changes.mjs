@@ -17,7 +17,7 @@ const range=slide.locator('input'),play=slide.locator('.orb-play'),alt=slide.loc
 for(let i=0;i<5;i++){
  await p.locator('#mk-1-6-13[data-step="'+i+'"]').waitFor();
  await shot(i);
- if(!i){await play.click();await play.filter({hasText:'重播'}).waitFor({timeout:10000});await alt.click();assert.equal(await range.inputValue(),'360');await shot(5)}
+ if(!i){await play.click();await p.waitForTimeout(550);assert.ok(Number(await range.inputValue())<90);await play.filter({hasText:'重播'}).waitFor({timeout:10000});await alt.click();assert.equal(await range.inputValue(),'360');await shot(5)}
  if(i===1){await alt.click();await shot(6)}
  if(i===3){await range.fill('0');await shot(7);await alt.click();assert.equal(await range.inputValue(),'3')}
  if(i===4){await alt.click();await shot(8);await range.fill('90');await shot(9);await range.press('Escape')}

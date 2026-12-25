@@ -22,3 +22,5 @@
 .orbit .katex{font-size:1.05em}
 .orbit small{display:block;font:29px/1.5 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#b3d2d5;margin:20px 0}
 .orbit b{color:#ffcc7b}
+.orb-story>div:last-child :is(p,strong,small){margin:16px 0}
+.orb-story>div:last-child h2{margin-bottom:18px}

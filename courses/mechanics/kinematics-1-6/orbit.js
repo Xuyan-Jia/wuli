@@ -85,7 +85,7 @@ function record(c,p,a,ground,step){
   if(step===1){
     line(x,y,x,y+r,paper,3,[7,6]);arrow(x,y,px,py,paper,4);
     arrow(x,y+r,px,py,mint,5);
-    text('位移',113,210,mint);text((2*Math.sin(a/2)).toFixed(2)+' R',113,254,mint,31);
+    text('位移大小',113,210,mint);text((2*Math.sin(a/2)).toFixed(2)+' R',113,254,mint,31);
     text('路程',735,210,amber);text(a.toFixed(2)+' R',735,254,amber,31);
     text('起点',x,y+r+33,paper,24);
   }
@@ -108,7 +108,7 @@ function record(c,p,a,ground,step){
     }
     text('对地速率  '+(2*Math.sin(a/2)).toFixed(2)+' V',425,111,paper,33);
   }
-  text('C',x+22,y+22,paper,23);lamp(c,p,px,py);
+  text('C',x+(Math.sin(a)<0?-23:23),y+22,paper,23);lamp(c,p,px,py);
   text(ground?'路边相机':'轮心平动系',130,47,paper,26);
   if(step===0)text(ground?'摆线':'圆',425,493,amber,31);
 }
@@ -129,13 +129,13 @@ export function bindOrbit(deck){
   const el=document.querySelector('#mk-1-6-13'),get=s=>el.querySelector(s);
   const c=get('canvas').getContext('2d'),p=instruments(c),road=plate(true),grid=plate(false);c.scale(2,2);
   const range=get('input'),play=get('.orb-play'),alt=get('.orb-alt');
-  let step=0,ground=true,value=0,last=0,frame=0;
+  let step=0,ground=true,preview=false,value=0,last=0,frame=0;
   function draw(){
     c.drawImage(ground?road:grid,0,0,850,550);
     range.value=value;get('output').textContent=step===3?value.toFixed(1)+' rad/s²':Math.round(value)+'°';
     if(step===3)acceleration(c,p,value);else record(c,p,value*tau/360,ground,step);
     alt.textContent=step===0?(ground?'跟随轮心':'回到路边'):step===1?(value===180?'转一圈':'转半圈'):step===3?'复位':value===180?'最低点':'最高点';
-    get('.orb-status').textContent=['每转 15° 记录一次灯的位置','青色为位移　　金色为走过的弧','速度和加速度分别使用独立的比例尺',value?'白色箭头表示合加速度':'切向分量为零，合加速度指向圆心','金色　轮心速度　　青色　相对速度　　白色　对地速度'][step];
+    get('.orb-status').textContent=['每转 15° 记录一次灯的位置','白色　位矢　　青色　位移　　金色　走过的弧','速度和加速度分别使用独立的比例尺',value?'白色箭头表示合加速度':'切向分量为零，合加速度指向圆心','金色　轮心速度　　青色　相对速度　　白色　对地速度'][step];
   }
   function stop(){cancelAnimationFrame(frame);frame=0;play.textContent=value===360?'重播':'播放'}
   function tick(now){
@@ -143,10 +143,10 @@ export function bindOrbit(deck){
     if(value===360)stop();else frame=requestAnimationFrame(tick);
   }
   play.onclick=()=>{
-    if(frame)return stop();if(value===360)value=0;
+    if(frame)return stop();if(preview||value===360)value=0;preview=false;
     last=performance.now();play.textContent='暂停';frame=requestAnimationFrame(tick);
   };
-  range.oninput=()=>{value=Number(range.value);stop();draw()};
+  range.oninput=()=>{preview=false;value=Number(range.value);stop();draw()};
   range.onpointerup=()=>range.blur();
   range.onkeydown=e=>{if(e.key==='Escape'||e.key==='Enter')range.blur()};
   alt.onclick=()=>{
@@ -159,7 +159,7 @@ export function bindOrbit(deck){
     stop();if(deck.getCurrentSlide()!==el)return;
     step=el.querySelectorAll('.fragment.visible').length;el.dataset.step=step;
     el.querySelectorAll('.orb-story>div').forEach((n,i)=>n.hidden=i!==step);
-    ground=step===0||step===4;value=[290,180,125,3,0][step];
+    preview=step===0;ground=step===0||step===4;value=[290,180,125,3,0][step];
     play.hidden=step===3;alt.hidden=step===2;
     range.max=step===3?4:360;range.step=step===3 ? .1 : 1;
     get('label').textContent=step===3?'角加速度':'转角';stop();draw();
