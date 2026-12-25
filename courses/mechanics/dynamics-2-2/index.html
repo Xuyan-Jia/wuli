@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./friction.css">
   <link rel="stylesheet" href="./belt.css">
   <link rel="stylesheet" href="./haul.css">
+  <link rel="stylesheet" href="./fluid.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -797,6 +798,56 @@
             <p id="hl-result">\(\theta_*=\arctan\mu_{\mathrm k}\approx26.6^\circ\)</p>
             <p id="hl-max">\(a_{\max}=\dfrac{F}{m}\sqrt{1+\mu_{\mathrm k}^2}-\mu_{\mathrm k}g\)</p>
             <p id="hl-compare">水平拉为 \(3.00\,\mathrm{m/s^2}\)，<br>最佳角度下约为 \(3.94\,\mathrm{m/s^2}\)。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-2-10" data-background-color="#061827" aria-label="流体阻力与相对速率">
+    <div class="fluid" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <div class="fl-view" data-no-advance data-prevent-swipe>
+        <canvas id="fl-field" width="1720" height="1300" role="img" aria-label="黏性流体缓慢绕过固定球体"></canvas>
+        <p id="fl-scene"></p>
+        <p id="fl-key"></p>
+        <div class="fl-controls">
+          <div><button id="fl-reverse">反转来流</button><button id="fl-freeze">暂停</button></div>
+          <div><label for="fl-speed">流速 <output id="fl-v"></output> mm/s</label><input id="fl-speed" type="range" min="0" max="3" value="1" step="0.1"></div>
+          <div><label for="fl-ratio">速率比 <output id="fl-r"></output></label><input id="fl-ratio" type="range" min="0" max="3" step=".1" value="2"></div>
+          <div><label for="fl-mach">马赫数 <output id="fl-M"></output></label><input id="fl-mach" type="range" min=".2" max="1.4" step=".01" value=".94"></div>
+        </div>
+      </div>
+      <div class="fl-copy">
+        <p id="fl-tag">§ 2.2　力学中常见的几种力</p>
+        <h2 id="fl-title">流体阻力</h2>
+        <div class="fl-steps">
+          <div>
+            <h3 id="fl-ask">小球固定，为什么还有阻力？</h3>
+            <p id="fl-setup">黏性液体从小球周围缓慢流过。<br>小球相对地面静止，相对来流呢？</p>
+            <p id="fl-rel">\(\vec v=\vec v_{\text{球}}-\vec v_{\text{流体}}\)</p>
+            <p id="fl-direction">阻力方向与相对速度 \(\vec v\) 相反。<br>青色箭头表示来流，金色箭头<br>表示液体对球的阻力。</p>
+          </div>
+          <div>
+            <h3 id="fl-linear">黏性占主导时</h3>
+            <p id="fl-stokes">球与黏稠液体的相对速率很低，<br>雷诺数很小，阻力近似为</p>
+            <p id="fl-stokes-law">\(\vec F_{\rm D}=-k\vec v\)</p>
+            <p id="fl-coeff">半径为 \(r\) 的球，\(k=6\pi\eta r\)。<br>\(\eta\) 是液体的动力黏度。</p>
+            <p id="fl-sample">\(r=0.10\,\mathrm{mm}\)，\(\eta=1\,\mathrm{Pa\cdot s}\)</p>
+          </div>
+          <div>
+            <h3 id="fl-square">速率加倍，阻力变几倍？</h3>
+            <p id="fl-condition">当流体密度 \(\rho\)、迎风面积 \(A\) 和<br>阻力系数 \(C_{\rm D}\) 近似不变时，</p>
+            <p id="fl-drag-law">\(F_{\rm D}=\dfrac12\rho C_{\rm D} A v^2\)</p>
+            <p id="fl-compare">\(v\) 为相对速率。各模型以 \(v_0\) 时<br>的阻力为基准。</p>
+            <p id="fl-double">试试把速率调到原来的 3 倍。</p>
+          </div>
+          <div>
+            <h3 id="fl-sonic">接近声速，情况又变了</h3>
+            <p id="fl-sound">声速为 \(c\)，马赫数 \(M=v/c\)。<br>接近声速时，前方波面变密。</p>
+            <p id="fl-shock">跨声速时，空气压缩效应显著，<br>局部激波可使阻力迅速增大。</p>
+            <p id="fl-limit">此时 \(C_{\rm D}\) 可随马赫数显著变化，<br>阻力未必与速率平方成正比。</p>
           </div>
         </div>
       </div>
