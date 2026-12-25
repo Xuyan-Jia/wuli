@@ -1,3 +1,4 @@
+import {bindRecoil} from './recoil.js';
 import {bindDrift} from './drift.js';
 import {bindDome} from './dome.js';
 import {bindWire} from './wire.js';
@@ -72,6 +73,7 @@ createSlides().then(deck=>{
   bindWire(deck);
   bindDome(deck);
   bindDrift(deck);
+  bindRecoil(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;
