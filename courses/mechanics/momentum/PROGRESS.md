@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P03，§4.4 待发布（选学）。下一页衔接原课件第 42 页，用小车上的摆球对照水平方向动量守恒。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P04，§4.4 待发布（选学）。下一页衔接原课件第 43–44 页，区分相对速度与对地速度。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -233,3 +233,9 @@
 原课件第 41 页。由等速条件推得共同速度，再求弹簧最大压缩量。末步按两体相对运动解析解慢放，速度、弹簧长度与能量条同步，播放到脱离即止。
 
 参考 [双车压缩弹簧视频](https://www.youtube.com/watch?v=5kekD9016I4)、[Walter Fendt 碰撞模拟](https://www.walter-fendt.de/html5/phen/collision_en.htm)、[MoMA 收藏的 SK 4/10](https://www.moma.org/collection/works/2649) 与 [Kinetismus 动态艺术展](https://www.kunsthallepraha.org/files/kinetismus-eng.pdf)。取仪器刻度、线材形变与可暂停观察的设计思路，图形与动画均原创，离线运行。
+
+## §4.3 P04　摆球向左落，小车往哪走？
+
+原课件第 42 页。先判断方向，再在最低点联立水平动量与机械能方程，最后改变车球质量比，对比位移。地面系中球心走椭圆弧。各次实验对齐系统初始质心的水平坐标。时间由能量积分反解，非匀速扫角。
+
+参照 [摆车实验视频](https://www.youtube.com/watch?v=KDUqxEVM4uQ)、[myPhysicsLab 车摆模拟](https://www.myphysicslab.com/pendulum/cart-pendulum-en.html)、[Cartpole Balance](https://cuyo.ai/engineering/cartpole) 的运动观察与交互方式，取 [Calder《Spider》](https://www.moma.org/collection/works/81431) 的悬挂线条和 [施莱默舞台造型](https://germanhistorydocs.org/en/weimar-germany-1918-1933/oskar-schlemmer-triadic-ballet-costumes-from-the-revue-wieder-metropol-1926.pdf) 的几何色块。无驱动、无阻尼，离线原创图形。

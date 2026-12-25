@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./orbit.css">
 <link rel="stylesheet" href="./contact.css">
 <link rel="stylesheet" href="./press.css">
+<link rel="stylesheet" href="./carriage.css">
 </head>
 <body>
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -176,6 +177,59 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
   <aside class="notes">原课件第 41 页。地面惯性系，向右为正。小球视为质点，不计转动。弹簧右端固连滑块，左端与球只接触不粘连，理想弹性，无耗散。第一步先预测。第二步两根等长箭头表示共速，暂不显示数值。第三步用动量守恒确定共同速度。第四步用机械能守恒求最大压缩量。最后慢放至刚分开，观察弹簧恢复原长后小球反向，滑块继续向右。相对运动满足 x″ = −k(1/m+1/M)x，角频率 4 rad/s，接触时间 π/4 s。动画时间均匀放慢。刻线间距为 0.1 m。图上速度保留两位小数，能量以未舍入速度计算。</aside>
+</section>
+<section id="keep-4-3-04" data-step="0" data-background-color="#071729">
+  <div class="lesson-frame carriage">
+    <div class="or-folio"><span>第四章　冲量和动量</span><span>§4.3　质点系动量守恒定律</span></div>
+    <h1>摆球向左落，小车往哪走？</h1>
+    <svg class="cg-stage" viewBox="0 0 780 542" role="img" aria-label="地面视角，金色摆球由水平位置释放，悬点固定在可自由移动的蓝色小车上">
+      <defs>
+        <radialGradient id="cg-brass" cx=".29" cy=".2" r=".84">
+          <stop stop-color="#fffde0"/><stop offset=".32" stop-color="#ffce6d"/><stop offset=".7" stop-color="#e36a29"/><stop offset=".93" stop-color="#843629"/><stop offset="1" stop-color="#ffc265"/>
+        </radialGradient>
+        <linearGradient id="cg-paint" x2=".1" y2="1">
+          <stop stop-color="#b8faff"/><stop offset=".1" stop-color="#65cde3"/><stop offset="1" stop-color="#24668b"/>
+        </linearGradient>
+        <pattern id="cg-ruler" width="60" height="32" patternUnits="userSpaceOnUse"><path d="M1 0v24M13 0v8M25 0v8M37 0v8M49 0v8" stroke="#8ab9cc" stroke-width="2"/></pattern>
+        <g id="cg-roller"><circle r="25" fill="#0d2336" stroke="#9ae3ef" stroke-width="5"/><circle r="8" fill="#aeeffa"/></g>
+      </defs>
+      <path d="M10 510H770" stroke="#c3ecf7" stroke-width="3"/>
+      <rect x="10" y="512" width="760" height="28" fill="url(#cg-ruler)"/>
+      <g id="cg-cart">
+        <path d="M-132 441Q-92 88 0 76Q92 88 132 441" stroke="#497990" stroke-width="8" fill="none"/>
+        <use href="#cg-roller" x="-119" y="481"/><use href="#cg-roller" x="119" y="481"/>
+        <rect x="-177" y="428" width="354" height="46" rx="15" fill="url(#cg-paint)" stroke="#b5faff" stroke-width="2"/>
+        <path d="M-146 451H-47M47 451H146" stroke="#0b4564" stroke-width="3"/>
+        <text y="466" fill="#062037">M</text>
+      </g>
+      <path id="cg-trace" stroke="#ffca7d" stroke-width="4" stroke-dasharray="5 10" fill="none"/>
+      <path id="cg-string" stroke="#fff0c9" stroke-width="4"/>
+      <circle id="cg-pin" cy="76" r="12" stroke="#94ecff" stroke-width="5" fill="#0a2336"/>
+      <text id="cg-length" fill="#ffefcc">L</text>
+      <g id="cg-ball"><circle r="40" fill="url(#cg-brass)"/><text y="13" fill="#431e11">m</text></g>
+      <g id="cg-arrows">
+        <path d="M340 376H158" stroke="#ffcd81" stroke-width="6"/><path d="M136 376L163 364V388Z" fill="#ffcd81"/>
+        <path d="M578 451H625" stroke="#8ae3ff" stroke-width="6"/><path d="M646 451L622 439V463Z" fill="#8ae3ff"/>
+        <text x="208" y="354" fill="#ffcd81">v</text><text x="610" y="425" fill="#8ae3ff">V</text>
+      </g>
+    </svg>
+    <div class="cg-copy">
+      <div><strong>从静止释放</strong><span>小车在光滑水平轨道上，<br>长为 \(L\) 的轻绳初始水平。</span><span>摆球第一次到达最低点时，<br>车和球各向哪边运动？</span></div>
+      <div><strong>只看水平方向</strong><span>车和球组成系统。重力和轨道<br>支持力都沿竖直方向。</span><span>\(P_x=MV_x+mv_x=0\)</span><span>球向左运动，车就向右运动。</span></div>
+      <div><strong>在最低点，两者都水平运动</strong><span>车向右，球向左。用对地速率<br>\(V\) 和 \(v\) 表示，有</span><span>\(MV=mv\)</span><span>\(\displaystyle mgL=\frac12 MV^2+\frac12 mv^2\)</span></div>
+      <div><strong>重力势能转化成了谁的动能？</strong><span>\(\displaystyle v=\sqrt{\frac{2MgL}{M+m}}\)</span><span>\(\displaystyle V=\frac{m}{M}v\)</span><span>当 \(M=3m\) 时，球的动能占<br>总动能的 \(\tfrac34\)，车占 \(\tfrac14\)。</span></div>
+      <div><strong>小车越重，移动得越远吗？</strong><span>到最低点时，车右移 \(\Delta X\)，<br>球左移 \(L-\Delta X\)。</span><span>\(M\Delta X=m(L-\Delta X)\)</span><span>\(\displaystyle \Delta X=\frac{mL}{M+m}\)</span><span>小车已移动　<output id="cg-dx"></output></span></div>
+    </div>
+    <div class="cg-foot">
+      <span>以地面为参考系，取 \(M=3m\)，忽略空气阻力和轴摩擦。</span>
+      <span>金色虚线是球心相对地面的轨迹。悬点随车移动。</span>
+      <span>球相对车的速率是 \(v+V\)，球对地的动能用 \(\tfrac12 mv^2\) 计算。</span>
+      <span>当 \(M\gg m\) 时，小车几乎不动，\(v\) 趋近于 \(\sqrt{2gL}\)。</span>
+      <div><button id="cg-play">播放</button><input id="cg-time" type="range" min="0" max="240" value="0" aria-label="从水平释放到最低点的时间进度"><button id="cg-end">最低点</button><button id="cg-home">复位</button><span>车质量</span><button data-mass="1">m</button><button data-mass="3">3m</button><button data-mass="9">9m</button></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
+  <aside class="notes">对应原课件第 42 页。小车含支架，轮子只作示意，不计转动惯量。支架位于摆动平面后方。先猜方向，再观察第二步下降途中的水平分量，勿以竖直方向动量守恒列式。轻绳拉力是内力，球和车之间交换能量，系统机械能守恒。第三、四步图按 M=3m 绘制，箭头为对地速度。最低点绳竖直，球相对车水平向左。末步将水平动量方程对时间积分，球对地位移为 ΔX−L，故 MΔX+m(ΔX−L)=0。切换质量后重新释放。动画只演示第一次下降，时间等比例放慢，金线标示地面系轨迹。以 L 为长度单位，对地轨迹的水平半轴为 M/(M+m)，竖直半轴为 1。</aside>
 </section>
 </div></div>
 <script type="module" src="./orbit.js"></script>
