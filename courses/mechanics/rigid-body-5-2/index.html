@@ -1,13 +1,106 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>§5.2 力矩　刚体绕定轴转动微分方程 · 悟理</title>
-<link rel="stylesheet" href="../../../shared/themes/home.css">
-<link rel="stylesheet" href="../rigid-body/pending.css">
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>§5.2 力矩　刚体绕定轴转动微分方程 · 悟理</title>
+  <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../shared/themes/optics.css">
+  <link rel="stylesheet" href="./door.css">
 </head>
-<body><main class="page-width">
-<p class="eyebrow">第五章　 /　 §5.2　 ·　 课件待发布</p>
-<h1><span>力矩</span><span>刚体绕定轴转动微分方程</span></h1>
-<p>推门时，用力的大小相同，推在什么位置、朝哪个方向最容易把门推开？</p>
-<a class="course-action" href="../rigid-body/index.html#sections-title">← 回到第五章目录</a>
-</main></body></html>
+<body>
+<a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section class="cover" id="rb-5-2-01" data-background-color="#092230" data-step="0">
+  <div class="door-scene">
+    <svg id="door-sunset" viewBox="0 0 1600 900" role="img" aria-label="一扇向室内打开的木门，落日从门外的湖面照入">
+      <defs>
+        <linearGradient id="door-wall"><stop stop-color="#071923"/><stop offset=".6" stop-color="#15394a"/><stop offset="1" stop-color="#204351"/></linearGradient>
+        <linearGradient id="door-sky" x2="0" y2="1"><stop stop-color="#438698"/><stop offset=".47" stop-color="#ffcd83"/><stop offset="1" stop-color="#ff7551"/></linearGradient>
+        <linearGradient id="door-lake" x2="0" y2="1"><stop stop-color="#e99364"/><stop offset=".55" stop-color="#956459"/><stop offset="1" stop-color="#233f4d"/></linearGradient>
+        <linearGradient id="door-leaf"><stop stop-color="#391f22"/><stop offset=".95" stop-color="#93412c"/><stop offset="1" stop-color="#f39b57"/></linearGradient>
+        <linearGradient id="door-light" x2=".2" y2="1"><stop stop-color="#fff1a5"/><stop offset="1" stop-color="#ea824b"/></linearGradient>
+        <radialGradient id="door-brass" cx=".3" cy=".22" r=".8"><stop stop-color="#fff7c9"/><stop offset=".47" stop-color="#f5aa50"/><stop offset="1" stop-color="#833b21"/></radialGradient>
+        <clipPath id="door-window"><path d="M912 115H1342V703H912Z"/></clipPath>
+      </defs>
+      <path fill="url(#door-wall)" d="M0 0H1600V900H0Z"/>
+      <path fill="#091d29" d="M0 692H1600V900H0Z"/>
+      <path d="M745 693H1600" stroke="#42616a" stroke-width="3"/>
+      <path fill="#071924" d="M841 694V70H1385V695Z"/>
+      <path fill="#b76638" d="M1376 685V82H873V94H1362V697Z"/>
+      <g clip-path="url(#door-window)">
+        <path fill="url(#door-sky)" d="M900 100H1350V510H900Z"/>
+        <circle cx="1272" cy="380" r="45" fill="#fff5bd"/>
+        <path fill="#a65e50" d="M921 492L1042 450 1079 461 1130 444 1156 449 1227 407 1273 420 1360 381V510H900Z"/>
+        <path fill="#674450" d="M900 451L1013 470 1041 467 1114 490 1162 472 1205 463 1266 437 1318 450 1360 434V510H900Z"/>
+        <path fill="url(#door-lake)" d="M900 492H1350V704H900Z"/>
+        <g id="door-reflections"></g>
+        <path d="M1211 315q12 -5 20 4 4 -13 18 -16M1214 276q9 -2 14 4 6 -9 16 -10" fill="none" stroke="#573939" stroke-width="4"/>
+      </g>
+      <path fill="#ffb854" d="M1342 115L1362 94V696L1342 703Z"/>
+      <path fill="url(#door-light)" d="M937 703H1342L1580 900H320Z"/>
+      <path fill="#122c36" d="M887 696L1198 831 800 900H320L934 701Z"/>
+      <path fill="#130f1a" d="M884 105L1190 12 1204 14V827L1187 834 884 700Z"/>
+      <path fill="url(#door-leaf)" d="M885 109L1187 18V826L885 697Z"/>
+      <path d="M1187 18V826" stroke="#ffca70" stroke-width="5"/>
+      <path d="M919 148L1144 94V401L919 399ZM919 452L1144 463V742L919 662Z" fill="#341c20" fill-opacity=".34" stroke="#b45e35" stroke-width="4"/>
+      <path d="M934 393V165L1142 114M934 665V470L1142 485" fill="none" stroke="#391e21" stroke-width="8"/>
+      <path d="M887 206V258M887 551V603" stroke="#efb462" stroke-width="12"/>
+      <ellipse cx="1143" cy="447" rx="22" ry="29" fill="#442127"/>
+      <circle cx="1130" cy="432" r="22" fill="url(#door-brass)"/>
+    </svg>
+    <p id="door-section">§ 5.2</p>
+    <h1 id="door-title">力矩</h1>
+    <p id="door-sub">刚体绕定轴转动微分方程</p>
+    <p id="door-question">用同样大的力，<br>怎样推，门最容易转动？</p>
+  </div>
+  <p id="door-running">悟理　 /　 第五章　刚体力学基础　动量矩</p>
+  <div class="door-lab">
+    <div class="door-near">
+      <h2 id="door-position">推在哪里？</h2>
+      <p id="door-first">俯视一扇宽 \(0.80\,\mathrm m\) 的门。<br>始终垂直门面推，力为 \(10\,\mathrm N\)。</p>
+      <p id="door-guide">把作用点从门中央移到门边，<br>看看力矩变成原来的几倍。</p>
+      <p id="door-perp">力矩大小　\(M=Fr\)</p>
+    </div>
+    <div class="door-angle">
+      <h2 id="door-way">推在门边就够了吗？</h2>
+      <p id="door-second">仍用 \(10\,\mathrm N\) 的力推门边。<br>让推力逐渐指向门轴。</p>
+      <p id="door-arm">门轴到力的作用线的垂直距离<br>叫作<b>力臂</b>，记作 \(d\)。</p>
+      <p id="door-rule">力矩大小　\(M=Fd\)</p>
+    </div>
+    <p id="door-value" aria-live="polite"></p>
+    <svg id="door-plan" viewBox="0 0 830 650" role="img" aria-label="门的俯视图，左端为门轴，橙色箭头表示推力，青色线段表示力臂">
+      <path d="M143 529V27A502 502 0 0 1 645 529Z" fill="#183b46"/>
+      <path d="M143 27A502 502 0 0 1 645 529" stroke="#84a3a6" stroke-dasharray="9 10" stroke-width="3" fill="none"/>
+      <path d="M143 529V27" stroke="#547481" stroke-width="3"/>
+      <path class="turn-mark" d="M143 386A143 143 0 0 1 270 463" stroke="#91aeb2" stroke-width="3" fill="none"/>
+      <path class="turn-mark" d="M143 386l31 -10 -5 24Z" fill="#91aeb2"/>
+      <path d="M22 510H141V558H22M670 510H808V558H670" fill="#607883"/>
+      <rect x="143" y="511" width="502" height="36" fill="#b46439" stroke="#ffcc78" stroke-width="3"/>
+      <path d="M149 521H642" stroke="#f1ad60" stroke-width="5"/>
+      <path id="door-normal" d="M645 529V167" stroke="#bacecf" stroke-dasharray="7 10" stroke-width="3"/>
+      <path id="door-sector" fill="#ffcf84" fill-opacity=".17" stroke="#ffcf84" stroke-width="2"/>
+      <path id="door-line" stroke="#ffca91" stroke-dasharray="12 9" stroke-width="4"/>
+      <path id="door-distance" stroke="#69f5dc" stroke-width="8"/>
+      <path id="door-square" stroke="#69f5dc" stroke-width="4" fill="none"/>
+      <path id="door-force" fill="#ff964d" stroke="#4e2723" stroke-width="2"/>
+      <circle id="door-point" cy="529" r="12" fill="#fff2ca"/>
+      <circle cx="143" cy="529" r="19" fill="#081f28" stroke="#ffda92" stroke-width="6"/>
+      <text x="98" y="612">门轴</text>
+      <text id="door-f">F</text>
+      <text id="door-d"></text>
+    </svg>
+    <div id="door-control" data-no-advance>
+      <label for="door-slider" id="door-label">距门轴</label>
+      <input id="door-slider" type="range" min="40" max="80" value="40">
+      <output for="door-slider" id="door-reading"></output>
+    </div>
+    <p id="door-foot"></p>
+  </div>
+  <div class="door-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">先请学生做推门的手势，再俯视门扇。忽略摩擦和其他阻力矩，门起初静止，推力保持水平。第二步把作用点移到门边，力矩从 4 增至 8 牛米。第三步从垂直推开始，偏转 60 度时力臂又是 0.40 米，与垂直推门中央效果相同。偏转 90 度时，作用线穿过门轴，力矩为零。滑块读数是相对门面法线的偏角，并非位矢与力的夹角。</aside>
+</section>
+</div></div>
+<script type="module" src="./door.js"></script>
+</body></html>
