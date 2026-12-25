@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./door.css">
+  <link rel="stylesheet" href="./spanner.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -100,6 +101,74 @@
   </div>
   <div class="door-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">先请学生做推门的手势，再俯视门扇。忽略摩擦和其他阻力矩，门起初静止，推力保持水平。第二步把作用点移到门边，力矩从 4 增至 8 牛米。第三步从垂直推开始，偏转 60 度时力臂又是 0.40 米，与垂直推门中央效果相同。偏转 90 度时，作用线穿过门轴，力矩为零。滑块读数是相对门面法线的偏角，并非位矢与力的夹角。</aside>
+</section>
+<section class="cover" id="rb-5-2-02" data-background-color="#f5efdf" data-step="0">
+  <p id="sp-folio">第五章　 /　 § 5.2　力矩</p>
+  <div class="sp-intro">
+    <h2 id="sp-title">沿原路反向用力</h2>
+    <p id="sp-prompt">在扳手的同一点 \(A\)，<br>沿原作用线把力反向，<br>保持力的大小不变。</p>
+    <p id="sp-ask">力臂变了吗？<br>螺母的转动趋势呢？</p>
+    <p id="sp-answer" aria-live="polite"></p>
+  </div>
+  <div class="sp-size">
+    <h2 id="sp-arm">力臂从哪里量？</h2>
+    <p id="sp-def">从 \(O\) 向力的作用线作垂线。<br>垂线段的长度就是力臂 \(d\)。</p>
+    <p id="sp-angle">\(\vec r=\overrightarrow{OA}\)，与 \(\vec F\) 的夹角为 \(\alpha\)。</p>
+    <p id="sp-sin">\(d=r\sin\alpha\)</p>
+    <p id="sp-mod">\(M=Fd=rF\sin\alpha\)</p>
+    <p id="sp-reading"></p>
+  </div>
+  <div class="sp-vector">
+    <h2 id="sp-cross">力对点的力矩</h2>
+    <p id="sp-equation">\(\vec M_O=\vec r\times\vec F\)</p>
+    <p id="sp-hand">右手四指从 \(\vec r\) 沿较小的夹角<br>弯向 \(\vec F\)，拇指指向 \(\vec M_O\)。</p>
+    <p id="sp-result" aria-live="polite"></p>
+    <p id="sp-end">力反向，力矩大小不变，<br>方向相反。</p>
+  </div>
+  <svg id="sp-plate" viewBox="0 0 900 690" role="img" aria-label="俯视扳手。螺母中心为 O，施力点为 A。橙色箭头是力，蓝绿色线段是力臂。">
+    <defs>
+      <linearGradient id="sp-alloy" x2="0" y2="1">
+        <stop stop-color="#55372d"/><stop offset=".09" stop-color="#ebb467"/><stop offset=".21" stop-color="#ffe4a1"/><stop offset=".44" stop-color="#c88940"/><stop offset=".54" stop-color="#9b592d"/><stop offset=".86" stop-color="#f9cb79"/><stop offset="1" stop-color="#714328"/>
+      </linearGradient>
+      <linearGradient id="sp-steel" x2=".8" y2="1"><stop stop-color="#f3eddb"/><stop offset=".37" stop-color="#9ba8a7"/><stop offset=".64" stop-color="#546470"/><stop offset="1" stop-color="#304552"/></linearGradient>
+      <pattern id="sp-knurl" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V10" stroke="#613616" stroke-width="4"/></pattern>
+      <path id="sp-shape" d="M223 283 Q252 313 314 310L643 301C716 299 716 391 643 389L314 380Q252 377 223 407A96 96 0 1 1 223 283Z"/>
+    </defs>
+    <g fill="none" stroke="#c8bda6" stroke-width="2">
+      <circle cx="150" cy="345" r="131"/><circle cx="150" cy="345" r="144" stroke-width="10" stroke-dasharray="2 10.566"/>
+      <path d="M150 157V533M0 345H900" stroke-dasharray="14 10"/>
+    </g>
+    <use href="#sp-shape" transform="translate(3 10)" fill="#523929" stroke="#392922" stroke-width="3"/>
+    <use href="#sp-shape" fill="url(#sp-alloy)" stroke="#563821" stroke-width="4"/>
+    <path d="M288 323L628 315Q670 315 670 345T628 375L288 367Q251 345 288 323Z" fill="#ffd692" stroke="#77401f" stroke-width="3"/>
+    <path d="M518 319L635 316Q668 316 668 345T635 374L518 371Z" fill="url(#sp-knurl)"/>
+    <circle cx="150" cy="345" r="78" fill="#70421d" stroke="#ffda86" stroke-width="5"/>
+    <path d="M78 345L114 283H186L222 345 186 407H114Z" fill="url(#sp-steel)" stroke="#1d333e" stroke-width="4"/>
+    <circle cx="150" cy="345" r="46" fill="#f7efd8" stroke="#203743" stroke-width="5"/>
+    <path id="sp-action" stroke="#a44a34" stroke-width="3" stroke-dasharray="13 9"/>
+    <path id="sp-distance" stroke="#007568" stroke-width="7"/>
+
+    <path id="sp-radius" d="M150 340H546V329L580 345 546 361V350H150Z" fill="#142f43"/>
+    <path id="sp-wedge" fill="none" stroke="#163549" stroke-width="4"/>
+    <path id="sp-force" d="M-7 0V-188H-23L0 -235 23 -188H7V0Z" fill="#cf421e" stroke="#8b281b" stroke-width="2"/>
+    <path id="sp-right" stroke="#007568" stroke-width="4" fill="none"/>
+    <circle cx="600" cy="345" r="12" fill="#fff8ea" stroke="#932913" stroke-width="4"/>
+    <circle id="sp-center" cx="150" cy="345" r="8" fill="#0b3544"/>
+    <g id="sp-mark" stroke="#007568" stroke-width="7"><circle cx="150" cy="345" r="30" fill="#fff4df"/><path id="sp-symbol"/></g>
+    <text x="46" y="258">O</text><text id="sp-A" x="601" y="439">A</text>
+    <text id="sp-F">F</text><text id="sp-r" x="348" y="411">r</text>
+    <text id="sp-d">d</text><text id="sp-alpha">α</text>
+    <text id="sp-data" x="450" y="650">r = 0.30 m　 F = 10 N</text><g id="sp-dim"><path d="M150 514V585M600 514V585M150 558H600" stroke="#495e68" stroke-width="2"/>
+      <path d="M150 558l25 -8v16ZM600 558l-25 -8v16Z" fill="#495e68"/>
+      <text x="375" y="616">0.30 m</text>
+    </g>
+  </svg>
+  <div id="sp-controls" data-no-advance>
+    <button type="button" id="sp-flip">反向施力</button>
+    <label id="sp-range">夹角 <input id="sp-input" aria-label="位矢与力的夹角" type="range" min="0" max="180" step="15" value="120"><output id="sp-degrees" for="sp-input"></output></label>
+  </div>
+  <div class="sp-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">把扳手固定在图示姿态，分两次比较。先让学生用手势预测，不讨论螺纹旋向。取 OA 为 0.30 米，力为 10 牛。第二步沿 OA 正向的延长线量夹角，比较 60 度和 120 度，再试 90 度及两个共线位置。力矩单位是牛米。第三步点表示箭头朝向我们，叉表示箭尾朝向我们。反向后，力与位矢的夹角从 120 度变成 60 度。零力矩没有方向。这里求的是对点的力矩，下一页再讨论对轴的力矩。</aside>
 </section>
 </div></div>
 <script type="module" src="./door.js"></script>
