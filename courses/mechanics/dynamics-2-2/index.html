@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./belt.css">
   <link rel="stylesheet" href="./haul.css">
   <link rel="stylesheet" href="./fluid.css">
+  <link rel="stylesheet" href="./solar.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -848,6 +849,65 @@
             <p id="fl-sound">声速为 \(c\)，马赫数 \(M=v/c\)。<br>接近声速时，前方波面变密。</p>
             <p id="fl-shock">跨声速时，空气压缩效应显著，<br>局部激波可使阻力迅速增大。</p>
             <p id="fl-limit">此时 \(C_{\rm D}\) 可随马赫数显著变化，<br>阻力未必与速率平方成正比。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-2-11" data-background-color="#080d19" aria-label="从太阳看四种基本相互作用">
+    <div class="solar" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <div class="fragment" data-fragment-index="3"></div>
+      <div class="sol-view" data-no-advance data-prevent-swipe>
+        <canvas id="sol-art" width="1700" height="1800" role="img" aria-label="太阳与日冕环示意"></canvas>
+        <p id="sol-caption"></p>
+        <div class="sol-lab">
+          <div><button id="sol-layer">看太阳内部</button></div>
+          <div><label for="sol-dist">质子间距</label><input id="sol-dist" type="range" min="1" max="2" value="1.5" step=".1"><output id="sol-r"></output></div>
+          <div><button id="sol-quark">看核子内的夸克</button></div>
+          <div><button id="sol-before">反应前</button><button id="sol-after">反应后</button></div>
+          <div><button id="sol-again">比较作用范围</button></div>
+        </div>
+      </div>
+      <div class="sol-copy">
+        <p id="sol-tag">§ 2.2　四种基本相互作用</p>
+        <h2 id="sol-title">太阳为什么能持续发光？</h2>
+        <div class="sol-steps">
+          <div>
+            <h3 id="sol-grav">引力　<span>聚集物质</span></h3>
+            <p id="sol-cloud">引力使星际气体向内聚集。<br>气体收缩，核心升温，最终<br>达到氢核聚变所需的高温。</p>
+            <p id="sol-balance">今天的太阳内部，引力向内，<br>压强差产生的合力向外，<br>两者近乎平衡。</p>
+          </div>
+          <div>
+            <h3 id="sol-em">电磁相互作用　<span>阻碍靠近</span></h3>
+            <p id="sol-charge">电力和磁力同属电磁相互作用。<br>两个质子都带正电，彼此排斥。<br>相距越近，电斥力越大。</p>
+            <p id="sol-coulomb">\(F_{\rm e}=k_{\rm e}\dfrac{e^2}{r^2}\)</p>
+            <p id="sol-tunnel">即使在高温的太阳核心，质子也<br>主要靠量子隧穿进入核力范围。</p>
+          </div>
+          <div>
+            <h3 id="sol-strong">强相互作用　<span>束缚核子</span></h3>
+            <p id="sol-confine">强相互作用把夸克束缚在<br>质子和中子等粒子中。</p>
+            <p id="sol-residual">核力是强相互作用的剩余效应。<br>核力在飞米尺度上能把一个质子<br>和一个中子束缚成氘核。</p>
+            <p id="sol-puzzle">可最初是两个质子。中子从哪来？</p>
+          </div>
+          <div>
+            <h3 id="sol-weak">弱相互作用　<span>转变粒子</span></h3>
+            <p id="sol-pp">在质子–质子链的第一步，弱作用<br>使其中一个质子转变为中子。</p>
+            <p id="sol-reaction">\(p+p\longrightarrow{}^{2}\mathrm H+e^++\nu_e\)</p>
+            <p id="sol-products">生成氘核，同时放出正电子<br>和电子中微子。</p>
+            <p id="sol-energy">整条反应链把氢转化为氦，<br>减少的静质量对应释放的能量。</p>
+          </div>
+          <div>
+            <h3 id="sol-test">辨认基本相互作用</h3>
+            <p id="sol-query" aria-live="polite"></p>
+            <div class="sol-answers" data-no-advance>
+              <button>引力</button><button>电磁相互作用</button>
+              <button>强相互作用</button><button>弱相互作用</button>
+            </div>
+            <output id="sol-feedback" aria-live="polite"></output>
+            <button id="sol-next" data-no-advance>下一问</button>
           </div>
         </div>
       </div>

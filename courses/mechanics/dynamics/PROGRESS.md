@@ -304,3 +304,15 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 4. 声源相对静止空气向右运动，取以声源为原点的坐标系，等时间隔发出的球面波在截面上呈圆形。改变马赫数即切换不同匀速运动情形。这是扰动传播的几何示意，不能用来计算激波强度或阻力。跨声速时阻力系数随马赫数变化，原课件的三次方关系不作普遍定律。
 
 教学参考 [佛罗里达大学斯托克斯阻力推导](https://web.mae.ufl.edu/uhk/STOKESDRAG.pdf)、[Taylor 低雷诺数实验影片](https://www.youtube.com/watch?v=rA6T83FKuE8)、[NASA 球体阻力](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-of-a-sphere/)、[NASA 声波交互](https://www.grc.nasa.gov/www/k-12/airplane/sndwave.html) 和 [NASA 相似参数](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/similarity-parameters-2/)。图像构思参考 [Abbott 的水波摄影](https://www.moma.org/collection/works/45285) 和 [APS 流体运动展](https://www.aps.org/apsnews/2024/12/gallery-fluid-motion-davinci)。全部图形和动画由本页代码绘制，无外部运行依赖。
+
+### §2.2 P11　太阳为什么能持续发光？
+
+对应原课件第 43–45 页。以太阳串联四种基本相互作用。各步是同一现象的不同物理侧面，强作用与弱作用两幅图不代表先后独立发生的反应。图形用于辨认对象，不按比例描绘量子态。
+
+1. 引力使气体聚集、收缩升温。切入太阳内部，比较同一个小体积元所受的引力与压强差合力。当前太阳近似流体静力平衡。中心发光区域及剖面色带均为示意。
+2. 正电荷之间有电斥力。以参考间距 r₀ 为单位，按库仑反平方关系调节两箭头。只显示电斥力，不计等离子体屏蔽。量子隧穿使质子有机会接近到核力作用范围。
+3. 区分色相互作用与核子间的剩余强作用。核力在适当距离能束缚质子和中子，极近距离有强排斥。按钮展示质子 uud、中子 udd 的价夸克组成，不表示内部只有三个粒子。
+4. 质子–质子链首步生成氘核、正电子和电子中微子。弱作用使一个上夸克变成下夸克。这是结合与转化共同发生的过程，不能拆成自由质子先独自衰变。首步概率很低，限制太阳消耗氢的速率。相较之下，自由中子 β⁻ 衰变产生质子、电子和电子反中微子。
+5. 用一轮口头配对收束本节。弹性力、摩擦力和黏滞阻力均涉及原子分子间的电磁作用与量子效应。比较作用范围时区分长程、核力的飞米量级与弱作用的约 10⁻¹⁸ m。原讲义未指定粒子状态和测量尺度，不把四种作用的强度写成四个固定的牛顿数。
+
+资料参考 [美国能源部强相互作用](https://www.energy.gov/science/doe-explainsthe-strong-force)、[弱相互作用](https://www.energy.gov/science/doe-explainsthe-weak-force)、[核子间作用](https://websites.umich.edu/~ners311/CourseLibrary/Lecture10.pdf)、[OpenStax 力程比较](https://openstax.org/books/physics/pages/23-1-the-four-fundamental-forces)、[质子链动画](https://astro.unl.edu/classaction/animations/sunsolarenergy/fusion01.html)、[隧穿与太阳聚变](https://web2.ph.utexas.edu/~vadim/Classes/2021f/WKB.pdf) 和 [Particle Adventure](https://particleadventure.org/color.html)。太阳的纹理和层次借鉴 [NASA 日冕环影像](https://science.nasa.gov/photojournal/stretched-loops/) 与 [Sonia Delaunay 的 Solar Prism](https://www.nga.gov/artworks/93265-solar-prism)。全部图像由本页程序绘制，无外部素材依赖。下一页转入 §2.3 牛顿运动定律的应用。
