@@ -1,3 +1,4 @@
+import {mountFold} from './fold.js';
 import {mountBeats} from './beats.js';
 import {mountBounds} from './bounds.js';
 import {mountLoom} from './loom.js';
@@ -76,4 +77,5 @@ sync();
 mountLoom(deck);
 mountBounds(deck);
 mountBeats(deck);
+mountFold(deck);
 document.documentElement.removeAttribute('data-wuli-startup');
