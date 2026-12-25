@@ -17,3 +17,9 @@
 - [OpenStax](https://openstax.org/books/college-physics/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes) 与 [UPV 视频](https://www.youtube.com/watch?v=u_jldaMMr_o) 参考路径依赖的讲解。
 - [P–V Pathfinder](https://phy-tea.com/en/sim/pv-paths) 和 [PV Diagram Simulator](https://physicsfundamentalsinfo.com/labs/pv-diagram-simulator) 启发固定端点、调整中间过程的目标挑战。
 - [MoMA 阿尔伯斯色彩作品](https://www.moma.org/collection/works/79438/) 与 [瓦特示功器](https://collection.sciencemuseumgroup.org.uk/objects/co51439) 启发以同一坐标框内的冷暖矩形比较功，并用斜纹识别选中区域。
+
+## P04　同温升下的热容
+教材第166页 §8.4.3、原课件热容页。两缸内径相同，右缸按绝对温度比计算高度。独立绘制矢量实验，离线运行。
+- [伊利诺伊大学讲义](https://courses.physics.illinois.edu/phys213/fa2012/lectures/lecture3.pdf) 与 [理想气体热容视频](https://www.youtube.com/watch?v=mlKuqiKcUA8) 用于比较热与功。
+- [PhET 气体性质](https://phet.colorado.edu/en/simulations/gas-properties) 的约束控制改为双缸同步调温，固定粒子数。
+- [Isotype](https://isotyperevisited.org/2012/08/introduction.php) 的重复图形与等尺度比较用于表现气体密度。

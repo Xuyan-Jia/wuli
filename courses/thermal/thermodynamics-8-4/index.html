@@ -7,7 +7,8 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./relax.css">
 <link rel="stylesheet" href="./work.css">
-<link rel="stylesheet" href="./paths.css"></head>
+<link rel="stylesheet" href="./paths.css">
+<link rel="stylesheet" href="./heat.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-4-01" data-relax="0">
@@ -231,6 +232,60 @@
 </div>
 <div id="pa-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">教材第165页图8.3及式（8.10）、（8.11）。借鉴习题册第4题的同端点比较，另设等压、等容路径，非原题数据。定量理想气体，封闭，只有准静态体积功，忽略整体机械能变化。两个端点均有 pV=300 J，故温度相同；对理想气体，内能变化在此特例中均为零。热量为净吸热量，等容降压段放热。一般同端点的内能变化相同，不一定为零。两条线都是从 M 到 N，不组成实际循环。可追问上一页等温路径的329.6 J为何介于二者之间。挑战先降压、再膨胀、再降压。</aside>
+</section>
+<section id="th-8-4-04" data-phase="0">
+<div id="hc-tag">§ 8.4　准静态过程中的功和热量　 /　热容</div>
+<h1 id="hc-title">升高相同的温度，哪一缸吸热更多？</h1>
+<div id="hc-lab">
+<svg viewBox="0 0 810 440" role="img" aria-label="左缸锁定活塞，右缸承受恒定外压。虚线表示初始活塞底面。">
+<defs>
+<linearGradient id="hc-brass"><stop stop-color="#85421e"/><stop offset=".17" stop-color="#ffa956"/><stop offset=".37" stop-color="#ffe7ad"/><stop offset=".8" stop-color="#be612c"/><stop offset="1" stop-color="#773a22"/></linearGradient>
+<linearGradient id="hc-glass"><stop stop-color="#87d1cb"/><stop offset=".18" stop-color="#e6ffef"/><stop offset=".7" stop-color="#b7e8db"/><stop offset="1" stop-color="#62b2b0"/></linearGradient>
+<pattern id="hc-ruler" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H24M0 6H10" stroke="#96c1bb" stroke-width="2"/></pattern>
+<g id="hc-tube">
+<path d="M0 56V360H252V56" stroke="url(#hc-glass)" stroke-width="11" fill="none"/>
+<path d="M-11 54H11M241 54H263" stroke="#c6e0d7" stroke-width="5"/>
+<rect x="267" y="60" width="24" height="300" fill="url(#hc-ruler)"/>
+<rect x="-16" y="366" width="284" height="13" fill="url(#hc-brass)"/>
+<path d="M20 392h212M20 402h212M20 412h212" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="hc-piston">
+<rect width="240" height="22" x="6" y="-22" fill="url(#hc-brass)"/>
+<path d="M6 -5H246M6 -16H246" stroke="#673922" stroke-width="3"/>
+<path d="M66 -22L80 -58H172L186 -22Z" fill="url(#hc-brass)"/>
+<circle cx="126" cy="-58" r="11" stroke="#edb677" stroke-width="5" fill="#103541"/>
+</g>
+</defs>
+<g transform="translate(72 0)">
+<g id="hc-vgas"></g><use href="#hc-tube"/><use href="#hc-piston" y="156"/>
+<path d="M-21 145H35M217 145H273" stroke="#fff3c9" stroke-width="11"/>
+<circle cy="145" r="10" fill="#de6337"/><circle cx="252" cy="145" r="10" fill="#de6337"/>
+</g>
+<g transform="translate(464 0)">
+<g id="hc-pgas"></g><use href="#hc-tube"/><use href="#hc-piston" id="hc-free" y="156"/>
+<path id="hc-start" d="M5 156H246" stroke="#ffdfae" stroke-width="3" stroke-dasharray="10 6"/>
+<path id="hc-up" fill="none" stroke="#ffb771" stroke-width="5"/>
+</g>
+</svg>
+<div id="hc-labels"><span>等容 · 活塞锁定</span><span>等压 · 负载恒定</span></div>
+</div>
+<div id="hc-copy">
+<div><h2>两缸从同一状态出发</h2><p>各装 1 mol 同种理想气体，<br>从 300 K 缓慢加热到 360 K。</p><p>左缸的体积不变。<br>右缸的活塞会怎样运动？</p></div>
+<div><h2>右缸还要对外做功</h2><p>理想气体的内能只取决于温度。<br>两缸的内能增量相同。</p><p>\(Q_V=\Delta E\)</p><p>\(Q_p=\Delta E+p\,\Delta V\)</p></div>
+<div><h2>摩尔热容</h2><p>在指定过程中，1 mol 物质<br>升温 1 K 所需的热量。</p><p>\(Q=nC\,\Delta T=mc\,\Delta T\)</p><p>按物质的量计，用摩尔热容 \(C\)。<br>按质量计，用比热容 \(c\)。</p></div>
+<div><h2>多吸收了多少热量？</h2><p>\(Q_p-Q_V=p\,\Delta V=nR\,\Delta T\)</p><p>选择两缸共同的终温</p>
+<div id="hc-options" data-no-advance><button>330 K</button><button>360 K</button><button>390 K</button></div>
+<p id="hc-answer" aria-live="polite"></p></div>
+</div>
+<div id="hc-nav" data-no-advance><button>初态</button><button>加热</button><button>热容</button><button>调节终温</button></div>
+<div id="hc-foot">
+<p>只考虑体积功。两缸升温相同，吸收的热量也一定相同吗？</p>
+<p>等压膨胀时，气体推动活塞上升。多吸收的热量恰好等于它对外做的功。</p>
+<p>热容近似不变时用上式。理想气体的定压摩尔热容 \(C_p\) 大于定容摩尔热容 \(C_V\)。</p>
+<p>1 mol 理想气体每升高 1 K，等压过程比等容过程多吸热约 8.31 J。</p>
+</div>
+<div id="hc-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">先让学生指出变量。与上页不同，末温相同但末态不同。封闭系统，无摩擦，恒定外压含活塞和负载，忽略整体机械能变化。等压 V/V₀=T/300 K，等容 p/p₀=T/300 K。理想气体内能只依赖温度是下节要考察的结论。点阵仅示意粒子数与密度。热容随温度变化时，沿给定过程 δQ=nC dT，积分求热量。C 的单位 J/(mol·K)，c 的单位 J/(kg·K)。本例用 R=8.314 J/(mol·K)，热量差取至整数焦耳。一般物质不能直接套用理想气体热量差。</aside>
 </section>
 </div></div>
 <script type="module" src="./relax.js"></script></body></html>
