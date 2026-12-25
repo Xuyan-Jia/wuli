@@ -1,0 +1,27 @@
+#mv-6-1-23{--fk-font:"Songti SC","Noto Serif CJK SC",serif;color:#fff4d9;background:radial-gradient(ellipse at 18% 47%,#16414b,#0b202b 65%);font:40px/1.48 Georgia,"Times New Roman",var(--fk-font)}
+#mv-6-1-23 header{position:absolute;left:64px;top:39px;font-size:29px;color:#b1d3ce}
+#mv-6-1-23 h1{position:absolute;left:62px;top:84px;font:700 63px/1.35 var(--fk-font)}
+#mv-6-1-23 .fk23-art{position:absolute;left:20px;top:178px;width:830px;height:555px}
+#mv-6-1-23 .fk23-page{position:absolute;left:885px;top:179px;width:672px}
+#mv-6-1-23 h2{font:700 46px/1.5 var(--fk-font);padding-bottom:17px;border-bottom:2px solid #689797}
+#mv-6-1-23 .fk23-page p,#mv-6-1-23 .fk23-choices{margin-top:28px}
+#mv-6-1-23 .fk23-gold,#fk23-comment{color:#ffd07a}
+#mv-6-1-23 .fk23-eq{color:#7df3de;font-size:43px}
+#mv-6-1-23 footer{margin-top:27px;color:#e5ddcb;font-size:40px}
+#mv-6-1-23 button{font:38px/1.5 var(--fk-font);cursor:pointer;border:2px solid #cfb37e;color:#ffdc9a;background:none;padding:0 17px}
+#mv-6-1-23 button:hover,#mv-6-1-23 button[aria-pressed=true]{background:#ffdc9a;color:#103139}
+#mv-6-1-23 .fk23-choices button{width:162px;margin-right:23px}
+#mv-6-1-23 .fk23-tools{position:absolute;top:746px;left:54px;display:flex;gap:18px;align-items:center}
+#fk23-time{width:187px;text-align:center;font-size:35px}
+#fk23-clock{width:290px;accent-color:#ffd37d;cursor:pointer}
+#mv-6-1-23 .fk23-scale{position:absolute;top:824px;left:59px;color:#b1d3ce;font-size:32px}
+#mv-6-1-23 .fk23-page>div,#mv-6-1-23:not([data-pick="wait"]) #fk23-pair,
+#mv-6-1-23[data-pick="wait"] :is(#fk23-hand,#fk23-drop,#fk23-v,.fk23-tools),
+#mv-6-1-23:not([data-pick="plus"]) #fk23-eq3,
+#mv-6-1-23[data-beat="0"] footer,#mv-6-1-23[data-pick="wait"] footer,#mv-6-1-23[data-pick="minus"] footer{display:none}
+#mv-6-1-23[data-beat="0"] .fk23-page>div:first-child,
+#mv-6-1-23[data-beat="1"] .fk23-page>div:nth-child(2),
+#mv-6-1-23[data-beat="2"] .fk23-page>div:nth-child(3),
+#mv-6-1-23[data-beat="3"] .fk23-page>div:nth-child(4){display:block}
+#mv-6-1-23[data-beat="3"] .fk23-page p,#mv-6-1-23[data-beat="3"] .fk23-choices{margin-top:20px}
+#mv-6-1-23[data-beat="3"] footer{margin-top:20px}

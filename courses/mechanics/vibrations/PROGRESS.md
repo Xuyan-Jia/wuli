@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P22 已制作。已选想想看 6.14 第二问。下一页建议结合教材例 6.6 从音叉尖端的初始状态确定初相和运动方程。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
+§6.1 P01–P23 已制作。已选想想看 6.14 第二问及教材例 6.6。下一页建议用两个同频旋转矢量讨论相位差，衔接 §6.2。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
 
 ## 对照资料
 
@@ -175,3 +175,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 118 页图 6.7(b)，想想看 6.14 第二问。P09 从求导引出相位差，本页从端点的切向速度和向心加速度出发。切换箭尾位置时三条独立标尺上的水平分量不变。最后由速度符号在两个候选点中选出初相，按逆时针方向读图。
 
 参考 [GeoGebra 单位圆互动图](https://www.geogebra.org/m/QeWCAmWD)、[UPV 运动学演示](https://www.youtube.com/watch?v=jqpSkWQAzq8) 和 [Phase Match](https://ludo.prismtic.com/sim/phase-match/) 的预测与验证方式。借鉴[包豪斯档案馆海报](https://www.bauhaus.de/en/discover/article/our-history-part-4-a-statement-with-a-message-the-poster-collection/)和[阿尔伯斯色彩研究](https://www.nga.gov/artworks/55903-interaction-color)，用暖白底和三色箭头区分物理量。所有几何与交互在本节独立实现。
+
+## P23　从音叉尖端的运动读出初相
+
+教材第 118–119 页例 6.6。先指明右叉齿尖端、正方向和零点，再分别讨论正向过零、负端点、正半振幅向左三个初态。末步先只显示两个候选位置，再用速度判别。振幅统一以毫米表示。慢放中叉齿反向弯曲为示意，位移、速度、相位、模拟时间共用题给的运动方程。
+
+参考[宾州州立大学振型动画](https://www.acs.psu.edu/drussell/Demos/TuningFork/fork-modes.html)、[音叉慢动作](https://www.youtube.com/watch?v=1SLMovzIw6E)、[GeoGebra 振子](https://www.geogebra.org/m/Hr33B5Bt)及[爱荷华大学课堂演示](https://instructional-resources.physics.uiowa.edu/3d4630-tuning-fork-motion)。取材于[剑桥惠普尔博物馆](https://www.whipplemuseum.cam.ac.uk/explore-whipple-collections/acoustics/lissajous-tuning-forks-standardisation-musical-sound)及[科学博物馆馆藏音叉与底座](https://collection.sciencemuseumgroup.org.uk/objects/co5935)的金属光泽和支架比例。图形与交互均为独立实现，无外部媒体依赖。
