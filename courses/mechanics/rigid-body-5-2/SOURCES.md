@@ -59,3 +59,9 @@
 - 随课资料第 44–45 页。取同心薄环，教师备注补充极坐标面积元。图中选区按面积比开方确定分界半径，同一块圆盘始终保持总质量与面密度不变。
 - [MIT 8.01 · Moment of Inertia of a Disc](https://www.youtube.com/watch?v=BPnbq6BobdA)、[大学物理 · 刚体转动惯量的计算](https://www.bilibili.com/video/BV1B741127Lr/) 和 [SimPHY · Moment of Inertia by Integration](https://simphy.org/simulation/moment-of-inertia-by-integration-rods-discs-spheres-and-more) 用于比较取元和积分演示。本页先猜等质量内外两部分的贡献，再通过可变积分上限解释结果。
 - [National Gallery of Art · Kenneth Noland, The Clown](https://www.nga.gov/artworks/55603-clown) 启发同心色带的组织。原创 SVG 用金色表示选区，青色表示其余部分。薄环宽度示意放大。无外部媒体依赖。
+
+## P11 · 同一根轻绳，两侧张力相等吗？
+
+- 随课课件第 46–49 页。沿用 P10 均匀圆盘的惯量。选取重力差力矩大于阻力矩的参数，阻力矩取非负大小。第三步以圆盘和接触弧上的轻绳为整体，只画对轴有矩的作用。
+- 参考 [MIT 8.01 · Atwood Machine](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/31-4-worked-example-atwood-machine/)、[阿特伍德機演示](https://www.youtube.com/watch?v=JN543HEA1d8) 和 [Newton’s Playground](https://www.newtonsplayground.com/atwood)。将轮质量与轴摩擦拆成两个独立开关，分别检验张力差的来源。
+- [Science Museum Group · Breton Frères 阿特伍德机](https://collection.sciencemuseumgroup.org.uk/objects/co145680/atwood-machine-by-breton-freres)、[USF 仪器版画](https://etc.usf.edu/clipart/73000/73000/73000_atwood.htm) 与 [MoMA · La Marche des machines](https://www.moma.org/collection/works/299915) 用于研究竖向机架、轮缘细部和机械运动的节奏。原创矢量绘制，刻线仅为示踪标记。滑轮角位移与重物位移用同一时间参数计算，无外部媒体依赖。

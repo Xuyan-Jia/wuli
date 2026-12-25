@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./pivot.css">
   <link rel="stylesheet" href="./balance.css">
   <link rel="stylesheet" href="./annulus.css">
+  <link rel="stylesheet" href="./atwood.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -536,6 +537,51 @@
   </div>
   <div class="ann-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">先让学生估计外环的贡献。两部分等质量，分界半径约为总半径的 0.707 倍。第二步取同心薄环，环上各点到轴的距离相同。环宽在图中放大。也可把环切成小扇形，面积元为 r dr dθ，角度从零积到 2π 就得到环面积。等宽的环越靠外，周长越大，质量正比于半径，再乘轴距平方，贡献正比于半径的三次方。第三步只积到分界线，内盘半径变小，面密度仍由整盘决定。第四步用整盘减去内盘。质量各半时内盘贡献四分之一，外环贡献四分之三。拖动滑块只改变选取范围，圆盘本身始终不变。若外环仅占质量的四分之一，它仍贡献 43.75%。</aside>
+</section>
+<section class="cover" id="rb-5-2-11" data-background-color="#f5efdd" data-step="0">
+  <p id="at-folio">第五章　 /　 § 5.2　刚体绕定轴转动微分方程</p>
+  <h2 id="at-title">同一根轻绳，两侧张力相等吗？</h2>
+  <svg id="at-machine" viewBox="0 0 680 690" role="img" aria-label="阿特伍德机。左侧轻物体上升，右侧重物体下降，轮缘与轻绳无相对滑动。"></svg>
+  <div class="at-a">
+    <p id="at-name">阿特伍德机</p>
+    <p id="at-model">定滑轮是质量为 \(M\)、半径为 \(R\)<br>的均匀圆盘。轻绳不可伸长，<br>与轮缘之间无滑动。</p>
+    <p id="at-drive">\(m_2&gt;m_1\)，右侧重物加速下降。<br>轴的阻力矩大小为 \(\tau_f\)。</p>
+    <p id="at-ask">左、右两段绳，哪一段拉得更紧？</p>
+  </div>
+  <div class="at-b">
+    <p id="at-linear">两块重物的平动</p>
+    <p id="at-sign">各自沿加速度方向取正。</p>
+    <p id="at-left">左侧　\(T_1-m_1g=m_1a\)</p>
+    <p id="at-right">右侧　\(m_2g-T_2=m_2a\)</p>
+    <p id="at-link">绳长不变，两物体的加速度<br>大小相同，方向相反。</p>
+  </div>
+  <div class="at-c">
+    <p id="at-torque">滑轮的定轴转动</p>
+    <p id="at-clock">取顺时针为正，轴摩擦阻碍转动。</p>
+    <p id="at-rot">\((T_2-T_1)R-\tau_f=J\alpha\)</p>
+    <p id="at-rolling">无滑动　\(a=R\alpha\)</p>
+    <p id="at-gap">\(\displaystyle T_2-T_1=\frac{J}{R^2}a+\frac{\tau_f}{R}&gt;0\)</p>
+    <p id="at-reveal">右段更紧，张力差提供驱动力矩。</p>
+  </div>
+  <div class="at-d">
+    <p id="at-combine">联立平动与转动方程</p>
+    <p id="at-disk">\(\displaystyle J=\frac12 MR^2\)，故 \(\displaystyle \frac J{R^2}=\frac M2\)</p>
+    <p id="at-acc">\(\displaystyle a=\frac{(m_2-m_1)g-\tau_f/R}{m_1+m_2+M/2}\)</p>
+    <p id="at-tensions">\(T_1=m_1(g+a)\)<br>\(T_2=m_2(g-a)\)</p>
+    <p id="at-explain">圆盘转动使分母多出半个轮质量。</p>
+  </div>
+  <div class="at-e">
+    <p id="at-numbers">\(m_1=2\,\mathrm{kg}\)　\(m_2=3\,\mathrm{kg}\)　\(R=0.2\,\mathrm m\)</p>
+    <p id="at-gravity">取 \(g=10\,\mathrm{m/s^2}\)，从静止释放。</p>
+    <div id="at-controls" data-no-advance>
+      <div><button id="at-inertia" aria-pressed="true">轮质量 2 kg</button><button id="at-friction" aria-pressed="true">阻力矩 0.2 N·m</button></div>
+      <output id="at-data" aria-live="polite"></output>
+      <div><button id="at-play">释放</button><input id="at-time" aria-label="释放后时间，单位秒" type="range" min="0" max="0.5" step="0.005" value="0"><output id="at-watch"></output></div>
+    </div>
+    <p id="at-test">依次关掉两个条件，比较两侧张力。</p>
+  </div>
+  <div class="at-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">先遮住推导，请学生判断轻绳是否必然处处等张力。这里假定右侧已向下加速，重力差产生的力矩大于恒定阻力矩。绳与轮缘接触处有切向作用力，两侧自由绳段各自张力均匀。第二步只看重物，箭头示意方向。第三步以轮和包在轮缘上的轻绳为整体，图中仅画对轴有矩的作用。支持力和轮重不产生轴向力矩。绳不打滑使切向加速度等于绳的加速度。第四步把平动方程相加，代入张力差。角加速度为 a/R。末步点按轮质量和阻力矩可分别切换为零，按释放或拖动时间观察前半秒。零轮质量是忽略转动惯量的理想极限，图形仍保留。两个条件都关闭时两侧张力均为 24 牛，加速度为每二次方秒 2 米。可追问为什么两物体质量接近时适合用这种装置研究缓慢的匀加速运动，以及阻力矩会带来怎样的测量误差。</aside>
 </section>
 </div></div>
 <script type="module" src="./door.js"></script>
