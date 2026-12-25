@@ -1,3 +1,4 @@
+import {bindTwins} from "./twins.js";
 import {bindPairs} from "./pairs.js";
 import {bindGrain} from "./grain.js";
 import {bindHandwheel} from "./handwheel.js";
@@ -54,3 +55,4 @@ bindSpanner(deck);
 bindHandwheel(deck);
 bindGrain(deck);
 bindPairs(deck);
+bindTwins(deck);

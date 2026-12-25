@@ -1,0 +1,25 @@
+#rb-5-2-06{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;color:#17374a;background:#f6f2e5;font:42px/1.42 var(--face);overflow:hidden}
+#rb-5-2-06 :is(h2,p),#twin-instruments,#twin-controls,#twin-vote{position:absolute;left:78px}
+#twin-folio{top:44px;letter-spacing:2px;font-size:25px}
+#rb-5-2-06 h2{top:92px;font:600 70px/1.22 var(--face)}
+#twin-set,#twin-rule,#twin-given{top:185px;font-size:40px}
+#rb-5-2-06 #twin-instruments{left:0;top:241px;width:1600px;height:465px}
+#twin-instruments text{font:44px KaTeX_Main,serif;fill:#143648}
+#twin-instruments .twin-name{font:600 58px var(--face)}
+#twin-instruments .twin-data{font:44px KaTeX_Main,serif;fill:#9c371b}
+#twin-vote,#twin-controls{display:flex;align-items:center;gap:19px;top:737px}
+#rb-5-2-06 button{font:40px var(--face);padding:7px 21px;border-radius:6px;background:transparent;color:#17374a;border:2px solid #164255;cursor:pointer}
+#rb-5-2-06 button[aria-pressed=true],#rb-5-2-06 #twin-play{background:#133e4b;color:#fff6dc}
+#rb-5-2-06 #twin-hint{top:744px;left:675px;font-size:40px;color:#964021}
+#rb-5-2-06 #twin-sum{left:78px;top:738px;font-size:44px;color:#993716}
+#rb-5-2-06 #twin-compare{left:850px;top:713px;width:660px;font-size:40px}
+#rb-5-2-06 #twin-controls{top:704px;left:382px}
+#twin-time{width:343px;accent-color:#bd4221;cursor:pointer;height:50px}
+#twin-clock{font:44px KaTeX_Main,serif;width:147px}
+#twin-end{top:790px;width:1444px;text-align:center;font-size:40px;color:#00645a}
+.twin-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-2-06:not([data-step="0"]) .twin-a,
+#rb-5-2-06:not([data-step="1"]) .twin-b,
+#rb-5-2-06:not([data-step="2"]) :is(.twin-c,#twin-controls){display:none}
+#twin-instruments .twin-data{font-size:40px}
+#rb-5-2-06 #twin-controls{left:420px}

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./handwheel.css">
   <link rel="stylesheet" href="./grain.css">
   <link rel="stylesheet" href="./pairs.css">
+  <link rel="stylesheet" href="./twins.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -357,6 +358,45 @@
   </div>
   <div class="pair5-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">第一步从轴的正端俯视。滑块选择不同高度的一对质量元，箭头为它们之间的内力。比较各自的半径与共用的力臂。力臂为零时，两力矩分别为零。这里采用教材中各对内力沿两点连线的质点模型；仅等大反向而不共线的两力可以构成力偶。第二步图中仅示意三对。外力矩需把所有外力对同一固定轴的力矩按正负相加。第三步在惯性系中取固定轴，刚体的转动惯量恒定。从静止开始，合外力矩为正负 4 牛米时，一秒后角位移分别为正负 1 弧度。零合外力矩只表示角速度不变。</aside>
+</section>
+<section class="cover" id="rb-5-2-06" data-background-color="#f6f2e5" data-step="0">
+  <p id="twin-folio">第五章　 /　 § 5.2　刚体绕定轴转动微分方程</p>
+  <div class="twin-a">
+    <h2 id="twin-title">哪根杆先转过直角？</h2>
+    <p id="twin-set">两根轻杆从静止出发，合外力矩相同且恒定。每个配重均视为质量 \(2\,\mathrm{kg}\) 的质点。</p>
+    <div id="twin-vote" data-no-advance><button>甲先到</button><button>乙先到</button><button>同时到</button></div>
+    <p id="twin-hint" aria-live="polite">比较配重到转轴的距离。</p>
+  </div>
+  <div class="twin-b">
+    <h2 id="twin-inertia">质量一样，转动惯量呢？</h2>
+    <p id="twin-rule">转轴过杆的中点，垂直纸面。两端配重各为 \(m\)，它们到轴的距离都是 \(r\)。</p>
+    <p id="twin-sum">\(J_z=mr^2+mr^2=2mr^2\)</p>
+    <p id="twin-compare">配重到轴的距离加倍，<br>转动惯量变为原来的四倍。</p>
+  </div>
+  <div class="twin-c">
+    <h2 id="twin-law">甲先转过直角</h2>
+    <p id="twin-given">两杆的合外力矩均为 \(M_z=1\,\mathrm{N\cdot m}\)。由 \(\alpha=M_z/J_z\)，甲的角加速度是乙的四倍。</p>
+    <p id="twin-end">合外力矩相同时，转动惯量越大，角速度改变得越慢。</p>
+  </div>
+  <svg id="twin-instruments" viewBox="0 0 1600 465" role="img" aria-label="俯视甲乙两根轻杆，红色端从水平向右开始逆时针转动。甲的配重到转轴的距离是乙的一半。">
+    <defs>
+      <linearGradient id="twin-ivory" x2=".3" y2="1"><stop stop-color="#fffef5"/><stop offset="1" stop-color="#e9ddc8"/></linearGradient>
+      <linearGradient id="twin-metal" x2="0" y2="1"><stop stop-color="#092838"/><stop offset=".38" stop-color="#446478"/><stop offset=".6" stop-color="#13374a"/><stop offset="1" stop-color="#082536"/></linearGradient>
+      <radialGradient id="twin-coral" cx=".34" cy=".22" r=".81"><stop stop-color="#ffb077"/><stop offset=".53" stop-color="#dc542a"/><stop offset="1" stop-color="#8b301d"/></radialGradient>
+      <radialGradient id="twin-jade" cx=".34" cy=".22" r=".81"><stop stop-color="#8cd4c2"/><stop offset=".53" stop-color="#197d77"/><stop offset="1" stop-color="#08434a"/></radialGradient>
+    </defs>
+    <path d="M800 44V423" stroke="#ccbea4" stroke-width="2"/>
+    <g id="twin-left" transform="translate(271 229)"></g>
+    <g id="twin-right" transform="translate(1043 229)"></g>
+  </svg>
+  <div id="twin-controls" data-no-advance>
+    <button id="twin-play">播放</button>
+    <input id="twin-time" aria-label="共同经过的时间" type="range" min="0" max="100" value="0">
+    <output id="twin-clock" for="twin-time"></output>
+    <button id="twin-reset">复位</button>
+  </div>
+  <aside class="notes">甲乙不是同一根杆在运动中移动配重。每次实验均先锁紧两个配重，从静止开始。忽略杆和轴的转动惯量，合外力矩已计入所有外力，方向垂直纸面向外。选项用于预测，第三步拖动时间，观察红色一端是否越过正上方。甲乙转动惯量分别为 0.25 和 1 千克平方米，角加速度分别为 4 和 1 弧度每二次方秒。角位移等于二分之一乘角加速度乘时间平方，甲在约 0.886 秒时转过直角，乙需约 1.772 秒。画面只演示第一秒。可追问若平动时合外力相同，两杆质心加速度有何差别？</aside>
+  <div class="twin-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
 </section>
 </div></div>
 <script type="module" src="./door.js"></script>
