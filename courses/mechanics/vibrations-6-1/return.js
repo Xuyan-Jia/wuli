@@ -1,3 +1,4 @@
+import {mountCompound} from './compound.js';
 import {mountPendulum} from './pendulum.js';
 import {mountMean} from './mean.js';
 import {mountTwice} from './twice.js';
@@ -108,4 +109,5 @@ mountEnergy(deck);
 mountTwice(deck);
 mountMean(deck);
 mountPendulum(deck);
+mountCompound(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

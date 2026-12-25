@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="./twice.css">
   <link rel="stylesheet" href="./mean.css">
   <link rel="stylesheet" href="./pendulum.css">
+  <link rel="stylesheet" href="./compound.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -1048,6 +1049,92 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 115–116 页例 6.4，式 6.14–6.16。第一步画出在右侧 35° 静止释放的瞬间，拉力大小 mg cos θ。第二步展示 5°，只保留泰勒展开的一次项。第三步按释放看两种模型。第四步预置 60°，暂停在 2.25 T₀，此时线性模型过平衡位置，非线性摆仍在右侧。切换角度保持同一时刻。周期差按 (T−T₀)/T₀ 计。5° 是教材示例，允许摆角取决于精度要求。演示采用无量纲时间，播放时每个小角度周期用 4 秒。两只摆是同一单摆的两种数学描述。</aside>
+</section>
+<section id="mv-6-1-19" data-background-color="#f5f0e3" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　19　　 复摆</header>
+  <h1>圆盘和细环，谁先完成一次往返？</h1>
+  <svg class="cp-art" viewBox="0 0 870 540" role="img" aria-label="同质量、同半径的均匀圆盘和细环，分别绕过边缘且垂直于盘面的固定水平轴摆动。">
+    <defs>
+      <linearGradient id="cp-bronze" x1="0" y1=".2" x2="1" y2=".8"><stop stop-color="#9a3e1d"/><stop offset=".32" stop-color="#dc7733"/><stop offset=".57" stop-color="#f2a94f"/><stop offset="1" stop-color="#bd5223"/></linearGradient>
+      <linearGradient id="cp-patina" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#093740"/><stop offset=".52" stop-color="#218783"/><stop offset="1" stop-color="#0c5358"/></linearGradient>
+      <radialGradient id="cp-pin" cx=".3" cy=".23" r=".8"><stop stop-color="white"/><stop offset=".35" stop-color="#eac895"/><stop offset=".69" stop-color="#7a492d"/><stop offset="1" stop-color="#362b23"/></radialGradient>
+      <pattern id="cp-grain" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(24)"><path d="M0 0V7" stroke="#6b220e" stroke-opacity=".2" stroke-width="2"/></pattern>
+    </defs>
+    <g id="cp-pair">
+      <path d="M58 69H812" stroke="#1c3940" stroke-width="6"/>
+      <g stroke="#7e948c" stroke-dasharray="7 8" stroke-width="2"><path d="M225 69V435M640 69V435M30 239H844"/></g>
+      <g id="cp-disk">
+        <circle cy="170" r="170" fill="url(#cp-bronze)" stroke="#9c401c" stroke-width="3"/>
+        <circle cy="170" r="165" fill="url(#cp-grain)" stroke="#ffd98a" stroke-width="2"/>
+        <path d="M0 0V340" stroke="#fff2c9" stroke-width="4"/>
+        <circle cy="170" r="11" fill="#fff4cd" stroke="#783319" stroke-width="4"/>
+      </g>
+      <g id="cp-hoop">
+        <circle cy="170" r="170" stroke="url(#cp-patina)" stroke-width="18" fill="none"/>
+        <circle cy="170" r="165" stroke="#8cbfb2" stroke-width="2" fill="none"/>
+        <path d="M0 0V340" stroke="#00696a" stroke-dasharray="9 7" stroke-width="4"/>
+        <circle cy="170" r="11" fill="#fff9ec" stroke="#00696a" stroke-width="4"/>
+      </g>
+      <g fill="url(#cp-pin)" stroke="#392b25" stroke-width="2"><circle cx="225" cy="69" r="14"/><circle cx="640" cy="69" r="14"/></g>
+      <g text-anchor="middle" font-size="42"><text x="225" y="480" fill="#963716">均匀圆盘</text><text x="640" y="480" fill="#065c5f">均匀细环</text>
+        <text id="cp-a" x="225" y="530" fill="#963716"/><text id="cp-b" x="640" y="530" fill="#065c5f"/>
+      </g>
+    </g>
+    <g id="cp-diagram">
+      <circle cx="510" cy="258" r="210" fill="url(#cp-bronze)" stroke="#903816" stroke-width="3"/>
+      <circle cx="510" cy="258" r="205" fill="url(#cp-grain)" stroke="#ffe2a1" stroke-width="2"/>
+      <path d="M190 76.135H414" stroke="#213c42" stroke-width="6"/>
+      <path d="M405 76.135V490M510 76.135V258" stroke="#382d26" stroke-width="3" stroke-dasharray="9 8"/>
+      <path d="M405 76.135L510 258" stroke="#fffae8" stroke-width="5"/>
+      <path d="M405 189.135A113 113 0 0 0 461.5 174" fill="none" stroke="#392620" stroke-width="3"/>
+      <path d="M405 62V22M510 62V22M405 36H510M510 36H589" stroke="#184a4b" stroke-width="3"/>
+      <path d="M507 258V391H496L510 419L524 391H513V258Z" fill="#0b3942"/>
+      <circle cx="405" cy="76.135" r="14" fill="url(#cp-pin)"/>
+      <circle cx="510" cy="258" r="9" fill="#fffcde" stroke="#193d40" stroke-width="3"/>
+      <g font-size="43" font-style="italic" fill="#102f36"><text x="308" y="126">O</text><text x="531" y="263">C</text><text x="465" y="161">h</text><text x="421" y="228">θ</text><text x="540" y="399">mg</text><text x="607" y="39">h sin θ</text></g>
+    </g>
+  </svg>
+  <div class="cp-foot">
+    <div>悬点到质心的距离都是 \(R\)。</div>
+    <div>重力的力臂为 \(h\sin\theta\)（图示位置）。</div>
+    <div>\(J_C\) 为绕质心处平行轴的转动惯量。</div>
+    <div data-no-advance><button id="cp-play">释放</button><input id="cp-time" type="range" min="0" max="3000" value="0" aria-label="按圆盘周期调节时间"><output id="cp-read"></output><button id="cp-reset">复位</button></div>
+  </div>
+  <div class="cp-page">
+    <div>
+      <h2>先猜一猜</h2>
+      <p>质量都是 \(m\)，半径都是 \(R\)。<br>转轴过边缘，垂直于摆动平面。</p>
+      <p>都向右偏 \(5^\circ\)，同时静止释放。<br>忽略阻力和轴摩擦。</p>
+      <div data-no-advance id="cp-vote"><button>圆盘先</button><button>同时</button><button>细环先</button></div>
+      <p id="cp-hint"></p>
+    </div>
+    <div>
+      <h2>从质点到刚体</h2>
+      <p>刚体在重力作用下绕固定水平轴<br>摆动，构成复摆。</p>
+      <p>质心为 \(C\)，\(OC=h\)。<br>绕过 \(O\) 的轴，转动惯量为 \(J\)。</p>
+      <p class="cp-key">\(J\ddot\theta=-mgh\sin\theta\)</p>
+      <p>小角度下，\(\sin\theta\approx\theta\)，</p>
+      <p>\(\ddot\theta+\dfrac{mgh}{J}\theta=0\)</p>
+    </div>
+    <div>
+      <h2>重力矩相同，转动惯量呢？</h2>
+      <p>\(\omega_0^2=\dfrac{mgh}{J},\quad T=2\pi\sqrt{\dfrac{J}{mgh}}\)</p>
+      <p>平行轴定理给出（\(h=R\)）</p>
+      <p>\(J=J_C+mR^2\)</p>
+      <p class="cp-key">圆盘　\(J_1=\tfrac12mR^2+mR^2\)</p>
+      <p class="cp-teal">细环　\(J_2=mR^2+mR^2\)</p>
+      <p>质量分布越靠外，\(J_C\) 越大。</p>
+    </div>
+    <div>
+      <h2>圆盘先完成一次往返</h2>
+      <p class="cp-key">圆盘　\(T_1=2\pi\sqrt{\dfrac{3R}{2g}}\)</p>
+      <p class="cp-teal">细环　\(T_2=2\pi\sqrt{\dfrac{2R}{g}}\)</p>
+      <p>\(\dfrac{T_2}{T_1}=\sqrt{\dfrac43}\approx1.155\)</p>
+      <p>相同摆角下，重力矩相同。<br>细环的角加速度绝对值较小。</p>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">原课件第 37 页。首步先投票，圆心标记为质心，细环的直径虚线仅为读角辅助线。第二步以圆盘示意一般复摆，放大偏角以辨认力臂，右偏为正，支点约束力对轴力矩为零。第三步 J_C 为绕过质心、平行于悬轴的轴的转动惯量。末步按 5° 小角度模型播放，时间以圆盘周期为单位，每个圆盘周期用 4 秒。先停在一个圆盘周期，再拖到三个周期，观察累计差异。图中细环线宽仅为显示需要。</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>

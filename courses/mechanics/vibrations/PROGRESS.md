@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P18 已制作。下一页建议从单摆过渡到复摆，再衔接能量法。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
+§6.1 P01–P19 已制作。下一页建议用教材例 6.5 讲能量法求固有频率。例 6.2、想想看 6.4 与学校习题第 1 题按教学需要选用。
 
 ## 对照资料
 
@@ -151,3 +151,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 吴百诗上册第 115–116 页例 6.4、式 6.14–6.16。右偏为正。第一步在释放瞬间对悬点取矩，第二步按弧度展开。第三、四步叠放非线性数值解和线性近似，保留相同的时间读数切换 5° 与 60°。最后一幕停在 2.25 个小角度周期，虚环恰在中线，金球仍偏右。用算术几何平均求周期比，同时用数值积分、能量守恒和首次过零时间检验。
 
 参考 [myPhysicsLab 单摆](https://myphysicslab.com/pendulum/pendulum-en.html)、[PhET 摆实验室](https://clixplatform.tiss.ac.in/phet/en/simulation/legacy/pendulum-lab.html) 和[大小角度对照动画](https://www.youtube.com/watch?v=1TR856BWAX0)。借鉴[史密森尼馆藏摆的照片](https://siarchives.si.edu/collections/siris_arc_398143)中的金属质感与[莫霍利–纳吉的空间构成](https://www.guggenheim.org/artwork/2987)中的虚实对照。傅科摆仅作外形参考，演示模型限定在竖直平面内。图形、动画、刻度均在本节本地生成。
+
+## P19　圆盘和细环，谁先完成一次往返？
+
+原课件第 37 页复摆。控制质量、半径、初始摆角和悬挂方式，只改变质量分布。先预测，再用转动定律、平行轴定理求出周期比。动画按小角度模型演示，在圆盘第一次回到起点时自动停下，可拖动到三个圆盘周期。注意相同摆角下比较重力矩，不能把同一时刻当作同一摆角。
+
+参考 [UFC 复摆虚拟实验](https://www.laboratoriovirtual.fisica.ufc.br/pendulo-fisico?lang=en)、[PASCO 复摆实验手册](https://cdn.pasco.com/product_document/Physical-Pendulum-Set-Manual-ME-9833.pdf)、[中央大学环摆演示](https://www.youtube.com/watch?v=OyUZVa66JKM) 与 [ComPADRE 复摆模拟](https://www.compadre.org/introphys/items/detail.cfm?ID=7244)。借鉴莫霍利–纳吉[《Circle Segments》](https://www.museothyssen.org/en/collection/artists/moholy-nagy-laszlo/circle-segments)中圆形与留白的关系，把质量分布的差异直接画成实面和空环。全部图形与联动均在本节实现。
