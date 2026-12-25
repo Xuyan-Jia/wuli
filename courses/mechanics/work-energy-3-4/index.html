@@ -1,13 +1,133 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§3.4 势能　机械能守恒定律 · 悟理</title>
-<link rel="stylesheet" href="../work-energy/chapter.css"></head>
-<body class="pending"><main>
-<a href="../work-energy/index.html#sections">← 返回第三章目录</a>
-<p class="label">§3.4　·　课件待发布</p>
-<h1>势能　机械能守恒定律</h1>
-<h2>摆线碰到一枚固定的钉子，摆动半径突然变小。摆球还能回到原来的高度吗？</h2>
-<details><summary>思考提示</summary><p>假设摆线始终绷紧，忽略阻力，碰钉时没有机械能损失。</p></details>
-</main></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./falls.css">
+</head>
+<body>
+<a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="we-3-4-01" data-fall="0" aria-label="保守力的功与势能差">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="falls" data-layout-unit>
+    <svg viewBox="0 0 840 900" role="img" aria-label="瀑布侧视示意图。水从水面上方六米的 A 到两米的 B，金色虚线标出选定的零势能面。">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#f8ce94"/><stop offset="1" stop-color="#fff4ce"/>
+        </linearGradient>
+        <linearGradient id="water" x2=".08" y2="1">
+          <stop stop-color="#e3f5dc"/><stop offset=".5" stop-color="#83d2c9"/><stop offset="1" stop-color="#278ba1"/>
+        </linearGradient>
+        <g id="fir">
+          <path d="M-3 0V-90H3V0ZM0-155L-19-98L-10-102L-31-62L-16-67L-39-23L-3-34L32-22L17-60L29-55L9-101L17-95Z"/>
+        </g>
+        <path id="mist" d="M-22 0Q-31-22-13-25Q-10-53 13-38Q33-40 30-21Q51-14 45 0Z"/>
+      </defs>
+      <rect width="840" height="900" fill="#164959"/>
+      <rect width="840" height="370" fill="url(#sky)"/>
+      <circle cx="621" cy="105" r="79" fill="#ed7445"/>
+      <path d="M0 121L95 66L171 119L210 100L357 173L523 92L598 145L630 134L712 167L840 90V353H0Z" fill="#b5b599"/>
+      <path d="M0 85L112 154L189 121L276 157L341 140L460 191L590 170L758 81L840 136V344H0Z" fill="#638d85"/>
+      <path d="M0 100L169 143L315 143L351 176H508L557 135L668 158L840 87V900H0Z" fill="#225761"/>
+      <g fill="none" stroke="#183f49" stroke-linecap="round">
+        <path stroke-width="5" d="M398 58q17-4 27 12q9-20 32-22M498 94q12-5 23 6q5-15 23-17"/>
+        <path stroke-width="4" d="M322 91q9-3 17 5q6-12 16-12"/>
+      </g>
+      <g fill="#123f4c">
+        <use href="#fir" transform="translate(71 150) scale(.73)"/>
+        <use href="#fir" transform="translate(133 172) scale(.49)"/>
+        <use href="#fir" transform="translate(171 161) scale(.65)"/>
+        <use href="#fir" transform="translate(748 143) scale(.85)"/>
+        <use href="#fir" transform="translate(812 121) scale(.67)"/>
+      </g>
+      <path d="M0 144L156 174L270 144L318 199L297 295L328 350L245 396L270 588L149 733L0 751ZM840 103L651 178L574 152L536 275L570 290L537 451L604 475L530 746L840 706Z" fill="#103744"/>
+      <path d="M0 379L136 321L238 360L170 438L187 457L144 583L0 653ZM840 248L683 291L627 417L750 390L655 613L840 560Z" fill="#29656a"/>
+      <path d="M0 448L107 377L57 528L119 497L0 677ZM840 324L731 516L840 455Z" fill="#164854"/>
+      <path d="M313 156Q418 151 535 158C473 237 525 584 568 801L261 801C345 572 364 235 313 156Z" fill="url(#water)"/>
+      <g id="streams" fill="none" stroke-linecap="round"></g>
+      <path d="M0 683L90 613L190 673L288 782H0ZM840 602L711 636L627 765L840 785Z" fill="#092e40"/>
+      <g fill="#0d3742">
+        <use href="#fir" transform="translate(136 716) scale(1.6)"/>
+        <use href="#fir" transform="translate(228 760) scale(1.2)"/>
+        <use href="#fir" transform="translate(670 718) scale(1.65)"/>
+        <use href="#fir" transform="translate(792 716) scale(2.2)"/>
+      </g>
+      <rect y="800" width="840" height="100" fill="#21758a"/>
+      <g fill="#c5ebdc" id="spray"></g>
+      <path d="M0 759L125 717L215 739L296 805H0ZM840 696L696 731L585 804H840Z" fill="#103743"/>
+      <path d="M0 841H214M356 860H665M219 815H515M578 828H805M54 885H339" stroke="#77c1c2" stroke-width="5"/>
+      <g id="datum">
+        <path d="M0 0H840" stroke="#133842" stroke-width="9"/>
+        <path d="M0 0H840" stroke="#ffcf60" stroke-width="5" stroke-dasharray="20 9"/>
+        <rect x="12" y="-27" width="184" height="54" rx="5" fill="#ffcf60"/>
+        <text x="104" y="14" class="datum-label">零势能面</text>
+      </g>
+      <g id="levels">
+        <path d="M208 200H418M208 600H418M275 200V600M263 217L275 200L287 217M263 583L275 600L287 583" fill="none" stroke="#fff5d6" stroke-width="4"/>
+        <text x="349" y="416">4 m</text>
+        <text x="260" y="179">6 m</text><text x="260" y="579">2 m</text>
+      </g>
+      <g id="points">
+        <circle cx="420" cy="200" r="17"/><circle cx="420" cy="600" r="17"/>
+        <text x="466" y="218">A</text><text x="466" y="618">B</text>
+      </g>
+      <g id="readings">
+        <rect x="570" y="160" width="228" height="80" rx="9"/><rect x="570" y="560" width="228" height="80" rx="9"/>
+        <text id="at-a" x="684" y="218"></text><text id="at-b" x="684" y="618"></text>
+      </g>
+    </svg>
+  </div>
+  <div class="fall-copy" data-layout-unit>
+    <header>§ 3.4　势能　机械能守恒定律 <span>01</span></header>
+    <article>
+      <h1>水落四米</h1>
+      <p>以潭面为高度起点。一团质量为 1 kg 的水从 A 落到 B，取 \(g=10\,\mathrm{m/s^2}\)。</p>
+      <p>重力是保守力。它做的功只取决于始末位置，与路径无关。</p>
+      <div class="fall-eq">\(A_g=mg(h_A-h_B)=40\,\mathrm J\)</div>
+      <p class="fall-key">能否只看两个位置各自的能量，就知道重力做了多少功？</p>
+    </article>
+    <article>
+      <h1>先选一个零点</h1>
+      <p>选定参考位置 O，令 \(E_p(O)=0\)。从 P 到 O，保守力所做的功就是系统在 P 处的势能。</p>
+      <div class="fall-eq">\(E_p(P)=A_{P\to O}^{\text{保}}\)</div>
+      <p>取 B 所在平面为零势能面。水与地球组成的系统在 A 处的重力势能为 40 J。</p>
+      <p class="fall-key">从 A 绕路到 B，重力做功会变吗？</p>
+    </article>
+    <article>
+      <h1>负号从哪里来？</h1>
+      <p>改取潭面上的 O 为零点。重力做功与路径无关，从 A 到 O 可经由 B。</p>
+      <div class="fall-eq">\(A_{A\to O}=A_{A\to B}+A_{B\to O}\)</div>
+      <div class="fall-eq">\(A_{A\to B}=E_p(A)-E_p(B)\)</div>
+      <p>势能增量按末值减初值计算。</p>
+      <div class="fall-key">\(A_{\text{保}}=-\Delta E_p\)</div>
+      <p>保守力做正功，势能就减少。</p>
+    </article>
+    <article>
+      <h1>重力势能怎么算？</h1>
+      <p>近地面取 \(g\) 为常量。向上为正，零势能面的高度为 \(h_0\)。</p>
+      <div class="fall-eq">\(E_p(h)=mg(h-h_0)\)</div>
+      <p>令零势能面与潭面重合，代入两点的高度。</p>
+      <div class="fall-eq">\(\Delta E_p=20\,\mathrm J-60\,\mathrm J=-40\,\mathrm J\)</div>
+      <p class="fall-key">零势能面高于 B 时，B 处的势能是正还是负？</p>
+    </article>
+    <article>
+      <h1>移动零势能面</h1>
+      <p>保持 A、B 不动，拖动滑杆。</p>
+      <div class="fall-control" data-layout-unit>
+        <label for="zero">零势能面高度 <output id="zero-label"></output></label>
+        <input type="range" id="zero" min="0" max="7" step="0.5" value="4" aria-label="零势能面高度，单位米">
+      </div>
+      <div class="fall-eq" id="difference"></div>
+      <p id="sign"></p>
+      <p class="fall-key">两处势能改变相同的量，势能差不变。重力始终做功 40 J。</p>
+    </article>
+  </div>
+</section>
+</div></div>
+<script type="module" src="./falls.js"></script>
+</body></html>
