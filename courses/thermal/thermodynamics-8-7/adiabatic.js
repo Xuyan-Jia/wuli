@@ -1,3 +1,4 @@
+import {bindPoisson} from './poisson.js';
 import {createSlides} from '../../../shared/components/slides.js';
 const deck=await createSlides();
 const root=document.getElementById('th-8-7-01'),el=id=>root.querySelector('#ad-'+id);
@@ -50,3 +51,5 @@ for(const b of el('vote').children)b.onclick=()=>{vote=b.textContent;go(b,1)};
 options.forEach((b,i)=>b.onclick=()=>{b.blur();show(i+1)});
 for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
 sync();
+
+bindPoisson(deck);
