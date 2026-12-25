@@ -17,3 +17,8 @@
 教材第172页式（8.37）和（8.38），延续 P03 初态。可逆绝热、定热容，矩形取中点压强，图上两端点按幂律计算。
 - [LearnChemE 活塞模拟](https://learncheme.github.io/demos/ReversibleAdiabaticExpansionCompressionWork/dist/)、[积分讲解](https://www.youtube.com/watch?v=k_7aA27MEqg) 与 [黎曼和演示](https://www.manim.academy/assets/riemann-sums) 启发逐次细分与反向压缩。
 - [瓦特示功器](https://collection.sciencemuseumgroup.org.uk/objects/co51439/watts-steam-engine-indicator) 和 [德劳内的 Colored Rhythm](https://www.metmuseum.org/art/collection/search/485826) 启发相邻色带的节奏。原创 SVG，无外部依赖。
+
+## P05 三条压缩路径
+精简版第八章第49页改编。原绝热点 Q 改记 D。用共同终态及全程曲线的高低比较内能增量与外界做功。图线和色带均为原创 SVG，末步能量条按 (1.30−1)/(5/3−1) 比例绘制。
+- [LearnChemE 压缩自测](https://learncheme.com/quiz-yourself/interactive-self-study-modules/reversible-irreversible-expansion-compression/reversible-irreversible-expansion-compression-quiz-yourself/)、[PV Diagram Engine](https://thelabgames.org/physics/pv-diagram-engine/) 及[多方压缩讲解](https://www.youtube.com/watch?v=5zG13oyeQfY) 用于设计先猜后验的交互。
+- [Bridget Riley, Current](https://www.moma.org/collection/works/79998) 与 [Albers, Interaction of Color](https://yalebooks.yale.edu/book/9780300179354/interaction-of-color/) 启发曲线间距和色带对比。
