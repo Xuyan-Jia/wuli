@@ -23,3 +23,9 @@
 - 吴百诗《大学物理》上册第 89–90 页，图 5.9 及式（5.21）前的单个质量元方程，随课资料第 30–31 页。切向分量取代三角函数记号，内力矩留到全体求和时再处理。
 - [MIT · 自然坐标系](https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/resources/definition-of-normal-and-tangential-coordinates/)、[Rotations, Part I: Dynamics of Rigid Bodies](https://www.youtube.com/watch?v=mx2P1_M-7UA) 与 [PhET · Torque](https://clixplatform.tiss.ac.in/phet/en/simulation/torque.html) 用于研究加速度的分解、单个质点到刚体的过渡及控制变量的切换。
 - [Centre Pompidou · Paysage au disque](https://www.centrepompidou.fr/en/ressources/oeuvre/cGbREG) 启发了盘面冷暖色块的处理。色带是盘面涂装，虚线表示两个不同半径。全部图形按本页参数自绘，不加载第三方媒体。
+
+## P05 · 从内力矩相消到定轴转动定律
+
+- 吴百诗《大学物理》上册第 89–90 页式（5.21）至（5.23）与随课资料第 31–32 页。先在同一转轴下比较一对共线内力，再对全部质量元求和。采用教材的质点模型，强调共线条件。
+- [MIT 8.01SC · Internal Torques Cancel in Pairs](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/31-1/) 与 [PhET · Torque](https://clixplatform.tiss.ac.in/phet/en/simulation/torque.html) 启发了共同力臂的作图与控制合外力矩的演示。初始静止，一秒内的角位移按恒角加速度积分计算。
+- [MoMA · El Lissitzky, Proun 19D](https://www.moma.org/collection/works/79040) 用于研究圆形、直线与斜纹的平衡。图形均为本页自绘，未嵌入外部素材。

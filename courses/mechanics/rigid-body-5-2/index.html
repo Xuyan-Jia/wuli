@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./spanner.css">
   <link rel="stylesheet" href="./handwheel.css">
   <link rel="stylesheet" href="./grain.css">
+  <link rel="stylesheet" href="./pairs.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -299,6 +300,63 @@
   <div id="grain-controls" data-no-advance><button id="grain-near">内圈</button><button id="grain-far">外圈</button><output id="grain-value"></output></div>
   <div class="grain-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">从轴的正端俯视。切换的是同一时刻、同一条半径上的两个等质量小块，每块 0.10 kg，半径分别为 0.20 m、0.40 m。角加速度为 5 rad/s²，角速度为 2 rad/s。受力图给出一组可能的瞬时合力分解。外力沿切向，内力有向心分量和负切向分量，内力对单个质量元的力矩可以不为零。第二步比较切向加速度 1 和 2 m/s²。第三步比较合力矩 0.020 和 0.080 N·m。最后追问，把各块的方程相加时，内力矩怎么办？</aside>
+</section>
+<section class="cover" id="rb-5-2-05" data-background-color="#102635" data-step="0">
+  <p id="pair5-folio">第五章　 /　 § 5.2　刚体绕定轴转动微分方程</p>
+  <div class="pair5-a">
+    <h2 id="pair5-question">内力矩去哪儿了？</h2>
+    <p id="pair5-observe">看 \(A\)、\(B\) 之间的一对内力。<br>两点到轴的距离不同，<br>两个力的力臂也不同吗？</p>
+    <p id="pair5-reason">两力等大、反向、共线，<br>对同一轴有相同的力臂 \(d\)。</p>
+    <p id="pair5-balance">\(-fd+fd=0\)</p>
+    <p id="pair5-sign">取逆时针为正，图中 \(f=5\,\mathrm N\)。</p>
+  </div>
+  <div class="pair5-b">
+    <h2 id="pair5-sum">把各块的方程相加</h2>
+    <p id="pair5-one">\(r_iF_{it}+r_if_{it}=\Delta m_i r_i^2\alpha\)</p>
+    <p id="pair5-inner">所有内力矩成对抵消，</p>
+    <p id="pair5-zero">\(\sum_i r_if_{it}=0\)</p>
+    <p id="pair5-common">各块的角加速度 \(\alpha\) 相同，<br>可以把它提到求和号外。</p>
+    <p id="pair5-final">\(\sum_i r_iF_{it}=\left(\sum_i\Delta m_i r_i^2\right)\alpha\)</p>
+  </div>
+  <div class="pair5-c">
+    <h2 id="pair5-law">刚体定轴转动定律</h2>
+    <p id="pair5-torque">合外力矩　\(M_z=\sum_i r_iF_{it}\)</p>
+    <p id="pair5-inertia">转动惯量　\(J_z=\sum_i\Delta m_i r_i^2\)</p>
+    <p id="pair5-eq">\(M_z=J_z\alpha=J_z\dfrac{\mathrm d\omega}{\mathrm dt}\)</p>
+    <p id="pair5-start">转盘从静止开始，\(J_z=2\,\mathrm{kg\cdot m^2}\)。<br>让恒定的合外力矩作用 \(1\,\mathrm s\)。</p>
+    <p id="pair5-accel"></p>
+  </div>
+  <svg id="pair5-art" viewBox="0 0 790 690" role="img" aria-label="俯视转盘。共线内力对同一轴的力臂相等，合外力矩决定角加速度。">
+    <defs>
+      <pattern id="pair5-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V8" stroke="#8dbabe" stroke-width="2"/></pattern>
+    </defs>
+    <g transform="translate(385 345)">
+      <circle r="320" fill="#0c1f2b" stroke="#9cb9b6" stroke-width="2"/>
+      <circle r="307" stroke="#f2ce89" stroke-width="14" stroke-dasharray="2 8.7165" fill="none"/>
+      <g id="pair5-rotor">
+        <circle r="288" fill="#194357" stroke="#80adaf" stroke-width="3"/>
+        <path d="M0 -287A287 287 0 0 1 287 0H0Z" fill="#215769"/>
+        <path d="M0 287A287 287 0 0 1 -287 0H0Z" fill="#143649"/>
+        <path d="M-286 0A286 286 0 0 0 -98 269L-76 207A221 221 0 0 1 -221 0Z" fill="url(#pair5-hatch)" opacity=".65"/>
+        <circle r="248" fill="none" stroke="#0c3142" stroke-width="20" stroke-dasharray="520 105 360 574"/>
+        <circle r="217" fill="none" stroke="#508491" stroke-width="2"/>
+        <circle r="110" fill="#11384b" stroke="#3a6677" stroke-width="2"/>
+        <g id="pair5-needle"><path d="M0 0H275" stroke="#ffdda0" stroke-width="5"/><circle cx="273" r="14" fill="#ff784d" stroke="#ffdda0" stroke-width="4"/></g>
+      </g>
+      <g id="pair5-drawing"></g>
+      <circle r="16" fill="#102633" stroke="#f6dfaa" stroke-width="5"/><circle r="5" fill="#fff0c9"/>
+      <text x="-34" y="52">O</text>
+    </g>
+  </svg>
+  <div id="pair5-controls" data-no-advance>
+    <div class="pair5-a" id="pair5-distance"><label for="pair5-slider">力臂</label><input type="range" min="0" max="20" value="16" id="pair5-slider"><output for="pair5-slider" id="pair5-d"></output></div>
+    <p class="pair5-a" id="pair5-pair"></p>
+    <p class="pair5-b" id="pair5-caption">每对内力矩相抵，留下合外力矩。</p>
+    <div class="pair5-c" id="pair5-test"><button id="pair5-minus">−4</button><button id="pair5-still">0</button><button id="pair5-plus">+4</button><span>N·m</span><button id="pair5-play">重放</button></div>
+    <p class="pair5-c" id="pair5-time"></p>
+  </div>
+  <div class="pair5-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">第一步从轴的正端俯视。滑块选择不同高度的一对质量元，箭头为它们之间的内力。比较各自的半径与共用的力臂。力臂为零时，两力矩分别为零。这里采用教材中各对内力沿两点连线的质点模型；仅等大反向而不共线的两力可以构成力偶。第二步图中仅示意三对。外力矩需把所有外力对同一固定轴的力矩按正负相加。第三步在惯性系中取固定轴，刚体的转动惯量恒定。从静止开始，合外力矩为正负 4 牛米时，一秒后角位移分别为正负 1 弧度。零合外力矩只表示角速度不变。</aside>
 </section>
 </div></div>
 <script type="module" src="./door.js"></script>

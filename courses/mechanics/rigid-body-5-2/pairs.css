@@ -1,0 +1,38 @@
+#rb-5-2-05{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;font:42px/1.48 var(--face);color:#fff4d9;background:radial-gradient(ellipse at 74% 40%,#1e414f,#0a1c29 76%);overflow:hidden}
+#rb-5-2-05 :is(h2,p),#pair5-art,#pair5-controls{position:absolute;left:78px}
+#pair5-folio{top:55px;font:26px var(--face);color:#b0cccf;letter-spacing:2px}
+#rb-5-2-05 h2{top:128px;font:600 71px/1.25 var(--face)}
+#pair5-observe{top:259px}
+#pair5-reason{top:496px}
+#pair5-balance{top:642px;font-size:53px;color:#ffcc7c}
+#pair5-sign{top:771px}
+#pair5-one{top:259px}
+#pair5-inner{top:378px}
+#pair5-zero{top:450px;color:#8ceadb}
+#pair5-common{top:574px}
+#pair5-final{top:737px;color:#ffcc7c}
+#pair5-torque{top:250px}
+#pair5-inertia{top:365px}
+#pair5-eq{top:493px;font-size:53px;color:#ffcd77}
+#pair5-start{top:636px;font-size:40px}
+#pair5-accel{top:787px;color:#8ceadb;font:46px KaTeX_Main,serif}
+#rb-5-2-05 #pair5-art{left:787px;top:6px;width:790px;height:690px;pointer-events:none}
+#pair5-art text{font:italic 43px KaTeX_Main,serif;text-anchor:middle;fill:#fff0cb;stroke:#122d3c;stroke-width:6px;paint-order:stroke}
+#rb-5-2-05 #pair5-controls{left:789px;top:706px;width:764px;text-align:center}
+#pair5-controls :is(div){display:flex;align-items:center;justify-content:center;gap:18px}
+#pair5-controls #pair5-pair,#pair5-controls #pair5-time,#pair5-controls #pair5-caption{position:static;margin-top:14px;color:#b4eae1;white-space:nowrap}
+#pair5-slider{width:315px;accent-color:#ffcc78;cursor:pointer;height:46px}
+#pair5-controls :is(output,button,span),#pair5-controls #pair5-time,#pair5-controls #pair5-pair{font:42px KaTeX_Main,serif}
+#pair5-controls output{width:140px}
+#pair5-controls button{cursor:pointer;color:#ffdb96;border:2px solid #e4be7c;background:#0f2839;border-radius:5px;padding:4px 20px;min-width:92px}
+#pair5-controls button[aria-pressed=true]{background:#ffda92;color:#0a2637}
+#pair5-controls #pair5-play{font:40px var(--face);margin-left:14px}
+.pair5-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-2-05:not([data-step="0"]) .pair5-a,
+#rb-5-2-05:not([data-step="1"]) .pair5-b,
+#rb-5-2-05:not([data-step="2"]) :is(.pair5-c,#pair5-needle){display:none}
+#pair5-pair sub{font-size:.68em;vertical-align:sub}
+#pair5-controls #pair5-caption{font-size:40px}
+#pair5-controls #pair5-pair{font-size:40px}
+#pair5-controls #pair5-time{font-variant-numeric:tabular-nums}
+#pair5-controls input:focus:not(:focus-visible){outline:none}
