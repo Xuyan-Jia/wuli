@@ -2,3 +2,8 @@
 教材第171页式（8.32）及讲义绝热过程。日常快速压缩仅作引入，平衡态数值取定热容理想气体的可逆绝热模型；自由膨胀单独按能量守恒计算。示意粒子数量固定，非实测热像。
 - [哈佛绝热升温演示](https://sciencedemonstrations.fas.harvard.edu/presentations/adiabatic-heating)、[压缩视频](https://www.youtube.com/watch?v=ElRq5v8GZEg)、[LearnChemE](https://learncheme.github.io/demos/ReversibleAdiabaticExpansionCompressionWork/dist/) 启发温度读数与气缸状态联动。
 - [科学博物馆打气筒](https://collection.sciencemuseumgroup.org.uk/objects/co25674/bicycle-pump) 与 [瑞士摄影博物馆红外摄影展](https://www.cameramuseum.ch/wp-content/uploads/2021/02/dp-infrarouge-gb.pdf) 启发铜色机械剖面与温度色标。原创 SVG，离线运行。
+
+## P02 可逆绝热方程
+教材第171–172页和原课件绝热过程方程。采用恒定热容比 1.40，体积以初态为单位。曲线和读数由同一幂律生成。
+- [MIT 热力学讲义](https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/ab10710189fe5c16622dfa772a3c3edd_lec_5.pdf)、[绝热方程视频](https://www.youtube.com/watch?v=1mYlmtalI-U) 与 [LearnChemE](https://learncheme.github.io/demos/ReversibleAdiabaticExpansionCompressionWork/dist/) 启发微分、积分与读数验证的安排。
+- [美国国会图书馆早期等温线地图](https://blogs.loc.gov/maps/2018/04/the-first-isothermic-world-maps/) 启发曲线族的层次处理。图中为绝热线，原创 SVG，离线运行。
