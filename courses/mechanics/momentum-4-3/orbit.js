@@ -1,3 +1,4 @@
+import {bindCarriage} from './carriage.js';
 import {bindPress} from './press.js';
 import {bindContact} from './contact.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -104,6 +105,7 @@ window.addEventListener('pagehide',stop);
 createSlides().then(deck=>{
   bindContact(deck);
   bindPress(deck);
+  bindCarriage(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;

@@ -1,0 +1,17 @@
+#keep-4-3-04{background:radial-gradient(ellipse at 28% 49%,#183e52,#071729 70%);color:#f6f1df}
+.carriage{inset:48px 80px 55px;display:block;font:41px/1.5 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+#keep-4-3-04 h1{font:700 68px/1.36 "Noto Serif CJK SC",serif;color:#fff5d9;letter-spacing:2px;margin:13px 0 0}
+.carriage .katex,.carriage .katex *{color:inherit}
+.carriage .katex{font-size:1.05em}
+.cg-stage{position:absolute;top:144px;left:0;width:780px;height:542px}
+.cg-stage text{font:italic 42px Georgia,serif;text-anchor:middle}
+.cg-copy{position:absolute;inset:145px 0 120px 812px}
+.cg-copy>div{display:none;flex-direction:column;height:100%;justify-content:space-evenly}
+.cg-copy strong,#cg-dx{color:#ffd092;font-weight:600}
+.cg-foot{position:absolute;bottom:0;width:100%;border-top:1px solid #538096;color:#ffe3af}
+.cg-foot>*{display:none;align-items:center;justify-content:center;height:102px;gap:13px}
+.cg-foot button{cursor:pointer;background:#113753;border:1px solid #7bb6ce;border-radius:9px;color:white;font:40px "Zhuque Fangsong",serif;padding:2px 17px}
+.cg-foot button[data-mass]{font:italic 40px Georgia,serif;min-width:94px;height:62px}
+.cg-foot button[aria-pressed=true]{color:#082136;background:#ffce8b}
+#cg-time{width:423px;accent-color:#ffce8b;cursor:pointer;height:50px}
+.cg-foot div span{margin-left:25px}
