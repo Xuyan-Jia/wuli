@@ -1,3 +1,4 @@
+import {bindStrobe} from "./strobe.js";
 import {bindAxis} from "./axis.js";
 import {bindFlywheel} from "./flywheel.js";
 import {bindArea} from "./area.js";
@@ -102,3 +103,4 @@ bindComponents(deck);
 bindArea(deck);
 bindFlywheel(deck);
 bindAxis(deck);
+bindStrobe(deck);

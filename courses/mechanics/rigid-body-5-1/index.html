@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="./area.css">
   <link rel="stylesheet" href="./flywheel.css">
   <link rel="stylesheet" href="./axis.css">
+  <link rel="stylesheet" href="./strobe.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -928,6 +929,41 @@
   </div>
   <div class="rb13-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">先用手势投票。图为同一瞬间的正投影，切换观察位置时转轴的上端始终在画面上方。侧视瞬间圆盘投影成线，无法单凭转向判断。第二步让学生伸右手，比较换面与反转。第三步固定红点所在位置，比较两种转向下的瞬时速度。箭头为三维矢量的投影，屏幕上不一定呈直角。轴心静止，半径为 R 时速率为 |ω|R。</aside>
+</section>
+<section class="cover" id="rb-5-1-14" data-background-color="#091b2a" data-step="0">
+  <p id="rb14-folio">第五章　 /　 § 5.1　刚体和刚体的基本运动</p>
+  <div class="rb14-a">
+    <h2 id="rb14-title">哪只转盘越转越快？</h2>
+    <p id="rb14-strobe">从顶端出发，每隔 \(0.2\,\mathrm{s}\) 闪光一次。</p>
+    <div id="rb14-vote" data-no-advance><button>甲</button><button>乙</button><button>两盘都加速</button></div>
+    <p id="rb14-result" aria-live="polite">沿箭头看，相邻光点的间距怎样变化？</p>
+  </div>
+  <div class="rb14-b">
+    <h2 id="rb14-check">一个加速，一个减速，角加速度呢？</h2>
+    <p id="rb14-condition">两盘均做匀变速定轴转动。取逆时针为正，角速度单位为 \(\mathrm{rad/s}\)。</p>
+    <p id="rb14-subtract">\(\Delta\omega = 5-1=4\)</p>
+    <p id="rb14-other">\(\Delta\omega = -1-(-5)=4\)</p>
+    <p id="rb14-equal">经过同样的 \(1\,\mathrm{s}\)，两盘的角加速度都是 \(+4\,\mathrm{rad/s^2}\)。</p>
+  </div>
+  <div class="rb14-c">
+    <h2 id="rb14-same">同一个角加速度，两种结果</h2>
+    <p id="rb14-define">\(\displaystyle \vec\alpha=\frac{\mathrm d\vec\omega}{\mathrm dt}\)</p>
+    <p id="rb14-face">把转轴画在纸面内，正方向朝上。</p>
+    <p id="rb14-left">\(\vec\omega\) 与 \(\vec\alpha\) 同向，转得更快</p>
+    <p id="rb14-right">\(\vec\omega\) 与 \(\vec\alpha\) 反向，转得更慢</p>
+    <p id="rb14-conclusion">定轴转动中，\(\omega\alpha\gt 0\) 时加速，\(\omega\alpha\lt 0\) 时减速。</p>
+    <p id="rb14-zero">若 \(\omega=0\)，这一刻还能用同向、反向来判断吗？</p>
+  </div>
+  <svg id="rb14-art" viewBox="0 0 1600 520" aria-label="甲从正一加速到正五，乙从负五减速到负一。两盘角速度的变化量相同。" role="img">
+    <defs>
+      <radialGradient id="rb14-film"><stop stop-color="#0a1624"/><stop offset=".85" stop-color="#123c4e"/><stop offset="1" stop-color="#102837"/></radialGradient>
+      <radialGradient id="rb14-light"><stop stop-color="#fff9dd"/><stop offset=".32" stop-color="#ffce72"/><stop offset="1" stop-color="#ffa72b" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="rb14-pair"></g><g id="rb14-vectors"></g>
+  </svg>
+  <div id="rb14-playback" data-no-advance><button id="rb14-play">慢放</button><input type="range" min="0" max="100" value="100" id="rb14-time" aria-label="观察时刻"><output id="rb14-clock" for="rb14-time">1.00 s</output></div>
+  <div class="rb14-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">两根轴平行。图为俯视，两个标记距各自轴心等远。慢放用四秒呈现一秒，停在半秒可见两盘瞬时角速率相同。两盘一秒内扫过的角度大小都为三弧度，但角位移符号相反。第二步用末值减初值。第三步将轴转到纸面内，向上表示原先朝向观察者。左列与中列是初末角速度，右列是变化量，虚线对齐矢端。角加速度恒定，方向与变化量一致。角速度为零时方向未定义，若角加速度非零，下一瞬间从静止开始转动。</aside>
 </section>
 </div></div>
 <script type="module" src="./wheel.js"></script>
