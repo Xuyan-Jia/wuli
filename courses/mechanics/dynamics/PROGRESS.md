@@ -293,3 +293,14 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 4. 在开区间内 cos θ 为正，tan θ 严格增加，故导数由正变负。最佳角度约 26.6°，加速度从水平拉的 3.00 m/s² 提高到约 3.94 m/s²。可追问若 μₖ = 0，最佳角度在哪里。
 
 参考 [Westminster 斜拉雪橇题](https://cs.westminstercollege.edu/~ccline/courses/phys311/homework/hw2-311-f20.pdf)、[GeoGebra 摩擦实验](https://www.geogebra.org/m/jZeNyTTj)、[力的分解练习](https://www.physicsclassroom.com/getattachment/curriculum/force2D/ForcesIn2DPacket/ForcesIn2DPacket.pdf) 和 [斜拉物块视频](https://www.youtube.com/watch?v=Pq7y14aWc38)。造型参考 [澳大利亚南极计划运输雪橇](https://www.antarctica.gov.au/antarctic-operations/travel-and-logistics/ground-transport/field-support-vehicles/sleds/)，山体和冷暖色面参考 [科学博物馆瑞士铁路海报](https://collection.sciencemuseumgroup.org.uk/objects/co228393/swiss-poster-loetschberg-railway-lake-oeschinen-near-kanderstag)。画面与交互为本页原创，无外部运行依赖。
+
+### §2.2 P10　流体阻力
+
+原课件第 41–42 页，吴百诗《大学物理》上册第 32–33 页。延续传送带一页的“相对谁运动”。本页只判断阻力方向、比较速率依赖和模型的适用范围，运动方程留到下一节。
+
+1. 固定球体，反转远处来流。球相对未扰动流体的速度与来流反向，球受阻力与来流同向。青色速度箭头与金色力箭头分别标度，不可相加。流线按不可压缩牛顿流体绕无滑移球面的稳态斯托克斯解计算。用流函数反求子午面流线，沿线按局部轴向速度推进示踪点。反转表示切换两个稳态，不模拟启动瞬态。
+2. 取球半径 0.10 mm，动力黏度 1 Pa·s，流速从 0 至 3 mm/s。若密度为 1000 kg/m³，以直径为特征长度，雷诺数不超过 0.0006。1 mm/s 时阻力约 1.88 μN。忽略容器壁和邻近小球的影响。
+3. 设定相同的速率比，比较各自的阻力比。速率变成 3 倍，线性、平方模型分别给出 3 倍、9 倍。两条曲线是归一化的模型对照，不能把交点当成真实流态转换点。
+4. 声源相对静止空气向右运动，取以声源为原点的坐标系，等时间隔发出的球面波在截面上呈圆形。改变马赫数即切换不同匀速运动情形。这是扰动传播的几何示意，不能用来计算激波强度或阻力。跨声速时阻力系数随马赫数变化，原课件的三次方关系不作普遍定律。
+
+教学参考 [佛罗里达大学斯托克斯阻力推导](https://web.mae.ufl.edu/uhk/STOKESDRAG.pdf)、[Taylor 低雷诺数实验影片](https://www.youtube.com/watch?v=rA6T83FKuE8)、[NASA 球体阻力](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-of-a-sphere/)、[NASA 声波交互](https://www.grc.nasa.gov/www/k-12/airplane/sndwave.html) 和 [NASA 相似参数](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/similarity-parameters-2/)。图像构思参考 [Abbott 的水波摄影](https://www.moma.org/collection/works/45285) 和 [APS 流体运动展](https://www.aps.org/apsnews/2024/12/gallery-fluid-motion-davinci)。全部图形和动画由本页代码绘制，无外部运行依赖。
