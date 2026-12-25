@@ -1,0 +1,32 @@
+#rb-5-2-11{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--teal:#006454;--rust:#ae381a;color:#153545;background:#f5efdd;font:42px/1.52 var(--face);overflow:hidden}
+#rb-5-2-11 :is(h2,p),#at-machine,#at-controls{position:absolute;left:78px}
+#at-folio{top:44px;letter-spacing:2px;font-size:25px}
+#rb-5-2-11 h2{top:92px;font:600 68px/1.22 var(--face)}
+#rb-5-2-11 #at-machine{top:186px;left:38px;width:680px;height:690px}
+#at-machine text{font:italic 43px KaTeX_Main,serif;text-anchor:middle;paint-order:stroke;stroke:#f5efdd;stroke-width:7px}
+#rb-5-2-11 :is(.at-a,.at-b,.at-c,.at-d,.at-e) p{left:745px;top:222px}
+#rb-5-2-11 :is(#at-name,#at-linear,#at-torque,#at-combine){font-size:51px;font-weight:600}
+#rb-5-2-11 :is(#at-model,#at-sign,#at-clock,#at-disk){top:335px}
+#rb-5-2-11 #at-drive{top:570px}
+#rb-5-2-11 :is(#at-ask,#at-reveal,#at-explain,#at-test){top:755px;color:var(--rust)}
+#rb-5-2-11 :is(#at-left,#at-rot){top:441px;color:var(--teal);font-size:46px}
+#rb-5-2-11 #at-right{top:548px;color:var(--rust);font-size:46px}
+#rb-5-2-11 #at-link{top:688px}
+#rb-5-2-11 #at-rolling{top:533px}
+#rb-5-2-11 #at-gap{top:620px;font-size:45px}
+#rb-5-2-11 #at-acc{top:457px;color:var(--teal);font-size:48px}
+#rb-5-2-11 #at-tensions{top:602px}
+#rb-5-2-11 #at-gravity{top:305px}
+#rb-5-2-11 #at-controls{top:409px;left:745px;width:785px}
+#at-controls div{display:flex;align-items:center;gap:22px}
+#at-controls button{color:#173548;font:40px/1.5 var(--face);background:transparent;border:2px solid #155558;border-radius:6px;padding:0 19px;cursor:pointer}
+#at-controls button[aria-pressed=true],#at-controls #at-play{background:#145254;color:#fff5dd}
+#at-controls output{font:45px/1.5 KaTeX_Main,serif}
+#at-data{display:block;margin:16px 0}
+#at-time{accent-color:#ab381a;width:360px;height:46px;cursor:pointer}
+.at-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-2-11:not([data-step="0"]) .at-a,
+#rb-5-2-11:not([data-step="1"]) .at-b,
+#rb-5-2-11:not([data-step="2"]) .at-c,
+#rb-5-2-11:not([data-step="3"]) .at-d,
+#rb-5-2-11:not([data-step="4"]) .at-e{display:none}
