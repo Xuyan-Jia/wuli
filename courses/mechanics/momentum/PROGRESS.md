@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P02（选学）。已覆盖原课件第 50 页，第 51 页等质量三角形可作口头迁移，后续衔接连续质量分布。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P03（选学）。下一页衔接原课件第 53 页，讨论对称性、质心位置与重心。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -263,3 +263,9 @@
 教材印刷页 76，原课件第 50 页。从双球的分点关系过渡到按质量加权，合并前两球后加入第三个质点，最后比较质量比对质心位置的影响。
 
 参考 [MIT 三物体质心例题](https://learn.mit.edu/video/9421/17-2-worked-example-center-of-mass-of-3-objects?playlist=9328)、[PhET 平衡实验](https://phet.colorado.edu/en/simulations/balancing-act) 的预测与验证环节。圆的面积编码与色彩层次参考 [康定斯基《几个圆》](https://www.guggenheim.org/artwork/1992) 和 [Albers 的色彩研究](https://yalebooks.yale.edu/book/9780300146936/interaction-of-color/)。图形、滑杆与坐标计算均为本节原创，离线使用。
+
+## §4.4 P03　从求和到积分，怎样找到细杆的质心？
+
+教材印刷页 77，原课件第 52 页。用线密度正比于 x 的细杆演示中点近似，再与教材例 4.7 的均匀杆比较。分段数为 1 至 64 的二次幂，面积表示质量。独立校验式为 xₙ/L = 2/3 − 1/(6n²)。
+
+参考 [非均匀物体质心教学视频](https://www.flippingphysics.com/center-mass-nonuniform.html)、[Desmos 黎曼和演示](https://www.desmos.com/calculator/xgigegf6uy) 与 [PhET 平衡实验](https://phet.colorado.edu/en/simulations/balancing-act)。色阶和分割节奏参考 [Klee 的渐变研究](https://www.metmuseum.org/art/collection/search/484862) 与 [Riley 的 Elysium](https://www.metmuseum.org/art/collection/search/679069)。图形按公式本地绘制。

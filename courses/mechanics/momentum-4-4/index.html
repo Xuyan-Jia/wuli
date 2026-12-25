@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./flight.css">
 <link rel="stylesheet" href="./weight.css">
+<link rel="stylesheet" href="./slice.css">
 </head>
 <body>
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -153,6 +154,63 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
   <aside class="notes">教材第 76 页式（4.21）至（4.23），原课件第 50 页。坐标采用同一长度单位。先问普通平均为什么失效，再用上一页的质量与距离反比关系。第三步把原先的数轴整体放在 y=1 处，两个质点的横坐标不变。分组时把前两项的质量矩相加，等效只针对质心计算。三维各分量用同一组质量权重。末步 k 为上方质量与 m 的比值，质心位于 C₁₂ 与第三个质点的连线上。可先让学生预测 k=4 时的位置，再操作验证两组等质量，质心恰在连线中点。点心表示位置，实心圆面积与质量成正比。读数保留两位小数。</aside>
+</section>
+<section id="mass-4-4-03" data-step="0" data-background-color="#071523">
+  <div class="lesson-frame slice">
+    <div class="fl-folio"><span>第四章　冲量和动量</span><span>§4.4　质心　质心运动定理　·　选学</span></div>
+    <h1>从求和到积分，怎样找到细杆的质心？</h1>
+    <svg class="sl-map" viewBox="0 0 760 530" role="img" aria-label="横轴为沿杆的位置，纵轴为线密度。下方细杆与图中横坐标一一对应。">
+      <defs>
+        <linearGradient id="sl-spectrum">
+          <stop stop-color="#448db5"/><stop offset=".34" stop-color="#6bd7cf"/><stop offset=".67" stop-color="#f3d684"/><stop offset="1" stop-color="#ff8957"/>
+        </linearGradient>
+        <linearGradient id="sl-band" gradientUnits="userSpaceOnUse" x1="78" x2="702" href="#sl-spectrum"/>
+        <linearGradient id="sl-sheen" x2="0" y2="1">
+          <stop stop-color="#fff" stop-opacity=".68"/><stop offset=".37" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#031321" stop-opacity=".57"/>
+        </linearGradient>
+        <pattern id="sl-mesh" x="78" y="40" width="78" height="75" patternUnits="userSpaceOnUse">
+          <path d="M0 75V0H78" fill="none" stroke="#6092a6" opacity=".5" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <rect x="77" y="39" width="627" height="302" fill="url(#sl-mesh)"/>
+      <path id="sl-area" fill="url(#sl-spectrum)" opacity=".17"/>
+      <g id="sl-parts"></g>
+      <path id="sl-line" fill="none" stroke="#fff4d2" stroke-width="4"/>
+      <path d="M78 16V340H736" stroke="#c6e4ef" stroke-width="3" fill="none"/>
+      <path d="M78 4L69 27H87ZM751 340L729 332V348Z" fill="#c6e4ef"/>
+      <text x="31" y="55">λ</text><text x="734" y="318">x</text>
+      <text x="58" y="390">0</text><text x="702" y="390">L</text>
+      <path d="M390 340V467" stroke="#accbd7" stroke-width="2" stroke-dasharray="6 6"/>
+      <text x="390" y="391">L/2</text>
+      <rect id="sl-rod" x="78" y="409" width="624" height="42" rx="5"/>
+      <rect x="78" y="409" width="624" height="42" rx="5" fill="url(#sl-sheen)"/>
+      <g id="sl-cuts"></g>
+      <g id="sl-pin">
+        <path d="M-14 478L0 454L14 478Z" fill="#fff2ba"/>
+        <text y="518" id="sl-marker">C</text>
+      </g>
+      <g id="sl-bracket">
+        <path d="M78 248V232H234V248M156 232V413" fill="none" stroke="#d9f1ff" stroke-width="2.5"/>
+        <text x="156" y="213">Δx</text>
+      </g>
+    </svg>
+    <div class="sl-copy">
+      <div><strong>等长的两段，质量相等吗？</strong><span>细杆长 \(L\)，总质量为 \(M\)。<br>从左端起，线密度随位置增大。</span><span>\(\displaystyle \lambda(x)=\frac{2M}{L^2}x\)</span><span>质心在中点的哪一侧？</span></div>
+      <div><strong>把杆等分成 \(n\) 段</strong><span>取每段中点 \(x_i\)，段长 \(\Delta x=L/n\)。</span><span>\(\Delta m_i=\lambda(x_i)\,\Delta x\)</span><span>把每段质量集中在它的中点，<br>按质量加权求平均。</span></div>
+      <div><strong>分得越细，估计值怎样变化？</strong><span>\(\displaystyle x_n=\frac{1}{M}\sum_{i=1}^{n}x_i\,\Delta m_i\)</span><output id="sl-read"></output><span>观察杆下的三角标记，<br>它会逐渐靠近哪个位置？</span></div>
+      <div><strong>让每段的长度趋于零</strong><span>\(\displaystyle x_C=\lim_{n\to\infty}x_n=\frac{1}{M}\int_0^L x\,\mathrm dm\)</span><span>\(\mathrm dm=\lambda(x)\,\mathrm dx\)</span><span class="sl-result">\(\displaystyle x_C=\frac{2}{L^2}\int_0^L x^2\,\mathrm dx=\frac{2L}{3}\)</span></div>
+      <div><strong>推广到任意连续质量分布</strong><span>\(\displaystyle \vec r_C=\frac{1}{M}\int\vec r\,\mathrm dm\)　\(\displaystyle M=\int\mathrm dm\)</span><span>线分布　　 \(\mathrm dm=\lambda\,\mathrm dl\)</span><span>面分布　　 \(\mathrm dm=\sigma\,\mathrm dS\)</span><span>体分布　　 \(\mathrm dm=\rho\,\mathrm dV\)</span></div>
+    </div>
+    <div class="sl-foot">
+      <span>线密度是单位长度的质量，曲线下的面积就是细杆的总质量。</span>
+      <span>矩形面积恰好等于该段质量，但段的中点并非该段的质心。</span>
+      <div>分段数 <output id="sl-count"></output><input type="range" min="0" max="6" value="1" aria-label="分段数，从一段逐档加倍到六十四段" id="sl-n"><button id="sl-reset">复位</button></div>
+      <span>将每一小段的位置乘以它的质量，累加后除以总质量。</span>
+      <div><button id="sl-even">均匀杆</button><button id="sl-rise">非均匀杆</button><span id="sl-uniform">\(\displaystyle \lambda=\frac{M}{L},\qquad x_C=\frac{1}{L}\int_0^L x\,\mathrm dx=\frac L2\)</span><span id="sl-linear">\(\displaystyle \lambda=\frac{2Mx}{L^2},\qquad x_C=\frac{2}{L^2}\int_0^L x^2\,\mathrm dx=\frac{2L}{3}\)</span></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
+  <aside class="notes">教材第 77 页（4.24）至（4.25）、例 4.7，原课件第 52 页。横轴沿细杆，颜色由冷到暖表示线密度增大，图像高度不表示杆的粗细。先让学生从图上比较两半面积，左半质量为 M/4。用每段中点近似代表段内各点的位置。线密度为一次函数，矩形面积正好等于该段质量，但质量矩仍是近似值。每次加倍分段数，质心估计误差缩至四分之一。极限就是按质量积分。末步比较同长同质量的两杆，选择均匀杆回到教材例题。三个坐标分量分别用 x、y、z 替换位置矢量，积分范围覆盖整个物体。</aside>
 </section>
 </div></div>
 <script type="module" src="./flight.js"></script>

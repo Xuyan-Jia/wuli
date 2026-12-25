@@ -1,3 +1,4 @@
+import {bindSlice} from './slice.js';
 import {bindWeight} from './weight.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
@@ -60,6 +61,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('pagehide',stop);
 createSlides().then(deck=>{
   bindWeight(deck);
+  bindSlice(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;
