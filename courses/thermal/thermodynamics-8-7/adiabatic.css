@@ -1,0 +1,23 @@
+#th-8-7-01{background:#0b2834;color:#fff3dc;font:38px/1.52 "Songti SC","Noto Serif CJK SC",serif}
+#ad-tag,#ad-title,#ad-lab,#ad-copy,#ad-foot,#ad-nav,#ad-status{position:absolute;left:84px}
+#ad-tag{top:54px;font-size:29px;color:#9fdad2;letter-spacing:2px}
+#th-8-7-01 h1{top:108px;font:600 67px/1.3 "Songti SC","Noto Serif CJK SC",serif}
+#ad-lab{top:208px;left:65px;width:772px;display:block;font-family:KaTeX_Main,"Songti SC","Noto Serif CJK SC",serif}
+#ad-copy{left:842px;top:231px;width:726px}
+#th-8-7-01 h2{font:600 48px/1.4 "Songti SC","Noto Serif CJK SC",serif;color:#ffb678}
+#ad-copy p{margin-top:26px}
+#ad-copy .ad-eq{font-size:46px;color:#b1ece1}
+#ad-nav,#ad-select,#ad-vote{display:flex;gap:16px}
+#ad-vote,#ad-select{margin-top:30px}
+#ad-nav{top:695px;left:145px}
+#th-8-7-01 button{border:1.5px solid #99c9c3;color:#fdf1d8;background:transparent;font:29px/1.4 system-ui;padding:6px 21px;cursor:pointer;border-radius:5px}
+#th-8-7-01 #ad-copy button{font:36px/1.4 "Songti SC","Noto Serif CJK SC",serif;padding:7px 20px}
+#th-8-7-01 button[aria-pressed=true]{background:#afe6db;color:#103541}
+#th-8-7-01 button:hover{outline:2px solid #ffb678;outline-offset:3px}
+#ad-status{left:auto;right:86px;top:55px;font-size:32px;color:#b1ece1}
+#ad-foot{top:775px;width:1432px;border-top:2px solid #638886;padding-top:18px;font-size:36px}
+#ad-steps,#ad-copy>div,#ad-foot p{display:none}
+#th-8-7-01[data-phase="0"] :is(#ad-copy>div,#ad-foot p):nth-child(1){display:block}
+#th-8-7-01[data-phase="1"] :is(#ad-copy>div,#ad-foot p):nth-child(2){display:block}
+#th-8-7-01[data-phase="2"] :is(#ad-copy>div,#ad-foot p):nth-child(3){display:block}
+#th-8-7-01[data-phase="3"] :is(#ad-copy>div,#ad-foot p):nth-child(4){display:block}
