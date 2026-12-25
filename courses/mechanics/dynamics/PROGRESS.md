@@ -1,6 +1,6 @@
 # 第二章 牛顿运动定律
 
-首页与目录已建立。§2.1 已接入放映，P01 为气垫桌思想实验。§2.2 至 §2.4 待发布。节名依据吴百诗主编《大学物理》彩色版修订本 B 上册目录，第 26、29、33、38 页。
+首页与目录已建立。§2.1 已接入放映，P01 为气垫桌思想实验。§2.2 已接入放映，§2.3 至 §2.4 待发布。节名依据吴百诗主编《大学物理》彩色版修订本 B 上册目录，第 26、29、33、38 页。
 
 ## 目录思想实验
 
@@ -186,3 +186,18 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 参考 [PhET 矢量加法](https://phet.colorado.edu/en/simulations/vector-addition)、[斜拉木箱视频](https://www.youtube.com/watch?v=ZZP9mTgcM8s) 与 [Physics Classroom 受力图](https://www.physicsclassroom.com/getattachment/Physics-Video-Tutorial/Newtons-Laws/Force-Diagrams/Lecture-Notes/ForceDsLessonNotes.pdf) 的分量和隔离思路。象毯纹样和队列构图参考[大都会艺术博物馆藏印度细密画](https://www.metmuseum.org/art/collection/search/457983)。插画、四力图和投票均为本页原创，不依赖联网。
 
 下一步核对 §2.1 覆盖后转入 §2.2 力学中常见的几种力，优先衔接万有引力，不必逐题穷举。
+
+## §2.2 力学中常见的几种力
+
+### P01 万有引力
+
+对应吴百诗《大学物理》上册第 29 页图 2.5、式（2.9a）、（2.9b）与原课件“万有引力”“万有引力的表示”。延续上一节对相互作用力的讨论。两个天体质量分布各自球对称且互不重叠。图为理想化示意，纹理不表示实际质量分布。各步比较静态构型，不模拟轨道演化。
+
+1. 左侧天体质量更大。先投票，再区分力与加速度。只考虑彼此引力时，质量较小的天体加速度更大。
+2. 牛顿万有引力定律适用于两个质点。对图示球体可用球心距代替质点距离。两力作用于不同物体。G 取教材三位有效数字，单位 N·m²/kg²。
+3. 固定质量，在初始球心距的一至两倍之间调节。初始球心距为 560 逻辑像素，两支箭头各长 225 像素，随距离倍率的平方成反比。先复位，再缓慢拉开，比较 1、1.5、2 倍距离的引力。图示用来检验从公式得出的预测，不是独立测量。
+4. 本页按教材下标顺序，第一位是受力者，第二位是施力者。青色单位矢量只标示方向，金色表示力。力与单位矢量标度不同。让学生指出负号与吸引方向的关系。
+
+参考 [PhET 引力实验室](https://phet.colorado.edu/sims/html/gravity-force-lab/2.2.22/gravity-force-lab_all.html)、[Physics Classroom 引力探究](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Circular-and-Satellite-Motion/Gravitational-Fields/Gravitational-Fields-Exercise/Gravitation.pdf) 与[万有引力课堂演示](https://www.youtube.com/watch?v=xNT-mtkBMDs)。冷暖对照参考 [NASA 卡西尼号《Fire and Ice》](https://science.nasa.gov/photojournal/fire-and-ice/)，云带参考[科学博物馆木星彩色石版画](https://collection.sciencemuseumgroup.org.uk/objects/co8014363/colour-lithograph-of-jupiter-print)。星空与天体纹理由本页代码生成，未嵌入外部素材。
+
+下一页可将单位矢量写成位置矢量除以距离，再衔接重力和高度变化，避免重复机械计算。
