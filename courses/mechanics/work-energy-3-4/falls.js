@@ -1,3 +1,4 @@
+import {mountGradient} from "./gradient.js";
 import {mountCurve} from "./curve.js";
 import {mountLevel} from "./level.js";
 import {mountField} from "./field.js";
@@ -41,3 +42,4 @@ mountElastic(deck);
 mountField(deck);
 mountLevel(deck);
 mountCurve(deck);
+mountGradient(deck);
