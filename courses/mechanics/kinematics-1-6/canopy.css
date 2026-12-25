@@ -1,0 +1,39 @@
+.reveal .slides .canopy{background:#f4eedc;color:#103547;text-align:left;font:34px/1.52 "PingFang SC","Noto Sans CJK SC",sans-serif}
+.canopy *{box-sizing:border-box}
+.canopy [hidden]{display:none!important}
+.canopy header{position:absolute;top:33px;left:62px;right:62px;border-bottom:2px solid #163849;padding-bottom:13px;font-size:24px;letter-spacing:3px}
+.canopy header span{float:right}
+.reveal .canopy h1{position:absolute;top:93px;left:55px;font:600 76px/1.3 "Zhuque Fangsong","Songti SC",serif;letter-spacing:2px}
+.cp-lab{position:absolute;left:58px;top:202px;width:850px}
+.canopy canvas{display:block;width:850px;height:550px;border-radius:8px}
+.cp-controls,.cp-vote{display:flex;align-items:center;gap:18px;margin-top:20px}
+.cp-controls input{flex:1;accent-color:#ae431c;cursor:ew-resize}
+.cp-status{font-size:27px;text-align:center;margin-top:13px;color:#125551}
+.cp-story>div:last-child{font-size:31px}
+.cp-story>div:last-child :is(small,.cp-live,.cp-proof,strong,p){margin:15px 0}
+.cp-story>div:last-child h2{margin-bottom:15px}
+.canopy button{font:500 28px/1.4 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#fff7e2;background:#153b4b;border:0;padding:8px 19px;border-radius:5px;cursor:pointer}
+.canopy button:hover,.canopy button[aria-pressed=true]{background:#ab371d}
+.cp-story{position:absolute;left:951px;top:212px;width:592px}
+.reveal .canopy h2{font:600 37px/1.43 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#a2351e;margin:0 0 27px}
+.reveal .canopy p{font:inherit;margin:20px 0}
+.canopy strong{display:block;font:500 36px/1.47 serif;color:#006258;margin:23px 0}
+.canopy .katex{font-size:1.05em}
+.canopy small,.cp-proof,.cp-live{display:block;font:29px/1.5 "PingFang SC","Noto Sans CJK SC",sans-serif;color:#385865;margin:21px 0}
+.cp-live,.canopy b{color:#a2351e}
+.cp-vote button{min-width:120px}
+
+.cp-story .cp-live{font-weight:600}
+
+.cp-controls input{min-width:0}
+.cp-story>div:nth-child(3) strong{font-size:34px}
+.cp-story>div:nth-child(5) strong{font-size:32px}
+
+.cp-controls label,.cp-controls output{font-size:27px}
+.cp-controls output{width:126px;text-align:right}
+.cp-story>div:nth-child(2) :is(p,strong){margin:16px 0}
+.cp-story>div:nth-child(2) strong{font-size:34px}
+.cp-lab .cp-status{font-size:26px}
+
+.cp-vote button{padding:10px 16px}
+.cp-story .cp-proof{line-height:1.65}
