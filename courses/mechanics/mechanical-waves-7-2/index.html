@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./planes.css">
 <link rel="stylesheet" href="./delay.css">
 <link rel="stylesheet" href="./phase.css">
+<link rel="stylesheet" href="./trace.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -72,6 +73,26 @@
   </div>
   <div class="ph-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">延续上一页的右行波，取原点相位为零的瞬间。相位圆从正上方起算，逆时针为正，半径的竖直投影给出位移。改变的是取样位置，不是时间。请先预测走到四分之三波长处的位移，与四分之一波长处相比，位移相同是否就同相？用半径方向判别。相位差取当前位置减原点，连续计数，不折回主值。一个波长后相位少了 2π，振动状态相同。用 ω=2π/T 和 λ=uT 把上一页的式子改写成 y=A cos[2π(t/T−x/λ)+φ₀]=A cos[2π(νt−x/λ)+φ₀]。再定义正的角波数 k，注意空间项前的负号。最后恢复任意时刻，引向下一页的定点观察。</aside>
+</section>
+<section id="mw-7-2-04" data-background-color="#061923" data-step="0">
+  <header>§ 7.2　平面简谐波　 /　 定点观察</header>
+  <h2>波峰向右走，P 点怎样动？</h2>
+  <p class="tr-case">\(x_1=\lambda/4,\quad\varphi_0=0\)</p>
+  <div class="tr-key"><p>波形图　<span>同一时刻，各点的位移</span></p><p>振动图　<span>同一点，各时刻的位移</span></p></div>
+  <canvas width="3200" height="680" role="img" aria-label="左图显示右行横波，P 点只沿竖直方向振动。右图从零时刻起同步描绘 P 点的位移随时间变化的曲线。"></canvas>
+  <div class="tr-strip" data-no-advance>
+    <button type="button">播放</button><input type="range" min="0" max="200" value="0" aria-label="观察时间，单位为周期"><output></output><button type="button">复位</button>
+  </div>
+  <div class="tr-body">
+    <div><p>零时刻 P 正经过平衡位置。再过四分之一周期，它会在哪里？</p>
+      <p>\(y(x,t)=A\cos(\omega t-kx+\varphi_0)\)</p></div>
+    <div><p>固定 \(x=x_1\)，位置项 \(-kx_1\) 成为常量。</p>
+      <p>\(y_P(t)=A\cos[\omega t+(\varphi_0-kx_1)]\)</p></div>
+    <div><p>P 做简谐运动，振幅为 \(A\)，角频率为 \(\omega\)，周期为 \(T=2\pi/\omega\)。</p>
+      <p>\(y_P(t)=A\cos(\omega t-\pi/2)=A\sin\omega t\)</p></div>
+  </div>
+  <div class="tr-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">承接上一页的四分之一波长处，现以原点在正最大位移时为计时起点。先预测 P 的运动方向。波形右移，P 左侧的波峰在 T/4 后到达 P，P 向上运动。第二步可按播放，观察右侧记录笔如何逐点描出时间曲线，拖动可回看。第三步显示完整两个周期，用相邻波峰的时间间隔读周期。注意右侧横坐标是时间，曲线不是质点的空间轨迹。若改选别的质点，变的是初相位。最后回看左图，下一页固定时间研究空间分布。</aside>
 </section>
 </div></div>
 <script type="module" src="./planes.js"></script>

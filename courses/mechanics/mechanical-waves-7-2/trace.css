@@ -1,0 +1,19 @@
+#mw-7-2-04{background:radial-gradient(ellipse at 28% 38%,#103b48,#061923 76%);color:#fff9ea;font-family:'Noto Serif CJK SC','Songti SC',serif}
+#mw-7-2-04 header{position:absolute;top:42px;left:86px;font:27px var(--r-main-font);letter-spacing:2px;color:#96ede1}
+#mw-7-2-04 h2{position:absolute;left:83px;top:88px;font-size:59px}
+#mw-7-2-04 .tr-case{position:absolute;right:86px;top:103px;font-size:41px;color:#ffd38e}
+#mw-7-2-04 .tr-key{position:absolute;inset:199px 0 auto 86px;display:grid;grid-template-columns:744px auto;font:38px var(--r-main-font);color:#91f2e2}
+#mw-7-2-04 .tr-key p:last-child{color:#ffd38e}
+#mw-7-2-04 .tr-key span{font-size:32px;color:#eef5ec}
+#mw-7-2-04 canvas{position:absolute;top:254px;left:0;width:1600px;height:340px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-2-04 .tr-strip{position:absolute;inset:590px 86px auto;display:flex;align-items:center;gap:34px;font:37px var(--r-main-font);color:#96ede1}
+#mw-7-2-04 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+#mw-7-2-04 input{flex:1;height:50px;accent-color:#ffd38e;cursor:ew-resize}
+#mw-7-2-04 output{width:230px;font:42px KaTeX_Main,serif;color:#ffd38e}
+#mw-7-2-04 .tr-body{position:absolute;inset:675px 86px auto;text-align:center;border-top:1px solid #587f89;padding-top:22px;font-size:38px}
+#mw-7-2-04 .tr-body div{display:none}
+#mw-7-2-04[data-step="0"] .tr-body div:first-child,
+#mw-7-2-04[data-step="1"] .tr-body div:nth-child(2),
+#mw-7-2-04[data-step="2"] .tr-body div:last-child{display:block}
+#mw-7-2-04 .tr-body p+p{font-size:44px;color:#ffd38e;margin-top:19px}
+#mw-7-2-04 .tr-steps{position:absolute;opacity:0;pointer-events:none}

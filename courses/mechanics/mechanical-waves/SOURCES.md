@@ -144,3 +144,7 @@
 ## §7.2 P03　沿波的传播方向，相位怎样变化？
 
 精简版第 20 页。参考 [Khan Academy 的波方程讲解](https://www.youtube.com/watch?v=9WZM68aVnGk)、[GeoGebra 行波模型](https://www.geogebra.org/m/Sphdazej)、[PhET 绳波活动](https://phet.colorado.edu/en_CA/activities/5118)，把参数观察改为定时取样，比较两个零位移点的相位。借鉴 [Bridget Riley《Current》](https://www.moma.org/collection/works/79998) 的重复线条，以疏密表现波形。原创离线绘制，只有亮线表示位移。圆上角度从正上方逆时针为正，取 φ=−2πx/λ，竖直投影为 A cos φ。
+
+## §7.2 P04　波峰向右走，P 点怎样动？
+
+精简版第 21 页。借鉴 [GeoGebra WaveGraphs](https://www.geogebra.org/m/j6d56jNM) 与 [History and Snapshot Graphs](https://www.youtube.com/watch?v=A5dWtML_gZ8) 的同屏比较，引入 [USGS 地震记录图](https://earthquake.usgs.gov/monitoring/seismograms/about.php) 的连续描迹方式。原创离线模拟，右侧记录理想位移，不模拟地震仪响应。左图 y/A=cos[2π(t/T−x/λ)]，在 λ/4 处等于右图 sin(2πt/T)。每周期演示 5 秒。
