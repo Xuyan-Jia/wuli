@@ -1,10 +1,56 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§8.5 理想气体的内能和定容、定压摩尔热容 · 悟理</title>
-<link rel="stylesheet" href="../thermodynamics/thermal.css"></head>
-<body class="pending"><article>
-<a class="back" href="../thermodynamics/index.html">←　热力学　/　章节目录</a>
-<p>§8.5　理想气体的内能和定容、定压摩尔热容</p>
-<h1>同样的理想气体升高一度，为什么定压时要多吸收一些热量？</h1><div class="thought">比较两只装有等量同种理想气体的气缸。一只锁住活塞，另一只允许活塞在恒定外压下缓慢移动。</div>
-<footer>课前思考　·　课件待发布</footer>
-</article></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./joule.css"></head>
+<body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="th-8-5-01" data-phase="0">
+<div id="je-tag">§ 8.5　理想气体的内能　 /　焦耳自由膨胀实验</div>
+<h1 id="je-title">气体向真空膨胀，会降温吗？</h1>
+<svg id="je-plate" viewBox="0 0 800 490" role="img" aria-label="绝热刚性容器内，两等容腔以阀门连通。初始气体在左腔，右腔为真空。">
+<defs>
+<radialGradient id="je-sea"><stop stop-color="#215e88"/><stop offset="1" stop-color="#0a284d"/></radialGradient>
+<linearGradient id="je-metal" x2="0" y2="1"><stop stop-color="#b76528"/><stop offset=".28" stop-color="#ffdf9e"/><stop offset=".6" stop-color="#dc883e"/><stop offset="1" stop-color="#9e4a21"/></linearGradient>
+<pattern id="je-lines" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(40)"><path d="M0 0V10" stroke="#b6e8f7" stroke-width="4"/></pattern>
+<g id="je-shell">
+<rect x="43" y="93" width="290" height="310" rx="62" fill="url(#je-lines)" stroke="#c6eff5" stroke-width="2"/>
+<rect x="56" y="106" width="264" height="284" rx="50" fill="url(#je-sea)" stroke="#e7fbfb" stroke-width="3"/>
+<path d="M70 199V158Q70 120 110 120H210" fill="none" stroke="#a1d2e0" stroke-width="3"/>
+</g>
+</defs>
+<rect width="800" height="490" fill="#0c315c" rx="6"/>
+<use href="#je-shell"/><use href="#je-shell" x="424"/>
+<rect x="317" y="220" width="166" height="56" fill="url(#je-metal)"/>
+<path d="M315 248H485" stroke="#0d3258" stroke-width="37"/>
+<path d="M400 112V225" stroke="#f2b46a" stroke-width="12"/>
+<rect x="354" y="101" width="92" height="16" rx="8" fill="url(#je-metal)"/>
+<circle cx="400" cy="248" r="34" fill="#113457" stroke="#eab66b" stroke-width="5" stroke-dasharray="62 40" stroke-dashoffset="-20"/>
+<path id="je-gate" d="M400 216V280" stroke="#ffbc68" stroke-width="12"/>
+<g fill="#ecfcff" text-anchor="middle" font-size="34">
+<text x="188" y="64">A</text><text x="612" y="64">B</text>
+<text id="je-valve" x="400" y="64" fill="#ffcc86">阀门关闭</text>
+<text id="je-left" x="188" y="459">理想气体</text><text id="je-right" x="612" y="459">真空</text>
+</g>
+<g id="je-dots" fill="#bef7ff"></g>
+</svg>
+<div id="je-copy">
+<div><h2>先预测，再开阀</h2><p>两个等大的刚性气室整体绝热。<br>左边装有理想气体，右边抽空。</p><p>打开阀门，重新达到平衡后，<br>气体的温度怎样变化？</p>
+<div id="je-vote" data-no-advance><button>降低</button><button>不变</button><button>升高</button></div></div>
+<div><h2>体积增大，气体做功了吗？</h2><p>气体向真空膨胀，无须推动外物。<br>外壁固定，对外做功 \(A=0\)。</p><p>容器绝热，\(Q=0\)。</p><p class="je-math">\(\Delta E=Q-A=0\)</p></div>
+<div><h2>内能没变，温度呢？</h2><p>焦耳用水浴包围两只容器，<br>没有测出水温的变化。</p><p>对于一定量的理想气体，<br>内能只与温度有关，且随温度递增。</p><p class="je-math">\(E=E(T)\quad\Rightarrow\quad T_2=T_1\)</p></div>
+<div><h2>回到初、末两个平衡态</h2><p>气体的量不变，温度相同。</p><p class="je-math">\(p_1V_1=p_2V_2\)</p><p>忽略连接管的体积，<br>体积加倍，压强减半。</p><p class="je-math">\(V_2=2V_1\qquad p_2=\tfrac12p_1\)</p></div>
+</div>
+<div id="je-nav" data-no-advance><button>预测</button><button>开阀</button><button>温度</button><button>末态</button></div>
+<div id="je-status" aria-live="polite"></div>
+<div id="je-foot"><p>左图是理想化装置。先想一想，膨胀时，气体需要克服什么阻力？</p>
+<p>自由膨胀不是准静态过程，不能把气体自身的压强代入 \(\int p\,\mathrm dV\) 来计算功。</p>
+<p>测量精度有限。真实气体自由膨胀时，温度可能发生微小变化。</p>
+<p>初、末温度相同，不代表中间每一刻都有统一的温度和压强。</p></div>
+<div id="je-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">承接 8.4 双缸。以全部气体为系统，忽略容器热容，只计体积功。图示初态和重新平衡的末态，点数表示相对密度，非粒子轨迹。焦耳水浴实验未检出温差，不能独自证明任意气体的内能与体积无关。结合稀薄极限引出理想气体模型。一定量、成分不变的理想气体定容热容为正，内能随温度单调增加，故等内能对应等温度。下一页讨论定容热容如何度量这个变化率。</aside>
+</section></div></div>
+<script type="module" src="./joule.js"></script></body></html>
