@@ -1,3 +1,4 @@
+import {bindLantern} from "./lantern.js";
 import {bindFlexure} from './flexure.js';
 import {bindAltitude} from './altitude.js';
 import {bindAtlas} from './atlas.js';
@@ -109,6 +110,7 @@ try{
   bindAtlas(deck);
   bindAltitude(deck);
   bindFlexure(deck);
+  bindLantern(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }catch(error){
   document.documentElement.dataset.wuliStartup='error';

@@ -238,3 +238,14 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 4. 缓慢提球，逐个比较静止状态。细线竖直，接触面无黏附。拉力每增加 0.5 N，支持力减小 0.5 N，中央回升 0.025 mm。拉力达到球重时恰好不再挤压，接触力消失。下一页转入绳的张力。
 
 参考 [爱荷华大学光杠杆演示](https://instructional-resources.physics.uiowa.edu/1r2015-youngs-modulus)、[桌面微小形变视频](https://www.bilibili.com/video/BV1fA411L7Ua/)、[简支梁互动演示](https://bidsimp.com/simply-supported-beam-simulator) 和 [伊利诺伊大学梁挠度表](https://courses.grainger.illinois.edu/tam251/fa2016/BeamDeflectionTables.pdf)。支架之间的线束借鉴 [MoMA 加博作品图录](https://www.moma.org/documents/moma_catalogue_3228_300062058.pdf#page=50) 的透明构成，仅为装饰。图与交互均为本页原创，无外链依赖。
+
+### §2.2 P05　一盏灯，两根绳
+
+对应原课件第 36 页绳的拉力。承接上页细线提球，先让学生预测分开等高吊点的后果。讨论柔绳拉伸产生的弹力时，强调绳只能拉、不能推。计算时忽略绳重与微小伸长，保持绳长不变。将整盏灯视作位于悬点的质点，比较对称悬挂的静止状态，不模拟移动过程中的振动。
+
+1. 先投票，再解释为什么灯重不变时每根绳的张力仍会改变。
+2. 两个拉力均沿绳离开灯，重力向下。对称悬挂时由水平平衡得两张力等大，不可推广到任意两根绳。
+3. 角度从竖直线量起。两箭头尖端的水平虚线标出相同的竖直投影，每根绳承担 5 N 的竖直分力。按 15 px/N 作图。
+4. 在 20° 至 75° 间调节，找出 T = mg 的状态。60° 时每根绳的张力都是 10 N。再拉至 75°，张力达到约 19.32 N。有限张力的水平绳无法支承这盏灯。
+
+借鉴 [Wesleyan 双绳实验](https://physicsdemos.site.wesleyan.edu/home/mechanics/1j/1j30-20-tension-in-a-string/)、[GeoGebra 悬灯交互](https://www.geogebra.org/m/D2mb65JN)、[MIT 8.01x 张力视频](https://www.youtube.com/watch?v=F6t_fckEpbc) 与 [Physics Classroom 平衡教学图解](https://www.physicsclassroom.com/getattachment/Physics-Video-Tutorial/Forces-in-Two-Dimensions/Equilibrium/Lecture-Notes/LessonNotes.pdf)。纸灯的透光感和骨架节奏参考 [野口勇美术馆 Akari](https://shop.noguchi.org/products/akari-1a)。灯体、山景及受力图用本页 SVG 与程序原创绘制，无外链依赖。下一页接弹簧弹力与胡克定律。

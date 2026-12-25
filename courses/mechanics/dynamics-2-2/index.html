@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./atlas.css">
   <link rel="stylesheet" href="./altitude.css">
   <link rel="stylesheet" href="./flexure.css">
+  <link rel="stylesheet" href="./lantern.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -323,6 +324,97 @@
             </div>
             <div class="flex-reading">\(N\) <output id="flex-values" aria-live="polite"></output></div>
             <p id="flex-limit">当 \(T=10\,\mathrm N\) 时，球恰好接触薄板，<br>没有挤压，支持力为零。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-2-05" data-background-color="#101630" aria-label="绳的张力与悬灯平衡">
+    <div class="lantern" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <svg viewBox="0 0 1600 900" role="img" aria-label="两根等长轻绳从同一高度<br>从同一高度对称悬挂一盏灯">
+        <defs>
+          <linearGradient id="ln-sky" x2="0" y2="1">
+            <stop stop-color="#090e26"/><stop offset=".58" stop-color="#233862"/><stop offset=".86" stop-color="#995771"/><stop offset="1" stop-color="#f8ab77"/>
+          </linearGradient>
+          <linearGradient id="ln-night">
+            <stop stop-color="#101630" stop-opacity="0"/><stop offset=".43" stop-color="#101630" stop-opacity=".78"/><stop offset="1" stop-color="#101630"/>
+          </linearGradient>
+          <radialGradient id="ln-glow">
+            <stop stop-color="#ffbc60" stop-opacity=".56"/><stop offset="1" stop-color="#ed7333" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="ln-paper" cx=".46" cy=".44" r=".6">
+            <stop stop-color="#ffffe6"/><stop offset=".42" stop-color="#ffe6a2"/><stop offset=".77" stop-color="#ffb04e"/><stop offset="1" stop-color="#d54322"/>
+          </radialGradient>
+          <path id="ln-silk" d="M-46 38C-165 59 -183 235 -46 264H46C183 235 165 59 46 38Z"/>
+          <clipPath id="ln-cut"><use href="#ln-silk"/></clipPath>
+          <g id="ln-pin" stroke="#ffc67f" stroke-width="4" fill="#172444"><circle r="11"/><circle r="3"/></g>
+        </defs>
+        <rect width="1600" height="900" fill="url(#ln-sky)"/>
+        <g id="ln-land"></g>
+        <rect x="475" width="1125" height="900" fill="url(#ln-night)"/>
+        <path d="M50 108H347M553 108H850" stroke="#a0b7d1" stroke-width="3"/>
+        <path id="ln-lines" stroke="#f2d2a2" stroke-width="5" fill="none"/>
+        <path id="ln-twist" stroke="#744939" stroke-width="4" stroke-dasharray="1 5" fill="none"/>
+        <use href="#ln-pin" id="ln-left"/><use href="#ln-pin" id="ln-right"/>
+        <g id="ln-lamp">
+          <circle cy="151" r="343" fill="url(#ln-glow)"/>
+          <path d="M0 0V32M0 270V340" stroke="#ffba52" stroke-width="5"/>
+          <path d="M-13 350L-6 299H6L13 350Z" fill="#ff5633"/>
+          <circle cy="291" r="9" fill="#ffac44"/>
+          <rect x="-49" y="24" width="98" height="253" rx="8" fill="#59291e" stroke="#ffc169" stroke-width="3"/>
+          <use href="#ln-silk" fill="url(#ln-paper)" stroke="#ffd882" stroke-width="3"/>
+          <g id="ln-ribs" clip-path="url(#ln-cut)" fill="none" stroke="#aa3d0c"></g>
+          <g id="ln-forces">
+            <path id="ln-guide" stroke="#fff3bc" fill="none" stroke-width="3" stroke-dasharray="7 7"/>
+            <path id="ln-arc" stroke="#ffda78" fill="none" stroke-width="4"/>
+            <g fill="#73fff1" stroke="#0a2441" stroke-width="2">
+              <path id="ln-a"/><path id="ln-b"/>
+            </g>
+            <path d="M-6 0V123H-16L0 150L16 123H6V0Z" fill="#9e1423" stroke="#ffe7ad" stroke-width="2"/>
+            <text x="26" y="136" fill="#831521">mg</text>
+            <g fill="#95fff5" stroke="#15234a" stroke-width="7" paint-order="stroke">
+              <text id="ln-t1">T</text><text id="ln-t2">T</text>
+              <text id="ln-theta" fill="#ffe494">θ</text>
+            </g>
+          </g>
+          <use href="#ln-pin"/>
+        </g>
+      </svg>
+      <div class="ln-copy">
+        <p id="ln-head">§ 2.2　弹性力　 /　绳的张力</p>
+        <h2 id="ln-title">一盏灯，两根绳</h2>
+        <div class="ln-pages">
+          <div>
+            <p id="ln-setup">两根等长轻绳从同一高度<br>对称悬挂一盏重 \(10\,\mathrm N\) 的灯。</p>
+            <h3 id="ln-predict">把两个吊点拉远一些，<br>每根绳的拉力会怎样变？</h3>
+            <div class="ln-vote" data-no-advance><button>减小</button><button>不变</button><button>增大</button></div>
+            <output id="ln-hint" aria-live="polite"></output>
+          </div>
+          <div>
+            <h3 id="ln-direction">绳能拉，不能推</h3>
+            <p id="ln-elastic">绳受拉伸长，产生弹力。<br>绳对灯的张力沿绳指向吊点。</p>
+            <p id="ln-slack">绳一旦松弛，张力就为零。</p>
+            <p id="ln-sym">把灯视为质点。由对称性，静止时<br>两根绳的张力大小相等，记为 \(T\)。</p>
+          </div>
+          <div>
+            <h3 id="ln-balance">谁来平衡灯的重力？</h3>
+            <p id="ln-angle">设绳与竖直方向的夹角为 \(\theta\)。<br>两根绳的水平分力相互抵消。</p>
+            <p id="ln-vertical">每根绳向上贡献 \(T\cos\theta\)，所以</p>
+            <p id="ln-sum">\(2T\cos\theta=mg\)</p>
+            <p id="ln-answer">吊点越远，\(\theta\) 越大，\(\cos\theta\) 越小，<br>每根绳的张力就越大。</p>
+          </div>
+          <div>
+            <h3 id="ln-challenge">让每根绳的张力等于灯重</h3>
+            <p id="ln-drag">调节夹角，比较灯静止时的读数。</p>
+            <div class="ln-control" data-no-advance>
+              <label for="ln-range">\(\theta\) <output id="ln-deg"></output></label>
+              <input id="ln-range" type="range" min="20" max="75" value="45" aria-label="绳与竖直方向的夹角，单位度">
+            </div>
+            <p id="ln-result">\(T=\dfrac{mg}{2\cos\theta}\) <output id="ln-value"></output></p>
+            <output id="ln-tell" aria-live="polite"></output>
           </div>
         </div>
       </div>
