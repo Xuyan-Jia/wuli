@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./joule.css"><link rel="stylesheet" href="./capacity.css"></head>
+<link rel="stylesheet" href="./joule.css"><link rel="stylesheet" href="./capacity.css"><link rel="stylesheet" href="./mayer.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-5-01" data-phase="0">
@@ -93,6 +93,43 @@
 <p>示例模型　\(C_V=[20+0.1\,(T/\mathrm K-300)]\,\mathrm{J/(mol\cdot K)}\)。</p></div>
 <div id="cv-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">教材第167页式（8.16）至（8.18）。先沿定容过程量出内能对温度的变化率，再利用理想气体内能只依赖温度，把结论推广到任意一对平衡态。不可逆过程可选辅助平衡路径计算。示例仅为教学模型，非特定气体的实测值，限制在图示温区。上图能量零点任选，纵轴截断。降至250 K时平均摩尔热容17.5，升至400 K时为25。可追问等温膨胀内能不变，吸热是否为零。</aside>
+</section>
+<section id="th-8-5-03" data-stage="0">
+<div id="my-tag">§ 8.5　定压摩尔热容　 /　迈耶公式</div>
+<h1 id="my-title">定压加热，多吸收的热量去了哪里？</h1>
+<svg id="my-flow" viewBox="0 0 1440 330" role="img" aria-label="定压吸热分为内能增加与对外做功。带宽表示能量大小。">
+<defs>
+<linearGradient id="my-sea"><stop offset=".32" stop-color="#125269"/><stop offset="1" stop-color="#007770"/></linearGradient>
+<linearGradient id="my-fire"><stop offset=".32" stop-color="#125269"/><stop offset=".62" stop-color="#ae481e"/><stop offset="1" stop-color="#bd531d"/></linearGradient>
+<pattern id="my-slash" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(35)"><path d="M0 0V14" stroke="#fff1c9" stroke-width="3" opacity=".4"/></pattern>
+</defs>
+<path id="my-internal" fill="url(#my-sea)"/>
+<path id="my-work" fill="url(#my-fire)"/>
+<rect id="my-source" width="450" fill="#125269"/><path id="my-texture" fill="url(#my-slash)"/>
+<g fill="#fff7de" font-size="39" dominant-baseline="central">
+<text id="my-in" x="56" y="165">定压吸热</text>
+<text id="my-store" x="900">内能增加</text>
+<text id="my-out" x="900">对外做功</text>
+</g>
+<g fill="none" stroke="#fff1ce" stroke-width="4">
+<path d="M356 165H427m-17-15 17 15-17 15"/>
+<path id="my-arrow1"/><path id="my-arrow2"/>
+</g>
+</svg>
+<div id="my-content">
+<div><div><h2>从相同初温升到相同末温</h2><p>同一份理想气体从同一初态出发，<br>分别定容、定压加热，只计体积功。</p></div>
+<div><h2>两次内能增加一样多</h2><p>定容时，\(Q_V=\Delta E\)。<br>定压时，\(Q_p=\Delta E+p\,\Delta V\)。</p></div></div>
+<div><div><h2>定压膨胀，活塞上升</h2><p>由 \(pV=nRT\)，保持压强不变，</p><p class="my-eq">\(p\,\mathrm dV=nR\,\mathrm dT\)</p></div>
+<div><h2>定压吸热　\(\delta Q_p=nC_p\,\mathrm dT\)</h2><p>\(\delta Q_p=\mathrm dE+p\,\mathrm dV\)</p><p class="my-eq">\(nC_p\,\mathrm dT=nC_V\,\mathrm dT+nR\,\mathrm dT\)</p></div></div>
+<div><div><h2>迈耶公式</h2><p class="my-main">\(C_p-C_V=R\)</p></div>
+<div><h2>多吸收的热量恰好用来做功</h2><p>1 mol 理想气体升温 1 K，定压时<br>比定容时多吸收约 8.31 J 的热量。</p></div></div>
+<div><div><h2>换一种气体，差值会变吗？</h2><div id="my-gas" data-no-advance><button>氦气 He</button><button>氮气 N₂</button></div><p>室温附近，取 1 mol 气体升温 1 K。</p></div>
+<div><h2>热容差相同，热容比不同</h2><p>\(C_p-C_V=R\)</p><p class="my-eq">\(\gamma=\dfrac{C_p}{C_V}=\)<span id="my-ratio" aria-live="polite"></span></p></div></div>
+</div>
+<div id="my-nav" data-no-advance><button>吸热去向</button><button>计算功</button><button>迈耶公式</button><button>比较气体</button></div>
+<div id="my-note">带宽按室温下氮气的理想模型绘制</div>
+<div id="my-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材第167–168页式（8.19）与（8.20）、表8.1。封闭系统，固定组成，准静态等压过程且仅有体积功。定压摩尔热容定义为 δQp/(n dT)。相同初温、末温下，理想气体内能变化相同，即使热容随温度变化，等压与等容吸热量之差仍为 nRΔT。图中 R 取 8.314 J/(mol·K)，室温下氦取 CV=3R/2，氮忽略振动取 CV≈5R/2，数值按模型取近似值。带宽在出入口使用同一标度，切换时铜色支流保持不变。请学生先预测氦气做功的绝对量与占比。</aside>
 </section>
 </div></div>
 <script type="module" src="./joule.js"></script></body></html>
