@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="./drift.css">
 <link rel="stylesheet" href="./bearing.css">
 <link rel="stylesheet" href="./sonic.css">
+<link rel="stylesheet" href="./canopy.css">
 </head>
 <body>
 <a class="back-home" href="../kinematics/index.html#sections-title">← 返回章节</a>
@@ -556,6 +557,60 @@
   </div>
   <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
   <aside class="notes">吴百诗《大学物理》上册第 24 页习题 1.28。依次覆盖四问。图中波前为球面截面。为比较速度，把观察者起点放在声源处，追踪沿指定声线传播的脉冲，不讨论频率、听感或空气质点振动速度。第 4 问选相对传播方向向上，向下速率相同。第 3、4 步横向放大以分辨小夹角，末步使用等比例图。教学参考 https://www.youtube.com/watch?v=2TTu0TvB6N0 、https://dopplereffect.io/ 、https://alandotchin.com/projects/simulations/physics/waves-and-sound/doppler-effect-simulator/index.html 。波纹明暗与几何构图参考 https://www.youtube.com/watch?v=XpNbyfxxkWE 、https://assets.moma.org/documents/moma_master-checklist_326660.pdf 。</aside>
+</section>
+<section class="canopy" id="mk-1-6-11" data-background-color="#f4eedc">
+  <header>§ 1.6　相对运动　 /　 教材习题 1.25<span>11　 /　 雨中的卡车</span></header>
+  <h1>车开得更快，雨怎么又进来了？</h1>
+  <div class="cp-lab">
+    <canvas width="1700" height="1100" aria-label="卡车向右行驶。侧视剖面中车篷与车厢等长，前后敞开。滑块改变车速，雨线随之偏转。"></canvas>
+    <div class="cp-controls"><button class="cp-play">播放</button><label for="cp-speed">车速</label><input type="range" id="cp-speed" min="0" max="12" step=".5" value="2"><output for="cp-speed"></output><button class="cp-reset">复位</button></div>
+    <div class="cp-status"></div>
+  </div>
+  <div class="cp-story">
+    <div>
+      <h2>同一场雨，两头都能进</h2>
+      <p>车沿水平公路向右匀速行驶。雨滴相对地面向右下方运动，速率为 \(v\)，与水平线的夹角为 \(\alpha\)。</p>
+      <p>慢车从车尾进雨。提高车速，能让前后两个开口都不进雨吗？</p>
+      <div class="cp-vote"><button>越快越好</button><button>只有一个车速</button><button>做不到</button></div>
+      <small>车篷恰好盖住整个车厢。拖动滑块，观察篷下的雨线。</small>
+    </div>
+    <div hidden>
+      <h2>先看雨滴相对地面怎么走</h2>
+      <p>取向右、向上为正。角度从水平线量起，雨速的两个分量为</p>
+      <strong>\(v_x=v\cos\alpha,\quad v_y=-v\sin\alpha\)</strong>
+      <p>设车速为 \(u\)。跟车观察，只需从雨滴的水平分量中减去车速。</p>
+      <strong>\(v'_x=v\cos\alpha-u\)</strong>
+      <strong>\(v'_y=-v\sin\alpha\)</strong>
+    </div>
+    <div hidden>
+      <h2>雨线竖直，两个开口都不进雨</h2>
+      <p>雨滴对地向右 6 m/s、向下 8 m/s。相对水平速度为零时，雨滴不会从任一端穿进篷下。由此得到所需车速</p>
+      <strong>\(v\cos\alpha-u=0\)</strong>
+      <strong>\(u=v\cos\alpha\)</strong>
+      <p>此时雨滴相对车厢竖直向下，速率为</p>
+      <strong>\(|\vec v\,'|=v\sin\alpha\)</strong>
+      <small>水平分量消失了，雨滴仍在下落。</small>
+    </div>
+    <div hidden>
+      <h2>车追过了雨，雨从车头飘入</h2>
+      <p>本图中，雨滴对地向右 6 m/s，向下 8 m/s。试着改变车速。</p>
+      <strong>\(v'_x=6-u\)</strong>
+      <p>当 \(u&gt;6\,\mathrm{m/s}\) 时，雨滴相对车向左运动，从前端进入车厢。</p>
+      <small>在 2、6、10 m/s 三档中，哪两档的雨线偏离竖直方向的角度相同，方向相反？</small>
+      <button class="cp-compare" aria-expanded="false">比较两档</button>
+      <div class="cp-pair" hidden>2 和 10 m/s 时，水平分量分别为 +4 和 −4 m/s。雨线向右、向左各偏 26.6°。</div>
+    </div>
+    <div hidden>
+      <h2>换一场雨，找到不进雨的车速</h2>
+      <p>雨滴对地速率变为 15 m/s，仍向右下方运动。已知 \(\cos\alpha=0.8\)。</p>
+      <p>先算出车速，再调节滑块验证。此时雨滴相对车厢的速率是多少？</p>
+      <div class="cp-live" aria-live="polite"></div>
+      <button class="cp-check" aria-expanded="false">查看解答</button>
+      <div class="cp-proof" hidden>车速 \(u=15\times0.8=12\,\mathrm{m/s}\)。雨滴相对车厢竖直向下，速率为 \(15\times0.6=9\,\mathrm{m/s}\)。</div>
+    </div>
+  </div>
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <aside class="notes">吴百诗《大学物理》上册第 24 页习题 1.25，对应原课件第 139 页作业。对比本节第 5 页的单侧挡板。二维理想化侧剖面，车篷水平且不外伸，两端无挡板，忽略气流扰动、飞溅及驾驶室的遮挡。每个车速是一次独立的匀速实验。前四步示例取 v=10 m/s、cosα=0.6；末步为变式。两档水平相对速度分别为 +4 与 −4 m/s。图示只作教学。教学参考 https://www.construct.net/en/free-online-games/rain-man-problemrelative-65331/play 、https://www.youtube.com/watch?v=65--5xP1zYE 。造型与构图参考 https://commons.wikimedia.org/wiki/File:Covered_freight_truck.jpg 、https://www.metmuseum.org/art/collection/search/55433 、https://www.moma.org/documents/moma_catalogue_2753_300299007.pdf 。全部图形与动画由本页代码绘制。</aside>
 </section>
 </div></div>
 <p id="failure" hidden role="alert"></p>
