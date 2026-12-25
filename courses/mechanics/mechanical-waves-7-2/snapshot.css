@@ -1,0 +1,18 @@
+#mw-7-2-05{background:radial-gradient(ellipse at 43% 39%,#103d4a,#061923 75%);color:#fff9ec;font-family:'Noto Serif CJK SC','Songti SC',serif}
+#mw-7-2-05 header{position:absolute;top:42px;left:84px;font:27px var(--r-main-font);letter-spacing:2px;color:#94f0e1}
+#mw-7-2-05 h2{position:absolute;left:82px;top:94px;font-size:54px}
+#mw-7-2-05 .sn-time{position:absolute;right:86px;top:113px;font-size:33px;color:#99efdf}
+#mw-7-2-05 canvas{position:absolute;top:173px;left:0;width:1600px;height:420px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-2-05 .sn-tools{position:absolute;inset:595px 86px auto;display:flex;align-items:center;gap:36px;color:#98f1de;font:37px var(--r-main-font)}
+#mw-7-2-05 input{flex:1;accent-color:#ffd18a;height:48px;cursor:ew-resize}
+#mw-7-2-05 output{width:338px;text-align:center;color:#ffd18a;font:40px KaTeX_Main,serif}
+#mw-7-2-05 button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+#mw-7-2-05 .sn-lesson{position:absolute;inset:671px 86px auto;border-top:1px solid #527b87;padding-top:24px;font-size:37px;text-align:center}
+#mw-7-2-05 .sn-lesson div{display:none}
+#mw-7-2-05[data-step="0"] .sn-lesson div:first-child,
+#mw-7-2-05[data-step="1"] .sn-lesson div:nth-child(2),
+#mw-7-2-05[data-step="2"] .sn-lesson div:last-child{display:block}
+#mw-7-2-05 .sn-lesson p+p{font-size:43px;color:#ffd18a;margin-top:17px}
+#mw-7-2-05 .sn-steps{position:absolute;opacity:0;pointer-events:none}
+#mw-7-2-05 .sn-note{position:absolute;top:42px;right:86px;font:27px var(--r-main-font);color:#ffd18a}
+#mw-7-2-05[data-step="0"] .sn-note{display:none}

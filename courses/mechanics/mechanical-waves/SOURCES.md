@@ -148,3 +148,7 @@
 ## §7.2 P04　波峰向右走，P 点怎样动？
 
 精简版第 21 页。借鉴 [GeoGebra WaveGraphs](https://www.geogebra.org/m/j6d56jNM) 与 [History and Snapshot Graphs](https://www.youtube.com/watch?v=A5dWtML_gZ8) 的同屏比较，引入 [USGS 地震记录图](https://earthquake.usgs.gov/monitoring/seismograms/about.php) 的连续描迹方式。原创离线模拟，右侧记录理想位移，不模拟地震仪响应。左图 y/A=cos[2π(t/T−x/λ)]，在 λ/4 处等于右图 sin(2πt/T)。每周期演示 5 秒。
+
+## §7.2 P05　相邻两个过零点，相距一个波长吗？
+
+精简版第 22–23 页。参考 [Virtual Science Teachers 的绳波测量活动](https://virtualscienceteachers.org/activities/phet/wave-on-a-string/05-measure-the-wavelength.html) 和 [相位差读图视频](https://www.youtube.com/watch?v=v_oujF9RHK8)，将测量改成两种尺长的预测与验证。借鉴 [Len Lye《Fountain III》](https://govettbrewster.com/collection/77-2) 平行金属杆的光影节奏，用细线标出各点位移。波形与量尺为原创离线绘制。右行波零时刻 y/A=cos(2πx/λ)，速度 v/(Aω)=sin(2πx/λ)，箭头向上表示正速度。

@@ -1,3 +1,4 @@
+import { bindSnapshot } from './snapshot.js';
 import { bindTrace } from './trace.js';
 import { bindPhase } from './phase.js';
 import {bindDelay} from './delay.js';
@@ -97,5 +98,6 @@ createSlides().then(deck=>{
   bindDelay(deck);
   bindPhase(deck);
   bindTrace(deck);
+  bindSnapshot(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }).catch(error=>{document.documentElement.dataset.wuliStartup='error';console.error(error)});
