@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P06（选学）。下一页参考原课件第 56 页，讨论均匀实心半球的质心。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P07（选学）。下一页衔接原课件第 58 页，由质心速度引入质心运动定理。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -291,3 +291,10 @@
 
 - [半圆弧质心推导视频](https://www.youtube.com/watch?v=NSNERpOFh0Q)、[Engineering Mechanics 1](https://ndl.ethernet.edu.et/bitstream/123456789/37476/1/Engineering%20Mechanics%201%20Statics.pdf#page=120)、[GeoGebra 单位圆与正弦函数](https://www.geogebra.org/m/nTSe8P8U) 和 [PhysicsLAB 平衡实验](https://physicslab.org/lessons/rotarymotion-centermass) 启发先预测、再沿弧取样、最后读平均高度的演示。
 - [The weather project](https://olafureliasson.net/artwork/the-weather-project-2003/image/7560) 的半圆光源和[象限仪刻度](https://artsandculture.google.com/asset/astrolabic-quadrant-made-by-muhammad-ibn-ahmad-al-mizzi/0wE22M1PxQIvaA) 用于构思弧线、光晕与角度标尺。图形与交互为本页独立实现，不加载外部资源。
+
+### §4.4 P07　半球的质心有多高？
+
+原课件第 56–57 页合并为一道例题。以底面圆心为原点，纵轴向上。先在轴上预测，随后用水平薄圆盘建立体积微元，比较等厚切片质量，求出 3R/8 后以关于半高对称的两层复核方向。对照 P06 的等弧长等质量，强调本页等厚并不等质量。切片图采用正投影，竖直方向缩放 0.96，圆盘短半轴为长半轴的 0.28，厚度为放大示意。
+
+- [半球质心推导视频](https://www.youtube.com/watch?v=Vme88hf5ErU)、[GeoGebra 球体截面](https://www.geogebra.org/m/thtsfj7w)、[PhET 平衡游戏](https://clixplatform.tiss.ac.in/phet/en/simulation/legacy/balancing-act.html) 启发先标记、再移动切面、最后检验的课堂活动。
+- [杉本博司的数学模型摄影](https://www.phillipscollection.org/event/2015-02-06-hiroshi-sugimoto-conceptual-forms-and-mathematical-models) 与 [James Turrell 的 Aural](https://www.jmberlin.de/en/exhibition-james-turrell-aural) 启发实体轮廓和色光分层。图形均为独立实现，无外部运行依赖。

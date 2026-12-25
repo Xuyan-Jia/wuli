@@ -1,0 +1,24 @@
+#mass-4-4-07{background:radial-gradient(ellipse at 24% 35%,#183c4f,#101c30 43%,#070f20 85%);color:#f6f4e9}
+.dome{inset:48px 80px 55px;display:block;font:38px/1.55 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.hm-map{position:absolute;left:0;top:44px;width:760px}
+.hm-map text{font:italic 36px "KaTeX_Main",serif;fill:#fff4d9}
+.hm-copy{position:absolute;left:782px;right:0;top:65px;height:603px}
+.hm-copy>div{height:100%;flex-direction:column;justify-content:space-evenly;align-items:flex-start;text-align:left}
+#mass-4-4-07 h1{font:700 56px/1.35 "Noto Serif CJK SC",serif;color:#fff4dc;letter-spacing:2px;margin:0}
+.dome strong{font-weight:400;color:#ffda90}
+.dome .katex,.dome .katex *{color:inherit}
+.dome .katex{font-size:1.04em}
+.hm-foot{position:absolute;inset:700px 0 0;border-top:1px solid #547687}
+.hm-foot>div{height:100%;align-items:center;justify-content:center;gap:35px;color:#adebe7}
+.hm-foot input{width:410px;height:42px;accent-color:#ffcd72;cursor:ew-resize;touch-action:none}
+.hm-foot output{width:540px;text-align:left;color:#ffda9e;font:36px "KaTeX_Main","Noto Serif CJK SC",serif}
+.hm-map text{paint-order:stroke fill;stroke:#102438;stroke-width:5;stroke-linejoin:round}
+#hm-surface{opacity:.36}
+#mass-4-4-07[data-step="0"] #hm-surface{opacity:.92}
+#mass-4-4-07:not(:is([data-step="0"],[data-step="4"])) .hm-level,
+#mass-4-4-07:not(:is([data-step="1"],[data-step="2"])) .hm-cut,
+#mass-4-4-07:not([data-step="4"]) .hm-final{display:none}
+#hm-stack{opacity:.23}
+#mass-4-4-07[data-step="3"] #hm-stack{opacity:.82}
+#mass-4-4-07[data-step="0"] #hm-stack{display:none}
+#hm-answer{color:#ffc194;margin-right:65px}
