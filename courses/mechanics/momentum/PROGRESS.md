@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P02，§4.4 待发布（选学）。下一页衔接原课件第 41 页，讨论小球压缩弹簧时系统的动量与能量。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P03，§4.4 待发布（选学）。下一页衔接原课件第 42 页，用小车上的摆球对照水平方向动量守恒。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -227,3 +227,9 @@
 原课件第 40 页。以两球初始总动量为零的特例区分方向守恒、近似守恒和误差尺度。第四步调节接触时间，白线为 1% 容差，非普适常数。最后回到惯性系和高速、微观适用范围。
 
 参考 [PhET 碰撞实验室](https://phet.colorado.edu/en/simulations/collision-lab) 的矢量对照、[冲量近似视频](https://www.youtube.com/watch?v=Zz96Q0KeIOo) 的量级讨论、[Edgerton 高速摄影](https://smarthistory.org/edgerton-milk/) 的瞬时定格和 [MoMA 现代海报图录](https://www.moma.org/documents/moma_catalogue_1804_300074240.pdf) 的几何构图。离线原创 SVG 和交互，不引入第三方媒体。
+
+## §4.3 P03　弹簧最短时，小球停下来了吗？
+
+原课件第 41 页。由等速条件推得共同速度，再求弹簧最大压缩量。末步按两体相对运动解析解慢放，速度、弹簧长度与能量条同步，播放到脱离即止。
+
+参考 [双车压缩弹簧视频](https://www.youtube.com/watch?v=5kekD9016I4)、[Walter Fendt 碰撞模拟](https://www.walter-fendt.de/html5/phen/collision_en.htm)、[MoMA 收藏的 SK 4/10](https://www.moma.org/collection/works/2649) 与 [Kinetismus 动态艺术展](https://www.kunsthallepraha.org/files/kinetismus-eng.pdf)。取仪器刻度、线材形变与可暂停观察的设计思路，图形与动画均原创，离线运行。

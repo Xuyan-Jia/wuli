@@ -1,3 +1,4 @@
+import {bindPress} from './press.js';
 import {bindContact} from './contact.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
@@ -102,6 +103,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('pagehide',stop);
 createSlides().then(deck=>{
   bindContact(deck);
+  bindPress(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./orbit.css">
 <link rel="stylesheet" href="./contact.css">
+<link rel="stylesheet" href="./press.css">
 </head>
 <body>
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -121,6 +122,60 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
   <aside class="notes">原课件第 40 页，教材印刷页 71–72。地面近似惯性系。图定格在接触初始，淡圈只示意来向，动量箭头与重力箭头分属不同量纲。先请学生预测分开时总动量的方向。两球之间的内力在系统求和时抵消，每个球的动量却可以大幅改变。总动量初值为零，不能据此算相对误差。此处以单球入射动量为尺度，1% 是特设容差。滑杆比较不同接触时长的假想实验，不是碰撞回放。2 ms 恰好达标，3 ms 超出，20 ms 达 10%。若研究竖直下落，即使很短也要保留重力。末步强调孤立系统动量守恒，微观反应要计入全部产物，光子的动量大小为能量除以光速。</aside>
+</section>
+<section id="keep-4-3-03" data-step="0" data-background-color="#071729">
+  <div class="lesson-frame press">
+    <div class="or-folio"><span>第四章　冲量和动量</span><span>§4.3　质点系动量守恒定律</span></div>
+    <h1>弹簧最短时，小球停下来了吗？</h1>
+    <div class="pr-spec">光滑水平轨道 · 小球 \(m=1\,\mathrm{kg}\) · 滑块 \(M=3\,\mathrm{kg}\) · 理想轻弹簧 \(k=12\,\mathrm{N/m}\)</div>
+    <svg class="pr-stage" viewBox="0 0 1440 275" role="img" aria-label="小球从左侧压缩装在自由滑块上的弹簧。上方箭头表示速度。">
+      <defs>
+        <radialGradient id="pr-gold" cx=".32" cy=".2" r=".8">
+          <stop stop-color="#fffde1"/><stop offset=".27" stop-color="#ffda8f"/><stop offset=".63" stop-color="#eb7d39"/><stop offset=".95" stop-color="#6c3127"/><stop offset="1" stop-color="#da7d35"/>
+        </radialGradient>
+        <linearGradient id="pr-steel" x2="0" y2="1">
+          <stop stop-color="#b3efff"/><stop offset=".08" stop-color="#55bdd6"/><stop offset=".6" stop-color="#23698a"/><stop offset="1" stop-color="#133858"/>
+        </linearGradient>
+        <linearGradient id="pr-wire" x2="0" y2="1">
+          <stop stop-color="#a4bccc"/><stop offset=".28" stop-color="white"/><stop offset=".72" stop-color="#8aa8c2"/><stop offset="1" stop-color="#d9f3ff"/>
+        </linearGradient>
+        <pattern id="pr-rule" width="90" height="29" patternUnits="userSpaceOnUse">
+          <path d="M1 0v26 M19 0v10 M37 0v10 M55 0v10 M73 0v10" stroke="#9bc7d8" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <path d="M0 232H1440" stroke="#a6d2e4" stroke-width="3"/>
+      <rect y="233" width="1440" height="27" fill="url(#pr-rule)"/>
+      <g id="pr-block">
+        <rect y="110" width="350" height="120" rx="10" fill="url(#pr-steel)" stroke="#95e9ff" stroke-width="2"/>
+        <path d="M22 117H328M12 205H338" stroke="#b2e9fc" opacity=".6"/>
+        <g fill="#09213a" stroke="#92ccdf" stroke-width="3">
+          <circle cx="26" cy="137" r="7"/><circle cx="324" cy="137" r="7"/>
+          <circle cx="26" cy="188" r="7"/><circle cx="324" cy="188" r="7"/>
+        </g>
+        <text x="175" y="184" fill="white">M</text>
+      </g>
+      <path id="pr-coil" stroke="url(#pr-wire)" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g id="pr-ball">
+        <circle cy="170" r="60" fill="url(#pr-gold)" stroke="#ffda86" stroke-width="2"/>
+        <text y="184" fill="#381f1c">m</text>
+      </g>
+      <g fill="#ffcd87"><path id="pr-va"/><text id="pr-a" y="49"/></g>
+      <g fill="#92e6ff"><path id="pr-vb"/><text id="pr-b" y="49"/></g>
+    </svg>
+    <div class="pr-explain">
+      <div><strong>刚接触</strong><span>弹簧处于原长，滑块静止。小球以 \(v_0=4\,\mathrm{m/s}\) 向右运动。</span><span>弹簧压缩到最短的瞬间，小球和滑块的相对速度是多少？</span></div>
+      <div><strong>最大压缩</strong><span>压缩量 \(x\) 达到最大值，\(\dot x=v_m-v_M=0\)。</span><span>小球和滑块相对静止，正以相同的速度向右运动。</span></div>
+      <div><strong>共同速度</strong><span>系统所受水平合外力为零，水平方向动量守恒。</span><span>\(mv_0=(m+M)u\)　　 \(\displaystyle u=\frac{mv_0}{m+M}=1\,\mathrm{m/s}\)</span></div>
+      <div><strong>机械能守恒 · 求最大压缩量</strong><span>\(\frac12 mv_0^2=\frac12(m+M)u^2+\frac12 kx_{\max}^2\)</span><span>初动能 \(8\,\mathrm{J}\)，还剩 \(2\,\mathrm{J}\) 动能，故 \(\frac12 kx_{\max}^2=6\,\mathrm{J}\)，\(x_{\max}=1\,\mathrm{m}\)。</span></div>
+      <div class="pr-lab">
+        <div class="pr-read"><span>总动能 <output id="pr-ke"></output></span><span>弹性势能 <output id="pr-pe"></output></span><span>压缩量 <output id="pr-x"></output></span></div>
+        <div class="pr-bar"><div></div></div>
+        <div class="pr-controls"><button id="pr-play">播放</button><input type="range" id="pr-time" min="0" max="180" value="0" aria-label="从刚接触到分开的时间进度"><button id="pr-max">最短</button><button id="pr-reset">复位</button></div>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
+  <aside class="notes">原课件第 41 页。地面惯性系，向右为正。小球视为质点，不计转动。弹簧右端固连滑块，左端与球只接触不粘连，理想弹性，无耗散。第一步先预测。第二步两根等长箭头表示共速，暂不显示数值。第三步用动量守恒确定共同速度。第四步用机械能守恒求最大压缩量。最后慢放至刚分开，观察弹簧恢复原长后小球反向，滑块继续向右。相对运动满足 x″ = −k(1/m+1/M)x，角频率 4 rad/s，接触时间 π/4 s。动画时间均匀放慢。刻线间距为 0.1 m。图上速度保留两位小数，能量以未舍入速度计算。</aside>
 </section>
 </div></div>
 <script type="module" src="./orbit.js"></script>
