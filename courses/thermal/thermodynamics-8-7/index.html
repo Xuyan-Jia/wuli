@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./adiabatic.css"><link rel="stylesheet" href="./poisson.css"><link rel="stylesheet" href="./slopes.css"></head>
+<link rel="stylesheet" href="./adiabatic.css"><link rel="stylesheet" href="./poisson.css"><link rel="stylesheet" href="./slopes.css"><link rel="stylesheet" href="./integral.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-7-01" data-phase="0">
@@ -167,6 +167,61 @@
 </div>
 <div id="sl-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">教材第172页图8.8，讲义“绝热线”。定量理想气体，热容比恒定。下标 T 指等温，S 指可逆绝热，即等熵。分别微分 pV=常量与 pV^γ=常量。强调斜率比较必须在同一状态；不能从曲线上下位置直接断定任意两点的斜率。末压差用未舍入值计算。为看清交点，横轴左端截取在约6.05 L，纵轴从零开始。</aside>
+</section>
+<section id="th-8-7-04" data-mode="0">
+<div id="aw-tag">§ 8.7　绝热过程　 /　气体做功</div>
+<h1 id="aw-title">沿绝热线膨胀，气体做了多少功？</h1>
+<svg id="aw-graph" viewBox="0 0 820 520" role="img" aria-label="绝热压强体积图。从十升膨胀至二十升。彩色矩形以每段中点压强估算功。">
+<defs><linearGradient id="aw-wash" x2="1" y2="0"><stop stop-color="#bf5028"/><stop offset=".46" stop-color="#d89339"/><stop offset="1" stop-color="#167377"/></linearGradient></defs>
+<rect width="820" height="520" rx="5" fill="#f7f0de"/>
+<g stroke="#a2b4a6" stroke-width="1.5" opacity=".55">
+<path d="M105 115H763M105 195H763M105 275H763M105 355H763M174 54V435M304 54V435M434 54V435M564 54V435M694 54V435"/>
+</g>
+<g id="aw-strips"></g>
+<path id="aw-area" fill="url(#aw-wash)" opacity=".89"/>
+<path d="M105 42V435H782M95 59L105 42L115 59M765 425L782 435L765 445" stroke="#173e49" stroke-width="3" fill="none"/>
+<g fill="#173e49" font-size="32" text-anchor="middle">
+<text x="58" y="34"><tspan font-style="italic">p</tspan> / kPa</text>
+<text x="62" y="126">100</text><text x="62" y="206">75</text><text x="62" y="286">50</text><text x="62" y="366">25</text><text x="72" y="446">0</text>
+<text x="174" y="480">10</text><text x="304" y="480">12.5</text><text x="434" y="480">15</text><text x="564" y="480">17.5</text><text x="694" y="480">20</text>
+<text x="750" y="408"><tspan font-style="italic">V</tspan> / L</text>
+</g>
+<path d="M105 115H174V435M694 314V435" stroke="#183e48" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+<path id="aw-curve" fill="none" stroke="#123846" stroke-width="6"/>
+<path id="aw-arrow" fill="none" stroke="#123846" stroke-width="7" d="M-19 -15L0 0L-19 15"/>
+<circle id="aw-start" r="10" fill="#f7f0de" stroke="#123846" stroke-width="5"/>
+<circle id="aw-end" r="10" fill="#123846"/>
+<g fill="#173e49" font-size="35"><text id="aw-caption" x="433" y="86"></text><text id="aw-value" x="430" y="164" font-size="66" fill="#943818"></text></g>
+</svg>
+<div id="aw-copy">
+<div><h2>压强在变，先分段估算</h2><p>理想气体从 100 kPa、10 L<br>可逆绝热膨胀到 20 L，取 \(\gamma=1.40\)。</p><p>用每段中点的压强作矩形的高。</p>
+<div id="aw-choices" data-no-advance><button>4 段</button><button>12 段</button><button>48 段</button></div>
+<p class="aw-eq">\(A\approx\sum_i p_{i,\mathrm{mid}}\,\Delta V_i\)</p></div>
+<div><h2>让每段宽度趋近于零</h2><p>沿绝热线，\(pV^\gamma=C\)。</p>
+<p class="aw-eq">\(A=\displaystyle\int_{V_1}^{V_2}CV^{-\gamma}\,\mathrm dV\)</p>
+<p class="aw-eq">\(=\left[\dfrac{CV^{1-\gamma}}{1-\gamma}\right]_{V_1}^{V_2}\)</p>
+<p class="aw-eq">\(=\dfrac{p_1V_1-p_2V_2}{\gamma-1}\)</p></div>
+<div><h2>用两个端点算功</h2><p>\(p_2=p_1(V_1/V_2)^\gamma\)</p><p class="aw-eq">\(p_2=100\times 2^{-1.4}\,\mathrm{kPa}\)</p>
+<p>\(p_1V_1=1000\,\mathrm J\)，\(p_2V_2\approx757.86\,\mathrm J\)。</p>
+<p class="aw-eq">\(A=\dfrac{1000(1-2^{-0.4})}{0.40}\,\mathrm J\)</p></div>
+<div><h2>做功的能量从哪里来？</h2>
+<p>由 \(pV=nRT\)，换成温度表示，</p>
+<p class="aw-eq">\(A=\dfrac{nR(T_1-T_2)}{\gamma-1}\)</p>
+<p class="aw-eq">\(=nC_V(T_1-T_2)=-\Delta E\)</p>
+<p>绝热膨胀时，气体消耗内能做功。</p></div>
+<div><h2>沿原路返回，功怎样变？</h2><div id="aw-sense" data-no-advance><button>膨胀</button><button>压缩</button></div>
+<p id="aw-range"></p><p class="aw-eq">\(Q=0,\quad \Delta E=-A\)</p><p id="aw-result" aria-live="polite"></p></div>
+</div>
+<div id="aw-nav" data-no-advance><button>分段</button><button>积分</button><button>端点</button><button>内能</button><button>反向</button></div>
+<div id="aw-foot">
+<p>每个矩形的面积表示一小段功的估计值。试着增加分段数，观察总面积的变化。</p>
+<p>沿这条绝热线，\(C=pV^\gamma\) 为常量，因此 \(CV^{1-\gamma}=pV\)。</p>
+<p>末压约为 37.89 kPa。计算时保留幂次，注意 \(1\,\mathrm{kPa}\cdot\mathrm L=1\,\mathrm J\)。</p>
+<p>由迈耶公式 \(C_p-C_V=R\) 和 \(\gamma=C_p/C_V\)，有 \(R/(\gamma-1)=C_V\)。</p>
+<p>空心点为起点，实心点为终点。交换积分上下限，面积大小不变，功的符号相反。</p>
+</div>
+<div id="aw-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材第172页式（8.37）、（8.38）。沿用上页定量理想气体，摩尔热容不变，可逆绝热，只计体积功。横轴截取约9至21 L，纵轴从零开始。第一步切换中点矩形，追问为何分段越多估计越准。积分结果为605.354 J左右。绝热过程功由内能差决定，不可据此把功当成一般状态量。对不可逆绝热过程仍可用能量守恒，但不可照搬图中的可逆路径。</aside>
 </section>
 </div></div>
 <script type="module" src="./adiabatic.js"></script></body></html>

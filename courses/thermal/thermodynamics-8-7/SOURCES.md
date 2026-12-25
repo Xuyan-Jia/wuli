@@ -12,3 +12,8 @@
 教材第172页图8.8与原课件“绝热线”。选择相同的初态和末体积，比较状态和交点斜率。原创 SVG，无外部媒体依赖。
 - [LearnChemE](https://learncheme.com/quiz-yourself/interactive-self-study-modules/reversible-irreversible-expansion-compression/reversible-irreversible-expansion-compression-quiz-yourself/)、[过程比较视频](https://www.youtube.com/watch?v=ySAXJXVKTAE) 与 [大学讲义](https://goldphysics.unm.edu/phys301/lec-extra1.pdf) 启发压缩与膨胀切换。
 - [工程曲线制图](https://victoriancollections.net.au/items/5ab9d0f921ea670bbce70bd0) 与 [Hepworth 曲面作品](https://www.si.edu/object/curved-form-bryher%3Ahmsg_66.2446) 启发直线与曲线的叠印。
+
+## P04 绝热过程做功
+教材第172页式（8.37）和（8.38），延续 P03 初态。可逆绝热、定热容，矩形取中点压强，图上两端点按幂律计算。
+- [LearnChemE 活塞模拟](https://learncheme.github.io/demos/ReversibleAdiabaticExpansionCompressionWork/dist/)、[积分讲解](https://www.youtube.com/watch?v=k_7aA27MEqg) 与 [黎曼和演示](https://www.manim.academy/assets/riemann-sums) 启发逐次细分与反向压缩。
+- [瓦特示功器](https://collection.sciencemuseumgroup.org.uk/objects/co51439/watts-steam-engine-indicator) 和 [德劳内的 Colored Rhythm](https://www.metmuseum.org/art/collection/search/485826) 启发相邻色带的节奏。原创 SVG，无外部依赖。
