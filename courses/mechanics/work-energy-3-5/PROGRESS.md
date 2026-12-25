@@ -21,3 +21,14 @@
 4. 保留所选比例。只给出温升无法确定桨叶做功，例如做功 1470 J、吸热 2730 J 与单独吸热 4200 J 都符合条件。回退一步可直接验证。初末态决定内能差，功和热量还取决于过程。
 
 参考 [焦耳的桨轮实物](https://collection.sciencemuseumgroup.org.uk/objects/co8404691/paddlewheel-used-by-james-joule)、[美国能源部水电动画](https://www.energy.gov/cmei/water/how-hydropower-works)、[PhET 能量活动](https://phet.colorado.edu/en/activities/6523) 和 [OpenStax 热力学第一定律](https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics)。借鉴 [Cooper Hewitt 的 Herbert Bayer 设计资料](https://www.cooperhewitt.org/event/herbert-bayer-behind-the-scenes-01-16-2020/) 中的几何构成，用黄铜色与珊瑚色区分两种输入。插图和交互均为原创，放映无需联网。
+
+## P03 电子能带走多少能量？
+
+对应原课件第 59 页第一点。先让学生预测，再看谱形，最后用能量守恒提出可检验的假设。第一类永动机与用能量法解题留到后续。
+
+1. 母核静止，固定初末核态，假设只有电子与子核两个产物。动量守恒要求二者动量等大反向，能量守恒确定共同的动量大小，所以电子动能唯一。即使计入反冲也只会移动谱线。单线高度无定量意义。
+2. 横轴是电子动能，纵轴表示等宽区间内的相对计数。图是允许跃迁的简化相空间谱，不是某一核素的实测曲线。取 c = 1，以 MeV 计，Q = 1，电子静能 m = 0.511，谱密度正比于 √[K(K+2m)] (K+m)(Q−K)²。略去库仑修正、反冲能和中微子质量。忽略反冲能不意味着忽略反冲动量。
+3. 滑块选取不同事例，不是控制单次衰变。先给出 0.35 MeV 的电子，请学生预报另一个粒子的能量。曲线高度表示出现的相对频率，金色和粉色条的长度分别表示电子动能和电子反中微子能量。精确核算还需计入子核反冲动能。
+4. 固定分支中 A 不变，核电荷数增加 1。连续谱本身不能单独证实新粒子的存在。1930 年泡利提出假说，1956 年反应堆实验通过逆 β 衰变探测电子反中微子。末步保留上一步的选择，回退可换一个事例。
+
+参考 [HyperPhysics 能谱](https://hyperphysics.gsu.edu/hbase/Nuclear/beta2.html)、[戴维斯的诺奖演讲](https://www.nobelprize.org/uploads/2018/06/davis-lecture.pdf)、[诺奖科普中的探测史](https://www.nobelprize.org/uploads/2018/06/popular-physicsprize2015.pdf)。从 [PhET β 衰变模拟](https://phet.colorado.edu/en/simulations/beta-decay) 和 [Particle Pursuit 视频](https://www.youtube.com/watch?v=LaMjElNVhEg) 借鉴从统计样本追问单个事例的方法。画面参考 [CERN 的 Image Capital 科学摄影展](https://home.cern/image-capital-new-exhibition-featuring-cern-science-and-history/) 的明暗对比和 [Musica Viva 展陈设计](https://www.sarah-carlson.com/musica-viva-exhibition-design/) 的重复线条。谱形、游标与色带均为本节代码绘制，未引入第三方媒体。
