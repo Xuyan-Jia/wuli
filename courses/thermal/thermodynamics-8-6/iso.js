@@ -1,3 +1,4 @@
+import {bindIsobar} from './isobar.js';
 import {createSlides} from '../../../shared/components/slides.js';
 const deck=await createSlides();
 const root=document.getElementById('th-8-6-01'),el=id=>root.querySelector('#iv-'+id);
@@ -38,3 +39,5 @@ for(const b of el('vote').children)b.onclick=()=>{vote=b.textContent;go(b,1)};
 for(const b of choices)b.onclick=()=>{b.blur();show(parseInt(b.textContent))};
 for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
 sync();
+
+bindIsobar(deck);

@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./iso.css"></head>
+<link rel="stylesheet" href="./iso.css"><link rel="stylesheet" href="./isobar.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-6-01" data-stage="0">
@@ -58,5 +58,64 @@
 </div>
 <div id="iv-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">教材第169页式（8.21）至（8.23）。已知气体种类、体积和热容，读初末绝对压强即可，不需另测温度或物质的量。只有热量通过边界，容器体积含测量空间。温区内氦气按单原子理想气体处理。先让学生辨别 pΔV 和 VΔp 的区别。终压选50 kPa表示改为缓慢冷却，回到100 kPa表示初末相同。热容变化显著时应积分。</aside>
-</section></div></div>
+</section>
+<section id="th-8-6-02" data-step="0">
+<div id="ib-tag">§ 8.6　热力学第一定律的应用　 /　等压过程</div>
+<h1 id="ib-title">升温相同，活塞能移动时要多吸多少热？</h1>
+<svg id="ib-lab" viewBox="0 0 840 495" role="img" aria-label="水平气缸与下方压强体积图共用体积刻度。活塞左侧为氦气，外压恒定。">
+<defs>
+<linearGradient id="ib-gas" x2="0" y2="1"><stop stop-color="#104555"/><stop offset=".52" stop-color="#196c70"/><stop offset="1" stop-color="#0e414c"/></linearGradient>
+<linearGradient id="ib-metal" x2="0" y2="1"><stop stop-color="#764222"/><stop offset=".2" stop-color="#e2af6e"/><stop offset=".36" stop-color="#ffedbf"/><stop offset=".64" stop-color="#c18143"/><stop offset="1" stop-color="#744528"/></linearGradient>
+<pattern id="ib-stripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M0 0V12" stroke="#fff5dd" stroke-width="4" opacity=".53"/></pattern>
+</defs>
+<g fill="#184050" font-size="33">
+<text x="116" y="35">氦气</text><text x="800" y="35" text-anchor="end">外压恒为 100 kPa</text>
+</g>
+<rect x="115" y="72" width="681" height="108" fill="#e2ded3"/>
+<rect id="ib-fluid" x="115" y="72" height="108" fill="url(#ib-gas)"/>
+<g id="ib-specks" fill="#b2e6d9"/>
+<g id="ib-piston">
+<rect x="0" y="72" width="37" height="108" fill="url(#ib-metal)" stroke="#583923" stroke-width="2"/>
+<path d="M9 72V180M28 72V180" stroke="#543527" stroke-width="5"/>
+<text x="94" y="112" text-anchor="middle" font-size="27" fill="#723414">外力</text><path transform="translate(0 15)" d="M138 126H50M72 107L50 126L72 145" fill="none" stroke="#923f22" stroke-width="6"/>
+</g>
+<rect x="101" y="57" width="14" height="138" fill="#8a5939"/>
+<path d="M101 63H800M101 188H800" stroke="#173e49" stroke-width="15"/>
+<path d="M101 62H800M101 187H800" stroke="#82a69c" stroke-width="3"/>
+<g stroke="#9eb6ae" stroke-width="1.5" opacity=".7"><path d="M115 254H795M115 314H795M115 374H795M285 230V434M455 230V434M625 230V434M795 230V434"/></g>
+<path d="M115 221V434H820M105 237L115 221L125 237M804 424L820 434L804 444" fill="none" stroke="#173e49" stroke-width="3.5"/>
+<g font-size="32" fill="#183943" text-anchor="middle">
+<text x="52" y="224"><tspan font-style="italic">p</tspan> / kPa</text>
+<text x="78" y="265">150</text><text x="78" y="325">100</text><text x="78" y="385">50</text><text x="88" y="452">0</text>
+<text x="285" y="475">5</text><text x="455" y="475">10</text><text x="625" y="475">15</text><text x="795" y="475">20</text><text x="759" y="409"><tspan font-style="italic">V</tspan> / L</text>
+</g>
+<path d="M115 314H455V434" stroke="#125966" fill="none" stroke-width="3" stroke-dasharray="7 6"/>
+<path id="ib-link" stroke="#984620" fill="none" stroke-width="3" stroke-dasharray="8 6"/>
+<g id="ib-change">
+<rect id="ib-band" y="314" height="120"/><rect id="ib-hatch" y="314" height="120" fill="url(#ib-stripe)"/>
+<path id="ib-arrow" fill="none" stroke-width="6"/>
+<circle id="ib-end" cy="314" r="10"/>
+<text id="ib-value" y="388" font-size="39" fill="#fff9ea" text-anchor="middle" stroke="#133847" stroke-width="3" paint-order="stroke"></text>
+</g>
+<circle cx="455" cy="314" r="10" fill="#faf6eb" stroke="#125966" stroke-width="5"/>
+</svg>
+<div id="ib-copy">
+<div><h2>让活塞自由滑动</h2><p>仍从 100 kPa、10 L 出发。<br>缓慢加热，体积增至 15 L。</p><p>对比上页的等容加热，<br>这次气体对外做功吗？</p>
+<div id="ib-vote" data-no-advance><button>做正功</button><button>不做功</button><button>做负功</button></div></div>
+<div><h2>等压时，功正比于体积变化</h2><p>等压过程线是一条水平线。<br>线下矩形的面积表示膨胀功。</p><p class="ib-eq">\(A=p\Delta V=nR\Delta T\)</p><p>\(100\,\mathrm{kPa}\times5\,\mathrm L=500\,\mathrm J\)</p></div>
+<div><h2>同样升温，多吸热 500 J</h2><p>\(\Delta E=nC_V\Delta T=\tfrac32 A\)</p><p class="ib-eq">\(\Delta E=750\,\mathrm J\)</p><p>\(Q_p=\Delta E+A=nC_p\Delta T\)</p><p class="ib-eq">\(Q_p=750\,\mathrm J+500\,\mathrm J\)</p><p class="ib-total">\(=1250\,\mathrm J\)</p></div>
+<div><h2>活塞往回走呢？</h2><p>每次从 10 L 出发，选择末体积。</p>
+<div id="ib-select" data-no-advance><button>5 L</button><button>10 L</button><button>15 L</button></div>
+<div id="ib-results" aria-live="polite"><p>气体做功<span id="ib-work"></span></p><p>内能变化<span id="ib-energy"></span></p><p>气体吸热<span id="ib-heat"></span></p></div></div>
+</div>
+<div id="ib-nav" data-no-advance><button>预测</button><button>看功</button><button>算热量</button><button>移活塞</button></div>
+<div id="ib-status" aria-live="polite"></div>
+<div id="ib-foot"><p>氦气视为理想气体，活塞无摩擦，只考虑体积功。空心圆表示初态。</p>
+<p>等压时，\(V/T\) 不变。体积变为原来的 1.5 倍，热力学温度也变为原来的 1.5 倍。</p>
+<p>上页等容加热时，压强变为原来的 1.5 倍。两次末温相同，内能增量相同。</p>
+<p id="ib-feedback"></p></div>
+<div id="ib-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材第169页式（8.24）至（8.29）。与上页同量氦气，从同一初态分别等容和等压加热，末态不同但末温相同。等压准静态极限，活塞两侧压强近似相等。图中左端内壁与活塞内表面对应体积轴的零点和当前体积，假定横截面积恒定。压缩时按有向面积计算。取氦气定容摩尔热容为3R/2，定压为5R/2；ΔE=3A/2仅适用于此模型下的等压过程。可追问压缩时外界做了正功，内能为何还能减少。</aside>
+</section>
+</div></div>
 <script type="module" src="./iso.js"></script></body></html>
