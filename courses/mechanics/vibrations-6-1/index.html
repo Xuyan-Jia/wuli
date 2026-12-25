@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="./initial.css">
   <link rel="stylesheet" href="./guess.css">
   <link rel="stylesheet" href="./example.css">
+  <link rel="stylesheet" href="./vertical.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -697,6 +698,66 @@
   </div>
   <aside class="notes">吴百诗上册例 6.1，第 113–114 页。两种候选曲线的初位移相同，轨道上保留题设向右的初速度。t、τ 取秒数。第一问初相与教材相差整周。第二问近似值 10.4 cm、−18.8 cm/s、−103 cm/s²。第三问 πt−π/3=π/2 给出第一次向左过零的 t=5/6 s。复位可回到各步指定时刻。播放用八秒演示两秒，箭头表示速度方向。追问 τ 为负有何含义？</aside>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+</section>
+<section id="mv-6-1-14" data-background-color="#f6f1e3" data-beat="0">
+  <header>§ 6.1　简谐振动　 /　 14　　 想想看 6.7</header>
+  <h1>振幅从哪里量起？</h1>
+  <svg class="vt-rig" viewBox="0 0 800 610" role="img" aria-label="竖直弹簧。质点从原长位置 a 下移至静平衡位置 b，再上托到两者间的 c 处静止释放。">
+    <defs>
+      <radialGradient id="vt-copper" cx=".32" cy=".24" r=".8"><stop stop-color="#ffeab1"/><stop offset=".32" stop-color="#f89551"/><stop offset=".78" stop-color="#ba3c16"/><stop offset="1" stop-color="#65240f"/></radialGradient>
+      <linearGradient id="vt-metal"><stop stop-color="#193d40"/><stop offset=".45" stop-color="#5ea39c"/><stop offset="1" stop-color="#13383d"/></linearGradient>
+      <pattern id="vt-hatch" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 13L13 0" stroke="#839894" stroke-width="3"/></pattern>
+    </defs>
+    <path d="M194 10H424V39H194Z" fill="url(#vt-hatch)"/><path d="M194 39H424" stroke="#234744" stroke-width="8"/>
+    <path d="M188 190H687M188 274H606M188 412H687" stroke="#72908b" stroke-width="2" stroke-dasharray="8 7" fill="none"/>
+    <g text-anchor="end" fill="#163f3e"><text x="174" y="202">原长　a</text><text x="174" y="286" fill="#ae3b15">释放　c</text><text x="174" y="424">平衡　b</text></g>
+    <g fill="none" stroke="#254d50" stroke-width="3"><path d="M445 190h26m-13 0v84m-13 0h26M666 190h26m-13 0v222m-13 0h26"/></g>
+    <g fill="#254d50" font-style="italic"><text x="476" y="244">Δl₁</text><text x="700" y="313">Δl</text></g>
+    <path id="vt-choice" stroke="#bb411b" stroke-width="6" fill="none"/>
+    <g class="vt-A" fill="#ad3915">
+      <path d="M445 274h26m-13 0v138m-13 0h26" stroke="#bc421d" stroke-width="5"/><text x="478" y="357" font-style="italic">A</text>
+      <path d="M188 550H606" stroke="#b07554" stroke-width="2" stroke-dasharray="7 7"/><text x="174" y="562" text-anchor="end">下端点</text>
+    </g>
+    <g id="vt-axis" fill="#006257"><path id="vt-dir" fill="none" stroke="#006257" stroke-width="4"/><text x="574" y="401">0</text><text id="vt-label" x="580" font-style="italic">x</text></g>
+    <g stroke-linecap="round" stroke-width="6" fill="none"><path id="vt-back" stroke="#7e9d95"/><path id="vt-front" stroke="url(#vt-metal)"/></g>
+    <circle id="vt-ball" cx="309" r="31" fill="url(#vt-copper)"/>
+  </svg>
+  <output id="vt-comment"></output>
+  <div class="vt-tools" data-no-advance><button id="vt-play">释放</button><input type="range" min="0" max="100" step=".1" value="0" id="vt-clock" aria-label="周期进度百分比"><output id="vt-read"></output><button id="vt-reset">复位</button></div>
+  <div class="vt-pane">
+    <div>
+      <h2>上托后，由静止释放</h2>
+      <p>弹簧未形变时，质点在 \(a\)。<br>挂上质点后，静伸长为 \(\Delta l\)，<br>平衡位置在 \(b\)。</p>
+      <p>把质点托至 \(c\)，\(ac=\Delta l_1\)。<br>从此刻计时，求振幅和初相。</p>
+      <p class="vt-gold">哪段长度是振幅？</p>
+      <div class="vt-vote" data-no-advance><button>\(ac\)</button><button>\(ab\)</button><button>\(cb\)</button></div>
+    </div>
+    <div>
+      <h2>先找合力为零的位置</h2>
+      <p>在 \(b\) 点，弹力与重力平衡。</p>
+      <p class="vt-gold">\(k\Delta l=mg\)</p>
+      <p>以 \(b\) 为原点，向下为正。<br>位移为 \(x\) 时，弹簧伸长 \(\Delta l+x\)。</p>
+      <p>\(F=mg-k(\Delta l+x)\)</p>
+      <p class="vt-gold">\(\phantom{F}=-kx\)</p>
+    </div>
+    <div>
+      <h2>从平衡位置量到端点</h2>
+      <p>在 \(c\) 点释放时，\(v_0=0\)。<br>质点在平衡位置上方，<br>此处就是振动的上端点。</p>
+      <p>\(x_0=\Delta l_1-\Delta l\lt0\)</p>
+      <p class="vt-gold">\(A=|x_0|=cb=\Delta l-\Delta l_1\)</p>
+      <p>释放后，观察两端到 \(b\) 的距离。</p>
+    </div>
+    <div>
+      <h2>换个正方向，初相呢？</h2>
+      <div data-no-advance><button id="vt-down">向下为正</button><button id="vt-up">向上为正</button></div>
+      <p>\(x=A\cos(\omega t+\varphi)\)</p>
+      <div class="vt-positive"><p>\(x_0=-A,\quad v_0=0\)</p><p>\(\cos\varphi=-1\)，取 \(\varphi=\pi\)。</p><p class="vt-gold">\(x=-A\cos\omega t\)</p></div>
+      <div class="vt-negative"><p>\(x_0=A,\quad v_0=0\)</p><p>\(\cos\varphi=1\)，取 \(\varphi=0\)。</p><p class="vt-gold">\(x=A\cos\omega t\)</p></div>
+      <p>正方向反转，初相相差 \(\pi\)。<br>振幅和实际运动保持不变。</p>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 113 页想想看 6.7。轻弹簧满足胡克定律，忽略阻尼。a、c、b 自上而下，0&lt;Δl₁&lt;Δl。以球心读位置。第一步选段，第二步显示静平衡，第三步释放，演示一周期用八秒。注意经过 b 时合力为零但速度最大。第四步在任意时刻反转坐标轴，观察 x/A 变号。初相可加 2π 的整数倍。若从 b 静止释放，则无振动，初相无定义。</aside>
 </section>
 </div></div>
 <script type="module" src="./return.js"></script>
