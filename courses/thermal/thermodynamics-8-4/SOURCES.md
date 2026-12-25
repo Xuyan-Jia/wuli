@@ -11,3 +11,9 @@
 - [OpenStax](https://assets.openstax.org/oscms-prodcms/media/documents/university-physics-volume-2_-_WEB.pdf#page=119) 与 [UPV 视频](https://www.youtube.com/watch?v=W4F61MghiSE) 参考体积功的几何推导。
 - [PV Work Lab](https://nerdlyy.tech/physics/labs/pv-work) 和 [3Blue1Brown 积分动画](https://www.youtube.com/watch?v=rfG8ce4nNh0) 启发切换分割数与方向的交互。
 - [史密森尼瓦特示功器](https://americanhistory.si.edu/collections/object/nmah_846148) 参考机械位移和曲线记录的联系。
+
+## P03　同端点，不同路径
+教材第165页图8.3、式（8.10）与（8.11），借用学校习题第4题的比较思路，自编等压与等容组合，不沿用原题数值。三个挑战选项的阴影按实际压强和体积增量计算。原创矢量图，无外部媒体依赖。
+- [OpenStax](https://openstax.org/books/college-physics/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes) 与 [UPV 视频](https://www.youtube.com/watch?v=u_jldaMMr_o) 参考路径依赖的讲解。
+- [P–V Pathfinder](https://phy-tea.com/en/sim/pv-paths) 和 [PV Diagram Simulator](https://physicsfundamentalsinfo.com/labs/pv-diagram-simulator) 启发固定端点、调整中间过程的目标挑战。
+- [MoMA 阿尔伯斯色彩作品](https://www.moma.org/collection/works/79438/) 与 [瓦特示功器](https://collection.sciencemuseumgroup.org.uk/objects/co51439) 启发以同一坐标框内的冷暖矩形比较功，并用斜纹识别选中区域。

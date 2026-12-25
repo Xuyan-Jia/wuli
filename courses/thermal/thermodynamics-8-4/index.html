@@ -6,7 +6,8 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./relax.css">
-<link rel="stylesheet" href="./work.css"></head>
+<link rel="stylesheet" href="./work.css">
+<link rel="stylesheet" href="./paths.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-4-01" data-relax="0">
@@ -146,6 +147,90 @@
 </div>
 <div id="wk-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">教材第165页式（8.8）、（8.9），原课件第23页。选取定量理想气体准静态等温过程，压强为绝对压强，M 和 N 表示两个平衡态。图示微元放大，金色为扫过体积，活塞虚线为初位置；点纹不表示粒子数。第三步展示膨胀终点。将 300 J 除以体积代入积分，得到 300 J 乘以体积比的自然对数。δA 依赖过程。不能将一般非平衡过程的任意插值线用于计算体积功。下一页比较相同端点、不同路径的功。</aside>
+</section>
+<section id="th-8-4-03" data-route="0">
+<div id="pa-tag">§ 8.4　准静态过程中的功和热量</div>
+<h1 id="pa-title">初态和末态相同，气体做的功也相同吗？</h1>
+<svg id="pa-chart" viewBox="0 0 850 510" role="img" aria-label="压强体积图。从一升、三百千帕的 M 到三升、一百千帕的 N。上路先等压膨胀，下路先等容降压。">
+<defs>
+<pattern id="pa-grid" width="40" height="29" x="110" y="10" patternUnits="userSpaceOnUse"><path d="M40 0H0V29" stroke="#7e9490" stroke-width="1.6" opacity=".32" fill="none"/></pattern>
+<pattern id="pa-slant" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V10" stroke="#fff4d8" stroke-width="3" opacity=".48"/></pattern>
+<linearGradient id="pa-copper" x2="0" y2="1"><stop stop-color="#ce5e2c"/><stop offset="1" stop-color="#efa45c"/></linearGradient>
+<linearGradient id="pa-teal" x2="0" y2="1"><stop stop-color="#0d7d7d"/><stop offset="1" stop-color="#469b94"/></linearGradient>
+<path id="pa-tip" d="M-15-12 0 0-15 12" stroke-width="6" fill="none"/>
+</defs>
+<rect x="110" y="39" width="680" height="406" fill="url(#pa-grid)"/>
+<g id="pa-fill">
+<rect id="pa-block" x="310" y="97" width="400" height="348" fill="url(#pa-copper)"/>
+<rect id="pa-hatch" x="310" y="97" width="400" height="348" fill="url(#pa-slant)"/>
+</g>
+<g stroke="#5c7979" stroke-width="2" stroke-dasharray="7 7" fill="none">
+<path d="M110 97H310V445M110 329H710V445"/>
+<path id="pa-guide" d="M110 213H310"/>
+</g>
+<path d="M110 33V445H792M100 53 110 33 120 53M772 435 792 445 772 455" stroke="#173b46" stroke-width="3" fill="none"/>
+<g font-family="KaTeX_Main,serif" font-size="38" fill="#173b46" text-anchor="middle">
+<text x="172" y="35"><tspan font-style="italic">p</tspan> / kPa</text>
+<text x="798" y="494"><tspan font-style="italic">V</tspan> / L</text>
+<text x="52" y="109">300</text><text x="52" y="225">200</text><text x="52" y="341">100</text>
+<text x="77" y="489">0</text><text x="310" y="493">1</text><text x="510" y="493">2</text><text x="710" y="493">3</text>
+</g>
+<path d="M110 213H121M510 445v-10" stroke="#173b46" stroke-width="3"/>
+<g id="pa-high" stroke="#ae401c">
+<path d="M310 97H710V329" stroke-width="6" fill="none"/>
+<use href="#pa-tip" x="520" y="97"/><use href="#pa-tip" transform="translate(710 223) rotate(90)"/>
+</g>
+<g id="pa-low" stroke="#00666e">
+<path d="M310 97V329H710" stroke-width="6" fill="none"/>
+<use href="#pa-tip" x="520" y="329"/><use href="#pa-tip" transform="translate(310 223) rotate(90)"/>
+</g>
+<g id="pa-custom" stroke="#144e56">
+<path id="pa-trace" fill="none" stroke-width="6"/>
+<use id="pa-direction" href="#pa-tip" x="520"/>
+<use id="pa-down1" href="#pa-tip"/><use id="pa-down2" href="#pa-tip"/>
+</g>
+<g font-family="KaTeX_Main,serif" font-size="47" text-anchor="middle">
+<text id="pa-upname" x="511" y="70" fill="#aa3a19">Ⅰ</text>
+<text id="pa-downname" x="509" y="302" fill="#00666e">Ⅱ</text>
+<g fill="#143746"><text x="282" y="76" font-style="italic">M</text><text x="748" y="354" font-style="italic">N</text></g>
+<text id="pa-area" x="510" y="236" font-size="64" fill="#fff9e8"></text>
+</g>
+<g fill="#123944" stroke="#fbf5e9" stroke-width="3"><circle cx="310" cy="97" r="11"/><circle cx="710" cy="329" r="11"/></g>
+</svg>
+<div id="pa-copy">
+<div id="pa-question"><h2>同一份理想气体</h2>
+<p>从 \(M\) 准静态膨胀到 \(N\)，<br>体积都增加了 2 L。</p>
+<p>哪条路径上气体对外做功更多？</p>
+<div id="pa-vote" data-no-advance><button>Ⅰ 更多</button><button>Ⅱ 更多</button><button>一样多</button></div></div>
+<div id="pa-one"><h2>Ⅰ　先膨胀，再降压</h2>
+<p>在 300 kPa 下等压膨胀，<br>随后等容降压。</p>
+<p class="pa-eq">\(A_{\rm I}=300\,\mathrm{kPa}\times 2\,\mathrm L\)</p>
+<p>竖直段体积不变，功为零。</p></div>
+<div id="pa-two"><h2>Ⅱ　先降压，再膨胀</h2>
+<p>先等容降压，<br>再以 100 kPa 的压强膨胀。</p>
+<p class="pa-eq">\(A_{\rm II}=100\,\mathrm{kPa}\times 2\,\mathrm L\)</p>
+<p>体积增量相同，膨胀压强更低。</p></div>
+<div id="pa-diff"><h2>多做的功从哪里来？</h2>
+<p>两条路径的内能变化相同。</p>
+<p class="pa-eq">\(Q=\Delta E+A\)</p>
+<p>\(Q_{\rm I}-Q_{\rm II}=A_{\rm I}-A_{\rm II}\)</p>
+<p>路径Ⅰ的净吸热量多出 400 J。</p></div>
+<div id="pa-play"><h2>挑战　让气体做功 400 J</h2>
+<p>保持初末态不变，<br>选择等压膨胀时的压强。</p>
+<div id="pa-choices" data-no-advance><button>150 kPa</button><button>200 kPa</button><button>250 kPa</button></div>
+<p id="pa-answer" aria-live="polite"></p></div>
+</div>
+<div id="pa-status" aria-live="polite"></div>
+<div id="pa-nav" data-no-advance><button>先判断</button><button>路径 Ⅰ</button><button>路径 Ⅱ</button><button>比较热量</button><button>挑战</button></div>
+<div id="pa-foot">
+<p>两条路径都从 \(M\) 走向 \(N\)。先找出体积发生变化的那一段。</p>
+<p>等压膨胀时，矩形面积表示功 \(A=p\,\Delta V\)。注意 \(1\,\mathrm{kPa}\cdot\mathrm L=1\,\mathrm J\)。</p>
+<p>路径Ⅰ做功 600 J，路径Ⅱ做功 200 J。初末态相同，功却相差 400 J。</p>
+<p>阴影表示功之差。内能变化只由初末态决定，功和热量还取决于路径。</p>
+<p>沿竖直段改变压强不做体积功。调节水平段的高度，就能改变气体做的功。</p>
+</div>
+<div id="pa-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">教材第165页图8.3及式（8.10）、（8.11）。借鉴习题册第4题的同端点比较，另设等压、等容路径，非原题数据。定量理想气体，封闭，只有准静态体积功，忽略整体机械能变化。两个端点均有 pV=300 J，故温度相同；对理想气体，内能变化在此特例中均为零。热量为净吸热量，等容降压段放热。一般同端点的内能变化相同，不一定为零。两条线都是从 M 到 N，不组成实际循环。可追问上一页等温路径的329.6 J为何介于二者之间。挑战先降压、再膨胀、再降压。</aside>
 </section>
 </div></div>
 <script type="module" src="./relax.js"></script></body></html>
