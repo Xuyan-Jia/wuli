@@ -1,0 +1,23 @@
+#mass-4-4-05{background:radial-gradient(ellipse at 33% 50%,#163953,#081d31 43%,#070f20 85%);color:#f6f4e9}
+.prism{inset:48px 80px 55px;display:block;font:40px/1.55 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.pr-plate{position:absolute;left:0;top:44px;width:730px}
+.pr-plate text{font:italic 36px "KaTeX_Main",serif;fill:#fff4d9}
+.pr-copy{position:absolute;left:722px;right:0;top:65px;height:603px}
+.pr-copy>div{height:100%;flex-direction:column;justify-content:space-evenly;align-items:flex-start;text-align:left}
+#mass-4-4-05 h1{font:700 63px/1.35 "Noto Serif CJK SC",serif;color:#fff4dc;letter-spacing:2px;margin:0}
+.prism strong{font-weight:400;color:#ffda90}
+.prism .katex,.prism .katex *{color:inherit}
+.prism .katex{font-size:1.04em}
+.pr-foot{position:absolute;inset:700px 0 0;border-top:1px solid #547687}
+.pr-foot>div{height:100%;align-items:center;justify-content:center;gap:35px;color:#adebe7}
+.pr-foot input{width:410px;height:42px;accent-color:#ffcd72;cursor:ew-resize;touch-action:none}
+.pr-foot output{width:520px;text-align:left;color:#ffda9e;font:36px "KaTeX_Main","Noto Serif CJK SC",serif}
+#mass-4-4-05:not([data-step="0"]) .pr-legs,
+#mass-4-4-05[data-step="0"] .pr-axes,
+#mass-4-4-05:not([data-step="1"]) .pr-sym,
+#mass-4-4-05:not([data-step="4"]) .pr-proof,
+#mass-4-4-05:not(:is([data-step="2"],[data-step="3"])) .pr-cut{display:none}
+#mass-4-4-05:not([data-step="0"]) .pr-angle{display:none}
+.pr-plate #pr-x,.pr-proof text{stroke:#102740;stroke-width:5;paint-order:stroke fill}
+.pr-proof text{font-style:normal}
+.pr-proof text:last-child{font-style:italic}

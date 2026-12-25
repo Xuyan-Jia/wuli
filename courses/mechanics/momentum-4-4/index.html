@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./weight.css">
 <link rel="stylesheet" href="./slice.css">
 <link rel="stylesheet" href="./balance.css">
+<link rel="stylesheet" href="./prism.css">
 </head>
 <body>
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -283,6 +284,75 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
   <aside class="notes">原课件第 53 页，教材第 77 页。先用半转不变性定位，再用质量矩证明。环的明暗表示金属反光。均匀球、长方体也有中心对称性。两箭头从各自原点指向同一质心。双球按质点处理，杆质量忽略，重力箭头共用比例尺。通常地面附近小物体可近似使用匀强重力场。末步是夸张的平行力模型，G 只表示当前姿态下合力作用线与杆的交点，不能把它当作一般非均匀场中固连于物体的点。切回 1 验证极限情形。</aside>
+</section>
+<section id="mass-4-4-05" data-step="0" data-background-color="#071523">
+  <div class="lesson-frame prism">
+    <div class="fl-folio"><span>第四章　冲量和动量</span><span>§4.4　质心　质心运动定理　·　选学</span></div>
+    <svg class="pr-plate" viewBox="0 0 730 650" role="img" aria-label="直角顶点为原点，向右为对称轴。竖直窄条的长度随位置线性增加。">
+      <defs>
+        <linearGradient id="pr-glass" x1="0" y1="0" x2="0.94" y2="0.9">
+          <stop stop-color="#072a46"/><stop offset=".35" stop-color="#46c7ca"/><stop offset=".51" stop-color="#2589a5"/><stop offset=".78" stop-color="#304178"/><stop offset="1" stop-color="#84508d"/>
+        </linearGradient>
+        <linearGradient id="pr-rim" x2=".35" y2="1"><stop stop-color="#fffcd8"/><stop offset=".5" stop-color="#87fffa"/><stop offset="1" stop-color="#fbc0fa"/></linearGradient>
+        <pattern id="pr-silk" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0V5" stroke="#eafffa" stroke-width="1.4"/></pattern>
+        <path id="pr-face" d="M195 322L465 52V592Z"/>
+      </defs>
+      <g transform="translate(344 322)" fill="none" stroke="#88b5cc" opacity=".52">
+        <circle r="302" stroke-width="10" stroke-dasharray="1 8.488"/>
+        <circle r="292" stroke-width="1"/>
+      </g>
+      <path d="M195 322L465 592V52L476 58V598L465 592L206 328Z" fill="#578aab" stroke="#bee4f5"/>
+      <use href="#pr-face" fill="url(#pr-glass)" stroke="url(#pr-rim)" stroke-width="4"/>
+      <use href="#pr-face" fill="url(#pr-silk)" opacity=".52"/>
+      <g class="pr-legs">
+        <path d="M165 292L435 22M165 352L435 622M159 286l12 12M429 16l12 12M159 358l12 -12M429 628l12 -12" stroke="#ffdb9e" stroke-width="2"/>
+        <text x="262" y="144">a</text><text x="262" y="525">a</text>
+      </g>
+      <path class="pr-angle" d="M217 300l22 22 -22 22" fill="none" stroke="#fff6d4" stroke-width="3"/>
+      <g class="pr-axes">
+        <path d="M195 573V83M84 322H647" fill="none" stroke="#ebfaff" stroke-width="2.5"/>
+        <path d="M195 68l-7 20h14Z M663 322l-20 -7v14Z" fill="#ebfaff"/>
+        <text x="150" y="98">y</text><text x="655" y="365">x</text>
+        <text x="149" y="366">O</text><text x="482" y="365">h</text>
+      </g>
+      <g class="pr-sym">
+        <path d="M195 322H465" stroke="#ffda77" stroke-width="6"/>
+        <path d="M365 152V492" stroke="#fef7cf" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <circle cx="365" cy="152" r="8" fill="#ffdf96"/><circle cx="365" cy="492" r="8" fill="#ffdf96"/>
+        <text x="233" y="140">y = x</text><text x="218" y="524">y = −x</text>
+      </g>
+      <g class="pr-cut">
+        <path id="pr-band" fill="#ffce67" stroke="#fff7c3" stroke-width="2"/>
+        <path id="pr-guide" stroke="#ffdf99" stroke-width="2" fill="none"/>
+        <text x="563" y="298">2x</text>
+        <text id="pr-x" y="366">x</text>
+        <circle id="pr-dot" cy="322" r="6" fill="#08293d"/>
+      </g>
+      <g class="pr-proof">
+        <path d="M465 52L330 457M465 592L330 187M195 322H465" stroke="#ffe19c" fill="none" stroke-width="3"/>
+        <path d="M375 322L495 411H524" stroke="#ffefac" stroke-width="2" fill="none"/>
+        <text x="275" y="310">2</text><text x="415" y="310">1</text>
+        <circle cx="375" cy="322" r="12" fill="#ffdf88" stroke="#102445" stroke-width="4"/>
+        <text x="530" y="422">C</text>
+      </g>
+    </svg>
+    <div class="pr-copy">
+      <div><h1>薄板的质心在哪里？</h1><span>一块均匀的等腰直角三角形薄板，<br>两条直角边长均为 \(a\)。</span><strong>只凭对称性，<br>能确定质心的位置吗？</strong></div>
+      <div><h1>先确定一条线</h1><span>沿直角的平分线取 \(x\) 轴。<br>上下两半互为镜像，\(y_C=0\)。</span><span>从直角顶点到斜边的距离为</span><strong>\(\displaystyle h=a\cos45^\circ=\frac{a}{\sqrt 2}\)</strong></div>
+      <div><h1>取一条竖直窄条</h1><span>在 \(x\) 处，上下边界为 \(y=\pm x\)。<br>窄条长 \(2x\)，宽 \(\mathrm dx\)。</span><span>设面密度为 \(\sigma\)，则</span><strong>\(\mathrm dm=\sigma\,\mathrm dS=2\sigma x\,\mathrm dx\)</strong></div>
+      <div><h1>把薄板看成一根杆</h1><span>将每条窄条的质量集中到轴上，<br>等效线密度为 \(\lambda(x)=2\sigma x\)。</span><span>\(\displaystyle x_C=\frac{\int_0^h x\,(2\sigma x)\,\mathrm dx}{\int_0^h 2\sigma x\,\mathrm dx}\)</span><strong>\(\displaystyle \phantom{x_C}=\frac{2\sigma h^3/3}{\sigma h^2}=\frac{2h}{3}\)</strong></div>
+      <div><h1>三条中线交于一点</h1><span>从直角顶点出发，沿中线走过<br>全长的三分之二，就到达质心。</span><strong>\(\displaystyle x_C=\frac{2h}{3}=\frac{\sqrt2}{3}a\)</strong><span>\(y_C=0\)</span></div>
+    </div>
+    <div class="pr-foot">
+      <div>若沿直角的平分线对折，两半能否完全重合？</div>
+      <div>从顶点走到斜边，走到一半时，到质心了吗？</div>
+      <div><label for="pr-pos">移动窄条</label><input id="pr-pos" type="range" min="2" max="9" value="6"><output for="pr-pos" aria-live="polite"></output></div>
+      <div>面密度处处相同，为什么等效线密度却随位置增大？</div>
+      <div>均匀三角形薄板的质心与三角形的几何重心重合。</div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
+  <aside class="notes">原课件第 54 页，沿用教材（4.25）。颜色为反光示意，面密度不变。先区分轴对称与中心对称。拖动窄条从 0.4h 到 0.8h，同宽窄条的质量加倍。条宽为显示而放大，取极限得到微元。各竖条自身的质心落在轴上，所以可将整块薄板等效为 P03 的线密度随 x 正比增大的杆。检验分母 σh² 等于 σa²/2。末图从三个顶点连接对边中点，标出的 2 与 1 是两段长度之比。几何重心是三条中线交点，与上一页讨论的重力场无关。</aside>
 </section>
 </div></div>
 <script type="module" src="./flight.js"></script>

@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P04（选学）。下一页衔接原课件第 54 页，利用对称性求均匀等腰直角三角形薄板的质心。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P05（选学）。下一页参考原课件第 55 页，比较半圆弧与面分布的取元方法。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -277,3 +277,10 @@
 - [费曼讲义第 19 章](https://www.feynmanlectures.caltech.edu/I_19.html) 与 [MIT 质心轨迹演示](https://www.compadre.org/precollege/items/detail.cfm?ID=12213) 启发先找空间中的点，再讨论物质所在之处。
 - [GeoGebra 平衡演示](https://www.geogebra.org/m/uaX2mVYf) 的预测与验证改作固定质量、只变重力的三档比较。
 - [赫普沃斯雕塑图录](https://s3-eu-west-1.amazonaws.com/hepworth-wakefield-live/wp-content/uploads/2020/08/25124532/BH-Image-Sheet.pdf) 与 [杉本博司展览](https://www.singaporeartmuseum.sg/Art-Events/Exhibitions/Hiroshi-Sugimoto) 启发以金属边缘的明暗包围中央留白。图形均为本页原创 SVG，无外链运行依赖。
+
+### §4.4 P05　薄板的质心在哪里？
+
+原课件第 54 页。保留一道均匀等腰直角三角形薄板例题，把 P04 的对称性与 P03 的变密度杆相连。沿对称轴量 x，取垂直于轴的窄条。拖动位置，观察条长与质量权重同时改变。线密度为 2σx，质心距直角顶点 2h/3。末步用三条中线作几何复核。
+
+- [三角形质心视频](https://www.youtube.com/watch?v=SWDDj0qpQcw)、[GeoGebra Centroid Challenge](https://www.geogebra.org/m/hD4a6EuT)、[Centre of Mass 教学图解](https://www.fmng.uk/media/other/33623/Centre_of_Mass_Part2_050817.pdf) 提供积分取元、预测和几何验证的思路。
+- [嘉博的线构成](https://chazen.wisc.edu/collection/21692/linear-construction-in-space-number-2/) 与 [莫霍利-纳吉的摄影作品](https://www.metmuseum.org/art/collection/search/265200) 启发等间距丝线和透光边缘。原创 SVG 与交互均在本节内，无需联网。
