@@ -1,0 +1,24 @@
+#mass-4-4-06{background:radial-gradient(ellipse at 24% 35%,#46252a,#101c2b 43%,#070f20 85%);color:#f6f4e9}
+.arcwire{inset:48px 80px 55px;display:block;font:38px/1.55 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.aw-map{position:absolute;left:0;top:44px;width:760px}
+.aw-map text{font:italic 36px "KaTeX_Main",serif;fill:#fff4d9}
+.aw-copy{position:absolute;left:782px;right:0;top:65px;height:603px}
+.aw-copy>div{height:100%;flex-direction:column;justify-content:space-evenly;align-items:flex-start;text-align:left}
+#mass-4-4-06 h1{font:700 59px/1.35 "Noto Serif CJK SC",serif;color:#fff4dc;letter-spacing:2px;margin:0}
+.arcwire strong{font-weight:400;color:#ffda90}
+.arcwire .katex,.arcwire .katex *{color:inherit}
+.arcwire .katex{font-size:1.04em}
+.aw-foot{position:absolute;inset:700px 0 0;border-top:1px solid #547687}
+.aw-foot>div{height:100%;align-items:center;justify-content:center;gap:35px;color:#adebe7}
+.aw-foot input{width:410px;height:42px;accent-color:#ffcd72;cursor:ew-resize;touch-action:none}
+.aw-foot output{width:520px;text-align:left;color:#ffda9e;font:36px "KaTeX_Main","Noto Serif CJK SC",serif}
+.aw-pair circle{fill:#87f8e6;stroke:#0d2436;stroke-width:3}
+#mass-4-4-06:is([data-step="0"],[data-step="1"]) .aw-map{top:122px}
+#mass-4-4-06:not([data-step="0"]) .aw-intro,
+#mass-4-4-06[data-step="0"] .aw-axes,
+#mass-4-4-06:not([data-step="1"]) .aw-pair,
+#mass-4-4-06:is([data-step="0"],[data-step="1"]) .aw-curve,
+#mass-4-4-06:not([data-step="2"]) .aw-scan,
+#mass-4-4-06:not([data-step="4"]) .aw-result{display:none}
+.aw-curve text{font-size:33px}
+.aw-map .aw-result text{fill:#ffcf81}

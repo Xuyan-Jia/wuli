@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./slice.css">
 <link rel="stylesheet" href="./balance.css">
 <link rel="stylesheet" href="./prism.css">
+<link rel="stylesheet" href="./wire.css">
 </head>
 <body>
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -353,6 +354,84 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
   <aside class="notes">原课件第 54 页，沿用教材（4.25）。颜色为反光示意，面密度不变。先区分轴对称与中心对称。拖动窄条从 0.4h 到 0.8h，同宽窄条的质量加倍。条宽为显示而放大，取极限得到微元。各竖条自身的质心落在轴上，所以可将整块薄板等效为 P03 的线密度随 x 正比增大的杆。检验分母 σh² 等于 σa²/2。末图从三个顶点连接对边中点，标出的 2 与 1 是两段长度之比。几何重心是三条中线交点，与上一页讨论的重力场无关。</aside>
+</section>
+<section id="mass-4-4-06" data-step="0" data-background-color="#081320">
+  <div class="lesson-frame arcwire">
+    <div class="fl-folio"><span>第四章　冲量和动量</span><span>§4.4　质心　质心运动定理　·　选学</span></div>
+    <svg class="aw-map" viewBox="0 0 760 654" role="img" aria-label="上图为均匀半圆弧，弧元随角度移动。下图记录各弧元的高度，平均高度对应质心。">
+      <defs>
+        <linearGradient id="aw-fire" x2="0" y2="1">
+          <stop stop-color="#fff8ce"/><stop offset=".32" stop-color="#ffcb76"/><stop offset=".85" stop-color="#ff8455"/><stop offset="1" stop-color="#d45036"/>
+        </linearGradient>
+        <linearGradient id="aw-sea" x2="0" y2="1"><stop stop-color="#6ee7df" stop-opacity=".58"/><stop offset="1" stop-color="#47a8cb" stop-opacity=".07"/></linearGradient>
+        <path id="aw-bow" d="M98 377A282 282 0 0 1 662 377"/>
+        <filter id="aw-glow" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="13"/></filter>
+      </defs>
+      <g fill="none">
+        <path d="M61 377A319 319 0 0 1 699 377" stroke="#ad8464" stroke-width="1.5"/>
+        <path id="aw-scale" stroke="#e7bd85" stroke-width="2"/>
+        <use href="#aw-bow" stroke="#ff742f" stroke-width="25" opacity=".64" filter="url(#aw-glow)"/>
+        <use href="#aw-bow" stroke="url(#aw-fire)" stroke-width="19"/>
+        <use href="#aw-bow" stroke="#fff6d0" stroke-width="3"/>
+      </g>
+      <g class="aw-intro">
+        <path d="M98 377H662M380 377L579.4 177.6" stroke="#f4e8d6" stroke-width="2" stroke-dasharray="9 7"/>
+        <circle cx="380" cy="377" r="7" fill="#fff5db"/>
+        <text x="364" y="424">O</text><text x="435" y="265">R</text>
+        <path d="M98 377Q380 392 662 377" stroke="#f89152" fill="none" filter="url(#aw-glow)" stroke-width="12"/>
+      </g>
+      <g class="aw-axes">
+        <path d="M44 377H712M380 408V35" fill="none" stroke="#d2e6ee" stroke-width="2"/>
+        <path d="M726 377l-20 -7v14ZM380 20l-7 20h14Z" fill="#d2e6ee"/>
+        <text x="705" y="417">x</text><text x="403" y="46">y</text><text x="338" y="416">O</text>
+      </g>
+      <g class="aw-pair">
+        <path d="M180.6 377V177.6H579.4V377" fill="none" stroke="#a7e9e7" stroke-width="3" stroke-dasharray="8 6"/>
+        <circle cx="180.6" cy="177.6" r="13"/><circle cx="579.4" cy="177.6" r="13"/>
+        <text x="153" y="417">−x</text><text x="570" y="417">x</text>
+      </g>
+      <g class="aw-scan">
+        <path id="aw-projection" stroke="#89eae1" stroke-width="3" stroke-dasharray="7 5"/>
+        <path id="aw-ray" stroke="#ffdc94" stroke-width="3"/>
+        <path id="aw-angle" stroke="#ffdc94" stroke-width="3" fill="none"/>
+        <text id="aw-theta" text-anchor="middle" stroke="#30212a" stroke-width="5" paint-order="stroke fill">θ</text>
+        <path id="aw-element" d="M661.31 396.67A282 282 0 0 0 661.31 357.33" fill="none" stroke="#83fff0" stroke-width="25"/>
+        <circle id="aw-point" r="6" fill="#0f3442"/>
+      </g>
+      <g class="aw-curve" transform="translate(0 -13)">
+        <path d="M98 461V609H673" stroke="#a1c6db" fill="none" stroke-width="2"/>
+        <path id="aw-area" fill="url(#aw-sea)"/>
+        <path id="aw-wave" fill="none" stroke="#91ece3" stroke-width="4"/>
+        <text x="42" y="484">R</text><text x="87" y="646">0</text><text x="364" y="646">π/2</text><text x="650" y="646">π</text>
+        <text x="694" y="621">θ</text><text x="47" y="574">y</text>
+        <g class="aw-scan">
+          <path id="aw-height" stroke="#ffca7f" stroke-width="5"/>
+          <circle id="aw-sine" r="10" fill="#ffdb87"/>
+        </g>
+      </g>
+      <g class="aw-result">
+        <path id="aw-mean" transform="translate(0 -13)" fill="#ffbd60" fill-opacity=".11" stroke="#ffce84" stroke-width="3" stroke-dasharray="10 6"/>
+        <circle id="aw-c" cx="380" r="12" fill="#8bf5ea" stroke="#09212e" stroke-width="3"/>
+        <text x="403" y="208">C</text><text x="680" y="519">y<tspan dy="8" font-size="24">C</tspan></text>
+      </g>
+    </svg>
+    <div class="aw-copy">
+      <div><h1>把铁丝弯成半圆</h1><span>将均匀细铁丝弯成半圆弧，<br>半径为 \(R\)，圆心为 \(O\)。</span><strong>你会把质心标在哪里？</strong></div>
+      <div><h1>左右成对，上下呢？</h1><span>关于 \(y\) 轴对称的两小段铁丝，<br>质量相同，横坐标互为相反数。</span><strong>\(x_C=0\)</strong><span>两段的高度相同。求 \(y_C\) 时，<br>它们的贡献要相加。</span></div>
+      <div><h1>沿弧取一小段</h1><span>从 \(x\) 轴正向逆时针量角 \(\theta\)。<br>弧元的高度为 \(y=R\sin\theta\)。</span><span>\(\mathrm d\ell=R\,\mathrm d\theta\)</span><strong>\(\mathrm dm=\lambda\,\mathrm d\ell=\lambda R\,\mathrm d\theta\)</strong><span>线密度 \(\lambda\) 恒定，等长弧段质量相同。</span></div>
+      <div><h1>求弧元的平均高度</h1><span>整段弧长为 \(\pi R\)，质量 \(M=\lambda\pi R\)。</span><span>\(\displaystyle y_C=\frac{1}{M}\int y\,\mathrm dm\)</span><span>\(\displaystyle \phantom{y_C}=\frac{\int_0^\pi R\sin\theta\,\lambda R\,\mathrm d\theta}{\lambda\pi R}\)</span><strong>\(\displaystyle \phantom{y_C}=\frac{R}{\pi}\int_0^\pi\sin\theta\,\mathrm d\theta\)</strong></div>
+      <div><h1>质心在弧线下方</h1><span>\(\displaystyle y_C=\frac{R}{\pi}\big[-\cos\theta\big]_0^\pi\)</span><strong>\(\displaystyle y_C=\frac{2R}{\pi}\approx0.637R\)</strong><span>图中金色矩形与正弦曲线下方<br>的区域等面积。矩形的高就是<br>半圆形铁丝的质心高度。</span></div>
+    </div>
+    <div class="aw-foot">
+      <div>从圆心向上走半个半径，到质心了吗？</div>
+      <div>把弧分成许多等长小段，怎样求它们的平均高度？</div>
+      <div><label for="aw-pos">移动弧元</label><input type="range" min="1" max="11" value="3" id="aw-pos"><output for="aw-pos" aria-live="polite"></output></div>
+      <div>等角度分段，质量就相等。各段的高度在平均时占相同的权重。</div>
+      <div>圆心与弧顶之间，质心更靠近弧顶。</div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
+  <aside class="notes">原课件第 55 页。强调铁丝只有弧线，直径没有质量。先预测，再比较 30° 与 150° 的弧元，二者等高。滑杆用角度方便读数，计算弧长和积分时用弧度。青色弧元为放大示意，点取其中点。下图横轴是角度，上图横轴是位置，两图纵向比例尺不同。下图的面积是高度对角度的积分，不是半圆板面积。最后从等面积矩形读出平均值，回到开头的判断。</aside>
 </section>
 </div></div>
 <script type="module" src="./flight.js"></script>

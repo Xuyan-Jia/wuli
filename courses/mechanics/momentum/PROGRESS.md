@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P05（选学）。下一页参考原课件第 55 页，比较半圆弧与面分布的取元方法。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P06（选学）。下一页参考原课件第 56 页，讨论均匀实心半球的质心。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -284,3 +284,10 @@
 
 - [三角形质心视频](https://www.youtube.com/watch?v=SWDDj0qpQcw)、[GeoGebra Centroid Challenge](https://www.geogebra.org/m/hD4a6EuT)、[Centre of Mass 教学图解](https://www.fmng.uk/media/other/33623/Centre_of_Mass_Part2_050817.pdf) 提供积分取元、预测和几何验证的思路。
 - [嘉博的线构成](https://chazen.wisc.edu/collection/21692/linear-construction-in-space-number-2/) 与 [莫霍利-纳吉的摄影作品](https://www.metmuseum.org/art/collection/search/265200) 启发等间距丝线和透光边缘。原创 SVG 与交互均在本节内，无需联网。
+
+### §4.4 P06　把铁丝弯成半圆
+
+原课件第 55 页。只取均匀半圆弧一例。由左右配对得到横坐标，再将等角度分段与等质量联系起来。上图显示位置，下图以角度为横轴，同步记录高度。末步用等面积矩形解释质心高度 2R/π。直径是辅助线，弧元为放大示意。
+
+- [半圆弧质心推导视频](https://www.youtube.com/watch?v=NSNERpOFh0Q)、[Engineering Mechanics 1](https://ndl.ethernet.edu.et/bitstream/123456789/37476/1/Engineering%20Mechanics%201%20Statics.pdf#page=120)、[GeoGebra 单位圆与正弦函数](https://www.geogebra.org/m/nTSe8P8U) 和 [PhysicsLAB 平衡实验](https://physicslab.org/lessons/rotarymotion-centermass) 启发先预测、再沿弧取样、最后读平均高度的演示。
+- [The weather project](https://olafureliasson.net/artwork/the-weather-project-2003/image/7560) 的半圆光源和[象限仪刻度](https://artsandculture.google.com/asset/astrolabic-quadrant-made-by-muhammad-ibn-ahmad-al-mizzi/0wE22M1PxQIvaA) 用于构思弧线、光晕与角度标尺。图形与交互为本页独立实现，不加载外部资源。
