@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P03 已制作。下一页建议进入教材第 121 页 §6.2.2，从相位差随时间变化引出拍。
+§6.1 P01–P24、§6.2 P01–P04 已制作。下一页建议由和差化积解释等幅拍的快速振动和慢变包络，辨析余弦因子与绝对值的周期。
 
 ## 对照资料
 
@@ -205,3 +205,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 120–121 页图 6.8、例 6.8，课件第 44 页。以两分振幅 4 cm 和 2 cm 为例。横轴分别为相位差和时间，前者比较不同的稳态，后者只画所选的一种。上图细线以色彩和长度表示合振幅，下图标出初始位置及振幅界线。极值邻近若按两位小数会误读为端点，则用严格不等号。末步交换分振幅，对照初相 0 与 π。此变式只改变一个条件，不另加习题。
 
 参考 [Khan Academy 干涉演示](https://www.khanacademy.org/science/physics/waves-and-optics/interference-of-waves/a/constructive-and-destructive-interference)、[波形实验](https://www.popfun.org/learn/waveform/) 与 [交互模拟](https://tootangy.com/tools/wave-interference/)，将调参设计成寻找最小值的挑战。借鉴 [Bridget Riley 的 Elapse](https://www.clevelandart.org/art/1982.174) 与 [Müller-Brockmann 的 Musica Viva](https://www.moma.org/collection/works/4885) 的线条节律和版面秩序。图表和交互独立实现，无外部媒体依赖。
+
+## §6.2 P04　两个稳定的纯音，为何忽强忽弱？
+
+教材第 121–122 页图 6.10–6.12、式 6.21，原课件第 45–47 页。先试听两秒，数强到强的间隔。再停在 0.25 s 观察相消，比较 0.50 s 恢复同相，得到拍频。最后保持 440 Hz，从三种较高频率中选出两秒六拍的组合。初相均取零，两个余弦同幅。主图只画正负包络，避免在投影上混叠。声音用 Web Audio 合成，点击才发声，首尾 8 ms 渐变，切步、离页或隐藏时停止。
+
+参考 [双音模拟](https://www.physicsoftheuniverse.com/sim/sound-beats.html)、[音叉演示视频](https://www.youtube.com/watch?v=yia8spG8OmA)、[圣母大学实验](https://sites.google.com/nd.edu/ndphysicsdemos/oscillations-waves/wave-motion/tuning-fork-beats) 及 [NEXUS 练习](https://compadre.org/nexusph/course/Workout_Beats)。借鉴[计算机历史博物馆电子图像](https://www.computerhistory.org/revolution/artifact/208/563)和[加博的动态构成](https://www.guggenheim.org/artwork/1383)对线与面的处理。图像、听辨题、双音均自行实现，不嵌入外部媒体。
