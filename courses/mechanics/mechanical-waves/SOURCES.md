@@ -124,3 +124,12 @@
 - [双通道示波器演示视频](https://www.youtube.com/watch?v=l85cZZWMDz0)与[声波相位差互动实验](https://physics-zone.com/phase-diff-sound-waves-simulation/)启发了平移记录使之重合的挑战。先由距离确定延迟，再用曲线验证；平移不改变真实波形。
 - 参考 [OpenStax §16.2](https://openstax.org/books/university-physics-volume-1/pages/16-2-mathematics-of-waves)的质点速度分析，把最大速率与过零处的切线对应。
 - 借鉴[科学博物馆的双束示波器](https://collection.sciencemuseumgroup.org.uk/objects/co8413355/model-545b-dual-beam-oscilloscope)的刻度和 [Ben Laposky 的 Oscillons](https://digitalartmuseum.org/laposky/index.html) 的发光轨迹。青色实线与金色虚线配合，重合时仍可辨认两道记录。
+
+## §7.2 P01　哪两个质点始终同相？
+
+对应精简版第 17 页。承接 §7.1 的相位差例题。原创预测题先看等位移，再验证同一波面上的同相振动，最后由整波长间距检验逆命题。
+
+- [UVic 平面波视频](https://www.youtube.com/watch?v=hv01MtxVMno)、[ETH 波动动画](https://jupiter.ethz.ch/~pjt/wavemovies/movies.html)与 [Physics Lens 波面互动实验](https://www.physicslens.com/wavefront/)启发分开表示固定观察截面和行进的波形，加入更换观察点的判断题。
+- 参考 [Soto 的线条作品](https://www.moma.org/collection/works/81878)和 [Albers 的白线方形](https://www.metmuseum.org/art/collection/search/426330)中的重复、叠色和前后层次。图形与程序原创，无外部媒体依赖。
+
+令 P 的平衡位置为 x 原点，位移 y/A = sin[2π(t/T − x/λ)]，与两个横向坐标无关。波长对应 640 个逻辑像素。深度投影平移不参与相位计算。截面固定在空间中，截面上的相位随时间改变。

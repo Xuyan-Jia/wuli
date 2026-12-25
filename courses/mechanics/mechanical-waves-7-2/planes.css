@@ -1,0 +1,24 @@
+html,body.dark-slide,body.dark-slide .reveal {background:#061725}
+#mw-7-2-01 {background:radial-gradient(ellipse at 44% 44%,#10394a,#061725 78%);color:#fff9ec;
+  font-family:'Noto Serif CJK SC','Songti SC',serif;overflow:hidden;--ice:#9feedf;--gold:#ffd38a}
+#mw-7-2-01 header {position:absolute;inset:43px 85px auto;display:flex;justify-content:space-between;
+  font:26px/1.5 var(--r-main-font);letter-spacing:2px;color:var(--ice)}
+#mw-7-2-01 h1 {position:absolute;left:82px;top:95px;font-size:70px;letter-spacing:2px}
+#mw-7-2-01 .pl-dir {position:absolute;top:113px;right:85px;color:var(--ice);font:42px/1.5 var(--r-main-font)}
+#mw-7-2-01 canvas {position:absolute;left:0;top:175px;width:1600px;height:460px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-2-01 .pl-bar {position:absolute;inset:647px 85px auto;display:flex;align-items:center;gap:42px;font:40px/1.45 var(--r-main-font);color:var(--ice)}
+#mw-7-2-01 input {flex:1;accent-color:var(--gold);height:54px;cursor:ew-resize}
+#mw-7-2-01 button {background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0;border:0}
+#mw-7-2-01 button:hover {color:white}
+#mw-7-2-01 output,#mw-7-2-01 #pl-move {font:44px KaTeX_Main,serif;width:235px;color:var(--gold)}
+#mw-7-2-01 #pl-move {border-bottom:2px dotted currentColor}
+#mw-7-2-01 .pl-copy {position:absolute;inset:735px 85px auto;border-top:1px solid #51818a;padding-top:20px;font-size:42px;line-height:1.5}
+#mw-7-2-01 strong {color:var(--gold)}
+#mw-7-2-01 .pl-copy p {display:none}
+#mw-7-2-01[data-copy="0"] .pl-copy p:nth-child(1),
+#mw-7-2-01[data-copy="1"] .pl-copy p:nth-child(2),
+#mw-7-2-01[data-copy="2"] .pl-copy p:nth-child(3),
+#mw-7-2-01[data-copy="3"] .pl-copy p:nth-child(4) {display:block}
+#mw-7-2-01 .pl-steps {position:absolute;opacity:0;pointer-events:none}
+#mw-7-2-01[data-copy="2"] h1:first-of-type,#mw-7-2-01:not([data-copy="2"]) h1:last-of-type {display:none}
+#mw-7-2-01 h1:last-of-type {font-size:63px}
