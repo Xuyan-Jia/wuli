@@ -1,0 +1,21 @@
+#mw-7-2-02 {
+  background:radial-gradient(ellipse at 48% 43%,#103748,#061725 77%);color:#fff9ec;
+  font-family:'Noto Serif CJK SC','Songti SC',serif;overflow:hidden;--ice:#9feedf;--gold:#ffd38a
+}
+#mw-7-2-02 header {position:absolute;inset:43px 85px auto;display:flex;justify-content:space-between;
+  font:26px/1.5 var(--r-main-font);letter-spacing:2px;color:var(--ice)}
+#mw-7-2-02 h2 {position:absolute;left:82px;top:95px;font-size:60px}
+#mw-7-2-02 .dl-origin {position:absolute;right:85px;top:111px;font-size:41px;color:var(--ice)}
+#mw-7-2-02 canvas {position:absolute;left:0;top:191px;width:1600px;height:430px;max-height:none;max-width:none;pointer-events:none}
+#mw-7-2-02 .dl-controls {position:absolute;inset:638px 85px auto;display:flex;align-items:center;gap:36px;font:40px/1.45 var(--r-main-font);color:var(--ice)}
+#mw-7-2-02 input {flex:1;accent-color:var(--gold);height:54px;cursor:ew-resize}
+#mw-7-2-02 button {background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0;border:0}
+#mw-7-2-02 button:hover {color:white}
+#mw-7-2-02 output {width:398px;text-align:left;white-space:nowrap;font:43px KaTeX_Main,serif;color:var(--gold)}
+#mw-7-2-02 .dl-bottom {position:absolute;inset:732px 85px auto;border-top:1px solid #51818a;padding-top:20px;font-size:43px;line-height:1.5}
+#mw-7-2-02 strong {color:var(--gold)}
+#mw-7-2-02 .dl-bottom p {display:none}
+#mw-7-2-02[data-step="0"] .dl-bottom p:first-child,
+#mw-7-2-02[data-step="1"] .dl-bottom p:nth-child(2),
+#mw-7-2-02[data-step="2"] .dl-bottom p:last-child {display:block}
+#mw-7-2-02 .dl-steps {position:absolute;opacity:0;pointer-events:none}

@@ -1,3 +1,4 @@
+import {bindDelay} from './delay.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 const slide=document.getElementById('mw-7-2-01');
@@ -85,10 +86,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('pagehide',stop);
 createSlides().then(deck=>{
   function sync(){
+    if(deck.getCurrentSlide()!==slide){stop();return}
     step=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.step=step;reset();
   }
   for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
   sync();
+  bindDelay(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }).catch(error=>{document.documentElement.dataset.wuliStartup='error';console.error(error)});

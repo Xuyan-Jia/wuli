@@ -133,3 +133,10 @@
 - 参考 [Soto 的线条作品](https://www.moma.org/collection/works/81878)和 [Albers 的白线方形](https://www.metmuseum.org/art/collection/search/426330)中的重复、叠色和前后层次。图形与程序原创，无外部媒体依赖。
 
 令 P 的平衡位置为 x 原点，位移 y/A = sin[2π(t/T − x/λ)]，与两个横向坐标无关。波长对应 640 个逻辑像素。深度投影平移不参与相位计算。截面固定在空间中，截面上的相位随时间改变。
+
+## §7.2 P02　P 的现在，是 O 的什么时候？
+
+精简版第 18、19 页。右行平面简谐波的延迟推导。下图固定在 ωt+φ₀ = π/2（模 2π），上图取 t−x/u；两图横轴均为位置。令横轴坐标为 ξ，下图位移为 A sin(2πξ/λ)，上图为 A sin[2π(ξ+x)/λ]。上下两点的位移、速度都相同。
+
+- [Doc Physics 行波视频](https://www.youtube.com/watch?v=GxAyRJjCAsQ)、[GeoGebra 行波模型](https://www.geogebra.org/m/Sphdazej)和[波动配对游戏](https://www.physicscore.online/games/waves/memory-match-waves/)启发从两个时刻寻找同一相位的任务。
+- 借鉴 [Marey 与 Demeny 的运动摄影](https://www.moma.org/collection/works/50087)及 [Edgerton 的高速摄影](https://www.metmuseum.org/art/collection/search/265359)，采用固定取景、分时曝光的双幅构图。波形和光迹由本页代码原创绘制。
