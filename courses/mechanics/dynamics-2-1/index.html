@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="./blocks.css">
   <link rel="stylesheet" href="./turn.css">
   <link rel="stylesheet" href="./coast.css">
+  <link rel="stylesheet" href="./sum.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -794,6 +795,96 @@
           <button id="coast-play" type="button">重演</button>
           <input type="range" id="coast-time" min="0" max="400" value="200" aria-label="运动时刻">
           <output id="coast-clock"></output><output id="coast-reading"></output>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-1-12" data-background-color="#fbf1db" aria-label="力的矢量叠加与平衡">
+    <div class="sum-lab" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <div class="sum-table">
+        <svg width="0" height="0" aria-hidden="true">
+          <defs>
+            <radialGradient id="sum-brass" cx=".34" cy=".27" r=".78">
+              <stop stop-color="#fff5bc"/><stop offset=".4" stop-color="#ffc662"/><stop offset=".8" stop-color="#cd6235"/><stop offset="1" stop-color="#762d24"/>
+            </radialGradient>
+            <g id="sum-dial">
+              <circle r="141" fill="#0b2434" stroke="#638b90" stroke-width="2"/>
+              <circle r="134" stroke="#98c4bd" fill="none" stroke-width="9" stroke-dasharray="1.7 7.07"/>
+              <circle r="126" fill="none" stroke="#526f79" stroke-width="1"/>
+              <path d="M-116 0H116M0-116V116" stroke="#648390" stroke-width="1.6" stroke-dasharray="5 6"/>
+              <circle r="23" fill="#082032" stroke="#efb865" stroke-width="2"/>
+            </g>
+          </defs>
+        </svg>
+        <p id="sum-caption">俯视图　·　箭头只表示力的方向</p>
+        <div class="sum-cases" data-no-advance>
+          <button type="button" aria-label="一，左上、右"><span>Ⅰ</span></button>
+          <button type="button" aria-label="二，左、右"><span>Ⅱ</span></button>
+          <button type="button" aria-label="三，左上、右、上"><span>Ⅲ</span></button>
+          <button type="button" aria-label="四，左上、右、下"><span>Ⅳ</span></button>
+        </div>
+        <div class="sum-board">
+          <p id="sum-scale">Ⅳ　首尾相接　·　每格 1 N</p>
+          <svg viewBox="0 0 750 690" role="img" aria-label="三个力的首尾相接图">
+            <defs>
+              <pattern id="sum-grid" width="62" height="62" x="65" y="63" patternUnits="userSpaceOnUse">
+                <path d="M62 0H0V62" stroke="#527580" stroke-width="2" fill="none"/>
+              </pattern>
+            </defs>
+            <rect x="65" y="63" width="620" height="558" fill="url(#sum-grid)" stroke="#527580" stroke-width="2"/>
+            <path id="sum-area" fill="#48afaf" opacity=".18"/>
+            <path id="sum-first" fill="#ffab64"/>
+            <path id="sum-second" fill="#77f1db"/>
+            <path id="sum-third" fill="#bdb3ff"/>
+            <path id="sum-net" fill="#fff9e8"/>
+            <circle cx="375" cy="435" r="8" fill="#fff9e8"/>
+            <circle id="sum-seal" cx="375" cy="435" r="25" stroke="#ffe295" stroke-width="5" fill="none"/>
+            <path id="sum-offset" fill="none" stroke="#fff9e8" stroke-width="2" stroke-dasharray="4 4"/>
+          </svg>
+          <span id="sum-a">F₁</span><span id="sum-b">F₂</span><span id="sum-c">F₃</span>
+          <output id="sum-status"></output>
+        </div>
+      </div>
+      <div class="sum-page">
+        <p id="sum-head">§ 2.1　牛顿运动三定律　 /　复习思考题 2.4</p>
+        <h2 id="sum-title">哪些力能平衡？</h2>
+        <div class="sum-parts">
+          <div>
+            <p id="sum-scene">物块在光滑水平面上，视为质点。<br>各水平力方向固定，大小可调且非零。</p>
+            <h3 id="sum-ask">哪些组合能让物块保持静止？</h3>
+            <p id="sum-motion">若要保持匀速直线运动，<br>你的选择会变吗？</p>
+            <p id="sum-invite">点击左图多选，再翻页检验。</p>
+            <output id="sum-votes" aria-live="polite"></output>
+          </div>
+          <div>
+            <h3 id="sum-axis">先看图中的上下方向</h3>
+            <p id="sum-rule">\(\displaystyle\sum_i\vec F_i=m\vec a=\vec 0\)</p>
+            <p id="sum-exclude">Ⅰ、Ⅲ　向上的分量无法抵消。</p>
+            <p id="sum-two">Ⅱ　两个力等大反向即可平衡。</p>
+            <p id="sum-four">Ⅳ　斜向左上的力有两个分量，<br>另外两个力能分别抵消它们吗？</p>
+          </div>
+          <div>
+            <h3 id="sum-task">让三个力围成闭合三角形</h3>
+            <p id="sum-given">把力矢量依次平移，保持大小和方向。<br>取向右、向上为正，设</p>
+            <p id="sum-known">\(\vec F_1=(-3,\,4)\,\mathrm N\)。</p>
+            <div class="sum-knobs" data-no-advance>
+              <label for="sum-x">\(F_2\) <output id="sum-xn"></output></label>
+              <input id="sum-x" type="range" min="1" max="6" value="5" aria-label="向右的力，单位牛顿">
+              <label for="sum-y">\(F_3\) <output id="sum-yn"></output></label>
+              <input id="sum-y" type="range" min="1" max="6" value="2" aria-label="向下的力，单位牛顿">
+            </div>
+            <output id="sum-result" aria-live="polite"></output>
+          </div>
+          <div>
+            <h3 id="sum-solution">Ⅱ 和 Ⅳ 都能平衡</h3>
+            <p id="sum-proof">Ⅳ 中，当 \(F_2=3\,\mathrm N\)，\(F_3=4\,\mathrm N\) 时，</p>
+            <p id="sum-add">\((-3,4)+(3,0)+(0,-4)=(0,0)\)</p>
+            <p id="sum-why">合力持续为零，速度保持不变。</p>
+            <p id="sum-initial">初速度为零，物块保持静止。<br>初速度不为零，物块做匀速直线运动。</p>
+          </div>
         </div>
       </div>
     </div>

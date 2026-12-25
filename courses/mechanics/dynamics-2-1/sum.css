@@ -1,0 +1,38 @@
+.sum-lab {position:absolute;inset:0;background:#fbf1db;color:#132f40;font-size:39px;line-height:1.58}
+.sum-table {position:absolute;inset:0 auto 0 0;width:750px;background:radial-gradient(ellipse at center,#194857,#071c2e);color:#fff3d8}
+#sum-caption,#sum-scale,#sum-status {position:absolute;left:0;right:0;text-align:center;font-size:34px;top:65px;letter-spacing:2px}
+.sum-cases {position:absolute;inset:148px 27px 65px;display:grid;grid-template-columns:1fr 1fr;gap:32px 18px}
+.sum-cases button {position:relative;cursor:pointer;padding:0;background:none;border:0;color:#ffdc96}
+.sum-cases svg {width:312px;height:312px;display:block;margin:auto}
+.sum-cases span {position:absolute;left:2px;top:-6px;font:38px Georgia,"Times New Roman",serif}
+.sum-cases button:is(:hover,:focus-visible) {outline:2px solid #8de6d3;outline-offset:3px;border-radius:20px}
+.sum-cases button[aria-pressed=true] svg {filter:drop-shadow(0 0 14px #ffc35888)}
+.sum-cases button[aria-pressed=true]::after {content:"✓";position:absolute;right:6px;bottom:0;font-size:46px;color:#ffdc96}
+.sum-lab[data-step="1"] .sum-cases button {cursor:default;outline:0}
+.sum-lab[data-step="1"] .sum-cases button:nth-child(odd) {opacity:.65}
+.sum-board,.sum-parts>div {display:none}
+.sum-lab:is([data-step="2"],[data-step="3"]) :is(.sum-cases,#sum-caption) {display:none}
+.sum-lab:is([data-step="2"],[data-step="3"]) .sum-board,
+.sum-lab[data-step="0"] .sum-parts>div:first-child,
+.sum-lab[data-step="1"] .sum-parts>div:nth-child(2),
+.sum-lab[data-step="2"] .sum-parts>div:nth-child(3),
+.sum-lab[data-step="3"] .sum-parts>div:last-child {display:block}
+.sum-board svg {position:absolute;top:85px;left:0;width:750px;height:690px}
+#sum-status {top:766px;color:#ffe0a0}
+.sum-page {position:absolute;left:815px;right:48px;top:70px}
+#sum-head {font-size:26px;color:#4a6165;letter-spacing:2px}
+.reveal #sum-title {font:700 76px/1.38 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:3px;margin:20px 0 42px}
+.sum-parts h3 {font:700 45px/1.4 "Noto Serif CJK SC","Songti SC",serif;color:#99351f}
+.sum-parts p {margin:30px 0}
+#sum-invite,#sum-votes,#sum-rule,#sum-known,#sum-result,#sum-add,#sum-why {color:#00655e}
+#sum-rule {font-size:48px}
+#sum-add {font-size:36px}
+.sum-knobs {display:grid;grid-template-columns:225px 1fr;gap:24px;align-items:center;margin-bottom:35px}
+.sum-knobs input {width:450px;accent-color:#076562;cursor:ew-resize}
+.sum-knobs output,#sum-result {font:43px Georgia,"Noto Serif CJK SC",serif}
+.sum-board span {position:absolute;transform:translate(-50%,-50%);font:italic 46px/1 Georgia,"Times New Roman",serif;pointer-events:none}
+#sum-a {color:#ffab64;top:410px;left:137px}
+#sum-b {color:#77f1db;top:223px}
+#sum-c {color:#bdb3ff}
+.sum-lab[data-step="2"] .sum-parts p {margin:20px 0}
+.sum-knobs {margin-bottom:22px}

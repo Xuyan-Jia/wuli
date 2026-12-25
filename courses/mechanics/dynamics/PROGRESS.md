@@ -160,3 +160,16 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 参考 [Physics Classroom Rocket Sledder](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Newtons-Laws/Rocket-Sledder/RocketSledder.pdf) 的推力控制、[风扇小车演示](https://www.youtube.com/watch?v=JjDJbY7r47A) 的惯性问题、[JPL 太空海报](https://www.jpl.nasa.gov/galleries/visions-of-the-future/) 的地平线构图与 [NASA Dawn 概念图](https://science.nasa.gov/photojournal/dawns-blue-glow-artist-concept/) 的冷色尾焰。插画、交互与图像均由本页代码生成，未嵌入外部文件。
 
 下一页建议核对原课件关于叠加原理的内容，并用教材第 29 页复习思考题 2.4 练习合力的矢量合成。
+
+### P12 哪些力能平衡？
+
+改编吴百诗《大学物理》上册第 29 页复习思考题 2.4，衔接原课件第 22 页矢量性与叠加原理。取地面为近似惯性系，质点质量恒定，竖直方向支持力和重力平衡。图为俯视图，图中向上指水平面内的正 y 方向，四组中各力大小均须为正。
+
+1. 多选并口述理由。追问若初速度不为零，能使速度保持不变的组合是否改变。首两步箭头等长只为标方向。
+2. 由合力为各力的矢量和，逐轴判断。Ⅰ、Ⅲ 的 y 分量之和恒正。Ⅱ 取等大即可。Ⅳ 先请学生预测两个补偿分量。
+3. 为便于心算，把斜力具体化为 (−3, 4) N。每格 1 N，箭头按每牛顿 62 像素首尾相接，仅平移矢量作图。向右与向下的力各可取 1 至 6 N，合力分量为 (F₂−3, 4−F₃)，各量用牛顿计。白箭头表示合力，遇到重叠时加虚线平移显示。让学生先消去一个分量，再调另一个。
+4. 翻页给出闭合解，确认Ⅱ、Ⅳ均可。平衡时初速度决定物体静止还是匀速直线运动。可拓展到任意斜向左上的非零力，其两个分量都能由这两支正交力抵消。
+
+参考 [PhET 矢量加法](https://phet.colorado.edu/en/simulations/vector-addition-equations) 的分量与图形对照、[力桌实验](https://www.youtube.com/watch?v=S_Hg6L_tT0U) 的平衡判据、[Physics Classroom 二维力教学资料](https://www.physicsclassroom.com/getattachment/Teacher-Toolkits/Forces-in-2-Dimensions/Forces-in-2-Dimensions-PDF-Version/Forces2Dim.pdf) 与 [MoMA 馆藏 Lissitzky 石版画](https://www.moma.org/collection/works/86779) 的斜线与几何构成。刻度盘和闭合图均为本页原创，无外部运行依赖。
+
+下一页建议用复习思考题 2.5 的斜拉与水平反向拉力，区分保持匀速需要的水平平衡和竖直支持力变化。
