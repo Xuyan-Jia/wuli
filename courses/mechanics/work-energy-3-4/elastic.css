@@ -1,0 +1,17 @@
+#we-3-4-02{background:#fcf4df;color:#163d40;font:40px/1.48 Georgia,"Noto Serif CJK SC",serif}
+#we-3-4-02 .coil-print{width:852px;height:900px;background:radial-gradient(ellipse at 45% 33%,#214652,#0b2332 65%,#081b2a)}
+#we-3-4-02 .coil-print svg{display:block;margin:0;width:852px;height:900px;max-height:none;max-width:none}
+#we-3-4-02 .coil-print text{font:40px Georgia,"Noto Serif CJK SC",serif;fill:#fff4d8;paint-order:stroke;stroke:#102c3b;stroke-width:6px;stroke-linejoin:round}
+#we-3-4-02 .coil-print .coil-gold{fill:#ffce86}
+#we-3-4-02 .coil-axes{fill:none;stroke:#d0e2de;stroke-width:3}
+#we-3-4-02 .coil-copy{position:absolute;left:903px;top:51px;width:645px}
+#we-3-4-02 header{display:flex;justify-content:space-between;border-bottom:1px solid #88a19a;color:#375c5c;font:30px/1.45 "Noto Sans CJK SC",sans-serif;padding-bottom:15px}
+#we-3-4-02 h1{font-size:63px;color:#113f45;margin:27px 0 23px}
+#we-3-4-02 p,#we-3-4-02 .coil-eq{margin:20px 0;text-wrap:pretty}
+#we-3-4-02 .katex{font-size:1.08em}
+#we-3-4-02 .coil-eq{color:#a33015}
+#we-3-4-02 .coil-key{border-top:1px solid #88a19a;padding-top:19px;color:#006354}
+#we-3-4-02 article,#we-3-4-02[data-elastic="0"] .coil-lab,#we-3-4-02:not([data-elastic="0"]) .coil-trio,#we-3-4-02:not([data-elastic="1"]) .coil-force,#we-3-4-02[data-elastic="1"] .coil-energy{display:none}
+#we-3-4-02[data-elastic="0"] article:nth-of-type(1),#we-3-4-02[data-elastic="1"] article:nth-of-type(2),#we-3-4-02[data-elastic="2"] article:nth-of-type(3),#we-3-4-02[data-elastic="3"] article:nth-of-type(4){display:block}
+#we-3-4-02 label{display:flex;justify-content:space-between}
+#coil-x{width:100%;margin:0;height:44px;accent-color:#a33015;cursor:pointer}

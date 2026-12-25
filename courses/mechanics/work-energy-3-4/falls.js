@@ -1,3 +1,4 @@
+import {mountElastic} from "./elastic.js";
 import {createSlides} from '../../../shared/components/slides.js';
 import {potential} from './model.js';
 const deck=await createSlides();
@@ -33,3 +34,4 @@ function update(){
 slider.oninput=render;
 update();
 for(const name of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(name,update);
+mountElastic(deck);

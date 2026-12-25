@@ -13,3 +13,14 @@
 后续内容可接弹性势能、万有引力势能与机械能守恒。原入口的碰钉摆留到讨论机械能守恒条件时使用。
 
 参考 [MIT 参考状态视频](https://www.youtube.com/watch?v=0EMIK-6LUE4)、[PhET 能量滑板公园](https://phet.colorado.edu/en/simulations/energy-skate-park) 和 [OpenStax 系统势能](https://www.theexpertta.com/book-files/OpenStaxUniversityPhysicsVol1/UP1_8.1.%20Potential%20Energy%20of%20a%20System_pg360-367.pdf#page=2)。固定两个位置，只移动参考面，避免把选取零点误解为物体运动。参考北斋瀑布版画的水线和 [WPA 国家公园海报](https://exhibits.usu.edu/items/show/18819) 的远近色块，原创矢量绘制，无外部媒体依赖。
+
+## P02 拉伸与压缩
+
+对应原课件第 34 页。承接 §3.2 的弹力功和上一页的势能定义。仅在胡克定律成立的范围内讨论。左端固定，右端沿轴运动，x = ℓ − ℓ₀ 是带符号的形变量。势能零点在原长处，劲度系数 200 N/m。图中横轴用厘米，计算时换成米。
+
+1. 同一根弹簧的三种状态。先比较弹力的方向，再预测两端形变量为 ±10 cm 时的势能。
+2. 由形变量 x 回到 0。图中从右向左读，拉伸侧的力为负，位移也为负，弹力做正功。三角形的底为 0.10 m，高为 20 N。若反向拉伸，弹力做功为 −1 J。
+3. 沿滑杆依次取 −10、0、+10、+20 cm。弹簧右端和势能曲线上的点共用一套横坐标。提醒学生，曲线纵坐标是能量，不是滑块的竖直位置。原长处势能最小，形变量大小加倍时势能变为四倍。
+4. 比较同样长的两段。弹力大小随拉伸量线性增加，两段对位移的平均力大小为 10 N 和 30 N。弹性势能分别增加 1 J 和 3 J。一般式还适用于跨过原长的过程。追问从 −10 cm 到 +10 cm，弹力总功为零是否意味着每一段都不做功。
+
+[MIT 弹性势能视频](https://www.youtube.com/watch?v=_7JPHNCT1Qo)、[PhET 胡克定律活动](https://phet.colorado.edu/en/activities/6022) 与[中文弹簧势能演示](https://www.youtube.com/watch?v=Cc9jlWoayqA) 启发了力图和势能图的切换。参考 [Naum Gabo 的线构成雕塑](https://chazen.wisc.edu/collection/21692/linear-construction-in-space-number-2/) 的空间层次，分别绘制铜色簧圈的前后两面。图形和交互为本节原创，无外部媒体依赖。
