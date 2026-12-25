@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./adiabatic.css"><link rel="stylesheet" href="./poisson.css"><link rel="stylesheet" href="./slopes.css"><link rel="stylesheet" href="./integral.css"></head>
+<link rel="stylesheet" href="./adiabatic.css"><link rel="stylesheet" href="./poisson.css"><link rel="stylesheet" href="./slopes.css"><link rel="stylesheet" href="./integral.css"><link rel="stylesheet" href="./paths.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-7-01" data-phase="0">
@@ -222,6 +222,35 @@
 </div>
 <div id="aw-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">教材第172页式（8.37）、（8.38）。沿用上页定量理想气体，摩尔热容不变，可逆绝热，只计体积功。横轴截取约9至21 L，纵轴从零开始。第一步切换中点矩形，追问为何分段越多估计越准。积分结果为605.354 J左右。绝热过程功由内能差决定，不可据此把功当成一般状态量。对不可逆绝热过程仍可用能量守恒，但不可照搬图中的可逆路径。</aside>
+</section>
+<section id="th-8-7-05" data-mode="0">
+<div id="pc-tag">§ 8.7　绝热过程　 /　读图辨析</div>
+<h1 id="pc-title">压缩气体时，升温和放热能同时发生吗？</h1>
+<svg id="pc-graph" viewBox="0 0 820 520" role="img" aria-label="从右侧同一体积出发，沿 A、B、C 三条实线向左压缩至 M。虚线 MT 等温，MD 绝热。">
+<rect width="820" height="520" fill="#f7f1df"/>
+<path d="M66 28V481H790 M56 43L66 28 76 43 M775 471L790 481 775 491" stroke="#143747" stroke-width="3" fill="none"/>
+<path d="M164 51V481M632 68V481" stroke="#8a8879" stroke-dasharray="5 7" stroke-width="2"/>
+<g fill="#153944" font-style="italic" font-size="37"><text x="24" y="51">p</text><text x="775" y="456">V</text><text x="125" y="57">M</text></g>
+<g id="pc-curves"></g><circle cx="164" cy="61" r="9" fill="#153944"/>
+</svg>
+<div id="pc-copy">
+<div><h2>哪些过程使气体降温？</h2><p>一定量理想气体从相同体积出发，沿三条实线分别准静态压缩到 M。</p><p>选出所有降温的路径。</p></div>
+<div><h2>看初态在等温线的哪一侧</h2><p>T 点与 M 点等温。A、T、B、C 四点 体积相同，压强越高，温度越高。</p><p class="pc-eq">\(T_A>T_M>T_B>T_C\)</p><p>只有 A → M 降温。<br>B → M 和 C → M 都升温。</p></div>
+<div><h2>哪些过程向外放热？</h2><p>压缩时，外界对气体做功。<br>若内能变化量小于外界做的功，<br>热量将流向哪里？</p><p class="pc-eq">\(Q=\Delta E-W_{\text{外}}\)</p></div>
+<div><h2>以绝热压缩 D → M 为参照</h2><p>B 点比 D 点热，终态相同，<br>所以 B 路径的内能增量更小。</p><p>橙色带的面积表示外界多做的功。</p><p class="pc-eq">\(\Delta E_B\lt \Delta E_D=W_D\lt W_B\)</p><p>所以 \(Q_B=\Delta E_B-W_B<0\)。</p></div>
+<div><h2>沿 B → M，气体升温又放热</h2><p>外界做的功，一部分使气体内能增加，其余以热量传给外界。</p><p class="pc-eq">\(W_B=\Delta E_B+|Q_B|\)</p><div id="pc-ledger"><span>内能增加</span><span>放热</span></div><p>A → M 放热，C → M 吸热。</p></div>
+</div>
+<div id="pc-pick" data-no-advance><button>A → M</button><button>B → M</button><button>C → M</button><button>核对</button></div>
+<div id="pc-nav" data-no-advance><button>判温度</button><button>等温线</button><button>判热量</button><button>绝热线</button><button>能量分配</button></div>
+<div id="pc-foot" aria-live="polite">
+<p>沿箭头从右向左读图。虚线 MT 为等温线，MD 为可逆绝热线。</p>
+<p>先比较各初态的 \(pV\) 与终态的 \(pV\)，再沿箭头判断温度的变化。</p>
+<p>只计体积功。这里用 \(W_{\text{外}}\) 表示外界对气体做的功，压缩时取正值。</p>
+<p>\(W\) 表示外界做功。与 D 路径相比，C 路径内能增加更多，外界做功更少。</p>
+<p>温度升降看内能变化，吸热还是放热还要看外界做了多少功。</p>
+</div>
+<div id="pc-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">改编自精简课件第49页。原图 Q 点改称 D。只计体积功，外界做功 W = −A。等温线上的 T 是点名。图按单原子理想气体、初末体积比 2.3 绘制，三实线 p ∝ V⁻ᵏ，k 分别为 0.48、1.30、2.6。A 比 D 热，曲线也在绝热线之上，故放热；C 比 D 冷，内能增量更大，外界做功更少，故吸热。判断热量须比较整段路径，不能只看起点。最后色条按 B 路径能量比例绘制。</aside>
 </section>
 </div></div>
 <script type="module" src="./adiabatic.js"></script></body></html>

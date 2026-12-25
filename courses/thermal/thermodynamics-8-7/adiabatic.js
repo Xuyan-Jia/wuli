@@ -1,3 +1,4 @@
+import {bindPaths} from './paths.js';
 import {bindWorkIntegral} from './integral.js';
 import {bindSlopes} from './slopes.js';
 import {bindPoisson} from './poisson.js';
@@ -59,3 +60,5 @@ bindPoisson(deck);
 bindSlopes(deck);
 
 bindWorkIntegral(deck);
+
+bindPaths(deck);
