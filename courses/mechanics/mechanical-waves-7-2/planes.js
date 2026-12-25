@@ -1,3 +1,4 @@
+import { bindShell } from './shell.js';
 import { bindBend } from './bend.js';
 import { bindAxis } from './axis.js';
 import { bindRulers } from './rulers.js';
@@ -111,5 +112,6 @@ createSlides().then(deck=>{
   bindRulers(deck);
   bindAxis(deck);
   bindBend(deck);
+  bindShell(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }).catch(error=>{document.documentElement.dataset.wuliStartup='error';console.error(error)});

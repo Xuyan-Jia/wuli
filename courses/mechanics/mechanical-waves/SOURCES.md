@@ -176,3 +176,7 @@
 ## §7.2 P11　波峰处斜率为零，加速度呢？
 
 精简版第 42 页。参考 [MIT 波方程动画](https://www.youtube.com/watch?v=9TQCKWWAVjM)、[简谐波二阶偏导推导](https://www.youtube.com/watch?v=aLW3AQDem7s) 与 [PhET 绳波](https://phet.colorado.edu/en/simulations/wave-on-a-string) 的定格观察。借鉴 [Barbara Hepworth 的弦线雕塑](https://www.metmuseum.org/art/collection/search/494589)，以细线表现从平衡位置到波形的位移。原创离线绘制，零时刻 y/A=cos(kx)，切线斜率为 −Ak sin(kx)，加速度为 −ω²y。图中纵坐标向上为正，画布坐标向下为正。
+
+## §7.2 P12　没有吸收，球面波为何越传越弱？
+
+精简版第 43 页。参考 [UT Austin 球面波推导](https://farside.ph.utexas.edu/teaching/315/Waves/node55.html)、[球面声波视频](https://www.youtube.com/watch?v=Ugx5uqc-GDQ) 和 [距离与强度探究](https://sites.google.com/a/kirbyx.com/waveadd/)。借鉴 [Naum Gabo 的线构成雕塑](https://chazen.wisc.edu/collection/21692/linear-construction-in-space-number-2/)，以正交投影的经纬线表现取样球面。原创离线绘制。图中以 λ 为距离单位，纵轴分别以 a/λ 和 a 为单位，ωt+φ₀=0。仅讨论 r>0 的外行标量球面波。

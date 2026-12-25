@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="./rulers.css">
 <link rel="stylesheet" href="./axis.css">
 <link rel="stylesheet" href="./bend.css">
+<link rel="stylesheet" href="./shell.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -250,6 +251,26 @@
   </div>
   <div class="be-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">精简版第 42 页。图示为均匀介质中沿正方向传播的简谐横波。取 t=0，P 初始在波峰。波峰处空间斜率和质点速度均为零，但加速度向下且大小最大。第二步保持在波峰，分别求导，强调对 t 求导固定 x，对 x 求导固定 t。第三步转到波谷，再拖到四分之一波长，观察斜率绝对值最大时加速度恰为零。金箭头表示竖直加速度，不是速度。空间二阶导数刻画凹凸，不等同于几何曲率。将空间二阶导数乘以 u² 即得时间二阶导数，无须除以可能为零的 y。这里验证了简谐波满足一维波动方程，方程也允许非正弦波形。</aside>
+</section>
+<section id="mw-7-2-12" data-background-color="#061623" data-step="0">
+  <header>§ 7.2　平面简谐波　 /　 从一维到三维</header>
+  <h2>没有吸收，球面波为何越传越弱？</h2>
+  <p class="sh-given">均匀、各向同性介质中的外行球面波</p>
+  <canvas width="3200" height="820" role="img" aria-label="左侧为点源周围的球面，右侧为沿半径方向的波形，虚线为振幅包络。滑动改变取样半径。"></canvas>
+  <div class="sh-tools" data-no-advance>
+    <label for="sh-r">取样半径</label><input id="sh-r" type="range" min="10" max="30" value="20" aria-label="取样半径，以波长为单位">
+    <output for="sh-r"></output><button type="button">复位</button>
+  </div>
+  <div class="sh-work">
+    <div><p>点源向各方向均匀辐射。同一球面上的波动量 \(\xi\) 相同，只随 \(r,t\) 变化。</p>
+      <p>\(\dfrac{\partial^2\xi}{\partial x^2}+\dfrac{\partial^2\xi}{\partial y^2}+\dfrac{\partial^2\xi}{\partial z^2}=\dfrac{1}{u^2}\dfrac{\partial^2\xi}{\partial t^2}\)</p></div>
+    <div><p>球对称时，令 \(\psi=r\xi\)。在波源外，\(\psi\) 满足熟悉的一维波动方程。</p>
+      <p>\(\dfrac{\partial^2\psi}{\partial r^2}=\dfrac{1}{u^2}\dfrac{\partial^2\psi}{\partial t^2}\qquad\psi=a\cos(\omega t-kr+\varphi_0)\)</p></div>
+    <div><p>同样的功率分布在更大的球面上。半径加倍，振幅减半。</p>
+      <p>\(\xi(r,t)=\dfrac{a}{r}\cos(\omega t-kr+\varphi_0)\qquad A(r)=\dfrac{a}{r}\)</p></div>
+  </div>
+  <div class="sh-steps" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">讲义第 43 页。这里讨论无吸收、均匀、各向同性介质中标量波的球对称外行解，ξ 可取声压扰动。取 r 大于零，a 为正常量，k=ω/u。左图是选定半径的球面；右图为 ωt+φ₀=0 时的径向剖面。实线是瞬时值，虚线才是振幅的正负包络。把半径拖到 1.2λ，提醒学生不要把瞬时值当作振幅。球对称时拉普拉斯算符作用于 ξ 得 ξᵣᵣ+2ξᵣ/r=(rξ)ᵣᵣ/r，方程两端乘 r 即得第二步。取向外传播的简谐解，再除以 r。比较 λ 与 2λ 两个球面，面积变成四倍，平均能流密度变为四分之一。下节再讨论能量。</aside>
 </section>
 </div></div>
 <script type="module" src="./planes.js"></script>
