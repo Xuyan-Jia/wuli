@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./balance.css">
+<link rel="stylesheet" href="./heat.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -92,6 +93,141 @@
       <div>\(\Delta E_{机}=mg(h_B-h_A)&lt;0\)</div>
       <p>摆球推动空气，悬点处有摩擦。空气获得动能，接触处发热。</p>
       <p class="bal-key">若摆、支架、地球和周围空气组成孤立系统，总能量仍守恒。</p>
+    </article>
+  </div>
+</section>
+<section id="we-3-5-02" data-heat="0" aria-label="做功、传热与内能的变化">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="heat-plate" data-layout-unit>
+    <svg viewBox="0 0 900 900" role="img" aria-label="重物下降驱动桨叶做功，或由水电站供电给电热器，再向水传热。比较同样初末状态下的能量输入。">
+      <defs>
+        <linearGradient id="heat-brass" x2=".85" y2=".36">
+          <stop stop-color="#995939"/><stop offset=".25" stop-color="#ffeeac"/><stop offset=".64" stop-color="#da9246"/><stop offset="1" stop-color="#fff1ad"/>
+        </linearGradient>
+        <linearGradient id="heat-water" x2="0" y2="1">
+          <stop stop-color="#58dad5"/><stop offset="1" stop-color="#126784"/>
+        </linearGradient>
+        <linearGradient id="heat-sky" x2="0" y2="1">
+          <stop stop-color="#276281"/><stop offset="1" stop-color="#ffd08c"/>
+        </linearGradient>
+        <pattern id="heat-lines" width="26" height="18" patternUnits="userSpaceOnUse">
+          <path d="M0 6H18M13 15H26" stroke="#abffea" stroke-width="2" opacity=".45"/>
+        </pattern>
+        <g id="heat-tank">
+          <path d="M-245-196V79Q-245 135 0 135T245 79V-196" fill="#acddeb" fill-opacity=".11" stroke="#c6e6e4" stroke-width="6"/>
+          <path d="M-231-136V76Q-231 122 0 122T231 76V-136Z" fill="url(#heat-water)"/>
+          <ellipse cy="-136" rx="231" ry="34" fill="#9ff4de"/>
+          <ellipse cy="-196" rx="245" ry="41" fill="none" stroke="#cbefef" stroke-width="5"/>
+          <path d="M-203-106V59M205-105V57" stroke="#ecfffb" stroke-width="10" opacity=".47"/>
+        </g>
+        <g id="heat-coil" fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M-122-29H103q38 0 38 26t-38 26H-103q-38 0-38 26t38 26H122" stroke="#ab461f" stroke-width="22"/>
+          <path d="M-122-29H103q38 0 38 26t-38 26H-103q-38 0-38 26t38 26H122" stroke="#ffcf6f" stroke-width="10"/>
+        </g>
+        <g id="heat-wheel">
+          <circle r="72" fill="#143850" stroke="#ffdc89" stroke-width="8"/>
+          <g id="heat-blades"></g>
+          <circle r="15" fill="#fff2d2"/>
+        </g>
+      </defs>
+      <g id="heat-paddle">
+        <g transform="translate(509 372)" stroke="#96cbd0" fill="none" opacity=".22">
+          <circle r="240"/><circle r="286"/><circle r="320"/>
+        </g>
+        <use href="#heat-tank" transform="translate(518 580)"/>
+        <path d="M135 418V215A61 61 0 0 1 196 154H518" fill="none" stroke="#ffdf9d" stroke-width="7"/>
+        <circle cx="196" cy="215" r="54" fill="#19435a" stroke="url(#heat-brass)" stroke-width="14"/>
+        <circle cx="196" cy="215" r="13" fill="#ffe0a3"/>
+        <path d="M518 120V641" stroke="#72452e" stroke-width="25"/>
+        <path d="M518 120V641" stroke="url(#heat-brass)" stroke-width="16"/>
+        <rect x="459" y="134" width="118" height="104" rx="21" fill="url(#heat-brass)"/>
+        <path d="M461 155H574M461 170H574M461 185H574M461 200H574M461 215H574" stroke="#825131" stroke-width="6"/>
+        <rect x="79" y="397" width="112" height="136" rx="13" fill="url(#heat-brass)"/>
+        <ellipse cx="135" cy="399" rx="56" ry="15" fill="#ffdf92"/>
+        <path d="M135 561V677l-19-28m19 28 19-28" stroke="#ffcf76" stroke-width="8" fill="none"/>
+        <g fill="url(#heat-brass)" stroke="#825330" stroke-width="3">
+          <path d="M518 522L665 490V554L518 568L370 600V536Z"/>
+          <path d="M518 602L649 626V673L518 646L389 630V578Z"/>
+        </g>
+        <g fill="none" stroke="#baffed" stroke-width="4">
+          <path d="M347 501C264 562 631 622 702 556l-3 20m3-20-24 3"/>
+          <path d="M365 614C328 659 537 706 655 670"/>
+        </g>
+        <path d="M443 266C400 302 556 323 600 277l-5 21m5-21-21 2" fill="none" stroke="#ffd889" stroke-width="6"/>
+        <text x="135" y="741">重物</text><text x="705" y="199">转轴</text>
+        <text x="518" y="787">桨叶对水做功</text>
+      </g>
+      <g id="heat-dam">
+        <path d="M0 0H900V332H0Z" fill="url(#heat-sky)"/>
+        <circle cx="635" cy="138" r="78" fill="#ffdd8c"/>
+        <path d="M0 230L156 63L250 160L311 104L471 257L563 191L639 243L754 134L900 250V341H0Z" fill="#538497"/>
+        <path d="M65 160L156 63L243 153L165 114L144 131L138 109Z M670 215L754 134L839 202L758 174L744 193L723 186Z" fill="#fff0cf"/>
+        <path d="M0 181H249L279 355H0Z" fill="url(#heat-water)"/>
+        <path d="M0 181H249L279 355H0Z" fill="url(#heat-lines)"/>
+        <path d="M235 155H276L361 366H241Z" fill="#15394b"/>
+        <path d="M102 255H247L374 355" stroke="#72e3d9" stroke-width="35" fill="none"/>
+        <path d="M142 255H212l-16-11m16 11-16 11" stroke="#10384c" stroke-width="6" fill="none"/>
+        <path d="M365 407L317 481H0" fill="none" stroke="#49b4ca" stroke-width="28"/>
+        <path d="M403 364H655" stroke="#ffcf84" stroke-width="21"/>
+        <use href="#heat-wheel" transform="translate(408 364)"/>
+        <rect x="592" y="302" width="202" height="121" rx="25" fill="#143247" stroke="#f1c580" stroke-width="6"/>
+        <text x="693" y="377">发电机</text>
+        <text x="422" y="265">水轮机</text>
+        <text x="115" y="231">上游</text>
+        <use href="#heat-tank" transform="translate(467 673) scale(.78)"/>
+        <path d="M794 341H846V521H606V731H562M794 385H818V483H372V650" fill="none" stroke="#f9bc71" stroke-width="7"/>
+        <use href="#heat-coil" transform="translate(467 673) scale(.78)"/>
+        <text x="467" y="853">电热器向水传热</text>
+      </g>
+      <g id="heat-share">
+        <text x="450" y="112">同一份水　同样的温升</text>
+        <use href="#heat-tank" transform="translate(450 410)"/>
+        <path id="heat-paddles" d="M340 137V462M280 404H400M280 448H400" stroke="url(#heat-brass)" stroke-width="21"/>
+        <g id="heat-heater">
+          <path d="M491 140V396M635 140V446H609" fill="none" stroke="#efb076" stroke-width="9"/>
+          <use href="#heat-coil" transform="translate(550 410) scale(.48)"/>
+        </g>
+        <rect x="90" y="673" width="720" height="49" fill="#334554"/>
+        <rect id="heat-work" x="90" y="673" height="49" fill="#ffd581"/>
+        <rect id="heat-q" height="49" y="673" fill="#ff846a"/>
+        <text x="450" y="616" id="heat-rise"></text>
+        <text x="218" y="802" id="heat-wlabel" style="fill:#ffd581"></text>
+        <text x="681" y="802" id="heat-qlabel" style="fill:#ff9a82"></text>
+      </g>
+    </svg>
+  </div>
+  <div class="heat-copy" data-layout-unit>
+    <header>§ 3.5　能量守恒定律 <span>02</span></header>
+    <article>
+      <h1>搅水也能升温吗？</h1>
+      <p>焦耳让重物下降，带动桨叶搅水。水静下来后，温度比原来高了一点。</p>
+      <p>只研究水，忽略体积变化。若水与外界没有热交换，桨叶做的功就等于水的内能增量。</p>
+      <div>\(\Delta U=W_{入}\)</div>
+      <p class="heat-key">给水升温，一定要向水传热吗？</p>
+    </article>
+    <article>
+      <h1>换一条能量路径</h1>
+      <p>水流推动水轮机，转轴带动发电机。电流通过电阻丝，电热器升温。</p>
+      <p>仍只研究容器里的水。电热器在系统外，靠温差向水传热。</p>
+      <div>\(\Delta U=Q_{入}\)</div>
+      <p class="heat-key">水能否达到刚才搅拌后的温度？</p>
+    </article>
+    <article>
+      <h1>两种方式，一次升温</h1>
+      <p>同一份水从 \(20\,{}^\circ\mathrm C\) 升到 \(21\,{}^\circ\mathrm C\)。<br>水的热容量为 \(4.2\,\mathrm{kJ/K}\)。</p>
+      <div>\(\Delta U=W_{入}+Q_{入}\)</div>
+      <div class="heat-control" data-layout-unit>
+        <label for="heat-ratio">做功所占比例 <output id="heat-percent"></output></label>
+        <input id="heat-ratio" min="0" max="100" step="5" value="50" type="range">
+      </div>
+      <p class="heat-key">调节比例，观察总量。水的初态和末态保持不变。</p>
+    </article>
+    <article>
+      <h1>内能与过程</h1>
+      <p>内能是状态量。初态、末态确定后，内能增量就确定了。</p>
+      <div>\(\Delta U=U_2-U_1\)</div>
+      <p>功和热量取决于具体过程，分别量度通过做功和传热转移的能量。</p>
+      <p class="heat-key">只知道水温升高了多少，能判断桨叶做了多少功吗？</p>
     </article>
   </div>
 </section>
