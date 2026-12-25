@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./hooke.css">
   <link rel="stylesheet" href="./friction.css">
   <link rel="stylesheet" href="./belt.css">
+  <link rel="stylesheet" href="./haul.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -688,6 +689,115 @@
           <p id="bt-choose">选择箱子的对地速度（m/s）</p>
           <div class="bt-row"><button>1</button><button>3</button><button>5</button></div>
           <output id="bt-result" aria-live="polite"></output>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="dyn-2-2-09" data-background-color="#f8f5ed" aria-label="斜拉雪橇，求最大水平加速度">
+    <div class="haul" data-step="0">
+      <div class="fragment" data-fragment-index="0"></div>
+      <div class="fragment" data-fragment-index="1"></div>
+      <div class="fragment" data-fragment-index="2"></div>
+      <div class="hl-stage">
+        <svg viewBox="0 0 830 900" role="img" aria-label="水平向右滑动的雪橇，拉力相对水平方向的夹角可调">
+          <defs>
+            <linearGradient id="hl-sky" x2="0" y2="1">
+              <stop stop-color="#23315e"/><stop offset=".32" stop-color="#a997b6"/><stop offset=".58" stop-color="#ffc598"/>
+            </linearGradient>
+            <linearGradient id="hl-ice" x2=".3" y2="1">
+              <stop stop-color="#fff9e9"/><stop offset="1" stop-color="#a3bfd9"/>
+            </linearGradient>
+            <linearGradient id="hl-cargo" x2="0" y2="1">
+              <stop stop-color="#ffba49"/><stop offset=".27" stop-color="#ff8730"/><stop offset="1" stop-color="#b02d1c"/>
+            </linearGradient>
+            <path id="hl-strap" d="M0 319V408h22V319Z" fill="#502434" stroke="#753636" stroke-width="3"/>
+          </defs>
+          <rect width="830" height="900" fill="url(#hl-sky)"/>
+          <g id="hl-land">
+            <circle cx="167" cy="184" r="84" fill="#ffdfa4"/>
+            <path d="M0 283L95 202L129 216L230 124L275 176L311 163L495 333L634 245L693 278L830 167V482H0Z" fill="#ffe4d2"/>
+            <path d="M0 296L95 202L73 263L126 229L230 124L195 207L206 204L145 284L268 190L311 163L287 228L395 319L495 333L634 245L599 306L713 275L830 167V461H0Z" fill="#717496"/>
+            <path d="M0 298L83 242L47 296L147 265L95 313L226 207L183 267L258 236L188 326L284 297L419 381L563 338L694 281L624 362L746 303L830 209V495H0Z" fill="#424e77"/>
+            <path d="M0 368L125 324L280 402L453 382L640 404L830 312V519H0Z" fill="#b7c2da"/>
+            <path d="M0 421Q265 384 486 409T830 395V900H0Z" fill="url(#hl-ice)"/>
+            <path d="M0 584L830 459V477ZM0 475L273 459L0 498ZM253 695L830 521V535Z" fill="#93b0ce" opacity=".46"/>
+          </g>
+          <rect id="hl-veil" width="830" height="900" fill="#e5eff6" opacity=".84"/>
+          <g id="hl-sled">
+            <path d="M0 480L176 453H403L205 480Z" fill="#6f86a3" opacity=".53"/>
+            <path d="M67 451H356Q411 451 427 392" fill="none" stroke="#222b42" stroke-width="17"/>
+            <path d="M72 448H355Q410 448 423 391" stroke="#bf5732" stroke-width="6" fill="none"/>
+            <path d="M122 450L148 404M247 450L225 404M317 450L345 404" stroke="#663442" stroke-width="15"/>
+            <rect x="98" y="397" width="286" height="18" rx="7" fill="#292e46"/>
+            <rect x="117" y="321" width="241" height="76" rx="15" fill="url(#hl-cargo)" stroke="#962f21" stroke-width="4"/>
+            <path d="M121 338H355" stroke="#ffca7b" stroke-width="4"/>
+            <use href="#hl-strap" x="159"/><use href="#hl-strap" x="292"/>
+            <path d="M165 351h11v17h-11ZM298 351h11v17h-11Z" stroke="#ffd480" stroke-width="4" fill="none"/>
+          </g>
+          <g id="hl-free">
+            <path d="M52 460H781" stroke="#475274" stroke-width="3"/>
+            <path id="hl-normal" fill="#005f69"/>
+            <path id="hl-weight" fill="#23315e"/>
+            <path id="hl-friction" fill="#9b3024"/>
+          </g>
+          <g id="hl-angle">
+            <path d="M427 393H770" stroke="#263553" stroke-width="3" stroke-dasharray="8 7"/>
+            <path id="hl-arc" stroke="#343059" stroke-width="4" fill="none"/>
+            <path id="hl-triangle" stroke="#536287" fill="none" stroke-width="3" stroke-dasharray="7 6"/>
+            <path id="hl-pull" fill="#bc291b" stroke="#fff3db" stroke-width="2"/>
+            <circle cx="427" cy="393" r="8" fill="#fff3db" stroke="#af3323" stroke-width="4"/>
+          </g>
+          <g id="hl-plot" transform="translate(114 472)">
+            <g id="hl-grid"></g>
+            <path d="M0 90V-345M0 0H640" stroke="#263553" stroke-width="3"/>
+            <path d="M-9 -338L0 -361L9 -338ZM634 -9L655 0L634 9Z" fill="#263553"/>
+            <path id="hl-curve" stroke="#005e69" stroke-width="7" fill="none"/>
+            <path id="hl-guide" stroke="#a1321d" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+            <circle id="hl-dot" fill="#b92f19" stroke="#fff5dc" stroke-width="4" r="13"/>
+          </g>
+        </svg>
+        <span id="hl-F">\(F\)</span><span id="hl-theta">\(\theta\)</span>
+        <span id="hl-N">\(N\)</span><span id="hl-f">\(f_{\mathrm k}\)</span><span id="hl-g">\(mg\)</span>
+        <span id="hl-ya">\(a\,/\,(\mathrm{m/s^2})\)</span><span id="hl-xa">\(\theta\)</span>
+        <div class="hl-controls" data-no-advance data-prevent-swipe>
+          <label for="hl-slider">\(\theta\) <output id="hl-deg"></output></label>
+          <input id="hl-slider" type="range" min="0" max="90" step="0.1" value="35" aria-label="拉力与水平面的夹角，单位度">
+          <p id="hl-value">\(a\) <output id="hl-a"></output> \(\mathrm{m/s^2}\)</p>
+          <button id="hl-reset">水平拉</button>
+        </div>
+      </div>
+      <div class="hl-text">
+        <p id="hl-tag">§ 2.2　滑动摩擦力　 /　例题</p>
+        <h2 id="hl-title">怎样拉，加速度最大？</h2>
+        <div class="hl-steps">
+          <div>
+            <h3 id="hl-question">水平拉，还是斜向上拉？</h3>
+            <p id="hl-problem">雪橇沿水平面向右滑动，视为质点。<br>保持拉力大小不变，改变拉力<br>与水平面的夹角 \(\theta\)。</p>
+            <p id="hl-data">\(m=10\,\mathrm{kg}\)，\(F=80\,\mathrm N\)<br>\(\mu_{\mathrm k}=0.50\)，\(g=10\,\mathrm{m/s^2}\)</p>
+            <p id="hl-try">试一试，能超过水平拉的加速度吗？</p>
+          </div>
+          <div>
+            <h3 id="hl-balance">抬高绳子，摩擦力也减小</h3>
+            <p id="hl-y">竖直方向平衡，支持力减小。</p>
+            <p id="hl-eqy">\(N=mg-F\sin\theta\)</p>
+            <p id="hl-x">水平分力减小，滑动摩擦力也减小。</p>
+            <p id="hl-eqx">\(ma=F\cos\theta-\mu_{\mathrm k}N\)</p>
+            <p id="hl-numbers">\(N\) <output id="hl-nv"></output>　\(f_{\mathrm k}\) <output id="hl-fv"></output></p>
+          </div>
+          <div>
+            <h3 id="hl-func">把加速度写成角度的函数</h3>
+            <p id="hl-expand">\(a=\dfrac{F}{m}(\cos\theta+\mu_{\mathrm k}\sin\theta)-\mu_{\mathrm k}g\)</p>
+            <p id="hl-diff">对 \(\theta\) 求导，令导数为零。</p>
+            <p id="hl-derivative">\(\dfrac{\mathrm da}{\mathrm d\theta}=\dfrac{F}{m}(\mu_{\mathrm k}\cos\theta-\sin\theta)\)</p>
+            <p id="hl-root">\(\tan\theta=\mu_{\mathrm k}\)</p>
+          </div>
+          <div>
+            <h3 id="hl-best">最佳角度取决于动摩擦系数</h3>
+            <p id="hl-sign">在 \(0^\circ\) 到 \(90^\circ\) 之间，导数先正后负，<br>加速度先增大后减小。</p>
+            <p id="hl-result">\(\theta_*=\arctan\mu_{\mathrm k}\approx26.6^\circ\)</p>
+            <p id="hl-max">\(a_{\max}=\dfrac{F}{m}\sqrt{1+\mu_{\mathrm k}^2}-\mu_{\mathrm k}g\)</p>
+            <p id="hl-compare">水平拉为 \(3.00\,\mathrm{m/s^2}\)，<br>最佳角度下约为 \(3.94\,\mathrm{m/s^2}\)。</p>
+          </div>
         </div>
       </div>
     </div>

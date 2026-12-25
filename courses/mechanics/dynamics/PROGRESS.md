@@ -282,3 +282,14 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 4. 同一条带上，分别选取 1、3、5 m/s 的独立瞬时状态，比较向右、零、向左三种结果。下一页可接原课件第 39 页斜拉物体的例题。
 
 参考 [SMU 传送带受力问题](https://www.physics.smu.edu/sdalley/1303_M17/Exemplary%20Solutions.pdf#page=6)、[传送带摩擦方向教学视频](https://www.youtube.com/watch?v=uJiN7wuOswM)、[GeoGebra 摩擦力交互](https://www.geogebra.org/m/ynATf9QU) 与 [Physics Classroom 相对速度图解](https://www.physicsclassroom.com/getattachment/Physics-Video-Tutorial/Vectors-and-Projectiles/Relative-Velocity/Lecture-Notes/LessonNotes.pdf)。构图参考 [MoMA 馆藏 Kauffer 交通海报](https://www.moma.org/collection/works/6554)。箱体、滚轮、山景及运动均由本页 SVG 和程序原创绘制，无外部运行依赖。
+
+### §2.2 P09　怎样拉，加速度最大？
+
+吴百诗《大学物理》上册第 32 页例 2，原课件第 39–40 页。全页只讨论一个问题。雪橇向右滑动，给定拉力大小，取水平向右为正，比较不同拉力方向下的瞬时加速度。用质点模型，忽略转动、空气阻力和绳重。取 m = 10 kg，g = 10 m/s²，F = 80 N，μₖ = 0.50，均为教学设定。0° 至 90° 内支持力最小为 20 N，始终接触。
+
+1. 先试水平拉和斜拉，寻找峰值。拉力越接近竖直，加速度可以变负，表示此刻向右运动的雪橇正在减速。
+2. 在雪橇图上辨认四个力，箭头按 2.5 px/N 表示大小，虚线作投影。支持力与摩擦力都会减小。同时，拉力的水平分量也会减小。
+3. 消去支持力，得到 a(θ)。求导时角度按弧度计算，图上用度标记。由导数为零得到 tan θ = μₖ。
+4. 在开区间内 cos θ 为正，tan θ 严格增加，故导数由正变负。最佳角度约 26.6°，加速度从水平拉的 3.00 m/s² 提高到约 3.94 m/s²。可追问若 μₖ = 0，最佳角度在哪里。
+
+参考 [Westminster 斜拉雪橇题](https://cs.westminstercollege.edu/~ccline/courses/phys311/homework/hw2-311-f20.pdf)、[GeoGebra 摩擦实验](https://www.geogebra.org/m/jZeNyTTj)、[力的分解练习](https://www.physicsclassroom.com/getattachment/curriculum/force2D/ForcesIn2DPacket/ForcesIn2DPacket.pdf) 和 [斜拉物块视频](https://www.youtube.com/watch?v=Pq7y14aWc38)。造型参考 [澳大利亚南极计划运输雪橇](https://www.antarctica.gov.au/antarctic-operations/travel-and-logistics/ground-transport/field-support-vehicles/sleds/)，山体和冷暖色面参考 [科学博物馆瑞士铁路海报](https://collection.sciencemuseumgroup.org.uk/objects/co228393/swiss-poster-loetschberg-railway-lake-oeschinen-near-kanderstag)。画面与交互为本页原创，无外部运行依赖。

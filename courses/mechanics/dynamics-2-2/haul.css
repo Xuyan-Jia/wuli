@@ -1,0 +1,34 @@
+.haul {position:absolute;inset:0;color:#202f4d;background:#f8f5ed;font:40px/1.54 "Noto Serif CJK SC","Songti SC",serif}
+.hl-stage,.hl-stage svg {position:absolute;inset:0;width:830px;height:900px}
+.hl-stage svg {pointer-events:none}
+.hl-stage>span {position:absolute;font-size:39px;text-shadow:0 0 6px white,0 0 8px white}
+#hl-F {color:#a02114}
+#hl-N {color:#005f69;left:57px}
+#hl-f {color:#912819;top:472px;left:87px}
+#hl-g {top:533px;left:350px}
+#hl-ya {top:68px;left:143px;font-size:35px}
+#hl-xa {top:474px;left:747px;font-size:35px}
+#hl-grid text {font:32px Georgia,serif;text-anchor:middle;fill:#273450}
+.hl-controls {position:absolute;top:650px;left:64px;width:700px;display:grid;grid-template-columns:274px 1fr;align-items:center;row-gap:26px;box-sizing:border-box;border-top:2px solid #647698;padding-top:27px}
+.hl-controls output,.hl-text output {font:1.07em Georgia,serif}
+#hl-slider {width:100%;height:42px;cursor:ew-resize;accent-color:#af301d}
+#hl-value {color:#00565f;white-space:nowrap;width:431px}
+#hl-reset {justify-self:end;font:inherit;color:#263553;border:2px solid #334864;padding:3px 19px;cursor:pointer;border-radius:5px;background:#ffffff70}
+#hl-reset:hover {background:#fff}
+.hl-text {position:absolute;left:879px;top:61px;right:34px}
+#hl-tag {font-size:27px;letter-spacing:3px;color:#495972}
+.reveal #hl-title {font:700 62px/1.42 "Noto Serif CJK SC","Songti SC",serif;margin:18px 0 28px}
+.hl-steps {padding-top:26px;border-top:2px solid #c3b9a4}
+.hl-steps h3 {font:700 43px/1.5 "Noto Serif CJK SC","Songti SC",serif;color:#9b3018}
+.hl-steps p {margin:26px 0}
+#hl-try,#hl-eqy,#hl-eqx,#hl-root,#hl-result,#hl-numbers {color:#005b61}
+#hl-expand,#hl-derivative,#hl-max {font-size:38px}
+.hl-steps>div,.haul[data-step="0"] :is(#hl-free,#hl-triangle,#hl-N,#hl-f,#hl-g,#hl-veil),
+.haul:is([data-step="0"],[data-step="1"]) :is(#hl-plot,#hl-ya,#hl-xa),
+.haul:is([data-step="2"],[data-step="3"]) :is(#hl-free,#hl-angle,#hl-sled,#hl-N,#hl-g,#hl-f,#hl-F,#hl-theta) {display:none}
+.haul[data-step="0"] .hl-steps>div:first-child,.haul[data-step="1"] .hl-steps>div:nth-child(2),
+.haul[data-step="2"] .hl-steps>div:nth-child(3),.haul[data-step="3"] .hl-steps>div:last-child {display:block}
+.haul[data-step="1"] #hl-sled {opacity:.45}
+.haul[data-step="1"] #hl-free path:not(:first-child) {stroke:#fefbee;stroke-width:1.6}
+#hl-compare {margin-top:14px}
+#hl-theta {background:radial-gradient(ellipse,#e8eff6 38%,transparent 72%);padding:0 9px;margin-left:-9px}
