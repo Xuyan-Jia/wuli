@@ -1,3 +1,4 @@
+import {bindBalance} from './balance.js';
 import {bindSlice} from './slice.js';
 import {bindWeight} from './weight.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -62,6 +63,7 @@ window.addEventListener('pagehide',stop);
 createSlides().then(deck=>{
   bindWeight(deck);
   bindSlice(deck);
+  bindBalance(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;

@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P03（选学）。下一页衔接原课件第 53 页，讨论对称性、质心位置与重心。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P04（选学）。下一页衔接原课件第 54 页，利用对称性求均匀等腰直角三角形薄板的质心。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -269,3 +269,11 @@
 教材印刷页 77，原课件第 52 页。用线密度正比于 x 的细杆演示中点近似，再与教材例 4.7 的均匀杆比较。分段数为 1 至 64 的二次幂，面积表示质量。独立校验式为 xₙ/L = 2/3 − 1/(6n²)。
 
 参考 [非均匀物体质心教学视频](https://www.flippingphysics.com/center-mass-nonuniform.html)、[Desmos 黎曼和演示](https://www.desmos.com/calculator/xgigegf6uy) 与 [PhET 平衡实验](https://phet.colorado.edu/en/simulations/balancing-act)。色阶和分割节奏参考 [Klee 的渐变研究](https://www.metmuseum.org/art/collection/search/484862) 与 [Riley 的 Elysium](https://www.metmuseum.org/art/collection/search/679069)。图形按公式本地绘制。
+
+### §4.4 P04　质心一定在物体上吗？
+
+教材第 77 页、原课件第 53 页。先预测半转结果，再看相对质量元、换原点、匀强场双球、平行重力对照。重力比 1、2、3 对应合力作用线距左端 L/2、2L/3、3L/4。模型固定姿态，只取当前合力作用线与杆的交点。青色质心不随重力改变。课堂不另加计算题。
+
+- [费曼讲义第 19 章](https://www.feynmanlectures.caltech.edu/I_19.html) 与 [MIT 质心轨迹演示](https://www.compadre.org/precollege/items/detail.cfm?ID=12213) 启发先找空间中的点，再讨论物质所在之处。
+- [GeoGebra 平衡演示](https://www.geogebra.org/m/uaX2mVYf) 的预测与验证改作固定质量、只变重力的三档比较。
+- [赫普沃斯雕塑图录](https://s3-eu-west-1.amazonaws.com/hepworth-wakefield-live/wp-content/uploads/2020/08/25124532/BH-Image-Sheet.pdf) 与 [杉本博司展览](https://www.singaporeartmuseum.sg/Art-Events/Exhibitions/Hiroshi-Sugimoto) 启发以金属边缘的明暗包围中央留白。图形均为本页原创 SVG，无外链运行依赖。
