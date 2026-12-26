@@ -1,0 +1,22 @@
+#mv-6-2-07{--song:"Songti SC","Noto Serif CJK SC",serif;color:#1f343e;background:#f6f1e4;font:40px/1.45 Georgia,"Times New Roman",var(--song)}
+#mv-6-2-07 header{position:absolute;top:37px;left:72px;font-size:29px;letter-spacing:2px;color:#75532d}
+#mv-6-2-07 h1{position:absolute;top:82px;left:67px;font:700 67px/1.3 var(--song)}
+#mv-6-2-07 #xy-board{position:absolute;top:178px;left:14px;width:835px;height:589px;fill:#263a41;font:38px Georgia,"Times New Roman",serif}
+#xy-text{position:absolute;left:870px;top:196px;width:697px}
+#xy-text h2{font:700 46px/1.45 var(--song);border-bottom:2px solid #a99c82;padding-bottom:14px}
+#xy-text p,#xy-angles{margin-top:26px}
+#xy-text .xy-green{color:#006b65}
+#xy-text .xy-red{color:#ad361c}
+#xy-text .xy-blue{color:#123f76}
+#xy-tools,#xy-angles{display:flex;gap:21px;align-items:center}
+#xy-tools{position:absolute;left:96px;top:771px}
+#mv-6-2-07 button{font:40px/1.44 Georgia,var(--song);cursor:pointer;color:#163a58;border:2px solid #356079;background:none;padding:0 16px}
+#mv-6-2-07 button:hover,#mv-6-2-07 button[aria-pressed=true]{background:#143b69;color:#fff7df}
+#xy-angles button{width:186px}
+#xy-time{width:163px;text-align:center}
+#xy-clock{width:235px;accent-color:#143b69;cursor:pointer}
+#xy-text>div,#mv-6-2-07[data-beat="0"] #xy-tools{display:none}
+#mv-6-2-07[data-beat="0"] #xy-text>div:first-child,
+#mv-6-2-07[data-beat="1"] #xy-text>div:nth-child(2),
+#mv-6-2-07[data-beat="2"] #xy-text>div:nth-child(3),
+#mv-6-2-07[data-beat="3"] #xy-text>div:nth-child(4){display:block}
