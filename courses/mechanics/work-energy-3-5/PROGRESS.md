@@ -43,3 +43,15 @@
 4. 系统包含水、地球和装置，不含磨盘。循环要求所有储能恢复，包括水的重力势能、飞轮动能和机器内能。没有外界能量输入仍能循环输出净功的装置叫作第一类永动机。理想飞轮可无负载匀速转动，但带动磨盘做功会消耗转动动能，转速降低。
 
 历史构想见 [伽利略博物馆的锡耶纳工程师手稿](https://mostre.museogalileo.it/motoperpetuo/en/before-leonardo/the-sienese-engineers.html)。对照 [抽水蓄能原理](https://www.energy.gov/cmei/water/how-pumped-storage-hydropower-works) 与 [Hydro Heights 视频](https://www.youtube.com/watch?v=57OFwhXQdYY)，借鉴 [PhET 能量转化活动](https://phet.colorado.edu/en/activities/6523) 的能量追踪方法。构图参考 [埃舍尔博物馆《瀑布》](https://www.escherinhetpaleis.nl/en/about-escher/masterpieces/waterfall?lang=en) 的循环视线，以可辨认的高差和回水管展示提升水所需的功。机械图和交互均为原创，不依赖外部媒体。
+
+## P05 卷筒停了，重物呢？
+
+对应原课件第 61 页起的起重机急停例题。只讨论卷筒瞬时锁止到首次到达最低点的过程。以单股轻绳等效为线性弹簧，绳始终拉紧，忽略阻尼、滑移、绳中应力传播时间与卷筒制动历程。吊箱和吊具合计质量为 m。示例参数用于课堂演示，不作为工程设计依据。
+
+1. 暂停让学生指出卷筒与吊箱各自的速度。卷筒瞬间锁止，有限的绳张力无法使吊箱速度突变。
+2. 标尺以锁止后绳恰好无伸长时的绳端位置为原长基准。A 是匀速下降结束时的位置，kx₀ = mg。B 是首次到达的最低点。时间滑块按经过时间等分，位移不等分。以 A 为原点向下为正，ω = √(k/m)，y = (v₀/ω) sin(ωt)，v = v₀ cos(ωt)，0 ≤ ωt ≤ π/2。演示伸长量已放大。先问时间过半时重物是否走了一半，再拖动验证。
+3. 从锁止瞬间算起，固定端不做功。不要把制动器、转动的卷筒也纳入机械能守恒的系统。B 点速度为零，加速度向上。
+4. 让学生先找弹性势能增量中的交叉项。初始伸长形成的 kx₀h 正好抵消 mgh。以平衡位置为起点，附加伸长 h = v₀√(m/k)。
+5. 张力随伸长增加，Tmax = mg + v₀√(mk)。示例中初速从 1 m/s 到 2 m/s，h 从 10 cm 增至 20 cm，最大拉力从 20 kN 增至 30 kN。加倍的是拉力相对静载的增量。退回推导步时使用原示意比例，再进末步保留速度选择。
+
+竖直弹性系统参考 [OpenStax](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion) 和 [Vertical Simple Harmonic Motion 演示](https://www.youtube.com/watch?v=IRSy9tt0rWE)。参考 [PhET 弹簧能量探究](https://phet.colorado.edu/en/activities/3656) 的平衡位置对照和 [Crane Harbor](https://play.google.com/store/apps/details?id=com.prolaps.craneharbor) 的单轴操控。装置与构图参考 [美国国会图书馆门式起重机影像](https://loc.gov/pictures/item/wa0725/) 与 [MoMA 馆藏 Cassandre《Normandie》](https://www.moma.org/collection/works/6091/)。港口剪影、吊箱与标尺均为原创矢量图，离线运行。
