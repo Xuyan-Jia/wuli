@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./energy.css">
   <link rel="stylesheet" href="./sweep.css">
   <link rel="stylesheet" href="./pulse.css">
+  <link rel="stylesheet" href="./stone.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -129,6 +130,81 @@
   </div>
   <div class="pulse-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">沿用上一页的 4 牛竖直恒力和 0.50 米轮半径。轴通过质心，重力及轴的支持力对轴力矩为零，忽略阻力。圆点代表同一标记在不同时刻的位置，细线是对应的半径。先让学生从右向左读图。质量分布固定，转动惯量恒定，所以微功可直接积成动能差。全程合外力矩的功为零，只能推出始末动能相等。此处始终逆时针，故初末角速度相同。实验中初动能为 1 焦耳，金色条表示累计外功，青色条是初动能。到达最高点时力矩为零，累计功为 2 焦耳，动能达到 3 焦耳，角速度为根号 12 弧度每秒。此后力矩反向，累计功减小。可追问若把轴摩擦加回来，半圈后还有原来那么快吗？</aside>
+</section>
+<section class="cover" id="rb-5-3-04" data-background-color="#102c39" data-step="0">
+  <p id="stone-folio">第五章　 /　 § 5.3　绕定轴转动刚体的动能　动能定理</p>
+  <h2 id="stone-title">算岩石的重力势能，量哪一点的高度？</h2>
+  <svg id="stone-field" viewBox="0 0 820 670" role="img" aria-label="竖直平面内的均匀岩板模型。虚线标出质元和质心相对同一零势能面的高度。">
+    <defs>
+      <linearGradient id="stone-sky" x2="0" y2="1">
+        <stop stop-color="#102c39"/><stop offset=".56" stop-color="#26606a"/><stop offset="1" stop-color="#e6a575"/>
+      </linearGradient>
+      <clipPath id="stone-cut"><polygon id="stone-shape"/></clipPath>
+      <pattern id="stone-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
+        <path d="M0 0V7" stroke="#321929" stroke-width="2"/>
+      </pattern>
+    </defs>
+    <path fill="url(#stone-sky)" d="M0 0H820V590H0Z"/>
+    <circle cx="132" cy="92" r="69" fill="#ffd892"/>
+    <path fill="#945c52" d="M0 387L44 390 51 414 63 414 76 452 112 477 140 472 148 465 170 462 174 434 181 428 190 457 216 474 309 498 370 482 442 498 600 467 633 427 678 427 689 415 752 412 762 369 820 363V590H0Z"/>
+    <path fill="#563c46" d="M0 417L58 447 81 485 187 500 204 493 320 522 497 534 621 492 698 486 709 454 736 457 743 438 820 416V590H0Z"/>
+    <path fill="#192f3c" d="M0 472L68 505 184 527 230 549 467 566 660 542 745 504 820 492V590H0Z"/>
+    <g id="stone-plate">
+      <g clip-path="url(#stone-cut)">
+        <path fill="#ffca78" d="M0 0H500V450H0Z"/>
+        <path fill="#ef8f4e" d="M0 120Q210 135 500 1V450H0Z"/>
+        <path fill="#ce5b37" d="M0 156Q260 153 500 42V450H0Z"/>
+        <path fill="#973632" d="M0 235Q190 223 500 91V450H0Z"/>
+        <path fill="#63283a" d="M0 279Q160 265 500 157V450H0Z"/>
+        <path fill="#3c2537" d="M0 360L500 232V450H0Z"/>
+        <path fill="url(#stone-hatch)" d="M0 0L120 74 158 205 237 249 293 400H0ZM318 0L332 69 290 122 354 220 500 201V0Z"/>
+        <path fill="none" stroke="#ffd587" stroke-width="3" d="M0 189Q223 180 500 64M0 197Q223 188 500 72M0 301L500 159"/>
+      </g>
+    </g>
+    <g stroke="#fff1cc" fill="none" stroke-width="3">
+      <path d="M0 590H820"/>
+      <g id="stone-sample">
+        <path d="M104 590V248H337" stroke-dasharray="8 7"/>
+        <circle cx="337" cy="248" r="10" fill="#102c39"/>
+      </g>
+      <path id="stone-guide" stroke="#98ffec" stroke-dasharray="9 6"/>
+      <circle id="stone-center" r="13" stroke="#102c39" stroke-width="5" fill="#98ffec"/>
+    </g>
+  </svg>
+  <p id="stone-zero">零势能面</p>
+  <div class="st-early">
+    <p id="stone-hi">\(h_i\)</p><p id="stone-dm">\(\Delta m_i\)</p>
+  </div>
+  <div class="st-late">
+    <p id="stone-c">\(C\)</p><p id="stone-hc">\(h_C\)</p>
+  </div>
+  <p id="stone-model">匀强重力场　·　总质量 \(m\)</p>
+  <div class="st-a">
+    <p id="stone-lead">岩石各部分的高度不同。</p>
+    <p id="stone-element">\(E_{p,i}=\Delta m_i\,g h_i\)</p>
+    <p id="stone-ask">把它们的重力势能加起来，<br>能写成一个 \(mgh\) 吗？</p>
+  </div>
+  <div class="st-b">
+    <p id="stone-sum">\(E_p=\sum_i \Delta m_i\,g h_i=g\sum_i\Delta m_i h_i\)</p>
+    <p id="stone-mean">按质量加权平均，得到质心高度</p>
+    <p id="stone-def">\(h_C=\dfrac{\sum_i\Delta m_i\,h_i}{m}\)</p>
+    <p id="stone-result">\(E_p=mg h_C\)</p>
+  </div>
+  <div class="st-d">
+    <p id="stone-rule">\(\Delta E_p=mg\,\Delta h_C\)</p>
+    <p id="stone-change">绕质心转动，重力势能不变。</p>
+    <div id="stone-controls" data-no-advance>
+      <label for="stone-turn">转角</label>
+      <input id="stone-turn" type="range" min="-90" max="90" value="0">
+      <output id="stone-angle" for="stone-turn">0°</output>
+      <button id="stone-raise">上移 1 m</button>
+      <button id="stone-reset">复位</button>
+    </div>
+    <p id="stone-still">\(\Delta h_C=0\quad\Delta E_p=0\)</p>
+    <p id="stone-up">\(\Delta h_C=1\,\mathrm{m}\quad\Delta E_p=mg\cdot1\,\mathrm{m}\)</p>
+  </div>
+  <div class="stone-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">先问量最高点、最低点还是两者的中点。图中用厚度、密度均匀的薄板模拟岩石，纹理仅作示意。每个质元都从同一水平面量高度。把共同的 g 提出来，认出剩下的和就是总质量乘质心高度。这个推导也适用于密度不均匀的刚体。最后先拖动转角，观察岩板两端的升降，再把整块板上移一米。读数均相对初态。这里只比较构型，转动由外界控制。追问如果改绕板边的一点转动，质心还会停在原来的高度吗？</aside>
 </section>
 </div></div>
 <script type="module" src="./energy.js"></script>

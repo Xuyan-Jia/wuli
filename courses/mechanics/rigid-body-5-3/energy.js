@@ -1,3 +1,4 @@
+import {bindStone} from "./stone.js";
 import {bindPulse} from "./pulse.js";
 import {bindSweep} from "./sweep.js";
 import {createSlides} from '../../../shared/components/slides.js';
@@ -105,3 +106,4 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 sync();
 bindSweep(deck);
 bindPulse(deck);
+bindStone(deck);
