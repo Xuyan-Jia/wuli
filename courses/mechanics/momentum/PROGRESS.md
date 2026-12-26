@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P10（选学）。下一页参考原课件第 62–63 页，讨论冰面上两人相拉的相遇位置。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P11（选学）。P11 衔接原课件末页，至此已完成原课件的最后一道例题。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -319,3 +319,10 @@
 
 - [跳水运动的视频分析](https://iopscience.iop.org/article/10.1088/1361-6552/ad9fcb) 和 [PhET 抛体运动](https://phet.colorado.edu/en/simulations/projectile-motion) 启发对比同一帧内的不同观察点。
 - [马雷的连续摄影](https://collection.sciencemuseumgroup.org.uk/objects/co18358/chronophotographic-camera)、[频闪跳水摄影](https://static.patek.com/pdf/ppmagazine/en/PP_Magazine_V3_N11_Science_Illustrated.pdf#page=2) 与 [慕尼黑奥运图形设计](https://www.si.edu/object/munich-olympics%3Achndm_1997-19-167) 启发用等时人形序列呈现运动。原创矢量模型，无外部运行依赖。
+
+### §4.4 P11　冰面相拉，在哪里相遇？
+
+原课件第 62–64 页。以左侧起点为原点，左、右依次编号 1、2。先让学生预测，再用水平合外力为零和初始静止确定质心不动。轴上两段彩线显示各自滑过的距离，比较左、右质量比 1∶2、1∶1、2∶1。人视为质点，人物靠近后淡出，最终以轴上色点重合为准。模拟取每次实验内绳张力恒定，距离随时间平方变化。相遇位置的证明不要求恒定张力，教师备注另给动量积分法。
+
+- [MIT 拉绳演示](https://www.youtube.com/watch?v=gPDjaMsG_rg) 和 [PhET 平衡游戏](https://www.compadre.org/portal/items/detail.cfm?ID=11823) 启发先猜位置、再换质量的互动。
+- [广重的木曾路山川](https://www.clevelandart.org/art/1930.180.c) 和 [瑞士冰场海报](https://plakatarchiv.com/gestalter/Ernst_Otto1/documents/doc1/pdf/full.pdf#page=35) 启发分层雪景与人物色块。背景与人物均为原创 SVG，无外部运行依赖。
