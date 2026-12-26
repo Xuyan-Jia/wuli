@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./settle.css">
   <link rel="stylesheet" href="./rain.css">
   <link rel="stylesheet" href="./rod.css">
+  <link rel="stylesheet" href="./tram.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -456,6 +457,101 @@
         </div>
         <p id="rod-outcome" aria-live="polite"></p>
         <p id="rod-stop">若 \(\rho/\rho'&lt;1/2\)，令 \(v=0\)，得<br>转向深度 \(x_{\mathrm{max}}=2(\rho/\rho')\ell\)。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="dyn-2-3-06" data-background-color="#fff7e5" aria-label="山地列车上的摆锤">
+  <div class="tram" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <svg id="tram-art" viewBox="0 0 780 900" role="img" aria-label="山地列车剖面。悬线偏角以地面竖直线为基准，重力竖直向下，张力沿悬线指向悬点。">
+      <defs>
+        <linearGradient id="tram-air" x2="0" y2="1">
+          <stop stop-color="#307e98"/><stop offset=".6" stop-color="#f2e5be"/>
+        </linearGradient>
+        <radialGradient id="tram-metal" cx=".32" cy=".24" r=".8">
+          <stop stop-color="#fff8ce"/><stop offset=".35" stop-color="#ffb83e"/><stop offset=".84" stop-color="#c75817"/><stop offset="1" stop-color="#ffce63"/>
+        </radialGradient>
+        <g id="tram-wheel">
+          <circle r="39" fill="#102c3a"/><circle r="28" fill="#5f8690" stroke="#fbe1a9" stroke-width="3"/>
+          <circle r="12" fill="#102c3a"/>
+        </g>
+      </defs>
+      <rect width="780" height="900" fill="url(#tram-air)"/>
+      <circle cx="625" cy="127" r="82" fill="#ffdf8c"/>
+      <path d="M0 350L175 68 274 232 318 200 455 382 594 266 635 303 780 142V830H0Z" fill="#f9f2d7"/>
+      <path d="M0 350L175 68 105 251 171 206 89 395 236 275 205 365 318 200 289 317 405 456 594 266 559 396 780 142V830H0Z" fill="#739dad"/>
+      <path d="M0 334L76 261 140 372 241 340 379 468 512 361 560 392 780 244V900H0Z" fill="#396c7e"/>
+      <path d="M0 463L188 512 333 614 563 482 780 399V900H0Z" fill="#1b5061"/>
+      <g id="tram-firs"></g>
+      <path d="M0 792Q420 728 780 588V900H0Z" fill="#0a2d38"/>
+      <g id="tram-road">
+        <rect x="-600" y="43" width="1200" height="28" fill="#0f2833"/>
+        <path d="M-600 43H600" stroke="#ecdbac" stroke-width="7"/>
+        <path d="M-600 67H600" stroke="#719599" stroke-width="4"/>
+        <g id="tram-beams"></g>
+        <use href="#tram-wheel" x="-172"/><use href="#tram-wheel" x="172"/>
+        <rect x="-241" y="-54" width="482" height="42" rx="9" fill="#132b37"/>
+        <rect x="-260" y="-405" width="520" height="371" rx="41" fill="#cd3523" stroke="#862b1d" stroke-width="5"/>
+        <path d="M-254-347H254V-85H-254Z" fill="#f8cd81"/>
+        <rect x="-233" y="-372" width="466" height="304" rx="23" fill="#fff8df" stroke="#202f33" stroke-width="7"/>
+        <path d="M-229-348Q-229-368-208-368H205Q229-368 229-348" stroke="#ead3ac" stroke-width="12" fill="none"/>
+        <path d="M-177-408H177" stroke="#142f38" stroke-width="14" stroke-linecap="round"/>
+        <path d="M-201-48H201" stroke="#ffb44c" stroke-width="5"/>
+        <path d="M68-368V-343" stroke="#173746" stroke-width="11"/>
+        <circle cx="68" cy="-343" r="12" fill="#173746"/>
+      </g>
+      <g id="tram-slope"></g>
+      <g id="tram-pendulum"></g>
+      <g id="tram-acc"></g>
+    </svg>
+    <div id="tram-caption"></div>
+    <div class="tram-copy">
+      <div id="tram-tag">§ 2.3　牛顿运动定律的应用</div>
+      <h2 id="tram-title">山地列车上的摆锤</h2>
+      <div class="tram-step">
+        <h3 id="tram-q">匀速上坡，悬线指向哪里？</h3>
+        <p id="tram-start">列车沿直轨向右上方匀速行驶。<br>车内悬挂一个质量为 \(m\) 的摆锤。</p>
+        <p id="tram-still">摆锤相对车厢静止。此时，悬线是垂直于车厢地板，还是竖直向下？</p>
+        <div class="tram-vote" data-no-advance data-prevent-swipe>
+          <button>垂直地板</button><button>竖直向下</button>
+        </div>
+        <p id="tram-answer" aria-live="polite"></p>
+      </div>
+      <div class="tram-step">
+        <h3 id="tram-level">先看平轨，列车向右匀加速</h3>
+        <p id="tram-frame">在地面系中，摆锤与车同加速度。<br>悬线与竖直方向的夹角记为 \(\theta\)。</p>
+        <p id="tram-components">\(\begin{aligned}T\sin\theta&amp;=ma\\T\cos\theta&amp;=mg\end{aligned}\)</p>
+        <p id="tram-level-result">\(\tan\theta=\dfrac ag,\quad T=m\sqrt{g^2+a^2}\)</p>
+        <p id="tram-note">偏角由加速度决定，与车速无关。</p>
+      </div>
+      <div class="tram-step">
+        <h3 id="tram-incline">改走斜轨，仍沿水平和竖直分解</h3>
+        <p id="tram-directions">坡角为 \(\alpha\)，列车沿坡向上匀加速。<br>向右、向上分别为两轴的正方向。</p>
+        <p id="tram-proj">\(a_x=a\cos\alpha,\quad a_y=a\sin\alpha\)</p>
+        <p id="tram-laws">\(\begin{aligned}T\sin\theta&amp;=ma\cos\alpha\\T\cos\theta-mg&amp;=ma\sin\alpha\end{aligned}\)</p>
+        <p id="tram-up">张力的竖直分量为何大于重力？</p>
+      </div>
+      <div class="tram-step">
+        <h3 id="tram-solve">同一根悬线，读出偏角和张力</h3>
+        <p id="tram-ratio">两式整理后相除，得</p>
+        <p id="tram-angle">\(\tan\theta=\dfrac{a\cos\alpha}{g+a\sin\alpha}\)</p>
+        <p id="tram-sum">将张力的两个分量平方相加，得</p>
+        <p id="tram-tension">\(T=m\sqrt{g^2+a^2+2ga\sin\alpha}\)</p>
+        <p id="tram-check">令 \(\alpha=0\)，就回到平轨的结果。</p>
+      </div>
+      <div class="tram-step">
+        <h3 id="tram-try">同样大小的加速度，坡越陡呢？</h3>
+        <p id="tram-g">取 \(g=9.8\,\mathrm{m/s^2}\)，摆锤相对车厢静止。</p>
+        <div class="tram-lab" data-no-advance data-prevent-swipe>
+          <label for="tram-a">加速度<input type="range" min="0" max="8" value="5" step=".1" id="tram-a"><output id="tram-av" for="tram-a"></output></label>
+          <label for="tram-alpha">坡角<input type="range" min="0" max="30" value="20" step="1" id="tram-alpha"><output id="tram-deg" for="tram-alpha"></output></label>
+        </div>
+        <p id="tram-reading"></p>
+        <p id="tram-rule">保持 \(a&gt;0\) 不变，坡角越大，<br>悬线越接近竖直，张力反而越大。</p>
       </div>
     </div>
   </div>

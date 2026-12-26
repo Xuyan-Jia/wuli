@@ -348,3 +348,10 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 令 r = ρ/ρ′，z = x/ℓ。下沉阶段用链式法则，得 v²/(gℓ) = 2z − z²/r。除起点外的零点为 z = 2r，仅当 2r ≤ 1 才在本段模型内。合力在 z = r 处为零，此时速率最大（所选三组均有 r < 1）。可在此暂停追问“浮力已经等于重力，为什么棒还在下沉？”
 - 时间轴按解析解 z = r[1 − cos(t√(g/(rℓ)))] 驱动。0.35 组示范回升至初始位置，0.50 与 0.75 组在首次完全没入处定格，前者速度为零并将回升，后者仍向下运动。不能把部分浸入的变浮力公式延伸到完全没入之后。棒的颜色为示意。
 - [PhET 浮力模拟](https://phet.colorado.edu/en/simulations/buoyancy)与 [PASCO 浮力实验视频](https://www.youtube.com/watch?v=ViIuaGq66BM)启发密度切换与排水体积读图。海平线构图参考 [MoMA 海景摄影赏析](https://www.moma.org/slideshows/364/4134)，刻度与暖金属质感参考[大都会艺术博物馆藏气压计](https://www.metmuseum.org/art/collection/search/629573)。本节图形、运动与交互均为原创，无远程运行依赖。
+
+## §2.3 P06　山地列车上的摆锤
+
+- 原课件第 67–70 页合为一次比较。先预测匀速上坡时的悬线方向，再从水平匀加速推广到沿直坡匀加速。全程在近似惯性系的地面系中列式，θ 从竖直向下量起，α 是轨道与水平的夹角。张力与重力按同一比例绘制，车外加速度箭头另用加速度标度。
+- 只讨论摆锤相对车厢静止的构型。突然改变加速度时摆锤通常会摆动，滑杆切换的是不同稳态，不能把它当作启动过程。轻绳长度仅影响图中位置，不进入稳态结果。按斜轨分解也可得 T sin(α+θ) = m(a+g sin α)，T cos(α+θ) = mg cos α。
+- 先将加速度调零，改变坡角，观察车厢转动而线仍竖直。再固定非零加速度，观察竖直分量增大、水平分量减小，解释张力增大而偏角减小。读数按 g = 9.8 m/s²，张力以 mg 为单位。
+- 对照[摆锤与小车模拟](https://physlab.net/pendulum_cart.html)、[加速小车平衡演示](https://www.youtube.com/watch?v=YoPMPY1gYVw)与 [PhET 力和运动](https://www.compadre.org/portal/items/detail.cfm?ID=11483)，用候选方向和参数联动区分平衡与摆动。雪峰和红色车厢参考[瑞士山地铁路海报](https://plakatarchiv.com/kantone/Waadt_weitere_Bahnen/documents/doc1/pdf/full.pdf#page=95)及[苏黎世设计博物馆铁路导视展](https://museum-gestaltung.ch/en/exhibition/sbb-pictograms-125-years-orientation)。采用本节原创矢量图，无远程运行依赖。
