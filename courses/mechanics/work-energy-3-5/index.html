@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./beta.css">
 <link rel="stylesheet" href="./mill.css">
 <link rel="stylesheet" href="./hoist.css">
+<link rel="stylesheet" href="./lift.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -498,6 +499,115 @@
       <label for="hoist-speed">初速度大小 <output id="hoist-value"></output></label>
       <input type="range" id="hoist-speed" min="5" max="20" step="1" value="10">
       <p class="hoist-key">初速度加倍，最大拉力也加倍吗？</p>
+    </article>
+  </div>
+</section>
+<section id="we-3-5-06" data-lift="0" aria-label="双板弹簧的势能与离地临界条件">
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="lift-plate" data-layout-unit>
+    <svg viewBox="0 0 900 900" role="img" aria-label="理想轻弹簧连接两块木板。上板位置相对平衡点向上为正。下板受到的支持力随上板上升而减小。">
+      <defs>
+        <linearGradient id="lift-brass">
+          <stop stop-color="#a95e33"/><stop offset=".23" stop-color="#ffc770"/><stop offset=".55" stop-color="#fff6b9"/><stop offset=".84" stop-color="#ef9745"/><stop offset="1" stop-color="#a65430"/>
+        </linearGradient>
+        <linearGradient id="lift-wood" x2="0" y2="1">
+          <stop stop-color="#f8bb73"/><stop offset="1" stop-color="#d27542"/>
+        </linearGradient>
+        <pattern id="lift-floor" width="22" height="22" patternUnits="userSpaceOnUse">
+          <path d="M0 22L22 0" stroke="#78a5b5" stroke-width="4"/>
+        </pattern>
+        <g id="lift-plank">
+          <path d="M-185-24L-151-45H206L183-24Z" fill="#ffdd97"/>
+          <path d="M183-24L206-45V2L183 23Z" fill="#944731"/>
+          <rect x="-185" y="-24" width="368" height="47" fill="url(#lift-wood)"/>
+          <path d="M-180 7Q-128 0-48 6T178 4M-173-9Q-91-17 19-8T179-12" fill="none" stroke="#ab5734" stroke-width="2"/>
+          <rect x="-51" y="-24" width="102" height="47" fill="#112d40"/>
+        </g>
+      </defs>
+      <g fill="none" stroke="#558293" opacity=".25" stroke-width="2">
+        <rect x="221" y="80" width="415" height="658"/>
+        <rect x="244" y="103" width="369" height="612"/>
+        <rect x="267" y="126" width="323" height="566"/>
+      </g>
+      <path d="M98 728V94L83 119M98 94L113 119" stroke="#bfe5e5" stroke-width="4" fill="none"/>
+      <text x="87" y="74" class="lift-var">x</text>
+      <g id="lift-ticks" stroke="#96b9bd" stroke-width="3"></g>
+      <g id="lift-marks">
+        <path d="M98 380H657M98 330H657" stroke="#a8d4da" stroke-width="3" stroke-dasharray="10 9"/>
+        <text x="49" y="394">0</text><text x="35" y="340" class="lift-var">x₀</text>
+        <text x="666" y="344">原长</text><text x="666" y="404">平衡</text>
+      </g>
+      <g id="lift-limit">
+        <path d="M98 230H657" stroke="#ffb684" stroke-width="4" stroke-dasharray="12 8"/>
+        <text x="666" y="244" style="fill:#ffcb95">临界</text>
+      </g>
+      <g id="lift-mirror">
+        <path d="M98 280H662M98 480H662" stroke="#91ffde" stroke-dasharray="11 7" stroke-width="3"/>
+        <text x="666" y="292">+a</text><text x="666" y="494">−a</text>
+        <rect x="235" y="456" width="368" height="47" stroke="#94ffe7" stroke-dasharray="8 7" fill="none" stroke-width="3"/>
+      </g>
+      <rect x="100" y="726" width="660" height="33" fill="url(#lift-floor)"/>
+      <path d="M100 726H760" stroke="#b9ddd9" stroke-width="6"/>
+      <use href="#lift-plank" transform="translate(420 700)"/>
+      <text x="420" y="714" text-anchor="middle" class="lift-mass">m₂</text>
+      <g id="lift-spring" stroke-width="13" stroke-linecap="round" fill="none"></g>
+      <g id="lift-top">
+        <use href="#lift-plank"/>
+        <text y="14" text-anchor="middle" class="lift-mass">m₁</text>
+      </g>
+      <g id="lift-press">
+        <path d="M420 202V422M398 395L420 422L442 395" stroke="#ffae73" stroke-width="10" fill="none"/>
+        <text x="452" y="268" class="lift-var">F</text>
+      </g>
+      <path id="lift-marker" stroke="#93ffe0" stroke-width="5"/>
+      <text x="450" y="820" text-anchor="middle" id="lift-read"></text>
+      <g id="lift-meter">
+      <rect x="110" y="850" width="680" height="14" fill="#315367"/>
+      <rect id="lift-bar" x="110" y="850" height="14" fill="#83efd4"/>
+      </g>
+    </svg>
+  </div>
+  <div class="lift-copy" data-layout-unit>
+    <header>§ 3.5　能量守恒定律 <span>06</span></header>
+    <article>
+      <h1>向下压，向上跳？</h1>
+      <p>两块木板用劲度系数为 \(k\) 的轻弹簧连接，下板放在地面上。</p>
+      <p>用力 \(F\) 缓慢下压上板，待它静止后突然撤力。忽略阻力和能量损耗。</p>
+      <p class="lift-key">上板向上弹起时，能把下板也拉离地面吗？</p>
+    </article>
+    <article>
+      <h1>平衡位置不等于原长</h1>
+      <p>下板贴地，取上板未受外压时的平衡位置为原点，向上为正。此处弹簧压缩了 \(x_0\)。</p>
+      <div>\(kx_0=m_1g\)</div>
+      <p>在原点把两种势能都取为零。</p>
+      <div>\(U_g=m_1gx\)</div>
+      <div>\(U_s=\tfrac12 k(x-x_0)^2-\tfrac12 kx_0^2\)</div>
+      <p class="lift-key">两式相加，得到 \(U=\tfrac12 kx^2\)。</p>
+    </article>
+    <article>
+      <h1>能弹到多高？</h1>
+      <p>压力使上板从平衡位置再下降 \(a\)，静止时 \(ka=F\)。</p>
+      <p>撤力后，若下板保持不动，系统机械能守恒。两个转折点的速度都为零。</p>
+      <div>\(\tfrac12 k(-a)^2=\tfrac12 kx_{\max}^2\)</div>
+      <p class="lift-key">所以上板能从 \(-a\) 弹到 \(+a\)。此时弹簧的形变量是 \(a-x_0\)。</p>
+    </article>
+    <article>
+      <h1>下板何时失去支撑？</h1>
+      <p>下板贴地时，地面支持力为</p>
+      <div>\(N=m_2g-k(x-x_0)\)</div>
+      <p>临界时上板刚到最高点，\(N=0\)。</p>
+      <div>\(k(a-x_0)=m_2g\)</div>
+      <div>\(F_{\rm c}=ka=(m_1+m_2)g\)</div>
+      <p class="lift-key">压力等于临界值就够了吗？</p>
+    </article>
+    <article>
+      <h1>支持力为零就离地吗？</h1>
+      <p>\(m_1=1\,\mathrm{kg}\)，\(m_2=2\,\mathrm{kg}\)，<br>\(k=100\,\mathrm{N/m}\)，\(g=10\,\mathrm{m/s^2}\)。</p>
+      <label for="lift-force">撤去前的压力 <output id="lift-f"></output></label>
+      <input id="lift-force" type="range" min="10" max="40" step="1" value="30">
+      <label for="lift-time">撤力 <span id="lift-end"></span></label>
+      <input id="lift-time" type="range" min="0" max="100" value="100">
+      <p id="lift-result" class="lift-key"></p>
     </article>
   </div>
 </section>

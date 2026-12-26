@@ -1,3 +1,4 @@
+import {mountLift} from "./lift.js";
 import {mountHoist} from "./hoist.js";
 import {mountMill} from "./mill.js";
 import {mountBeta} from "./beta.js";
@@ -24,6 +25,7 @@ if(typeof document!=='undefined'){
   mountBeta(deck);
   mountMill(deck);
   mountHoist(deck);
+  mountLift(deck);
   const page=document.getElementById('we-3-5-01'),el=id=>page.querySelector('#bal-'+id);
   const slider=el('range');
   const f=n=>(n/10).toFixed(1);

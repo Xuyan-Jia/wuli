@@ -55,3 +55,15 @@
 5. 张力随伸长增加，Tmax = mg + v₀√(mk)。示例中初速从 1 m/s 到 2 m/s，h 从 10 cm 增至 20 cm，最大拉力从 20 kN 增至 30 kN。加倍的是拉力相对静载的增量。退回推导步时使用原示意比例，再进末步保留速度选择。
 
 竖直弹性系统参考 [OpenStax](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion) 和 [Vertical Simple Harmonic Motion 演示](https://www.youtube.com/watch?v=IRSy9tt0rWE)。参考 [PhET 弹簧能量探究](https://phet.colorado.edu/en/activities/3656) 的平衡位置对照和 [Crane Harbor](https://play.google.com/store/apps/details?id=com.prolaps.craneharbor) 的单轴操控。装置与构图参考 [美国国会图书馆门式起重机影像](https://loc.gov/pictures/item/wa0725/) 与 [MoMA 馆藏 Cassandre《Normandie》](https://www.moma.org/collection/works/6091/)。港口剪影、吊箱与标尺均为原创矢量图，离线运行。
+
+## P06 双板弹簧的势能与离地临界条件
+
+对应原课件第 67–73 页。沿用上一页的平衡位置，追问把势能零点移到这里会改变什么。只研究竖直运动，轻弹簧两端固接，可受压、受拉，不屈曲、不并圈。不计空气阻力及耗散。
+
+1. 向下缓慢施压，静止后瞬间撤力。区分撤力前的静态变形与撤力后的动态伸长。先请学生猜，压力只要超过下板的重力就够了吗？
+2. 下板未离地，取上板、弹簧与地球为系统。以无外加压力的静平衡位置为原点。弹簧恢复原长时上板在 x₀ = m₁g/k 处。把重力势能、弹性势能在原点都取为零，弹性势能须减去原点处的值。利用平衡条件相加，线性项抵消。此处的 kx²/2 是总势能。
+3. 下压距离 a = F/k。若下板不动，撤力后两转折点关于原点对称。图中虚线框是初始上板位置。若先发生离地，则不能再用这个模型外推到 +a。
+4. 地面对下板的支持力 N = (m₁+m₂)g − kx。临界压力 F_c = (m₁+m₂)g。严格说，等号给出临界值，上板速度也恰好为零，随即回落，故下板并无正的离地高度。真正提起须 F > F_c。先让学生比较 29、30、31 N。
+5. 末步默认临界，用时间滑块回看撤力后的运动。压力滑块比较不同初态，时间轴按各次试验终止时刻归一化。接触期间 x = −(F/k)cos(ωt)，ω = √(k/m₁)。未超临界时演示至上板首次到顶，超临界时只到首次 N = 0，此时上板仍有上行速度，此后下板离地。下方色条表示支持力，满幅 70 N。图按示例参数示意，忽略板厚对位移测量的影响。
+
+参考 [俄克拉荷马大学力学题](https://www.ou.edu/content/dam/cas/physics-astronomy/documents/students/graduate/qualifiers/CSMFall2015.pdf#page=4)、[OpenStax 振动能量](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion)、[双物块弹簧视频](https://www.youtube.com/watch?v=Jk9mYVAGHGk) 和 [PhET 弹簧交互](https://phet.colorado.edu/en/simulations/masses-and-springs)。借鉴 [MoMA 馆藏 Albers《Silent Hall》](https://www.moma.org/collection/works/79438/) 的嵌套色域构图，用重复方框衬出中心弹簧。插图、运动和读数均为原创代码，无联网依赖。
