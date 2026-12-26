@@ -1,0 +1,18 @@
+#mw-7-3-07{background:radial-gradient(ellipse at 50% 41%,#103748,transparent 70%),#061622;color:#fff9ed;font-family:'Noto Serif CJK SC','Songti SC',serif;--sea:#9deedf;--amber:#ffd589}
+#mw-7-3-07 header{position:absolute;inset:40px 84px auto;display:flex;justify-content:space-between;color:var(--sea);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-3-07 h2{position:absolute;left:80px;top:93px;font-size:60px}
+#mw-7-3-07 .sp-key{position:absolute;right:85px;top:120px;color:var(--amber);font:30px var(--r-main-font)}
+#mw-7-3-07 .sp-head,#mw-7-3-07 .sp-read{position:absolute;inset:185px 50px auto;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:44px}
+#mw-7-3-07 canvas{position:absolute;top:241px;left:0;width:1600px;height:315px;max-height:none;max-width:none;pointer-events:none}
+#mw-7-3-07 .sp-read{top:551px;font:42px KaTeX_Main,serif;color:var(--amber)}
+#mw-7-3-07 .sp-tools{position:absolute;inset:620px 95px auto;display:flex;align-items:center;gap:30px;color:var(--sea);font:36px var(--r-main-font)}
+#mw-7-3-07 button{font:inherit;border:none;color:inherit;background:none;cursor:pointer;padding:0}
+#mw-7-3-07 .sp-tools output{width:224px;color:var(--amber);font:40px KaTeX_Main,serif;text-align:center}
+#mw-7-3-07 input{flex:1;accent-color:var(--amber);cursor:ew-resize;height:44px}
+#mw-7-3-07 .sp-foot{position:absolute;inset:684px 68px auto;border-top:1px solid #51757d;text-align:center;font-size:40px}
+#mw-7-3-07 .sp-foot div{display:none}
+#mw-7-3-07 .sp-foot p:first-child{height:118px;font-size:37px;display:flex;align-items:center;justify-content:center;white-space:pre;color:var(--sea)}
+#mw-7-3-07[data-step="0"] .sp-foot div:first-child,
+#mw-7-3-07[data-step="1"] .sp-foot div:nth-child(2),
+#mw-7-3-07[data-step="2"] .sp-foot div:nth-child(3),
+#mw-7-3-07[data-step="3"] .sp-foot div:last-child{display:block}

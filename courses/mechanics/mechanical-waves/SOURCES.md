@@ -214,3 +214,9 @@
 精简版第 50 页。参考 [聚焦超声纹影视频](https://www.youtube.com/watch?v=g2W3sAkTQg8)、[离散源模拟研究](https://pubmed.ncbi.nlm.nih.gov/27541793/) 和 [PhET 声波交互](https://www.compadre.org/Portal/items/detail.cfm?ID=4543)。借鉴 [McCall《Swell》](https://www.nevadaart.org/wp-content/uploads/2016/03/Anthony-McCall-text-panel-FINAL.pdf) 对暗场光束的处理，将声压幅值与微米刻度分开呈现。图形、交互均为原创离线实现。
 
 同相弧阵用 65 个平行线源的柱面扩散近似，叠加 exp(ikr)/√r，波长为 18 逻辑像素。图示归一化幅值经非线性映射，源附近限幅，不能定量读数。题给声强独立用于局部平面行波估算。慢放尺以 22 逻辑像素表示 1 μm，时间为 0 至 2 μs，位移为 (40/π) cos(πt) μm，其中 t 的数值以 μs 计。
+
+## §7.3 P07 · 没有能量损耗，振幅还会减小吗？
+
+精简版第 51–53 页。参考 [MIT 海洋声学讲义](https://ocw.mit.edu/courses/2-068-computational-ocean-acoustics-13-853-spring-2003/85ab3ecae16bbb6b510fdd67818b0699_lect_1.pdf)、[波强教学视频](https://www.youtube.com/watch?v=KzYDKtWWBeo)、[平方反比探究](https://sites.google.com/a/kirbyx.com/waveadd/)，用同一距离比同步比较三种波。借鉴 [Ruth Asawa 的金属线雕塑](https://ruthasawa.com/art/sculpture/) 通过前后层次显现内部空间的处理，以虚实轮廓区分参考面与当前面。图形均为原创离线绘制。
+
+对各自的波束取平均功率守恒。若 q=r₂/r₁，三列的面积比分别为 q 的 0、1、2 次幂，强度比取倒数，振幅比再开方。柱面波按固定轴长的圆柱侧面比较，球面波取各向同性点源。柱面和球面均取远场，位移振幅以局部平面行波关系估计。
