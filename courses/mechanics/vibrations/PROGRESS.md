@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P05 已制作。下一页建议用教材想想看 6.17 做调音判断，再进入互相垂直的振动合成。
+§6.1 P01–P24、§6.2 P01–P06 已制作。下一页建议进入教材第 122 页 §6.2.3 两个相互垂直谐振动的合成，衔接章节绘图仪。
 
 ## 对照资料
 
@@ -217,3 +217,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 122 页图 6.12 与式 6.21、原课件第 45–47 页。用上一页的 440 Hz 和 442 Hz 推导和差化积。上图一秒，下图只看选定时刻起的十毫秒，避免整段快速振动挤成色块。先看两分振动，再与快速余弦参考线比较。0.50 s 的负号使快速振动反相。翻转负半波时保持实际位移不变，从绝对值的周期直接读出拍频。
 
 参考 [伊利诺伊大学讲义](https://courses.physics.illinois.edu/phys406/sp2017/Lecture_Notes/P406POM_Lecture_Notes/Beats_Phenomenon.pdf)、[GeoGebra 拍演示](https://www.geogebra.org/m/aWFtx69x)、[Khan Academy 推导](https://www.youtube.com/watch?v=BZDVrfAFs64) 与 [Exploratorium 的 Oscylinderscope](https://annex.exploratorium.edu/xref/exhibits/oscylinderscope.html)。借鉴 [Getty 的包豪斯纸构成练习](https://www.getty.edu/research/exhibitions_events/exhibitions/bauhaus/new_artist/img/albers_3D_exercise_freeform_pattern.pdf) 设计负半波的折叠对照。曲线和交互独立实现，无外部媒体依赖。
+
+## §6.2 P06　每秒四拍，琴弦偏高还是偏低？
+
+教材第 122 页想想看 6.17。暂隐“过紧”，先问四拍能否定方向。436 Hz 和 444 Hz 与 440 Hz 产生相同拍频；弦长、线密度固定时，张力增大使基频升高，故原题取 444 Hz。末步用 434–446 Hz 的模拟调音器检验。每步改变 1 Hz，试听一秒。两纯音同初相、等幅，包络按最大值归一化。图中青线标明 A 弦，琴身局部为示意，不表示实际调音位置。
+
+教学参考 [悉尼大学音叉与拍实验](https://www.physics.usyd.edu.au/super/physics_tut/activities/Waves_and_Optics/Tuning_Forks_and_Beats.pdf)、[蒙大拿州立大学演示视频](https://physics.montana.edu/demonstrations/video/3_oscillationsandwaves/demos/tuningforkbeats.html)、[双音模拟](https://taroimolab.com/en/sims/beats/) 和 [BYU 琴弦演示](https://stokes.byu.edu/teaching_resources/violinstanding.html)。琴身轮廓和木色参考[巴黎音乐博物馆制琴图纸](https://deneb.philharmoniedeparis.fr/uploads/documents/6364e99224da6_sarasate_plan_bd.pdf)与[阿什莫林博物馆馆藏小提琴](https://www.ashmolean.org/node/179001)。独立绘制 SVG，复用本节双音模型，无外部媒体依赖。

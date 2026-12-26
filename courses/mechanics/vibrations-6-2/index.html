@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./bounds.css">
   <link rel="stylesheet" href="./beats.css">
   <link rel="stylesheet" href="./fold.css">
+  <link rel="stylesheet" href="./tuner.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -336,6 +337,50 @@
   <div id="fd-tools" data-no-advance>起点<button data-ms="0">0 s</button><button data-ms="250">0.25 s</button><button data-ms="500">0.50 s</button></div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 122 页图 6.12 与式 6.21，原课件第 45–47 页。上图先给出有正负的慢变因子，金色为正，青色为负。下图取从所选时刻向后 10 ms 的真实时间窗，纵轴比例固定。第一步注意只有在窗口起点严格同相或反相。第二步起灰虚线是 2a cos(2π·441t)，实线为合位移。在 0.25 s 时两分量瞬时抵消，随后又分开。0.50 s 时慢因子为负，快速余弦也为负，合位移为正的最大值。第三步切换绝对值，不改下图的实际位移。等振幅、同初相、频率接近但不等；三角恒等式本身不要求频率接近。</aside>
+</section>
+<section id="mv-6-2-06" data-background-color="#14191b" data-beat="0">
+  <img id="tn-art" src="./violin.svg" alt="小提琴正面局部示意，青色为 A 弦">
+  <div id="tn-mark">A 弦</div>
+  <header>§ 6.2　谐振动的合成　 /　想想看 6.17</header>
+  <h1>每秒四拍，琴弦偏高还是偏低？</h1>
+  <div id="tn-copy">
+    <div>
+      <p>小提琴的 A 弦与 440 Hz 标准音同时发声。</p>
+      <p>仅凭每秒四拍，能判断该拧紧还是放松吗？</p>
+      <p class="tn-gold">先听一秒，数一数有几个完整的拍。</p>
+    </div>
+    <div>
+      <p>\(|f_{\mathrm A}-440\,\mathrm{Hz}|=4\,\mathrm{Hz}\)</p>
+      <p>两种频率都满足条件。点击比较两者的拍频。</p>
+      <div id="tn-options" data-no-advance><button data-hz="436">436 Hz</button><button data-hz="444">444 Hz</button></div>
+    </div>
+    <div>
+      <p>题目还告诉我们，<strong>A 弦绷得过紧。</strong></p>
+      <p>弦长和线密度不变时，张力越大，基频越高。</p>
+      <p class="tn-gold">\(f_{\mathrm A}=(440+4)\,\mathrm{Hz}=444\,\mathrm{Hz}\)</p>
+    </div>
+    <div>
+      <p>每次调节 1 Hz，试着让拍消失。</p>
+      <div id="tn-adjust" data-no-advance>
+        <button id="tn-down">放松</button><output id="tn-f"></output><button id="tn-up">拧紧</button><button id="tn-home">复位</button>
+      </div>
+      <p class="tn-gold" id="tn-feedback" aria-live="polite"></p>
+    </div>
+  </div>
+  <svg id="tn-graph" viewBox="0 0 900 214" role="img" aria-label="一秒内两个等幅纯音的合振幅，纵轴按最大值归一化">
+    <defs><linearGradient id="tn-wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffcc7d" stop-opacity=".45"/><stop offset="1" stop-color="#ffcc7d" stop-opacity=".04"/></linearGradient></defs>
+    <text x="5" y="34">合振幅</text>
+    <path d="M25 58H825M225 58V158M425 58V158M625 58V158M825 58V158" stroke="#847c6f" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+    <path d="M25 46V158H845" stroke="#d2d6cd" stroke-width="2" fill="none"/>
+    <path d="M850 158l-14 -6v12Z"/>
+    <path id="tn-fill" fill="url(#tn-wash)"/><path id="tn-line" fill="none" stroke="#ffce81" stroke-width="5"/>
+    <circle id="tn-cursor" r="10" fill="#8fffee" stroke="#193132" stroke-width="3"/>
+    <g text-anchor="middle"><text x="25" y="201">0</text><text x="225" y="201">0.25</text><text x="425" y="201">0.50</text><text x="625" y="201">0.75</text><text x="825" y="201">1 s</text></g>
+  </svg>
+  <div id="tn-playbar" data-no-advance><button id="tn-go">试听</button><input type="range" id="tn-clock" aria-label="时间，毫秒" min="0" max="1000" value="0"><output id="tn-time"></output><button id="tn-rewind">回到起点</button></div>
+  <footer>以两个等幅纯音模拟琴弦基音与标准音。</footer>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 122 页想想看 6.17。第一步暂隐“过紧”，用 444 Hz 模拟。数一秒内四个强到强的间隔。第二步先选再听，拍频相同不代表音高相同。第三步给出原题条件。理想弦基频为 (1/2L)√(F/μ)。末步每次调整使频率变化 1 Hz，非实际弦轴转角刻度。若原来偏低，放松后拍会加快。只在小幅试调、不越过标准频率时用该判据。两个纯音初相为零，忽略泛音、衰减与空间效应。图示理想包络，声音首尾短淡变防爆音。</aside>
 </section>
 </div></div>
 <script type="module" src="./scope.js"></script>

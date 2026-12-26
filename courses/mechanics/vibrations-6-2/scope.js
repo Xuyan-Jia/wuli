@@ -1,3 +1,4 @@
+import {mountTuner} from './tuner.js';
 import {mountFold} from './fold.js';
 import {mountBeats} from './beats.js';
 import {mountBounds} from './bounds.js';
@@ -78,4 +79,5 @@ mountLoom(deck);
 mountBounds(deck);
 mountBeats(deck);
 mountFold(deck);
+mountTuner(deck);
 document.documentElement.removeAttribute('data-wuli-startup');
