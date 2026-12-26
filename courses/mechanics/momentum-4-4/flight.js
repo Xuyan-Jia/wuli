@@ -1,3 +1,4 @@
+import {bindDive} from './dive.js';
 import {bindRecoil} from './recoil.js';
 import {bindDrift} from './drift.js';
 import {bindDome} from './dome.js';
@@ -74,6 +75,7 @@ createSlides().then(deck=>{
   bindDome(deck);
   bindDrift(deck);
   bindRecoil(deck);
+  bindDive(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;
