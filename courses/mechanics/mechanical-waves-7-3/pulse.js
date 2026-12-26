@@ -1,3 +1,4 @@
+import {bindUltrasound} from './ultrasound.js';
 import {bindFlux} from './flux.js';
 import {bindFlow} from './flow.js';
 import {bindAverage} from './average.js';
@@ -80,6 +81,7 @@ createSlides().then(deck=>{
   bindAverage(deck);
   bindFlow(deck);
   bindFlux(deck);
+  bindUltrasound(deck);
   function sync(){
     if(deck.getCurrentSlide()!==page){stop();return}
     page.dataset.step=page.querySelectorAll('.fragment.visible').length;sample();

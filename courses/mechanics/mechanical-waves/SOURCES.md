@@ -208,3 +208,9 @@
 ## §7.3 P05 · 截面积加倍，波就更强吗？
 
 精简版第 48–49 页。参考 [Duke 声波强度](https://webhome.phy.duke.edu/~rgb/Class/phy51/phy51/node41.html)、[声强与功率教学视频](https://www.youtube.com/watch?v=fxlsFSoB_pM) 与 [强度探究模拟](https://sites.google.com/a/kirbyx.com/waveadd/)，把变量控制在取样截面，排除球面扩散。借鉴 [Anthony McCall 的实体光作品](https://whitney.org/artists/7728) 以光线界定体积的手法，原创离线绘制。取样圆面斜投影，长短半轴均正比于面积平方根，背景波场和柱长不随面积改变。截面为虚拟取样面。第四步假设 I=2 W/m²，对照 P̄=IS。
+
+## §7.3 P06 · 超声聚焦时，液体质点振动多远？
+
+精简版第 50 页。参考 [聚焦超声纹影视频](https://www.youtube.com/watch?v=g2W3sAkTQg8)、[离散源模拟研究](https://pubmed.ncbi.nlm.nih.gov/27541793/) 和 [PhET 声波交互](https://www.compadre.org/Portal/items/detail.cfm?ID=4543)。借鉴 [McCall《Swell》](https://www.nevadaart.org/wp-content/uploads/2016/03/Anthony-McCall-text-panel-FINAL.pdf) 对暗场光束的处理，将声压幅值与微米刻度分开呈现。图形、交互均为原创离线实现。
+
+同相弧阵用 65 个平行线源的柱面扩散近似，叠加 exp(ikr)/√r，波长为 18 逻辑像素。图示归一化幅值经非线性映射，源附近限幅，不能定量读数。题给声强独立用于局部平面行波估算。慢放尺以 22 逻辑像素表示 1 μm，时间为 0 至 2 μs，位移为 (40/π) cos(πt) μm，其中 t 的数值以 μs 计。

@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./average.css">
 <link rel="stylesheet" href="./flow.css">
 <link rel="stylesheet" href="./flux.css">
+<link rel="stylesheet" href="./ultrasound.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -150,6 +151,48 @@
 </div>
 <div hidden><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">精简版第 48–49 页。先把取样面当成一只虚拟的圆框，它不吸收波，也不改变波源。青色线条示意传播方向，非质点轨迹。圆柱长度为放大的微元示意，颜色不表示能量密度大小。单向、无色散的行波以 u 平移，截面上 w 均匀，薄柱内的能量取一阶微量 wSu dt。P 是瞬时功率，平均以后才用 I 表示波强。此处 z 为平面行波的特性阻抗，单位 kg/(m²·s)。最后一步取波强 2 W/m²，先比较 1 与 2 平方米，再拖到 4 平方米。提醒学生，扩大取样范围与把固定总功率分摊到更大的球面是两个问题。此页只改变前者。</aside>
+</section>
+<section id="mw-7-3-06" data-step="0" data-background-color="#061622">
+<header><span>§ 7.3　波的能量　 /　 聚焦超声</span><span>液体中的简谐声波　 /　 焦区按局部平面行波估算</span></header>
+<h2>超声聚焦时，液体质点振动多远？</h2>
+<canvas width="1560" height="1040" aria-label="左上为同相弧形阵列的声压场示意，金色标出几何焦点。最后一步在独立的微米刻度上放大质点位移。"></canvas>
+<div class="us-tools"><button type="button">慢放</button><input type="range" min="0" max="200" value="0" aria-label="一个周期内的时间，单位为百分之一微秒"><output></output><button type="button">复位</button></div>
+<div class="us-proof">
+<div>
+<p>焦区平均声强</p>
+<p>\(I=120\,\mathrm{kW/cm^2}\)</p>
+<p>频率　\(f=500\,\mathrm{kHz}\)</p>
+<p>密度　\(\rho=1\,\mathrm{g/cm^3}\)</p>
+<p>声速　\(u=1500\,\mathrm{m/s}\)</p>
+</div>
+<div>
+<p>先把面积单位换对</p>
+<p>\(1\,\mathrm{cm^2}=10^{-4}\,\mathrm{m^2}\)</p>
+<p>\(I=1.20\times10^9\,\mathrm{W/m^2}\)</p>
+<p>\(\rho=10^3\,\mathrm{kg/m^3}\)</p>
+<p>\(\omega=2\pi f=10^6\pi\,\mathrm{rad/s}\)</p>
+</div>
+<div>
+<p>从声强求质点的速率峰值</p>
+<p>\(I=\tfrac12\rho u(\omega A)^2\)</p>
+<p>\(\displaystyle v_{\max}=\sqrt{\frac{2I}{\rho u}}\)</p>
+<p>\(\displaystyle \phantom{v_{\max}}=40\,\mathrm{m/s}\)</p>
+</div>
+<div>
+<p>由速率峰值反求位移振幅</p>
+<p>\(\displaystyle A=\frac{v_{\max}}{\omega}=\frac{40}{10^6\pi}\,\mathrm m\)</p>
+<p>\(\approx 1.27\times10^{-5}\,\mathrm m\)</p>
+<p>\(A\approx12.7\,\mathrm{\mu m}\)</p>
+</div>
+</div>
+<div class="us-note">
+<p>已知焦区的声强，求液体质点偏离平衡位置的最大距离 \(A\)。</p>
+<p>每平方厘米通过的功率换算到每平方米，数值要乘 \(10^4\)。</p>
+<p>\(u\) 是声波的传播速度，\(v_{\max}\) 是液体质点往复运动的最大速率。</p>
+<p>一周期内，声波前进 \(3\,\mathrm{mm}\)，质点往复一次，振幅约为波长的 \(1/236\)。</p>
+</div>
+<div hidden><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">精简版第 50 页。先让学生估计振幅的数量级。题给强度按周期平均值处理。换算时 1 kW/cm² = 10⁷ W/m²。计算得到的是局部平面简谐行波近似下的位移振幅，不是峰峰值，也不是质点一周期经过的路程。弧形阵列采用柱面扩散近似，是帮助说明同相会聚的独立示意，亮度定性表示声压幅值，并非测量结果，不能据图反推焦区声强。实际强聚焦声场的非平面性、非线性和空化等效应不在本题模型内。最后一步从最大正位移开始，慢放至 0.50 μs，看质点穿过平衡位置，再到 1.00 μs，看质点到达另一端。上方声场为稳态幅值，只有下方时间游标在变化。</aside>
 </section></div></div>
 <script type="module" src="./pulse.js"></script>
 </body></html>
