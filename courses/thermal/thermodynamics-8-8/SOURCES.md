@@ -13,3 +13,8 @@
 精简版第八章第55页，输入功取正。原创 SVG 为能量流向示意，不表示实际管路或带宽比例。
 - [冰箱剖面](https://www.explainthatstuff.com/refrigerator.html)、[制冷动画](https://www.youtube.com/watch?v=JUQ2Aw8W3BI)、[热泵游戏](https://phisicos.com/games/thermodynamics/heat-pump/) 和 [LearnChemE 互动问题](https://www.youtube.com/watch?v=boL5iWvhPXI) 启发能量追踪与开门预测。
 - [Dieter Rams 海报](https://officialbauhaus.jp/en/products/dieter-rams-shape) 启发通风孔阵列与家电外形设计。
+
+## P04 等压、等容与等温循环
+精简版第56–61页，按题给 pV 直接计算，先保留对数再取近似值。原创 SVG 以 401 个点绘制等温线。
+- [分段计算讲解](https://www.youtube.com/watch?v=UeF6kC_KG4A)、[等温功视频](https://www.youtube.com/watch?v=4i6NSLfAaww)、[热机模拟](https://engineeringonweb.online/heat-engine/?lang=en) 与 [PV Diagram Engine](https://thelabgames.org/physics/pv-diagram-engine/) 启发分步预测与双重核对。
+- [瓦特示功图](https://etc.usf.edu/clipart/77700/77757/77757_wtt_inddiag.htm) 启发用斜纹和留白区分回程功与净功。
