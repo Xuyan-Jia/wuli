@@ -31,3 +31,6 @@ sync();
 
 import { bindEngine } from "./engine.js";
 bindEngine(deck);
+
+import {bindFridge} from "./fridge.js";
+bindFridge(deck);

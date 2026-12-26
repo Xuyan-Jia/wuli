@@ -8,3 +8,8 @@
 精简版第八章第 52–54 页。沿用 P01 矩形循环，假定无回热。原创 SVG 带宽按每循环能量绘制。
 - [理想气体循环计算视频](https://www.youtube.com/watch?v=8HHQSh9f9l4)、[Engine Balance](https://phisicos.com/games/thermodynamics/engine-balance/) 和 [热机交互模拟](https://engineeringonweb.online/heat-engine/?lang=en) 启发变量切换。
 - [1898 年蒸汽机能流图](https://www.sankey-diagrams.com/the-first-sankey-diagram/) 及[历史图版](https://commons.wikimedia.org/wiki/File:JIE_Sankey_V5_Fig1.png) 启发按带宽比较能量。
+
+## P03 制冷系数与敞门冰箱
+精简版第八章第55页，输入功取正。原创 SVG 为能量流向示意，不表示实际管路或带宽比例。
+- [冰箱剖面](https://www.explainthatstuff.com/refrigerator.html)、[制冷动画](https://www.youtube.com/watch?v=JUQ2Aw8W3BI)、[热泵游戏](https://phisicos.com/games/thermodynamics/heat-pump/) 和 [LearnChemE 互动问题](https://www.youtube.com/watch?v=boL5iWvhPXI) 启发能量追踪与开门预测。
+- [Dieter Rams 海报](https://officialbauhaus.jp/en/products/dieter-rams-shape) 启发通风孔阵列与家电外形设计。

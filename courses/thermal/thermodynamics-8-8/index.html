@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./cycle.css"><link rel="stylesheet" href="./engine.css"></head>
+<link rel="stylesheet" href="./cycle.css"><link rel="stylesheet" href="./engine.css"><link rel="stylesheet" href="./fridge.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-8-01" data-step="0">
@@ -114,5 +114,65 @@
 <p>图中带宽代表能量。双原子气体按转动充分激发、振动可忽略的理想模型计算。</p></div>
 <div id="en-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">先让学生表决。沿上页顺时针方向，工质循环工作，吸热、对外做功并放热。此处按各段与外界的热交换统计，不设回热器。ab、bc、cd、da 的 Δ(pV) 分别为 400、900、−1000、−300 J。双原子模型吸热 1000+3150 J，放热 2500+1050 J。回路面积只决定净功，不能单独决定热效率。流图按每 100 J 对应 4 个绘图单位绘制，箭头尖端不计。</aside>
+</section>
+<section id="th-8-8-03" data-frame="0">
+<div id="rf-tag">§ 8.8　循环过程　 /　制冷机</div>
+<h1 id="rf-title">冰箱消耗 1 J 电能，能从箱内吸走 3 J 热量吗？</h1>
+<svg id="rf-plot" viewBox="0 0 800 530" role="img" aria-label="冰箱剖面示意。制冷剂在箱内吸热，在箱外放热，压缩机消耗电能。">
+<defs>
+<linearGradient id="rf-cold" x2="0" y2="1"><stop stop-color="#72c8d3"/><stop offset="1" stop-color="#204f68"/></linearGradient>
+<linearGradient id="rf-shell"><stop stop-color="#699b9d"/><stop offset=".15" stop-color="#d4ede0"/><stop offset=".86" stop-color="#f9efd2"/><stop offset="1" stop-color="#9bad96"/></linearGradient>
+<pattern id="rf-grille" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3" fill="#294653"/></pattern>
+<g id="rf-snow" stroke="#ecffff" stroke-width="3.5" fill="none"><path id="rf-ray" d="M0 0V-32M-10 -22L0 -14 10 -22"/>
+<use href="#rf-ray" transform="rotate(60)"/><use href="#rf-ray" transform="rotate(120)"/><use href="#rf-ray" transform="rotate(180)"/><use href="#rf-ray" transform="rotate(240)"/><use href="#rf-ray" transform="rotate(300)"/></g>
+</defs>
+<ellipse cx="338" cy="492" rx="223" ry="13" fill="#09202a"/>
+<rect x="212" y="455" width="265" height="37" rx="9" fill="#69888b"/>
+<rect x="183" y="28" width="315" height="448" rx="39" fill="url(#rf-shell)"/>
+<rect x="205" y="52" width="271" height="346" rx="21" fill="url(#rf-cold)" stroke="#315761" stroke-width="8"/>
+<rect x="229" y="419" width="222" height="34" fill="url(#rf-grille)"/>
+<path d="M220 233H389M220 308H389M220 369H389" stroke="#d0ffff" stroke-width="7"/>
+<use href="#rf-snow" x="286" y="128"/>
+<g stroke-linejoin="round" fill="none" stroke-linecap="round">
+<path d="M443 85H419Q392 85 392 109T419 133H437Q460 133 460 157T437 181H417Q392 181 392 205T417 229H437Q460 229 460 253T437 277H417Q392 277 392 301T417 325H443" stroke="#a8fffa" stroke-width="13"/>
+<path d="M514 85H546Q570 85 570 109T546 133H540Q516 133 516 157T540 181H546Q570 181 570 205T546 229H540Q516 229 516 253T540 277H546Q570 277 570 301T546 325H514" stroke="#ff9765" stroke-width="13"/>
+<path d="M486 434H584" stroke="#ffe192" stroke-width="8"/>
+</g>
+<path fill="#9efff3" d="M255 186H334V170L372 200 334 230V214H255Z"/>
+<path fill="#ffac74" d="M590 181H721V166L765 200 721 234V219H590Z"/>
+<path fill="#ffe192" d="M538 414L500 434 538 454Z"/>
+<g font-size="35" text-anchor="middle">
+<g id="rf-intake" fill="#aafff3"><text id="rf-side" x="85" y="127">冷藏室</text><text x="85" y="177" font-size="33">移出热量</text><text id="rf-q" x="85" y="239" font-size="52">3 J</text></g>
+<g fill="#ffb384"><text x="682" y="104">向室内放热</text><text id="rf-hot" x="682" y="159" font-size="50">？</text></g>
+<text x="685" y="447" fill="#ffe192">输入 1 J</text>
+</g>
+<g id="rf-door"><path d="M191 51L36 94V460L191 477Z" fill="#99c6bd" stroke="#dbecd8" stroke-width="9"/><path d="M58 121L167 96V430L58 420Z" fill="#447986"/><path d="M59 225L166 210M59 330L166 325" stroke="#e5f8df" stroke-width="12"/></g>
+</svg>
+<div id="rf-copy">
+<div><h2>冰箱怎样把热量送出箱外？</h2>
+<p>制冷剂在箱内吸热，在箱外放热。<br>压缩机需要外界供能。</p>
+<p>每个循环，冰箱消耗 1 J 电能，<br>从箱内吸热 3 J。</p>
+<p class="eq">它向室内放出多少热量？</p></div>
+<div><h2>放出的热量有两个来源</h2>
+<p>\(\Delta E=0\)，输入功 \(A_{\rm in}>0\)。</p>
+<p class="eq">\(Q_1=Q_2+A_{\rm in}\)</p>
+<p class="eq">\(=3\,\mathrm J+1\,\mathrm J=4\,\mathrm J\)</p>
+<p>准静态制冷循环在 \(p\)-\(V\) 图上<br>沿逆时针方向运行。</p></div>
+<div><h2>一份功，能移走多少热量？</h2>
+<p>制冷系数是从低温热源吸收的<br>热量与外界输入的净功之比。</p>
+<p class="eq">\(w=\dfrac{Q_2}{A_{\rm in}}=\dfrac{Q_2}{Q_1-Q_2}\)</p>
+<p class="eq">\(w=\dfrac{3\,\mathrm J}{1\,\mathrm J}=3\)</p></div>
+<div><h2>敞开冰箱门，房间会怎样？</h2>
+<p>房间密闭，墙壁绝热，电源在室外。<br>冰箱持续运行，空气充分混合。</p>
+<div id="rf-switch" data-no-advance><button>降温</button><button>不变</button><button>升温</button></div>
+<p id="rf-answer" aria-live="polite"></p></div>
+</div>
+<div id="rf-nav" data-no-advance><button>吸热</button><button>放热</button><button>制冷系数</button><button>开门</button></div>
+<div id="rf-foot"><p>图中只画出主要能量流向。蓝色表示从冷藏室吸热，橙色表示向室内放热。</p>
+<p>\(Q_1\) 是向高温热源放出的热量，\(Q_2\) 是从低温热源吸收的热量，均取正值。</p>
+<p>制冷系数可以大于 1。箱内移出的 3 J 来自冷藏室，输入的 1 J 用来驱动制冷循环。</p>
+<p>把冰箱和房间一起看作系统。哪些能量穿过了系统边界？</p></div>
+<div id="rf-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">原课件第55页。这里把外界输入功记为正的 A_in，与气体对外净功符号相反。假设每循环电能全部用作输入功。开门后沿用图中数值演示收支，实际制冷量可能改变，但两端都在室内，房间与冰箱合计的能量增加量仍等于外界输入的电能。忽略开门初期的局部温度变化及其他储能。</aside>
 </section></div></div>
 <script type="module" src="./cycle.js"></script></body></html>
