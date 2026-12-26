@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 635 900">
+ <defs>
+  <linearGradient id="varnish">
+   <stop stop-color="#511907"/><stop offset=".045" stop-color="#c1611a"/><stop offset=".16" stop-color="#702107"/><stop offset=".37" stop-color="#e99433"/><stop offset=".53" stop-color="#f8aa46"/><stop offset=".7" stop-color="#c05b15"/><stop offset=".89" stop-color="#651c09"/><stop offset=".97" stop-color="#a63d10"/><stop offset="1" stop-color="#381206"/>
+  </linearGradient>
+  <radialGradient id="shade"><stop stop-color="#ffc365" stop-opacity=".18"/><stop offset=".75" stop-color="#5e1a00" stop-opacity=".16"/><stop offset="1" stop-color="#380b04" stop-opacity=".86"/></radialGradient>
+  <linearGradient id="ebony"><stop stop-color="#0c0808"/><stop offset=".18" stop-color="#39302c"/><stop offset=".37" stop-color="#181518"/><stop offset=".95" stop-color="#09090a"/><stop offset="1" stop-color="#49352b"/></linearGradient>
+  <pattern id="grain" width="31" height="120" patternUnits="userSpaceOnUse">
+   <path d="M1 0v120M5 0v120M8 0v120M14 0v120M21 0v120M26 0v120" stroke="#441900" stroke-opacity=".26"/>
+   <path d="M3 0v120M9 0v120M19 0v120M28 0v120" stroke="#ffda81" stroke-opacity=".22"/>
+  </pattern>
+  <path id="plate" d="M0 -228C181 -228 294 -144 274 -11C264 65 211 115 228 204Q177 158 145 230C103 323 140 476 263 501C209 571 361 605 361 791C361 959 200 1042 0 1042C-200 1042 -361 959 -361 791C-361 605 -209 571 -263 501C-140 476 -103 323 -145 230Q-177 158 -228 204C-211 115 -264 65 -274 -11C-294 -144 -181 -228 0 -228Z"/>
+  <g id="hole" fill="#160b09" stroke="#f19b40" stroke-width="1.4">
+   <path d="M88 280C139 283 118 362 136 397L152 393L139 404C148 469 224 513 186 556C170 575 139 566 142 537C146 508 189 526 169 547C215 534 137 476 125 415L112 421L124 406C110 359 135 315 102 291C112 318 67 323 69 298Q71 282 88 280Z"/>
+  </g>
+ </defs>
+ <g transform="translate(230 0) rotate(8 0 410)">
+  <use href="#plate" x="9" y="6" fill="#481503" stroke="#81300a" stroke-width="9"/>
+  <use href="#plate" fill="url(#varnish)" stroke="#e59a45" stroke-width="8"/>
+  <use href="#plate" fill="url(#shade)"/><use href="#plate" fill="url(#grain)"/>
+  <use href="#plate" fill="none" stroke="#220e06" stroke-width="5" transform="translate(0 14) scale(.951 .967)"/>
+  <use href="#plate" fill="none" stroke="#ffbf63" stroke-width="1" transform="translate(0 14) scale(.951 .967)"/>
+  <use href="#hole"/><use href="#hole" transform="scale(-1 1)"/>
+  <path d="M-54 -260L-79 251Q0 234 79 251L54 -260Z" fill="#220e07" opacity=".47" transform="translate(10 14)"/>
+  <path d="M-54 -260L-79 251Q0 234 79 251L54 -260Z" fill="url(#ebony)" stroke="#513627" stroke-width="3"/>
+  <path d="M-92 409Q0 389 92 409V424L68 420V442H46V419Q0 410 -46 419V442H-68V420L-92 424Z" fill="#552006"/>
+  <path d="M-92 401Q0 383 92 401L92 416Q0 399 -92 416Z" fill="#ffd087" stroke="#703708" stroke-width="2"/>
+  <path d="M-88 407Q0 390 88 407" fill="none" stroke="#99612b" stroke-width="2"/>
+  <path d="M-76 650Q0 626 76 650C69 735 21 779 39 1048H-39C-21 779 -69 735 -76 650Z" fill="url(#ebony)" stroke="#402119" stroke-width="3"/>
+  <path d="M-73 667Q0 644 73 667" fill="none" stroke="#987346" stroke-width="5"/>
+  <path d="M-40 -220L-59 403L-49 695M-13 -220L-20 400L-16 690M13 -220L20 400L16 690M40 -220L59 403L49 695" stroke="#160f0c" stroke-opacity=".7" stroke-width="6" fill="none" transform="translate(4 4)"/>
+  <path d="M-40 -220L-59 403L-49 695M-13 -220L-20 400L-16 690M40 -220L59 403L49 695" stroke="#dfcda8" stroke-width="2.7" fill="none"/>
+  <path d="M13 -220L20 400L16 690" fill="none" stroke="#92fff1" stroke-width="5"/>
+  <g fill="#0a0808" stroke="#bb945d" stroke-width="3"><circle cx="-49" cy="695" r="9"/><circle cx="-16" cy="690" r="9"/><circle cx="16" cy="690" r="9"/><circle cx="49" cy="695" r="9"/></g>
+ </g>
+</svg>
