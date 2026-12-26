@@ -17,3 +17,9 @@
 - 配套课件第 59–60 页。沿用 P02 的恒力与半径，明确水平定轴过质心、忽略摩擦。用微功公式与转动定律得到动能定理，再由始末状态回看中间过程。
 - [OpenStax · Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion)、[大学物理 · 刚体定轴转动的功和能](https://www.bilibili.com/video/BV1n7411m7RC/) 和 [Flywheel Energy Store](https://www.mysimulator.uk/energy/the-physics-of-a-flywheel-energy-store/) 用于研究推导顺序和能量读数的联动。标尺总长代表 3 J，初动能 1 J，金色段为从起点累积的净功。
 - 视觉参考 [大都会艺术博物馆 · Étienne-Jules Marey, Chronophotograph](https://www.metmuseum.org/art/collection/search/265094)。图中 17 个亮点是同一轮缘点在 16 个等时间隔上的模拟位置。用 4096 个角度区间对时间微元做中点积分，反查每个时刻的角度。线条、刻度和光迹由 SVG 原创绘制，无外部媒体依赖。
+
+## P04 · 一块岩石，量哪里的高度？
+
+- 配套课件第 61 页。参考[刚体势能短讲](https://www.youtube.com/watch?v=xuqshHOhafQ)和[不规则物体质心演示](https://www.youtube.com/watch?v=2oKMInBQo_s)，先标一个质元，再从同一基准量到质心。借鉴 [PhET 平衡游戏](https://phet.colorado.edu/en/simulations/balancing-act) 的预测与验证方式，分别控制姿态和高度。
+- 从 [Arches 国家公园平衡岩](https://www.nps.gov/arch/planyourvisit/balancedrock.htm) 提取岩层与天空的色彩关系，学习 [Arthur Wesley Dow 的版画](https://www.metmuseum.org/art/collection/search/711557) 用远景色带衬托轮廓。原创 SVG 示意，无第三方媒体依赖。
+- 薄板轮廓按均匀面密度求多边形质心，以此为旋转中心。竖直上移一米对应 75 个画布单位。相对势能只取决于这段高度变化。岩层颜色不表示密度差。

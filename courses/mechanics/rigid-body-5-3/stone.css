@@ -1,0 +1,32 @@
+#rb-5-3-04{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--mint:#98ffec;color:#fff1d6;background:#102c39;font:42px/1.52 var(--face);overflow:hidden}
+#rb-5-3-04 :is(h2,p),#stone-field,#stone-controls{position:absolute;left:897px}
+#rb-5-3-04 #stone-folio{top:44px;left:78px;color:var(--mint);font-size:25px;letter-spacing:2px}
+#rb-5-3-04 h2{top:92px;left:78px;font:600 67px/1.22 var(--face)}
+#rb-5-3-04 #stone-field{left:28px;top:178px;width:820px;height:670px}
+#rb-5-3-04 #stone-zero{left:345px;top:779px;font-size:40px}
+#rb-5-3-04 #stone-hi{left:63px;top:564px}
+#rb-5-3-04 #stone-dm{left:178px;top:342px}
+#rb-5-3-04 :is(#stone-dm,#stone-c,#stone-hi,#stone-hc){text-shadow:0 2px 2px #132735,-2px 0 4px #132735,2px 0 4px #132735}
+#rb-5-3-04 #stone-c{left:460px;color:var(--mint);background:#102c39;border-radius:50%;width:55px;line-height:54px;text-align:center}
+#rb-5-3-04 #stone-hc{left:749px;color:var(--mint)}
+#stone-model{top:224px;color:#ffce87}
+#stone-lead,#stone-sum,#stone-rule{top:335px}
+#stone-element{top:461px;font-size:50px;color:var(--mint)}
+#stone-ask{top:620px}
+#stone-sum{font-size:40px}
+#stone-mean,#stone-change{top:457px}
+#stone-def{top:549px;color:var(--mint)}
+#stone-result{top:717px;font-size:55px;color:var(--mint)}
+#stone-controls{top:556px;width:640px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:38px}
+#stone-controls button{font:inherit;color:inherit;background:transparent;border:2px solid var(--mint);padding:1px 22px;border-radius:40px;cursor:pointer}
+#stone-controls #stone-raise{background:var(--mint);color:#102c39}
+#stone-turn{width:370px;height:48px;accent-color:var(--mint);cursor:pointer}
+#stone-angle{width:134px;font-family:KaTeX_Main,serif}
+#stone-still,#stone-up{top:739px;color:var(--mint);font-size:40px}
+.stone-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-3-04:not([data-step="0"]) .st-a,
+#rb-5-3-04:not([data-step="1"]) .st-b,
+#rb-5-3-04:not([data-step="2"]) .st-d,
+#rb-5-3-04[data-step="0"] :is(.st-late,#stone-guide,#stone-center),
+#rb-5-3-04[data-step="2"] :is(.st-early,#stone-sample),
+#rb-5-3-04[data-lift="0"] #stone-up,#rb-5-3-04[data-lift="1"] #stone-still{display:none}
