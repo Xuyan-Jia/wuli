@@ -34,3 +34,6 @@ bindEngine(deck);
 
 import {bindFridge} from "./fridge.js";
 bindFridge(deck);
+
+import {bindReturn} from "./return.js";
+bindReturn(deck);
