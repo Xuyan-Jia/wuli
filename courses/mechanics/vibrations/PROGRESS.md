@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P06 已制作。下一页建议进入教材第 122 页 §6.2.3 两个相互垂直谐振动的合成，衔接章节绘图仪。
+§6.1 P01–P24、§6.2 P01–P07 已制作。下一页建议对照图 6.13、6.14 研究同相、反相和相差四分之一周期的轨迹及旋向。
 
 ## 对照资料
 
@@ -223,3 +223,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 122 页想想看 6.17。暂隐“过紧”，先问四拍能否定方向。436 Hz 和 444 Hz 与 440 Hz 产生相同拍频；弦长、线密度固定时，张力增大使基频升高，故原题取 444 Hz。末步用 434–446 Hz 的模拟调音器检验。每步改变 1 Hz，试听一秒。两纯音同初相、等幅，包络按最大值归一化。图中青线标明 A 弦，琴身局部为示意，不表示实际调音位置。
 
 教学参考 [悉尼大学音叉与拍实验](https://www.physics.usyd.edu.au/super/physics_tut/activities/Waves_and_Optics/Tuning_Forks_and_Beats.pdf)、[蒙大拿州立大学演示视频](https://physics.montana.edu/demonstrations/video/3_oscillationsandwaves/demos/tuningforkbeats.html)、[双音模拟](https://taroimolab.com/en/sims/beats/) 和 [BYU 琴弦演示](https://stokes.byu.edu/teaching_resources/violinstanding.html)。琴身轮廓和木色参考[巴黎音乐博物馆制琴图纸](https://deneb.philharmoniedeparis.fr/uploads/documents/6364e99224da6_sarasate_plan_bd.pdf)与[阿什莫林博物馆馆藏小提琴](https://www.ashmolean.org/node/179001)。独立绘制 SVG，复用本节双音模型，无外部媒体依赖。
+
+## §6.2 P07　一支笔，两个方向，会画出什么？
+
+教材第 122–123 页式 6.22 与图 6.13、6.14，原课件第 48 页。沿用教材正弦约定，φ 为横向初相减纵向初相。取 A:B=10:7。先读两个同步滑块，再绘一周，归一化后消去时间，最后比较 ±π/3 在同一椭圆上的相反旋向。默认完整轨迹用于静态展示，重绘用时 6 秒。箭头由切向速度决定；绘制过程中只显示已经经过的箭头。
+
+参考 [广东工业大学课件](https://dxwl.gdut.edu.cn/di6zhangzhendongxuejichu.pdf)、[GeoGebra 绘图仪](https://www.geogebra.org/m/e2fGNwJz)和[格拉斯哥科学中心演示](https://www.youtube.com/watch?v=n0D8O9wtYcg)。从[科学博物馆绘图仪](https://collection.sciencemuseumgroup.org.uk/objects/co60268/donkins-harmonograph-drawing-machines-harmonograph)的机械结构与[莫尔纳线条作品](https://www.themorgan.org/drawings/item/405692)的网格秩序中提取导轨、笔迹与纸面元素。图形及交互独立实现，模型不计阻尼，无外部媒体依赖。

@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./beats.css">
   <link rel="stylesheet" href="./fold.css">
   <link rel="stylesheet" href="./tuner.css">
+  <link rel="stylesheet" href="./plotter.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -381,6 +382,78 @@
   <footer>以两个等幅纯音模拟琴弦基音与标准音。</footer>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 122 页想想看 6.17。第一步暂隐“过紧”，用 444 Hz 模拟。数一秒内四个强到强的间隔。第二步先选再听，拍频相同不代表音高相同。第三步给出原题条件。理想弦基频为 (1/2L)√(F/μ)。末步每次调整使频率变化 1 Hz，非实际弦轴转角刻度。若原来偏低，放松后拍会加快。只在小幅试调、不越过标准频率时用该判据。两个纯音初相为零，忽略泛音、衰减与空间效应。图示理想包络，声音首尾短淡变防爆音。</aside>
+</section>
+<section id="mv-6-2-07" data-background-color="#f6f1e4" data-beat="0">
+  <header>§ 6.2　谐振动的合成　 /　两个相互垂直的同频振动</header>
+  <h1>一支笔，两个方向，会画出什么？</h1>
+  <svg id="xy-board" viewBox="0 0 835 589" role="img" aria-label="上方青色滑块控制横坐标，左侧朱红滑块控制纵坐标。两条引线交点为笔尖。">
+    <defs>
+      <pattern id="xy-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H30" fill="none" stroke="#8e9b93" stroke-width="1" opacity=".57"/></pattern>
+      <linearGradient id="xy-brass" x2="0" y2="1"><stop stop-color="#81532c"/><stop offset=".3" stop-color="#f5daa2"/><stop offset=".65" stop-color="#be9258"/><stop offset="1" stop-color="#644229"/></linearGradient>
+      <g id="xy-rail">
+        <rect x="-322" y="-7" width="644" height="14" fill="url(#xy-brass)" rx="6"/>
+        <path d="M-300 -10V10M300 -10V10" stroke="#4d3320" stroke-width="6"/>
+      </g>
+    </defs>
+    <g transform="translate(450 312)">
+      <rect x="-300" y="-210" width="600" height="420" fill="#fffdf5" stroke="#92816a" stroke-width="2"/>
+      <rect x="-300" y="-210" width="600" height="420" fill="url(#xy-grid)"/>
+      <use href="#xy-rail" transform="translate(0 -273)"/>
+      <use href="#xy-rail" transform="translate(-394 0) rotate(90) scale(.7 1)"/>
+      <path d="M-326 0H337M0 234V-237" fill="none" stroke="#334349" stroke-width="2.6"/>
+      <path d="M344 0l-17 -6v12ZM0 -245l-6 17h12Z" fill="#334349"/>
+      <path id="xy-shadow" stroke="#163967" stroke-width="12" opacity=".07" fill="none"/>
+      <path id="xy-track" stroke="#143b69" stroke-width="5.5" fill="none"/>
+      <path id="xy-arrows" fill="#143b69"/>
+      <path id="xy-vline" stroke="#00736e" stroke-width="3" stroke-dasharray="9 6" fill="none"/>
+      <path id="xy-hline" stroke="#bd4126" stroke-width="3" stroke-dasharray="9 6" fill="none"/>
+      <g font-style="italic" stroke="#f6f1e4" stroke-width="5" paint-order="stroke">
+        <text x="352" y="12">x</text><text x="15" y="-220">y</text>
+        <text x="-362" y="43">−A</text><text x="310" y="43">A</text>
+        <text x="-46" y="-219">B</text><text x="12" y="249">−B</text>
+        <text x="-39" y="39">O</text>
+      </g>
+      <g id="xy-top"><rect x="-26" y="-18" width="52" height="36" rx="5" fill="#00736e"/><path d="M-10 9H10L0 22Z" fill="#fff6dd"/></g>
+      <g id="xy-side"><rect x="-18" y="-26" width="36" height="52" rx="5" fill="#bd4126"/><path d="M9 -10V10L22 0Z" fill="#fff6dd"/></g>
+      <g id="xy-pen"><circle r="16" fill="url(#xy-brass)" stroke="#342c23" stroke-width="2"/><circle r="9" fill="#122f58" stroke="white" stroke-width="2"/></g>
+    </g>
+  </svg>
+  <div id="xy-text">
+    <div>
+      <h2>在同一时刻读两个坐标</h2>
+      <p>两个滑块各做简谐振动，周期均为 \(T\)。</p>
+      <p class="xy-green">横向　\(x=A\sin(\omega t+\varphi)\)</p>
+      <p class="xy-red">纵向　\(y=B\sin\omega t\)</p>
+      <p>两条引线相交处就是笔尖。<br>图中 \(\varphi=\pi/3\)，此刻 \(t=0\)。</p>
+      <p class="xy-blue">笔尖接下来往哪边走？</p>
+    </div>
+    <div>
+      <h2>一个周期的笔迹</h2>
+      <p>从 \(t=0\) 出发，笔尖先向右上方走。</p>
+      <p>\(-A\le x\le A,\quad -B\le y\le B\)</p>
+      <p>两个振幅限定了笔尖的活动范围，<br>矩形宽为 \(2A\)，高为 \(2B\)。</p>
+      <p class="xy-blue">当 \(\varphi=\pi/3\) 时，轨迹是一条椭圆。</p>
+      <p>能从两个坐标方程推出它吗？</p>
+    </div>
+    <div>
+      <h2>消去时间，留下轨迹</h2>
+      <p>令 \(X=x/A,\quad Y=y/B\)。</p>
+      <p>\(X=Y\cos\varphi+\cos\omega t\sin\varphi\)</p>
+      <p>移项、平方，用 \(\cos^2\omega t=1-Y^2\)。</p>
+      <p class="xy-blue">\(X^2+Y^2-2XY\cos\varphi=\sin^2\varphi\)</p>
+      <p>若 \(\sin\varphi\ne0\)，轨迹为椭圆（含圆）。<br>由此能判断笔尖的绕行方向吗？</p>
+    </div>
+    <div>
+      <h2>同一条椭圆，可以反着走</h2>
+      <p>把 \(\varphi\) 换成 \(-\varphi\)，轨迹方程不变。<br>切换相位差，观察箭头和起点。</p>
+      <div id="xy-angles" data-no-advance><button data-angle="1">\(+\pi/3\)</button><button data-angle="-1">\(-\pi/3\)</button></div>
+      <p class="xy-blue" id="xy-direction"></p>
+      <p>在 \(t=0\) 时，\(v_y=B\omega\gt0\)。<br>所以要看 \(x(0)=A\sin\varphi\) 的符号，<br>才能区分这两种走法。</p>
+    </div>
+  </div>
+  <div id="xy-tools" data-no-advance><button id="xy-play">绘制</button><input type="range" id="xy-clock" aria-label="时间，以千分之一周期计" min="0" max="1000" value="0"><output id="xy-time"></output><button id="xy-reset">复位</button></div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 122–123 页式 6.22 与图 6.13、6.14，原课件第 48 页。理想绘图仪无阻尼，A、B 为正，图示 A:B=10:7，ω=2π/T，φ 是横向初相减纵向初相。第一步请学生根据初速度 (Aω/2,Bω) 预测。第二步按绘制重画一周，两个方向共用时钟。第三步的 X、Y 是归一化坐标，图仍以 x、y 等比例绘制。最后一步两条轨迹完全重合，起点和绕行方向不同。若 sin φ=0，结合振幅范围只能得到线段，留到下一页讨论。</aside>
 </section>
 </div></div>
 <script type="module" src="./scope.js"></script>
