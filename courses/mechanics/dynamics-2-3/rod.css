@@ -1,0 +1,23 @@
+.rod-lab {position:absolute;inset:0;overflow:hidden;background:#071d27;color:#f8f3dc;font:40px/1.5 "Noto Serif CJK SC",serif}
+#rod-scene {position:absolute;top:0;left:0;width:745px;height:900px}
+#rod-scene text {font:italic 46px KaTeX_Math,serif;text-anchor:middle;paint-order:stroke;stroke:#10313e;stroke-width:5px;stroke-linejoin:round}
+.rod-copy {position:absolute;left:731px;top:51px;width:828px}
+#rod-tag {font:27px/1.55 "Noto Sans CJK SC",sans-serif;letter-spacing:4px;color:#9bd1ca}
+.reveal #rod-title {font:700 78px/1.38 "Noto Serif CJK SC",serif;margin:10px 0 20px;letter-spacing:8px}
+.rod-step {display:none}
+.rod-lab[data-step="0"] .rod-step:nth-child(3),
+.rod-lab[data-step="1"] .rod-step:nth-child(4),
+.rod-lab[data-step="2"] .rod-step:nth-child(5),
+.rod-lab[data-step="3"] .rod-step:nth-child(6),
+.rod-lab[data-step="4"] .rod-step:nth-child(7) {display:block}
+.reveal .rod-step h3 {font:700 45px/1.5 "Noto Serif CJK SC",serif;color:#ffbe79}
+.rod-step p {margin:19px 0}
+.rod-step p:last-child {margin-bottom:0}
+#rod-task,#rod-b,#rod-chain,#rod-v2,#rod-solution,#rod-half,#rod-outcome {color:#87f0df}
+#rod-caption {position:absolute;top:686px;width:700px;text-align:center;color:#fce1b0;font:42px/1.4 KaTeX_Main,"Noto Serif CJK SC",serif}
+.rod-play,.rod-options {display:flex;gap:24px;align-items:center}
+.rod-play {position:absolute;top:770px;left:80px}
+.rod-lab button {border:2px solid #8ddbd1;color:#aefff1;cursor:pointer;font:40px/1.5 KaTeX_Main,"Noto Serif CJK SC",serif;background:#0b313b;border-radius:6px;padding:4px 29px}
+.rod-lab button:hover,.rod-lab button[aria-pressed=true] {color:#07333a;background:#96e7dc}
+#rod-time {width:370px;accent-color:#ffbf75;cursor:ew-resize}
+#rod-outcome {margin:30px 0}

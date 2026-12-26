@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./mobile.css">
   <link rel="stylesheet" href="./settle.css">
   <link rel="stylesheet" href="./rain.css">
+  <link rel="stylesheet" href="./rod.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -360,6 +361,103 @@
       <div id="rain-reading"></div>
     </div>
     <div id="rain-source">Gunn &amp; Kinzer · 1949</div>
+  </div>
+</section>
+<section id="dyn-2-3-05" data-background-color="#071d27" aria-label="细棒能完全没入水中吗">
+  <div class="rod-lab" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <svg id="rod-scene" viewBox="0 0 745 900" role="img" aria-label="竖直细棒下端刚接触液面，从静止释放。浸入越深，受到的浮力越大。">
+      <defs>
+        <linearGradient id="rod-sky" x2="0" y2="1">
+          <stop stop-color="#092335"/><stop offset=".55" stop-color="#346576"/>
+          <stop offset=".91" stop-color="#d6b694"/><stop offset="1" stop-color="#ffe4af"/>
+        </linearGradient>
+        <linearGradient id="rod-sea" x2="0" y2="1">
+          <stop stop-color="#187a82"/><stop offset=".52" stop-color="#094855"/><stop offset="1" stop-color="#071d27"/>
+        </linearGradient>
+        <linearGradient id="rod-copper">
+          <stop stop-color="#88452d"/><stop offset=".2" stop-color="#f6a859"/>
+          <stop offset=".36" stop-color="#fff2b3"/><stop offset=".58" stop-color="#ee9c4c"/>
+          <stop offset=".93" stop-color="#aa4b23"/><stop offset="1" stop-color="#ffce88"/>
+        </linearGradient>
+        <linearGradient id="rod-fade">
+          <stop stop-color="#071d27" stop-opacity="0"/><stop offset="1" stop-color="#071d27"/>
+        </linearGradient>
+        <clipPath id="rod-wet"><rect y="380" width="745" height="520"/></clipPath>
+      </defs>
+      <rect width="745" height="380" fill="url(#rod-sky)"/>
+      <circle cx="157" cy="273" r="49" fill="#ffebbf"/>
+      <g id="rod-land"></g>
+      <rect y="380" width="745" height="520" fill="url(#rod-sea)"/>
+      <g id="rod-glints"></g>
+      <rect x="566" width="179" height="900" fill="url(#rod-fade)"/>
+      <path d="M0 380H655" stroke="#eeffdf" stroke-width="3"/>
+      <g id="rod-scale"></g>
+      <g id="rod-stick">
+        <path id="rod-thread" d="M360 0V-120" stroke="#fff3d7" stroke-width="3"/>
+        <rect x="330" width="60" height="280" fill="url(#rod-copper)" stroke="#ffcd82" stroke-width="2"/>
+        <path d="M331 10h58M331 270h58M331 140h58" stroke="#743e25" stroke-width="4"/>
+        <path d="M349 0V280" stroke="#fff7ce" stroke-width="2"/>
+      </g>
+      <g clip-path="url(#rod-wet)">
+        <rect id="rod-tint" x="330" width="60" height="280" fill="#00f3e7" opacity=".2"/>
+      </g>
+      <g id="rod-marks"></g>
+    </svg>
+    <div id="rod-caption"></div>
+    <div class="rod-play" data-no-advance data-prevent-swipe>
+      <button id="rod-go">剪断</button>
+      <input id="rod-time" type="range" min="0" max="1000" value="0" aria-label="演示时间进度">
+    </div>
+    <div class="rod-copy">
+      <div id="rod-tag">§ 2.3　牛顿运动定律的应用</div>
+      <h2 id="rod-title">细棒入水</h2>
+      <div class="rod-step">
+        <h3 id="rod-question">剪断悬线，细棒能完全没入水中吗？</h3>
+        <p id="rod-setup">均匀细棒长 \(\ell\)，横截面积为 \(S\)。<br>下端刚好接触水面，初速度为零。</p>
+        <p id="rod-density">棒的密度为 \(\rho\)，水的密度为 \(\rho'\)。</p>
+        <p id="rod-ideal">假设细棒始终竖直，<br>只考虑重力和静水浮力。</p>
+        <p id="rod-task">若能完全没入，求此时的速度。</p>
+      </div>
+      <div class="rod-step">
+        <h3 id="rod-displace">越浸越深，浮力怎样变化？</h3>
+        <p id="rod-axis">向下为正。下端下移 \(x\) 时，<br>排开水的体积为 \(Sx\)，\(0\le x\le\ell\)。</p>
+        <p id="rod-b">\(B(x)=\rho'gSx\)</p>
+        <p id="rod-m">\(m=\rho S\ell\)，由牛顿第二定律得</p>
+        <p id="rod-newton">\(m\dfrac{\mathrm dv}{\mathrm dt}=mg-\rho'gSx\)</p>
+        <p id="rod-which">合力随位置变化，怎样消去时间？</p>
+      </div>
+      <div class="rod-step">
+        <h3 id="rod-change">把速度看成位置的函数</h3>
+        <p id="rod-chain">\(\dfrac{\mathrm dv}{\mathrm dt}=\dfrac{\mathrm dv}{\mathrm dx}\dfrac{\mathrm dx}{\mathrm dt}=v\dfrac{\mathrm dv}{\mathrm dx}\)</p>
+        <p id="rod-divide">两边除以质量，整理得</p>
+        <p id="rod-sep">\(v\,\mathrm dv=g\left(1-\dfrac{\rho'x}{\rho\ell}\right)\mathrm dx\)</p>
+        <p id="rod-int">从 \(x=0,\ v=0\) 积分至当前位置。</p>
+        <p id="rod-v2">\(v^2=2gx-\dfrac{\rho'}{\rho\ell}gx^2\)</p>
+      </div>
+      <div class="rod-step">
+        <h3 id="rod-end">完全没入需要什么条件？</h3>
+        <p id="rod-if">若能到达 \(x=\ell\)，下沉速度为</p>
+        <p id="rod-solution">\(v=\sqrt{g\ell\left(2-\dfrac{\rho'}{\rho}\right)}\)</p>
+        <p id="rod-threshold">因此，完全没入的条件是</p>
+        <p id="rod-half">\(\dfrac{\rho}{\rho'}\geqslant\dfrac12\)</p>
+        <p id="rod-why">棒比水轻，也可能靠惯性完全没入。</p>
+      </div>
+      <div class="rod-step">
+        <h3 id="rod-try">改变密度比，验证临界条件</h3>
+        <p id="rod-pick">选择棒与水的密度比 \(\rho/\rho'\)。</p>
+        <div class="rod-options" data-no-advance data-prevent-swipe>
+          <button data-ratio="0.35">0.35</button>
+          <button data-ratio="0.5">0.50</button>
+          <button data-ratio="0.75">0.75</button>
+        </div>
+        <p id="rod-outcome" aria-live="polite"></p>
+        <p id="rod-stop">若 \(\rho/\rho'&lt;1/2\)，令 \(v=0\)，得<br>转向深度 \(x_{\mathrm{max}}=2(\rho/\rho')\ell\)。</p>
+      </div>
+    </div>
   </div>
 </section>
 </div></div>

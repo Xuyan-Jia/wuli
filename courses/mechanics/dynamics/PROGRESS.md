@@ -341,3 +341,10 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 原课件第 60–63 页。先预测由静止下落 500 m 的 2 mm 雨滴的落地速率，再比较只受重力的 99 m/s 与静止空气中的极限速度 6.49 m/s。假定近地面空气性质近似不变，不计蒸发、碰并和破碎。落地速率取极限速度近似，不能把它理解为精确积分结果。上页线性阻力模型不直接外推到毫米级雨滴。
 - 图中取 [Gunn & Kinzer 1949 实测表的 27 个采样值](https://asr.science.energy.gov/meetings/stm/presentations/2013/MC3E-DONG-UND-ASR201303.pdf#page=31)，直径指等体积球直径。末步空心圈固定在 2 mm，红点随滑杆移动。4 mm 时为 8.83 m/s，增幅约 36%。提问“速度为什么没有翻倍？”引导学生注意阻力还与迎风面积和形状有关。大滴受气流作用底部变平，更大的雨滴可能破碎。放大轮廓为定性示意，非等比例摄影。
 - 参考 [NASA 雨滴形态视频](https://gpm.nasa.gov/education/videos/anatomy-raindrop)、[NASA 速度说明](https://gpm.nasa.gov/resources/faq/how-fast-do-raindrops-fall)、[阿尔伯塔大学交互模拟](https://sites.ualberta.ca/~dnobes/Teaching_Section/NOBES_SIM_TermVel.html) 和 [Drop Zone](https://www.brainylemons.com/free-resources/physics-4ph1/drop-zone/) 的预测与受力观察。画面借鉴[广重的雨线](https://www.clevelandart.org/art/1985.318)与[夏圭山水的留白](https://www.dili360.com/ch/article/p6302fe035c2fe44.htm)，桥面、雨景和水滴以 Canvas 和 SVG 原创绘制。背景斜雨为画意，静止空气的计算只讨论竖直下落。
+
+## §2.3 P05　细棒入水
+
+- 原课件第 65–66 页。由随速度变化的阻力转向随位置变化的浮力。均匀等截面细棒从静止释放，保持竖直，液面高度不变。沿用教材的理想模型，只计重力和静水浮力，不计表面张力、入水冲击、附加质量或阻力。图上两力平移至棒侧作比较，虚线指向重心与排水体积的几何中心。
+- 令 r = ρ/ρ′，z = x/ℓ。下沉阶段用链式法则，得 v²/(gℓ) = 2z − z²/r。除起点外的零点为 z = 2r，仅当 2r ≤ 1 才在本段模型内。合力在 z = r 处为零，此时速率最大（所选三组均有 r < 1）。可在此暂停追问“浮力已经等于重力，为什么棒还在下沉？”
+- 时间轴按解析解 z = r[1 − cos(t√(g/(rℓ)))] 驱动。0.35 组示范回升至初始位置，0.50 与 0.75 组在首次完全没入处定格，前者速度为零并将回升，后者仍向下运动。不能把部分浸入的变浮力公式延伸到完全没入之后。棒的颜色为示意。
+- [PhET 浮力模拟](https://phet.colorado.edu/en/simulations/buoyancy)与 [PASCO 浮力实验视频](https://www.youtube.com/watch?v=ViIuaGq66BM)启发密度切换与排水体积读图。海平线构图参考 [MoMA 海景摄影赏析](https://www.moma.org/slideshows/364/4134)，刻度与暖金属质感参考[大都会艺术博物馆藏气压计](https://www.metmuseum.org/art/collection/search/629573)。本节图形、运动与交互均为原创，无远程运行依赖。
