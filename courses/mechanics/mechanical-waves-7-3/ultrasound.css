@@ -1,0 +1,21 @@
+#mw-7-3-06{background:radial-gradient(ellipse at 28% 41%,#103240,transparent 62%),#061622;color:#fff9ed;font-family:'Noto Serif CJK SC','Songti SC',serif;--sea:#9deedf;--amber:#ffd589}
+#mw-7-3-06 header{position:absolute;inset:41px 84px auto;display:flex;justify-content:space-between;color:var(--sea);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-3-06 h2{position:absolute;left:80px;top:96px;font-size:64px}
+#mw-7-3-06 canvas{position:absolute;top:185px;left:52px;width:780px;height:520px;max-height:none;max-width:none;pointer-events:none}
+#mw-7-3-06 .us-tools{position:absolute;inset:679px 793px auto 86px;display:none;align-items:center;gap:19px;color:var(--sea);font:34px var(--r-main-font)}
+#mw-7-3-06[data-step="3"] .us-tools{display:flex}
+#mw-7-3-06 button{font:inherit;border:none;color:inherit;background:none;cursor:pointer;padding:0}
+#mw-7-3-06 output{width:155px;color:var(--amber);font:36px KaTeX_Main,serif;text-align:center}
+#mw-7-3-06 input{flex:1;accent-color:var(--amber);cursor:ew-resize;height:44px}
+#mw-7-3-06 .us-proof{position:absolute;inset:197px 30px 180px 849px;border-left:1px solid #45616a;padding-left:57px;font-size:42px}
+#mw-7-3-06 .us-proof>div{height:100%;flex-direction:column;justify-content:space-evenly;align-items:flex-start}
+#mw-7-3-06 .us-proof p:first-child{color:var(--sea)}
+#mw-7-3-06 .us-proof div:first-child p:nth-child(2),#mw-7-3-06 .us-proof div:nth-child(2) p:nth-child(3),#mw-7-3-06 .us-proof div:nth-child(n+3) p:last-child{color:var(--amber)}
+#mw-7-3-06 .us-proof div:last-child p:last-child{font-size:57px}
+#mw-7-3-06 .us-note{position:absolute;inset:751px 72px auto;border-top:1px solid #51757d;text-align:center;padding-top:24px;font-size:41px}
+#mw-7-3-06 :is(.us-proof,.us-note)>*{display:none}
+#mw-7-3-06[data-step="0"] :is(.us-proof,.us-note)>:first-child,
+#mw-7-3-06[data-step="1"] :is(.us-proof,.us-note)>:nth-child(2),
+#mw-7-3-06[data-step="2"] :is(.us-proof,.us-note)>:nth-child(3),
+#mw-7-3-06[data-step="3"] :is(.us-proof,.us-note)>:last-child{display:flex}
+#mw-7-3-06 .us-note p{align-items:center;justify-content:center;white-space:pre}
