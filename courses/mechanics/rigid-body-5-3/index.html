@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./energy.css">
   <link rel="stylesheet" href="./sweep.css">
+  <link rel="stylesheet" href="./pulse.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -86,6 +87,48 @@
   </div>
   <aside class="notes">只求图中恒力对轮做的功。设轮已有足够的初速度，中心轴垂直纸面向外。以水平向右为角度起点，逆时针为正，积分时用弧度。金色圆点是同一个作用点。切向正方向随转动而变，蓝绿色或红色箭头表示切向分力，虚线补足径向分力。一般地，若半径与力的有向夹角为 φ，则切向分量为 F sin φ。本题 φ 为 π/2 减 θ。恒力的力矩未必恒定，不能直接拿初力矩乘总转角。若力矩恒定，积分才化为力矩乘角位移。刚体内成对的中心内力做功之和为零，因为两点间距离不变。末步将滑块移回起点，依次停在 60°、90°、120° 和 180°。最高点瞬时力矩为零，累计功达到 2 焦耳。前后两个四分之一圈的功分别为正 2 和负 2 焦耳。半圈终点与起点等高，恒力总功为零。</aside>
   <div class="sweep-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+</section>
+<section class="cover" id="rb-5-3-03" data-background-color="#0b2332" data-step="0">
+  <p id="pulse-folio">第五章　 /　 § 5.3　绕定轴转动刚体的动能　动能定理</p>
+  <h2 id="pulse-title">半圈总功为零，轮子一直转得一样快吗？</h2>
+  <svg id="pulse-field" viewBox="0 0 800 560" role="img" aria-label="轮缘上的点从右向左沿上半圆运动。各亮点的时间间隔相等，最高点附近间距最大。"></svg>
+  <p id="pulse-caption">模拟频闪　相邻亮点的时间间隔相同</p>
+  <div class="pl-a">
+    <p id="pulse-setup">水平定轴穿过质心，忽略轴摩擦。<br>恒力竖直向上，始终作用在轮缘<br>的同一点。</p>
+    <p id="pulse-return">前四分之一圈做功 \(+2\,\mathrm J\)，<br>再转四分之一圈做功 \(-2\,\mathrm J\)。</p>
+    <p id="pulse-guess">看亮点的间距，哪里转得最快？</p>
+  </div>
+  <div class="pl-b">
+    <p id="pulse-torque">从定轴转动定律出发</p>
+    <p id="pulse-law">\(\displaystyle M_z=J_z\frac{\mathrm d\omega}{\mathrm dt}\)</p>
+    <p id="pulse-dtheta">\(\mathrm d\theta=\omega\,\mathrm dt\)</p>
+    <p id="pulse-work">\(\mathrm dA=M_z\,\mathrm d\theta\)<br>\(\phantom{\mathrm dA}=J_z\omega\,\mathrm d\omega\)</p>
+    <p id="pulse-key">这里的 \(M_z\) 是合外力矩。</p>
+  </div>
+  <div class="pl-c">
+    <p id="pulse-theorem">定轴转动的动能定理</p>
+    <p id="pulse-sum">\(\displaystyle A=\int_{\theta_1}^{\theta_2}M_z\,\mathrm d\theta\)<br>\(\displaystyle \phantom A=\int_{\omega_1}^{\omega_2}J_z\omega\,\mathrm d\omega\)</p>
+    <p id="pulse-change">\(\displaystyle A=\frac12 J_z\omega_2^2-\frac12 J_z\omega_1^2\)</p>
+    <p id="pulse-meaning">合外力矩做的功，等于刚体<br>转动动能的增量。</p>
+  </div>
+  <div class="pl-d">
+    <p id="pulse-values">\(J_z=0.50\,\mathrm{kg\,m^2}\)　\(\omega_0=2\,\mathrm{rad/s}\)</p>
+    <p id="pulse-ek">\(E_k=E_{k0}+A\)</p>
+    <div id="pulse-meter">
+      <output id="pulse-energy"></output>
+      <div id="pulse-bar"><div id="pulse-gain"></div></div>
+      <output id="pulse-speed"></output>
+    </div>
+    <div id="pulse-player" data-no-advance>
+      <button id="pulse-play">播放</button>
+      <input id="pulse-time" type="range" min="0" max="1000" value="500" aria-label="半圈内经过的时间">
+      <button id="pulse-top">最高点</button>
+      <button id="pulse-start">复位</button>
+    </div>
+    <p id="pulse-end">到顶时最快，半圈后与起初一样快。</p>
+  </div>
+  <div class="pulse-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">沿用上一页的 4 牛竖直恒力和 0.50 米轮半径。轴通过质心，重力及轴的支持力对轴力矩为零，忽略阻力。圆点代表同一标记在不同时刻的位置，细线是对应的半径。先让学生从右向左读图。质量分布固定，转动惯量恒定，所以微功可直接积成动能差。全程合外力矩的功为零，只能推出始末动能相等。此处始终逆时针，故初末角速度相同。实验中初动能为 1 焦耳，金色条表示累计外功，青色条是初动能。到达最高点时力矩为零，累计功为 2 焦耳，动能达到 3 焦耳，角速度为根号 12 弧度每秒。此后力矩反向，累计功减小。可追问若把轴摩擦加回来，半圈后还有原来那么快吗？</aside>
 </section>
 </div></div>
 <script type="module" src="./energy.js"></script>

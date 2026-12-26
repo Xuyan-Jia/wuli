@@ -1,3 +1,4 @@
+import {bindPulse} from "./pulse.js";
 import {bindSweep} from "./sweep.js";
 import {createSlides} from '../../../shared/components/slides.js';
 
@@ -103,3 +104,4 @@ for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(eve
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 sync();
 bindSweep(deck);
+bindPulse(deck);

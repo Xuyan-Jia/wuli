@@ -11,3 +11,9 @@
 - 配套课件第 57–58 页。建立逆时针为正的约定。借同一作用点沿上半圆受恒力的例子，区分恒力与恒力矩。用恒力乘竖直位移独立核对力矩图的有向面积。按钮用度数标记位置，图中横轴与积分均采用弧度。
 - 参考 [PhET · Torque](https://phet.colorado.edu/en/simulations/torque)、[MIT · Introduction to Torque and Rotational Dynamics](https://www.youtube.com/watch?v=X9K8LT7SCZ0) 与 [大学物理 · 力矩](https://www.bilibili.com/video/BV1gBfHYeEbQ/)，将力的切向投影、力矩符号和累计功联动呈现。
 - [Science Museum Group · Polar planimeter](https://collection.sciencemuseumgroup.org.uk/objects/co61017/polar-planimeter-in-case-1894) 和 [MoMA · El Lissitzky, Proun](https://www.moma.org/collection/works/65155) 启发了度盘、径线与分区色面的组合。圆弧颜色标明对应区间的力矩符号，只有右图曲线与横轴间的有向面积表示功。原创 SVG，无外部媒体依赖。
+
+## P03 · 半圈总功为零，轮子一直转得一样快吗？
+
+- 配套课件第 59–60 页。沿用 P02 的恒力与半径，明确水平定轴过质心、忽略摩擦。用微功公式与转动定律得到动能定理，再由始末状态回看中间过程。
+- [OpenStax · Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion)、[大学物理 · 刚体定轴转动的功和能](https://www.bilibili.com/video/BV1n7411m7RC/) 和 [Flywheel Energy Store](https://www.mysimulator.uk/energy/the-physics-of-a-flywheel-energy-store/) 用于研究推导顺序和能量读数的联动。标尺总长代表 3 J，初动能 1 J，金色段为从起点累积的净功。
+- 视觉参考 [大都会艺术博物馆 · Étienne-Jules Marey, Chronophotograph](https://www.metmuseum.org/art/collection/search/265094)。图中 17 个亮点是同一轮缘点在 16 个等时间隔上的模拟位置。用 4096 个角度区间对时间微元做中点积分，反查每个时刻的角度。线条、刻度和光迹由 SVG 原创绘制，无外部媒体依赖。

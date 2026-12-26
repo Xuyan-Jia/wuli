@@ -1,0 +1,33 @@
+#rb-5-3-03{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--gold:#ffd181;--ice:#8de1cf;color:#fff2d9;background:#0b2332;font:42px/1.57 var(--face);overflow:hidden}
+#rb-5-3-03 :is(h2,p),#pulse-field,#pulse-meter,#pulse-player{position:absolute;left:78px}
+#pulse-folio{top:44px;letter-spacing:2px;font-size:25px;color:var(--ice)}
+#rb-5-3-03 h2{top:92px;font:600 67px/1.22 var(--face)}
+#rb-5-3-03 #pulse-field{left:22px;top:186px;width:800px;height:560px}
+#rb-5-3-03 #pulse-caption{left:28px;top:747px;width:790px;text-align:center;font-size:40px;color:var(--ice)}
+#rb-5-3-03 :is(.pl-a,.pl-b,.pl-c,.pl-d) p,#rb-5-3-03 :is(#pulse-player,#pulse-meter){left:856px;top:233px}
+#rb-5-3-03 #pulse-return{top:491px}
+#rb-5-3-03 #pulse-guess{top:712px;color:var(--gold)}
+#rb-5-3-03 :is(#pulse-torque,#pulse-theorem){top:208px;font-size:51px}
+#rb-5-3-03 #pulse-law{top:323px}
+#rb-5-3-03 #pulse-dtheta{top:447px}
+#rb-5-3-03 #pulse-work{top:554px;font-size:47px;color:var(--gold)}
+#rb-5-3-03 #pulse-key{top:760px}
+#rb-5-3-03 #pulse-sum{top:284px;line-height:3.15}
+#rb-5-3-03 #pulse-change{top:591px;color:var(--gold);font-size:44px}
+#rb-5-3-03 #pulse-meaning{top:716px}
+#rb-5-3-03 #pulse-values{font-size:40px}
+#rb-5-3-03 #pulse-ek{top:328px;font-size:47px}
+#rb-5-3-03 #pulse-meter{top:430px;width:642px;font:44px/1.45 KaTeX_Main,serif}
+#pulse-bar{height:20px;margin:19px 0 29px;background:linear-gradient(to right,var(--ice) 33.333%,#284758 33.333%)}
+#pulse-gain{height:100%;margin-left:33.333%;background:var(--gold)}
+#pulse-energy{color:var(--gold)}
+#rb-5-3-03 #pulse-player{top:655px;display:flex;align-items:center;gap:16px}
+#pulse-player button{border:2px solid var(--ice);color:var(--ice);background:transparent;border-radius:5px;font:40px/1.5 var(--face);padding:0 14px;cursor:pointer}
+#pulse-player #pulse-play{background:var(--ice);color:#0b2332}
+#pulse-time{width:218px;height:46px;accent-color:var(--gold);cursor:pointer}
+#rb-5-3-03 #pulse-end{top:776px;font-size:40px}
+.pulse-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-3-03:not([data-step="0"]) .pl-a,
+#rb-5-3-03:not([data-step="1"]) .pl-b,
+#rb-5-3-03:not([data-step="2"]) .pl-c,
+#rb-5-3-03:not([data-step="3"]) .pl-d{display:none}
