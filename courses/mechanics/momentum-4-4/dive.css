@@ -1,0 +1,24 @@
+#mass-4-4-10{background:radial-gradient(ellipse at 24% 35%,#1a5263,#0c253b 43%,#070f20 85%);color:#f6f4e9}
+.dive{inset:48px 80px 55px;display:block;font:37px/1.55 "Zhuque Fangsong","Noto Serif CJK SC",serif}
+.dv-map{position:absolute;left:0;top:44px;width:800px}
+.dv-map text{font:italic 36px "KaTeX_Main",serif;fill:#fff4d9}
+.dv-copy{position:absolute;left:808px;right:0;top:65px;height:603px}
+.dv-copy>div{height:100%;flex-direction:column;justify-content:space-evenly;align-items:flex-start;text-align:left}
+#mass-4-4-10 h1{font:700 54px/1.35 "Noto Serif CJK SC",serif;color:#fff4dc;letter-spacing:2px;margin:0}
+.dive strong{font-weight:400;color:#ffda90}
+.dive .katex,.dive .katex *{color:inherit}
+.dive .katex{font-size:1.04em}
+.dv-tools{position:absolute;inset:703px 0 0;border-top:1px solid #507384;display:flex;align-items:center;justify-content:center;gap:22px;font-size:33px;color:#bbe3ef}
+.dv-tools button{background:#142e41;border:1px solid #78afbf;color:#fff3d3;font:32px "Noto Sans CJK SC",sans-serif;min-width:117px;height:58px;border-radius:30px;cursor:pointer}
+.dv-tools input{width:485px;accent-color:#ffca7b;height:40px;cursor:ew-resize;touch-action:none}
+.dv-map text{font:26px "Noto Sans CJK SC",sans-serif;fill:#c4e7ef;letter-spacing:3px}
+.dv-choices{display:flex;gap:18px}
+.dv-choices button[aria-pressed=true]{background:#72ece0;color:#0b2438}
+#dv-clock{width:155px;font:36px "KaTeX_Main",serif;color:#ffcf82}
+#mass-4-4-10:not([data-step="4"]) .dv-choices,#mass-4-4-10[data-step="4"] .dv-hint,
+#mass-4-4-10[data-step="0"] #dv-center,
+#mass-4-4-10:is([data-step="0"],[data-step="1"]) :is(#dv-orbit,#dv-dots),
+#mass-4-4-10:is([data-step="0"],[data-step="1"],[data-step="2"]) :is(#dv-other,#dv-bead){display:none}
+#mass-4-4-10[data-step="4"] #dv-center circle:first-child{r:7px;stroke-width:2}
+#mass-4-4-10[data-step="4"] #dv-center circle:last-child{r:2px}
+#mass-4-4-10[data-step="4"] #dv-bead{r:5px;stroke-width:2}

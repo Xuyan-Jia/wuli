@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P09（选学）。下一页参考原课件第 61 页，分析跳水运动员的质心轨迹。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P10（选学）。下一页参考原课件第 62–63 页，讨论冰面上两人相拉的相遇位置。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -312,3 +312,10 @@
 
 - [MIT Push Me, Pull You](https://www.youtube.com/watch?v=amfw2nABke4)、[弹簧双质点视频](https://www.youtube.com/watch?v=P9J3cJx_HiU) 和 [PhET 力与运动](https://phet.colorado.edu/en/simulations/forces-and-motion-basics) 启发控制变量和成对力箭头。
 - [嘉博的空间线构成](https://collections.lacma.org/object/37133) 与 [JPL 旅行者金唱片图像](https://www.jpl.nasa.gov/images/pia14113-voyagers-special-cargo-the-golden-record/) 启发金属线圈与标尺。全部为本页 SVG 与解析运动演示，无外链运行依赖。
+
+### §4.4 P10　团身能跳得更高吗？
+
+原课件第 61 页。用同一次模拟跳水对比质心、头部中心和髋部。金点间隔 0.24 s。侧视分段模型合并左右肢体，给定各关节收展过程，在质心系中由角动量守恒数值求出整体朝向。离台质心速度分量取 4.3、4.1 m/s，重力加速度取 9.8 m/s²，演示 1.20 s，按四分之一速度回放。参数为教学设定，不代表实测成绩。身体轮廓仅示意，忽略阻力，不模拟入水。
+
+- [跳水运动的视频分析](https://iopscience.iop.org/article/10.1088/1361-6552/ad9fcb) 和 [PhET 抛体运动](https://phet.colorado.edu/en/simulations/projectile-motion) 启发对比同一帧内的不同观察点。
+- [马雷的连续摄影](https://collection.sciencemuseumgroup.org.uk/objects/co18358/chronophotographic-camera)、[频闪跳水摄影](https://static.patek.com/pdf/ppmagazine/en/PP_Magazine_V3_N11_Science_Illustrated.pdf#page=2) 与 [慕尼黑奥运图形设计](https://www.si.edu/object/munich-olympics%3Achndm_1997-19-167) 启发用等时人形序列呈现运动。原创矢量模型，无外部运行依赖。
