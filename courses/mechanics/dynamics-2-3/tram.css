@@ -1,0 +1,23 @@
+.tram {position:absolute;inset:0;overflow:hidden;background:#fff7e5;color:#133443;font:40px/1.55 "Noto Serif CJK SC",serif}
+#tram-art {position:absolute;left:0;top:0;width:780px;height:900px}
+#tram-art text {font:italic 44px KaTeX_Math,serif;text-anchor:middle;paint-order:stroke;stroke:#fff8df;stroke-width:6;stroke-linejoin:round}
+#tram-caption {position:absolute;left:0;bottom:46px;width:780px;text-align:center;color:#fff2cf;font-size:40px;text-shadow:0 1px 6px #0b2029}
+.tram-copy {position:absolute;left:825px;top:56px;width:744px}
+#tram-tag {font:27px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:4px;color:#456572}
+.reveal #tram-title {font:900 70px/1.48 "Noto Serif CJK SC",serif;margin:13px 0 26px;letter-spacing:2px}
+.reveal .tram-step h3 {font:700 44px/1.5 "Noto Serif CJK SC",serif;color:#b0301e}
+.tram-step {display:none}
+.tram[data-step="0"] .tram-step:nth-child(3),
+.tram[data-step="1"] .tram-step:nth-child(4),
+.tram[data-step="2"] .tram-step:nth-child(5),
+.tram[data-step="3"] .tram-step:nth-child(6),
+.tram[data-step="4"] .tram-step:nth-child(7) {display:block}
+.tram-step p {margin:26px 0}
+.tram-step p:last-child {margin-bottom:0}
+#tram-angle,#tram-tension,#tram-level-result,#tram-proj,#tram-reading,#tram-answer {color:#006660}
+.tram-vote {display:flex;gap:28px;margin:38px 0 0}
+.tram-vote button {border:2px solid #153946;color:#153946;font:700 40px/1.6 "Noto Serif CJK SC",serif;background:transparent;padding:4px 25px;cursor:pointer}
+.tram-vote button:hover,.tram-vote button[aria-pressed=true] {color:#fff2da;background:#153946}
+.tram-lab label {display:grid;grid-template-columns:140px 320px 200px;gap:20px;align-items:center;margin:22px 0}
+.tram-lab input {accent-color:#b0301e;width:100%;cursor:ew-resize}
+.tram-lab output,#tram-reading {font:44px/1.55 KaTeX_Main,serif}
