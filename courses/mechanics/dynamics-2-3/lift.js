@@ -1,3 +1,4 @@
+import {bindCapstan} from './capstan.js';
 import {bindCone} from './cone.js';
 import {bindChain} from './chain.js';
 import {bindWedge} from './wedge.js';
@@ -76,6 +77,7 @@ try{
   bindWedge(deck);
   bindChain(deck);
   bindCone(deck);
+  bindCapstan(deck);
   function sync(){
     if(deck.getCurrentSlide()!==lab.closest('section'))return;
     const step=lab.querySelectorAll('.fragment.visible').length;

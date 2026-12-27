@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./wedge.css">
   <link rel="stylesheet" href="./chain.css">
   <link rel="stylesheet" href="./cone.css">
+  <link rel="stylesheet" href="./capstan.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -804,6 +805,67 @@
         <p id="cn-test">要有非零半径，必须满足 \(h&lt;l\)。</p>
         <p id="cn-threshold">\(n&gt;\dfrac{1}{2\pi}\sqrt{\dfrac{g}{l}}\approx0.705\,\mathrm{r/s}\)</p>
         <p id="cn-end">转速越高，轨道越高，绳的偏角越大。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="dyn-2-3-10" data-background-color="#f6efda" aria-label="绞盘上的缆绳">
+  <div class="cap-lab" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <svg id="cp-plate" viewBox="0 0 760 840" role="img" aria-label="固定圆柱上的缆绳、放大的绳元受力图与最小握力随圈数的变化">
+      <defs>
+        <linearGradient id="cp-metal" x2=".86" y2="1">
+          <stop stop-color="#123e46"/><stop offset=".28" stop-color="#457975"/>
+          <stop offset=".56" stop-color="#184855"/><stop offset="1" stop-color="#092c39"/>
+        </linearGradient>
+        <radialGradient id="cp-nut" cx=".33" cy=".26" r=".77">
+          <stop stop-color="#fff6cd"/><stop offset=".45" stop-color="#dea357"/><stop offset="1" stop-color="#73421a"/>
+        </radialGradient>
+      </defs>
+      <g id="cp-art"></g>
+    </svg>
+    <div class="cp-copy">
+      <div id="cp-tag">§ 2.3　牛顿运动定律的应用</div>
+      <h2 id="cp-title">绞盘上的缆绳</h2>
+      <div class="cp-step">
+        <h3 id="cp-q">多绕一圈，能省多少力？</h3>
+        <p id="cp-given">轻柔的缆绳绕过固定圆柱，<br>两者间的静摩擦因数为 \(\mu_s\)。</p>
+        <p id="cp-load">负载拉紧 A 端，手握 B 端。<br>绳即将向 A 端滑动。</p>
+        <p id="cp-goal">包角为 \(\theta_0\) 时，求张力比 \(T_A/T_B\)。</p>
+      </div>
+      <div class="cp-step">
+        <h3 id="cp-piece">沿绳从 B 端走向 A 端</h3>
+        <p id="cp-small">取包角为 \(\mathrm d\theta\) 的一小段绳。<br>两端的拉力方向都沿切线。</p>
+        <p id="cp-normal">柱面给绳元的支持力向外，<br>静摩擦力指向 B 端。</p>
+        <p id="cp-max">将滑未滑时，\(\mathrm df=\mu_s\,\mathrm dN\)。</p>
+      </div>
+      <div class="cp-step">
+        <h3 id="cp-local">从绳元的平衡求张力变化</h3>
+        <p id="cp-rad">径向平衡，保留一阶小量</p>
+        <p id="cp-dn">\(\mathrm dN\simeq 2T\sin\dfrac{\mathrm d\theta}{2}\simeq T\,\mathrm d\theta\)</p>
+        <p id="cp-tan">切向平衡，\(\mathrm dT=\mathrm df\)。</p>
+        <p id="cp-dt">\(\displaystyle\frac{\mathrm dT}{T}=\mu_s\,\mathrm d\theta\)</p>
+        <p id="cp-gain">张力的相对增量与小包角成正比。</p>
+      </div>
+      <div class="cp-step">
+        <h3 id="cp-law">多绕一圈，张力比变为几倍？</h3>
+        <p id="cp-from">临界时从 B 积到 A，包角用弧度。</p>
+        <p id="cp-int">\(\displaystyle\int_{T_B}^{T_A}\frac{\mathrm dT}{T}=\int_0^{\theta_0}\mu_s\,\mathrm d\theta\)</p>
+        <p id="cp-ratio">\(\displaystyle\frac{T_A}{T_B}=\mathrm e^{\mu_s\theta_0}\)</p>
+        <p id="cp-turn">负载不变，多绕一圈，最小握力<br>降为原来的 \(\mathrm e^{-2\pi\mu_s}\) 倍。</p>
+      </div>
+      <div class="cp-step">
+        <h3 id="cp-challenge">最多能用 40 N，至少选几圈？</h3>
+        <p id="cp-trial">\(T_A=200\,\mathrm N\)，\(\mu_s=0.20\)。<br>试着改变圈数 \(n\)，保持缆绳静止。</p>
+        <div id="cp-buttons" data-no-advance data-prevent-swipe>
+          <button>0.5 圈</button><button>1 圈</button><button>1.5 圈</button><button>2 圈</button>
+        </div>
+        <p id="cp-live" aria-live="polite"></p>
+        <p id="cp-verdict"></p>
+        <p id="cp-static">静止时，静摩擦力未必达到最大值。</p>
       </div>
     </div>
   </div>
