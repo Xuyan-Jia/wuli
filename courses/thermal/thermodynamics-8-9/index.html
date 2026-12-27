@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./coffee.css"><link rel="stylesheet" href="./kelvin.css"></head>
+<link rel="stylesheet" href="./coffee.css"><link rel="stylesheet" href="./kelvin.css"><link rel="stylesheet" href="./pair.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-9-01" data-frame="0">
@@ -141,5 +141,79 @@
 <p>若沿原路等温压缩回初态，就要消耗同样多的功。整个循环的净功为零。</p></div>
 <div id="kv-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">精简课件第70、71、73页。图为能流示意，箭头宽度不编码数值。示例可取高温热源600 K、低温热源300 K。先让学生检验工质是否复原，再查外界有无其他变化。等温膨胀只计体积功，体积加倍、压强减半，属于非循环过程。末步按钮切换两张状态图，初态按钮用于复位，不代表无代价地压缩。</aside>
+</section>
+<section id="th-8-9-03" data-frame="0">
+<div id="pr-tag">§ 8.9　热力学第二定律　 /　两种表述的等价性</div>
+<h1 id="pr-title">开尔文和克劳修斯说的是同一条定律吗？</h1>
+<svg id="pr-plot" viewBox="0 0 800 530" role="img" aria-label="热机与制冷机在同一对热源之间循环工作，比较各自的能量交换和组合后的净效果">
+<defs>
+<pattern id="pr-stripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V12" stroke="#fff6da" stroke-width="5"/></pattern>
+<g id="pr-arrow"><path d="M-12 -49H12V13H25L0 48-25 13H-12Z"/></g>
+</defs>
+<rect width="800" height="530" fill="#233d46"/>
+<path d="M0 0H371L126 530H0Z" fill="#2b4850"/>
+<path d="M800 0H690L445 530H800Z" fill="#1b323b"/>
+<g font-size="38" text-anchor="middle" fill="#192d34">
+<rect x="25" y="18" width="750" height="74" fill="#f99b6c"/>
+<rect x="25" y="438" width="750" height="74" fill="#88d6d8"/>
+<path d="M25 18H148L101 92H25ZM25 438H148L101 512H25Z" fill="url(#pr-stripe)"/>
+<text id="pr-hot" x="410" y="69"></text><text id="pr-cold" x="410" y="489"></text>
+</g>
+<g id="pr-pair">
+<g fill="#ffb183"><use href="#pr-arrow" transform="translate(178 145)"/><use href="#pr-arrow" transform="translate(620 145) rotate(180)"/></g>
+<g fill="#8fe2e0"><use href="#pr-arrow" transform="translate(620 385) rotate(180)"/><use id="pr-reject" href="#pr-arrow" transform="translate(178 385)"/></g>
+<g font-size="39" fill="#fff4d8">
+<text id="pr-in" x="222" y="159"></text><text id="pr-out" x="467" y="159"></text>
+<text id="pr-sink" x="222" y="400"></text><text x="479" y="400">60 J</text>
+</g>
+<g stroke-width="5" fill="#162d36">
+<rect id="pr-engine" x="51" y="200" width="254" height="130" rx="64"/>
+<rect id="pr-pump" x="493" y="200" width="254" height="130" rx="64"/>
+</g>
+<g text-anchor="middle" fill="#fff6de" font-size="39">
+<text id="pr-name" x="178" y="281">热机</text><text x="620" y="281">制冷机</text>
+<text id="pr-flag" y="237" font-size="29" fill="#ffbc77">假想</text>
+</g>
+<g id="pr-work" fill="#ffdb89"><path d="M310 254H445V239L487 265 445 291V276H310Z"/><text x="398" y="236" font-size="37" text-anchor="middle">40 J</text></g>
+<g id="pr-export" fill="#ffdb89"><path d="M112 254H54V240L15 265 54 290V276H112Z"/><text x="18" y="226" font-size="34">40 J</text><text x="620" y="315" font-size="28" text-anchor="middle">不耗功</text></g>
+</g>
+<g id="pr-net" text-anchor="middle" font-size="40" fill="#fff3d9">
+<g id="pr-up"><path d="M251 433V159H221L274 98 327 159H297V433Z" fill="#87dad8"/>
+<text x="510" y="218" fill="#a6ebe3" font-size="62">60 J</text>
+<text x="510" y="287">从低温到高温</text><text x="510" y="352">外界做功为零</text></g>
+<g id="pr-only"><path d="M175 98V307H576V338L650 285 576 232V263H219V98Z" fill="#ffcf7b"/>
+<text x="469" y="193" fill="#ffcf7b" font-size="49">吸热 40 J</text><text x="453" y="380">对外做功 40 J</text></g>
+</g>
+</svg>
+<div id="pr-copy">
+<div><h2>假设开尔文表述不成立</h2>
+<p>假想热机只从高温热源吸热 40 J，全部变成功，驱动一台制冷机。</p>
+<p>制冷机从低温热源吸热 60 J，<br>向高温热源放热 100 J。</p>
+<p class="eq">把两台机器看成一个整体，<br>外界还需要输入功吗？</p></div>
+<div><h2>组合装置无需外界做功</h2>
+<p>高温热源净得热量</p>
+<p class="eq">\(100\,\mathrm J-40\,\mathrm J=60\,\mathrm J\)</p>
+<p>低温热源失去 60 J。除此之外，<br>外界没有其他变化。</p>
+<p class="eq">这就违反了克劳修斯表述。</p></div>
+<div><h2>假设克劳修斯表述不成立</h2>
+<p>热机吸热 100 J，做功 40 J，<br>向低温热源放热 60 J。</p>
+<p>假想制冷机无需外界做功，就把这 60 J 全部送回高温热源。</p>
+<p class="eq">低温热源的能量改变了吗？</p></div>
+<div><h2>低温热源没有净变化</h2>
+<p>高温热源净失去热量</p>
+<p class="eq">\(100\,\mathrm J-60\,\mathrm J=40\,\mathrm J\)</p>
+<p>组合装置只从一个热源吸热，<br>全部变成功，没有其他影响。</p>
+<p class="eq">这就违反了开尔文表述。</p></div>
+</div>
+<div id="pr-nav" data-no-advance><button>假想热机</button><button>净传热</button><button>假想制冷机</button><button>净做功</button></div>
+<div id="pr-switch" data-no-advance><button>双机运行</button><button>外界净变化</button></div>
+<div id="pr-foot">
+<p>两台机器各完成一个循环。虚线标出假想装置，金色箭头表示功。</p>
+<p>若能造出第二类永动机，就能让热量从低温热源传向高温热源而不引起其他变化。</p>
+<p>热机对外做功。假想制冷机把热量送回高温热源，不产生其他影响。</p>
+<p>违反任一表述都会导致另一表述被违反。因此，两种表述等价。</p>
+</div>
+<div id="pr-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">衔接精简版第73页。以一对500 K、300 K的热源为例。正常装置取可逆极限，热机效率0.4，制冷系数1.5，数值相容。一般论证可调节工质的量，使第一组功匹配，第二组低温端热量匹配。两组均无其他外界变化。橙蓝箭头表示热，宽度不表示大小。</aside>
 </section></div></div>
 <script type="module" src="./coffee.js"></script></body></html>
