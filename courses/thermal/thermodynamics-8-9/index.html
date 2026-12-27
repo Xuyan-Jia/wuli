@@ -1,10 +1,72 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§8.9 热力学第二定律 · 悟理</title>
-<link rel="stylesheet" href="../thermodynamics/thermal.css"></head>
-<body class="pending"><article>
-<a class="back" href="../thermodynamics/index.html">←　热力学　/　章节目录</a>
-<p>§8.9　热力学第二定律</p>
-<h1>热咖啡能自己变凉，凉咖啡为什么不会自己变热、让房间变冷？</h1><div class="thought">把咖啡和房间看成一个孤立系统。若热量从较冷的咖啡传向较暖的房间，总能量会改变吗？</div>
-<footer>课前思考　·　课件待发布</footer>
-</article></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./coffee.css"></head>
+<body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="th-8-9-01" data-frame="0">
+<div id="cf-tag">§ 8.9　热力学第二定律　 /　传热的方向</div>
+<h1 id="cf-title">两杯咖啡接触后，温差能自发增大吗？</h1>
+<svg id="cf-plot" viewBox="0 0 800 530" role="img" aria-label="两杯咖啡由导热片相连，比较自发传热和假想的反向传热">
+<defs>
+<pattern id="cf-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V9" stroke="#fff0cf" stroke-width="3"/></pattern>
+<g id="cf-cup">
+<path d="M-90 -29 C-185 -55 -168 58 -83 54" stroke="#fff2cc" stroke-width="21" fill="none"/>
+<path d="M-104 -65 Q-100 82 -62 94Q0 117 62 94Q100 82 104 -65Z" fill="currentColor"/>
+<path d="M-104 -65 Q-100 82 -62 94Q-38 105 -6 104L-44 -41Z" fill="#192837" opacity=".29"/>
+<path d="M34 -46L79 -54 60 77 29 90Z" fill="url(#cf-hatch)" opacity=".44"/>
+<ellipse cy="-65" rx="105" ry="33" fill="#fff1cf"/>
+<ellipse cy="-63" rx="93" ry="25" fill="#452427"/>
+<path d="M-81 -60Q-22 -89 63 -70Q-36 -78 -81 -60" fill="#dca465"/>
+<ellipse cx="49" cy="-58" rx="18" ry="4" fill="#ae6d45"/>
+</g></defs>
+<rect width="800" height="530" fill="#243942"/>
+<path d="M0 0H420L178 530H0Z" fill="#863f31"/>
+<path d="M800 0H580L350 530H800Z" fill="#155b61"/>
+<path d="M0 324L800 255V530H0Z" fill="#debd85"/>
+<path d="M0 435L800 291V530H0Z" fill="#c28b5d"/>
+<path d="M0 367L393 530H0ZM800 344L544 530H800Z" fill="#40323a"/>
+<path d="M74 397L678 397 732 371H128Z" fill="#563c37"/>
+<path d="M74 388L678 388 732 362H128Z" fill="#fce2a3"/>
+<g transform="translate(188 269)" color="#ff9161"><use href="#cf-cup"/></g>
+<g transform="translate(612 269) scale(-1 1)" color="#8ed9d1"><use href="#cf-cup"/></g>
+<g fill="#fff2d5" text-anchor="middle" font-size="68"><text id="cf-a" x="188" y="111"/><text id="cf-b" x="612" y="111"/></g>
+<g id="cf-heat"><path id="cf-arrow" fill="#ffdb76" d="M318 235H445V218L483 250 445 282V265H318Z"/>
+<text x="400" y="209" text-anchor="middle" font-size="46" fill="#fff7df">4 kJ</text></g>
+<rect x="146" y="418" width="508" height="84" rx="5" fill="#233740"/>
+<text id="cf-caption" x="400" y="474" font-size="40" text-anchor="middle" fill="#fff2d5"/>
+</svg>
+<div id="cf-copy">
+<div><h2>让两杯咖啡通过导热片传热</h2>
+<p>两杯的热容相同，都为 400 J/K。<br>整个装置与外界隔绝。</p>
+<p>如果有 4 kJ 的热量从一杯传给另一杯，哪种结果会自发出现？</p>
+<div id="cf-pick" data-no-advance><button>温差缩小</button><button>温差增大</button></div>
+<p id="cf-hint" aria-live="polite"></p></div>
+<div><h2>热量从热杯传向凉杯</h2>
+<p>热杯放热，凉杯吸热。<br>两杯温度的变化量大小相等。</p>
+<p class="eq">\(|\Delta T|=\dfrac{4000\,\mathrm J}{400\,\mathrm{J/K}}=10\,\mathrm K\)</p>
+<p>热杯降到 60 ℃，凉杯升到 40 ℃。</p>
+<p class="eq">\(\Delta E_{\text{总}}=-4\,\mathrm{kJ}+4\,\mathrm{kJ}=0\)</p></div>
+<div><h2>反向传热，能量还守恒吗？</h2>
+<p>仍从 70 ℃ 和 30 ℃ 出发。<br><span id="cf-desc"></span></p>
+<p class="eq" id="cf-balance">\(\Delta E_{\text{总}}=4\,\mathrm{kJ}-4\,\mathrm{kJ}=0\)</p><p class="eq" id="cf-normal">\(\Delta E_{\text{总}}=-4\,\mathrm{kJ}+4\,\mathrm{kJ}=0\)</p>
+<p>两种设想都满足能量守恒。<br>怎样判断传热的方向？</p>
+<div id="cf-switch" data-no-advance><button>自发传热</button><button>反向设想</button></div></div>
+<div><h2>第二定律的克劳修斯表述</h2>
+<p class="eq">不可能把热量从低温物体传到高温物体，而不引起其他变化。</p>
+<p>两杯咖啡只能通过导热片交换热量，温差会逐渐缩小，直至两杯等温。</p>
+<p>冰箱靠输入电能把热量从冷处送到热处，这就是伴随的其他变化。</p></div>
+</div>
+<div id="cf-nav" data-no-advance><button>预测</button><button>传热</button><button>反向</button><button>定律</button></div>
+<div id="cf-foot"><p>每杯的热容包括杯子和咖啡，视为常量。忽略蒸发、体积变化和导热片的热容。</p>
+<p>此时仍有温差，传热还将继续。4 kJ 只是过程中已经传递的热量。</p>
+<p>切换图示，比较相同初态下的两种结果。第一定律不能单独判定过程能否自发发生。</p>
+<p>达到热平衡时，热杯共放出 8 kJ，凉杯共吸收 8 kJ，两杯之间的净热流为零。</p></div>
+<div id="cf-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">精简版第70、72页。两个刚性容器各自近似均温，恒定热容。不考虑化学变化。正向与反向均由同一初态出发，反向只是假设。达到平衡时温度为50 ℃，无宏观净热流。最后让学生回忆第8.8节冰箱所需的外界输入功，再引向循环热机的限制。</aside>
+</section></div></div>
+<script type="module" src="./coffee.js"></script></body></html>
