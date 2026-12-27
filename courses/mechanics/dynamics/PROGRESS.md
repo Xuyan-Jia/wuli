@@ -410,3 +410,10 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 加速实验中在地面系和车厢系之间切换，保持同一时刻。箱子相对车厢静止不意味着真实合力为零。在不旋转的车厢系引入惯性力 −ma₀，虚线表示它无相应的施力物体。该式不直接适用于上一页的旋转参考系。
 - 末步比较三次独立实验，统一从向右 3 m/s 开始，a₀ 分别为 +1、0、−1 m/s²。按 x = 3t + a₀t²/2 三倍慢放前 2 s，制动结束时仍向右。木箱 5 kg，需 μ_s g ≥ 1 m/s²。实线 f_s 与虚线 F_i 等长反向，匀速时均为零。上方 v、a₀ 始终指列车对地速度和加速度，各类量使用独立比例尺。
 - 参考[东北伊利诺伊大学加速小车问题](https://physics.neiu.edu/~anderson/courses/311/lectures/05_non_inertial_frames.pdf#page=7)、[Science Sims 参考系互动](https://sciencesims.com/simdocs/reference-frame-linear-V)和[加速系演示视频](https://www.youtube.com/watch?v=ASSOOyFUH2Q)。山岳与轨道构图参考[科学博物馆铁路海报](https://collection.sciencemuseumgroup.org.uk/objects/co228056/arlberg-orient-express-reproduction-poster)及 [MoMA 海报图录中的 Nord Express](https://www.moma.org/documents/moma_catalogue_2753_300299007.pdf#page=85)。图形与动画为本节原创，无在线依赖。
+
+## §2.4 P03　谁在把球往外拉？
+
+- 原课件第 94–95 页，接续平动加速系。地面近似为惯性系，盘绕固定竖直轴匀速转动。球视作质点，初速度已与盘匹配，拉紧的轻绳系在轴心，忽略空气阻力。光滑盘面不提供水平力。俯视图中红三角固定于地面，金菱形固定于盘，速度和力各用独立比例尺。
+- 地面系的向心力由拉力提供。盘系中，球相对盘静止，只有惯性离心力需要加入水平平衡式。第四步拆开接触处，分别画绳对球、球对绳的作用，避免把同一球上的两个等大反向项当成作用与反作用。
+- 可先在第四步问“剪绳后沿半径走还是沿切线走？”再进末步。以剪断时的半径向右为起点，地面系位置为 (R, Rq)，q = ωt，纵轴向上；转盘系将该向量旋转 −q。白点每隔 Δq = 0.2 取样。演示至 q = 1.6，球未离盘，两段演示的播放倍率不同。剪绳后球相对盘运动，转盘系除离心力外还有科里奥利力，末步只示轨迹。拖动进度或切换视角可比较同一时刻。
+- 参考[斯沃斯莫尔学院转盘演示](https://demos.swarthmore.edu/physics/2015/06/centrifugal-turntable/)、[转盘模拟器](https://www.st-andrews.ac.uk/~bds2/ltsn/Edinburgh/turntable/documentation.html)和[犹他州立大学旋转平台视频](https://www.youtube.com/watch?v=PFWdZHAhaho)。盘面参考[科学博物馆的中心力仪器](https://collection.sciencemuseumgroup.org.uk/objects/co1827/king-george-iiis-central-forces-machine)与 [MoMA 旋转光学作品](https://www.moma.org/collection/works/81432)的材质与运动节奏。图形、轨迹和交互均由本节原创，运行时不访问外部资源。

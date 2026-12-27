@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./polar.css">
   <link rel="stylesheet" href="./rail.css">
+  <link rel="stylesheet" href="./disc.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -175,6 +176,86 @@
       <div id="rl-switch"><button>地面系</button><button>车厢系</button></div>
       <div id="rl-key">木箱相对车厢静止<br>\(\vec f_{\mathrm s}+\vec F_{\mathrm i}=0\)</div>
       <div id="rl-modes"><button>加速</button><button>匀速</button><button>制动</button></div>
+    </div>
+  </div>
+</section>
+<section id="dyn-2-4-03" data-background-color="#f7f0dc" aria-label="谁在把球往外拉？">
+  <div class="disc-lab" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <svg id="dc-art" viewBox="0 0 800 760" role="img" aria-label="俯视匀速逆时针旋转的水平圆盘。球由轻绳系在轴心，剪绳后可比较地面和转盘上看到的轨迹。">
+      <defs>
+        <linearGradient id="dc-rim" x2=".8" y2="1">
+          <stop stop-color="#705025"/><stop offset=".16" stop-color="#f6d287"/><stop offset=".4" stop-color="#8b5926"/>
+          <stop offset=".65" stop-color="#ffde91"/><stop offset="1" stop-color="#724020"/>
+        </linearGradient>
+        <radialGradient id="dc-enamel" cx=".38" cy=".3" r=".74">
+          <stop stop-color="#216366"/><stop offset=".75" stop-color="#0d414c"/><stop offset="1" stop-color="#062a39"/>
+        </radialGradient>
+        <radialGradient id="dc-red" cx=".31" cy=".24" r=".78">
+          <stop stop-color="#fffaca"/><stop offset=".16" stop-color="#ffa56a"/>
+          <stop offset=".46" stop-color="#f5522e"/><stop offset=".88" stop-color="#8d1c17"/><stop offset="1" stop-color="#ff9348"/>
+        </radialGradient>
+        <radialGradient id="dc-stud" cx=".34" cy=".23" r=".82">
+          <stop stop-color="#fff7c7"/><stop offset=".48" stop-color="#d99e53"/><stop offset=".9" stop-color="#744221"/><stop offset="1" stop-color="#f2c980"/>
+        </radialGradient>
+      </defs>
+      <g transform="translate(400 388)">
+        <circle cy="8" r="348" fill="#42361e" opacity=".22"/>
+        <circle r="349" fill="#17303a" stroke="#643e24" stroke-width="3"/>
+        <circle r="343" fill="url(#dc-rim)"/>
+        <circle r="331" fill="url(#dc-enamel)"/>
+        <g id="dc-base"></g>
+        <g id="dc-disc"></g>
+        <g id="dc-strings"></g>
+        <circle r="21" fill="#092b33" stroke="#e5bd7b" stroke-width="3"/>
+        <circle r="14" fill="url(#dc-stud)"/>
+        <g id="dc-ball"><circle cx="6" cy="9" r="27" fill="#071f2a" opacity=".6"/><circle r="26" fill="url(#dc-red)" stroke="#ffc188" stroke-width="2"/></g>
+        <g id="dc-arrows"></g>
+      </g>
+    </svg>
+    <div id="dc-controls" data-no-advance data-prevent-swipe>
+      <button id="dc-play">转动</button>
+      <input id="dc-time" type="range" min="0" max="1000" value="0" aria-label="演示进度">
+      <button id="dc-reset">复位</button>
+    </div>
+    <div class="dc-copy">
+      <div id="dc-tag">§ 2.4　牛顿运动定律的适用范围</div>
+      <h2 id="dc-title">谁在把球往外拉？</h2>
+      <div class="dc-step">
+        <h3 id="dc-ask">小球相对转盘静止</h3>
+        <p id="dc-given">光滑水平转盘以角速度 \(\omega\) 匀速转动。<br>质量为 \(m\) 的小球用轻绳系在轴心，<br>随盘做半径为 \(R\) 的圆周运动。</p>
+        <p id="dc-question">水平方向，小球受到几个真实力？</p>
+        <div id="dc-vote" data-no-advance><button>零个</button><button>一个</button><button>两个</button></div>
+      </div>
+      <div class="dc-step">
+        <h3 id="dc-ground">地面系　｜　小球在转弯</h3>
+        <p id="dc-real">地面近似为惯性系。重力与支持力<br>平衡，水平方向只有绳的拉力。</p>
+        <p id="dc-in">\(T=m\omega^2R\)</p>
+        <p id="dc-bend">向心力由拉力提供，不能再加一次。</p>
+      </div>
+      <div class="dc-step">
+        <h3 id="dc-rotating">转盘系　｜　小球静止</h3>
+        <p id="dc-rest">要在转盘系中写平衡方程，<br>需引入沿半径向外的惯性离心力。</p>
+        <p id="dc-cf">\(F_{\mathrm i}=m\omega^2R,\quad \vec T+\vec F_{\mathrm i}=0\)</p>
+        <p id="dc-con">惯性离心力没有对应的施力物体。<br>球相对盘静止，科里奥利力为零。</p>
+      </div>
+      <div class="dc-step">
+        <h3 id="dc-pair">离心力是拉力的反作用力吗？</h3>
+        <p id="dc-agent">绳拉球，方向向内。<br>球也拉绳，方向向外。</p>
+        <p id="dc-law">\(\vec F_{\text{绳对球}}=-\vec F_{\text{球对绳}}\)</p>
+        <p id="dc-two">这一对力分别作用在球和绳上。<br>惯性离心力不属于这对相互作用力。</p>
+      </div>
+      <div class="dc-step">
+        <h3 id="dc-cut">若把绳剪断，小球往哪儿走？</h3>
+        <p id="dc-model">剪绳时不给球额外冲量。<br>绳一断，球所受的水平合力就为零。</p>
+        <p id="dc-track"></p>
+        <p id="dc-dots">白点记录剪绳后等时间隔的位置。</p>
+      </div>
+      <div id="dc-views" data-no-advance><button>地面系</button><button>转盘系</button></div>
+      <p id="dc-key"></p>
     </div>
   </div>
 </section>

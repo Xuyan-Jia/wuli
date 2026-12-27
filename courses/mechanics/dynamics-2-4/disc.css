@@ -1,0 +1,25 @@
+.disc-lab {position:absolute;inset:0;color:#0d3440;background:radial-gradient(ellipse at 42% 40%,#fffbee,#f4ecd6);font:40px/1.53 "Noto Serif CJK SC",serif}
+#dc-art {position:absolute;left:0;top:0;width:800px;height:760px}
+#dc-art text {font:italic 46px KaTeX_Math,serif;text-anchor:middle;fill:#fff7dd;paint-order:stroke;stroke:#103b46;stroke-width:7;stroke-linejoin:round}
+#dc-art .dc-name {font:40px "Noto Serif CJK SC",serif}
+.dc-copy {position:absolute;left:804px;top:55px;width:780px}
+#dc-tag {font:27px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:4px;color:#366963}
+.reveal #dc-title {font:700 75px/1.43 "Noto Serif CJK SC",serif;letter-spacing:4px;color:#103746;margin:14px 0 24px}
+.dc-step {display:none}
+.disc-lab[data-step="0"] .dc-step:nth-child(3),
+.disc-lab[data-step="1"] .dc-step:nth-child(4),
+.disc-lab[data-step="2"] .dc-step:nth-child(5),
+.disc-lab[data-step="3"] .dc-step:nth-child(6),
+.disc-lab[data-step="4"] .dc-step:nth-child(7) {display:block}
+.reveal .dc-step h3 {font:700 44px/1.5 "Noto Serif CJK SC",serif;color:#a33b23}
+.dc-step p {margin:16px 0}
+#dc-in,#dc-cf,#dc-law,#dc-track,#dc-question {color:#006058}
+#dc-controls,#dc-vote,#dc-views {display:flex;align-items:center;gap:20px}
+#dc-controls {position:absolute;left:68px;top:774px}
+#dc-time {width:370px;accent-color:#ae4226;cursor:ew-resize}
+.disc-lab button {border:2px solid #16565b;border-radius:5px;font:40px/1.5 "Noto Serif CJK SC",serif;color:#134c53;background:transparent;padding:2px 20px;cursor:pointer}
+.disc-lab button:hover,.disc-lab button[aria-pressed=true] {background:#114653;color:#ffefc7}
+#dc-views {position:absolute;top:654px;display:none}
+.disc-lab:is([data-step="1"],[data-step="2"],[data-step="4"]) #dc-views {display:flex}
+#dc-key {position:absolute;top:740px;font:40px/1.4 "Noto Serif CJK SC",serif;color:#624832}
+.disc-lab[data-step="3"] :is(#dc-controls,#dc-art>g>circle[r="21"],#dc-art>g>circle[r="14"]) {display:none}
