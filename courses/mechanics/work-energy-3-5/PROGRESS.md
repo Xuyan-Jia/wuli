@@ -67,3 +67,14 @@
 5. 末步默认临界，用时间滑块回看撤力后的运动。压力滑块比较不同初态，时间轴按各次试验终止时刻归一化。接触期间 x = −(F/k)cos(ωt)，ω = √(k/m₁)。未超临界时演示至上板首次到顶，超临界时只到首次 N = 0，此时上板仍有上行速度，此后下板离地。下方色条表示支持力，满幅 70 N。图按示例参数示意，忽略板厚对位移测量的影响。
 
 参考 [俄克拉荷马大学力学题](https://www.ou.edu/content/dam/cas/physics-astronomy/documents/students/graduate/qualifiers/CSMFall2015.pdf#page=4)、[OpenStax 振动能量](https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion)、[双物块弹簧视频](https://www.youtube.com/watch?v=Jk9mYVAGHGk) 和 [PhET 弹簧交互](https://phet.colorado.edu/en/simulations/masses-and-springs)。借鉴 [MoMA 馆藏 Albers《Silent Hall》](https://www.moma.org/collection/works/79438/) 的嵌套色域构图，用重复方框衬出中心弹簧。插图、运动和读数均为原创代码，无联网依赖。
+
+## P07 章末回望 · 摆到最低点时
+
+本页是原课件第 73 页之后的章末整合，呼应章节入口与 §3.3 P01。只用一个摆球，不增加独立计算题。设悬点固定，轻绳不可伸长，摆球为质点，取地面惯性系。前三步无耗散，末步比较不同耗散量所对应的回升高度。
+
+1. 从左侧偏角 60° 处静止释放。等时虚影用 θ″ = −10 sin θ、步长 1 ms 的半隐式欧拉法计算，每 50 ms 取样，最后一枚实心球另标最低点。请先预测重力的功率是否在速率最大处也最大。
+2. 绳的拉力不做功。对摆球应用动能定理，重力自 A 起累计做功在 O 点最大，此刻重力与速度垂直，瞬时功率为零。箭头只示方向，不是受力图。
+3. 摆长 1 m、球质量 1 kg、g = 10 m/s²。摆角由左至右递增，滑块按位置取样。以 O 为势能零点，累计功为 10(cos θ − 1/2) J，重力瞬时功率为 −mgv sin θ。试选 −30° 和 +30°，累计功均为 3.66 J，瞬时功率分别为 +13.53 W 和 −13.53 W。端点与最低点功率均为零，原因不同。
+4. 保持同一释放高度和参数，改变从释放到对侧首次转折时机械能的耗散量，占初始 5 J 的比例。假设所选系统孤立，且没有剩余的宏观气流动能等其他能量变化。比较不同情形的终点，不预设阻力规律。以 20% 为例，内能增加 1 J，回升 40 cm。把耗散调回零，B 与 A 等高，回答章节入口问题。
+
+参考 [PhET 单摆实验](https://phet.colorado.edu/en/simulations/pendulum-lab/)、[爱荷华州立大学演示](https://learning.physics.iastate.edu/bowling-ball-pendulum)、[Sprott 摆球视频](https://www.youtube.com/watch?v=zBcqS9mDifk) 和 [OpenStax 功与功率](https://openstax.org/books/university-physics-volume-1/pages/7-key-equations)。将 [Abbott 的波形摄影](https://www.moma.org/collection/works/45218) 的轨迹表现和 [广重的月夜版画](https://www.metmuseum.org/art/collection/search/56677) 的远近层次用于等时摆影与湖岸构图。背景和物理图均由本页原创代码绘制，无在线媒体依赖。

@@ -1,0 +1,17 @@
+#we-3-5-07{background:#fcf4e4;color:#14364c;font:40px/1.47 Georgia,"Noto Serif CJK SC",serif}
+#we-3-5-07 .arc-plate{width:900px;height:900px;background:radial-gradient(ellipse at 38% 54%,#153f50,#081b31 78%)}
+#we-3-5-07 .arc-plate>svg{display:block;width:900px;height:900px;max-height:none;max-width:none;margin:0}
+#we-3-5-07 .arc-copy{position:absolute;left:944px;top:46px;width:612px}
+#we-3-5-07 header{display:flex;justify-content:space-between;font:30px/1.5 "Noto Sans CJK SC",sans-serif;border-bottom:2px solid #739499;padding-bottom:13px}
+#we-3-5-07 h1{font-size:58px;color:#123c55;margin:24px 0}
+#we-3-5-07 p,#we-3-5-07 article>div{margin:15px 0;text-wrap:pretty}
+#we-3-5-07 .katex{font-size:1.05em}
+#we-3-5-07 article>div{color:#a43519}
+#we-3-5-07 .arc-key,#we-3-5-07 label{display:block;border-top:2px solid #729099;color:#04605b;padding-top:16px}
+#we-3-5-07 input{width:100%;margin:10px 0;height:46px;accent-color:#ac3b19;cursor:pointer}
+#we-3-5-07 text{font:42px Georgia,"Noto Serif CJK SC",serif;fill:#fff0ce;text-anchor:middle;paint-order:stroke;stroke:#0b243a;stroke-width:6;stroke-linejoin:round}
+#we-3-5-07 label{display:flex;justify-content:space-between}
+#we-3-5-07 article,#we-3-5-07:not([data-arc="1"]) #arc-vectors,#we-3-5-07:not([data-arc="3"]) #arc-drop,#we-3-5-07[data-arc="1"] #arc-origin,#we-3-5-07:not([data-arc="0"]) #arc-ghosts{display:none}
+#we-3-5-07[data-arc="0"] article:nth-child(2),#we-3-5-07[data-arc="1"] article:nth-child(3),#we-3-5-07[data-arc="2"] article:nth-child(4),#we-3-5-07[data-arc="3"] article:nth-child(5){display:block}
+#we-3-5-07 article:last-child input{margin:2px 0;height:38px}
+#we-3-5-07[data-arc="2"] #arc-horizon{display:none}
