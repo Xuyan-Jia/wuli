@@ -29,3 +29,10 @@
 - 配套课件第 62–65 页。参考[水平棒释放问题](https://www.youtube.com/watch?v=qm8_Themupk)、[北京大学刚体转动实验](https://www.youtube.com/watch?v=kuZCAiS4K90)和 [PhET 摆实验](https://www.compadre.org/portal/items/detail.cfm?ID=8229)。让学生先比较点距，再用力矩积分和质心降高分别求重力功。回放时最低点公式固定，箭头随瞬时速度变化。
 - 参考 [Edgerton 双闪摄影](https://www.metmuseum.org/art/collection/search/281773) 和 [Müller-Brockmann 音乐会海报](https://www.moma.org/collection/works/6239)，用同心圆弧和两组等时曝光点对照两个半径的运动。SVG 原创，无外部媒体。
 - 理想细棒由水平静止释放，角速度平方为 3g sinθ / ℓ。用 θ = u² 消去时间积分起点的奇性，2048 段中点积分反查角度。12 等时段，4 秒为演示时长，非实测时间。两速度矢量同尺度，均沿切线。
+
+## P06 · 竖直的细棒，松手就会倒吗？
+
+- 配套课件第 66–68 页。保留转动定律与能量法，把初始扰动具体化为偏角，从静止释放。对固定的正角度取单侧极限，区分不稳定平衡和偏离后的运动。
+- 参考[倒立摆视频](https://www.youtube.com/watch?v=S_wGvZY3pFg)、[倒立摆平衡游戏](https://www.cs.colostate.edu/~anderson/code/pole-tcl.html)及 [myPhysicsLab 单摆](https://www.myphysicslab.com/pendulum/pendulum-en.html)。保留初始条件对比与慢放，固定底座，用均匀杆的转动惯量。0° 时显示静止，不虚构倒下时间。
+- 视觉取意 [Calder《Spider》](https://www.moma.org/collection/works/81431) 的支点与悬臂关系，以及[古根海姆康定斯基展览](https://www.guggenheim.org/wp-content/uploads/2021/10/guggenheim-press-kit-vasily-kandinsky-around-the-circle-20211005.pdf)的圆与线。原创 SVG，红点仅标棒端，内弧为质心轨迹。
+- 用 θ = θ₀ + u² 消除时间积分的起点奇性。2048 区间中点积分，按模型时间反查角度。计算只到第一次水平，四倍慢放。
