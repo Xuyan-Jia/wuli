@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./chain.css">
   <link rel="stylesheet" href="./cone.css">
   <link rel="stylesheet" href="./capstan.css">
+  <link rel="stylesheet" href="./pickup.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -866,6 +867,85 @@
         <p id="cp-live" aria-live="polite"></p>
         <p id="cp-verdict"></p>
         <p id="cp-static">静止时，静摩擦力未必达到最大值。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="dyn-2-3-11" data-background-color="#201c32" aria-label="从地上提起一条链">
+  <div class="pick-lab" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <svg id="pk-plate" viewBox="0 0 760 720" role="img" aria-label="金色链段向上运动，银色链段静止，地面交界处的链环依次被提起">
+      <defs>
+        <linearGradient id="pk-gold" x1="0" x2="1" y2=".28">
+          <stop stop-color="#a34e21"/><stop offset=".21" stop-color="#fff2bb"/><stop offset=".49" stop-color="#ed9538"/><stop offset=".76" stop-color="#ffe698"/><stop offset="1" stop-color="#c56325"/>
+        </linearGradient>
+        <linearGradient id="pk-silver" x1="0" x2=".6" y2="1">
+          <stop stop-color="#8d87aa"/><stop offset=".35" stop-color="#f0e8ff"/><stop offset=".68" stop-color="#a59bbd"/><stop offset="1" stop-color="#565579"/>
+        </linearGradient>
+        <linearGradient id="pk-floor" x2="1" y2="0">
+          <stop stop-color="#16172b"/><stop offset="1" stop-color="#16172b" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="pk-glow">
+          <stop stop-color="#ffb361" stop-opacity=".48"/><stop offset="1" stop-color="#ec8352" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path d="M0 604H760V720H0Z" fill="url(#pk-floor)"/>
+      <path d="M0 604H760" stroke="#ab98ba" stroke-width="2"/>
+      <ellipse cx="254" cy="643" rx="222" ry="42" fill="#0e0e21"/>
+      <g id="pk-pile"></g>
+      <g id="pk-moving"></g>
+      <g id="pk-info"></g>
+    </svg>
+    <div id="pk-controls" data-no-advance data-prevent-swipe>
+      <button id="pk-play">上提</button>
+      <input id="pk-seek" type="range" min="0" max="900" value="500" aria-label="提起高度，单位为毫米">
+      <output id="pk-x"></output>
+    </div>
+    <div class="pk-copy">
+      <div id="pk-tag">§ 2.3　牛顿运动定律的应用</div>
+      <h2 id="pk-title">从地上提起一条链</h2>
+      <div class="pk-step">
+        <h3 id="pk-ask">只算已经离地的那一段，够吗？</h3>
+        <p id="pk-model">均匀柔链松放在地面，线密度为 \(\lambda\)。<br>从静止开始，以恒定加速度 \(a\) 上提。</p>
+        <p id="pk-assume">离地段竖直运动，余链静止。<br>忽略地面对起链处的额外推力。</p>
+        <p id="pk-goal">提起高度为 \(x\) 时，拉力 \(F\) 有多大？</p>
+      </div>
+      <div class="pk-step">
+        <h3 id="pk-system">把整条链选作研究对象</h3>
+        <p id="pk-sign">取向上为正。地面的支持力抵消了<br>静止部分的重力。</p>
+        <p id="pk-ext">\(\displaystyle\sum F_y=F-\lambda xg\)</p>
+        <p id="pk-motion">只有离地的部分有动量。</p>
+        <p id="pk-p">\(p_y=(\lambda x)v\)</p>
+        <p id="pk-mass">整条链质量不变，离地段越来越长。</p>
+      </div>
+      <div class="pk-step">
+        <h3 id="pk-why">动量为什么增加？</h3>
+        <p id="pk-law">\(\displaystyle F-\lambda xg=\frac{\mathrm d}{\mathrm dt}(\lambda xv)\)</p>
+        <p id="pk-split">\(\displaystyle\frac{\mathrm dp_y}{\mathrm dt}=\lambda x a+\lambda v^2\)</p>
+        <p id="pk-old">\(\lambda x a\)　已离地的链段继续加速。</p>
+        <p id="pk-new">\(\lambda v^2\)　新离地的链环从静止变到 \(v\)。</p>
+        <p id="pk-rate">单位时间提起的质量为 \(\lambda v\)。</p>
+      </div>
+      <div class="pk-step">
+        <h3 id="pk-three">系数 3 从哪里来？</h3>
+        <p id="pk-sum">\(F=\lambda xg+\lambda xa+\lambda v^2\)</p>
+        <p id="pk-kin">由静止匀加速上提，\(v^2=2ax\)。</p>
+        <p id="pk-sub">\(F=\lambda xg+\lambda xa+2\lambda xa\)</p>
+        <p id="pk-answer">\(F=\lambda x(g+3a)\)</p>
+        <p id="pk-check">在同一高度，起链所需的额外拉力<br>是已离地链段加速所需拉力的两倍。</p>
+      </div>
+      <div class="pk-step">
+        <h3 id="pk-transfer">匀速上提，只需托住离地段吗？</h3>
+        <p id="pk-given">比较同一高度、同一速率的两个瞬间。<br>\(x=0.50\,\mathrm m,\quad v=2.0\,\mathrm{m/s}\)</p>
+        <p id="pk-constants">\(\lambda=1.0\,\mathrm{kg/m},\quad g=9.8\,\mathrm{m/s^2}\)</p>
+        <div id="pk-options" data-no-advance data-prevent-swipe>
+          <button>匀加速上提</button><button>匀速上提</button>
+        </div>
+        <p id="pk-result"></p>
+        <p id="pk-explain"></p>
       </div>
     </div>
   </div>
