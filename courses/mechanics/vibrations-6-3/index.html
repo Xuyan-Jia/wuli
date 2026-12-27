@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./envelope.css">
   <link rel="stylesheet" href="./meters.css">
   <link rel="stylesheet" href="./driver.css">
+  <link rel="stylesheet" href="./response.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -327,6 +328,54 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 125 页图 6.18、式（6.26），参考课件第 64 页。模拟的水平轨道光滑，介质静止，m=1 kg，k=16 N/m，μ=1 N·s/m，取向右为正。按钮切换整次实验的记录；红线为外加驱动力，青线为位移。无驱动与持续驱动使用相同的初态。6 秒时外力从 1 N 跳至 0，未施加冲量，所以加速度突变 −1 m/s²。方程中 f 为单位质量所受驱动力的幅值，量纲是加速度。下一页将拆分瞬态与稳态。</aside>
+</section>
+<section id="mv-6-3-06" data-background-color="#0e1b30" data-beat="0">
+  <header>§ 6.3.2　受迫振动　 /　瞬态与稳态</header>
+  <h1>起点不同，最后谁决定振动的节奏？</h1>
+  <div id="rs-law">\(F=F_0\cos\omega t\)</div>
+  <svg id="rs-plot" viewBox="0 0 1500 435" role="img" aria-label="两次静止释放的位移记录、瞬态和稳态分解、位移差及驱动力与稳态位移的周期对照">
+    <defs>
+      <linearGradient id="rs-fade"><stop stop-color="#80d9ff" stop-opacity=".28"/><stop offset="1" stop-color="#80d9ff" stop-opacity=".02"/></linearGradient>
+      <filter id="rs-glow" x="-10%" width="120%" y="-35%" height="170%"><feGaussianBlur stdDeviation="5"/></filter>
+    </defs>
+    <g id="rs-axes"></g><g id="rs-curves"></g><g id="rs-probe"></g>
+  </svg>
+  <div id="rs-panel">
+    <div>
+      <div><h2>同一振子，同一驱动力</h2>
+        <p><span class="rs-a">甲从 +8 cm</span>、<span class="rs-b">乙从 −8 cm</span> 静止释放。</p>
+        <p>两次实验只改变初始位移。</p></div>
+      <div><h2>两条曲线为什么渐渐重合？</h2>
+        <div id="rs-scan" data-no-advance><button id="rs-play">播放</button><input type="range" id="rs-time" min="0" max="1200" value="0" aria-label="时刻，单位为百分之一秒"><button id="rs-zero">复位</button></div>
+        <p id="rs-read"></p></div>
+    </div>
+    <div>
+      <div><h2>总位移等于瞬态与稳态之和</h2>
+        <p>\(x=\) <span class="rs-b">\(x_1\)</span> \(+\) <span class="rs-c">\(x_2\)</span></p>
+        <div id="rs-start" data-no-advance><button data-release="1">甲　+8 cm</button><button data-release="-1">乙　−8 cm</button></div></div>
+      <div><p class="rs-b">瞬态　\(x_1=C e^{-nt}\cos(\omega' t+\alpha)\)</p>
+        <p class="rs-c">稳态　\(x_2=A\cos(\omega t-\varphi)\)</p>
+        <p>切换初态，哪一项保持不变？</p></div>
+    </div>
+    <div>
+      <div><h2>两式相减，驱动力抵消</h2>
+        <p>令 \(\Delta x=x_{\text{甲}}-x_{\text{乙}}\)，则</p>
+        <p>\(\Delta\ddot x+2n\Delta\dot x+\omega_0^2\Delta x=0\)</p></div>
+      <div><h2>初态造成的差异逐渐衰减</h2>
+        <p>有阻尼时，\(\Delta x\to 0\)。</p>
+        <p>稳态的振幅和相位滞后都与初态无关。</p></div>
+    </div>
+    <div>
+      <div><h2>稳态与驱动力同频</h2>
+        <p>固定 \(\omega_0=4\,\mathrm{rad/s}\)，改变驱动周期。</p>
+        <div id="rs-period" data-no-advance><button data-period="2">2 s</button><button data-period="3">3 s</button></div></div>
+      <div><h2>同频，峰值却有先后</h2>
+        <p>\(x_2=A\cos(\omega t-\varphi)\)</p>
+        <p id="rs-delay"></p></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 125 页式（6.27）、（6.28），原课件第 65 页。沿用上页 m=1 kg、k=16 N/m、μ=1 N·s/m，F₀=1 N，前三步驱动角频率 π rad/s。初速度均为零。瞬态是齐次方程通解，本例欠阻尼，ω′=√(ω₀²−n²)。稳态是周期特解，从起始时刻就存在于分解中。第三步曲线偶然过零不等于两种状态相同，虚线给出位移差的包络。n 正且劲度系数为正时，临界与过阻尼的齐次解也趋于零。最后一步以各自幅值归一化，仅比较周期和相位；横线标出一个周期，金色窄带标出两种峰值的时间差。下一页研究振幅和相位滞后怎样随频率变化。</aside>
 </section>
 </div></div>
 <script type="module" src="./lesson.js"></script>

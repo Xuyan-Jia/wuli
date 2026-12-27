@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P10、§6.3 P01–P05 已制作。下一页依据教材第 125 页式（6.27）和原课件第 65 页区分瞬态与稳态，研究稳态频率由谁决定。
+§6.1 P01–P24、§6.2 P01–P10、§6.3 P01–P06 已制作。下一页依据教材第 125 页图 6.19 和式（6.29）用旋转矢量法求稳态振幅与相位滞后。
 
 ## 对照资料
 
@@ -279,3 +279,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 125 页图 6.18、式（6.26），课件第 64 页。相同初始位移和速度下比较无驱动、持续驱动、6 秒撤力。红色记录外加力，青色记录位移。接通时刻为 t=0，撤力后用撤力瞬间的位移和速度作齐次解初态。强调角频率记号的改变：本页 ω 表示驱动，ω₀ 表示系统固有角频率。运动方程、受迫振动定义和撤力后的运动构成本页重点。
 
 参考 [MIT 受迫振动课程](https://www.ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/part-i-mechanical-vibrations-and-waves/lecture-3/)、[教学视频](https://www.youtube.com/watch?v=j1ADxLi1wYg)、[PhET 共振实验](https://phet.colorado.edu/en/simulations/resonance) 和 [四川师范大学共振演示](https://phy.sicnu.edu.cn/p/9/?StId=st_app_news_i_x638451824710345381)。借鉴英国科学博物馆馆藏[记纹鼓](https://collection.sciencemuseumgroup.org.uk/objects/co114439/kymograph-mounted-on-a-trolley-and-powered-by-mains-electricity-kymograph)及[机械地震仪](https://collection.sciencemuseumgroup.org.uk/objects/co54021/five-photographs-of-cambridge-mechanical-seismograph)的纸带记录方式，以同一时标读出因果变化。自绘 SVG 和解析模型，无外部媒体依赖。
+
+## §6.3 P06　起点不同，最后谁决定振动的节奏？
+
+教材第 125 页式（6.27）、（6.28），参考课件第 65 页。甲组复现上页持续驱动，乙组改在 −8 cm 静止释放。分解出衰减的齐次解与周期特解，再用两式相减说明初态影响为什么消失。初始条件不改变稳态振幅或相位滞后。最后固定系统参数，单独比较驱动周期为 2 s 与 3 s 时的归一化稳态响应，金色窄带表示峰值滞后。受迫振动刚开始时，稳态项已经存在于解的分解中。
+
+参考[弗吉尼亚大学不同初态实验](https://galileo.phys.virginia.edu/classes/109N/more_stuff/Applets/DampedDrivenOsc/dampdriv__2.html)、[MIT 瞬态演示](https://www.youtube.com/watch?v=FCFpaKcpuXQ)、[交互振子实验](https://scitura.de/en/physics/oscillations-and-waves/driven-oscillation-resonance/) 和 [Exploratorium 绘图仪](https://www.exploratorium.edu/exhibits/harmonograms)。借鉴同步描迹和差值跟踪方法，以蓝、绿、金三轨展示分解。曲线与读数由解析解生成，无外部媒体依赖。
