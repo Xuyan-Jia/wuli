@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./stroke.css"><link rel="stylesheet" href="./vacuum.css"></head>
+<link rel="stylesheet" href="./stroke.css"><link rel="stylesheet" href="./vacuum.css"><link rel="stylesheet" href="./chain.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-10-01" data-frame="0">
@@ -132,4 +132,59 @@
 </div>
 <div id="ve-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">精简版第77页。A 为气体对外做功，压缩时 A_in=−A。滑块用于回看从 2V₀ 压到 V₀ 的各个平衡态。气体压回后可无代价插回隔板、复位活塞，忽略机械装置的损耗。若存在消除自由膨胀全部影响的逆过程，可将其接在从 V₀ 到 2V₀ 的可逆等温膨胀之后，构成单热源取热全做功的循环。动画为无相互作用粒子在刚壁间的弹性反射示意，不用于模拟碰撞弛豫时间。</aside>
+</section>
+<section id="th-8-10-03" data-frame="0">
+<div id="ch-tag">§ 8.10　可逆与不可逆过程　 /　不可逆性的联系</div>
+<h1 id="ch-title">如果自由膨胀能无代价地倒转呢？</h1>
+<svg id="ch-plot" viewBox="0 0 750 500" role="img" aria-label="从低温热库经气体向搅拌器传递能量的反证。末步只剩低温热库向高温热库传热。">
+<defs>
+<linearGradient id="ch-c" x2="0" y2="1"><stop stop-color="#baf4e7"/><stop offset="1" stop-color="#62bfcc"/></linearGradient>
+<linearGradient id="ch-h" x2="0" y2="1"><stop stop-color="#ffda8d"/><stop offset="1" stop-color="#f68559"/></linearGradient>
+<pattern id="ch-wave" width="56" height="15" patternUnits="userSpaceOnUse"><path d="M0 8Q14 -4 28 8T56 8" fill="none" stroke="#fff" opacity=".38" stroke-width="2"/></pattern>
+</defs>
+<g font-size="35" text-anchor="middle" fill="#fff5df">
+<path fill="url(#ch-c)" d="M8 275H254V474H8Z"/>
+<path fill="url(#ch-h)" d="M496 275H742V474H496Z"/>
+<path fill="url(#ch-wave)" d="M8 275H254V370H8ZM496 275H742V370H496Z"/>
+<g fill="#142e39"><text x="131" y="405">低温热库</text><text x="131" y="451" font-size="40">300 K</text>
+<text x="619" y="405">高温热库</text><text x="619" y="451" font-size="40">400 K</text></g>
+<g class="ch-machine">
+<path d="M131 275V135Q131 110 156 110H269" stroke="#a8e2d8" stroke-width="11" fill="none"/>
+<path fill="#a8e2d8" d="M255 91L287 110L255 129Z"/>
+<text x="166" y="79" fill="#aceade">吸热 Q</text>
+<circle cx="375" cy="110" r="86" fill="#112e39" stroke="#fff5df" stroke-width="3"/>
+<text x="375" y="101">气体</text><text id="ch-state" x="375" y="150" fill="#ffcb88">膨胀</text>
+<g id="ch-output">
+<path d="M463 110H599" stroke="#ffbe75" stroke-width="11"/>
+<path fill="#ffbe75" d="M580 91L612 110L580 129Z"/>
+<text x="563" y="79" fill="#ffce8a">做功 A</text>
+<g id="ch-wheel">
+<path d="M619 110V331" stroke="#112c34" stroke-width="15"/>
+<path d="M619 110V331" stroke="#ffe7b9" stroke-width="6"/>
+<circle cx="619" cy="110" r="12" fill="#ffca84"/>
+<g id="ch-blade" fill="#1c4150"><path d="M619 321Q526 278 532 327Q537 353 619 331Q712 374 706 325Q701 299 619 321"/></g>
+<path d="M552 302C489 330 600 375 686 347" fill="none" stroke="#813823" stroke-width="4"/>
+<path d="M675 340L698 343L682 358" fill="#813823"/>
+</g></g>
+<g id="ch-return" fill="#ffcc89"><path d="M315 170L240 238V267" fill="none" stroke="#ffcc89" stroke-width="7"/><path d="M226 254H254L240 275Z"/><text x="62" y="237">放热 Q</text><text x="375" y="271">净功为零</text><text x="375" y="358">净热量</text><text x="375" y="412">为零</text></g>
+</g>
+<g id="ch-net">
+<text x="375" y="107" font-size="42">气体和装置均已复原</text>
+<text x="131" y="240" fill="#a8e2d8" font-size="42">−1.73 kJ</text><text x="619" y="240" fill="#ffbe75" font-size="42">+1.73 kJ</text>
+<path d="M254 369H452V351L496 378L452 405V387H254Z" fill="#fff5df"/>
+<text x="375" y="341" font-size="44" font-style="italic">Q</text></g>
+</g></svg>
+<div id="ch-copy">
+<div><h2>先让气体对外做功</h2><p>1 mol 理想气体在 300 K 下可逆等温膨胀，体积从 \(V_0\) 增至 \(2V_0\)。</p><p>内能不变，吸收的热量全部转化为功。</p><p class="eq">\(Q=A=nRT\ln 2\approx 1.73\,\mathrm{kJ}\)</p></div>
+<div><h2>怎样让气体回到初态？</h2>
+<div id="ch-switch"><button>等温压缩</button><button>假想逆过程</button></div>
+<div id="ch-real"><p>可逆等温压缩恰好用完所得的功，气体把同样多的热量放回低温热库。</p><p class="eq">循环净功为零。</p></div>
+<div id="ch-ideal"><p>假设气体能自行缩回原体积，温度不变，也不影响外界。</p><p>气体回到初态，功却保留了下来。</p><p class="eq">从单一热库吸热，全部变为功。</p></div></div>
+<div><h2>假想复原后，用所得的功搅拌</h2><p>让桨叶在高温热库中转动。液体的黏滞摩擦使有序运动逐渐消失。</p><p>液体静止后，热库内能增加多少？</p><p class="eq">\(\Delta U_{\mathrm{高}}=A=1.73\,\mathrm{kJ}\)</p></div>
+<div><h2>消去复原的部分</h2><p>气体回到了初态，搅拌器也已停下，外界没有净功输入。</p><p>唯一的结果是 1.73 kJ 的能量从低温热库传到了高温热库。</p><p class="eq">这违反了克劳修斯表述。</p></div>
+</div>
+<div id="ch-nav"><button>膨胀</button><button>复原</button><button>搅拌</button><button>净结果</button></div>
+<div id="ch-foot"><p>此时气体的体积变了。仅凭这一步，能否说它违反了热力学第二定律？</p><p>比较两条返回路径，看看气体复原后还剩多少功。</p><p>搅拌时，能量以功的形式传入高温热库。黏滞耗散发生在热库内部。</p><p>若自由膨胀能无代价地倒转，热传导也能无代价地倒转。因此，自由膨胀不可逆。</p></div>
+<div id="ch-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">精简版第78页。沿用上页的理想气体。把膨胀功暂存于理想储能装置，忽略传动损耗。第一步气体状态已变，不能据此判违例。第二步默认展示反证假设，可点等温压缩核对真实代价；继续放映沿假想路径。假想循环已经违反开尔文表述。再让储能装置复位，功全部耗散在高温热库中，两个热库的变化恰与直接热传导相反。反过来，若允许无代价逆传热，可用它送回热机排出的废热，净效果就是单热源取热全部做功（见 §8.9）。所得功又能等温压回自由膨胀后的气体，向同一热库归还所取热量。说明三种不可逆性相互制约。</aside>
 </section></div></div><script type="module" src="./stroke.js"></script></body></html>

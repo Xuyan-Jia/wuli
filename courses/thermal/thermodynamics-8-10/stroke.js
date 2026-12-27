@@ -47,3 +47,6 @@ sync();
 
 import {bindVacuum} from "./vacuum.js";
 bindVacuum(deck);
+
+import {bindChain} from "./chain.js";
+bindChain(deck);

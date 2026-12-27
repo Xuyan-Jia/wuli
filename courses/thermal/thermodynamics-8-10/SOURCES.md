@@ -7,3 +7,12 @@
 精简版第77页，1 mol、300 K，R 取 8.314 J/(mol·K)。原创 SVG 与刚壁反射动画。
 - [MIT 自由膨胀和等温膨胀的区别](https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node33.html)、[焦耳膨胀视频](https://www.youtube.com/watch?v=T2Nuxralkj8) 和 [Wolfram 元胞自动机](https://demonstrations.wolfram.com/JouleFreeExpansionBasedOnABlockCellularAutomaton/) 启发粒子演示与回程比较。
 - [焦耳膨胀图版](https://commons.wikimedia.org/wiki/File:JouleExpansion.svg) 启发双室构图，延用本节黄铜剖面与青色粒子。
+
+## P03 不可逆性的联系
+
+精简版第 78 页，接第 77 页气体算例。图形、动画、分支比较为本页原创，无外部运行依赖。
+
+- [OpenStax 4.1](https://openstax.org/books/university-physics-volume-2/pages/4-1-reversible-and-irreversible-processes) 复原判据。
+- [Joule 装置图](https://commons.wikimedia.org/wiki/File:Joule_Apparatus.jpg) 与 [Joule 实验视频](https://www.youtube.com/watch?v=h72njPR_P2Q) 为轴、桨叶和液体耗散的参考。
+- [Carnot Heat Engine](https://openlyceum.github.io/CarnotHeatEngine/) 借鉴逐段检查循环状态的交互。
+- [Albers / Interaction of Color](https://whc.yale.edu/interaction-of-color-by-josef-albers) 深色底上以等大冷暖色域标记两个热库。
