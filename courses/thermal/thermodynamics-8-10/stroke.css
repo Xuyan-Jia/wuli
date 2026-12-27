@@ -1,0 +1,41 @@
+#th-8-10-01{background:#203943;color:#fff5df;font:38px/1.52 "Noto Serif CJK SC",serif}
+#st-tag,#st-title,#st-plot,#st-copy,#st-nav,#st-foot{position:absolute;left:82px}
+#st-tag{top:49px;font-size:30px;letter-spacing:3px;color:#a9ded5}
+#th-8-10-01 h1{top:103px;font:600 58px/1.32 "Noto Serif CJK SC",serif}
+#st-plot{top:222px;width:745px;font-family:KaTeX_Main,"Noto Serif CJK SC",serif}
+#st-copy{left:850px;top:225px;width:680px}
+#th-8-10-01 h2{font:600 43px/1.45 "Noto Serif CJK SC",serif;color:#ffbf70}
+#st-copy p,#st-switch{margin-top:24px}
+#st-copy .eq{font-size:41px;color:#acede3}
+#st-nav,#st-switch{display:flex;gap:18px}
+#st-nav{top:730px;left:129px}
+#th-8-10-01 button{background:transparent;border:2px solid #97c3c3;border-radius:5px;padding:6px 24px;color:#fff5df;font:33px/1.35 system-ui;cursor:pointer}
+#th-8-10-01 button[aria-pressed=true]{background:#a8e2d8;color:#102e3c}
+#th-8-10-01 button:hover{outline:2px solid #ffbf70;outline-offset:3px}
+#st-foot{top:807px;font-size:34px}
+#st-steps,#st-copy>div,#st-foot p{display:none}
+#st-pick{display:flex;gap:18px;margin-top:24px}
+#st-hint{color:#ffdb99;font-size:34px}
+#st-copy p{margin-top:20px}
+#st-nav{left:104px;top:740px}
+#st-plot{width:730px}
+#st-foot{font-size:33px}
+#th-8-10-01 #st-copy .eq{font-size:38px}
+#th-8-10-01[data-frame="0"] :is(#st-copy>div,#st-foot p):nth-child(1){display:block}
+#th-8-10-01[data-frame="1"] :is(#st-copy>div,#st-foot p):nth-child(2){display:block}
+#th-8-10-01[data-frame="2"] :is(#st-copy>div,#st-foot p):nth-child(3){display:block}
+#th-8-10-01[data-frame="3"] :is(#st-copy>div,#st-foot p):nth-child(4){display:block}
+
+#th-8-10-01[data-frame="2"] #st-copy p{margin-top:15px}
+#st-switch{margin-top:16px}
+
+#st-track{position:absolute;left:90px;top:632px;width:708px}
+#st-track div{display:flex;justify-content:space-between;font-size:29px;color:#b1dcd4}
+#st-slider{display:block;box-sizing:border-box;width:100%;height:36px;margin:0;accent-color:#ffb074;cursor:ew-resize}
+#st-slider:disabled{opacity:1;cursor:default}
+#st-copy p{margin-top:16px}
+#st-pick{margin-top:16px}
+#st-nav{top:733px}
+#st-foot{top:805px}
+#st-result{color:#ffcf92}
+#st-copy #st-hint{font-size:33px}

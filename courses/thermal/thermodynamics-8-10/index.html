@@ -1,10 +1,74 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§8.10 可逆与不可逆过程 · 悟理</title>
-<link rel="stylesheet" href="../thermodynamics/thermal.css"></head>
-<body class="pending"><article>
-<a class="back" href="../thermodynamics/index.html">←　热力学　/　章节目录</a>
-<p>§8.10　可逆与不可逆过程</p>
-<h1>一个过程足够慢，就一定可逆吗？</h1><div class="thought">设想一只带有滑动摩擦的活塞。缓慢推入再缓慢拉回，能让气体和外界同时恢复原状吗？</div>
-<footer>课前思考　·　课件待发布</footer>
-</article></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./stroke.css"></head>
+<body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="th-8-10-01" data-frame="0">
+<div id="st-tag">§ 8.10　可逆与不可逆过程　 /　活塞的往返</div>
+<h1 id="st-title">把活塞推得足够慢，过程就可逆吗？</h1>
+<svg id="st-plot" viewBox="0 0 800 445" role="img" aria-label="等温气缸剖面。拖动行程可观察活塞位置和累积的摩擦耗散。">
+<defs>
+<pattern id="st-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="10" height="10" fill="#b8945e"/><path d="M0 0V10" stroke="#ffe9b5" stroke-width="4"/></pattern>
+<linearGradient id="st-gold" x2="0" y2="1"><stop stop-color="#a5683e"/><stop offset=".25" stop-color="#ffdfa2"/><stop offset=".58" stop-color="#d6a567"/><stop offset="1" stop-color="#734936"/></linearGradient>
+<linearGradient id="st-gasfill" x2="0" y2="1"><stop stop-color="#276871"/><stop offset="1" stop-color="#122e40"/></linearGradient>
+</defs>
+<rect width="800" height="445" rx="8" fill="#132832"/>
+<g stroke="#85b5b1" fill="none" stroke-width="2">
+<path d="M310 93V47M530 93V47M310 62H530M325 55L310 62 325 69M515 55L530 62 515 69"/>
+</g>
+<g font-size="33" fill="#fff1cd">
+<text x="365" y="44">10 cm</text><text x="46" y="70">等温气缸</text>
+</g>
+<path d="M586 102H56V320H586" stroke="url(#st-hatch)" stroke-width="23" fill="none"/>
+<rect id="st-gas" x="68" y="114" height="194" fill="url(#st-gasfill)"/>
+<g id="st-atoms" fill="#b0f7e7"/>
+<g id="st-force" fill="#ffc197"><text x="613" y="110" font-size="31">摩擦力</text><path id="st-arrow" d="M610 134H708V122L739 141 708 160V148H610Z"/></g>
+<g id="st-move">
+<rect x="25" y="192" width="194" height="38" fill="url(#st-gold)"/>
+<rect x="0" y="114" width="60" height="194" rx="6" fill="url(#st-gold)"/>
+<path d="M12 118V304M48 118V304" stroke="#4d3526" stroke-width="6"/>
+<rect x="204" y="166" width="29" height="90" rx="8" fill="url(#st-gold)"/>
+<g id="st-rings" fill="#ff7e48"><rect y="109" width="60" height="10"/><rect y="303" width="60" height="10"/></g>
+</g>
+<path d="M310 88V336M530 88V336" stroke="#f2ecd4" stroke-width="2" stroke-dasharray="6 8" opacity=".7"/>
+<g font-size="36" fill="#f8ecd4"><text x="44" y="400">累计摩擦耗散</text><text id="st-energy" x="614" y="403" font-size="47" fill="#ffc17f"/></g>
+<rect x="293" y="373" width="283" height="26" fill="#36515b"/>
+<rect id="st-meter" x="293" y="373" height="26" fill="#ff9257"/>
+<path d="M434.5 368V404" stroke="#132832" stroke-width="3"/>
+</svg>
+<div id="st-track" data-no-advance>
+<input id="st-slider" type="range" min="0" max="20" step="0.5" value="0" aria-label="查看往返过程，累计路程，单位厘米">
+<div><span>起点</span><span>压缩终点</span><span>回到原位</span></div>
+</div>
+<div id="st-copy">
+<div><h2>先预测，再拖动行程</h2>
+<p>理想气体与恒温热源接触。<br>缓慢压缩气体，再让它缓慢膨胀，直到活塞回到原位。</p>
+<p>若滑动摩擦力恒为 5 N，<br>往返两程的摩擦功会抵消吗？</p>
+<div id="st-pick" data-no-advance><button>会抵消</button><button>不会抵消</button></div>
+<p id="st-hint" aria-live="polite"></p></div>
+<div><h2>压缩时，摩擦力向右</h2>
+<p>活塞向左移动 10 cm。<br>摩擦力与位移反向，做负功。</p>
+<p class="eq">\(A_{\rm f}=-fs=-0.50\,\mathrm J\)</p>
+<p>这部分机械能转化为内能，最终以热量传给恒温热源。</p></div>
+<div><h2>回程时，摩擦力也反向了</h2>
+<p>活塞向右，摩擦力向左。<br>这一程摩擦力仍做负功。</p>
+<p class="eq">\(A_{\rm f,\text{总}}=-2fs=-1.00\,\mathrm J\)</p>
+<p>气体回到初态，但外界有变化。<br>外界消耗了 1 J 机械能，<br>恒温热源净吸热 1 J。</p></div>
+<div><h2>还要看外界能否同时复原</h2>
+<p>若逆过程能按相反顺序经过原来的每个状态，并使系统和外界都恢复原状，正过程就可逆。</p>
+<div id="st-switch" data-no-advance><button>有摩擦</button><button>无摩擦</button></div>
+<p class="eq" id="st-result" aria-live="polite"></p></div>
+</div>
+<div id="st-foot"><p>滑块可回看任意时刻。向左拖动是回看记录，实际回程对应滑块的右半段。</p>
+<p>箭头表示压缩过程中活塞受到的摩擦力。滑动摩擦力大小不变，放慢速度仍有耗散。</p>
+<p>气体走完一圈，内能变化为零。外界的机械能损失不能靠活塞回到原位消除。</p>
+<p>可逆过程是理想极限，要求过程准静态，并且没有摩擦、有限温差传热等耗散。</p></div>
+<div id="st-nav" data-no-advance><button>预测</button><button>压缩</button><button>回程</button><button>判据</button></div>
+<div id="st-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">原课件第74–76页。系统取气体，判断整个操作还须考察活塞、热源和驱动装置。忽略静摩擦、活塞动能变化以及其他耗散，等温传热在无限小温差极限下进行。气体两程的体积功抵消，滑动摩擦力对活塞的功不抵消。若可无其他代价地消除耗散，就能只从单一热源吸热并全部转化为功。粒子只示意密度，滑块回看预设过程。</aside>
+</section></div></div><script type="module" src="./stroke.js"></script></body></html>
