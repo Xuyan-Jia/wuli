@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./tuner.css">
   <link rel="stylesheet" href="./plotter.css">
   <link rel="stylesheet" href="./orbit.css">
+  <link rel="stylesheet" href="./trace.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -517,6 +518,67 @@
   <div id="or-controls" data-no-advance><button id="or-play">播放</button><input id="or-time" aria-label="时间，以千分之一周期为单位" type="range" min="0" max="1000" value="0"><output id="or-read"></output><button id="or-reset">复位</button></div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 122–123 页图 6.13、6.14，参考课件第 49–51 页。φ 为横向初相减纵向初相，和参考课件的相位差符号相反。两振幅均为正。第一步反相时正方向沿左上，s 为有符号位移。第二步每次调参重置起点，先预测画圆的条件。第三步从最右或最左端向上出发，按初速度判断方向。第四步请学生找出形状相同、方向相反的两组椭圆，再比较 0 和 2π。图中每一条轨迹对应一个固定相位差。播放一周期用 6 秒。</aside>
+</section>
+<section id="mv-6-2-09" data-background-color="#10132b" data-beat="0">
+  <header>§ 6.2　谐振动的合成　 /　不同频率，相互垂直</header>
+  <h1>回到原点，就是一个周期吗？</h1>
+  <div id="lt-name">李萨如图形　<i>Lissajous</i></div>
+  <svg id="lt-plane" viewBox="-394 -303 788 606" role="img" aria-label="横、纵坐标分别为两个简谐振动的位移。金点表示质点，白箭头表示当前速度方向。">
+    <defs>
+      <linearGradient id="lt-silk" gradientUnits="userSpaceOnUse" x1="-300" x2="300"><stop stop-color="#ff97af"/><stop offset=".46" stop-color="#ffe4a8"/><stop offset="1" stop-color="#77e4ff"/></linearGradient>
+      <filter id="lt-soft" x="-30%" width="160%" y="-30%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+    <path d="M-310 -225H310V225H-310Z" fill="none" stroke="#7e819c" stroke-dasharray="4 7" stroke-width="2"/>
+    <path d="M-357 0H358l-14 -6m14 6l-14 6M0 262V-270l-6 14m6 -14l6 14" stroke="#a8a9c5" stroke-width="2" fill="none"/>
+    <text x="360" y="36">x</text><text x="16" y="-261">y</text>
+    <text id="lt-origin" x="-40" y="60">O</text>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path id="lt-guide" stroke="#888eb1" stroke-width="3" stroke-dasharray="6 9"/>
+      <path id="lt-haze" filter="url(#lt-soft)" stroke="url(#lt-silk)" opacity=".58" stroke-width="12"/>
+      <path id="lt-ink" stroke="url(#lt-silk)" stroke-width="5"/>
+      <path id="lt-start" stroke="#ffafbb" stroke-width="5" stroke-dasharray="9 9"/>
+      <path id="lt-vector" stroke="white" stroke-width="6"/>
+    </g>
+    <circle id="lt-point" r="11" fill="#ffd371" stroke="#11162b" stroke-width="4"/>
+  </svg>
+  <div id="lt-copy">
+    <div>
+      <h2>横向振两次，纵向振一次</h2>
+      <p>\(x=A\sin 2\omega t,\quad y=B\sin\omega t\)</p>
+      <p>\(f_x:f_y=2:1,\quad T_x:T_y=1:2\)</p>
+      <p>从原点向右上方出发。<br>经过 \(T_y/2\)，质点又回到原点。</p>
+      <p class="lt-key">此时，速度方向变了吗？</p>
+      <p class="lt-hint">粉色虚线为初速度方向，<br>白箭头为当前速度方向。</p>
+    </div>
+    <div>
+      <h2>位置相同，速度还要相同</h2>
+      <p>当 \(t=T_y/2\) 时，横向速度不变，<br>纵向速度由 \(B\omega\) 变为 \(-B\omega\)。</p>
+      <p>经过 \(T_y\)，两个分振动才首次<br>同时恢复初态。</p>
+      <p class="lt-key">\(T=2T_x=T_y\)</p>
+      <div data-no-advance><button id="lt-half">半程</button> <button id="lt-all">全程</button></div>
+    </div>
+    <div>
+      <h2>整数比与公共周期</h2>
+      <p>若 \(f_x:f_y=m:n\)，其中 \(m,n\) 是互质正整数，则最小公共周期为</p>
+      <p class="lt-key">\(T=mT_x=nT_y\)</p>
+      <p>取 \(f_x:f_y=3:2\)，令 \(\theta=2\pi t/T\)。</p>
+      <p>\(x=A\sin(3\theta+\varphi),\quad y=B\sin 2\theta\)</p>
+      <div id="lt-phases" data-no-advance>\(\varphi\)　<button>0</button> <button>π/8</button> <button>π/4</button></div>
+      <p>改变横向初相，观察轨迹的变化。</p>
+    </div>
+    <div>
+      <h2>若频率比是无理数呢？</h2>
+      <p>\(f_x:f_y=\sqrt{2}:1\)</p>
+      <p>假设存在公共周期 \(T\)，则</p>
+      <p>\(T=mT_x=nT_y\quad(m,n\in\mathbb N^+)\)</p>
+      <p>这要求 \(\sqrt{2}=m/n\)，矛盾。</p>
+      <p class="lt-key">运动永不周期性重复。</p>
+      <p class="lt-hint">图中最多描出纵向振动的 12 个周期。</p>
+    </div>
+  </div>
+  <div id="lt-controls" data-no-advance><button id="lt-play">重播</button><input type="range" id="lt-time" aria-label="描迹进度" min="0" max="1200" value="1200"><output id="lt-read"></output><button id="lt-back">复位</button></div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 123 页图 6.15，参考课件第 54 页。取 A、B、ω 均为正，屏幕按两轴相同的长度单位作图。第一步只描上半环，虚线预示后半环。第二步切换两次过原点的状态。第三步取纵向初相为零，横向初相改变时最小公共周期不变。π/4 时轨迹有折返点，速度为零时不画箭头。第四步用整数周期数反证，无理频率比的结论来自推导，有限时间的图像只作示意。播放时间按各步独立缩放。</aside>
 </section>
 </div></div>
 <script type="module" src="./scope.js"></script>

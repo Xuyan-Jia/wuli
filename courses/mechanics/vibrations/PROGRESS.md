@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P08 已制作。下一页建议进入教材第 123 页不同频率的正交振动合成与李萨如图形。
+§6.1 P01–P24、§6.2 P01–P09 已制作。下一页结合参考课件第 54 页研究近频正交振动、相位漂移与示波测频。
 
 ## 对照资料
 
@@ -235,3 +235,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 122–123 页图 6.13、6.14，原课件第 49–51 页。沿用教材的 φ=φx−φy，与原课件相反。先切换同相与反相，沿线测量有符号位移。再固定四分之一周期的相位差，调大纵向振幅直到轨迹成为圆。通过起点和初速度判断旋向，最后从九幅等幅示波图中寻找轨迹重合而旋向相反的配对。可暂停或逐时刻拖动。
 
 教学参考 [兰州大学示波器实验](https://phylab.lzu.edu.cn/pdf/sscl.pdf)、[GeoGebra](https://www.geogebra.org/m/vRA9prdc)、[蒙大拿州立大学示波演示](https://physics.montana.edu/demonstrations/video/3_oscillationsandwaves/demos/lissajousfiguresscope.html) 和 [圣安德鲁斯大学曲线交互](https://mathshistory.st-andrews.ac.uk/Curves/Lissajous/curvesapplet/)。参考[蓬皮杜中心馆藏示波图](https://www.centrepompidou.fr/en/ressources/oeuvre/cqELk7o) 与 [Buffalo AKG 馆藏电子图形](https://buffaloakg.org/artworks/p20244-oscillogram%C2%A0analog-grafik-d3-dance-electrons) 的光迹层次。所有轨迹由方程直接生成，无外链媒体依赖。
+
+## §6.2 P09　回到原点，就是一个周期吗？
+
+吴百诗上册第 123 页图 6.15、参考课件第 54 页。先沿频率比 2∶1 的上半环追问速度方向，再让学生比较两次过原点的状态。改用 3∶2，固定纵向初相，切换三个横向初相，区分轨迹形状和最小公共周期。以 √2∶1 收束，有限时长的描迹用于观察，非周期性由反证法给出。
+
+教学参考 [蒙大拿州立大学示波器视频](https://physics.montana.edu/demonstrations/video/3_oscillationsandwaves/demos/lissajousfiguresscope.html)、[MacTutor 交互曲线](https://mathshistory.st-andrews.ac.uk/Curves/Lissajous/curvesapplet/) 和 [Lissajous Explorer](https://c00lnerd.com/simulations/lissajous-explorer)。从[蓬皮杜中心 Oscillogrammes](https://www.centrepompidou.fr/en/ressources/oeuvre/ceE7Goz) 和 [Oscillion #18](https://www.ragnardigital.art/collection/oscillion-18) 借鉴暗场曝光与光线叠加。颜色按横坐标分布，速度方向由解析导数计算。全部为本地 SVG，无外部媒体依赖。
