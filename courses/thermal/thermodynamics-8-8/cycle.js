@@ -37,3 +37,6 @@ bindFridge(deck);
 
 import {bindReturn} from "./return.js";
 bindReturn(deck);
+
+import {bindRatio} from "./ratio.js";
+bindRatio(deck);

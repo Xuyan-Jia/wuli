@@ -18,3 +18,8 @@
 精简版第56–61页，按题给 pV 直接计算，先保留对数再取近似值。原创 SVG 以 401 个点绘制等温线。
 - [分段计算讲解](https://www.youtube.com/watch?v=UeF6kC_KG4A)、[等温功视频](https://www.youtube.com/watch?v=4i6NSLfAaww)、[热机模拟](https://engineeringonweb.online/heat-engine/?lang=en) 与 [PV Diagram Engine](https://thelabgames.org/physics/pv-diagram-engine/) 启发分步预测与双重核对。
 - [瓦特示功图](https://etc.usf.edu/clipart/77700/77757/77757_wtt_inddiag.htm) 启发用斜纹和留白区分回程功与净功。
+
+## P05 改变膨胀比
+精简版第八章第62–64页。原创 SVG 采用固定比例尺，压强归一化为 1/v 和 1/v^γ，v=V/V₁。每条路径取401点。
+- [循环分析视频](https://www.youtube.com/watch?v=FMT0uJAgaYM)、[两条曲线的斜率](https://www.youtube.com/watch?v=o32j--2aN4o)、[热机模拟](https://engineeringonweb.online/heat-engine/?lang=en) 和 [PV Diagram Engine](https://thelabgames.org/physics/pv-diagram-engine/) 启发变量切换与读图。
+- [Bridget Riley, Current](https://www.moma.org/collection/works/79998/) 启发曲线之间的留白与着色设计。
