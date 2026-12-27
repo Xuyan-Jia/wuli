@@ -1,0 +1,20 @@
+#mw-7-4-02{background:radial-gradient(ellipse at 66% 47%,#123b4a,transparent 64%),#081429;color:#fff7e7;font-family:'Noto Serif CJK SC','Songti SC',serif;--sea:#80eee1;--gold:#ffd185}
+#mw-7-4-02 header{position:absolute;inset:40px 84px auto;display:flex;justify-content:space-between;color:var(--sea);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-4-02 h2{position:absolute;top:87px;left:80px;font-size:60px}
+#mw-7-4-02 .pair-key{position:absolute;right:80px;top:111px;display:flex;gap:24px;font:32px var(--r-main-font)}
+#mw-7-4-02 .pair-key span:before{content:"";display:inline-block;width:35px;height:4px;vertical-align:middle;background:var(--sea);margin-right:10px}
+#mw-7-4-02 .pair-key span:nth-child(2):before{background:#e5edff;height:2px}
+#mw-7-4-02 .pair-key span:last-child:before{background:var(--gold)}
+#mw-7-4-02 .pair-names{position:absolute;inset:170px 80px auto;display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:40px}
+#mw-7-4-02 canvas{position:absolute;top:218px;left:0;width:1600px;height:440px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-4-02 .pair-tools{position:absolute;inset:660px 87px auto;display:flex;align-items:center;gap:34px;color:var(--sea);font:35px var(--r-main-font)}
+#mw-7-4-02 button{font:inherit;background:none;color:inherit;border:none;cursor:pointer;padding:0}
+#mw-7-4-02[data-step="0"] .pair-count{display:none}
+#mw-7-4-02 input{flex:1;accent-color:var(--gold);height:44px;cursor:ew-resize}
+#mw-7-4-02 output{width:230px;font:38px KaTeX_Main,serif;color:var(--gold);text-align:center}
+#mw-7-4-02 .pair-text{position:absolute;inset:729px 65px auto;text-align:center;font-size:40px;line-height:1.53}
+#mw-7-4-02 .pair-text p:first-child{font-size:43px;color:var(--gold)}
+#mw-7-4-02 .pair-text div{display:none}
+#mw-7-4-02[data-step="0"] .pair-text div:first-child,
+#mw-7-4-02[data-step="1"] .pair-text div:nth-child(2),
+#mw-7-4-02[data-step="2"] .pair-text div:last-child{display:block}

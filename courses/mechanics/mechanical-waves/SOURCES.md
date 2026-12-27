@@ -232,3 +232,9 @@
 精简版第 57–58 页。参考 [水波槽单缝演示](https://www.youtube.com/watch?v=egRFqSKFmWQ)、[PhET 波的干涉](https://clixplatform.tiss.ac.in/phet/en/simulation/legacy/wave-interference.html)、[曼彻斯特大学的惠更斯包络作图](https://personalpages.manchester.ac.uk/staff/richard.baker/WebDemonstrations/Soundtransmission/Huygens.html) 和 [惠更斯波动论历史图版](https://commons.wikimedia.org/wiki/File%3AHuygens_Theorie_des_ondes_de_la_Lumi%C3%A8re.png)。取水波槽的俯视构图、可暂停的时间扫描和历史图版中相切的圆弧。所有图形均由本页代码独立绘制，无外部资源依赖。
 
 第一步只示意窄孔极限下的波峰位置，入射和出射波峰共享 226 逻辑像素的波长及孔口相位，不把亮度解释为强度。后两步另取平面波阵面作图，R/λ=Δt/T，连续波阵面仅选六个可见样点，画面外补画子波。前向包络面与给定平面平行。
+
+## §7.4 P02 · 子波一样大，新波面也一样吗？
+
+精简版第 59 页。参考 [平面与球面波作图视频](https://www.youtube.com/watch?v=nicslu1TfuI)、[GeoGebra 子波作图](https://www.geogebra.org/m/QEcTJmfE)、[子波动画](https://secure.physicsanimations.org/physicsFolders/huygensWaveletsAtInterface/huygensWaveletsAtInterface.php)，借鉴 [杉本博司的数学模型摄影](https://www.phillipscollection.org/event/2015-02-06-hiroshi-sugimoto-conceptual-forms-and-mathematical-models) 对曲线轮廓的用光。原创离线绘制，取样疏密可切换。
+
+两图共用时间和空间比例，取初始球半径 R₀=λ=100 逻辑像素。沿各点的外法线前进 uΔt 得到切点。球面截线取 16 或 32 个点，直线按相同弧长间隔采样，包络按连续波面绘制。

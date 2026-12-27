@@ -1,3 +1,4 @@
+import {bindPair} from './pair.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 const page=document.getElementById('mw-7-4-01');
@@ -95,6 +96,7 @@ play.onclick=()=>{
 slider.oninput=()=>{stop();paused=true;draw()};slider.onpointerup=()=>slider.blur();
 reset.onclick=()=>{reset.blur();sample()};
 createSlides().then(deck=>{
+  bindPair(deck);
   function sync(){
     stop();if(deck.getCurrentSlide()!==page)return;
     page.dataset.step=page.querySelectorAll('.fragment.visible').length;sample();
