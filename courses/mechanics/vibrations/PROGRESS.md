@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P10、§6.3 P01–P02 已制作。下一页依据教材第 124 页式（6.24）、图 6.17 研究弱阻尼解、指数包络与周期。
+§6.1 P01–P24、§6.2 P01–P10、§6.3 P01–P03 已制作。下一页建议对比欠阻尼、临界阻尼与过阻尼，教材第 124–125 页及原课件第 63 页。
 
 ## 对照资料
 
@@ -261,3 +261,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 124 页图 6.16、式（6.23），参考课件第 60–61 页。用四组独立的瞬时状态对照同位反速、过原点和折返。取静止介质，水平轨道光滑，弹力、黏滞阻力与合力共用 160 px/N 的比例尺。正文沿用教材 μ、n、ω，分别对应参考课件 γ、β、ω₀。读出第一个负号来自位移，第二个来自相对介质的速度，再由牛顿第二定律归一化。
 
 借鉴 [myPhysicsLab 弹簧实验](https://www.compadre.org/Portal/items/detail.cfm?ID=3511)、[PhET 胡克定律](https://phet.colorado.edu/en/simulations/hookes-law) 的状态操控与力矢量、[质量弹簧阻尼模型视频](https://www.youtube.com/watch?v=PwlntnWtqJc) 的建模次序。参考 [Vitra 设计博物馆包豪斯展](https://www.design-museum.de/fileadmin/user_upload/Bilder/Ausstellungen/A65_Bauhaus/Press_Images_Bauhaus_DE_EN.pdf) 的几何分区与色彩组织，在深色工程图上以青、橙、金区分三种读数。全部 SVG 和状态计算为本节原创，无外链媒体。
+
+## §6.3 P03　振幅在减小，周期怎么量？
+
+教材第 124 页图 6.17 和式（6.24）、（6.25），原课件第 62 页。令 x=e^(−nt)u，得到简谐方程。选 φ=−π/2，让质点沿正方向经过平衡位置。先分辨位移与指数包络，再比较 1 s 和 2 s 的过零方向及速率，最后固定固有角频率，调节 n/ω，对照无阻尼轨迹。前三步取 n=0.25 s⁻¹、ω′=π rad/s，第四步保持 A 和 φ 不变，初速度随阻尼改变。衰减周期指同向过零间隔，不代表状态严格重复。
+
+参考 [MIT 振动与波讲义](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/910ef4a939ed4daa2eafd1f5b06f24fa_MIT8_03SCF16_Lec2.pdf)、[阻尼振子演示视频](https://www.youtube.com/watch?v=IokpYk5mTas)、[GeoGebra 交互实验](https://www.geogebra.org/m/cvveycvd)。从 [Exploratorium 绘图仪](https://www.exploratorium.edu/exhibits/harmonograms) 和 [Vera Molnár 的 Variations](https://beallcenter.uci.edu/exhibitions/vera-molnar-variations) 借鉴连续线迹与单参数变化的对照方法。曲线由本节原创解析模型绘制，无外链媒体依赖。

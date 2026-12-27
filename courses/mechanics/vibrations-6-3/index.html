@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./decay.css">
   <link rel="stylesheet" href="./forces.css">
+  <link rel="stylesheet" href="./envelope.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -152,6 +153,63 @@
   <div id="fr-params">\(m=1\,\mathrm{kg},\quad k=10\,\mathrm{N/m},\quad \mu=2\,\mathrm{N\,s/m}\)</div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 124 页图 6.16、式（6.23），原课件第 60–61 页。改用水平弹簧；竖直方向支持力与重力平衡，介质静止。下方三行箭头按相同比例分列，表示有符号的水平力。四个瞬时状态独立指定，不能当作同一次衰减运动的连续采样。第二步让学生先猜再切换，向左时仍有向左的合力，滑块在加速。第三步过原点时加速度不为零。末步图示左端折返，弹力仍在。教材 μ、n、ω 分别对应原课件 γ、β、ω₀。两个系数 n 和 ω 的量纲均为时间的负一次方。</aside>
+</section>
+<section id="mv-6-3-03" data-background-color="#0b2030" data-beat="0">
+  <header>§ 6.3　阻尼振动和受迫振动简介　 /　欠阻尼</header>
+  <h1>振幅在减小，周期怎么量？</h1>
+  <div id="ev-law">\(x=\)<span class="ev-mint">\(A e^{-nt}\)</span>\(\cos(\omega' t+\varphi)\)</div>
+  <svg id="ev-plot" viewBox="0 0 1520 438" role="img" aria-label="以时间为横轴、相对位移为纵轴的欠阻尼曲线。振子从平衡位置沿正方向出发。">
+    <defs>
+      <linearGradient id="ev-wash" x2="0" y2="1"><stop stop-color="#50e3c7" stop-opacity=".25"/><stop offset=".5" stop-color="#50e3c7" stop-opacity=".025"/><stop offset="1" stop-color="#50e3c7" stop-opacity=".25"/></linearGradient>
+      <linearGradient id="ev-gold"><stop stop-color="#fff3be"/><stop offset=".53" stop-color="#ffbd79"/><stop offset="1" stop-color="#ffa28b"/></linearGradient>
+      <filter id="ev-light" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    </defs>
+    <path id="ev-grid" stroke="#6994ab" opacity=".28" stroke-width="1.5" fill="none"/>
+    <path id="ev-area" fill="url(#ev-wash)"/>
+    <path d="M104 376V23l-6 16m6 -16l6 16M95 210H1473l-16 -6m16 6l-16 6" stroke="#a8c4cf" stroke-width="2" fill="none"/>
+    <text x="7" y="34" font-style="italic">x/A</text><text x="1447" y="261">t/s</text>
+    <text x="82" y="70" text-anchor="end">1</text><text x="82" y="222" text-anchor="end">0</text><text x="82" y="374" text-anchor="end">−1</text>
+    <g id="ev-ticks" text-anchor="middle"></g>
+    <g fill="none" stroke-linecap="round">
+      <path id="ev-bounds" stroke="#77e7cf" stroke-width="3.5" stroke-dasharray="12 11"/>
+      <path id="ev-halo" stroke="#ffb965" stroke-width="12" filter="url(#ev-light)" opacity=".36"/>
+      <path id="ev-line" stroke="url(#ev-gold)" stroke-width="5.5"/>
+    </g>
+    <g id="ev-measure"></g>
+  </svg>
+  <div id="ev-copy">
+    <div>
+      <div><h2>阻尼较小　\(0&lt;n&lt;\omega\)</h2>
+        <p>令 \(x=e^{-nt}u\)，代入上页方程，得到</p>
+        <p>\(\ddot u+(\omega^2-n^2)u=0\)</p></div>
+      <div><h2>余弦项决定振动的快慢</h2>
+        <p>\(\omega'=\sqrt{\omega^2-n^2}\)，\(A,\varphi\) 由初态确定。</p>
+        <p>图中 \(\varphi=-\pi/2\)，初速度为正。</p></div>
+    </div>
+    <div>
+      <div><h2>两条虚线给出位移的上下界</h2>
+        <p class="ev-mint">\(x=\pm A e^{-nt},\quad n=0.25\,\mathrm{s}^{-1}\)</p>
+        <p>经过 \(1/n=4\,\mathrm{s}\)，包络降至初值的 \(1/e\)。</p></div>
+      <div><div id="ev-seek" data-no-advance><button id="ev-play">继续</button><input id="ev-time" type="range" min="0" max="800" value="400" aria-label="观察时刻，单位为百分之一秒"><button id="ev-reset">复位</button></div>
+        <p id="ev-at"></p><p><span id="ev-value"></span>　<span class="ev-mint" id="ev-limit"></span></p></div>
+    </div>
+    <div>
+      <div><h2>从零点出发，哪一次才算一周？</h2>
+        <p>比较图中各次过零时的速度方向。</p>
+        <div id="ev-choices" data-no-advance><button data-cross="1">1 s</button><button data-cross="2">2 s</button></div></div>
+      <div><h2 id="ev-reply"></h2><p id="ev-speed"></p><p>相邻两次同向过零的时间间隔记作 \(T'\)。</p></div>
+    </div>
+    <div>
+      <div><h2>阻尼越大，振动越慢</h2>
+        <p>\(T'=\dfrac{2\pi}{\sqrt{\omega^2-n^2}} &gt; T=\dfrac{2\pi}{\omega}\)</p>
+        <p>蓝虚线表示无阻尼振动，周期为 \(T\)。</p></div>
+      <div><h2>固定 \(\omega\)，调节阻尼因子</h2>
+        <div id="ev-adjust" data-no-advance><label for="ev-ratio">\(n/\omega\)</label><input id="ev-ratio" type="range" min="5" max="50" value="30" aria-label="阻尼因子与固有角频率之比，百分数"><output id="ev-n"></output></div>
+        <p id="ev-period"></p></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 124 页图 6.17、式（6.24）和（6.25），参考课件第 62 页。取 A 正，n 为阻尼因子。代换后 u 做简谐振动；x 不严格周期重复。前三步取 ω²=π²+1/16，n=0.25 每秒，ω′=π rad/s。第四步保持 A、φ、ω 不变，改变 n，初速度也随之改变。第二、三步虚线是正负包络，位移与包络相切处一般并非位移极值。零点箭头仅示运动方向；用同向过零测量衰减振动的周期，经过一周，速度乘以 exp(−nT′)。</aside>
 </section>
 </div></div>
 <script type="module" src="./lesson.js"></script>

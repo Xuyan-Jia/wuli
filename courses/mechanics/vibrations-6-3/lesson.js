@@ -1,3 +1,4 @@
+import {mountEnvelope} from './envelope.js';
 import {mountForces} from './forces.js';
 import {createSlides} from '../../../shared/components/slides.js';
 import {state} from './motion.js';
@@ -68,4 +69,5 @@ for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(eve
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 sync();
 mountForces(deck);
+mountEnvelope(deck);
 document.documentElement.removeAttribute('data-wuli-startup');
