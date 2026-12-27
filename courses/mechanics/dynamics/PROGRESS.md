@@ -423,3 +423,9 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 取原课件第 96–97 页的机械表。俯视水平面，表壳沿图中上下方向做不转动的平动，忽略轻杆、指针及弹簧的质量。两弹簧端部有横向无摩擦导向，合力始终沿测量轴。给定恒定加速度，待阻尼消除摆动再读数。图示不模拟瞬态，也不讨论倾斜时重力的分量。
 - 先投票再翻步。质量块和红色连接点分居支点两侧，臂长同为 L，两个平行力的力臂均为 L cos θ。惯性力和弹簧合力同向，力矩相反。取连接点上偏为正，平衡时 ma = kx，x = L sin θ。图示 L = 175/12 mm，m/k = 0.002 s²，刻度按反正弦定位。第四步可比较 ±3 m/s² 时的 ±6 mm。末步用匀速直线行驶检验对零读数的理解。
 - 参考 [Accelerometer Spring Toy 交互模型](https://iwant2study.moe.edu.sg/lookangejss/02_newtonianmechanics_8oscillations/ejss_model_SHOHorizontalWithAccelerometerwee/)、[弹簧振子测量视频](https://www.youtube.com/watch?v=ifFEnnKD1wc)和 [phyphox 实验](https://phyphox.org/experiment/?hardware=accelerometer)。表壳与刻度参考[科学博物馆藏记录式加速度计](https://collection.sciencemuseumgroup.org.uk/objects/co58319/cambridge-instrument-co-recording-accelerometer-1959-with-1-10-sec-1962-and-1-sec-1927-time-markers)及 [Braun BC22](https://store.moma.org/products/braun-bc22-alarm-clock)。仪表和交互均为原创，无外链依赖。
+
+## §2.4 P05　安全带为何会锁住？
+
+- 将原课件第 98–102 页的惯性触发应用改为车感式安全带卷收器。只讨论水平直线运动时的平动惯性，不展开原例的旋转保险结构。先投票，再从地面解释相对前移，换到车厢系解释起摆的力矩，最后拖动时间并对比初速度相同的匀速与制动。图始终随车观察，第二步的箭头表示相对运动，第三步只标示车的加速度和惯性力。
+- 轻杆、轻爪刚接，质量集中在摆锤，转轴无摩擦。由竖直向前取正角 θ，减速度大小 b，Lθ″ = b cos θ − g sin θ。地面系下，起摆瞬间摆锤水平合力为零，只适用于这个瞬间。演示选 L = 12 mm，b = 6 或 0 m/s²，g = 9.8 m/s²，演示前 55 ms。25° 为示意接触角，接触后定格。假设卷轴初始静止，仅显示锁爪接触，不模拟碰撞、织带拉出及乘员动力学。模型参数不代表实车规格，也不涵盖织带感应等其他锁止方式。
+- 参考[车感式卷收器实物演示](https://www.youtube.com/watch?v=cyYRd8oQMxI)、[摆锤结构专利图](https://patents.google.com/patent/US4343444)、[三维动画](https://www.youtube.com/watch?v=QvhfotG6jGI)及[牛顿定律交互实验](https://digisimlab.com/newtons-laws-of-motion-lab/)。色块与倾斜构图参考 [MoMA 交通海报资料](https://press.moma.org/wp-content/uploads/2021/06/2-MoMA_Automania_Checklist_FINAL.pdf#page=18)。剖面图、织带纹理和交互均为本节原创，无在线资源依赖。
