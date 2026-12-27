@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./pulse.css">
 <link rel="stylesheet" href="./duet.css">
 <link rel="stylesheet" href="./paths.css">
+<link rel="stylesheet" href="./sum.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -63,6 +64,39 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">精简版第 71–72 页。图中选初相为零的两个相干点源，只画指向 P 附近的部分波峰。相位沿传播方向递减。固定时刻，较长波程对应较大的相位滞后。约定相位差按第二列减第一列，波程差按讲义取第一条减第二条。最后一步让 P 沿以 S₁ 为圆心、半径为三个波长的圆弧移动。第二条波程从 3λ 变到 3.5λ，源初相差可取零或 π。等距同相时两曲线重合；相差半个波长时两曲线反相。此时若再把第二个波源的初相增加 π，两条曲线重新重合。比较的是稳态，不模拟切换瞬态。取两分振幅相等以便观察，振幅不等时反相也不一定完全抵消。下一页用相位差求合振幅。</aside>
+</section>
+<section id="mw-7-5-04" data-step="0" data-background-color="#081525">
+<header><span>§ 7.5　波的干涉　 /　 合振幅</span><span>同频、同方向的两列相干简谐波</span></header>
+<h2>两列波反相，就能完全抵消吗？</h2>
+<canvas width="1520" height="880" aria-label="相量首尾相接，金色线段从起点连到终点。细线表示其他相位差对应的合相量。"></canvas>
+<div class="sum-key"><span>●　\(A_1=1\)</span><span>●　\(A_2=\)<output></output></span><span>●　\(A=\)<output></output></span></div>
+<div class="sum-copy">
+<div><h3>把 \(P\) 点的两个分振动相加</h3>
+<p>\(y=y_1+y_2=A\cos(\omega t+\phi_0)\)</p>
+<p>两相量同步旋转，夹角不变。</p>
+<p>将两个相量首尾相接，<br>起点到终点的距离就是合振幅 \(A\)。</p></div>
+<div><h3>相位差决定合相量的长度</h3>
+<p>取第一相量的方向为横轴。</p>
+<p>\(A_x=A_1+A_2\cos\Delta\phi\)<br>\(A_y=A_2\sin\Delta\phi\)</p>
+<p>\(A^2=A_x^2+A_y^2\)</p></div>
+<div><h3>同相时，振动最强</h3>
+<p>\(\Delta\phi=2k\pi,\quad k\in\mathbb Z\)</p>
+<p>两相量同向，长度相加。</p>
+<p>\(A_{\max}=A_1+A_2\)</p></div>
+<div><h3>反相时，振动最弱</h3>
+<p>\(\Delta\phi=(2k+1)\pi,\quad k\in\mathbb Z\)</p>
+<p>两相量反向，合振幅等于两者的长度差。</p>
+<p>\(A_{\min}=|A_1-A_2|\)</p></div>
+</div>
+<div class="sum-tools"><label>相位差 <input type="range" min="0" max="180" value="90" aria-label="相位差，单位为度"></label><output></output><button type="button">第二列波振幅减半</button><button type="button">复位</button></div>
+<div class="sum-foot">
+<div>保持两列波的振幅不变，怎样让合振幅最大？</div>
+<div>\(A^2=A_1^2+A_2^2+2A_1A_2\cos\Delta\phi\)</div>
+<div>若两波源同相，波程差 \(\delta=k\lambda\) 时振动最强。</div>
+<div>若两波源同相，\(\delta=(k+\tfrac12)\lambda\) 时振动最弱。等振幅时才完全抵消。</div>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">精简版第 72–73 页。振幅用第一分振幅作单位。随第一相量一起转动看相量图，接近共线时为便于辨认，将三条矢量平行错开，虚线标出端点对应关系。细线为不同相位差下的备选结果，不能叠加。滑块只展示 0 到 π，因余弦是偶函数且周期为 2π，已覆盖所有合振幅。上页的 −π 与 π 等效。合振动初相等于第一分振动初相加 atan2(Ay, Ax)，合振幅为零时初相无定义。固定两分振幅讨论极值，其他相位差给出的振幅介于二者之间。后两步先观察预设，拖动后按复位回到对应极值。反相时先看等振幅抵消，再将第二列波振幅减半，请学生读出剩余振幅。波程差取 r₁−r₂，波程判据限于同相波源。</aside>
 </section>
 </div></div>
 <script type="module" src="./pulse.js"></script>

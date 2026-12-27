@@ -1,0 +1,21 @@
+#mw-7-5-04{background:radial-gradient(ellipse at 28% 45%,#153549,transparent 66%),#081525;color:#fff8ea;font-family:"Noto Serif CJK SC","Songti SC",serif;--ice:#88f3ed;--fire:#ffa186;--sun:#ffd48d}
+#mw-7-5-04 header{position:absolute;inset:40px 78px auto;display:flex;justify-content:space-between;color:var(--ice);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-5-04 h2{position:absolute;top:82px;left:75px;font-size:62px}
+#mw-7-5-04 canvas{position:absolute;left:30px;top:170px;width:760px;height:440px;max-width:none;max-height:none}
+#mw-7-5-04 .sum-copy{position:absolute;left:815px;width:730px;top:200px;font-size:40px;line-height:1.5}
+#mw-7-5-04 h3{font-size:46px;color:var(--sun)}
+#mw-7-5-04 p{margin-top:29px}
+#mw-7-5-04 .sum-key,#mw-7-5-04 .sum-tools{position:absolute;display:flex;align-items:center;gap:32px;left:96px;top:587px;font:37px KaTeX_Main,var(--r-main-font);color:var(--sun)}
+#mw-7-5-04 .sum-key span:first-child{color:var(--ice)}
+#mw-7-5-04 .sum-key span:nth-child(2){color:var(--fire)}
+#mw-7-5-04 .sum-tools{top:676px;left:130px;color:var(--ice);gap:38px}
+#mw-7-5-04 label{display:flex;align-items:center;gap:30px}
+#mw-7-5-04 input{width:490px;accent-color:var(--sun);cursor:ew-resize;height:48px}
+#mw-7-5-04 button{background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0}
+#mw-7-5-04 .sum-tools output{width:155px;color:var(--sun)}
+#mw-7-5-04 .sum-foot{position:absolute;inset:768px 40px auto;font-size:42px;color:var(--sun);text-align:center}
+#mw-7-5-04 :is(.sum-copy,.sum-foot)>div{display:none}
+#mw-7-5-04[data-step="0"] :is(.sum-copy,.sum-foot)>:first-child,
+#mw-7-5-04[data-step="1"] :is(.sum-copy,.sum-foot)>:nth-child(2),
+#mw-7-5-04[data-step="2"] :is(.sum-copy,.sum-foot)>:nth-child(3),
+#mw-7-5-04[data-step="3"] :is(.sum-copy,.sum-foot)>:last-child{display:block}

@@ -280,3 +280,9 @@
 精简版第 71–72 页。参考 [蒙大拿州立大学双扬声器实验](https://physics.montana.edu/demonstrations/video/3_oscillationsandwaves/demos/twospeakerinterference.html)、[声波波程差实验视频](https://www.youtube.com/watch?v=4Sa2vnUcce8)、[PhET 波程差探究](https://phet.colorado.edu/af/activities/7844) 和 [Berenice Abbott 波纹摄影](https://www.moma.org/collection/works/45314)。以移动观察点和波峰弧线呈现路程，图形与动画全部本地计算，不嵌入外部素材。
 
 两源相距 2λ，r₁=3λ，r₂ 在 3λ 与 3.5λ 之间。用两圆的交点定位 P，源相位差选 0 或 π。相位差按第二列减第一列，波程差按讲义取 δ=r₁−r₂。右图为等振幅示例，比较不同观察位置和波源初相下的稳态。
+
+## §7.5 P04 · 两列波反相，就能完全抵消吗？
+
+精简版第 72–73 页。参考 [The Physics Classroom 的 Wave Addition](https://www.physicsclassroom.com/Physics-Interactives/Waves-and-Sound/Wave-Addition)、[相量叠加动画](https://www.youtube.com/watch?v=2cfSsm1P6Uk)、[Khan Academy 波的干涉](https://www.youtube.com/watch?v=lpee2Qddqjo) 与 [Naum Gabo 的空间线构成](https://chazen.wisc.edu/collection/21692/linear-construction-in-space-number-2/)。把可调相位与分振幅比较结合，用一组细线呈现各个相位差下可能的合相量。全部本地绘制，无外部媒体依赖。
+
+固定第一相量，第二相量的终点沿半圆移动。图上读数直接由合相量长度归一化得到。共线附近将箭头平移分开显示。波程判据仅用于同相源，反相抵消还要求两分振幅相等。

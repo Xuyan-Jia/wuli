@@ -1,3 +1,4 @@
+import {bindSum} from './sum.js';
 import {bindPaths} from './paths.js';
 import {bindDuet} from './duet.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -87,6 +88,7 @@ freeze.onclick=()=>{freeze.blur();stop();time.value=500;draw()};
 createSlides().then(deck=>{
   bindDuet(deck);
   bindPaths(deck);
+  bindSum(deck);
   function sync(){
     stop();if(deck.getCurrentSlide()!==page)return;
     const step=page.querySelectorAll('.fragment.visible').length;
