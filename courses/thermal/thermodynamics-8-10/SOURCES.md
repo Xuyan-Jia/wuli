@@ -1,0 +1,4 @@
+## P01 活塞的往返
+精简版第74–76页。用恒定滑动摩擦力和往返行程说明准静态与可逆的区别。图为原创 SVG，设恒温热源接收全部摩擦热，忽略静摩擦和其他耗散。
+- [可逆与不可逆体积功](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Thermodynamics_and_Chemical_Equilibrium_%28Ellgen%29/07%3A_State_Functions_and_The_First_Law/7.18%3A_Reversible_vs._Irreversible_Pressure-Volume_Work)、[LearnChemE 交互演示](https://learncheme.github.io/demos/ReversibleAdiabaticExpansionCompressionWork/dist/)、[视频](https://www.youtube.com/watch?v=fboS35cjoSY) 与 [摩擦耗散讲解](https://www.khanacademy.org/science/ka-physics-grade-11/xa734b09f69dab76c%3Ain-in-class11th-physics-work-energy-and-power/xa734b09f69dab76c%3Ain-in-class11th-physics-work-energy-and-power-conservative-and-non-conservative-forces/v/thermal-energy-from-friction-in-accent) 启发比较行程与耗散。
+- [史密森尼博物馆示功器](https://americanhistory.si.edu/collections/object/nmah_847425) 启发黄铜、剖面线与量程标记。
