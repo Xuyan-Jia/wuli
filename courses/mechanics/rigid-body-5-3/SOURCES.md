@@ -23,3 +23,9 @@
 - 配套课件第 61 页。参考[刚体势能短讲](https://www.youtube.com/watch?v=xuqshHOhafQ)和[不规则物体质心演示](https://www.youtube.com/watch?v=2oKMInBQo_s)，先标一个质元，再从同一基准量到质心。借鉴 [PhET 平衡游戏](https://phet.colorado.edu/en/simulations/balancing-act) 的预测与验证方式，分别控制姿态和高度。
 - 从 [Arches 国家公园平衡岩](https://www.nps.gov/arch/planyourvisit/balancedrock.htm) 提取岩层与天空的色彩关系，学习 [Arthur Wesley Dow 的版画](https://www.metmuseum.org/art/collection/search/711557) 用远景色带衬托轮廓。原创 SVG 示意，无第三方媒体依赖。
 - 薄板轮廓按均匀面密度求多边形质心，以此为旋转中心。竖直上移一米对应 75 个画布单位。相对势能只取决于这段高度变化。岩层颜色不表示密度差。
+
+## P05 · 细棒下摆，哪一点的速度更大？
+
+- 配套课件第 62–65 页。参考[水平棒释放问题](https://www.youtube.com/watch?v=qm8_Themupk)、[北京大学刚体转动实验](https://www.youtube.com/watch?v=kuZCAiS4K90)和 [PhET 摆实验](https://www.compadre.org/portal/items/detail.cfm?ID=8229)。让学生先比较点距，再用力矩积分和质心降高分别求重力功。回放时最低点公式固定，箭头随瞬时速度变化。
+- 参考 [Edgerton 双闪摄影](https://www.metmuseum.org/art/collection/search/281773) 和 [Müller-Brockmann 音乐会海报](https://www.moma.org/collection/works/6239)，用同心圆弧和两组等时曝光点对照两个半径的运动。SVG 原创，无外部媒体。
+- 理想细棒由水平静止释放，角速度平方为 3g sinθ / ℓ。用 θ = u² 消去时间积分起点的奇性，2048 段中点积分反查角度。12 等时段，4 秒为演示时长，非实测时间。两速度矢量同尺度，均沿切线。

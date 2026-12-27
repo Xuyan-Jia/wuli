@@ -1,0 +1,29 @@
+#rb-5-3-05{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--gold:#ffd181;--cyan:#8be4d1;color:#fff2d9;background:#0b2332;font:42px/1.58 var(--face);overflow:hidden}
+#rb-5-3-05 :is(h2,p),#fall-chart,#fall-player{position:absolute;left:871px}
+#rb-5-3-05 #fall-folio{top:44px;left:78px;color:var(--cyan);font-size:25px;letter-spacing:2px}
+#rb-5-3-05 h2{top:92px;left:78px;font:600 67px/1.22 var(--face)}
+#rb-5-3-05 #fall-chart{left:18px;top:183px;width:820px;height:680px;fill:#fff2d9;font:italic 43px KaTeX_Main,serif}
+#fall-chart text{paint-order:stroke;stroke:#0b2332;stroke-width:5px}
+#fall-given,#fall-fix,#fall-drop,#fall-final{top:232px}
+#fall-query{top:530px;color:var(--gold)}
+#rb-5-3-05 :is(#fall-tracks,#fall-sign,#fall-key){top:788px;left:28px;width:804px;text-align:center;color:var(--cyan);font-size:40px}
+#fall-torque{top:363px;color:#ff937a}
+#fall-work{top:514px}
+#fall-kinetic{top:681px;color:var(--gold)}
+#fall-drop,#fall-mid{color:var(--cyan)}
+#fall-conserve{top:335px}
+#fall-eq{top:513px;font-size:49px}
+#fall-inertia{top:688px}
+#rb-5-3-05 #fall-omega{left:1234px;top:668px;color:var(--gold)}
+#fall-tip{top:326px;color:var(--gold);font-size:49px}
+#fall-mid{top:447px;font-size:47px}
+#fall-ratio{top:585px}
+#fall-player{top:758px;display:flex;gap:23px;align-items:center;font-size:38px}
+#fall-player button{font:inherit;color:inherit;border:2px solid var(--gold);border-radius:40px;background:transparent;cursor:pointer;padding:0 24px}
+#fall-player #fall-play{background:var(--gold);color:#0b2332}
+#fall-time{width:300px;accent-color:var(--gold);height:46px;cursor:pointer}
+.fall-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-3-05:not([data-step="0"]) .fl-a,
+#rb-5-3-05:not([data-step="1"]) .fl-b,
+#rb-5-3-05:not([data-step="2"]) .fl-c,
+#rb-5-3-05:not([data-step="3"]) .fl-d{display:none}
