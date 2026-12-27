@@ -291,3 +291,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 125 页图 6.19、式（6.29），衔接原课件第 65–66 页。以位移相位为基准，对比三项相对方向，合并反向项，用正交分量求模与辐角。前三步沿用 P06 的两秒周期。末步扫过 2–6 rad/s，先预测横分量的符号，再辨认锐角、直角与钝角。自然频率处直接读图，避开正切的奇点。下一页讨论位移共振。
 
 参考 [ComPADRE 受迫振子相量模型](https://www.compadre.org/portal/items/detail.cfm?ID=8290)、[MIT 受迫振动视频](https://www.youtube.com/watch?v=xJz3NZap1lw)、[PhET 矢量相加](https://clixplatform.tiss.ac.in/phet/en/simulation/legacy/vector-addition.html) 和 [Moholy-Nagy 光空间调制器](https://vanabbemuseum.nl/en/collection-research/collection/licht-raum-modulator)。借鉴同心构图与矢量首尾相接的操作方式，使用自绘 SVG 和本地解析模型，无外链资源依赖。
+
+## §6.3 P08　振幅最大时，驱动角频率恰好等于固有角频率吗？
+
+原课件第 67 页。先让学生从 P07 相位滞后 90° 的状态向左试调，再放大峰顶，辨认 3.937 rad/s 与 4 rad/s 的差别。将振幅分母的平方配方，检查最小值是否落在正频率范围。四档阻尼在同一比例下对照，n=3 s⁻¹ 时仍是欠阻尼，却已没有非零频率的位移共振峰。下一页比较速度共振。
+
+参考 [MIT 受迫振动课](https://www.youtube.com/watch?v=Ahv7Akj2xs4)、[机械振子演示](https://www.youtube.com/watch?v=lS3IKMUf9pU)、[PhET 共振](https://phet.colorado.edu/en/simulations/resonance)、[Driven Oscillator MicroSim](https://dmccreary.github.io/intro-to-physics-course/sims/driven-oscillator/) 的调频与对照实验，借鉴 [MoMA 馆藏 Müller-Brockmann 音乐会海报](https://www.moma.org/collection/works/7233/) 的重复几何与节奏。自绘 SVG，曲线、探针、峰值共用解析模型，不依赖在线素材。

@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./driver.css">
   <link rel="stylesheet" href="./response.css">
   <link rel="stylesheet" href="./phasor.css">
+  <link rel="stylesheet" href="./peak.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -425,6 +426,52 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 125 页图 6.19、式（6.29）。取正弦驱动的余弦表示，f=F₀/m，2n=μ/m。全部矢量以同一角速度逆时针旋转，在随位移旋转的参考方向下观察其相对位置。图中各项都是方程左侧的加速度量纲项，并非受力图。前两步沿用上页周期 2 s，第二步放大合成图，虚线为平移前的纵分量。第三步将两个分量式平方相加、相除。第四步先问正切为负是否意味着位移超前，再调频。ω=ω₀ 时横分量为零，位移滞后四分之一周期，此时速度与驱动力同相。位移振幅是否也恰好最大？留到下一页。</aside>
+</section>
+<section id="mv-6-3-08" data-background-color="#0e1b30" data-beat="0">
+  <header>§ 6.3.2　受迫振动　/　位移共振</header>
+  <h1>振幅最大时，驱动角频率恰好等于固有角频率吗？</h1>
+  <svg id="pk-graph" viewBox="0 0 920 650" role="img" aria-label="稳态位移振幅随驱动角频率变化的曲线"></svg>
+  <div id="pk-info">
+    <div>
+      <h2>调节频率，寻找峰顶</h2>
+      <p>保持驱动力幅值不变。<br>改变角频率，读取稳态振幅。</p>
+      <p>阻尼系数 \(n=0.5\,\mathrm{s^{-1}}\)</p>
+      <div data-no-advance>
+        <p id="pk-read"></p>
+        <input id="pk-w" aria-label="驱动角频率，单位弧度每秒" type="range" min="0" max="8" step=".001" value="4">
+        <button id="pk-base">回到固有角频率</button>
+      </div>
+      <p>从 4 rad/s 往左调，振幅怎样变？</p>
+    </div>
+    <div>
+      <h2>把峰顶放大看</h2>
+      <p>阻尼系数 \(n=0.5\,\mathrm{s^{-1}}\)</p>
+      <p class="pk-rose">固有角频率　\(4\,\mathrm{rad/s}\)<br>振幅　\(25.00\,\mathrm{cm}\)</p>
+      <p class="pk-gold">共振角频率　\(3.937\,\mathrm{rad/s}\)<br>振幅　\(25.20\,\mathrm{cm}\)</p>
+      <p>稳态振幅在非零频率处<br>达到最大，称为<strong>位移共振</strong>。</p>
+    </div>
+    <div>
+      <h2>振幅最大，分母最小</h2>
+      <p>\(\displaystyle A=\frac{f}{\sqrt{D}}\)</p>
+      <p>\(D=(\omega_0^2-\omega^2)^2+4n^2\omega^2\)</p>
+      <p>\(\phantom{D}=(\omega^2-\omega_0^2+2n^2)^2\)<br>\(\phantom{D=}\quad+4n^2(\omega_0^2-n^2)\)</p>
+      <p>当 \(0\lt n\lt\omega_0/\sqrt{2}\) 时，<br>令平方项为零，得到</p>
+      <p class="pk-gold">\(\omega_{\mathrm r}=\sqrt{\omega_0^2-2n^2}\lt\omega_0\)</p>
+    </div>
+    <div>
+      <h2>阻尼增大，峰顶怎样移动？</h2>
+      <p>改变 \(n\)（单位 \(\mathrm{s^{-1}}\)）</p>
+      <div id="pk-options" data-no-advance>
+        <button data-n="0.5">0.5</button><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
+      </div>
+      <p id="pk-result"></p>
+      <p>阻尼越大，峰越低，越向左移。</p>
+      <p>当 \(n\ge\omega_0/\sqrt{2}\) 时，<br>非零频率处不再有共振峰。</p>
+    </div>
+  </div>
+  <div id="pk-key">\(f=F_0/m=1\,\mathrm{m/s^2}\)　　 \(\omega_0=4\,\mathrm{rad/s}\)　　 <span id="pk-caption"></span></div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">原课件第 67 页。每个频率点都取同一个系统在该频率下的稳态，曲线不是连续扫频时的瞬时位移。ω=0 给出静力平衡偏移 f/ω₀²。先从上一页相位差 90° 的状态出发，试调至 3.94 rad/s。第二步两轴都局部放大，纵轴不从零开始。第三步横纵坐标仍用 n=0.5 的算例，配方后的常数与 ω 无关。第四步逐个选择阻尼，虚线保留其他曲线作参照。临界值约为 2.828 s⁻¹，此处指共振峰消失的界限，与临界阻尼 n=ω₀ 不同。弱阻尼时 ωᵣ≈ω₀。若改为考察速度振幅，峰值又在哪里？</aside>
 </section>
 </div></div>
 <script type="module" src="./lesson.js"></script>
