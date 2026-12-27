@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="./mill.css">
 <link rel="stylesheet" href="./hoist.css">
 <link rel="stylesheet" href="./lift.css">
+<link rel="stylesheet" href="./arc.css">
 </head>
 <body>
 <a class="back-home" href="../work-energy/index.html#sections">← 返回章节</a>
@@ -608,6 +609,95 @@
       <label for="lift-time">撤力 <span id="lift-end"></span></label>
       <input id="lift-time" type="range" min="0" max="100" value="100">
       <p id="lift-result" class="lift-key"></p>
+    </article>
+  </div>
+</section>
+<section id="we-3-5-07" data-arc="0" aria-label="第三章回望：摆球的功率、动能与回升高度">
+  <div class="arc-plate" data-layout-unit>
+    <svg viewBox="0 0 900 900" role="img" aria-label="摆球从左端 A 静止释放，经最低点 O 向右摆。金色轨迹表示经过的弧段。">
+      <defs>
+        <linearGradient id="arc-sky" x2="0" y2="1">
+          <stop stop-color="#07172e"/><stop offset=".58" stop-color="#1f536c"/><stop offset="1" stop-color="#bf8178"/>
+        </linearGradient>
+        <radialGradient id="arc-gold" cx=".31" cy=".23" r=".8">
+          <stop stop-color="#fffde7"/><stop offset=".35" stop-color="#ffdc82"/><stop offset=".8" stop-color="#da6e31"/><stop offset="1" stop-color="#853d24"/>
+        </radialGradient>
+        <radialGradient id="arc-light">
+          <stop stop-color="#ffd88f" stop-opacity=".38"/><stop offset="1" stop-color="#ffdda5" stop-opacity="0"/>
+        </radialGradient>
+        <g id="arc-arrow">
+          <path d="M0 0H157M134-15L157 0L134 15" stroke-width="7" fill="none" stroke-linejoin="round"/>
+        </g>
+      </defs>
+      <rect width="900" height="900" fill="url(#arc-sky)"/>
+      <circle cx="718" cy="151" r="240" fill="url(#arc-light)"/>
+      <circle cx="718" cy="151" r="68" fill="#fff1cb"/>
+      <g id="arc-stars" fill="#ffe5b4"></g>
+      <path fill="#436b7e" d="M0 592L101 501L199 561L303 548L456 645L601 559L680 579L810 480L900 542V798H0Z"/>
+      <path fill="#274a61" d="M0 535L158 591L232 584L424 675L602 624L727 542L796 575L900 538V777H0Z"/>
+      <path fill="#113449" d="M0 587Q112 603 283 679L482 702L671 658L900 568V757H0Z"/>
+      <rect y="713" width="900" height="187" fill="#0b2339"/>
+      <g id="arc-water" stroke="#90c6ca"></g>
+      <path d="M0 680L172 706L340 720L125 743L0 729ZM900 624L776 676L587 713L900 755Z" fill="#081a2c"/>
+      <path d="M60.29 335H839.71" stroke="#dce8ee" stroke-width="2" stroke-dasharray="12 10" opacity=".75"/>
+      <path d="M60.29 335A450 450 0 0 0 839.71 335" fill="none" stroke="#94c8d9" stroke-width="4" stroke-dasharray="7 10"/>
+      <g id="arc-ghosts" fill="#fff0c1" opacity=".24"></g>
+      <path id="arc-trace" fill="none" stroke="#ffd58c" stroke-width="5"/>
+      <path id="arc-thread" stroke="#fbe7bd" stroke-width="4"/>
+      <path d="M320 110H580" stroke="#d1ae74" stroke-width="4"/>
+      <circle cx="450" cy="110" r="13" fill="#ffcd85" stroke="#0d243a" stroke-width="4"/>
+      <text x="60" y="281">A</text><text id="arc-origin" x="450" y="644">O</text>
+      <text x="224" y="305" id="arc-horizon">释放高度</text>
+      <g id="arc-vectors">
+        <use href="#arc-arrow" stroke="#86ffdf" transform="translate(450 560)"/>
+        <use href="#arc-arrow" stroke="#ffb283" transform="translate(450 560) rotate(90)"/>
+        <path d="M496 560V606H450" fill="none" stroke="#fff4dc" stroke-width="3"/>
+        <text x="680" y="576" style="fill:#86ffdf">速度</text>
+        <text x="358" y="695" style="fill:#ffb283">重力</text>
+      </g>
+      <g id="arc-drop">
+        <path id="arc-level" stroke="#8ff6df" stroke-width="3" stroke-dasharray="9 6"/>
+        <text id="arc-b">B</text>
+      </g>
+      <g id="arc-ball">
+        <circle r="72" fill="url(#arc-light)"/>
+        <circle r="28" fill="url(#arc-gold)" stroke="#ffe6ad" stroke-width="2"/>
+      </g>
+      <text id="arc-read" x="450" y="837"></text>
+    </svg>
+  </div>
+  <div aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+  <div class="arc-copy" data-layout-unit>
+    <header>第三章　功和能 <span>§ 3.5　07</span></header>
+    <article>
+      <h1>摆到最低点时</h1>
+      <p>轻绳一端固定，另一端系着摆球。从偏角 \(60^\circ\) 的 A 点静止释放，绳长不变，忽略阻力。</p>
+      <p>摆球越摆越快，到达最低点 O 时，速率最大。</p>
+      <p class="arc-key">此刻，重力的功率也最大吗？</p>
+    </article>
+    <article>
+      <h1>功最大，功率为零</h1>
+      <p>从 A 到 O，绳的拉力始终垂直于速度。只有重力做功。</p>
+      <div>\(W_g=mg(h_A-h_O)=\Delta E_k\)</div>
+      <p>在 O 点，速度水平，重力竖直。此时重力的瞬时功率为</p>
+      <div>\(P_g=\boldsymbol{G}\cdot\boldsymbol{v}=0\)</div>
+      <p class="arc-key">功看过程，瞬时功率看此刻。</p>
+    </article>
+    <article>
+      <h1>等高处，功率同号吗？</h1>
+      <p>摆长 \(1\,\mathrm m\)，球质量 \(1\,\mathrm{kg}\)，取 \(g=10\,\mathrm{m/s^2}\)。比较左右两侧等高处的读数。</p>
+      <div>\(W_g=-\Delta E_p=\Delta E_k\)</div>
+      <label for="arc-angle">下降 <output id="arc-angle-out"></output> 上升</label>
+      <input id="arc-angle" type="range" min="-60" max="60" step="1" value="-30" aria-label="从左端到右端的摆角">
+      <p class="arc-key">等高处，重力的累计功相同。下降时功率为正，上升时为负。</p>
+    </article>
+    <article>
+      <h1>还能摆多高？</h1>
+      <p>以 O 为零势能点。假设摆到右侧最高点 B 时，损失的机械能全转为内能。</p>
+      <div>\(mg(h_A-h_B)=\Delta U_{\rm 内}\)</div>
+      <label for="arc-loss">机械能耗散比例 <output id="arc-loss-out"></output></label>
+      <input id="arc-loss" type="range" min="0" max="80" step="5" value="20">
+      <p class="arc-key">无耗散，摆球回到原高度。<br>孤立系统的总能量始终守恒。</p>
     </article>
   </div>
 </section>
