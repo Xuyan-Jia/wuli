@@ -1,0 +1,43 @@
+#th-8-10-03{background:#203943;color:#fff5df;font:38px/1.52 "Noto Serif CJK SC",serif}
+#ch-tag,#ch-title,#ch-plot,#ch-copy,#ch-nav,#ch-foot{position:absolute;left:82px}
+#ch-tag{top:49px;font-size:30px;letter-spacing:3px;color:#a9ded5}
+#th-8-10-03 h1{top:103px;font:600 58px/1.32 "Noto Serif CJK SC",serif}
+#ch-plot{top:222px;width:745px;font-family:KaTeX_Main,"Noto Serif CJK SC",serif}
+#ch-copy{left:850px;top:225px;width:680px}
+#th-8-10-03 h2{font:600 43px/1.45 "Noto Serif CJK SC",serif;color:#ffbf70}
+#ch-copy p,#ch-switch{margin-top:24px}
+#ch-copy .eq{font-size:41px;color:#acede3}
+#ch-nav,#ch-switch{display:flex;gap:18px}
+#ch-nav{top:730px;left:129px}
+#th-8-10-03 button{background:transparent;border:2px solid #97c3c3;border-radius:5px;padding:6px 24px;color:#fff5df;font:33px/1.35 system-ui;cursor:pointer}
+#th-8-10-03 button[aria-pressed=true]{background:#a8e2d8;color:#102e3c}
+#th-8-10-03 button:hover{outline:2px solid #ffbf70;outline-offset:3px}
+#ch-foot{top:807px;font-size:34px}
+#ch-steps,#ch-copy>div,#ch-foot p{display:none}
+#ch-copy p{margin-top:20px}
+#ch-nav{left:104px;top:740px}
+#ch-plot{width:730px}
+#ch-foot{font-size:33px}
+#th-8-10-03 #ch-copy .eq{font-size:38px}
+#th-8-10-03[data-frame="0"] :is(#ch-copy>div,#ch-foot p):nth-child(1){display:block}
+#th-8-10-03[data-frame="1"] :is(#ch-copy>div,#ch-foot p):nth-child(2){display:block}
+#th-8-10-03[data-frame="2"] :is(#ch-copy>div,#ch-foot p):nth-child(3){display:block}
+#th-8-10-03[data-frame="3"] :is(#ch-copy>div,#ch-foot p):nth-child(4){display:block}
+
+#th-8-10-03[data-frame="2"] #ch-copy p{margin-top:15px}
+#ch-switch{margin-top:16px}
+
+
+#ch-plot{top:208px}
+#ch-nav{left:126px}
+#ch-switch{margin-top:24px}
+#ch-wheel,#ch-net,#ch-real,#ch-return,
+#th-8-10-03[data-frame="3"] .ch-machine,
+#th-8-10-03[data-real=true] :is(#ch-output,#ch-ideal){display:none}
+#th-8-10-03[data-frame="2"] #ch-wheel,
+#th-8-10-03[data-frame="3"] #ch-net,
+#th-8-10-03[data-real=true] :is(#ch-real,#ch-return){display:block}
+@media(prefers-reduced-motion:no-preference){
+ #th-8-10-03.present[data-frame="2"] #ch-blade{transform-origin:619px 326px;animation:ch-spin 2.4s ease-out}
+ @keyframes ch-spin{0%,25%,50%,75%,100%{transform:scaleX(1)}12%,37%,62%,87%{transform:scaleX(-1)}}
+}
