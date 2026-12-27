@@ -1,0 +1,37 @@
+#th-8-11-04{background:#f8f3e7;color:#173744;font:37px/1.5 "Noto Serif CJK SC",serif}
+#th-8-11-04>:is(div,svg,h1,nav){position:absolute;left:80px}
+#rf-tag{top:43px;letter-spacing:3px;font-size:30px;color:#80552b}
+#th-8-11-04 h1{top:95px;font:600 59px/1.35 "Noto Serif CJK SC",serif}
+#th-8-11-04 svg{font-family:KaTeX_Main,"Noto Serif CJK SC",serif}
+#rf-chart{top:175px;width:772px}
+#rf-copy{top:214px}
+#rf-copy h2{font:600 43px/1.3 "Noto Serif CJK SC",serif;color:#9c421f}
+#rf-copy p{margin-top:15px}
+#rf-nav{top:735px}
+#th-8-11-04 button{border:2px solid #688083;background:transparent;color:#173744;padding:6px 19px;cursor:pointer;font:32px/1.3 system-ui;border-radius:4px}
+#th-8-11-04 button:hover{outline:2px solid #aa4929;outline-offset:3px}
+#th-8-11-04 button[aria-pressed=true]{color:#fff8e9;background:#173744}
+#rf-foot{top:811px;font-size:33px}
+#rf-steps,#rf-copy>div,#rf-foot p{display:none}
+#th-8-11-04[data-frame="0"] :is(#rf-copy>div,#rf-foot p):nth-child(1){display:block}
+#th-8-11-04[data-frame="1"] :is(#rf-copy>div,#rf-foot p):nth-child(2){display:block}
+#th-8-11-04[data-frame="2"] :is(#rf-copy>div,#rf-foot p):nth-child(3){display:block}
+#th-8-11-04[data-frame="3"] :is(#rf-copy>div,#rf-foot p):nth-child(4){display:block}
+#rf-chart{top:189px;width:757px}
+#rf-nav{top:741px}
+
+#th-8-11-04 #rf-copy{left:852px;width:680px;top:209px}
+#rf-copy h2{font-size:41px}
+#rf-copy p{margin-top:21px}
+#rf-nav,#rf-switch,#rf-result{display:flex;gap:17px;align-items:center}
+#rf-switch,#rf-result,#rf-copy label{margin-top:22px}
+#rf-copy label{display:block}
+#rf-slider{width:640px;height:42px;accent-color:#056478;cursor:ew-resize}
+#rf-copy output{font:42px KaTeX_Main,serif;color:#056478}
+#rf-copy .rf-eq,#rf-result{color:#075e73}
+#rf-flow{top:192px;width:740px}
+#th-8-11-04 #rf-nav{left:142px}
+#th-8-11-04[data-frame="0"] #rf-flow,#th-8-11-04:not([data-frame="0"]) #rf-chart,
+#th-8-11-04[data-forward="true"] #rf-reverse,#th-8-11-04[data-forward="false"] #rf-forward{display:none}
+#rf-reset{margin-left:auto}
+#rf-copy>div:nth-child(3) .rf-eq{font-size:36px}
