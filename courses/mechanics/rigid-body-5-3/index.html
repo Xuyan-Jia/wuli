@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./sweep.css">
   <link rel="stylesheet" href="./pulse.css">
   <link rel="stylesheet" href="./stone.css">
+  <link rel="stylesheet" href="./fall.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -205,6 +206,80 @@
   </div>
   <div class="stone-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">先问量最高点、最低点还是两者的中点。图中用厚度、密度均匀的薄板模拟岩石，纹理仅作示意。每个质元都从同一水平面量高度。把共同的 g 提出来，认出剩下的和就是总质量乘质心高度。这个推导也适用于密度不均匀的刚体。最后先拖动转角，观察岩板两端的升降，再把整块板上移一米。读数均相对初态。这里只比较构型，转动由外界控制。追问如果改绕板边的一点转动，质心还会停在原来的高度吗？</aside>
+</section>
+<section class="cover" id="rb-5-3-05" data-background-color="#0b2332" data-step="0">
+  <p id="fall-folio">第五章　 /　 § 5.3　绕定轴转动刚体的动能　动能定理</p>
+  <h2 id="fall-title">细棒下摆，质心和棒端各有多快？</h2>
+  <svg id="fall-chart" viewBox="0 0 820 680" role="img" aria-label="均匀棒绕左端固定轴顺时针下摆。青色是质心，金色是棒端。两道弧线上的点每隔相同时间记录一次位置。">
+    <defs>
+      <radialGradient id="fall-light" cx="0" cy="0" r="1">
+        <stop stop-color="#244e55"/><stop offset=".52" stop-color="#18404c"/><stop offset="1" stop-color="#102e40"/>
+      </radialGradient>
+      <linearGradient id="fall-metal"><stop stop-color="#769ca9"/><stop offset=".5" stop-color="#f9f5dc"/><stop offset="1" stop-color="#f5b757"/></linearGradient>
+    </defs>
+    <g transform="translate(268 102)">
+      <path d="M0 0H466A466 466 0 0 1 0 466Z" fill="url(#fall-light)"/>
+      <path d="M0 466V0H466" fill="none" stroke="#96b3b5" stroke-width="2" stroke-dasharray="8 9"/>
+      <path d="M233 0A233 233 0 0 1 0 233" stroke="#8be4d1" stroke-width="2" fill="none"/>
+      <path d="M466 0A466 466 0 0 1 0 466" stroke="#ffd181" stroke-width="2" fill="none"/>
+      <g id="fall-flashes"/>
+      <g class="fl-b">
+        <path d="M104 0A104 104 0 0 1 79.67 66.85" stroke="#fff2d9" stroke-width="3" fill="none"/>
+        <text x="117" y="49">θ</text>
+        <path d="M178.49 0V150" stroke="#ff937a" stroke-width="3" stroke-dasharray="8 6"/>
+        <path d="M178.49 150V305" stroke="#ff937a" stroke-width="6"/>
+        <path d="M166 297H191L178.49 323Z" fill="#ff937a"/>
+        <text x="197" y="288" fill="#ff937a">mg</text>
+      </g>
+      <g class="fl-c" stroke="#8be4d1" stroke-width="3">
+        <path d="M-155 0H233M-155 233H0" stroke-dasharray="7 7"/>
+        <path d="M-130 0V233M-139 17L-130 0L-121 17M-139 216L-130 233L-121 216" fill="none"/>
+        <circle cx="233" cy="0" r="10" fill="#8be4d1"/>
+        <text x="-224" y="130" stroke="none" fill="#8be4d1">ℓ/2</text>
+      </g>
+      <g id="fall-arm">
+        <rect x="0" y="-9" width="466" height="18" rx="9" fill="url(#fall-metal)"/>
+        <g stroke="#0b2332" stroke-width="4"><circle cx="233" r="14" fill="#8be4d1"/><circle cx="466" r="14" fill="#ffd181"/></g>
+        <g class="fl-d" id="fall-vectors"/>
+      </g>
+      <circle r="21" fill="#0b2332" stroke="#fff2d9" stroke-width="5"/><circle r="7" fill="#fff2d9"/>
+      <text x="-55" y="-23">O</text>
+      <text id="fall-C" fill="#8be4d1">C</text><text id="fall-A" fill="#ffd181">A</text>
+    </g>
+  </svg>
+  <div class="fl-a">
+    <p id="fall-given">均匀细棒长 \(\ell\)，质量为 \(m\)。<br>棒绕左端光滑水平轴 \(O\) 转动，<br>棒从水平位置由静止释放。</p>
+    <p id="fall-query">第一次摆到竖直位置时，<br>质心 \(C\) 和端点 \(A\) 的速率<br>各是多少？</p>
+    <p id="fall-tracks">每隔相同时间，记录两点的位置。</p>
+  </div>
+  <div class="fl-b">
+    <p id="fall-fix">轴心不动，轴的支持力不做功。</p>
+    <p id="fall-torque">\(M_O=mg\,\dfrac{\ell}{2}\cos\theta\)</p>
+    <p id="fall-work">\(W_g=\displaystyle\int_0^{\pi/2}M_O\,\mathrm d\theta=mg\,\dfrac{\ell}{2}\)</p>
+    <p id="fall-kinetic">\(W_g=\dfrac12 J_O\omega^2\)</p>
+    <p id="fall-sign">从水平位置起，顺时针为正。</p>
+  </div>
+  <div class="fl-c">
+    <p id="fall-drop">质心下降了半个棒长。</p>
+    <p id="fall-conserve">细棒与地球组成的系统<br>机械能守恒。</p>
+    <p id="fall-eq">\(mg\,\dfrac{\ell}{2}=\dfrac12 J_O\omega^2\)</p>
+    <p id="fall-inertia">\(J_O=\dfrac13m\ell^2\)</p>
+    <p id="fall-omega">\(\omega=\sqrt{\dfrac{3g}{\ell}}\)</p>
+  </div>
+  <div class="fl-d">
+    <p id="fall-final">首次摆到竖直位置时</p>
+    <p id="fall-tip">\(v_A=\ell\omega=\sqrt{3g\ell}\)</p>
+    <p id="fall-mid">\(v_C=\dfrac{\ell}{2}\omega=\dfrac12\sqrt{3g\ell}\)</p>
+    <p id="fall-ratio">角速度相同，端点的速率<br>始终是质心的两倍。</p>
+    <div id="fall-player" data-no-advance>
+      <button id="fall-play">重放</button>
+      <input type="range" id="fall-time" aria-label="下摆时间进度" value="1000" min="0" max="1000">
+      <button id="fall-reset">复位</button>
+    </div>
+    <p id="fall-key">箭头表示瞬时速度</p>
+  </div>
+  <div class="fall-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">忽略空气阻力。先让学生比较同一时间段内两条弧上的点距。支持力可变，但作用点固定，力矩也为零。红色竖线是重力的作用线，从轴心到它的水平距离才是力臂。用转动动能定理求功后，换用上一页的质心高度再算一次。最低点指棒第一次竖直向下。重力矩此刻为零，角速度却达到最大。两点速度均水平向左。重放只演示到第一次经过最低点，时间按比例放慢，右侧公式保留最低点的结果。可追问，为什么不能把整根棒的动能写成二分之一乘总质量乘质心速率的平方？</aside>
 </section>
 </div></div>
 <script type="module" src="./energy.js"></script>
