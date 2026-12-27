@@ -268,3 +268,9 @@
 精简版第 66–67 页。参考 [Vernier 弹簧脉冲视频实验](https://www.vernier.com/experiment/pva-20_superposition-of-slinky-waves/)、[弹簧实拍](https://www.youtube.com/watch?v=N5MltLd05MI)、[oPhysics 波的叠加](https://ophysics.com/w2.html)、[GeoGebra 脉冲叠加练习](https://www.geogebra.org/m/cFsu3STh) 及 [Berenice Abbott 波纹摄影](https://www.moma.org/collection/works/45257)。用预测、定格和重演组织观察。原创离线动画，不嵌入外部素材。
 
 取紧支撑脉冲 F(x)=H cos²(πx/2W)，在 |x|≥W 时取零。以重合瞬间为时间原点，弦形为 F(x−ut)−F(x+ut)。此时位移处处为零，横向速度为 −2uF′(x)，在 ±W/2 处大小相等、方向相反。白线是合位移，彩色细线为分位移的等比例轮廓，非运动轨迹。纵向显示放大。
+
+## §7.5 P02 · 水波在传播，为什么有些地方始终不动？
+
+精简版第 68–70 页。参考 [双点源水波槽视频](https://www.youtube.com/watch?v=UMkAXvWIRY4)、[PhET 干涉模拟介绍](https://psrc.aapt.org/items/detail.cfm?ID=4545)、[The Physics Classroom 条纹互动实验](https://www.physicsclassroom.com/Physics-Interactives/Light-and-Color/Interference-Patterns) 和 [Rijksmuseum 馆藏 Rippling Water](https://www.rijksmuseum.nl/en/collection/object/Rippling-Water--92b6175a69641cc461fc2cdd3871b5f1)。吸收俯视观察、定点记录与明暗层次的处理，全部图像由本页独立计算，无第三方媒体依赖。
+
+取波源间距 3λ，忽略振幅衰减。计算两列等振幅波的归一化复振幅，青色图显示随时间转动的实部，金色图显示模。P 取中垂线上的点，Q 由焦点为两波源、实轴长为 λ/2 的双曲线精确定位。两测点的合振幅随源相位差从 0 切换到 π 而互换。比较两种稳态，不模拟切换瞬态。
