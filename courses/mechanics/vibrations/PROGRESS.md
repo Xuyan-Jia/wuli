@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P09 已制作。下一页结合参考课件第 54 页研究近频正交振动、相位漂移与示波测频。
+§6.1 P01–P24、§6.2 P01–P10 已制作。下一页建议进入 §6.3 阻尼振动和受迫振动，教材第 124 页、原课件第 59 页起。
 
 ## 对照资料
 
@@ -241,3 +241,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 吴百诗上册第 123 页图 6.15、参考课件第 54 页。先沿频率比 2∶1 的上半环追问速度方向，再让学生比较两次过原点的状态。改用 3∶2，固定纵向初相，切换三个横向初相，区分轨迹形状和最小公共周期。以 √2∶1 收束，有限时长的描迹用于观察，非周期性由反证法给出。
 
 教学参考 [蒙大拿州立大学示波器视频](https://physics.montana.edu/demonstrations/video/3_oscillationsandwaves/demos/lissajousfiguresscope.html)、[MacTutor 交互曲线](https://mathshistory.st-andrews.ac.uk/Curves/Lissajous/curvesapplet/) 和 [Lissajous Explorer](https://c00lnerd.com/simulations/lissajous-explorer)。从[蓬皮杜中心 Oscillogrammes](https://www.centrepompidou.fr/en/ressources/oeuvre/ceE7Goz) 和 [Oscillion #18](https://www.ragnardigital.art/collection/oscillion-18) 借鉴暗场曝光与光线叠加。颜色按横坐标分布，速度方向由解析导数计算。全部为本地 SVG，无外部媒体依赖。
+
+## §6.2 P10　怎样让光迹稳定下来？
+
+吴百诗上册第 123 页图 6.15 及测频应用，原课件第 54–58 页。按横向相位减纵向相位约定，先看 100.25 Hz 和 100 Hz 的短时轨迹，再切换频差。每帧采样从读数时刻开始的一个纵向周期，未强行闭合。第三步每次改频都从给定初相重新计时。第四步沿用 P09 的 3∶2 与 π/8，取一个完整公共周期，用解析极值标记切点。避免把一切稳定图形都误判为同频。
+
+参考 [爱荷华大学演示](https://instructional-resources.physics.uiowa.edu/3a8020-lissajous-figures-oscilloscope)、[X–Y 模式视频](https://www.youtube.com/watch?v=0kCrpeyBw-U)、[交互示波器](https://electricalnotebook.com/lissajous-pattern-simulator/) 和 [《大学物理》测频文章](https://dxwl.bnu.edu.cn/CN/abstract/abstract2627.shtml)。从 [Tekscope 1969](https://w140.com/tekwiki/images/7/76/Tekscope_1969_V1_N1_Feb_1969.pdf) 与[计算机历史博物馆 Oscillon 4](https://www.computerhistory.org/revolution/artifact/208/563) 提炼刻线、余辉与实验手册的纸色。使用本地原创 SVG 与交互，无外部媒体依赖。

@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./plotter.css">
   <link rel="stylesheet" href="./orbit.css">
   <link rel="stylesheet" href="./trace.css">
+  <link rel="stylesheet" href="./drift.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -579,6 +580,67 @@
   <div id="lt-controls" data-no-advance><button id="lt-play">重播</button><input type="range" id="lt-time" aria-label="描迹进度" min="0" max="1200" value="1200"><output id="lt-read"></output><button id="lt-back">复位</button></div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 123 页图 6.15，参考课件第 54 页。取 A、B、ω 均为正，屏幕按两轴相同的长度单位作图。第一步只描上半环，虚线预示后半环。第二步切换两次过原点的状态。第三步取纵向初相为零，横向初相改变时最小公共周期不变。π/4 时轨迹有折返点，速度为零时不画箭头。第四步用整数周期数反证，无理频率比的结论来自推导，有限时间的图像只作示意。播放时间按各步独立缩放。</aside>
+</section>
+<section id="mv-6-2-10" data-background-color="#102a2d" data-beat="0">
+  <header>§ 6.2　谐振动的合成　 /　示波器测频</header>
+  <h1>怎样让光迹稳定下来？</h1>
+  <svg id="df-screen" viewBox="-375 -285 750 570" role="img" aria-label="模拟示波器。横轴接参考信号，纵轴接待测信号。">
+    <defs>
+      <pattern id="df-grid" width="58" height="58" patternUnits="userSpaceOnUse"><path d="M58 0H0V58" fill="none" stroke="#75ada0" stroke-width="1.8" opacity=".52"/></pattern>
+      <radialGradient id="df-glass"><stop stop-color="#164944"/><stop offset="1" stop-color="#061f21"/></radialGradient>
+      <filter id="df-light" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    </defs>
+    <rect x="-367" y="-275" width="734" height="550" rx="62" fill="url(#df-glass)" stroke="#47716c" stroke-width="3"/>
+    <rect x="-348" y="-232" width="696" height="464" fill="url(#df-grid)"/>
+    <path d="M-348 0H348M0 -244V244" stroke="#96c7b7" opacity=".75" stroke-width="2"/>
+    <path id="df-ticks" stroke="#96c7b7" stroke-width="2"/>
+    <text x="313" y="-14">x</text><text x="14" y="-220">y</text>
+    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path id="df-glow" stroke="#57ffac" stroke-width="15" opacity=".6" filter="url(#df-light)"/>
+      <path id="df-line" stroke="#adffca" stroke-width="5"/>
+    </g>
+    <g id="df-count" stroke="#ffd478" stroke-width="3" fill="#ffd478"></g>
+  </svg>
+  <div id="df-panel" data-no-advance><button id="df-run">播放</button><input id="df-clock" type="range" min="0" max="800" step="1" aria-label="观察时刻，单位为百分之一秒"><output id="df-time"></output><button id="df-zero">复位</button></div>
+  <div id="df-label">右侧切点数 ∶ 上侧切点数 = 3 ∶ 2</div>
+  <div id="df-note">X–Y　 /　模拟示波器</div>
+  <div id="df-copy">
+    <div>
+      <h2>两路信号只差 0.25 Hz</h2>
+      <p>横向接参考信号，纵向接待测信号。<br>两路正弦信号从零相位出发。</p>
+      <p>\(f_x=100.25\,\mathrm{Hz},\quad f_y=100\,\mathrm{Hz}\)</p>
+      <p>每帧显示一个纵向周期的光迹。<br>在这段短时间内，相位差几乎不变。</p>
+      <p class="df-key">拖动时间，光迹何时近似成线段？</p>
+      <div class="df-row" data-no-advance><button data-sec="0">0 s</button><button data-sec="1">1 s</button><button data-sec="2">2 s</button><button data-sec="4">4 s</button></div>
+    </div>
+    <div>
+      <h2>相位差在慢慢积累</h2>
+      <p>取横向相位减纵向相位，</p>
+      <p class="df-key">\(\Delta\varphi(t)=2\pi(f_x-f_y)t\)</p>
+      <p>相位差每变化 \(2\pi\)，图形演变一轮。</p>
+      <div class="df-row" data-no-advance>\(f_x-f_y\)<button data-gap="25">0.25 Hz</button><button data-gap="50">0.50 Hz</button></div>
+      <p id="df-cycle">演变周期　\(\dfrac{1}{|f_x-f_y|}\) <output id="df-period"></output></p>
+      <p><output id="df-phase"></output></p>
+    </div>
+    <div>
+      <h2>换一路未知信号，试着调准</h2>
+      <p>已知两路频率都接近 100 Hz。<br>调节参考频率，让椭圆保持不变。</p>
+      <div class="df-row" data-no-advance><button id="df-down" aria-label="减小参考频率">−</button><output id="df-freq"></output><button id="df-up" aria-label="增大参考频率">＋</button></div>
+      <p>每次调节 0.05 Hz，重新观察 8 s。</p>
+      <button id="df-judge" data-no-advance>检验读数</button>
+      <p id="df-feedback" aria-live="polite"></p>
+    </div>
+    <div>
+      <h2>稳定的图形也能给出频率比</h2>
+      <p>换一组信号。已知 \(f_x=150\,\mathrm{Hz}\)，<br>怎样从图中读出 \(f_y\)？</p>
+      <p>一个公共周期内，横向每振动一次<br>就到达一次最右端，纵向同理。</p>
+      <p>若切点重合，先移相使它们分开。</p>
+      <p class="df-key">\(f_x:f_y=3:2\)</p>
+      <p>\(f_y=\dfrac{2}{3}\times150\,\mathrm{Hz}=100\,\mathrm{Hz}\)</p>
+    </div>
+  </div>
+  <aside class="notes">吴百诗上册第 123 页图 6.15，原课件第 54–58 页。横向初相减纵向初相。前两步纵向频率为 100 Hz，显示从 t 起 10 ms 的实际参数曲线。每 2 秒近似成线段（频差 0.25 Hz），斜率交替。第三步另取纵向频率 100.15 Hz、横向初相 π/3，理想模型仅同频时相位差恒定。真实仪器在有限观察时间内只能判断频差小到难以分辨。第四步显示一个完整公共周期，沿用上页横向初相 π/8。数切点须避开切点重合或轨迹重描的特殊初相，必要时先移相。提示学生区分右边与上边。</aside>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 </section>
 </div></div>
 <script type="module" src="./scope.js"></script>
