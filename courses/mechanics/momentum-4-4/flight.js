@@ -1,3 +1,4 @@
+import {bindCoda} from './coda.js';
 import {bindSkate} from './skate.js';
 import {bindDive} from './dive.js';
 import {bindRecoil} from './recoil.js';
@@ -78,6 +79,7 @@ createSlides().then(deck=>{
   bindRecoil(deck);
   bindDive(deck);
   bindSkate(deck);
+  bindCoda(deck);
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==root)return;

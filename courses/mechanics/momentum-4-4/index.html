@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="./recoil.css">
 <link rel="stylesheet" href="./dive.css">
 <link rel="stylesheet" href="./skate.css">
+<link rel="stylesheet" href="./coda.css">
 </head>
 <body>
 <a class="back-home" href="../momentum/index.html#sections">← 返回章节</a>
@@ -717,6 +718,55 @@
   </div>
   <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
   <aside class="notes">原课件第 62–64 页，教材第 78–79 页质心运动定理。人视为质点，绳质量忽略。左侧编号 1，右侧编号 2。先让学生移动三角标，再揭示质心。两人收绳，绳的自由段缩短。演示设每次实验内张力恒定，时间归一化，人物接近时淡出，以轴上两点为准。推导不要求张力恒定。另一解法是对 m₁v₁＋m₂v₂＝0 从初始到相遇积分，得到 m₁s₁＝m₂s₂，再用 s₁＋s₂＝L。区分初始静止和仅有合外力为零，后者只能保证质心速度不变。</aside>
+</section>
+<section id="mass-4-4-12" data-step="0" data-background-color="#051321">
+  <div class="lesson-frame coda">
+    <div class="fl-folio"><span>第四章　冲量和动量</span><span>本章小结　·　回到开场的碰撞</span></div>
+    <svg class="cd-map" viewBox="0 0 780 640" role="img" aria-label="俯视等质量圆盘斜碰。白盘向右撞击静止的橙盘，两个圆盘分别偏转，质心沿水平直线匀速运动。">
+      <defs>
+        <radialGradient id="cd-ivory" cx=".3" cy=".22" r=".83"><stop stop-color="#fff"/><stop offset=".6" stop-color="#d7eff6"/><stop offset="1" stop-color="#79a2bc"/></radialGradient>
+        <radialGradient id="cd-coral" cx=".3" cy=".22" r=".83"><stop stop-color="#ffda8b"/><stop offset=".64" stop-color="#ff8c4c"/><stop offset="1" stop-color="#bc432f"/></radialGradient>
+        <g id="cd-disc"><circle r="52.3259" stroke-width="2"/><circle r="45" fill="none" stroke-width="1.4"/><circle r="39" fill="none" stroke-width="1" stroke-dasharray="1 4"/></g>
+      </defs>
+      <g transform="translate(456 320)" fill="none">
+        <circle r="289" stroke="#42657b"/>
+        <circle r="300" stroke="#7394a3" stroke-width="11" stroke-dasharray="1.5 8.972"/>
+        <circle r="192" stroke="#425467" stroke-dasharray="3 8"/>
+        <path d="M-205 -205L205 205M0 -289V289" stroke="#4b5c6e" stroke-dasharray="3 9"/>
+      </g>
+      <g id="cd-paths" fill="none" stroke-width="3">
+        <path id="cd-white" stroke="#c4e6fc"/><path id="cd-orange" stroke="#ffa574"/>
+      </g>
+      <g id="cd-ghosts" fill="none" stroke-width="1.8"/>
+      <g id="cd-a" stroke="#f4fcff"><use href="#cd-disc" fill="url(#cd-ivory)"/><text y="13">A</text></g>
+      <g id="cd-b" stroke="#ffbd78"><use href="#cd-disc" fill="url(#cd-coral)"/><text y="13">B</text></g>
+      <g class="cd-kick" transform="translate(419 357) rotate(135)"><path d="M55 -4H179V-13L205 0 179 13V4H55Z" fill="#ffdf88"/></g>
+      <g class="cd-pair" transform="translate(493 283) rotate(-45)"><path d="M55 -4H179V-13L205 0 179 13V4H55Z" fill="#ffdf88"/></g>
+      <g class="cd-center">
+        <line id="cd-link" stroke="#84fff3" stroke-width="3" stroke-dasharray="9 6"/>
+        <path d="M288 320H624" stroke="#7ffff0" stroke-width="4"/>
+        <g id="cd-samples" fill="#93fff2" stroke="#083247" stroke-width="2"/>
+        <g id="cd-mid"><circle r="13" fill="#84ffed" stroke="#0a273e" stroke-width="4"/><text x="-36" y="-32" style="fill:#a0fff1;stroke:#0d2435;stroke-width:7;paint-order:stroke">C</text></g>
+      </g>
+    </svg>
+    <div class="cd-copy">
+      <div><h1>谁的动量变了？</h1><span>光滑水平面上，两盘质量相等。<br>白盘 A 撞上静止的橙盘 B。</span><span>两个盘的速度都变了。</span><strong>两盘的总动量也变了吗？<br>它们的质心会转弯吗？</strong></div>
+      <div><h1>只看白盘</h1><span>对 A 来说，B 的碰撞力是外力。<br>金色箭头表示这次碰撞的冲量。</span><span>\(\displaystyle \vec I_A=\int_{t_1}^{t_2}\vec F_{B\to A}\,\mathrm dt\)</span><strong>\(\vec p_A=m\vec v_A\)　　 \(\Delta\vec p_A=\vec I_A\)</strong></div>
+      <div><h1>把两盘看作整体</h1><span>碰撞力成了内力。两个冲量<br>大小相等、方向相反。</span><span>\(\vec I_A+\vec I_B=\vec 0\)</span><strong>\(\Delta\vec P=\vec I_{\mathrm{ext}}=\vec 0\)</strong><span>每个盘的动量都变，总动量守恒。</span></div>
+      <div><h1>质心沿直线前进</h1><span>两盘等质量，连心线的中点<br>就是质心。青点按等时间隔记录。</span><span>\(\vec P=M\vec v_C\)　　\(M=2m\)</span><strong>\(M\vec a_C=\sum\vec F_{\mathrm{ext}}=\vec 0\)</strong><span>质心以白盘初速度的一半匀速前进。</span></div>
+      <div><h1>改变碰撞的弹性</h1><span>单个圆盘　\(\Delta\vec p=\int\vec F\,\mathrm dt\)</span><span>两盘整体　\(\Delta\vec P=\vec I_{\mathrm{ext}}\)</span><span>合外力为零　\(\vec P=M\vec v_C\) 恒定</span><strong>碰后分开的方向变了，<br>质心的轨迹和速度都没变。</strong></div>
+    </div>
+    <div class="cd-tools">
+      <div id="cd-controls"><button id="cd-play">播放</button><button id="cd-reset">复位</button><input id="cd-time" aria-label="碰撞时间" type="range" min="0" max="600" value="0"><output id="cd-phase"></output>
+        <span id="cd-hint">俯视　·　等时取样</span>
+        <div id="cd-switch"><button id="cd-hard">弹性碰撞</button><button id="cd-soft">非弹性碰撞</button></div>
+      </div>
+      <div class="cd-one">若只看一个方向，\(I_x=\Delta p_x\)。</div>
+      <div class="cd-two">若某方向的合外力始终为零，该方向的总动量就守恒。</div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment" data-fragment-index="0"></span><span class="fragment" data-fragment-index="1"></span><span class="fragment" data-fragment-index="2"></span><span class="fragment" data-fragment-index="3"></span></div>
+  <aside class="notes">教材第 79 页，第 4 章小结。沿用本章入口的等质量光滑圆盘。取惯性系，质量不变，重力与支持力平衡。第一步先播放，让学生分清单盘和整体。第二、三步定格在接触位置，箭头沿连心线表示碰撞全程的冲量，不代表瞬时力。注意一段时间内合外力冲量为零只保证首末总动量相等，本例合外力始终为零。质心运动定理也可投影到单一方向。末步在同一时刻切换法向恢复系数 1 和 0.4，入射条件相同。非弹性碰撞损失部分动能，总动量仍守恒。图为瞬时碰撞理想模型，碰后方向由法向恢复关系与切向速度不变确定。收束提问：研究谁？外界给了它多少冲量？</aside>
 </section>
 </div></div>
 <script type="module" src="./flight.js"></script>

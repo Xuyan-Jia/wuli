@@ -1,6 +1,6 @@
 # 第四章　冲量和动量
 
-本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P11（选学）。P11 衔接原课件末页，至此已完成原课件的最后一道例题。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
+本章入口已登记。§4.1 已有 P01–P06，§4.2 已有 P01–P08，§4.3 已有 P01–P06，§4.4 已有 P01–P12（选学），P12 为全章小结。全章 32 页，153 步。教材印刷页 65–80，分节起页依次为 66、69、71、76。课件目录沿用教材题名。参考课件和校习题册保留在私有资料空间。
 
 ## 入口演示
 
@@ -326,3 +326,10 @@
 
 - [MIT 拉绳演示](https://www.youtube.com/watch?v=gPDjaMsG_rg) 和 [PhET 平衡游戏](https://www.compadre.org/portal/items/detail.cfm?ID=11823) 启发先猜位置、再换质量的互动。
 - [广重的木曾路山川](https://www.clevelandart.org/art/1930.180.c) 和 [瑞士冰场海报](https://plakatarchiv.com/gestalter/Ernst_Otto1/documents/doc1/pdf/full.pdf#page=35) 启发分层雪景与人物色块。背景与人物均为原创 SVG，无外部运行依赖。
+
+### §4.4 P12　第四章小结
+
+教材第 79 页。回到本章入口的双盘碰撞。先看白盘，再看整体，最后追踪质心。末步拖动时间轴，在同一时刻对照法向恢复系数 1 与 0.4。两盘光滑、等质量，碰撞瞬时完成。
+
+- [MIT 二维碰撞演示](https://www.youtube.com/watch?v=mqlJDPo5N-E)、[PhET 碰撞实验室](https://phet.colorado.edu/en/simulations/collision-lab)、[冲量演示](https://www.youtube.com/watch?v=WhntV3539Do) 提供对照实验与冲量图示思路。
+- 参考 [MIT 频闪摄影](https://ocw.mit.edu/courses/ec-050-recreate-experiments-from-history-inform-the-future-from-the-past-galileo-january-iap-2010/3cb4bd1fdb1a2429a1024722922dd3f0_MITEC_050IAP10_lec01.pdf) 的等时曝光与 [Herbert Matter 平面设计展](https://www.moma.org/calendar/exhibitions/340) 的图文构成。独立绘制 SVG，无外链媒体依赖。
