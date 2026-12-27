@@ -1,0 +1,25 @@
+.rail-lab {position:absolute;inset:0;background:#0c2231;color:#fff4da;font:40px/1.5 "Noto Serif CJK SC",serif}
+#rl-scene {position:absolute;inset:0;width:1600px;height:442px}
+#rl-frame {position:absolute;top:32px;right:47px;font:40px/1.5 "Noto Serif CJK SC",serif;background:#102e3a;color:#fff0d2;padding:2px 24px}
+#rl-scene text {font:italic 45px KaTeX_Math,serif;text-anchor:middle;fill:#fff6dc;paint-order:stroke;stroke:#0e2432;stroke-width:8px;stroke-linejoin:round}
+.rl-copy {position:absolute;left:65px;top:482px;width:936px}
+.rl-step {display:none}
+.rail-lab[data-step="0"] .rl-step:nth-child(1),
+.rail-lab[data-step="1"] .rl-step:nth-child(2),
+.rail-lab[data-step="2"] .rl-step:nth-child(3),
+.rail-lab[data-step="3"] .rl-step:nth-child(4),
+.rail-lab[data-step="4"] .rl-step:nth-child(5) {display:block}
+.reveal .rl-step h2 {font:700 64px/1.43 "Noto Serif CJK SC",serif;letter-spacing:2px;margin:0 0 18px;color:#ffcf87}
+.rl-step p {margin:16px 0}
+#rl-question,#rl-force,#rl-dilemma,#rl-law,#rl-data {color:#98eddf}
+#rl-panel {position:absolute;top:494px;left:1030px;width:525px}
+#rl-actions,#rl-vote,#rl-switch,#rl-modes {display:flex;gap:18px;align-items:center}
+#rl-vote,#rl-switch,#rl-key,#rl-modes {display:none}
+.rail-lab[data-step="0"] #rl-vote,.rail-lab[data-step="1"] #rl-switch,.rail-lab[data-step="2"] #rl-switch,.rail-lab[data-step="4"] #rl-modes {display:flex}
+.rail-lab[data-step="3"] #rl-key {display:block;color:#ffe2a6}
+#rl-state {margin:17px 0 0;font:40px/1.5 KaTeX_Main,"Noto Serif CJK SC",serif}
+#rl-time {width:218px;accent-color:#ffd489;cursor:ew-resize}
+.rail-lab button {border:2px solid #9dcaca;color:#bff1e7;background:#113340;border-radius:5px;padding:2px 18px;font:40px/1.5 "Noto Serif CJK SC",serif;cursor:pointer}
+.rail-lab button:hover,.rail-lab button[aria-pressed=true] {background:#a1eadd;color:#0d2835}
+#rl-note {font:40px/1.5 "Noto Serif CJK SC",serif;color:#b1d5dd;margin:0 0 17px}
+#rl-key {line-height:1.4}

@@ -403,3 +403,10 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 忽略公转等影响，以相对远星不转的地心系为近似惯性系。理想小角度摆动，悬点无扭矩干扰，初速度在初始竖直摆面内。地球逆时针自转，摆面相对北极地面顺时针偏转。一个恒星日约 86164 s，六个恒星小时对应 90°。10 s 的方位变化约 0.0418°。此为北极特例，不能直接用于其他纬度。摆球相位只作示意，星点不对应真实天区。
 - 追问“若实验允许 0.1° 的方向误差，10 s 与 3 个恒星小时能做相同近似吗？”地面是否可视作惯性系要结合具体运动、时空尺度和测量精度。接下来用平动加速系中的物体进一步辨析合力与加速度。
 - [亚利桑那州立大学演示](https://pirt.asu.edu/demos/1E20.10)、[达姆施塔特工业大学的傅科摆](https://www.physik.tu-darmstadt.de/der_fachbereich/ueber_den_fachbereich_physik/kunst_am_fachbereich_physik/foucoultpendel/index.en.jsp)、[交互视角演示](https://clickdeeper.com/concept/foucault-pendulum)用于核对运动和观察方式。参考[巴黎先贤祠教学图册](https://www.paris-pantheon.fr/enseignants/ressources-pedagogiques/documents/dossier-thematique-les-scientifiques-au-pantheon#page=13)及 [MoMA 藏 1906 年星图](https://www.moma.org/collection/works/51636)。星空、刻度、摆球与动画均由本节原创绘制。
+
+## §2.4 P02　木箱明明没动，合力为零吗？
+
+- 教材第 38 页 §2.4.1 加速车厢，原课件第 92–93 页。先问“没动是相对谁？”地面近似惯性系，车厢只作水平平动，地板足够粗糙，木箱相对地板始终静止。静摩擦阻止相对滑动趋势，制动时箱子有相对车厢向前滑的趋势。图中只画水平力，假设木箱为质点，箭头画在箱心。
+- 加速实验中在地面系和车厢系之间切换，保持同一时刻。箱子相对车厢静止不意味着真实合力为零。在不旋转的车厢系引入惯性力 −ma₀，虚线表示它无相应的施力物体。该式不直接适用于上一页的旋转参考系。
+- 末步比较三次独立实验，统一从向右 3 m/s 开始，a₀ 分别为 +1、0、−1 m/s²。按 x = 3t + a₀t²/2 三倍慢放前 2 s，制动结束时仍向右。木箱 5 kg，需 μ_s g ≥ 1 m/s²。实线 f_s 与虚线 F_i 等长反向，匀速时均为零。上方 v、a₀ 始终指列车对地速度和加速度，各类量使用独立比例尺。
+- 参考[东北伊利诺伊大学加速小车问题](https://physics.neiu.edu/~anderson/courses/311/lectures/05_non_inertial_frames.pdf#page=7)、[Science Sims 参考系互动](https://sciencesims.com/simdocs/reference-frame-linear-V)和[加速系演示视频](https://www.youtube.com/watch?v=ASSOOyFUH2Q)。山岳与轨道构图参考[科学博物馆铁路海报](https://collection.sciencemuseumgroup.org.uk/objects/co228056/arlberg-orient-express-reproduction-poster)及 [MoMA 海报图录中的 Nord Express](https://www.moma.org/documents/moma_catalogue_2753_300299007.pdf#page=85)。图形与动画为本节原创，无在线依赖。

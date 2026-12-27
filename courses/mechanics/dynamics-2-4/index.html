@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./polar.css">
+  <link rel="stylesheet" href="./rail.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -83,6 +84,97 @@
         <button>相对恒星</button><button>相对地面</button>
       </div>
       <div id="po-readout"></div>
+    </div>
+  </div>
+</section>
+<section id="dyn-2-4-02" data-background-color="#0c2231" aria-label="木箱明明没动">
+  <div class="rail-lab" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <svg id="rl-scene" viewBox="0 0 1600 442" role="img" aria-label="列车向右行驶，木箱与车厢无相对滑动。只画水平方向的力，实线表示静摩擦力，虚线表示惯性力。">
+      <defs>
+        <linearGradient id="rl-sky" x2="0" y2="1">
+          <stop stop-color="#749eae"/><stop offset=".48" stop-color="#ffe2ac"/><stop offset="1" stop-color="#f59d68"/>
+        </linearGradient>
+        <linearGradient id="rl-wood" x2=".2" y2="1">
+          <stop stop-color="#ffcb77"/><stop offset="1" stop-color="#b35a29"/>
+        </linearGradient>
+        <pattern id="rl-rail" patternUnits="userSpaceOnUse" width="50" height="38">
+          <path fill="#2c5261" d="M0 0H50V38H0Z"/>
+          <path fill="#162d3c" d="M0 0H31L15 38H-16Z"/>
+        </pattern>
+        <g id="rl-tree"><path d="M0 0L-11 40H-7L-17 65H-10L-22 89H22L10 65H17L7 40H11Z"/></g>
+      </defs>
+      <rect width="1600" height="442" fill="url(#rl-sky)"/>
+      <circle cx="1210" cy="140" r="99" fill="#fff4cf"/>
+      <g id="rl-mountains"></g>
+      <g id="rl-forest"></g>
+      <g id="rl-way">
+        <rect x="-900" y="402" width="3100" height="41" fill="url(#rl-rail)"/>
+        <path d="M-900 399H2200" stroke="#ffd38b" stroke-width="7"/>
+        <g id="rl-posts"></g>
+      </g>
+      <g id="rl-car">
+        <g id="rl-wheels"></g>
+        <path d="M-326 294H326V333L265 359H-265L-326 333Z" fill="#112536"/>
+        <path d="M-344 294H344V307H-344Z" fill="#ffcc79"/>
+        <path d="M-330 307H330V334H-330Z" fill="#b3472d"/>
+        <path d="M-330 310H330M-319 330H319" stroke="#f38b48" stroke-width="4"/>
+        <path d="M-315 291V205H-304V291M315 291V205H304V291" stroke="#0d2432" stroke-width="6" fill="#bb4929"/>
+        <g id="rl-crate">
+          <rect x="-80" y="155" width="160" height="137" fill="url(#rl-wood)" stroke="#492d23" stroke-width="4"/>
+          <path d="M-77 181H77M-77 211H77M-77 239H77M-77 269H77" stroke="#98532b" stroke-width="3"/>
+          <path d="M-71 284L71 164M-71 164L71 284" stroke="#81401e" stroke-width="21"/>
+          <path d="M-71 284L71 164M-71 164L71 284" stroke="#ffd181" stroke-width="13"/>
+          <path d="M-65 157V291M65 157V291" stroke="#5a3831" stroke-width="12"/>
+          <path d="M-65 157V291M65 157V291" stroke="#ffe1a4" stroke-width="3" stroke-dasharray="4 14"/>
+        </g>
+        <g id="rl-velocity"></g><g id="rl-vectors"></g>
+      </g>
+    </svg>
+    <div id="rl-frame"></div>
+    <div class="rl-copy">
+      <div class="rl-step">
+        <h2 id="rl-title">木箱明明没动，合力为零吗？</h2>
+        <p id="rl-given">列车向右加速，木箱相对车厢静止。<br>忽略空气阻力，车厢只作水平平动。</p>
+        <p id="rl-question">地板给木箱的静摩擦力指向哪里？</p>
+      </div>
+      <div class="rl-step">
+        <h2 id="rl-ground">从地面看，木箱随车加速</h2>
+        <p id="rl-push">地面近似为惯性系。木箱竖直方向受力平衡，<br>水平方向只有地板施加的静摩擦力。</p>
+        <p id="rl-force">\(\vec f_{\mathrm s}=m\vec a=m\vec a_0\)，方向向右。</p>
+      </div>
+      <div class="rl-step">
+        <h2 id="rl-train">从车上看，木箱始终静止</h2>
+        <p id="rl-still">木箱相对车厢的加速度 \(\vec a' =0\)，<br>但地板给它的静摩擦力仍然向右。</p>
+        <p id="rl-dilemma">在加速车厢里，\(\sum\vec F_{\text{实}}\ne m\vec a'\)。</p>
+      </div>
+      <div class="rl-step">
+        <h2 id="rl-inertia">在平动加速系中引入惯性力</h2>
+        <p id="rl-transform">\(\vec a=\vec a'+\vec a_0\)，代入地面系的牛顿第二定律。</p>
+        <p id="rl-law">\(\displaystyle\sum\vec F_{\text{实}}-m\vec a_0=m\vec a'\)</p>
+        <p id="rl-origin">惯性力 \(\vec F_{\mathrm i}=-m\vec a_0\) 没有对应的施力物体。</p>
+      </div>
+      <div class="rl-step">
+        <h2 id="rl-test">车还向右开，刹车时呢？</h2>
+        <p id="rl-keep">木箱始终不滑动。向右为正，\(m=5\,\mathrm{kg}\)。</p>
+        <p id="rl-data"></p>
+        <p id="rl-reason"></p>
+      </div>
+    </div>
+    <div id="rl-panel" data-no-advance data-prevent-swipe>
+      <div id="rl-actions">
+        <button id="rl-play">播放</button>
+        <input type="range" min="0" max="200" value="0" id="rl-time" aria-label="经过时间，单位为百分之一秒">
+        <button id="rl-reset">复位</button>
+      </div>
+      <div id="rl-state"></div><div id="rl-note">车速、加速度均相对地面</div>
+      <div id="rl-vote"><button>向左</button><button>为零</button><button>向右</button></div>
+      <div id="rl-switch"><button>地面系</button><button>车厢系</button></div>
+      <div id="rl-key">木箱相对车厢静止<br>\(\vec f_{\mathrm s}+\vec F_{\mathrm i}=0\)</div>
+      <div id="rl-modes"><button>加速</button><button>匀速</button><button>制动</button></div>
     </div>
   </div>
 </section>

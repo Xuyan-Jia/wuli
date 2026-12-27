@@ -1,3 +1,4 @@
+import {bindRail} from './rail.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 const el=id=>document.getElementById('po-'+id);
@@ -98,7 +99,9 @@ function bind(deck){
 }
 try{
   instrument();
-  bind(await createSlides());
+  const deck=await createSlides();
+  bind(deck);
+  bindRail(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }catch(error){
   document.documentElement.dataset.wuliStartup='error';
