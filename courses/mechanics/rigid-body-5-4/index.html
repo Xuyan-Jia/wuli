@@ -1,13 +1,108 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>§5.4 动量矩和动量矩守恒定律 · 悟理</title>
-<link rel="stylesheet" href="../../../shared/themes/home.css">
-<link rel="stylesheet" href="../rigid-body/pending.css">
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>§5.4 动量矩和动量矩守恒定律 · 悟理</title>
+  <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../shared/themes/optics.css">
+  <link rel="stylesheet" href="./pass.css">
 </head>
-<body><main class="page-width">
-<p class="eyebrow">第五章　 /　 §5.4　 ·　 课件待发布</p>
-<h1><span>动量矩和动量矩守恒定律</span></h1>
-<p>花样滑冰运动员收拢双臂时，转速为什么会增大？</p>
-<a class="course-action" href="../rigid-body/index.html#sections-title">← 回到第五章目录</a>
-</main></body></html>
+<body>
+<a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section class="cover" id="rb-5-4-01" data-background-color="#091829" data-step="0">
+  <svg id="pass-sky" viewBox="0 0 1600 900" aria-hidden="true">
+    <defs>
+      <radialGradient id="pass-haze">
+        <stop stop-color="#175969"/><stop offset="1" stop-color="#091829"/>
+      </radialGradient>
+      <radialGradient id="pass-glow">
+        <stop stop-color="#fffadd"/><stop offset=".15" stop-color="#ffcc73" stop-opacity=".9"/><stop offset="1" stop-color="#ff9951" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="pass-trail">
+        <stop stop-color="#5be4ef" stop-opacity="0"/><stop offset=".8" stop-color="#7fe8e0" stop-opacity=".6"/><stop offset="1" stop-color="#fff3b7"/>
+      </linearGradient>
+      <pattern id="pass-grain" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+        <path d="M0 0V9" stroke="#84eee0" stroke-width="2"/>
+      </pattern>
+    </defs>
+    <ellipse cx="380" cy="480" rx="790" ry="560" fill="url(#pass-haze)"/>
+    <g id="pass-stars" fill="#e2f9ff"/>
+  </svg>
+  <p id="pass-folio">第五章　 /　 § 5.4　动量矩和动量矩守恒定律</p>
+  <h2 id="pass-title">沿直线飞过，也有角动量吗？</h2>
+  <svg id="pass-chart" viewBox="0 0 860 680" role="img" aria-label="质点向右匀速直线运动。位矢从参考点 O 指向质点，动量沿轨迹向右。">
+    <defs>
+      <marker id="pass-head" viewBox="0 0 24 20" markerWidth="24" markerHeight="20" refX="23" refY="10" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M0 0L24 10L0 20L5 10Z" fill="#92f2d9"/>
+      </marker>
+    </defs>
+    <g id="pass-grid" fill="none" stroke="#88dcd6" stroke-opacity=".25"/>
+    <path id="pass-fan" fill="url(#pass-grain)" opacity=".34"/>
+    <path d="M0 295H857" stroke="#badbd9" stroke-width="2" stroke-dasharray="8 9"/>
+    <g id="pass-tail"/>
+    <g class="pass-math">
+      <path id="pass-radius" fill="none" stroke="#92f2d9" stroke-width="5" marker-end="url(#pass-head)"/>
+      <text id="pass-r" fill="#92f2d9">r</text>
+      <g class="pass-distance">
+        <path id="pass-perp" fill="none" stroke="#f5f4df" stroke-width="3" stroke-dasharray="8 7"/>
+        <path id="pass-right" fill="none" stroke="#f5f4df" stroke-width="3"/>
+        <text id="pass-d">d</text>
+      </g>
+      <g class="pass-angle">
+        <path d="M205 475H490" stroke="#c5e6e7" stroke-width="2" stroke-dasharray="6 7"/>
+        <path id="pass-arc" stroke="#ffcf83" stroke-width="4" fill="none"/>
+        <text x="355" y="452" fill="#ffcf83">φ</text>
+      </g>
+    </g>
+    <g id="pass-origin">
+      <circle r="13" stroke="#fff5d7" stroke-width="4" fill="#091829"/>
+      <circle r="4" fill="#fff5d7"/>
+      <text x="-71" y="16">O</text>
+    </g>
+    <g id="pass-particle">
+      <circle r="56" fill="url(#pass-glow)"/>
+      <path d="M0 0H161" stroke="#ffcf83" stroke-width="7"/>
+      <path d="M155 -14L187 0L155 14Z" fill="#ffcf83"/>
+      <text x="90" y="-34" fill="#ffcf83">p</text>
+      <circle r="13" fill="#fffce5"/>
+    </g>
+  </svg>
+  <div class="pa-a">
+    <p id="pass-start">一个质点匀速飞过，<br>轨迹是一条直线。</p>
+    <p id="pass-ask">站在 \(O\) 点看，<br>你得转动视线吗？</p>
+  </div>
+  <div class="pa-b">
+    <p id="pass-def">质点对 \(O\) 点的动量矩<br>也叫角动量。</p>
+    <p id="pass-cross">\(\vec L_O=\vec r\times\vec p\)</p>
+    <p id="pass-from">\(\vec r\) 从 \(O\) 指向质点，<br>\(\vec p=m\vec v\) 沿运动方向。</p>
+    <p id="pass-rule">方向由右手定则确定。</p>
+  </div>
+  <div class="pa-c">
+    <p id="pass-size">角动量的大小</p>
+    <p id="pass-formula">\(L_O=rp\sin\varphi=pd\)</p>
+    <p id="pass-meaning">\(d\) 是 \(O\) 到轨迹所在直线的<br>垂直距离。</p>
+    <p id="pass-constant">质点向右飞，\(r\) 在变，<br>\(p\) 和 \(d\) 都不变。</p>
+    <p id="pass-projection">\(d=r\sin\varphi\)</p>
+  </div>
+  <div class="pa-d">
+    <p id="pass-test">换个参考点，运动不变。</p>
+    <p id="pass-value">\(p=3\,\mathrm{kg\,m/s}\)</p>
+    <div id="pass-lab" data-no-advance>
+      <div id="pass-options" role="group" aria-label="参考点相对轨迹的位置">
+        <button data-side="1">线上方</button><button data-side="0">线上</button><button data-side="-1">线下方</button>
+      </div>
+      <output id="pass-result" aria-live="polite"></output>
+      <div id="pass-controls"><button id="pass-play">播放</button><input id="pass-time" type="range" min="0" max="1000" value="0" aria-label="匀速飞行进度"><button id="pass-reset">复位</button></div>
+    </div>
+    <p id="pass-axis">取垂直屏幕向外为 \(+z\) 方向。</p>
+    <output id="pass-offset"></output>
+  </div>
+  <div class="pass-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">停在第一幕，请学生用手指从 O 指向几个亮点，体会视线的转动。亮点表示同一质点等时间隔的位置。视线变化只是引子，角动量不是视线的角速度。第二幕从 O 画位矢，右手四指从位矢转向动量，拇指指向屏幕内。第三幕把动量方向平移到 O，角 φ 是位矢与动量的夹角。最后设相邻同心圆半径之差为一米，质点向右，依次切换三个固定参考点。O 在线下方时位矢的竖直分量为正，由 Lz = −ry px 得负值。O 在线上时，即使动量不为零，角动量也为零。每次比较都使用固定的 O，不是在追踪一个运动的参考点。追问如果换成圆心和圆周运动，d 等于什么？</aside>
+</section>
+</div></div>
+<script type="module" src="./pass.js"></script>
+</body></html>

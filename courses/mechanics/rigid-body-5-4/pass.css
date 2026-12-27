@@ -1,0 +1,34 @@
+#rb-5-4-01{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--ice:#92f2d9;--gold:#ffcf83;color:#fff4dc;background:#091829;font:44px/1.55 var(--face);overflow:hidden}
+#rb-5-4-01 :is(h2,p),#pass-sky,#pass-chart,#pass-lab,#pass-offset{position:absolute;left:928px}
+#rb-5-4-01 #pass-sky{top:0;left:0;width:1600px;height:900px}
+#rb-5-4-01 #pass-folio{top:45px;left:78px;font-size:26px;color:var(--ice);letter-spacing:2px}
+#rb-5-4-01 h2{top:95px;left:78px;font:600 70px/1.22 var(--face)}
+#rb-5-4-01 #pass-chart{top:176px;left:32px;width:860px;height:680px;font:italic 48px KaTeX_Main,serif;fill:#fff5d7}
+#pass-chart text{stroke:#092739;stroke-width:5px;paint-order:stroke}
+#pass-start{top:264px}
+#pass-ask{top:523px;color:var(--gold);font-size:53px}
+#pass-def,#pass-size,#pass-test{top:232px}
+#pass-cross{top:424px;color:var(--gold);font-size:64px}
+#pass-from{top:570px}
+#pass-rule{top:751px;color:var(--ice)}
+#pass-formula{top:345px;color:var(--gold);font-size:51px}
+#pass-meaning{top:476px}
+#pass-constant{top:668px;color:var(--ice)}
+#rb-5-4-01 :is(#pass-projection,#pass-offset){top:751px;left:33px;width:830px;text-align:center}
+#pass-value{top:332px}
+#pass-lab{top:450px;width:636px}
+#pass-options,#pass-controls{display:flex;gap:17px;align-items:center}
+#pass-lab button{font:40px/1.4 var(--face);color:inherit;background:transparent;border:2px solid var(--ice);border-radius:36px;padding:0 22px;cursor:pointer}
+#pass-lab [aria-pressed=true],#pass-lab #pass-play{background:var(--ice);color:#091829}
+#pass-result,#pass-offset{display:block;color:var(--gold);font:44px/1.6 KaTeX_Main,var(--face)}
+#pass-result{margin:36px 0}
+#pass-result sub{font-size:.7em;vertical-align:-.2em}
+#pass-time{width:262px;height:46px;accent-color:var(--gold);cursor:pointer}
+#pass-axis{top:770px;font-size:40px}
+.pass-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-4-01:not([data-step="0"]) .pa-a,
+#rb-5-4-01:not([data-step="1"]) .pa-b,
+#rb-5-4-01:not([data-step="2"]) :is(.pa-c,.pass-angle),
+#rb-5-4-01:not([data-step="3"]) .pa-d,
+#rb-5-4-01[data-step="0"] .pass-math,
+#rb-5-4-01:is([data-step="0"],[data-step="1"],[data-side="0"]) .pass-distance{display:none}
