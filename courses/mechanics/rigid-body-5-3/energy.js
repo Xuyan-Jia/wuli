@@ -1,3 +1,4 @@
+import {bindFall} from "./fall.js";
 import {bindStone} from "./stone.js";
 import {bindPulse} from "./pulse.js";
 import {bindSweep} from "./sweep.js";
@@ -107,3 +108,4 @@ sync();
 bindSweep(deck);
 bindPulse(deck);
 bindStone(deck);
+bindFall(deck);
