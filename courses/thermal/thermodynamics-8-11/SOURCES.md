@@ -14,3 +14,11 @@
 - [ERAU 课程讲义](https://physicsx.erau.edu/Courses/CoursesS2025/PS208/Lectures/chapter_20.pdf#page=10) 与 [MIT OCW 讲座](https://ocw.mit.edu/courses/3-020-thermodynamics-of-materials-spring-2021/resources/mit3_020s21_lecture_04_1080p_v3_mp4/) 用于核对效率推导与能量收支。
 - [Tostox 交互模拟](https://tostox.itch.io/carnot-enginecicle-simulator) 启发单变量对照，固定热源温度改变膨胀比。
 - [包豪斯档案馆海报收藏](https://www.bauhaus.de/en/discover/article/our-history-part-4-a-statement-with-a-message-the-poster-collection/) 与 [MoMA Word and Image](https://www.moma.org/documents/moma_catalogue_2753_300299007.pdf#page=60) 启发色带的对齐和重复。
+
+## §8.11 P03 温差与温度比
+
+据精简版第82页。图形及交互为原创，不加载外部素材。每 120 J 吸热对应 240 个图形单位，流带按未舍入的能量分配绘制，数值最多保留一位小数。
+
+- [历史桑基图](https://commons.wikimedia.org/wiki/File:JIE_Sankey_V5_Fig1.png) 的能量宽度编码与[苏黎世具体艺术](https://www.nb.admin.ch/en/the-zurich-concretists)的几何色面，启发了等宽圆弧与正交流带。
+- [aTELiER FACTORY](https://atelierfactory.jp/physics/carnot/en.html) 的固定吸热量比较、[交互热机](https://openlyceum.github.io/CarnotHeatEngine/) 的两端控温、[MIT OCW 视频](https://ocw.mit.edu/courses/3-020-thermodynamics-of-materials-spring-2021/resources/mit3_020s21_lecture_04_1080p_v3_mp4/) 的热机效率讨论。此处改用同温差反例和 50% 双解挑战。
+- [美国能源部燃气轮机技术实例](https://www.energy.gov/hgeo/doe-technology-successes-breakthrough-gas-turbines) 支持叶片冷却案例。
