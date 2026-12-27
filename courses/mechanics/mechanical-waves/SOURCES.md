@@ -226,3 +226,9 @@
 精简版第 54–55 页。参考 [Penn State 声波吸收动画与交互曲线](https://www.acs.psu.edu/drussell/Demos/Absorption/Absorption.html)、[TU Delft 声学讲义](https://ocw.tudelft.nl/wp-content/uploads/Lecture_2_-_Fundamentals_on_acoustics.pdf)、[超声衰减与吸收视频](https://www.youtube.com/watch?v=ifFWnvkml7Q)。借鉴 [Berenice Abbott 水波摄影](https://www.clevelandart.org/art/2000.80) 中以明线勾勒波形的手法。独立编写曲线、移动探针和慢放，不嵌入原素材。
 
 固定平行波束截面积、介质及频率，只计吸收。α=(ln 2) m⁻¹ 为振幅吸收系数，I/I₀=(A/A₀)²。波长 0.5 m，动画 3 秒走一个周期，仅作慢放示意。探针标出正包络；初始 x=1 m 时位移为零，振幅为初值的一半。
+
+## §7.4 P01 · 下一刻的波面在哪里？
+
+精简版第 57–58 页。参考 [水波槽单缝演示](https://www.youtube.com/watch?v=egRFqSKFmWQ)、[PhET 波的干涉](https://clixplatform.tiss.ac.in/phet/en/simulation/legacy/wave-interference.html)、[曼彻斯特大学的惠更斯包络作图](https://personalpages.manchester.ac.uk/staff/richard.baker/WebDemonstrations/Soundtransmission/Huygens.html) 和 [惠更斯波动论历史图版](https://commons.wikimedia.org/wiki/File%3AHuygens_Theorie_des_ondes_de_la_Lumi%C3%A8re.png)。取水波槽的俯视构图、可暂停的时间扫描和历史图版中相切的圆弧。所有图形均由本页代码独立绘制，无外部资源依赖。
+
+第一步只示意窄孔极限下的波峰位置，入射和出射波峰共享 226 逻辑像素的波长及孔口相位，不把亮度解释为强度。后两步另取平面波阵面作图，R/λ=Δt/T，连续波阵面仅选六个可见样点，画面外补画子波。前向包络面与给定平面平行。
