@@ -1,3 +1,4 @@
+import {bindSlit} from './slit.js';
 import {bindPair} from './pair.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
@@ -97,6 +98,7 @@ slider.oninput=()=>{stop();paused=true;draw()};slider.onpointerup=()=>slider.blu
 reset.onclick=()=>{reset.blur();sample()};
 createSlides().then(deck=>{
   bindPair(deck);
+  bindSlit(deck);
   function sync(){
     stop();if(deck.getCurrentSlide()!==page)return;
     page.dataset.step=page.querySelectorAll('.fragment.visible').length;sample();

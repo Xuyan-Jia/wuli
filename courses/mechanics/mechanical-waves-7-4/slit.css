@@ -1,0 +1,20 @@
+#mw-7-4-03{background:radial-gradient(ellipse at 39% 54%,#104758,transparent 73%),#071828;color:#fff9ec;font-family:'Noto Serif CJK SC','Songti SC',serif;--foam:#8debe0;--sand:#ffd18c}
+#mw-7-4-03 header{position:absolute;inset:42px 80px auto;display:flex;justify-content:space-between;font:27px var(--r-main-font);color:var(--foam);letter-spacing:1px}
+#mw-7-4-03 h2{position:absolute;left:76px;top:82px;font-size:64px}
+#mw-7-4-03 canvas{position:absolute;left:75px;top:184px;width:1040px;height:520px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-4-03 .slit-copy{position:absolute;top:187px;left:1162px;width:368px;text-align:left;font-size:36px;line-height:1.52}
+#mw-7-4-03 h3{color:var(--sand);font-size:46px;line-height:1.35}
+#mw-7-4-03 .slit-copy p{margin:22px 0 0}
+#mw-7-4-03 .slit-copy div,#mw-7-4-03 .slit-caption p{display:none}
+#mw-7-4-03[data-step="0"] :is(.slit-copy,.slit-caption)>:first-child,
+#mw-7-4-03[data-step="1"] :is(.slit-copy,.slit-caption)>:nth-child(2),
+#mw-7-4-03[data-step="2"] :is(.slit-copy,.slit-caption)>:last-child{display:block}
+#mw-7-4-03 .slit-controls{position:absolute;inset:718px auto auto 75px;width:1040px;display:flex;gap:28px;align-items:center;font:34px var(--r-main-font);color:var(--foam)}
+#mw-7-4-03 button{font:inherit;background:none;border:0;color:inherit;padding:0;cursor:pointer}
+#mw-7-4-03 output{width:170px;font:38px KaTeX_Main,serif;color:var(--sand)}
+#mw-7-4-03 input{flex:1;accent-color:var(--sand);height:42px;cursor:ew-resize}
+#mw-7-4-03 input:disabled{opacity:.45;cursor:default}
+#mw-7-4-03 .slit-caption{position:absolute;inset:788px 55px auto;font-size:39px;line-height:1.4;text-align:center}
+#mw-7-4-03 .slit-legend{position:absolute;right:78px;top:112px;font:30px var(--r-main-font);color:var(--sand)}
+#mw-7-4-03[data-step="0"] .slit-legend{display:none}
+#mw-7-4-03 input:disabled{visibility:hidden}

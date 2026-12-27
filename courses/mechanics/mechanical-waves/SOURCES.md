@@ -238,3 +238,9 @@
 精简版第 59 页。参考 [平面与球面波作图视频](https://www.youtube.com/watch?v=nicslu1TfuI)、[GeoGebra 子波作图](https://www.geogebra.org/m/QEcTJmfE)、[子波动画](https://secure.physicsanimations.org/physicsFolders/huygensWaveletsAtInterface/huygensWaveletsAtInterface.php)，借鉴 [杉本博司的数学模型摄影](https://www.phillipscollection.org/event/2015-02-06-hiroshi-sugimoto-conceptual-forms-and-mathematical-models) 对曲线轮廓的用光。原创离线绘制，取样疏密可切换。
 
 两图共用时间和空间比例，取初始球半径 R₀=λ=100 逻辑像素。沿各点的外法线前进 uΔt 得到切点。球面截线取 16 或 32 个点，直线按相同弧长间隔采样，包络按连续波面绘制。
+
+## §7.4 P03 · 挡板背后的水面会动吗？
+
+精简版第 60–62 页。参考 [水波槽单缝与双缝实验](https://www.youtube.com/watch?v=egRFqSKFmWQ) 的俯视观察、[Falstad 水波模拟](https://www.falstad.com/ripple/) 的交互思路与 [Berenice Abbott 的波纹摄影](https://www.moma.org/collection/works/45257) 的明暗组织。独立编写计算和绘图代码，未嵌入第三方素材。
+
+均匀单缝的角谱模型。以 λ=64 逻辑像素、横向周期 64λ 对矩形孔径作余弦展开，取 0–128 阶。各分量沿传播方向以对应纵向波数推进或指数衰减。理想化边界，不含反射，近缝处有截断误差。亮度是位移的统一非线性映射。观察点位于缝中心右方 8.75λ、上方 3λ，在全部八档缝宽下均位于几何阴影区。竖标为该点的位移读数，不能当作水质点在俯视平面中的轨迹。

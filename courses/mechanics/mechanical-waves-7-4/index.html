@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./front.css">
 <link rel="stylesheet" href="./pair.css">
+<link rel="stylesheet" href="./slit.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -42,6 +43,21 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">精简版第 59 页。两图共用波速和时间尺度，初始球面半径取一个波长。青线为原波面，白色半圆是子波的前向截线。先选同样朝右的两个点，再展示全部取样点。沿原波面的外法线量取 uΔt 得到切点。右图从 O 到原圆的半径与子波半径共线相加，所以新球面与原球面同心。用加密取点验证：取点数改变的是辅助线的疏密，连续波面的包络由几何确定。时间拖到一周期，球面半径变为原来的两倍。零时刻两波面重合。两图只画波面位置，不表示振幅或能量。</aside>
+</section>
+<section id="mw-7-4-03" data-step="0" data-background-color="#071828">
+<header><span>§ 7.4　惠更斯原理　 /　 波的衍射</span><span>水波槽　 /　 俯视模拟　 ·　 波长不变</span></header>
+<h2>挡板背后的水面会动吗？</h2>
+<canvas width="1040" height="520" aria-label="平面水波从左向右通过单缝。两条虚线是缝边沿入射方向的延长线，观察点 P 位于虚线外。"></canvas>
+<div class="slit-copy">
+<div><h3>先作预测</h3><p>平面波从左侧入射。虚线沿入射方向延伸，标出缝口正对的区域。</p><p>如果波只沿直线前进，虚线外的 \(P\) 点会怎样？</p></div>
+<div><h3>波的衍射</h3><p>波绕过障碍物的边缘，传入几何阴影区，这种现象称为衍射。</p><p>缝口中央的波峰近似平直，边缘的波峰向两侧弯曲。</p></div>
+<div><h3>缩小缝宽</h3><p>缝口各处发出的子波向不同方向传播，在缝后叠加。</p><p>缝宽与波长相当或更小时，水波向两侧散开得更明显。</p></div>
+</div>
+<div class="slit-legend">金色小球表示 \(P\) 点的竖直位移（放大）</div>
+<div class="slit-controls"><button type="button">播放</button><output></output><input type="range" min="1" max="8" step="1" aria-label="缝宽与波长之比，以半个波长为单位"><button type="button">复位</button></div>
+<div class="slit-caption"><p>缝宽 \(a=4\lambda\)　　先看挡板的位置，再判断 \(P\) 点能否接收到水波。</p><p>播放水波，观察 \(P\) 点的振动。把缝宽减到一个波长，会有什么变化？</p><p>比较 \(a=4\lambda\) 和 \(a=\lambda\) 时的波峰形状，哪一种更接近圆弧？</p></div>
+<div hidden><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">精简版第 60–62 页。第一步遮住透射场，请学生按直线传播预测。第二步播放，观察上方 P 点，金色竖标上的小球按该点的水面位移上下运动，作放大显示。第一步隐藏了缝后水波。青白为波峰，深蓝为波谷，统一采用非线性明暗映射突出微弱起伏，明暗不表示强度。第三步先看一个波长宽的缝，再调节缝宽对照。波长不变，宽缝也有衍射。扩散范围大不意味着透射能量大，单点振幅也不必随缝宽单调变化。模型采用线性单频标量波和均匀照明的理想孔径，忽略反射、黏性及有限水槽边界；用角谱叠加显示位移，不能用惠更斯几何作图直接计算振幅。</aside>
 </section>
 </div></div>
 <script type="module" src="./front.js"></script>
