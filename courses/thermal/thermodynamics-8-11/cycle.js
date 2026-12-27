@@ -93,3 +93,6 @@ sync();
 
 import {bindEfficiency} from "./efficiency.js";
 bindEfficiency(deck);
+
+import {bindLimits} from "./limits.js";
+bindLimits(deck);
