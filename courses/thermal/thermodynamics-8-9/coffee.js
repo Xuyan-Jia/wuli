@@ -32,3 +32,6 @@ sync();
 
 import {bindKelvin} from "./kelvin.js";
 bindKelvin(deck);
+
+import {bindPair} from "./pair.js";
+bindPair(deck);

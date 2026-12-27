@@ -8,3 +8,8 @@
 精简版第70、71、73页。原创 SVG，示例数值自拟。飞轮是循环工作的符号，末步为两个平衡态，粒子仅示意数密度。
 - [OpenStax 第二定律](https://openstax.org/books/university-physics-volume-2/pages/4-4-statements-of-the-second-law-of-thermodynamics)、[开尔文表述讲解](https://www.youtube.com/watch?v=I-6g4MO4Bsc)、[Engine Balance](https://phisicos.com/games/thermodynamics/engine-balance/) 与 [LearnChemE 等温压缩](https://www.youtube.com/watch?v=WkjmJB25Vb8) 用于设计判断题和活塞对照。
 - [德意志博物馆蒸汽机飞轮](https://commons.wikimedia.org/wiki/File:Stationary_steam_engine_flywheel,_Deutsches_Museum.jpg) 启发飞轮、黄铜轮缘和辐条的设计。
+
+## P03 两种表述的等价性
+精简版第73页的延伸。以同一对热源和相容的两个正常装置，分别匹配功和低温端传热量。原创 SVG 双向论证，所有箭头只编码方向。
+- [等价性示意图](https://gyansanchay.csjmu.ac.in/wp-content/uploads/2021/11/BT-6.-Second-Law-of-Thermodynamics.pdf#page=25)、[Kelvin vs Clausius 视频](https://www.youtube.com/watch?v=pCIEe0fUOLk) 与 [热机模拟](https://openlyceum.github.io/CarnotHeatEngine/) 启发组合视图与净效果切换。
+- [Isotype Revisited](https://isotyperevisited.org/2012/08/introduction.php) 启发固定位置和符号的图解。
