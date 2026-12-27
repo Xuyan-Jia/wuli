@@ -22,3 +22,11 @@
 - [历史桑基图](https://commons.wikimedia.org/wiki/File:JIE_Sankey_V5_Fig1.png) 的能量宽度编码与[苏黎世具体艺术](https://www.nb.admin.ch/en/the-zurich-concretists)的几何色面，启发了等宽圆弧与正交流带。
 - [aTELiER FACTORY](https://atelierfactory.jp/physics/carnot/en.html) 的固定吸热量比较、[交互热机](https://openlyceum.github.io/CarnotHeatEngine/) 的两端控温、[MIT OCW 视频](https://ocw.mit.edu/courses/3-020-thermodynamics-of-materials-spring-2021/resources/mit3_020s21_lecture_04_1080p_v3_mp4/) 的热机效率讨论。此处改用同温差反例和 50% 双解挑战。
 - [美国能源部燃气轮机技术实例](https://www.energy.gov/hgeo/doe-technology-successes-breakthrough-gas-turbines) 支持叶片冷却案例。
+
+## §8.11 P04 逆向卡诺循环与制冷系数
+
+精简版第 83–84 页。正逆循环对照、能流图和调温实验为原创，无网络依赖。按 1 J 输入功归一化，每焦耳用 54 个图形单位表示，读数保留至多两位小数。
+
+- [OpenStax 大学物理](https://assets.openstax.org/oscms-prodcms/media/documents/university-physics-volume-2_-_WEB.pdf#page=158) 与 [MIT 制冷机示意图](https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/resources/16-050f02/) 用于核对制冷系数和能量方向。
+- [逆循环教学视频](https://www.youtube.com/watch?v=JXWHuBGJc4s) 和 [交互热机与制冷机](https://engineersuniverse.com/labs/science-math/thermo-heat/carnot-cycle) 启发同图切换与逐步对照。
+- [Cooper Hewitt 馆藏 Herbert Bayer](https://www.cooperhewitt.org/channel/bayer/) 的几何构成和方向指示启发能流合并图。

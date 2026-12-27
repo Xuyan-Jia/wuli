@@ -96,3 +96,6 @@ bindEfficiency(deck);
 
 import {bindLimits} from "./limits.js";
 bindLimits(deck);
+
+import {bindReverse} from "./reverse.js";
+bindReverse(deck);
