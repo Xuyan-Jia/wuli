@@ -256,3 +256,9 @@
 精简版第 64 页。参考 [Walter Fendt 惠更斯作图](https://www.walter-fendt.de/html5/phen/refractionhuygens_en.htm)、[水波反射视频](https://www.youtube.com/watch?v=HFckyHq594I)、[Falstad 水波槽](https://www.falstad.com/ripple/) 及 [普林斯顿大学收藏的 Byrne 彩色几何书](https://www.princeton.edu/~graphicarts/2008/05/euclid_in_color.html)。借鉴分时观察和用色彩对应图形与公式的方式。全部图形和动画由本页离线生成。
 
 图取入射角 32°，AC 长 L。时间以 Δt 归一化。在 AC 上距 A 为 fL 的点从时刻 f 开始发出子波，时刻 t 的半径为 (t−f)L sin i。取八个点示意连续波源。末态以 R=BC 作圆，利用直角三角形的投影关系从 C 求切点 D，其水平坐标相对 A 为 R²/L。证明仅用同速、等时和公切线性质。
+
+## §7.4 P06 · 波速改变，波面怎样转向？
+
+精简版第 65 页。参考 [多伦多大学的水波槽实验](https://ugdemos.physics.utoronto.ca/db/demos/ripple-tank)、[水波折射视频](https://www.youtube.com/watch?v=oyRNy9901zo)、[GeoGebra 折射定律交互](https://www.geogebra.org/m/bvDMrzlR) 及 [史密森学会所藏惠更斯《光论》](https://library.si.edu/digital-library/book/traiteydelalumi00huyg)。以简洁的圆弧与切线构图，用双色区分两种介质内的路程。原生离线绘制，不嵌入外部媒体。
+
+本页依讲义以 AB 为界面上的公共斜边。入射角 32°，AB=L，CB=L sin i。界面上离 A 为 fL 的点在 fΔt 开始发出子波。末态子波半径为 (1−f)R，其中 R=(u₂/u₁)CB。用 AD 在 AB 上的投影 R²/L 得到切点 D，从坐标读出折射角，不预设折射定律。三个预设都满足 R<L。

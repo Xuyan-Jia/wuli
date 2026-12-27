@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./slit.css">
 <link rel="stylesheet" href="./layer.css">
 <link rel="stylesheet" href="./proof.css">
+<link rel="stylesheet" href="./bend.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -91,6 +92,23 @@
 <div class="proof-caption"><p>入射方向垂直于波面，法线垂直于界面，所以 \(\angle BAC=i\)。</p><p>界面上的点越晚接到入射波，它发出的子波半径就越小。</p><p>反射方向与法线的夹角为 \(i'\)。由两组垂线可知，\(\angle DCA=i'\)。</p><p>两角的正弦相等，且都在 \(0^\circ\) 到 \(90^\circ\) 之间，所以反射角等于入射角。</p></div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">精简版第 64 页。图为垂直于反射面的入射面内的截面，反射线、入射线、法线共面，反射线与入射线分居法线两侧。虚线 BC 先表示尚待走过的路程。第二步拖到零再播放，注意入射波面与界面的交点沿 AC 扫过，交点并非介质质点。图中只选取若干子波，每一个都与同一条直线相切。第三步先让学生尝试作切线，再指出半径垂直切线。第四步点亮两个直角三角形，说明两个角都由法线量起，也可以用斜边与一条直角边对应相等证明全等。本图选斜入射，正入射时作图退化，反射波沿原路返回。</aside>
+</section>
+<section id="mw-7-4-06" data-step="0" data-background-color="#081729">
+<header><span>§ 7.4　惠更斯原理　 /　 折射定律</span><span>均匀、各向同性介质　 /　 静止的平面界面</span></header>
+<h2>波速改变，波面怎样转向？</h2>
+<canvas width="2020" height="1130" aria-label="入射波面 AC 先到达 A。经过同一段时间，C 处的波传到 B，A 处的子波在介质 2 中扩展到 D。过 B 作子波的切线 BD，得到折射波面。"></canvas>
+<div class="bend-media"><p>介质 1　\(u_1\)</p><p>介质 2　\(u_2\)</p></div>
+<div class="bend-copy">
+<div><h3>从 \(A\) 点开始计时</h3><p>入射波面 \(AC\) 刚到达界面。沿传播方向从 \(C\) 作射线，与界面交于 \(B\)。</p><p>入射波从 \(C\) 传到 \(B\) 所需的时间为</p><p>\(\displaystyle \Delta t=\frac{CB}{u_1}\)</p></div>
+<div><h3>同一段时间，两段路程</h3><p>入射波在介质 1 中前进，子波在介质 2 中扩展。</p><p>经过 \(\Delta t\)，两者分别走过</p><p>\(CB=u_1\Delta t\)</p><p>\(R_A=u_2\Delta t\)</p></div>
+<div><h3>作折射波面</h3><p>过 \(B\) 作各子波的公切线，最大圆弧的切点为 \(D\)。</p><p>\(BD\) 是折射波面。折射波沿半径 \(AD\) 的方向传播。</p><p>\(AD\perp BD\)</p><p>\(AD=u_2\Delta t\)</p></div>
+<div><h3>消去共同的时间</h3><p>\(\displaystyle \sin i=\frac{CB}{AB}\)</p><p>\(\displaystyle \sin r=\frac{AD}{AB}\)</p><p>\(\displaystyle \frac{\sin i}{\sin r}=\frac{CB}{AD}=\frac{u_1}{u_2}\)</p></div>
+</div>
+<div class="bend-time"><button type="button">重演</button><input type="range" min="0" max="100" value="100" aria-label="经过时间占总时间的百分比"><output></output></div>
+<div class="bend-ratios"><span>\(u_2/u_1\)</span><button type="button" aria-pressed="true">0.65</button><button type="button" aria-pressed="false">1.00</button><button type="button" aria-pressed="false">1.25</button><output></output></div>
+<div class="bend-caption"><p>若 \(u_2 \lt u_1\)，经过同一段时间，子波半径比 \(CB\) 长还是短？</p><p>这里 \(u_2=0.65\,u_1\)，子波半径只有入射波前进距离的 \(65\%\)。</p><p>波面与传播方向垂直，界面与法线垂直，所以 \(\angle CAB=i\)，\(\angle DBA=r\)。</p><p>固定入射角，改变波速比。折射方向什么时候靠近法线，什么时候远离法线？</p></div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">精简版第 65 页。按本页讲义重新标点，AB 在界面上，AC 和 BD 为两个波面。取斜入射，i 为 32°，只画同一波型的透射分量。两个介质中的 u 均为对应频率的相速度。第二步重演，标出先到 A 的子波和后续子波，注意同一时间内 CB 与子波半径不再相等。第三步找切点。最后两式相除先消去 AB，再消去 Δt。波速比小于、等于、大于 1 时，折射角依次小于、等于、大于入射角。讲义中的折射率形式可由 n=c/u 得到 sin i / sin r = n₂/n₁，注意次序。正入射时使用 u₂ sin i = u₁ sin r，避免 0/0。若 u₂ sin i 大于 u₁，则没有实数折射角，图中的预设均不触及该范围。</aside>
 </section>
 </div></div>
 <script type="module" src="./front.js"></script>
