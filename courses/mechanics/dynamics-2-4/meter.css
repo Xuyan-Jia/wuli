@@ -1,0 +1,23 @@
+.meter-lab {position:absolute;inset:0;background:radial-gradient(ellipse at 25% 50%,#234651,#10242b 70%);color:#faf2da;font:40px/1.53 "Noto Serif CJK SC",serif}
+#mt-art {position:absolute;width:860px;left:8px;top:50px}
+#mt-art text {font:39px KaTeX_Main,serif;text-anchor:middle;fill:#162e34}
+#mt-art .mt-note {font:38px "Noto Serif CJK SC",serif}
+.mt-copy {position:absolute;left:889px;top:65px;width:700px}
+#mt-tag {font:27px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:4px;color:#a9d6d1}
+.reveal #mt-title {font:700 80px/1.4 "Noto Serif CJK SC",serif;letter-spacing:8px;color:#fff5d8;margin:14px 0 28px}
+.reveal .mt-page h3 {font:700 44px/1.5 "Noto Serif CJK SC",serif;color:#ffd182}
+.mt-page p {margin:22px 0}
+#mt-eq,#mt-rule,#mt-num,#mt-zero,#mt-predict {color:#89efe0}
+.mt-page {display:none}
+.meter-lab[data-step="0"] .mt-page:nth-child(3),
+.meter-lab[data-step="1"] .mt-page:nth-child(4),
+.meter-lab[data-step="2"] .mt-page:nth-child(5),
+.meter-lab[data-step="3"] .mt-page:nth-child(6),
+.meter-lab[data-step="4"] .mt-page:nth-child(7) {display:block}
+#mt-controls,#mt-vote {display:flex;gap:24px;align-items:center}
+#mt-controls {position:absolute;left:67px;top:754px}
+#mt-range {accent-color:#f9c366;width:270px;cursor:ew-resize}
+#mt-value,#mt-num {font:44px/1.5 KaTeX_Main,"Noto Serif CJK SC",serif}
+.meter-lab:not([data-step="3"]) #mt-controls {display:none}
+#mt-vote button {font:40px/1.5 "Noto Serif CJK SC",serif;padding:4px 23px;border:2px solid #98dfcf;background:none;color:#a9f6df;cursor:pointer;border-radius:6px}
+#mt-vote button:is(:hover,[aria-pressed=true]) {background:#a9f6df;color:#10242b}

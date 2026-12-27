@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./polar.css">
   <link rel="stylesheet" href="./rail.css">
   <link rel="stylesheet" href="./disc.css">
+  <link rel="stylesheet" href="./meter.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -256,6 +257,54 @@
       </div>
       <div id="dc-views" data-no-advance><button>地面系</button><button>转盘系</button></div>
       <p id="dc-key"></p>
+    </div>
+  </div>
+</section>
+<section id="dyn-2-4-04" data-background-color="#10242b" aria-label="加速度计的工作原理">
+  <div class="meter-lab" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <svg id="mt-art" viewBox="0 0 860 700" role="img" aria-label="水平俯视的机械加速度计。质量块和弹簧连接点分居支点两侧，等臂。表盘向上为正。"></svg>
+    <div class="mt-copy">
+      <div id="mt-tag">2.4　惯性力的应用　 /　水平俯视</div>
+      <h2 id="mt-title">加速度计</h2>
+      <div class="mt-page">
+        <h3 id="mt-ask">表壳向图上方加速，指针呢？</h3>
+        <p id="mt-lever">轻杆可绕支点 O 转动。左端装有<br>质量块，右侧的两根弹簧使指针<br>在静止时对准零刻度。</p>
+        <p id="mt-predict">从零位出发，指针会往哪边偏？</p>
+        <div id="mt-vote" data-no-advance><button>上偏</button><button>不偏</button><button>下偏</button></div>
+      </div>
+      <div class="mt-page">
+        <h3 id="mt-frame">站在表壳上看</h3>
+        <p id="mt-force">表壳向图上方加速。质量块受到<br>的惯性力指向图下方。</p>
+        <p id="mt-eq">\(\vec F_{\mathrm i}=-m\vec a\)</p>
+        <p id="mt-turn">左端向图下方偏，右端向上偏。<br>两根弹簧合力向下，阻碍偏转。</p>
+      </div>
+      <div class="mt-page">
+        <h3 id="mt-balance">指针为什么能标出加速度？</h3>
+        <p id="mt-arm">指针稳定后，对 O 的合力矩为零。<br>两力的力臂相等，故两力等大。</p>
+        <p id="mt-rule">\(kx=ma\qquad a=\dfrac{k}{m}x\)</p>
+        <p id="mt-def">\(k\) 为两弹簧的等效劲度系数。<br>\(x\) 为连接点相对零位的位移，<br>与 \(a\) 一样，向图上方取正。</p>
+      </div>
+      <div class="mt-page">
+        <h3 id="mt-read">试一试，反向加速</h3>
+        <p id="mt-sign">每 2 mm 位移对应 1 m/s²。<br>拖动滑块，比较正负读数。</p>
+        <p id="mt-num"></p>
+        <p id="mt-scale">读数看指针尖端，位移看连接点。<br>这里只比较各次稳定后的示数。</p>
+      </div>
+      <div class="mt-page">
+        <h3 id="mt-cruise">指针归零，车就停了吗？</h3>
+        <p id="mt-road">汽车在水平直路上匀速行驶。<br>即使车速达到 \(100\,\mathrm{km/h}\)，<br>加速度仍为零。</p>
+        <p id="mt-zero">\(a=0\quad\Rightarrow\quad x=0\)</p>
+        <p id="mt-end">只看这只表，分不清汽车是静止<br>还是在做匀速直线运动。</p>
+      </div>
+    </div>
+    <div id="mt-controls" data-no-advance>
+      <label for="mt-range">表壳加速度</label>
+      <input id="mt-range" type="range" min="-4" max="4" step=".25" value="0" aria-label="表壳加速度，米每二次方秒">
+      <output id="mt-value" for="mt-range"></output>
     </div>
   </div>
 </section>
