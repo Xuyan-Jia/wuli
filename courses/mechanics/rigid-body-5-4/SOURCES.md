@@ -11,3 +11,9 @@
 - 配套课件第 75–76 页。对照 [PhET 开普勒定律](https://phet.colorado.edu/en/simulations/keplers-laws)、[NASA Kepler Orrery III](https://science.nasa.gov/resource/kepler-orrery-iii/) 和[双体轨道演示](https://xorpheous.itch.io/two-body-orbital-motion-demo)，用等时标点、时间滑块和同步读数观察一条轨道。固定太阳，行星视为质点，忽略其他天体，图中天体大小不按比例。
 - 借鉴[丢勒天图](https://www.metmuseum.org/art/collection/search/358366)的边缘刻度和[莫霍利－纳吉摄影作品](https://www.moma.org/collection/works/54326)的明暗层次。图形均为原创 SVG，不加载外部媒体。
 - 椭圆偏心率 0.6，长半轴在图中为 320。解开普勒方程后用切向速度单位向量投影求垂足。速度以平均角速度乘长半轴为单位。相对读数分别除以近日点动量、垂距及其乘积，色条满量程均为四倍。周期压缩为 14 秒。
+
+## P03 · 角动量的方向，怎么看？
+
+- 配套课件第 77–79 页。参考 [3Blue1Brown 的叉积几何解释](https://www.3blue1brown.com/lessons/cross-products/)、[GeoGebra 三维叉积](https://www.geogebra.org/m/d6n6rk9N)、[MIT TEAL 点积与叉积](https://web.mit.edu/viz/EM/visualizations/vectorfields/DotCrossProduct/CrossProduct/crossProd.htm) 和[右手定则](https://physicsbook.gatech.edu/Right-Hand_Rule)。先认面积，再翻转动量，最后保持两矢量垂直并同步转动。
+- 参考 [Naum Gabo 的空间线构成](https://www.moma.org/collection/works/81917) 与 [Josef Albers 的几何作品](https://www.metmuseum.org/art/collection/search/373093)。用一组随向量变化的平行丝线表达面积，珊瑚红表示法向。原创 SVG，无外部素材依赖。
+- 俯视时取屏外为正，斜视时正法向投向画面上方。位矢与动量使用各自的图示比例尺，斜视正交投影把平面纵坐标缩为 0.53 倍。圆周运动示意一周十秒。

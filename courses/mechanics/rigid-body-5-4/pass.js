@@ -1,3 +1,4 @@
+import {bindAxis} from "./axis.js";
 import {bindOrbit} from "./orbit.js";
 import {createSlides} from '../../../shared/components/slides.js';
 
@@ -79,3 +80,4 @@ for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(eve
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame)pause();});
 sync();
 bindOrbit(deck);
+bindAxis(deck);

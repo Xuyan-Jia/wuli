@@ -1,0 +1,35 @@
+#rb-5-4-03{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--mint:#83eed6;--gold:#ffd180;--rose:#ff897b;color:#fff4dc;background:radial-gradient(ellipse 610px 500px at 430px 504px,#163d50,#09172a);font:43px/1.55 var(--face);overflow:hidden}
+#rb-5-4-03 :is(h2,p),#ax-figure,#ax-flip,#ax-lab,#ax-player{position:absolute;left:921px}
+#rb-5-4-03 #ax-folio{top:45px;left:78px;font-size:26px;color:var(--mint);letter-spacing:2px}
+#rb-5-4-03 h2{top:95px;left:78px;font:600 70px/1.22 var(--face)}
+#rb-5-4-03 #ax-figure{left:26px;top:160px;width:870px;height:660px;font:italic 46px KaTeX_Main,serif}
+#ax-figure text{paint-order:stroke;stroke:#0d273b;stroke-width:6px;text-anchor:middle}
+#ax-area,#ax-hand,#ax-change,#ax-round{top:213px;color:var(--gold);font-size:52px}
+#ax-build,#ax-fixed,#ax-units{top:332px}
+#ax-size,#ax-cross,#ax-circle,#ax-z{top:508px;color:var(--mint);font-size:55px}
+#ax-question{top:654px}
+#rb-5-4-03 :is(#ax-caption,#ax-sense){top:768px;left:34px;width:853px;text-align:center;font-size:40px}
+#ax-cross{top:322px;color:var(--rose)}
+#ax-fingers{top:444px}
+#ax-reverse{top:692px}
+#rb-5-4-03 #ax-flip{left:335px;top:765px}
+#ax-z{top:438px;font-size:49px}
+#ax-lab{top:551px}
+#ax-lab div,#ax-player{display:flex;align-items:center;gap:22px;margin-bottom:26px}
+#ax-lab output{font:43px KaTeX_Main,var(--face);color:var(--gold)}
+#ax-lab #ax-reading{color:var(--rose)}
+#rb-5-4-03 button{font:40px/1.42 var(--face);padding:0 25px;border-radius:38px;border:2px solid var(--mint);background:transparent;color:inherit;cursor:pointer}
+#ax-lab button[data-deg]{font-family:KaTeX_Main,serif;min-width:147px}
+#rb-5-4-03 button:is(:hover,[aria-pressed=true]),#rb-5-4-03 #ax-play{background:var(--mint);color:#09172a}
+#rb-5-4-03 input{width:300px;accent-color:var(--gold);height:50px;cursor:pointer}
+#ax-player{top:764px}
+#ax-circle{top:565px}
+#ax-result{top:689px;color:var(--rose)}
+.ax-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-4-03:not([data-step="0"]) .ax-a,
+#rb-5-4-03:not([data-step="1"]) .ax-b,
+#rb-5-4-03:not([data-step="2"]) .ax-c,
+#rb-5-4-03:not([data-step="3"]) .ax-d{display:none}
+#rb-5-4-03 #ax-player{left:148px;top:754px}
+#rb-5-4-03[data-step="0"] #ax-figure{transform:translate(-22px,74px) scale(1.28)}
+#rb-5-4-03[data-step="0"] #ax-plane{opacity:.45}
