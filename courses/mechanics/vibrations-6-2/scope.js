@@ -1,3 +1,4 @@
+import {mountOrbit} from './orbit.js';
 import {mountPlotter} from './plotter.js';
 import {mountTuner} from './tuner.js';
 import {mountFold} from './fold.js';
@@ -82,4 +83,5 @@ mountBeats(deck);
 mountFold(deck);
 mountTuner(deck);
 mountPlotter(deck);
+mountOrbit(deck);
 document.documentElement.removeAttribute('data-wuli-startup');
