@@ -285,3 +285,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 125 页式（6.27）、（6.28），参考课件第 65 页。甲组复现上页持续驱动，乙组改在 −8 cm 静止释放。分解出衰减的齐次解与周期特解，再用两式相减说明初态影响为什么消失。初始条件不改变稳态振幅或相位滞后。最后固定系统参数，单独比较驱动周期为 2 s 与 3 s 时的归一化稳态响应，金色窄带表示峰值滞后。受迫振动刚开始时，稳态项已经存在于解的分解中。
 
 参考[弗吉尼亚大学不同初态实验](https://galileo.phys.virginia.edu/classes/109N/more_stuff/Applets/DampedDrivenOsc/dampdriv__2.html)、[MIT 瞬态演示](https://www.youtube.com/watch?v=FCFpaKcpuXQ)、[交互振子实验](https://scitura.de/en/physics/oscillations-and-waves/driven-oscillation-resonance/) 和 [Exploratorium 绘图仪](https://www.exploratorium.edu/exhibits/harmonograms)。借鉴同步描迹和差值跟踪方法，以蓝、绿、金三轨展示分解。曲线与读数由解析解生成，无外部媒体依赖。
+
+## §6.3 P07　从矢量三角形读出振幅与相位差
+
+教材第 125 页图 6.19、式（6.29），衔接原课件第 65–66 页。以位移相位为基准，对比三项相对方向，合并反向项，用正交分量求模与辐角。前三步沿用 P06 的两秒周期。末步扫过 2–6 rad/s，先预测横分量的符号，再辨认锐角、直角与钝角。自然频率处直接读图，避开正切的奇点。下一页讨论位移共振。
+
+参考 [ComPADRE 受迫振子相量模型](https://www.compadre.org/portal/items/detail.cfm?ID=8290)、[MIT 受迫振动视频](https://www.youtube.com/watch?v=xJz3NZap1lw)、[PhET 矢量相加](https://clixplatform.tiss.ac.in/phet/en/simulation/legacy/vector-addition.html) 和 [Moholy-Nagy 光空间调制器](https://vanabbemuseum.nl/en/collection-research/collection/licht-raum-modulator)。借鉴同心构图与矢量首尾相接的操作方式，使用自绘 SVG 和本地解析模型，无外链资源依赖。

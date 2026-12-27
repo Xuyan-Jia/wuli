@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./meters.css">
   <link rel="stylesheet" href="./driver.css">
   <link rel="stylesheet" href="./response.css">
+  <link rel="stylesheet" href="./phasor.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -376,6 +377,54 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 125 页式（6.27）、（6.28），原课件第 65 页。沿用上页 m=1 kg、k=16 N/m、μ=1 N·s/m，F₀=1 N，前三步驱动角频率 π rad/s。初速度均为零。瞬态是齐次方程通解，本例欠阻尼，ω′=√(ω₀²−n²)。稳态是周期特解，从起始时刻就存在于分解中。第三步曲线偶然过零不等于两种状态相同，虚线给出位移差的包络。n 正且劲度系数为正时，临界与过阻尼的齐次解也趋于零。最后一步以各自幅值归一化，仅比较周期和相位；横线标出一个周期，金色窄带标出两种峰值的时间差。下一页研究振幅和相位滞后怎样随频率变化。</aside>
+</section>
+<section id="mv-6-3-07" data-background-color="#0e1b30" data-beat="0">
+  <header>§ 6.3.2　受迫振动　/　旋转矢量法</header>
+  <h1>从矢量三角形读出振幅与相位差</h1>
+  <div id="ph-example">算例　\(T=2\,\mathrm{s}\)　\(f=1\,\mathrm{m/s^2}\)　\(\omega_0=4\,\mathrm{rad/s}\)　\(n=0.5\,\mathrm{s^{-1}}\)</div>
+  <svg id="ph-dial" viewBox="0 0 800 700" role="img" aria-label="以位移为相位基准的旋转矢量图"></svg>
+  <div id="ph-copy">
+    <div>
+      <h2>以位移的相位为基准</h2>
+      <p>\(x_2=A\cos(\omega t-\varphi)\)</p>
+      <p>\(\ddot x_2+2n\dot x_2+\omega_0^2x_2=f\cos\omega t\)</p>
+      <p>每求导一次，振幅乘 \(\omega\)，相位超前 \(90^\circ\)。</p>
+      <p class="ph-green">\(\omega_0^2x_2\)　同向，长度 \(A\omega_0^2\)</p>
+      <p class="ph-blue">\(2n\dot x_2\)　超前 \(90^\circ\)，长度 \(2n\omega A\)</p>
+      <p class="ph-red">\(\ddot x_2\)　　反向，长度 \(A\omega^2\)</p>
+    </div>
+    <div>
+      <h2>先合并反向的两项</h2>
+      <p class="ph-green">横分量　\(A\omega_0^2-A\omega^2\)</p>
+      <p class="ph-blue">纵分量　\(2n\omega A\)</p>
+      <p>两分量垂直，合矢量对应驱动项。</p>
+      <p class="ph-gold">\(f=F_0/m\)</p>
+      <p>\(f\cos\varphi=A(\omega_0^2-\omega^2)\)</p>
+      <p>\(f\sin\varphi=2n\omega A\)</p>
+    </div>
+    <div>
+      <h2>由边长求振幅，由方向求相位差</h2>
+      <p>\(f^2=A^2[(\omega_0^2-\omega^2)^2+4n^2\omega^2]\)</p>
+      <p class="ph-gold">\(\displaystyle A=\frac{f}{\sqrt{(\omega_0^2-\omega^2)^2+4n^2\omega^2}}\)</p>
+      <p>\(\displaystyle \tan\varphi=\frac{2n\omega}{\omega_0^2-\omega^2}\)　\((\omega\ne\omega_0)\)</p>
+      <p>位移滞后驱动力 \(\varphi\)。当 \(n,\omega>0\) 时，</p>
+      <p>纵分量为正，故 \(0\lt\varphi\lt\pi\)。</p>
+    </div>
+    <div>
+      <h2>横分量变号，夹角怎样变？</h2>
+      <p>\(\omega_0=4\,\mathrm{rad/s}\)　\(n=0.5\,\mathrm{s^{-1}}\)</p>
+      <p>\(f=1\,\mathrm{m/s^2}\)</p>
+      <div data-no-advance id="ph-controls">
+        <label for="ph-w" id="ph-frequency"></label>
+        <input id="ph-w" type="range" min="2" max="6" step=".01" value="4" aria-label="驱动角频率，单位弧度每秒">
+        <div><button data-w="3">低于固有频率</button> <button data-w="4">相等</button> <button data-w="5">高于固有频率</button></div>
+      </div>
+      <p id="ph-values" class="ph-gold"></p>
+      <p id="ph-sign"></p>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 125 页图 6.19、式（6.29）。取正弦驱动的余弦表示，f=F₀/m，2n=μ/m。全部矢量以同一角速度逆时针旋转，在随位移旋转的参考方向下观察其相对位置。图中各项都是方程左侧的加速度量纲项，并非受力图。前两步沿用上页周期 2 s，第二步放大合成图，虚线为平移前的纵分量。第三步将两个分量式平方相加、相除。第四步先问正切为负是否意味着位移超前，再调频。ω=ω₀ 时横分量为零，位移滞后四分之一周期，此时速度与驱动力同相。位移振幅是否也恰好最大？留到下一页。</aside>
 </section>
 </div></div>
 <script type="module" src="./lesson.js"></script>
