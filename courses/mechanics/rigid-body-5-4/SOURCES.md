@@ -29,3 +29,9 @@
 - 原课件第 82–83 页。参考 [MIT 气垫桌演示 B106](https://www.youtube.com/watch?v=ALdcbZYlOs4) 的装置及 [oPhysics](https://ophysics.com/r9a.html) 的守恒量对照方法。这里用手控制绳长，张力随时间改变。小球质量为 1 kg，忽略摩擦。
 - 参考 [MIT Museum 的 Berenice Abbott 物理摄影展](https://arts.mit.edu/wp-content/uploads/2014/07/ABBOTT-PRESS-RELEASE-MIT1.pdf) 和 [Duchamp 光学圆盘](https://www.moma.org/collection/works/69630)。用等时间隔的球影呈现变速，刻度环帮助比较转角。图与动画为原创 SVG，无联网依赖。
 - 收绳历时 4 s。令 u=t/(4 s)，q=1+3u²(3−2u)，半径为 1/√q 米，角速度为 1.6q rad/s，积分得角位置。初末径向速度为零，过程中拉力大小 m(rω²−r″) 始终为正。箭头只表示方向。频闪图展示守恒模型，读数为模拟值。
+
+## P06 · 质点的角动量定理
+
+- 原课件第 84–86 页。参考 [MIT OCW 关于参考点的讲解](https://www.ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/resources/the-definition-of-the-angular-momentum-of-a-particle-with-respect-to-a-moving-reference-point/)、[GeoGebra Moment 2D](https://www.geogebra.org/m/Ewh5bfEE)、[PhET Torque](https://phet.colorado.edu/en/simulations/torque) 和 [The Physics Classroom 力矩活动](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Balance-and-Rotation/Torque-and-Rotation/Exercise/TorqueAndRotation.pdf?lang=en-US)。把控制变量、寻找零力矩、判断方向组合为一次课堂实验。
+- 参考 [El Lissitzky 的 Proun 石版画](https://www.moma.org/collection/works/65155) 及[古根海姆博物馆《构图八号》教学材料](https://www.guggenheim.org/wp-content/uploads/2019/12/guggenheim-teaching-materials-permanent-collection.pdf)。以纸色、朱红和墨绿区分底面、力与动量，用排线表达叉积面积。原创 SVG，无外部资源请求。
+- 末幕保持 r=2 m、F=3 N，改变力的方向。按数学正向计角，屏幕纵坐标反向。面积按两个比例尺换算，正负由方向决定。弧形刻线为方向参考。每次操作比较同一位置的瞬时力矩。

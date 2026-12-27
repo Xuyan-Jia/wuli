@@ -1,3 +1,4 @@
+import {bindPivot} from "./pivot.js";
 import {bindReel} from "./reel.js";
 import {bindSail} from "./sail.js";
 import {bindAxis} from "./axis.js";
@@ -85,3 +86,4 @@ bindOrbit(deck);
 bindAxis(deck);
 bindSail(deck);
 bindReel(deck);
+bindPivot(deck);

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./axis.css">
   <link rel="stylesheet" href="./sail.css">
   <link rel="stylesheet" href="./reel.css">
+  <link rel="stylesheet" href="./pivot.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -374,6 +375,80 @@
   </div>
   <div class="reel-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">小球质量 1 kg，视为质点，轻绳不可伸长。固定孔 O，重力与支持力抵消。请学生先判断力矩，再判断功。收绳过程中速度有径向分量，拉力与速度不再垂直。拉力做功 3.84 J。小球在初末两段圆周运动的角速度之比为 1 比 4。末幕先看完整频闪图，再按重放。每个球影间隔相同，圆周刻线只作角度参考。读数分别取舍，乘积用未舍入值计算。</aside>
+</section>
+<section class="cover" id="rb-5-4-06" data-background-color="#f6f0df" data-step="0">
+  <p id="pivot-folio">第五章　 /　 § 5.4　动量矩和动量矩守恒定律</p>
+  <h2 id="pivot-title">动量在变，角动量为什么能守恒？</h2>
+  <svg id="pivot-map" viewBox="0 0 800 600" role="img" aria-label="固定点 O 到质点的位矢向右。朱红色箭头表示合外力，平行四边形的面积表示力矩大小。">
+    <defs>
+      <marker id="pivot-red" markerWidth="4" markerHeight="3" refX="4" refY="1.5" orient="auto"><path d="M0 0L4 1.5L0 3L.8 1.5Z" fill="#b5311f"/></marker>
+      <marker id="pivot-blue" markerWidth="4" markerHeight="3" refX="4" refY="1.5" orient="auto"><path d="M0 0L4 1.5L0 3L.8 1.5Z" fill="#146b70"/></marker>
+      <pattern id="pivot-lines" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M1 0V12" stroke="#af391f" stroke-width="3"/></pattern>
+    </defs>
+    <circle cx="510" cy="300" r="244" fill="#e8dfca"/>
+    <path d="M510 56a244 244 0 0 0 0 488Z" fill="#e0cfaa"/>
+    <g transform="translate(510 300)" id="pivot-ticks" stroke="#615c49"/>
+    <path d="M510 27V573M35 300H778" stroke="#514c3c" stroke-width="2" stroke-dasharray="8 9"/>
+    <g class="pv-start">
+      <path d="M200 -10a310 310 0 0 1 0 620" fill="none" stroke="#146b70" stroke-width="3"/>
+      <path d="M510 300V87" stroke="#146b70" stroke-width="11" marker-end="url(#pivot-blue)"/>
+      <text x="548" y="152" fill="#146b70">p</text>
+    </g>
+    <g class="pv-b">
+      <path d="M460 300V143" stroke="#146b70" stroke-width="11" marker-end="url(#pivot-blue)"/>
+      <text x="398" y="176" fill="#146b70">v</text>
+    </g>
+    <g id="pivot-area">
+      <path id="pivot-wash" fill="#cc532e" opacity=".21"/>
+      <path id="pivot-hatch" fill="url(#pivot-lines)" stroke="#aa3b27" stroke-width="2" stroke-dasharray="7 6"/>
+    </g>
+    <path d="M200 300H510" stroke="#192d37" stroke-width="7"/>
+    <path d="M303 300l-36 -16v32Z" fill="#192d37"/>
+    <circle cx="200" cy="300" r="36" fill="#192d37"/>
+    <circle cx="200" cy="300" r="9" fill="#f6f0df"/>
+    <text id="pivot-o" x="138" y="371">O</text>
+    <text id="pivot-r" x="322" y="362">r</text>
+    <g id="pivot-applied">
+      <path id="pivot-ray" stroke="#b5311f" stroke-width="12" marker-end="url(#pivot-red)"/>
+      <text id="pivot-f" fill="#ab2c1d" text-anchor="middle">F</text>
+    </g>
+    <circle cx="510" cy="300" r="21" fill="#192d37" stroke="#f6f0df" stroke-width="5"/>
+  </svg>
+  <div class="pv-a">
+    <p id="pivot-context">回到收绳前的圆周运动。<br>在惯性系中，取小孔中心<br>为固定点 \(O\)。</p>
+    <p id="pivot-p">\(\dfrac{\mathrm d\vec p}{\mathrm dt}=\vec F\ne\vec 0\)</p>
+    <p id="pivot-q">位矢和动量都在变，<br>它们的叉积也一定变吗？</p>
+    <p id="pivot-caption">拉力沿半径，动量沿切线</p>
+  </div>
+  <div class="pv-b">
+    <p id="pivot-rule">对叉积求导，要保留两项</p>
+    <p id="pivot-def">\(\vec L_O=\vec r\times\vec p\)</p>
+    <p id="pivot-expand">\(\dfrac{\mathrm d\vec L_O}{\mathrm dt}=\dfrac{\mathrm d\vec r}{\mathrm dt}\times\vec p+\vec r\times\dfrac{\mathrm d\vec p}{\mathrm dt}\)</p>
+    <p id="pivot-first">第一项为什么为零？</p>
+    <p id="pivot-cancel">\(\vec v\times(m\vec v)=\vec 0\)</p>
+    <p id="pivot-parallel">速度与动量平行，叉积为零</p>
+  </div>
+  <div class="pv-c">
+    <p id="pivot-theorem">质点的角动量定理</p>
+    <p id="pivot-derive">\(\dfrac{\mathrm d\vec L_O}{\mathrm dt}=\vec r\times\dfrac{\mathrm d\vec p}{\mathrm dt}\)</p>
+    <p id="pivot-result">\(=\vec r\times\vec F=\vec M_O\)</p>
+    <p id="pivot-law">角动量的变化率，等于合外力<br>对同一固定点的力矩。</p>
+    <p id="pivot-constant">\(\vec M_O\equiv\vec 0\;\Rightarrow\;\vec L_O\) 守恒</p>
+    <p id="pivot-shade">斜线区面积正比于力矩大小</p>
+  </div>
+  <div class="pv-d">
+    <p id="pivot-turn">转动合外力，找出零力矩</p>
+    <p id="pivot-rate">\(\dfrac{\mathrm d L_{Oz}}{\mathrm dt}=M_{Oz}=rF\sin\theta\)</p>
+    <div id="pivot-lab" data-no-advance>
+      <div><input type="range" id="pivot-angle" aria-label="力相对位矢的逆时针转角" min="0" max="360" value="180"><output id="pivot-deg"></output></div>
+      <div><button data-angle="90">向上</button><button data-angle="180">向心</button><button data-angle="270">向下</button></div>
+      <output id="pivot-reading" aria-live="polite"></output>
+    </div>
+    <p id="pivot-summary">若合外力始终沿径向，<br>动量在变，角动量守恒。</p>
+    <p id="pivot-scale">\(r=2\,\mathrm m\)　\(F=3\,\mathrm N\)　屏外为正</p>
+  </div>
+  <div class="pivot-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">固定质量质点，惯性系中的 O 固定。第一幕只看收绳前的瞬间。第二幕为看清平行关系，把速度箭头向左平移。第三幕换成一般的合外力，位矢与力使用各自的比例尺。第四幕比较同一位置的不同受力，θ 从位矢逆时针量到力，正方向垂直屏幕向外。请再找一个零力矩方向，即径向向外。某一瞬间力矩为零只能说明那一刻角动量的导数为零。合外力始终为零时动量守恒，合外力对 O 的力矩始终为零时对 O 的角动量守恒。图中合外力大小固定为 3 N。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>
