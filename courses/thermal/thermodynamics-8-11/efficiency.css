@@ -1,0 +1,40 @@
+#th-8-11-02{background:#f8f3e7;color:#173744;font:37px/1.5 "Noto Serif CJK SC",serif}
+#th-8-11-02>:is(div,svg,h1,nav){position:absolute;left:80px}
+#ef-tag{top:43px;letter-spacing:3px;font-size:30px;color:#80552b}
+#th-8-11-02 h1{top:95px;font:600 59px/1.35 "Noto Serif CJK SC",serif}
+#th-8-11-02 svg{font-family:KaTeX_Main,"Noto Serif CJK SC",serif}
+#ef-copy{top:214px}
+#ef-copy h2{font:600 43px/1.3 "Noto Serif CJK SC",serif;color:#9c421f}
+#ef-copy p{margin-top:15px}
+#ef-nav{top:735px}
+#th-8-11-02 button{border:2px solid #688083;background:transparent;color:#173744;padding:6px 19px;cursor:pointer;font:32px/1.3 system-ui;border-radius:4px}
+#th-8-11-02 button:hover{outline:2px solid #aa4929;outline-offset:3px}
+#th-8-11-02 button[aria-pressed=true]{color:#fff8e9;background:#173744}
+#ef-foot{top:811px;font-size:33px}
+#ef-steps,#ef-copy>div,#ef-foot p{display:none}
+#th-8-11-02[data-frame="0"] :is(#ef-copy>div,#ef-foot p):nth-child(1){display:block}
+#th-8-11-02[data-frame="1"] :is(#ef-copy>div,#ef-foot p):nth-child(2){display:block}
+#th-8-11-02[data-frame="2"] :is(#ef-copy>div,#ef-foot p):nth-child(3){display:block}
+#th-8-11-02[data-frame="3"] :is(#ef-copy>div,#ef-foot p):nth-child(4){display:block}
+#ef-nav{top:741px}
+
+#ef-chart{top:192px;width:746px}
+#th-8-11-02 #ef-copy{top:210px;left:851px;width:688px}
+#ef-copy p{margin-top:24px}
+#ef-copy .ef-hot,#ef-copy .ef-result{color:#a43e1b}
+#ef-copy .ef-cold{color:#066578}
+#ef-copy .ef-result{font-size:48px}
+#ef-area{opacity:.55}
+#th-8-11-02[data-frame="0"] .ef-ad,#th-8-11-02[data-frame="1"] .ef-iso{opacity:.33}
+#th-8-11-02:is([data-frame="2"],[data-frame="3"]) #ef-chart,#ef-rulers,#ef-power{display:none}
+#th-8-11-02[data-frame="2"] #ef-rulers,#th-8-11-02[data-frame="3"] #ef-power{display:block}
+#ef-rulers,#ef-power{width:710px;top:226px;font-size:35px}
+#ef-rulers svg,#ef-power svg{width:100%;margin-top:22px;font-size:39px;display:block}
+#ef-rulers svg{text-anchor:middle}
+#ef-align{margin:12px 0 0 220px}
+#ef-power svg{fill:#173744}
+#ef-q1{text-anchor:end}
+#ef-power label{display:block;margin-top:18px}
+#ef-ratio{width:690px;accent-color:#a75021;cursor:ew-resize;height:40px}
+#ef-nav{display:flex;gap:16px}
+@media(prefers-reduced-motion:no-preference){#ef-low{transition:transform .72s ease-in-out}#ef-guides{transition:opacity .65s}}
