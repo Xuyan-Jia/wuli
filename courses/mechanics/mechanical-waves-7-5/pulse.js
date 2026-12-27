@@ -1,3 +1,4 @@
+import {bindPaths} from './paths.js';
 import {bindDuet} from './duet.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
@@ -85,6 +86,7 @@ time.onpointerup=()=>time.blur();
 freeze.onclick=()=>{freeze.blur();stop();time.value=500;draw()};
 createSlides().then(deck=>{
   bindDuet(deck);
+  bindPaths(deck);
   function sync(){
     stop();if(deck.getCurrentSlide()!==page)return;
     const step=page.querySelectorAll('.fragment.visible').length;

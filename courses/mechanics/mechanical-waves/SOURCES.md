@@ -274,3 +274,9 @@
 精简版第 68–70 页。参考 [双点源水波槽视频](https://www.youtube.com/watch?v=UMkAXvWIRY4)、[PhET 干涉模拟介绍](https://psrc.aapt.org/items/detail.cfm?ID=4545)、[The Physics Classroom 条纹互动实验](https://www.physicsclassroom.com/Physics-Interactives/Light-and-Color/Interference-Patterns) 和 [Rijksmuseum 馆藏 Rippling Water](https://www.rijksmuseum.nl/en/collection/object/Rippling-Water--92b6175a69641cc461fc2cdd3871b5f1)。吸收俯视观察、定点记录与明暗层次的处理，全部图像由本页独立计算，无第三方媒体依赖。
 
 取波源间距 3λ，忽略振幅衰减。计算两列等振幅波的归一化复振幅，青色图显示随时间转动的实部，金色图显示模。P 取中垂线上的点，Q 由焦点为两波源、实轴长为 λ/2 的双曲线精确定位。两测点的合振幅随源相位差从 0 切换到 π 而互换。比较两种稳态，不模拟切换瞬态。
+
+## §7.5 P03 · 波源同相，到达 P 点还同相吗？
+
+精简版第 71–72 页。参考 [蒙大拿州立大学双扬声器实验](https://physics.montana.edu/demonstrations/video/3_oscillationsandwaves/demos/twospeakerinterference.html)、[声波波程差实验视频](https://www.youtube.com/watch?v=4Sa2vnUcce8)、[PhET 波程差探究](https://phet.colorado.edu/af/activities/7844) 和 [Berenice Abbott 波纹摄影](https://www.moma.org/collection/works/45314)。以移动观察点和波峰弧线呈现路程，图形与动画全部本地计算，不嵌入外部素材。
+
+两源相距 2λ，r₁=3λ，r₂ 在 3λ 与 3.5λ 之间。用两圆的交点定位 P，源相位差选 0 或 π。相位差按第二列减第一列，波程差按讲义取 δ=r₁−r₂。右图为等振幅示例，比较不同观察位置和波源初相下的稳态。

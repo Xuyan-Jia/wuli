@@ -1,0 +1,25 @@
+#mw-7-5-03{background:radial-gradient(ellipse at 28% 45%,#153549,transparent 66%),#081525;color:#fff8ea;font-family:"Noto Serif CJK SC","Songti SC",serif;--ice:#88f3ed;--fire:#ffa186;--sun:#ffd48d}
+#mw-7-5-03 header{position:absolute;inset:40px 78px auto;display:flex;justify-content:space-between;color:var(--ice);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-5-03 h2{position:absolute;top:82px;left:75px;font-size:62px}
+#mw-7-5-03 canvas{position:absolute;max-width:none;max-height:none;pointer-events:none}
+#mw-7-5-03 .paths-scene{top:173px;left:55px;width:820px;height:480px}
+#mw-7-5-03 .paths-copy{position:absolute;top:192px;left:896px;width:654px;font-size:35px;line-height:1.55}
+#mw-7-5-03 h3{font-size:42px;color:var(--sun)}
+#mw-7-5-03 .paths-copy p{margin-top:30px}
+#mw-7-5-03 .paths-copy div:nth-child(-n+2) p:nth-child(2){color:var(--ice)}
+#mw-7-5-03 .paths-copy div:nth-child(-n+2) p:nth-child(3){color:var(--fire)}
+#mw-7-5-03 .paths-copy div:nth-child(3) p:last-child{color:var(--sun)}
+#mw-7-5-03 small{font:28px var(--r-main-font);color:#fff8ea}
+#mw-7-5-03 .paths-copy canvas{top:80px;left:0;width:590px;height:255px}
+#mw-7-5-03 output{position:absolute;top:351px;left:0;font:36px KaTeX_Main,var(--r-main-font);color:var(--sun)}
+#mw-7-5-03 .paths-tools{position:absolute;top:654px;left:108px;display:flex;align-items:center;gap:38px;font:33px var(--r-main-font);color:var(--ice)}
+#mw-7-5-03 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#mw-7-5-03 label{display:flex;align-items:center;gap:12px}
+#mw-7-5-03 input{accent-color:var(--sun);width:450px;height:44px;cursor:ew-resize}
+#mw-7-5-03 .paths-copy div,#mw-7-5-03 .paths-foot div,#mw-7-5-03:not([data-step="3"]) :is(label,button:last-child){display:none}
+#mw-7-5-03[data-step="0"] :is(.paths-copy,.paths-foot)>:first-child,
+#mw-7-5-03[data-step="1"] :is(.paths-copy,.paths-foot)>:nth-child(2),
+#mw-7-5-03[data-step="2"] :is(.paths-copy,.paths-foot)>:nth-child(3),
+#mw-7-5-03[data-step="3"] :is(.paths-copy,.paths-foot)>:last-child{display:block}
+#mw-7-5-03 .paths-foot{position:absolute;inset:722px 60px auto;text-align:center;font-size:37px;line-height:1.59}
+#mw-7-5-03 .paths-foot p:first-child{font-size:42px;color:var(--sun)}

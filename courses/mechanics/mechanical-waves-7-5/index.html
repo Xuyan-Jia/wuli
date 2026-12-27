@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./pulse.css">
 <link rel="stylesheet" href="./duet.css">
+<link rel="stylesheet" href="./paths.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -42,6 +43,26 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">精简版第 68–70 页。接上页，先问位移为零和振幅为零有什么区别。把两列波视为垂直于画面的简谐振动，单独到达各点的振幅均为 A，忽略几何扩散、反射和耗散。左图是理想化的标量波模型，颜色不代表实际光照。右图的两条记录使用相同标度。同相时 P 到两源等距，合振幅为 2A；Q 的波程差为半波长，始终静止。实际两波振幅不等时，减弱处未必静止。第二步振幅图不随时间改变，亮纹上的点也会经过平衡位置。第三步切换第二个波源的初相，比较两种稳态，不模拟调相过程。反相时两点的振动状态互换，所以相位差恒定不要求它等于零。这里给出同方向简谐波的相干条件。</aside>
+</section>
+<section id="mw-7-5-03" data-step="0" data-background-color="#081525">
+<header><span>§ 7.5　波的干涉　 /　 波程与相位</span><span>同一均匀介质　 /　 同频、同方向振动</span></header>
+<h2>波源同相，到达 \(P\) 点还同相吗？</h2>
+<canvas class="paths-scene" width="1640" height="960" aria-label="从 S1、S2 到 P 的波程是 r1、r2。圆弧标记波峰，相邻波峰相隔一个波长。"></canvas>
+<div class="paths-copy">
+<div><h3>先看两个波源</h3><p>\(y_{S_1}=A_{10}\cos(\omega t+\phi_{10})\)</p><p>\(y_{S_2}=A_{20}\cos(\omega t+\phi_{20})\)</p><p>图中两波源同相。两列波到达 \(P\) 点，走过的路程却不同。</p></div>
+<div><h3>再看 \(P\) 点的两个分振动</h3><p>\(\displaystyle y_1=A_1\cos\!\left(\omega t+\phi_{10}-\frac{2\pi r_1}{\lambda}\right)\)</p><p>\(\displaystyle y_2=A_2\cos\!\left(\omega t+\phi_{20}-\frac{2\pi r_2}{\lambda}\right)\)</p><p>\(A_1\)、\(A_2\) 是 \(P\) 点的两个分振幅。</p></div>
+<div><h3>第二列波的相位减去第一列</h3><p>\(\displaystyle \Delta\phi=\phi_{20}-\phi_{10}-\frac{2\pi}{\lambda}(r_2-r_1)\)</p><p>记波程差 \(\delta=r_1-r_2\)，则</p><p>\(\displaystyle \Delta\phi=(\phi_{20}-\phi_{10})+\frac{2\pi\delta}{\lambda}\)</p></div>
+<div><h3>\(P\) 点的分振动　<small>等振幅示例</small></h3><canvas width="1180" height="510" aria-label="P 点的一周期位移曲线，青色为第一列波，橙色为第二列波。"></canvas><output></output></div>
+</div>
+<div class="paths-tools"><button type="button">播放</button><button type="button">复位</button><label>移动 \(P\)<input type="range" min="0" max="50" value="50" aria-label="第二条波程比第一条多出的百分之一波长"></label><button type="button">让波源反相</button></div>
+<div class="paths-foot">
+<div><p>每条亮弧标记一个波峰，相邻亮弧间隔一个波长。</p><p>第二列波要多走半个波长。第一列波的波峰到达 \(P\) 时，第二列波呢？</p></div>
+<div><p>波每传播一个波长，相位就滞后 \(2\pi\)。</p><p>传播距离为 \(r\)，传播时间为 \(r/u\)，相位滞后 \(\omega r/u=2\pi r/\lambda\)。</p></div>
+<div><p>到达 \(P\) 点的相位差由波源初相差和波程差共同决定。</p><p>两列波同频，\(\omega t\) 相消。固定观察点，初相差不变，\(\Delta\phi\) 就不随时间变化。</p></div>
+<div><p>波程相差半个波长时，两列波一定反相吗？</p><p>把 \(P\) 移到等距处，再移回原位。切换波源初相，观察两条曲线。</p></div>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">精简版第 71–72 页。图中选初相为零的两个相干点源，只画指向 P 附近的部分波峰。相位沿传播方向递减。固定时刻，较长波程对应较大的相位滞后。约定相位差按第二列减第一列，波程差按讲义取第一条减第二条。最后一步让 P 沿以 S₁ 为圆心、半径为三个波长的圆弧移动。第二条波程从 3λ 变到 3.5λ，源初相差可取零或 π。等距同相时两曲线重合；相差半个波长时两曲线反相。此时若再把第二个波源的初相增加 π，两条曲线重新重合。比较的是稳态，不模拟切换瞬态。取两分振幅相等以便观察，振幅不等时反相也不一定完全抵消。下一页用相位差求合振幅。</aside>
 </section>
 </div></div>
 <script type="module" src="./pulse.js"></script>
