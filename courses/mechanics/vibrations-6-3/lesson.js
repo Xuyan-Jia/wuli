@@ -1,3 +1,4 @@
+import {mountForces} from './forces.js';
 import {createSlides} from '../../../shared/components/slides.js';
 import {state} from './motion.js';
 const deck=await createSlides();
@@ -66,4 +67,5 @@ function sync(){
 for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 sync();
+mountForces(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

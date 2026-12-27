@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P10、§6.3 P01 已制作。下一页建议依据教材第 124 页图 6.16、式（6.23）建立黏滞阻尼振子的运动方程。
+§6.1 P01–P24、§6.2 P01–P10、§6.3 P01–P02 已制作。下一页依据教材第 124 页式（6.24）、图 6.17 研究弱阻尼解、指数包络与周期。
 
 ## 对照资料
 
@@ -255,3 +255,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 参考 [PhET 弹簧实验](https://phet.colorado.edu/en/simulation/masses-and-springs)、[UPV 阻尼振动视频](https://www.youtube.com/watch?v=dzBcG9Jq-48) 与 [MIT 单自由度振子课程](https://live.ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/resources/lecture-20-linear-system-modeling-a-single-degree-of-freedom-oscillator-1/)。借鉴 [Berenice Abbott 的物理摄影](https://arts.mit.edu/wp-content/uploads/2014/07/ABBOTT-PRESS-RELEASE-MIT1.pdf) 和 [Marey 的连续摄影](https://www.metmuseum.org/art/collection/search/265094)，用深底高亮点与连续曝光式轨迹连接装置和时间图。模拟为原创 SVG，不依赖外部媒体。
 
 本节后续覆盖：黏滞阻尼运动方程，弱阻尼的解、包络与周期，临界与过阻尼，周期驱动、瞬态和稳态、振幅与相位响应、共振及其应用。按教材逐页核对。
+
+## §6.3 P02　弹力和阻力，总是同向吗？
+
+教材第 124 页图 6.16、式（6.23），参考课件第 60–61 页。用四组独立的瞬时状态对照同位反速、过原点和折返。取静止介质，水平轨道光滑，弹力、黏滞阻力与合力共用 160 px/N 的比例尺。正文沿用教材 μ、n、ω，分别对应参考课件 γ、β、ω₀。读出第一个负号来自位移，第二个来自相对介质的速度，再由牛顿第二定律归一化。
+
+借鉴 [myPhysicsLab 弹簧实验](https://www.compadre.org/Portal/items/detail.cfm?ID=3511)、[PhET 胡克定律](https://phet.colorado.edu/en/simulations/hookes-law) 的状态操控与力矢量、[质量弹簧阻尼模型视频](https://www.youtube.com/watch?v=PwlntnWtqJc) 的建模次序。参考 [Vitra 设计博物馆包豪斯展](https://www.design-museum.de/fileadmin/user_upload/Bilder/Ausstellungen/A65_Bauhaus/Press_Images_Bauhaus_DE_EN.pdf) 的几何分区与色彩组织，在深色工程图上以青、橙、金区分三种读数。全部 SVG 和状态计算为本节原创，无外链媒体。
