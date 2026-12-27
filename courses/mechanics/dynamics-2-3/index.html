@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./rod.css">
   <link rel="stylesheet" href="./tram.css">
   <link rel="stylesheet" href="./wedge.css">
+  <link rel="stylesheet" href="./chain.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -639,6 +640,104 @@
       <button id="wg-play">释放</button>
       <input id="wg-time" type="range" min="0" max="1000" value="0" aria-label="下滑过程时间进度">
       <button id="wg-reset">复位</button>
+    </div>
+  </div>
+</section>
+<section id="dyn-2-3-08" data-background-color="#102c2f" aria-label="滑出桌边的链条">
+  <div class="chain-lab" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <svg id="ch-art" viewBox="0 0 750 720" role="img" aria-label="一条金属链从光滑水平桌面经桌边导向滑下，右侧标出下垂长度，图中记录切向加速度与下垂长度的关系">
+      <defs>
+        <linearGradient id="ch-stone" x2=".75" y2="1">
+          <stop stop-color="#296463"/><stop offset=".5" stop-color="#1a4b4e"/><stop offset="1" stop-color="#09262e"/>
+        </linearGradient>
+        <linearGradient id="ch-brass" x2=".25" y2="1">
+          <stop stop-color="#af5b22"/><stop offset=".23" stop-color="#fff2bb"/><stop offset=".45" stop-color="#ecaa51"/>
+          <stop offset=".79" stop-color="#ab4f1c"/><stop offset="1" stop-color="#ffd68b"/>
+        </linearGradient>
+        <pattern id="ch-lines" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+          <path d="M1 0V12" stroke="#a4d0bb" stroke-width="1" opacity=".23"/>
+        </pattern>
+        <g id="ch-ring">
+          <rect x="-16" y="-9" width="32" height="18" rx="9" fill="none" stroke="#492718" stroke-width="9"/>
+          <rect x="-16" y="-9" width="32" height="18" rx="9" fill="none" stroke="url(#ch-brass)" stroke-width="6"/>
+          <path d="M-9-9H7" stroke="#fff6cf" stroke-width="2.4"/>
+        </g>
+        <g id="ch-side">
+          <rect x="-16" y="-4" width="32" height="8" rx="4" fill="url(#ch-brass)" stroke="#ffca79" stroke-width="1.3"/>
+        </g>
+      </defs>
+      <circle cx="550" cy="153" r="112" fill="url(#ch-lines)"/>
+      <circle cx="550" cy="153" r="91" stroke="#658984" fill="none"/>
+      <path d="M0 165H537V720H0Z" fill="url(#ch-stone)"/>
+      <path d="M0 169H533V720H0Z" fill="url(#ch-lines)"/>
+      <path d="M0 166H536V720" stroke="#b7e2cc" stroke-width="3" fill="none"/>
+      <path d="M0 182H521V720" stroke="#79aca1" stroke-width="2" fill="none"/>
+      <path d="M520 131H574V183" fill="none" stroke="#d6f7dc" stroke-width="5" stroke-linejoin="round"/>
+      <g id="ch-links"></g>
+      <g id="ch-ruler"></g>
+      <g id="ch-graph">
+        <path d="M104 297V578H463M94 314L104 297 114 314M447 568L463 578 447 588" stroke="#f7f1d8" stroke-width="3" fill="none"/>
+        <path d="M104 326H424V578" stroke="#96c7bd" stroke-dasharray="7 8" stroke-width="2" fill="none"/>
+        <g id="ch-area"></g>
+        <path d="M104 578L424 326" stroke="#ffcc7d" stroke-width="5"/>
+        <g id="ch-dot"></g>
+        <text x="67" y="291">a</text><text x="61" y="341">g</text>
+        <text x="73" y="611">0</text><text x="424" y="623">L</text><text x="483" y="594">x</text>
+      </g>
+      <g id="ch-measures"></g>
+    </svg>
+    <div id="ch-display"></div>
+    <div class="ch-controls" data-no-advance data-prevent-swipe>
+      <button id="ch-play">释放</button>
+      <input id="ch-time" aria-label="滑链运动时间进度" type="range" min="0" max="1000" value="0">
+      <button id="ch-reset">复位</button>
+    </div>
+    <div class="ch-copy">
+      <div id="ch-tag">§ 2.3　牛顿运动定律的应用</div>
+      <h2 id="ch-title">滑出桌边的链条</h2>
+      <div class="ch-step">
+        <h3 id="ch-question">起初垂得越长，离桌时越快吗？</h3>
+        <p id="ch-setup">均匀柔链长 \(L\)，质量为 \(m\)。<br>初始下垂长度为 \(L_0\)，从静止释放。</p>
+        <p id="ch-assume">桌面光滑，桌边有光滑导向槽。<br>链条不可伸长，忽略转弯段长度。</p>
+        <p id="ch-ask">同一条链，比较刚离桌时的速率。</p>
+        <div class="ch-vote" data-no-advance data-prevent-swipe>
+          <button>更快</button><button>一样快</button><button>更慢</button>
+        </div>
+      </div>
+      <div class="ch-step">
+        <h3 id="ch-drive">下垂部分拉着整条链运动</h3>
+        <p id="ch-length">设下垂长度为 \(x\)。各段速率相同，<br>沿链运动方向的切向加速度均为 \(a\)。</p>
+        <p id="ch-split">转弯处两侧张力大小相等，记为 \(T\)。</p>
+        <p id="ch-laws">\(\begin{aligned} \text{水平段}\quad T &amp;=\dfrac{m}{L}(L-x)a\\[6pt] \text{下垂段}\quad \dfrac{m}{L}xg-T &amp;=\dfrac{m}{L}xa\end{aligned}\)</p>
+        <p id="ch-add">相加消去张力，得 \(a=\dfrac{g}{L}x\)。</p>
+      </div>
+      <div class="ch-step">
+        <h3 id="ch-variable">加速度随下垂长度增大</h3>
+        <p id="ch-change">用 \(x\) 代替时间，取下垂端向下为正。</p>
+        <p id="ch-dv">\(a=\dfrac{\mathrm dv}{\mathrm dt}=v\dfrac{\mathrm dv}{\mathrm dx}=\dfrac{g}{L}x\)</p>
+        <p id="ch-integrate">\(\displaystyle\int_0^v u\,\mathrm du=\int_{L_0}^{x}\dfrac gL\,\xi\,\mathrm d\xi\)</p>
+        <p id="ch-area-note">图中阴影面积等于 \(\dfrac{v^2}{2}\)。</p>
+      </div>
+      <div class="ch-step">
+        <h3 id="ch-final">最后一节链环离开桌面</h3>
+        <p id="ch-equation">\(v^2=\dfrac gL\left(x^2-L_0^2\right)\)</p>
+        <p id="ch-take">令 \(x=L\)，得到离桌速率</p>
+        <p id="ch-speed">\(v_f=\sqrt{\dfrac gL\left(L^2-L_0^2\right)}\)</p>
+        <p id="ch-answer">初始下垂越长，起步加速度越大，<br>但可滑行的距离越短，末速越小。</p>
+      </div>
+      <div class="ch-step">
+        <h3 id="ch-compare">初始垂长怎样影响末速？</h3>
+        <p id="ch-given">选择初始垂长 \(L_0\)。<br>取 \(L=1\,\mathrm m\)，\(g=9.8\,\mathrm{m/s^2}\)。</p>
+        <div class="ch-choices" data-no-advance data-prevent-swipe>
+          <button data-f="20">0.2 m</button><button data-f="50">0.5 m</button><button data-f="80">0.8 m</button>
+        </div>
+        <p id="ch-values"></p>
+        <p id="ch-reason">增大 \(L_0\)，积分上限仍为 \(L\)，<br>阴影少了左边的一块。</p>
+      </div>
     </div>
   </div>
 </section>
