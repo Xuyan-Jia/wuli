@@ -1,0 +1,25 @@
+.pick-lab {position:absolute;inset:0;background:radial-gradient(ellipse at 17% 52%,#42334b,transparent 42%),#201c32;color:#fff4dc;font:40px/1.5 "Noto Serif CJK SC",serif}
+#pk-plate {position:absolute;left:0;top:25px;width:760px;height:720px}
+#pk-plate text {font:40px KaTeX_Main,"Noto Serif CJK SC",serif}
+#pk-plate .pk-var {font:italic 46px KaTeX_Math,serif}
+.pk-copy {position:absolute;left:790px;top:54px;width:804px}
+#pk-tag {font:27px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:4px;color:#c4bbdc}
+.reveal #pk-title {font:700 73px/1.45 "Noto Serif CJK SC",serif;letter-spacing:4px;margin:12px 0 23px;color:#fff4dc}
+.reveal .pk-step h3 {font:700 44px/1.5 "Noto Serif CJK SC",serif;color:#ffc37d}
+.pk-step {display:none}
+.pick-lab[data-step="0"] .pk-step:nth-child(3),
+.pick-lab[data-step="1"] .pk-step:nth-child(4),
+.pick-lab[data-step="2"] .pk-step:nth-child(5),
+.pick-lab[data-step="3"] .pk-step:nth-child(6),
+.pick-lab[data-step="4"] .pk-step:nth-child(7) {display:block}
+.pk-step p {margin:22px 0}
+.pick-lab[data-step="0"] p {margin:37px 0}
+.pick-lab[data-step="4"] p {margin:18px 0}
+#pk-goal,#pk-p,#pk-new,#pk-answer,#pk-result {color:#87eedf}
+#pk-old {color:#ffc37d}
+#pk-controls,#pk-options {display:flex;align-items:center;gap:22px}
+#pk-controls {position:absolute;left:40px;top:771px;font:40px/1.5 KaTeX_Main,"Noto Serif CJK SC",serif}
+#pk-controls[hidden] {display:none}
+.pick-lab button {border:2px solid #95d6d1;border-radius:5px;background:#24243d;color:#9ceadf;font:40px/1.5 "Noto Serif CJK SC",serif;padding:2px 21px;cursor:pointer}
+.pick-lab button:hover,.pick-lab button[aria-pressed=true] {background:#98ebdf;color:#201c32}
+#pk-seek {width:272px;accent-color:#ffbe68;cursor:ew-resize}

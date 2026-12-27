@@ -382,3 +382,10 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 将向 A 滑动时，各处摩擦达到极限。径向合力平衡给出 dN = (2T + dT) sin(dθ/2)，切向为 df = dT cos(dθ/2)，取一阶项。一般静止且 A 端较紧时，1 ≤ T_A/T_B ≤ exp(μ_s θ₀)，不能一律取等号。
 - 先问多绕一圈是否会把最小握力减半。末步固定负载 200 N，最大可用握力 40 N，μ_s = 0.20。连续临界圈数 ln(5)/(0.4π) ≈ 1.281，四个选项中最少 1.5 圈。图上红虚线与曲线交点为连续临界值。本模型用于课堂推理。
 - 对照 [MIT 8.01 例 8.11](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter8.pdf#page=46)、[带传动临界滑动模拟](https://www.videophysics.com/belt-drive-tension)与[绳轮摩擦视频](https://www.youtube.com/watch?v=xj1Nj6_KrGk)，把临界条件改为可选择圈数的挑战。参考[海事博物馆绞盘模型](https://commons.wikimedia.org/wiki/File:CapstanCrewModel.jpg)及[航海绳结图版](https://www.mylasertools.com/art-library/nautical/knotted-rope-bend-01-knots-splices-and-rope-work-1912-acavx5)的绳股排线，仪器、受力图与曲线均原创绘制，无外部运行依赖。
+
+## §2.3 P11　从地上提起一条链
+
+- 原课件第 82–84 页。和 P08 比较，滑链各段等速率，此处只有离地段在动。选整条链，按竖直方向写动量定理。理想柔链无缠结，起链区域忽略长度，静止堆链的支持力等于其重量，无额外上冲作用。真实链环的刚度、弹跳与地面反冲可能改变测力结果。
+- 由 p_y = λxv 得 F = λxg + λxa + λv²。最后一项是单位时间新提起的质量 λv 乘以速度变化 v。只有从 x = 0 静止开始且加速度恒定时，才可代入 v² = 2ax 得 λx(g + 3a)。
+- 前四步可拖动、暂停和重放。以 4 m/s² 匀加速，六倍慢放至 0.90 m，链环为连续柔链示意，箭头 F 标方向。末步固定 x = 0.50 m、v = 2 m/s，切换两次独立实验，力箭头和各分项条长分别按比例绘制。匀速实验需有此前的启动阶段，不能把 a = 0 代入静止起步的特解。切换前先请学生预测哪个条形会消失。
+- 参考[剑桥工程力学提链例题](https://www3.eng.cam.ac.uk/~hemh1/teaching/Part_IA_Mechanics_4_Dynamics_FILLED_IN.pdf#page=32)、[链条喷泉实验视频](https://www.youtube.com/watch?v=S5a8wUu1YjQ)和[落链测力交互实验](https://sandboxphysics.com/labs/falling-chain-scale/)，将力的分项比较用于本页。金属质感与悬链构图参考[大都会博物馆藏金链](https://www.metmuseum.org/art/collection/search/453186)和[Ruth Asawa的悬挂雕塑](https://www.moma.org/collection/works/216304)。图形、动画与交互均由本节原创实现。
