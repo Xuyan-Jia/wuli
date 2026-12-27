@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./fold.css">
   <link rel="stylesheet" href="./tuner.css">
   <link rel="stylesheet" href="./plotter.css">
+  <link rel="stylesheet" href="./orbit.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -454,6 +455,68 @@
   <div id="xy-tools" data-no-advance><button id="xy-play">绘制</button><input type="range" id="xy-clock" aria-label="时间，以千分之一周期计" min="0" max="1000" value="0"><output id="xy-time"></output><button id="xy-reset">复位</button></div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 122–123 页式 6.22 与图 6.13、6.14，原课件第 48 页。理想绘图仪无阻尼，A、B 为正，图示 A:B=10:7，ω=2π/T，φ 是横向初相减纵向初相。第一步请学生根据初速度 (Aω/2,Bω) 预测。第二步按绘制重画一周，两个方向共用时钟。第三步的 X、Y 是归一化坐标，图仍以 x、y 等比例绘制。最后一步两条轨迹完全重合，起点和绕行方向不同。若 sin φ=0，结合振幅范围只能得到线段，留到下一页讨论。</aside>
+</section>
+<section id="mv-6-2-08" data-background-color="#071e27" data-beat="0">
+  <header>§ 6.2　谐振动的合成　 /　同频、相互垂直</header>
+  <h1>怎样把一条线段变成圆？</h1>
+  <div id="or-eq">\(x=A\sin(\omega t+\varphi)\)　 \(y=B\sin\omega t\)</div>
+  <svg id="or-plane" viewBox="0 0 752 568" role="img" aria-label="横纵坐标等比例，虚线框为振幅边界，金色点表示质点，轨迹箭头表示运动方向">
+    <defs>
+      <pattern id="or-grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 44V0H44" stroke="#32616b" fill="none" stroke-width="1.5"/></pattern>
+      <filter id="or-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+      <radialGradient id="or-light"><stop stop-color="#ffda83" stop-opacity=".7"/><stop offset="1" stop-color="#ffda83" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g transform="translate(375 283)">
+      <rect x="-308" y="-264" width="616" height="528" fill="url(#or-grid)"/>
+      <path d="M-318 0H322M0 263V-260" stroke="#a9cdca" stroke-width="2" fill="none"/>
+      <path d="M329 0l-17 -6v12ZM0 -269l-6 17h12Z"/>
+      <rect id="or-bounds" x="-220" width="440" fill="none" stroke="#aebeb6" stroke-width="2" stroke-dasharray="6 7"/>
+      <path id="or-halo" stroke="#52f6d9" stroke-width="15" opacity=".38" filter="url(#or-glow)" fill="none"/>
+      <path id="or-path" stroke="#83ffe3" stroke-width="5" fill="none"/>
+      <path id="or-tips" fill="#a2ffef"/>
+      <g id="or-dot"><circle r="35" fill="url(#or-light)"/><circle r="12" fill="#ffcf6e" stroke="#452d12" stroke-width="3"/></g>
+      <g font-style="italic" stroke="#0c2831" stroke-width="5" paint-order="stroke">
+        <text x="337" y="12">x</text><text x="15" y="-239">y</text>
+        <text x="-286" y="44">−A</text><text x="235" y="44">A</text>
+        <text x="-49" id="or-top">B</text><text x="18" id="or-bottom">−B</text>
+      </g>
+    </g>
+  </svg>
+  <div id="or-copy">
+    <div>
+      <h2>同相或反相，沿对角线往返</h2>
+      <div class="or-pair" data-no-advance><button data-orbit="0">同相　\(0\)</button><button data-orbit="4">反相　\(\pi\)</button></div>
+      <p id="or-pos" class="or-mint">\(y=\dfrac{B}{A}x,\quad -A\le x\le A\)</p>
+      <p id="or-neg" class="or-mint">\(y=-\dfrac{B}{A}x,\quad -A\le x\le A\)</p>
+      <p>沿线向上取正，质点相对原点的位移为</p>
+      <p class="or-gold">\(s=\sqrt{A^2+B^2}\sin\omega t\)</p>
+      <p>质点仍做简谐振动，周期不变。</p>
+    </div>
+    <div>
+      <h2>相差四分之一周期就能画圆吗？</h2>
+      <p>取 \(\varphi=\pi/2\)，此时 \(x=A\cos\omega t\)。</p>
+      <p class="or-mint">\(\dfrac{x^2}{A^2}+\dfrac{y^2}{B^2}=1\)</p>
+      <p>固定横向振幅 \(A\)，调整纵向振幅 \(B\)。</p>
+      <div id="or-ratio" data-no-advance><label for="or-size">\(B/A\)</label><input type="range" min="50" max="100" value="70" id="or-size"><output id="or-number"></output></div>
+      <p class="or-gold" id="or-answer"></p>
+    </div>
+    <div>
+      <h2>等幅时，圆上怎样判旋向？</h2>
+      <p>\(A=B,\qquad x^2+y^2=A^2\)</p>
+      <div class="or-pair" data-no-advance><button data-orbit="2">\(\varphi=\pi/2\)</button><button data-orbit="6">\(\varphi=3\pi/2\)</button></div>
+      <p>初始时 \(y=0\)，且 \(v_y=B\omega\gt0\)。<br>看金点从哪一侧向上出发。</p>
+      <p class="or-gold" id="or-turn"></p>
+      <p>两种运动都是匀速圆周运动，<br>速率均为 \(A\omega\)。</p>
+    </div>
+    <div>
+      <h2>等幅时，哪些轨迹重合而旋向相反？</h2>
+      <div id="or-gallery" data-no-advance></div>
+      <p class="or-gold" id="or-caption"></p>
+    </div>
+  </div>
+  <div id="or-controls" data-no-advance><button id="or-play">播放</button><input id="or-time" aria-label="时间，以千分之一周期为单位" type="range" min="0" max="1000" value="0"><output id="or-read"></output><button id="or-reset">复位</button></div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 122–123 页图 6.13、6.14，参考课件第 49–51 页。φ 为横向初相减纵向初相，和参考课件的相位差符号相反。两振幅均为正。第一步反相时正方向沿左上，s 为有符号位移。第二步每次调参重置起点，先预测画圆的条件。第三步从最右或最左端向上出发，按初速度判断方向。第四步请学生找出形状相同、方向相反的两组椭圆，再比较 0 和 2π。图中每一条轨迹对应一个固定相位差。播放一周期用 6 秒。</aside>
 </section>
 </div></div>
 <script type="module" src="./scope.js"></script>

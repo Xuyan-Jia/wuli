@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P07 已制作。下一页建议对照图 6.13、6.14 研究同相、反相和相差四分之一周期的轨迹及旋向。
+§6.1 P01–P24、§6.2 P01–P08 已制作。下一页建议进入教材第 123 页不同频率的正交振动合成与李萨如图形。
 
 ## 对照资料
 
@@ -229,3 +229,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 122–123 页式 6.22 与图 6.13、6.14，原课件第 48 页。沿用教材正弦约定，φ 为横向初相减纵向初相。取 A:B=10:7。先读两个同步滑块，再绘一周，归一化后消去时间，最后比较 ±π/3 在同一椭圆上的相反旋向。默认完整轨迹用于静态展示，重绘用时 6 秒。箭头由切向速度决定；绘制过程中只显示已经经过的箭头。
 
 参考 [广东工业大学课件](https://dxwl.gdut.edu.cn/di6zhangzhendongxuejichu.pdf)、[GeoGebra 绘图仪](https://www.geogebra.org/m/e2fGNwJz)和[格拉斯哥科学中心演示](https://www.youtube.com/watch?v=n0D8O9wtYcg)。从[科学博物馆绘图仪](https://collection.sciencemuseumgroup.org.uk/objects/co60268/donkins-harmonograph-drawing-machines-harmonograph)的机械结构与[莫尔纳线条作品](https://www.themorgan.org/drawings/item/405692)的网格秩序中提取导轨、笔迹与纸面元素。图形及交互独立实现，模型不计阻尼，无外部媒体依赖。
+
+## §6.2 P08　怎样把一条线段变成圆？
+
+教材第 122–123 页图 6.13、6.14，原课件第 49–51 页。沿用教材的 φ=φx−φy，与原课件相反。先切换同相与反相，沿线测量有符号位移。再固定四分之一周期的相位差，调大纵向振幅直到轨迹成为圆。通过起点和初速度判断旋向，最后从九幅等幅示波图中寻找轨迹重合而旋向相反的配对。可暂停或逐时刻拖动。
+
+教学参考 [兰州大学示波器实验](https://phylab.lzu.edu.cn/pdf/sscl.pdf)、[GeoGebra](https://www.geogebra.org/m/vRA9prdc)、[蒙大拿州立大学示波演示](https://physics.montana.edu/demonstrations/video/3_oscillationsandwaves/demos/lissajousfiguresscope.html) 和 [圣安德鲁斯大学曲线交互](https://mathshistory.st-andrews.ac.uk/Curves/Lissajous/curvesapplet/)。参考[蓬皮杜中心馆藏示波图](https://www.centrepompidou.fr/en/ressources/oeuvre/cqELk7o) 与 [Buffalo AKG 馆藏电子图形](https://buffaloakg.org/artworks/p20244-oscillogram%C2%A0analog-grafik-d3-dance-electrons) 的光迹层次。所有轨迹由方程直接生成，无外链媒体依赖。
