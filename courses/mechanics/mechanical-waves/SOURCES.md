@@ -244,3 +244,9 @@
 精简版第 60–62 页。参考 [水波槽单缝与双缝实验](https://www.youtube.com/watch?v=egRFqSKFmWQ) 的俯视观察、[Falstad 水波模拟](https://www.falstad.com/ripple/) 的交互思路与 [Berenice Abbott 的波纹摄影](https://www.moma.org/collection/works/45257) 的明暗组织。独立编写计算和绘图代码，未嵌入第三方素材。
 
 均匀单缝的角谱模型。以 λ=64 逻辑像素、横向周期 64λ 对矩形孔径作余弦展开，取 0–128 阶。各分量沿传播方向以对应纵向波数推进或指数衰减。理想化边界，不含反射，近缝处有截断误差。亮度是位移的统一非线性映射。观察点位于缝中心右方 8.75λ、上方 3λ，在全部八档缝宽下均位于几何阴影区。竖标为该点的位移读数，不能当作水质点在俯视平面中的轨迹。
+
+## §7.4 P04 · 波遇到两种介质的分界面，会往哪里走？
+
+精简版第 63 页。参考 [哈佛水波槽演示](https://sciencedemonstrations.fas.harvard.edu/presentations/ripple-tank-wave-phenomena)、[水波折射视频](https://www.youtube.com/watch?v=7wfEczDapHA)、[威斯康星大学的惠更斯演示](https://badger.physics.wisc.edu/javade/huygens.htm) 和 [Falstad 波动模拟](https://www.falstad.com/ripple/)。构图参考 [Josef Albers 的结构星座](https://www.museothyssen.org/en/collection/artists/albers-josef/structural-constellation-alpha) 中直线方向与空间层次的关系。自行绘制，未复制第三方图像、代码或视频。
+
+入射角 40°，波速比 0.50 至 1.20。入射、反射、折射波相位标记共享 2.4 秒的演示周期。图上波长分别为 68、68、68×波速比（逻辑像素）。按界面切向波数相等确定折射方向，各波面在界面有相同的交点间距。颜色区分传播分量，不表示能流、振幅或相移。

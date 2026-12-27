@@ -1,0 +1,25 @@
+#mw-7-4-04{background:radial-gradient(ellipse at 34% 48%,#11374b,transparent 68%),#081729;color:#fff8ec;font-family:"Noto Serif CJK SC","Songti SC",serif;--ice:#8bf4e6;--sun:#ffd18c;--lilac:#cdbaff}
+#mw-7-4-04 header{position:absolute;inset:40px 78px auto;display:flex;justify-content:space-between;color:var(--ice);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-4-04 h2{position:absolute;top:85px;left:74px;font-size:59px}
+#mw-7-4-04 canvas{position:absolute;top:168px;left:75px;width:1000px;height:540px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-4-04 .layer-key{position:absolute;top:368px;left:95px;text-align:left;font:30px/70px var(--r-main-font)}
+#mw-7-4-04 .layer-copy{position:absolute;top:186px;left:1123px;width:406px;font-size:36px;line-height:1.5;text-align:left}
+#mw-7-4-04 h3{font-size:49px;color:var(--ice);line-height:1.4}
+#mw-7-4-04 .layer-copy p{margin:21px 0 0}
+#mw-7-4-04 .layer-copy div:nth-child(2) h3{color:var(--sun)}
+#mw-7-4-04 .layer-copy div:last-child h3,#mw-7-4-04 .layer-copy div:last-child p:last-child{color:var(--lilac)}
+#mw-7-4-04 .layer-copy div:last-child p:last-child{text-align:center;font-size:44px}
+#mw-7-4-04 .layer-copy div,#mw-7-4-04 .layer-caption p{display:none}
+#mw-7-4-04[data-step="0"] :is(.layer-copy,.layer-caption)>:first-child,
+#mw-7-4-04[data-step="1"] :is(.layer-copy,.layer-caption)>:nth-child(2),
+#mw-7-4-04[data-step="2"] :is(.layer-copy,.layer-caption)>:last-child{display:block}
+#mw-7-4-04 .layer-controls{position:absolute;inset:720px auto auto 75px;width:1000px;display:flex;gap:28px;align-items:center;font:33px var(--r-main-font);color:var(--ice)}
+#mw-7-4-04 button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+#mw-7-4-04 input{flex:1;height:42px;accent-color:var(--lilac);cursor:ew-resize}
+#mw-7-4-04 input:disabled{visibility:hidden}
+#mw-7-4-04 output{font:35px KaTeX_Main,serif;color:#fff8ec}
+#mw-7-4-04 .layer-caption{position:absolute;inset:792px 65px auto;text-align:center;font-size:39px;line-height:1.4}
+#mw-7-4-04 .layer-controls>span{white-space:nowrap;color:#fff8ec;font-size:30px}
+#mw-7-4-04 .layer-controls>span:last-of-type,#mw-7-4-04 output{display:none}
+#mw-7-4-04[data-step="2"] .layer-controls>span:last-of-type,#mw-7-4-04[data-step="2"] output{display:block}
+#mw-7-4-04 output{margin-left:-20px;width:66px}
