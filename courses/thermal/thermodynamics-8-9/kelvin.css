@@ -1,0 +1,36 @@
+#th-8-9-02{background:#182c35;color:#fff5df;font:38px/1.52 "Noto Serif CJK SC",serif}
+#kv-tag,#kv-title,#kv-plot,#kv-copy,#kv-nav,#kv-foot{position:absolute;left:82px}
+#kv-tag{top:49px;font-size:30px;letter-spacing:3px;color:#a9ded5}
+#th-8-9-02 h1{top:103px;font:600 58px/1.32 "Noto Serif CJK SC",serif}
+#kv-plot{top:222px;width:745px;font-family:KaTeX_Main,"Noto Serif CJK SC",serif}
+#kv-copy{left:850px;top:225px;width:680px}
+#th-8-9-02 h2{font:600 43px/1.45 "Noto Serif CJK SC",serif;color:#ffbf70}
+#kv-copy p,#kv-switch{margin-top:24px}
+#kv-copy .eq{font-size:41px;color:#acede3}
+#kv-nav,#kv-switch{display:flex;gap:18px}
+#kv-nav{top:730px;left:129px}
+#th-8-9-02 button{background:transparent;border:2px solid #97c3c3;border-radius:5px;padding:6px 24px;color:#fff5df;font:33px/1.35 system-ui;cursor:pointer}
+#th-8-9-02 button[aria-pressed=true]{background:#a8e2d8;color:#102e3c}
+#th-8-9-02 button:hover{outline:2px solid #ffbf70;outline-offset:3px}
+#kv-foot{top:807px;font-size:34px}
+#kv-steps,#kv-copy>div,#kv-foot p{display:none}
+#kv-pick{display:flex;gap:18px;margin-top:24px}
+#kv-hint{color:#ffdb99;font-size:34px}
+#kv-copy p{margin-top:20px}
+#kv-nav{left:104px;top:740px}
+#kv-plot{width:730px}
+#kv-foot{font-size:33px}
+#th-8-9-02 #kv-copy .eq{font-size:38px}
+#th-8-9-02[data-frame="0"] :is(#kv-copy>div,#kv-foot p):nth-child(1){display:block}
+#th-8-9-02[data-frame="1"] :is(#kv-copy>div,#kv-foot p):nth-child(2){display:block}
+#th-8-9-02[data-frame="2"] :is(#kv-copy>div,#kv-foot p):nth-child(3){display:block}
+#th-8-9-02[data-frame="3"] :is(#kv-copy>div,#kv-foot p):nth-child(4){display:block}
+
+#th-8-9-02[data-frame="2"] #kv-copy p{margin-top:15px}
+#kv-switch{margin-top:16px}
+
+#kv-cylinder,#kv-fiction,#th-8-9-02:not([data-frame="0"]) #kv-sink,#th-8-9-02[data-frame="3"] #kv-engine{display:none}
+#th-8-9-02[data-frame="3"] #kv-cylinder,#th-8-9-02:is([data-frame="1"],[data-frame="2"]) #kv-fiction{display:block}
+#th-8-9-02[data-frame="1"] #kv-copy p{margin-top:14px}
+#th-8-9-02 #kv-pick button{padding:7px 17px}
+#kv-explain{color:#ffdc97}

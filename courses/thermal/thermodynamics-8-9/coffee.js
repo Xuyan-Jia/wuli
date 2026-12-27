@@ -29,3 +29,6 @@ toggle.forEach((b,i)=>b.onclick=()=>{b.blur();show(i+1)});
 nav.forEach((b,i)=>b.onclick=()=>{b.blur();deck.slide(deck.getIndices(root).h,0,i-1);sync()});
 for(const ev of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(ev,sync);
 sync();
+
+import {bindKelvin} from "./kelvin.js";
+bindKelvin(deck);
