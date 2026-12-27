@@ -355,3 +355,10 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 只讨论摆锤相对车厢静止的构型。突然改变加速度时摆锤通常会摆动，滑杆切换的是不同稳态，不能把它当作启动过程。轻绳长度仅影响图中位置，不进入稳态结果。按斜轨分解也可得 T sin(α+θ) = m(a+g sin α)，T cos(α+θ) = mg cos α。
 - 先将加速度调零，改变坡角，观察车厢转动而线仍竖直。再固定非零加速度，观察竖直分量增大、水平分量减小，解释张力增大而偏角减小。读数按 g = 9.8 m/s²，张力以 mg 为单位。
 - 对照[摆锤与小车模拟](https://physlab.net/pendulum_cart.html)、[加速小车平衡演示](https://www.youtube.com/watch?v=YoPMPY1gYVw)与 [PhET 力和运动](https://www.compadre.org/portal/items/detail.cfm?ID=11483)，用候选方向和参数联动区分平衡与摆动。雪峰和红色车厢参考[瑞士山地铁路海报](https://plakatarchiv.com/kantone/Waadt_weitere_Bahnen/documents/doc1/pdf/full.pdf#page=95)及[苏黎世设计博物馆铁路导视展](https://museum-gestaltung.ch/en/exhibition/sbb-pictograms-125-years-orientation)。采用本节原创矢量图，无远程运行依赖。
+
+## §2.3 P07　会后退的斜面
+
+- 吴百诗上册例 2.4，原课件第 71–72 页。斜楔只平动，滑块保持接触，两接触面均光滑。切换观察者时保留同一物理时刻。随楔系只用来观察相对运动，动力学方程均在地面系中建立。青色点按等时间间隔标出整段轨迹，白虚线为末态斜楔轮廓。
+- 先用加速度合成，再把滑块的对地加速度投影到沿坡向下方向。法向可核对 N = m(g cos θ − a_e sin θ)。整体水平方向无外力，消元后得到两加速度。提问“为什么相对斜楔的下滑加速度会大于固定斜面上的值？”再用大质量比检验。
+- 坡角 35°，初始 M/m = 1。相对路程 3.9 m，演示为四倍慢放，结束时滑块仍受支持。质量滑杆比较各次实验相同的归一化时间，调节时暂停。以出发点为基准，斜楔位移为相对路程乘 cos θ 再除以 (1 + M/m)。
+- [香港中文大学移动斜面解题材料](https://www.phy.cuhk.edu.hk/elearning/physproblems/Newtons_laws/Block_Sliding_on_a_Movable_Wedge_Analysed_by_Newtons_Laws/Solution.pdf)、[移动斜面视频](https://www.youtube.com/watch?v=-NtG9cY5YHg)、[GeoGebra 斜面模型](https://www.geogebra.org/m/rzgf9p53) 和 [PhET 力与运动](https://www.compadre.org/portal/items/detail.cfm?ID=11483) 用于比较受力图、运动与观察方式。参考[莫霍利-纳吉几何构成](https://www.nga.gov/artworks/152795-construction-ix)与 [MoMA 版画图录](https://www.moma.org/documents/moma_catalogue_1713_300296464.pdf#page=56)。几何图形、矢量和交互由本节原创实现。

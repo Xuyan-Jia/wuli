@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./rain.css">
   <link rel="stylesheet" href="./rod.css">
   <link rel="stylesheet" href="./tram.css">
+  <link rel="stylesheet" href="./wedge.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -553,6 +554,91 @@
         <p id="tram-reading"></p>
         <p id="tram-rule">保持 \(a&gt;0\) 不变，坡角越大，<br>悬线越接近竖直，张力反而越大。</p>
       </div>
+    </div>
+  </div>
+</section>
+<section id="dyn-2-3-07" data-background-color="#0b1729" aria-label="会后退的斜面">
+  <div class="wedge" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <div class="wg-copy">
+      <div id="wg-tag">§ 2.3　牛顿运动定律的应用</div>
+      <h2 id="wg-title">会后退的斜面</h2>
+      <div class="wg-step">
+        <h3 id="wg-ask">滑块的轨迹与斜面平行吗？</h3>
+        <p id="wg-setup">A、B 的质量分别为 \(m\)、\(M\)。<br>斜面和水平地面均光滑。</p>
+        <p id="wg-release">两者从静止释放。滑块向左下方滑动，斜楔向右退去。</p>
+        <p id="wg-view">白虚线标出斜楔的终点轮廓。</p>
+        <div class="wg-switch" data-no-advance data-prevent-swipe>
+          <button id="wg-ground" aria-pressed="true">站在地面</button>
+          <button id="wg-ride" aria-pressed="false">跟随斜楔</button>
+        </div>
+      </div>
+      <div class="wg-step">
+        <h3 id="wg-add">回到地面系，合成加速度</h3>
+        <p id="wg-axes">取向右为 \(x\) 正向，向上为 \(y\) 正向。</p>
+        <p id="wg-rel">A 相对 B 的加速度 \(\vec a_r\) 沿坡向下，<br>B 对地的加速度 \(\vec a_e\) 水平向右。</p>
+        <p id="wg-sum">\(\vec a_A=\vec a_r+\vec a_e\)</p>
+        <p id="wg-components">\(\begin{aligned}a_{Ax}&amp;=a_e-a_r\cos\theta\\a_{Ay}&amp;=-a_r\sin\theta\end{aligned}\)</p>
+      </div>
+      <div class="wg-step">
+        <h3 id="wg-forces">沿斜面投影，消去支持力</h3>
+        <p id="wg-normal">斜面对 A 的支持力 \(N\) 垂直于斜面。沿斜面向下取正，只有重力有分量。</p>
+        <p id="wg-projection">\(mg\sin\theta=m(a_r-a_e\cos\theta)\)</p>
+        <p id="wg-system">把 A、B 看成整体。两者间的作用力相互抵消，系统所受水平外力为零。</p>
+        <p id="wg-balance">\(m(a_e-a_r\cos\theta)+Ma_e=0\)</p>
+      </div>
+      <div class="wg-step">
+        <h3 id="wg-solve">两个方程，两个加速度</h3>
+        <p id="wg-pair">\(\begin{aligned}a_r&amp;=g\sin\theta+a_e\cos\theta\\ (M+m)a_e&amp;=ma_r\cos\theta\end{aligned}\)</p>
+        <p id="wg-e">斜楔对地，向右</p>
+        <p id="wg-ae">\(a_e=\dfrac{mg\sin\theta\cos\theta}{M+m\sin^2\theta}\)</p>
+        <p id="wg-r">滑块相对斜楔，沿斜面向下</p>
+        <p id="wg-ar">\(a_r=\dfrac{(M+m)g\sin\theta}{M+m\sin^2\theta}\)</p>
+      </div>
+      <div class="wg-step">
+        <h3 id="wg-lab">斜楔越重，轨迹怎样变？</h3>
+        <p id="wg-constants">固定 \(\theta=35^\circ\)，改变斜楔质量。</p>
+        <div class="wg-mass" data-no-advance data-prevent-swipe>
+          <label for="wg-ratio">\(M/m\)</label>
+          <input id="wg-ratio" aria-label="斜楔与滑块的质量比" type="range" min="0.25" max="5" step="0.05" value="1">
+          <output id="wg-number" for="wg-ratio"></output>
+        </div>
+        <p id="wg-result"></p>
+        <p id="wg-conclusion">斜楔越重，后退得越少。<br>当 \(M\gg m\) 时，\(a_e\) 趋近于零，<br>\(a_r\) 趋近于 \(g\sin\theta\)。</p>
+      </div>
+    </div>
+    <svg id="wg-art" viewBox="0 0 790 690" role="img" aria-label="滑块沿金色斜楔向左下滑，斜楔向右。虚线表示轨迹或矢量辅助线。">
+      <defs>
+        <pattern id="wg-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+          <path d="M0 44V0H44" stroke="#87bace" stroke-width="1.5" fill="none" opacity=".21"/>
+        </pattern>
+        <linearGradient id="wg-amber" x1="0" x2="1" y1="0" y2=".35">
+          <stop stop-color="#ffda86"/><stop offset=".53" stop-color="#ed922c"/><stop offset="1" stop-color="#d6592b"/>
+        </linearGradient>
+        <linearGradient id="wg-ice" x2=".2" y2="1">
+          <stop stop-color="#ebfffd"/><stop offset="1" stop-color="#45ddda"/>
+        </linearGradient>
+        <pattern id="wg-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <path d="M0 0V10" stroke="#421c16" stroke-width="2" opacity=".4"/>
+        </pattern>
+      </defs>
+      <circle cx="383" cy="332" r="304" fill="#112e45"/>
+      <circle cx="383" cy="332" r="280" fill="none" stroke="#538196" stroke-width="1.5"/>
+      <rect width="790" height="690" fill="url(#wg-grid)"/>
+      <g id="wg-ticks"></g>
+      <g id="wg-solid"></g>
+      <g id="wg-path"></g>
+      <g id="wg-body"></g>
+      <g id="wg-vectors"></g>
+    </svg>
+    <div id="wg-caption"></div>
+    <div class="wg-controls" data-no-advance data-prevent-swipe>
+      <button id="wg-play">释放</button>
+      <input id="wg-time" type="range" min="0" max="1000" value="0" aria-label="下滑过程时间进度">
+      <button id="wg-reset">复位</button>
     </div>
   </div>
 </section>
