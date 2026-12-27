@@ -1,3 +1,4 @@
+import {bindOrbit} from "./orbit.js";
 import {createSlides} from '../../../shared/components/slides.js';
 
 const deck=await createSlides();
@@ -77,3 +78,4 @@ function sync(){
 for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame)pause();});
 sync();
+bindOrbit(deck);

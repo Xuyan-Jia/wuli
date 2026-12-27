@@ -1,0 +1,33 @@
+#rb-5-4-02{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--ice:#90eddb;--gold:#ffce79;color:#fff4dc;background:radial-gradient(ellipse 650px 580px at 460px 500px,#133e51,#071626);font:43px/1.55 var(--face);overflow:hidden}
+#rb-5-4-02 :is(h2,p),#orr-field,#orr-tools,#orr-data{position:absolute;left:932px}
+#rb-5-4-02 #orr-folio{top:45px;left:78px;font-size:26px;color:var(--ice);letter-spacing:2px}
+#rb-5-4-02 h2{top:91px;left:78px;font:600 68px/1.22 var(--face)}
+#rb-5-4-02 #orr-field{top:188px;left:35px;width:850px;height:680px;fill:#fff5e0;font:italic 46px KaTeX_Main,serif}
+#orr-field text{stroke:#103142;stroke-width:5px;paint-order:stroke}
+#orr-circle,#orr-ellipse,#orr-ends,#orr-test{top:222px;font-size:52px;color:var(--gold)}
+#orr-center,#orr-focus,#orr-both,#orr-legend{top:335px}
+#orr-same,#orr-short{top:520px;color:var(--ice)}
+#orr-yes,#orr-true{top:614px;font-size:54px}
+#orr-ask,#orr-except,#orr-match,#orr-end{top:756px;color:var(--gold);font-size:42px}
+#rb-5-4-02 #orr-far,#rb-5-4-02 #orr-near{top:554px;left:181px;font-size:40px}
+#rb-5-4-02 #orr-near{left:581px}
+#orr-four,#orr-fast{top:568px;color:var(--ice);font-size:46px}
+#orr-fast{top:658px;color:var(--gold)}
+#orr-data{top:414px;width:602px}
+#orr-data div{display:flex;align-items:center;height:75px;gap:16px;font-size:40px}
+#orr-data span{width:135px}
+#orr-data i{width:266px;height:18px;background:#244654}
+#orr-data b{display:block;height:100%;background:var(--gold)}
+#orr-data div:nth-child(2) b{background:#fff5e0}
+#orr-data div:last-child b{background:var(--ice)}
+#orr-data output{font:42px KaTeX_Main,serif}
+#orr-tools{top:665px;display:flex;gap:19px;align-items:center}
+#orr-tools button{font:40px/1.4 var(--face);color:inherit;background:transparent;border:2px solid var(--ice);border-radius:36px;padding:0 22px;cursor:pointer}
+#orr-tools #orr-play{background:var(--ice);color:#091829}
+#orr-time{width:260px;height:46px;accent-color:var(--gold);cursor:pointer}
+.orr-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-4-02:not([data-step="0"]) .or-a,
+#rb-5-4-02:not([data-step="1"]) .or-b,
+#rb-5-4-02:not([data-step="2"]) .or-c,
+#rb-5-4-02:not([data-step="3"]) .or-d,
+#rb-5-4-02[data-step="2"] :is(#orr-radius,#orr-body,#orr-vector,#orr-tangent,#orr-normal,#orr-area,#orr-corner){display:none}
