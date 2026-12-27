@@ -262,3 +262,9 @@
 精简版第 65 页。参考 [多伦多大学的水波槽实验](https://ugdemos.physics.utoronto.ca/db/demos/ripple-tank)、[水波折射视频](https://www.youtube.com/watch?v=oyRNy9901zo)、[GeoGebra 折射定律交互](https://www.geogebra.org/m/bvDMrzlR) 及 [史密森学会所藏惠更斯《光论》](https://library.si.edu/digital-library/book/traiteydelalumi00huyg)。以简洁的圆弧与切线构图，用双色区分两种介质内的路程。原生离线绘制，不嵌入外部媒体。
 
 本页依讲义以 AB 为界面上的公共斜边。入射角 32°，AB=L，CB=L sin i。界面上离 A 为 fL 的点在 fΔt 开始发出子波。末态子波半径为 (1−f)R，其中 R=(u₂/u₁)CB。用 AD 在 AB 上的投影 R²/L 得到切点 D，从坐标读出折射角，不预设折射定律。三个预设都满足 R<L。
+
+## §7.5 P01 · 弦拉直的那一刻，波消失了吗？
+
+精简版第 66–67 页。参考 [Vernier 弹簧脉冲视频实验](https://www.vernier.com/experiment/pva-20_superposition-of-slinky-waves/)、[弹簧实拍](https://www.youtube.com/watch?v=N5MltLd05MI)、[oPhysics 波的叠加](https://ophysics.com/w2.html)、[GeoGebra 脉冲叠加练习](https://www.geogebra.org/m/cFsu3STh) 及 [Berenice Abbott 波纹摄影](https://www.moma.org/collection/works/45257)。用预测、定格和重演组织观察。原创离线动画，不嵌入外部素材。
+
+取紧支撑脉冲 F(x)=H cos²(πx/2W)，在 |x|≥W 时取零。以重合瞬间为时间原点，弦形为 F(x−ut)−F(x+ut)。此时位移处处为零，横向速度为 −2uF′(x)，在 ±W/2 处大小相等、方向相反。白线是合位移，彩色细线为分位移的等比例轮廓，非运动轨迹。纵向显示放大。
