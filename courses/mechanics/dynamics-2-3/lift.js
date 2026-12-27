@@ -1,3 +1,4 @@
+import {bindLanding} from './landing.js';
 import {bindPickup} from './pickup.js';
 import {bindCapstan} from './capstan.js';
 import {bindCone} from './cone.js';
@@ -80,6 +81,7 @@ try{
   bindCone(deck);
   bindCapstan(deck);
   bindPickup(deck);
+  bindLanding(deck);
   function sync(){
     if(deck.getCurrentSlide()!==lab.closest('section'))return;
     const step=lab.querySelectorAll('.fragment.visible').length;

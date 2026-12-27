@@ -1,0 +1,26 @@
+.land-lab {position:absolute;inset:0;color:#fff4db;background:radial-gradient(ellipse at 21% 58%,#153f4a,transparent 50%),#0a2130;font:40px/1.5 "Noto Serif CJK SC",serif}
+#ld-art {position:absolute;left:0;top:15px;width:780px;height:735px}
+#ld-art text {font:40px KaTeX_Main,"Noto Serif CJK SC",serif;text-anchor:middle}
+#ld-art .ld-var {font:italic 44px KaTeX_Math,serif}
+#ld-art #ld-value {fill:#8affde;font:43px KaTeX_Main,"Noto Serif CJK SC",serif}
+.ld-copy {position:absolute;left:795px;top:54px;width:795px}
+#ld-tag {font:27px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:4px;color:#9bd3cf}
+.reveal #ld-title {font:700 73px/1.45 "Noto Serif CJK SC",serif;letter-spacing:5px;margin:13px 0 24px;color:#fff4db}
+.reveal .ld-step h3 {font:700 43px/1.5 "Noto Serif CJK SC",serif;color:#ffc583}
+.ld-step {display:none}
+.land-lab[data-step="0"] .ld-step:nth-child(3),
+.land-lab[data-step="1"] .ld-step:nth-child(4),
+.land-lab[data-step="2"] .ld-step:nth-child(5),
+.land-lab[data-step="3"] .ld-step:nth-child(6),
+.land-lab[data-step="4"] .ld-step:nth-child(7) {display:block}
+.ld-step p {margin:27px 0}
+#ld-predict,#ld-momentum,#ld-total,#ld-formula,#ld-result {color:#86f1d8}
+#ld-weight {color:#ffcc8a}
+#ld-stop {color:#9ee9ff}
+#ld-controls,#ld-vote,#ld-options {display:flex;gap:22px;align-items:center}
+#ld-controls {position:absolute;left:51px;top:775px}
+.land-lab button {border:2px solid #93d6cc;border-radius:6px;padding:2px 22px;background:#123140;color:#aff6e5;font:40px/1.5 KaTeX_Main,"Noto Serif CJK SC",serif;cursor:pointer}
+.land-lab button:hover,.land-lab button[aria-pressed=true] {background:#91ead6;color:#0b2634}
+#ld-time {width:362px;accent-color:#ffc583;cursor:ew-resize}
+.land-lab[data-step="4"] p {margin:17px 0}
+.land-lab[data-step="2"] p {margin:23px 0}

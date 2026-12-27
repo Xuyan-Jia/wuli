@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="./cone.css">
   <link rel="stylesheet" href="./capstan.css">
   <link rel="stylesheet" href="./pickup.css">
+  <link rel="stylesheet" href="./landing.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -946,6 +947,86 @@
         </div>
         <p id="pk-result"></p>
         <p id="pk-explain"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="dyn-2-3-12" data-background-color="#0a2130" aria-label="落在秤上的链条">
+  <div class="land-lab" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <svg id="ld-art" viewBox="0 0 780 735" role="img" aria-label="竖直链条落在秤盘上，测力曲线同步记录压力与整链重力之比">
+      <defs>
+        <linearGradient id="ld-brass" x2=".85" y2=".3">
+          <stop stop-color="#815031"/><stop offset=".25" stop-color="#ffda90"/><stop offset=".47" stop-color="#b77538"/>
+          <stop offset=".82" stop-color="#fff0bb"/><stop offset="1" stop-color="#995127"/>
+        </linearGradient>
+        <linearGradient id="ld-steel" x2=".8" y2=".25">
+          <stop stop-color="#528996"/><stop offset=".26" stop-color="#e6ffff"/><stop offset=".61" stop-color="#7cbfcd"/><stop offset="1" stop-color="#edfdfc"/>
+        </linearGradient>
+        <radialGradient id="ld-flash">
+          <stop stop-color="#ffd386" stop-opacity=".83"/><stop offset="1" stop-color="#ff8449" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="ld-air"><rect width="320" height="550"/></clipPath>
+      </defs>
+      <g id="ld-plot"></g>
+      <g id="ld-chain"></g>
+      <path d="M43 552H316L287 584H72Z" fill="url(#ld-brass)"/>
+      <path d="M128 584H232V608H128Z" fill="#73533c"/>
+      <rect x="42" y="606" width="275" height="91" rx="15" fill="#183c44" stroke="#cbab72" stroke-width="4"/>
+      <rect x="54" y="618" width="251" height="67" rx="8" fill="#061b26"/>
+      <text id="ld-value" x="180" y="668"></text>
+      <g id="ld-trace"></g>
+    </svg>
+    <div id="ld-controls" data-no-advance data-prevent-swipe>
+      <button id="ld-play">释放</button>
+      <input id="ld-time" type="range" min="0" max="1200" value="0" aria-label="下落时间，最后一环落下时为一千">
+      <button id="ld-reset">复位</button>
+    </div>
+    <div class="ld-copy">
+      <div id="ld-tag">§ 2.3　牛顿运动定律的应用</div>
+      <h2 id="ld-title">落在秤上的链条</h2>
+      <div class="ld-step">
+        <h3 id="ld-ask">秤的读数会超过整条链的重力吗？</h3>
+        <p id="ld-given">均匀柔链质量为 \(m\)，全长 \(L\)。<br>下端距秤盘 \(h\)，整条链由静止释放。</p>
+        <p id="ld-model">假设空中链段自由下落，链环碰到<br>秤盘就停下，不反弹。秤已调零。</p>
+        <p id="ld-predict">读数以整链重力为单位。先预测。</p>
+        <div id="ld-vote" data-no-advance><button>会超过</button><button>不会超过</button></div>
+      </div>
+      <div class="ld-step">
+        <h3 id="ld-whole">取整条链，向下为正</h3>
+        <p id="ld-define">已有长度 \(\ell\) 的链条静止在盘上。<br>线密度 \(\lambda=m/L\)，下落速率为 \(v\)。</p>
+        <p id="ld-momentum">\(p_y=(m-\lambda\ell)v\)</p>
+        <p id="ld-support">秤盘对链的支持力大小为 \(N\)，<br>由第三定律，压力大小也为 \(N\)。</p>
+        <p id="ld-law">\(\displaystyle mg-N=\frac{\mathrm d}{\mathrm dt}[(m-\lambda\ell)v]\)</p>
+      </div>
+      <div class="ld-step">
+        <h3 id="ld-terms">秤还要让到达的链环停下</h3>
+        <p id="ld-rate">空中链段的加速度为 \(g\)，\(\dot\ell=v\)。</p>
+        <p id="ld-derive">\(mg-N=(m-\lambda\ell)g-\lambda v^2\)</p>
+        <p id="ld-total">\(N=\lambda\ell g+\lambda v^2\)</p>
+        <p id="ld-weight">\(\lambda\ell g\)　已落在秤盘上的链段重力。</p>
+        <p id="ld-stop">\(\lambda v^2\)　新链环的质量流率为 \(\lambda v\)，<br>　　　速度由 \(v\) 变为零。</p>
+      </div>
+      <div class="ld-step">
+        <h3 id="ld-distance">链环落下了多远？</h3>
+        <p id="ld-path">刚到达秤盘的链环下落了 \(h+\ell\)。</p>
+        <p id="ld-speed">\(v^2=2g(h+\ell)\)</p>
+        <p id="ld-add">\(N=\lambda\ell g+2\lambda g(h+\ell)\)</p>
+        <p id="ld-formula">\(\displaystyle N=\frac{mg}{L}(3\ell+2h)\)</p>
+        <p id="ld-range">这个式子只适用于链条陆续落盘时。</p>
+      </div>
+      <div class="ld-step">
+        <h3 id="ld-last">最后一环落下，读数为何突降？</h3>
+        <p id="ld-limit">落完前，\(\ell\to L\)，\(\displaystyle N\to mg\left(3+\frac{2h}{L}\right)\)</p>
+        <p id="ld-choose">改变初始高度 \(h\)，比较落完前后。</p>
+        <div id="ld-options" data-no-advance data-prevent-swipe>
+          <button>0</button><button>0.25 L</button><button>0.50 L</button>
+        </div>
+        <p id="ld-result"></p>
+        <p id="ld-end">全部静止后，没有新链环撞击秤盘。<br>秤盘只需托住整条链。</p>
       </div>
     </div>
   </div>
