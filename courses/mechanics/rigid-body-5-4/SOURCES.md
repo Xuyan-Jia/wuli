@@ -35,3 +35,9 @@
 - 原课件第 84–86 页。参考 [MIT OCW 关于参考点的讲解](https://www.ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/resources/the-definition-of-the-angular-momentum-of-a-particle-with-respect-to-a-moving-reference-point/)、[GeoGebra Moment 2D](https://www.geogebra.org/m/Ewh5bfEE)、[PhET Torque](https://phet.colorado.edu/en/simulations/torque) 和 [The Physics Classroom 力矩活动](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Balance-and-Rotation/Torque-and-Rotation/Exercise/TorqueAndRotation.pdf?lang=en-US)。把控制变量、寻找零力矩、判断方向组合为一次课堂实验。
 - 参考 [El Lissitzky 的 Proun 石版画](https://www.moma.org/collection/works/65155) 及[古根海姆博物馆《构图八号》教学材料](https://www.guggenheim.org/wp-content/uploads/2019/12/guggenheim-teaching-materials-permanent-collection.pdf)。以纸色、朱红和墨绿区分底面、力与动量，用排线表达叉积面积。原创 SVG，无外部资源请求。
 - 末幕保持 r=2 m、F=3 N，改变力的方向。按数学正向计角，屏幕纵坐标反向。面积按两个比例尺换算，正负由方向决定。弧形刻线为方向参考。每次操作比较同一位置的瞬时力矩。
+
+## P07 · 陨石掠过恒星
+
+- 配套课件第 87–90 页。用 [Orbital Mechanics & Astrodynamics 的双曲轨道几何](https://orbital-mechanics.space/the-orbit-equation/hyperbolic-trajectories.html) 核对瞄准距离与近心距。参考 [PhET 引力与轨道](https://phet.colorado.edu/en/simulations/gravity-and-orbits) 的变量控制和 [ʻOumuamua 轨迹对照动画](https://www.youtube.com/watch?v=imKjVEVq_vs) 的双线比较。本页以虚线表示入射渐近线，实线表示仅受万有引力时的轨道。
+- 参考 [Hubble 拍摄的 2I/Borisov](https://science.nasa.gov/asset/webb/interstellar-comet-2iborisov-hubble/) 的亮度层次与 [Burritt 星图集](https://www.loc.gov/static/classroom-materials/understanding-the-cosmos-changing-models-of-the-solar-system-and-the-universe/documents/stars.pdf) 的细线构图。原创 SVG，光迹表示刚经过的路径，星点为示意背景。无外部媒体依赖。
+- 以 a=GM/v₀²、v₀ 和 a/v₀ 为单位，记 B=b/a，e=√(1+B²)。在近心方向与切向组成的正交基底内，位置为 (e−cosh H, B sinh H)。旋转至从左向右入射，按 t=e sinh H−H 求解双曲偏近点角 H。守恒量测试由位置差分求速度，包含全部 151 档瞄准距离。模型忽略恒星反冲和两者半径。

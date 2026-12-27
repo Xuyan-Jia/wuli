@@ -1,0 +1,35 @@
+#rb-5-4-07{--song:'Zhuque Fangsong','Noto Serif CJK SC',serif;--sand:#ffe0a0;--sea:#90ede5;background:radial-gradient(ellipse at 29% 58%,#163445,#071423 61%);color:#fff4de;font:43px/1.52 var(--song);overflow:hidden}
+#rb-5-4-07 :is(h2,p),#fly-map,#fly-lab{position:absolute;left:876px}
+#rb-5-4-07 #fly-folio{top:45px;left:78px;font-size:26px;letter-spacing:2px;color:var(--sea)}
+#rb-5-4-07 h2{top:92px;left:78px;font:600 66px/1.22 var(--song)}
+#rb-5-4-07 #fly-map{left:20px;top:163px;width:830px;height:650px;fill:var(--sand);font:italic 49px KaTeX_Main,serif}
+#fly-map text{paint-order:stroke;stroke:#102337;stroke-width:6px}
+#fly-map .fly-zh{font:36px var(--song)}
+#fly-map .fly-sub{font-size:32px}
+#rb-5-4-07 #fly-caption{left:24px;width:828px;top:798px;text-align:center;font-size:37px}
+#fly-given,#fly-angular,#fly-energy,#fly-eliminate,#fly-try{top:214px}
+#fly-impact{top:451px;color:var(--sand)}
+#fly-question{top:640px;font-size:47px;color:var(--sea)}
+#fly-angular,#fly-energy,#fly-eliminate,#fly-try{font-size:46px;color:var(--sand)}
+#fly-far,#fly-reference,#fly-fixed{top:334px}
+#fly-near{top:456px}
+#fly-momentum{top:630px;font-size:53px;color:var(--sea)}
+#fly-product{top:757px}
+#fly-balance{top:441px;font-size:43px}
+#fly-speed{top:580px;color:var(--sea)}
+#fly-why{top:712px}
+#fly-quadratic{top:351px;font-size:48px}
+#fly-length{top:465px}
+#fly-solution{top:576px;font-size:52px;color:var(--sea)}
+#fly-max{top:698px;font-size:45px;color:var(--sea)}
+#fly-fixed{top:312px}
+#fly-lab{top:470px;width:610px;font-size:40px}
+#fly-lab div{display:flex;align-items:center;justify-content:space-between;height:69px}
+#fly-lab output{font:46px/1.35 KaTeX_Main,serif;color:var(--sea)}
+#fly-lab #fly-value{display:block;text-align:right;color:var(--sand)}
+#fly-lab input{width:390px;cursor:pointer;accent-color:var(--sand)}
+#fly-lab div:last-child{justify-content:flex-start;gap:24px;margin-top:11px}
+#fly-lab button{color:inherit;font:38px/1.4 var(--song);background:none;padding:0 32px;border:2px solid var(--sea);border-radius:36px;cursor:pointer}
+#fly-lab #fly-play{color:#071423;background:var(--sea)}
+.fly-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-4-07:not([data-step="0"]) .fly-a,#rb-5-4-07[data-step="0"] .fly-detail,#rb-5-4-07:not([data-step="1"]) .fly-b,#rb-5-4-07:not([data-step="2"]) .fly-c,#rb-5-4-07:not([data-step="3"]) .fly-d,#rb-5-4-07:not([data-step="4"]) .fly-e{display:none}

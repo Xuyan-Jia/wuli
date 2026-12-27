@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./sail.css">
   <link rel="stylesheet" href="./reel.css">
   <link rel="stylesheet" href="./pivot.css">
+  <link rel="stylesheet" href="./flyby.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -449,6 +450,90 @@
   </div>
   <div class="pivot-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">固定质量质点，惯性系中的 O 固定。第一幕只看收绳前的瞬间。第二幕为看清平行关系，把速度箭头向左平移。第三幕换成一般的合外力，位矢与力使用各自的比例尺。第四幕比较同一位置的不同受力，θ 从位矢逆时针量到力，正方向垂直屏幕向外。请再找一个零力矩方向，即径向向外。某一瞬间力矩为零只能说明那一刻角动量的导数为零。合外力始终为零时动量守恒，合外力对 O 的力矩始终为零时对 O 的角动量守恒。图中合外力大小固定为 3 N。</aside>
+</section>
+<section class="cover" id="rb-5-4-07" data-background-color="#071423" data-step="0">
+  <p id="fly-folio">第五章　 /　 § 5.4　动量矩和动量矩守恒定律</p>
+  <h2 id="fly-title">掠过恒星时，陨石离它有多近？</h2>
+  <svg id="fly-map" viewBox="0 0 830 650" role="img" aria-label="陨石从左侧沿双曲线飞来。恒星到入射渐近线的垂距为 b，恒星到最近点的距离为 r 下标 s。">
+    <defs>
+      <radialGradient id="fly-blue"><stop stop-color="#bbffff"/><stop offset="1" stop-color="#86ecff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="fly-halo"><stop stop-color="#fffad0"/><stop offset=".15" stop-color="#ffbb52" stop-opacity=".95"/><stop offset=".39" stop-color="#ff7828" stop-opacity=".38"/><stop offset="1" stop-color="#dc5437" stop-opacity="0"/></radialGradient>
+      <radialGradient id="fly-core" cx=".38" cy=".35" r=".67"><stop stop-color="#ffffee"/><stop offset=".7" stop-color="#ffef9d"/><stop offset="1" stop-color="#ff9428"/></radialGradient>
+      <marker id="fly-tip" markerWidth="5" markerHeight="4" refX="5" refY="2" orient="auto"><path d="M0 0L5 2L0 4L1 2Z" fill="#ffe0a0"/></marker>
+    </defs>
+    <g id="fly-sky" fill="#e0f3ff"/>
+    <g transform="translate(416 395)" fill="none" stroke="#94c7d9" stroke-width="1.5" opacity=".27">
+      <circle r="106"/><circle r="212"/><circle r="318"/><circle r="424"/>
+    </g>
+    <g id="fly-entry">
+      <path d="M32 0H797M391 0V25H416" fill="none" stroke="#ffd98d" stroke-width="3" stroke-dasharray="10 8"/>
+      <path d="M70 0H176" stroke="#ffe0a0" stroke-width="6" marker-end="url(#fly-tip)"/>
+      <text x="94" y="-18">v<tspan class="fly-sub" dy="10">0</tspan></text>
+      <text x="537" y="-17" class="fly-zh">入射渐近线</text>
+    </g>
+    <path id="fly-offset" stroke="#ffda91" stroke-width="3" stroke-dasharray="9 7"/>
+    <text id="fly-b" x="371">b</text>
+    <clipPath id="fly-window"><rect width="830" height="606"/></clipPath>
+    <path clip-path="url(#fly-window)" id="fly-path" fill="none" stroke="#88ebe5" stroke-width="5"/>
+    <g class="fly-detail">
+      <path id="fly-radius" stroke="#fff0cf" stroke-width="4"/>
+      <text id="fly-r">r<tspan class="fly-sub" dy="10">s</tspan></text>
+      <g id="fly-axis">
+        <path id="fly-tangent" d="M0 0H159" stroke="#ffe0a0" stroke-width="6" marker-end="url(#fly-tip)"/>
+        <path d="M0 25H25V0" stroke="#fff0cf" stroke-width="3" fill="none"/>
+      </g>
+      <text id="fly-v">v<tspan class="fly-sub" dy="10">s</tspan></text>
+      <circle id="fly-closest" r="10" fill="#091624" stroke="#fff5cf" stroke-width="4"/>
+    </g>
+    <g transform="translate(416 395)">
+      <circle r="91" fill="url(#fly-halo)"/><g id="fly-rays" stroke="#ffd284"/>
+      <circle r="21" fill="url(#fly-core)"/>
+    </g>
+    <text x="355" y="458">M</text>
+    <path id="fly-trace" fill="none" stroke="#cbffff" stroke-width="8" stroke-linecap="round"/>
+    <circle id="fly-glint" r="27" fill="url(#fly-blue)"/>
+    <circle id="fly-rock" r="10" fill="#faffff"/>
+  </svg>
+  <p id="fly-caption">虚线给出入射方向，青线为双曲线轨道</p>
+  <div class="fly-a">
+    <p id="fly-given">质量为 \(m\) 的陨石以速率 \(v_0\)<br>从无穷远处飞来，只受质量为<br>\(M\) 的固定恒星的引力。</p>
+    <p id="fly-impact">恒星到入射渐近线的距离<br>称为瞄准距离 \(b\)。</p>
+    <p id="fly-question">最近距离 \(r_s\) 是多少？<br>最大速率 \(v_s\) 又是多少？</p>
+  </div>
+  <div class="fly-b">
+    <p id="fly-angular">引力对恒星中心的力矩为零</p>
+    <p id="fly-far">在无穷远处，动量的力臂为 \(b\)。</p>
+    <p id="fly-near">在最近点，径向速度为零，<br>速度与位矢垂直。</p>
+    <p id="fly-momentum">\(m v_0 b=m v_s r_s\)</p>
+    <p id="fly-product">两个未知量，还差一个方程。</p>
+  </div>
+  <div class="fly-c">
+    <p id="fly-energy">引力做功，机械能守恒</p>
+    <p id="fly-reference">取无穷远处的引力势能为零。</p>
+    <p id="fly-balance">\(\dfrac{m v_0^2}{2}=\dfrac{m v_s^2}{2}-\dfrac{GMm}{r_s}\)</p>
+    <p id="fly-speed">\(v_s^2=v_0^2+\dfrac{2GM}{r_s}\)</p>
+    <p id="fly-why">在最近点，势能最低，<br>速率达到最大。</p>
+  </div>
+  <div class="fly-d">
+    <p id="fly-eliminate">用 \(v_s=v_0 b/r_s\) 消去速率</p>
+    <p id="fly-quadratic">\(r_s^2+2a r_s-b^2=0\)</p>
+    <p id="fly-length">其中 \(a=GM/v_0^2\)，取正根得</p>
+    <p id="fly-solution">\(r_s=\sqrt{a^2+b^2}-a\)</p>
+    <p id="fly-max">\(v_s=\dfrac{v_0}{b}\big(\sqrt{a^2+b^2}+a\big)\)</p>
+  </div>
+  <div class="fly-e">
+    <p id="fly-try">瞄得更近，会飞得更快吗？</p>
+    <p id="fly-fixed">保持 \(M\) 和 \(v_0\) 不变，<br>用 \(a=GM/v_0^2\) 量距离。</p>
+    <div id="fly-lab" data-no-advance>
+      <div><label for="fly-slider">瞄准距离</label><input type="range" id="fly-slider" min="150" max="300" value="240" aria-label="瞄准距离，以百分之一 a 为单位"></div>
+      <output id="fly-value"></output>
+      <div><span>最近距离</span><output id="fly-distance"></output></div>
+      <div><span>最大速率</span><output id="fly-velocity"></output></div>
+      <div><button id="fly-play">播放</button><button id="fly-reset">复位</button></div>
+    </div>
+  </div>
+  <div class="fly-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">恒星质量 M 远大于陨石质量 m，视为固定质点，忽略碰撞。b 大于零。先请学生指出虚线与轨道的区别。无穷远处的角动量大小取极限，等于入射动量乘瞄准距离。最近点的切线垂直于位矢。联立两条守恒式，a 是双曲线半实轴长度。比较 r_s 与 b，再问离开后回到无穷远处的速率是多少。末幕金色箭头标出无穷远和最近点的速度，箭长之比为速率之比。光点按双曲开普勒方程运动，同一时标下播放有限轨道段。恒星和陨石的图标不代表实际大小。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>

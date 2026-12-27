@@ -1,3 +1,4 @@
+import {bindFlyby} from "./flyby.js";
 import {bindPivot} from "./pivot.js";
 import {bindReel} from "./reel.js";
 import {bindSail} from "./sail.js";
@@ -87,3 +88,4 @@ bindAxis(deck);
 bindSail(deck);
 bindReel(deck);
 bindPivot(deck);
+bindFlyby(deck);
