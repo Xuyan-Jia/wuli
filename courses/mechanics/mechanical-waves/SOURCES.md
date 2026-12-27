@@ -220,3 +220,9 @@
 精简版第 51–53 页。参考 [MIT 海洋声学讲义](https://ocw.mit.edu/courses/2-068-computational-ocean-acoustics-13-853-spring-2003/85ab3ecae16bbb6b510fdd67818b0699_lect_1.pdf)、[波强教学视频](https://www.youtube.com/watch?v=KzYDKtWWBeo)、[平方反比探究](https://sites.google.com/a/kirbyx.com/waveadd/)，用同一距离比同步比较三种波。借鉴 [Ruth Asawa 的金属线雕塑](https://ruthasawa.com/art/sculpture/) 通过前后层次显现内部空间的处理，以虚实轮廓区分参考面与当前面。图形均为原创离线绘制。
 
 对各自的波束取平均功率守恒。若 q=r₂/r₁，三列的面积比分别为 q 的 0、1、2 次幂，强度比取倒数，振幅比再开方。柱面波按固定轴长的圆柱侧面比较，球面波取各向同性点源。柱面和球面均取远场，位移振幅以局部平面行波关系估计。
+
+## §7.3 P08 · 振幅减半，波强也减半吗？
+
+精简版第 54–55 页。参考 [Penn State 声波吸收动画与交互曲线](https://www.acs.psu.edu/drussell/Demos/Absorption/Absorption.html)、[TU Delft 声学讲义](https://ocw.tudelft.nl/wp-content/uploads/Lecture_2_-_Fundamentals_on_acoustics.pdf)、[超声衰减与吸收视频](https://www.youtube.com/watch?v=ifFWnvkml7Q)。借鉴 [Berenice Abbott 水波摄影](https://www.clevelandart.org/art/2000.80) 中以明线勾勒波形的手法。独立编写曲线、移动探针和慢放，不嵌入原素材。
+
+固定平行波束截面积、介质及频率，只计吸收。α=(ln 2) m⁻¹ 为振幅吸收系数，I/I₀=(A/A₀)²。波长 0.5 m，动画 3 秒走一个周期，仅作慢放示意。探针标出正包络；初始 x=1 m 时位移为零，振幅为初值的一半。

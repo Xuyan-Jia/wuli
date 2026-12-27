@@ -1,0 +1,21 @@
+#mw-7-3-08{background:radial-gradient(ellipse at 25% 44%,#113943,transparent 62%),#071722;color:#fff9ed;font-family:'Noto Serif CJK SC','Songti SC',serif;--sea:#9deedf;--amber:#ffd589}
+#mw-7-3-08 header{position:absolute;inset:39px 84px auto;display:flex;justify-content:space-between;color:var(--sea);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-3-08 h2{position:absolute;left:80px;top:93px;font-size:60px}
+#mw-7-3-08 .ab-key{position:absolute;top:120px;right:85px;display:flex;gap:26px;font:34px var(--r-main-font)}
+#mw-7-3-08 .ab-key span:before{content:"";display:inline-block;width:40px;border-top:4px solid var(--sea);margin-right:14px;vertical-align:middle}
+#mw-7-3-08 .ab-key span+span:before{border-top:4px dashed var(--amber)}
+#mw-7-3-08 canvas{position:absolute;top:185px;left:0;width:1600px;height:400px;max-height:none;max-width:none;pointer-events:none}
+#mw-7-3-08 .ab-read{position:absolute;inset:204px 48px auto 1162px;border-left:1px solid #507581;padding-left:49px;font:34px var(--r-main-font);color:var(--sea)}
+#mw-7-3-08 .ab-read output{display:block;color:var(--amber);font:43px/1.42 KaTeX_Main,serif;white-space:nowrap;margin-bottom:13px}
+#mw-7-3-08 .ab-controls{position:absolute;inset:600px 88px auto;display:flex;align-items:center;gap:35px;color:var(--sea);font:36px var(--r-main-font)}
+#mw-7-3-08 button{font:inherit;border:none;color:inherit;background:none;cursor:pointer;padding:0}
+#mw-7-3-08 input{flex:1;accent-color:var(--amber);cursor:ew-resize;height:44px}
+#mw-7-3-08 .ab-foot{position:absolute;inset:670px 70px auto;border-top:1px solid #51757d;text-align:center;font-size:40px}
+#mw-7-3-08 .ab-foot div{display:none}
+#mw-7-3-08 .ab-foot p:first-child{display:flex;align-items:center;justify-content:center;height:124px;color:var(--amber);white-space:pre}
+#mw-7-3-08[data-step="0"] .ab-foot div:first-child,
+#mw-7-3-08[data-step="1"] .ab-foot div:nth-child(2),
+#mw-7-3-08[data-step="2"] .ab-foot div:last-child{display:block}
+#mw-7-3-08 .ab-key b{font:35px KaTeX_Main,serif;color:var(--amber)}
+#mw-7-3-08 .ab-foot p:first-child{font-size:36px;height:132px}
+#mw-7-3-08 .ab-foot{top:662px}

@@ -1,3 +1,4 @@
+import {bindAbsorb} from './absorb.js';
 import {bindSpread} from './spread.js';
 import {bindUltrasound} from './ultrasound.js';
 import {bindFlux} from './flux.js';
@@ -84,6 +85,7 @@ createSlides().then(deck=>{
   bindFlux(deck);
   bindUltrasound(deck);
   bindSpread(deck);
+  bindAbsorb(deck);
   function sync(){
     if(deck.getCurrentSlide()!==page){stop();return}
     page.dataset.step=page.querySelectorAll('.fragment.visible').length;sample();

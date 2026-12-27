@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./flux.css">
 <link rel="stylesheet" href="./ultrasound.css">
 <link rel="stylesheet" href="./spread.css">
+<link rel="stylesheet" href="./absorb.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -211,6 +212,25 @@
 </div>
 <div hidden><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">精简版第 51–53 页。每一列单独比较两个位置，三列不要求源功率相同，图示大小也不跨列比较。1 为参考面，2 为可调面。平面波的距离从选定参考平面算起，柱面波和球面波的距离从源轴和源点算起。假设无反射、无吸收，不考虑衍射造成的侧向漏能。柱面波用理想无限长均匀线源，圆柱帽不计入径向能流；球面波用各向同性点源。网格仅帮助辨认几何，投影的线密度不代表强度。各列先用平均功率守恒，再用同一介质同一频率下的局部平面波关系。初始距离应远大于波长。联系 §7.2 的标量外行球面波 ξ=(a/r)cos(ωt−kr+φ₀)。复位回到两倍距离，拖至三倍距离，先让学生预测再揭示振幅比。</aside>
+</section>
+<section id="mw-7-3-08" data-step="0" data-background-color="#071722">
+<header><span>§ 7.3　波的能量　 /　 波的吸收</span><span>均匀介质　 /　 平面简谐行波　 /　 忽略反射与散射</span></header>
+<h2>振幅减半，波强也减半吗？</h2>
+<div class="ab-key"><b>α = (ln 2) m⁻¹</b><span>瞬时位移</span><span>振幅包络</span></div>
+<canvas width="3200" height="800" aria-label="位移波形向右传播，上下包络随距离指数衰减。白色竖线是可移动的探针位置，金色点标出局部振幅。"></canvas>
+<div class="ab-read">
+<p>探针位置</p><output></output>
+<p>振幅比</p><output></output>
+<p>波强比</p><output></output>
+</div>
+<div class="ab-controls"><button type="button">播放</button><label for="ab-x">探针</label><input id="ab-x" type="range" min="0" max="300" value="100" aria-label="探针位置，单位厘米"><button type="button">复位</button></div>
+<div class="ab-foot">
+<div><p>\(\mathrm d A=-\alpha A\,\mathrm dx\)　　 \(\alpha&gt;0\)</p><p>波束的截面积保持不变。介质吸收了波的能量，振幅随传播距离减小。</p></div>
+<div><p>\(\displaystyle \int_{A_0}^{A}\frac{\mathrm dA'}{A'}=-\alpha x\)　　 \(A=A_0\,\mathrm e^{-\alpha x}\)</p><p>振幅吸收系数 \(\alpha\) 恒定时，每前进相同的距离，振幅就按相同比例衰减。</p></div>
+<div><p>\(\displaystyle\frac{I}{I_0}=\left(\frac{A}{A_0}\right)^2=\mathrm e^{-2\alpha x}\)</p><p>从起点传播 1 m，波强只剩四分之一。传播到 2 m 处还剩多少？</p></div>
+</div>
+<div hidden><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">精简版第 54–55 页。回看上一页：无吸收时，平行波束穿过等面积截面的平均功率相等。现在只加入吸收，机械能向内能等形式转化。均匀介质、固定频率下，波强与局部振幅平方成正比。此处 α 定义在振幅上，若教材定义在强度上，系数相差两倍。取 α=(ln 2) m⁻¹，波长 0.5 m，初始位移 ξ=A(x)sin(kx)，动画按慢放时间推进。请学生先观察探针处瞬时位移怎样改变，再看虚线包络。将探针从 1 m 移至 2 m，振幅比从 1/2 变成 1/4，波强比从 1/4 变成 1/16。以上为教学设定，不代表特定材料。</aside>
 </section></div></div>
 <script type="module" src="./pulse.js"></script>
 </body></html>
