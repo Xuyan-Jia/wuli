@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P10、§6.3 P01–P03 已制作。下一页建议对比欠阻尼、临界阻尼与过阻尼，教材第 124–125 页及原课件第 63 页。
+§6.1 P01–P24、§6.2 P01–P10、§6.3 P01–P04 已制作。下一页进入 §6.3.2 受迫振动，教材第 125 页图 6.18、式（6.26）和原课件第 64 页。
 
 ## 对照资料
 
@@ -267,3 +267,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 124 页图 6.17 和式（6.24）、（6.25），原课件第 62 页。令 x=e^(−nt)u，得到简谐方程。选 φ=−π/2，让质点沿正方向经过平衡位置。先分辨位移与指数包络，再比较 1 s 和 2 s 的过零方向及速率，最后固定固有角频率，调节 n/ω，对照无阻尼轨迹。前三步取 n=0.25 s⁻¹、ω′=π rad/s，第四步保持 A 和 φ 不变，初速度随阻尼改变。衰减周期指同向过零间隔，不代表状态严格重复。
 
 参考 [MIT 振动与波讲义](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/910ef4a939ed4daa2eafd1f5b06f24fa_MIT8_03SCF16_Lec2.pdf)、[阻尼振子演示视频](https://www.youtube.com/watch?v=IokpYk5mTas)、[GeoGebra 交互实验](https://www.geogebra.org/m/cvveycvd)。从 [Exploratorium 绘图仪](https://www.exploratorium.edu/exhibits/harmonograms) 和 [Vera Molnár 的 Variations](https://beallcenter.uci.edu/exhibitions/vera-molnar-variations) 借鉴连续线迹与单参数变化的对照方法。曲线由本节原创解析模型绘制，无外链媒体依赖。
+
+## §6.3 P04　阻尼越大，指针回零越快吗？
+
+教材第 124–125 页，原课件第 63 页。将三种解映射到三只同步指针，取相同的初始正偏角，初速度为零，固有角频率为 1 rad/s。曲线、角度和读数用同一个解析解。用特征根区分是否振荡，以初始偏角的 5% 为示例阈值，再按教材区分仪表快速读数与弹簧门缓慢关闭。非振荡解在其他初速度下也可能越过零点。此页只比较给定初态。
+
+参考 [GeoGebra 阻尼实验](https://www.geogebra.org/m/cvveycvd)、[自由振动阻尼教学视频](https://www.youtube.com/watch?v=Tfl05iLlwYc)、[交互曲线实验](https://adnanmohamedk.github.io/damped-shm/)。观察 [Science Museum Group 动圈检流计](https://collection.sciencemuseumgroup.org.uk/objects/co156496/moving-coil-galvanometer) 与 [Cooper Hewitt 工业设计馆藏文章](https://www.cooperhewitt.org/2018/02/28/pleasing-the-eye-and-the-ear/) 后，采用浅色弧形刻度盘、红色指针和共用时钟。三只表盘均为程序绘制的理想模型，无外部媒体依赖。

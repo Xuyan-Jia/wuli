@@ -1,3 +1,4 @@
+import {mountMeters} from './meters.js';
 import {mountEnvelope} from './envelope.js';
 import {mountForces} from './forces.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -70,4 +71,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 sync();
 mountForces(deck);
 mountEnvelope(deck);
+mountMeters(deck);
 document.documentElement.removeAttribute('data-wuli-startup');
