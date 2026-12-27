@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./pulse.css">
   <link rel="stylesheet" href="./stone.css">
   <link rel="stylesheet" href="./fall.css">
+  <link rel="stylesheet" href="./tip.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -280,6 +281,95 @@
   </div>
   <div class="fall-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">忽略空气阻力。先让学生比较同一时间段内两条弧上的点距。支持力可变，但作用点固定，力矩也为零。红色竖线是重力的作用线，从轴心到它的水平距离才是力臂。用转动动能定理求功后，换用上一页的质心高度再算一次。最低点指棒第一次竖直向下。重力矩此刻为零，角速度却达到最大。两点速度均水平向左。重放只演示到第一次经过最低点，时间按比例放慢，右侧公式保留最低点的结果。可追问，为什么不能把整根棒的动能写成二分之一乘总质量乘质心速率的平方？</aside>
+</section>
+<section class="cover" id="rb-5-3-06" data-background-color="#f6efdb" data-step="0">
+  <p id="tip-folio">第五章　 /　 § 5.3　绕定轴转动刚体的动能　动能定理</p>
+  <h2 id="tip-title">竖直的细棒，松手就会倒吗？</h2>
+  <svg id="tip-dial" viewBox="0 0 790 656" role="img" aria-label="细棒绕下端的固定铰链转动，角度从竖直向上顺时针量起。红点是棒端，黄色圆点是质心。">
+    <defs>
+      <pattern id="tip-lines" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <path d="M1 0V8" stroke="#143344" stroke-width="3"/>
+      </pattern>
+    </defs>
+    <g transform="translate(156 559)">
+      <path fill="#e6ddbf" d="M0 0V-460A460 460 0 0 1 460 0Z"/>
+      <path fill="#faf5e7" d="M0 0V-230A230 230 0 0 1 230 0Z"/>
+      <path id="tip-sector" fill="#f4b534" opacity=".72"/>
+      <g fill="none" stroke="#153345" stroke-width="2">
+        <path d="M0 -460A460 460 0 0 1 460 0"/>
+        <path stroke-dasharray="6 7" d="M0 -230A230 230 0 0 1 230 0"/>
+        <path d="M0 -495V0H500"/>
+      </g>
+      <g id="tip-ticks"/>
+      <text x="-73" y="-481">0°</text><text x="510" y="13">90°</text>
+      <g class="tp-b">
+        <path d="M0 -113A113 113 0 0 1 90.4 -67.8" fill="none" stroke="#143344" stroke-width="4"/>
+        <text x="27" y="-65" font-style="italic">θ</text>
+        <path d="M0 -138H184V0" stroke="#a42f1d" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
+        <path d="M0 -156H18V-138" stroke="#a42f1d" stroke-width="3" fill="none"/>
+        <path d="M184 -138V28" stroke="#ae2f1b" stroke-width="7"/>
+        <path d="M170 21H198L184 49Z" fill="#ae2f1b"/>
+        <text x="255" y="-47" fill="#a42f1d" font-style="italic">mg</text>
+      </g>
+      <g class="tp-c" stroke="#166251" stroke-width="3" fill="none">
+        <path d="M-82 -222.16H59.53M-82 -138H184" stroke-dasharray="7 5"/>
+        <path d="M-65 -222.16V-138M-74 -206L-65 -222.16L-56 -206M-74 -154L-65 -138L-56 -154"/>
+        <text x="-147" y="-172" fill="#166251" stroke="none">Δh</text>
+        <path d="M0 0L119.06 -444.33" stroke="#166251" stroke-dasharray="9 7"/>
+        <circle cx="59.53" cy="-222.16" r="11" fill="#f6efdb"/>
+        <text x="130" y="-350" fill="#166251" stroke="none" font-style="italic">θ<tspan dy="8" font-size="30">0</tspan></text>
+      </g>
+      <path d="M-118 62H118V80H-118Z" fill="url(#tip-lines)"/>
+      <path d="M-118 62H118" stroke="#143344" stroke-width="4"/>
+      <path d="M-57 61L-20 -9Q0 -42 20 -9L57 61Z" fill="#143344"/>
+      <g id="tip-arm">
+        <path d="M0 0V-460" stroke="#132f40" stroke-width="19"/>
+        <circle cy="-460" r="20" fill="#bf391e"/>
+        <circle cy="-230" r="15" fill="#ffca46" stroke="#143344" stroke-width="5"/>
+      </g>
+      <circle r="13" fill="#f6efdb" stroke="#143344" stroke-width="5"/>
+      <text x="-76" y="6" font-style="italic">O</text>
+      <text id="tip-C" font-style="italic">C</text>
+    </g>
+  </svg>
+  <div class="tp-a">
+    <p id="tip-model">均匀细棒长 \(\ell\)，质量为 \(m\)。<br>下端用光滑铰链固定在 \(O\) 点。</p>
+    <p id="tip-ask">恰好竖直，初速度为零。<br>重力能让它开始转动吗？</p>
+    <p id="tip-what">如果向右偏了 \(1^\circ\) 再松手呢？</p>
+  </div>
+  <div class="tp-b">
+    <p id="tip-balance">竖直时，重力的作用线过轴心。<br>稍向右偏，重力就让棒继续右倒。</p>
+    <p id="tip-law">\(mg\,\dfrac{\ell}{2}\sin\theta=J_O\alpha\)</p>
+    <p id="tip-I">\(J_O=\dfrac13m\ell^2\)</p>
+    <p id="tip-alpha">\(\alpha=\dfrac{3g}{2\ell}\sin\theta\)</p>
+    <p id="tip-sign">顺时针为正方向</p>
+  </div>
+  <div class="tp-c">
+    <p id="tip-limit">从初始偏角 \(\theta_0\) 静止释放</p>
+    <p id="tip-height">\(\Delta h=\dfrac{\ell}{2}(\cos\theta_0-\cos\theta)\)</p>
+    <p id="tip-energy">\(mg\,\Delta h=\dfrac12J_O\omega^2\)</p>
+    <p id="tip-small">当 \(\theta_0\to0^+\) 时，对给定的 \(\theta>0\)</p>
+    <p id="tip-speed">\(\omega\to\sqrt{\dfrac{3g}{\ell}(1-\cos\theta)}\)</p>
+    <p id="tip-key">\(\Delta h\) 为质心降高</p>
+  </div>
+  <div class="tp-d">
+    <p id="tip-test">从静止到水平，要多久？</p>
+    <p id="tip-unit">\(\ell=1.00\,\mathrm m\)　\(g=9.80\,\mathrm{m/s^2}\)</p>
+    <div id="tip-lab" data-no-advance>
+      <div id="tip-choice" role="group" aria-label="选择初始偏角">
+        <button data-angle="0">0°</button><button data-angle="1">1°</button><button data-angle="5">5°</button><button data-angle="15">15°</button>
+      </div>
+      <output id="tip-status"></output>
+      <div id="tip-tools">
+        <button id="tip-play">释放</button>
+        <input id="tip-time" type="range" min="0" max="1000" value="0" aria-label="下摆时间进度">
+        <button id="tip-reset">复位</button>
+      </div>
+    </div>
+    <p id="tip-end">初始偏角越小，到水平用时越长。<br>恰好竖直时，棒处于不稳定平衡。</p>
+  </div>
+  <div class="tip-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">忽略空气阻力，铰链静止。上一页的角度从水平起算，本页改从竖直向上起算。红点只标记棒端，没有附加质量。先让学生投票，再指出恰好竖直且无初速度时，角加速度为零，棒将一直静止。右偏后重力矩使偏角增大，左偏同理。第二步用转动定律求角加速度。第三步从有限偏角静止释放，先求下降高度和角速度，再令初始偏角趋于零。图中绿色虚线为初始位置，取十五度示意。给定角度处有极限速率，不代表棒能从严格静止的最高点自行出发。最后依次从 5° 和 1° 释放，再选 0° 观察静止状态。对比到达水平的时间，动画用四倍慢放，读数为模型时间。若追问角速度与角加速度的关系，可对能量式求导并在角速度非零时约去角速度。</aside>
 </section>
 </div></div>
 <script type="module" src="./energy.js"></script>
