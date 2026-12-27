@@ -17,3 +17,9 @@
 - 配套课件第 77–79 页。参考 [3Blue1Brown 的叉积几何解释](https://www.3blue1brown.com/lessons/cross-products/)、[GeoGebra 三维叉积](https://www.geogebra.org/m/d6n6rk9N)、[MIT TEAL 点积与叉积](https://web.mit.edu/viz/EM/visualizations/vectorfields/DotCrossProduct/CrossProduct/crossProd.htm) 和[右手定则](https://physicsbook.gatech.edu/Right-Hand_Rule)。先认面积，再翻转动量，最后保持两矢量垂直并同步转动。
 - 参考 [Naum Gabo 的空间线构成](https://www.moma.org/collection/works/81917) 与 [Josef Albers 的几何作品](https://www.metmuseum.org/art/collection/search/373093)。用一组随向量变化的平行丝线表达面积，珊瑚红表示法向。原创 SVG，无外部素材依赖。
 - 俯视时取屏外为正，斜视时正法向投向画面上方。位矢与动量使用各自的图示比例尺，斜视正交投影把平面纵坐标缩为 0.53 倍。圆周运动示意一周十秒。
+
+## P04 · 开普勒第二定律
+
+- 配套课件第 80–81 页。从 [NASA 等时区域示意](https://imagine.gsfc.nasa.gov/descriptions/kepler2.html)、[内布拉斯加大学课堂预测题](https://astro.unl.edu/classaction/questions/renaissance/ca_renaissance_kepler2nd.html)与 [PhET 开普勒定律](https://phet.colorado.edu/en/simulations/keplers-laws)提取等时比较、先猜再验证和可变时长的教学方法。第二幕切向位移为放大示意，其他扇形使用椭圆弧。
+- 参考 [Kendall 星图集](https://www.metmuseum.org/art/collection/search/352440) 的刻线与星点。原创 SVG 用冷暖两色区分两段轨迹，内部细线等分时间。空心圆为起点，实心圆为终点。
+- 沿用 P02 的轨道求解器。由扇形两端位置还原偏近点角，分别计算各自的焦点扇形面积占比 [ΔE − e Δ(sin E)] / (2π)。开普勒方程本身包含等面积关系，交互用于展示；物理推导由中心力矩为零和面积速度公式给出。

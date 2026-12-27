@@ -1,0 +1,33 @@
+#rb-5-4-04{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--ice:#90eddb;--gold:#ffd081;background:radial-gradient(ellipse 720px 580px at 430px 490px,#163849,#09172a);color:#fff4dc;font:43px/1.54 var(--face);overflow:hidden}
+#rb-5-4-04 :is(h2,p),#sail-map,#sail-lab{position:absolute;left:922px}
+#rb-5-4-04 #sail-folio{top:45px;left:78px;font-size:26px;color:var(--ice);letter-spacing:2px}
+#rb-5-4-04 h2{top:92px;left:78px;font:600 66px/1.22 var(--face)}
+#rb-5-4-04 #sail-map{left:32px;top:174px;width:850px;height:670px;fill:#fff4dc;font:italic 46px KaTeX_Main,serif}
+#sail-map text{paint-order:stroke;stroke:#102a3e;stroke-width:5px}
+#sail-setup,#sail-tiny,#sail-origin,#sail-law{top:220px}
+#sail-near{top:431px;color:var(--gold)}
+#sail-far{top:632px;color:var(--ice)}
+#rb-5-4-04 :is(#sail-guess,#sail-caption,#sail-assume,#sail-unit){left:36px;width:840px;top:773px;font-size:40px;text-align:center}
+#sail-tiny,#sail-law{font-size:50px;color:var(--gold)}
+#sail-base,#sail-equal{top:325px}
+#sail-wedge{top:566px;color:var(--ice)}
+#sail-rate{top:701px;font-size:47px;color:var(--gold)}
+#sail-zero{top:330px;color:var(--gold)}
+#sail-proof{top:448px}
+#sail-logic{top:610px}
+#sail-integral{top:710px;color:var(--ice);font-size:49px}
+#sail-lab{top:488px;width:635px;font-size:40px}
+#sail-lab label{width:125px}#sail-lab div{display:flex;gap:22px;align-items:center;margin-bottom:18px}
+#sail-lab output{font:43px/1.5 KaTeX_Main,serif}
+#sail-lab input{width:248px;height:44px;accent-color:var(--gold);cursor:pointer}
+#sail-lab button{font:40px/1.4 var(--face);color:inherit;background:transparent;border:2px solid var(--ice);border-radius:40px;cursor:pointer;padding:0 28px}
+#sail-lab #sail-play{background:var(--ice);color:#09172a}
+#sail-lab #sail-areas{gap:55px}
+#sail-A{color:var(--gold)}
+#sail-B{color:var(--ice)}
+.sail-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-4-04:not([data-step="0"]) .sa-a,
+#rb-5-4-04:not([data-step="1"]) .sa-b,
+#rb-5-4-04:not([data-step="2"]) .sa-c,
+#rb-5-4-04:not([data-step="3"]) .sa-d,
+#rb-5-4-04[data-step="3"] .sail-focus{display:none}
