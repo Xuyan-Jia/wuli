@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
   <link rel="stylesheet" href="../../../shared/themes/optics.css">
   <link rel="stylesheet" href="./pass.css">
+  <link rel="stylesheet" href="./orbit.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -102,6 +103,91 @@
   </div>
   <div class="pass-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">停在第一幕，请学生用手指从 O 指向几个亮点，体会视线的转动。亮点表示同一质点等时间隔的位置。视线变化只是引子，角动量不是视线的角速度。第二幕从 O 画位矢，右手四指从位矢转向动量，拇指指向屏幕内。第三幕把动量方向平移到 O，角 φ 是位矢与动量的夹角。最后设相邻同心圆半径之差为一米，质点向右，依次切换三个固定参考点。O 在线下方时位矢的竖直分量为正，由 Lz = −ry px 得负值。O 在线上时，即使动量不为零，角动量也为零。每次比较都使用固定的 O，不是在追踪一个运动的参考点。追问如果换成圆心和圆周运动，d 等于什么？</aside>
+</section>
+<section class="cover" id="rb-5-4-02" data-background-color="#071626" data-step="0">
+  <p id="orr-folio">第五章　 /　 § 5.4　动量矩和动量矩守恒定律</p>
+  <h2 id="orr-title">行星的角动量，能直接用 \(rp\) 算吗？</h2>
+  <svg id="orr-field" viewBox="0 0 850 680" role="img" aria-label="俯视行星逆时针公转。参考点 O 为太阳中心，金色箭头为切向动量，青线为位矢，白色虚线为太阳中心到轨道切线的垂线。">
+    <defs>
+      <radialGradient id="orr-halo"><stop stop-color="#fff6bf"/><stop offset=".21" stop-color="#ff9b43" stop-opacity=".85"/><stop offset=".47" stop-color="#fc6833" stop-opacity=".25"/><stop offset="1" stop-color="#e4632b" stop-opacity="0"/></radialGradient>
+      <radialGradient id="orr-planet" cx=".3" cy=".3"><stop stop-color="#fff"/><stop offset=".48" stop-color="#90f3e9"/><stop offset="1" stop-color="#2e8ead"/></radialGradient>
+      <pattern id="orr-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M0 0V10" stroke="#98fff0" stroke-width="2"/></pattern>
+      <marker id="orr-gold" markerWidth="26" markerHeight="24" refX="25" refY="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L26 12L0 24L6 12Z" fill="#ffce79"/></marker>
+      <marker id="orr-mint" markerWidth="20" markerHeight="18" refX="19" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L20 9L0 18L5 9Z" fill="#90eddb"/></marker>
+    </defs>
+    <g id="orr-ruler" fill="none" stroke="#6fa6b7"/>
+    <ellipse id="orr-track" cx="420" cy="330" fill="#215361" fill-opacity=".21" stroke="#a7d2d3" stroke-width="2"/>
+    <g id="orr-dots" fill="#cefaff"/>
+    <g id="orr-sun">
+      <circle r="103" fill="url(#orr-halo)"/>
+      <circle r="33" fill="none" stroke="#ffc971" stroke-dasharray="1 5" stroke-width="8"/>
+      <circle r="20" fill="#fff4b0"/>
+    </g>
+    <path id="orr-area" fill="url(#orr-hatch)" opacity=".5"/>
+    <path id="orr-tangent" stroke="#c6d7e8" stroke-width="2" stroke-dasharray="7 8"/>
+    <path id="orr-radius" stroke="#90eddb" stroke-width="5" marker-end="url(#orr-mint)"/>
+    <path id="orr-normal" stroke="#fff3da" stroke-width="4" stroke-dasharray="10 7"/>
+    <path id="orr-corner" fill="none" stroke="#fff3da" stroke-width="3"/>
+    <path id="orr-vector" stroke="#ffce79" stroke-width="7" marker-end="url(#orr-gold)"/>
+    <circle id="orr-body" r="15" fill="url(#orr-planet)" stroke="#d4ffff" stroke-width="2"/>
+    <g class="or-a">
+      <text x="361" y="388">O</text>
+      <text x="525" y="281" fill="#90eddb">r</text>
+      <text x="594" y="83" fill="#ffce79">p</text>
+    </g>
+    <g class="or-b">
+      <text x="634" y="385">O</text>
+      <text x="455" y="230" fill="#90eddb">r</text>
+      <text x="635" y="252">d</text>
+      <text x="330" y="137" fill="#ffce79">p</text>
+    </g>
+    <g class="or-c">
+      <path d="M100 330H740" stroke="#90eddb" stroke-width="3"/>
+      <path d="M100 330V380M740 330V130" stroke="#ffce79" stroke-width="7" marker-end="url(#orr-gold)"/>
+      <circle cx="100" cy="330" r="14" fill="url(#orr-planet)"/>
+      <circle cx="740" cy="330" r="14" fill="url(#orr-planet)"/>
+      <text x="553" y="300">O</text>
+      <text x="301" y="300" fill="#90eddb">4 R</text>
+      <text x="662" y="300" fill="#90eddb">R</text>
+    </g>
+  </svg>
+  <div class="or-a">
+    <p id="orr-circle">圆轨道</p>
+    <p id="orr-center">太阳在圆心 \(O\)。<br>动量沿切线，垂直于位矢。</p>
+    <p id="orr-same">\(d=r\)</p>
+    <p id="orr-yes">\(L_O=rp=mvr\)</p>
+    <p id="orr-ask">换成椭圆轨道呢？</p>
+  </div>
+  <div class="or-b">
+    <p id="orr-ellipse">椭圆轨道</p>
+    <p id="orr-focus">太阳在焦点 \(O\)。<br>从 \(O\) 向轨道切线作垂线。</p>
+    <p id="orr-short">图中这一刻，\(d&lt;r\)。</p>
+    <p id="orr-true">\(L_O=pd&lt;pr\)</p>
+    <p id="orr-except">在哪两点，\(d\) 又等于 \(r\)？</p>
+  </div>
+  <div class="or-c">
+    <p id="orr-far">远日点</p><p id="orr-near">近日点</p>
+    <p id="orr-ends">近日点与远日点</p>
+    <p id="orr-both">两处都有 \(\vec r\perp\vec p\)。<br>在这条轨道上，远日距<br>是近日距的四倍。</p>
+    <p id="orr-four">\(r_{\text{远}}=4r_{\text{近}}\)</p>
+    <p id="orr-fast">\(p_{\text{近}}=4p_{\text{远}}\)</p>
+    <p id="orr-match">两处的角动量一样大。</p>
+  </div>
+  <div class="or-d">
+    <p id="orr-test">跟随行星走一圈</p>
+    <p id="orr-legend">以近日点的值为基准</p>
+    <div id="orr-data">
+      <div><span>动量</span><i><b></b></i><output></output></div>
+      <div><span>垂距</span><i><b></b></i><output></output></div>
+      <div><span>角动量</span><i><b></b></i><output></output></div>
+    </div>
+    <div id="orr-tools" data-no-advance>
+      <button id="orr-play">播放</button><input type="range" min="0" max="1000" value="0" id="orr-time" aria-label="一个公转周期内的时间进度"><button id="orr-reset">复位</button>
+    </div>
+    <p id="orr-end">\(p\) 和 \(d\) 都在变，乘积却不变。</p>
+  </div>
+  <div class="orr-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">把太阳视为固定的引力中心，忽略其他天体。圆轨道上 d 等于半径。椭圆图取偏心率 0.6，绿色斜边是位矢，白色垂线指向动量所在直线。先让学生用手比出垂距，再找两个直角位置。第三幕画的是同一颗行星在两个时刻的位置，R 表示近日距，金箭头按动量大小同比例绘制，四倍关系来自本页的轨道模型。最后拖到半周期，核对 0.25 倍与 4 倍。读数分别以各自的近日点值为单位，四舍五入前相乘。等时间隔的光点在远日点更密。全程角动量指向屏外。留下问题，为什么引力一直改变动量，却没有改变行星对太阳的角动量？</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>
