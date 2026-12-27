@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P10 已制作。下一页建议进入 §6.3 阻尼振动和受迫振动，教材第 124 页、原课件第 59 页起。
+§6.1 P01–P24、§6.2 P01–P10、§6.3 P01 已制作。下一页建议依据教材第 124 页图 6.16、式（6.23）建立黏滞阻尼振子的运动方程。
 
 ## 对照资料
 
@@ -247,3 +247,11 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 吴百诗上册第 123 页图 6.15 及测频应用，原课件第 54–58 页。按横向相位减纵向相位约定，先看 100.25 Hz 和 100 Hz 的短时轨迹，再切换频差。每帧采样从读数时刻开始的一个纵向周期，未强行闭合。第三步每次改频都从给定初相重新计时。第四步沿用 P09 的 3∶2 与 π/8，取一个完整公共周期，用解析极值标记切点。避免把一切稳定图形都误判为同频。
 
 参考 [爱荷华大学演示](https://instructional-resources.physics.uiowa.edu/3a8020-lissajous-figures-oscilloscope)、[X–Y 模式视频](https://www.youtube.com/watch?v=0kCrpeyBw-U)、[交互示波器](https://electricalnotebook.com/lissajous-pattern-simulator/) 和 [《大学物理》测频文章](https://dxwl.bnu.edu.cn/CN/abstract/abstract2627.shtml)。从 [Tekscope 1969](https://w140.com/tekwiki/images/7/76/Tekscope_1969_V1_N1_Feb_1969.pdf) 与[计算机历史博物馆 Oscillon 4](https://www.computerhistory.org/revolution/artifact/208/563) 提炼刻线、余辉与实验手册的纸色。使用本地原创 SVG 与交互，无外部媒体依赖。
+
+## §6.3 P01　振幅变小，机械能去了哪里？
+
+吴百诗上册第 124 页图 6.16、6.17，原课件第 59–61 页。先比较同一振子从静止释放后的两条轨迹，再比较相隔两个周期的上方转折点，最后从阻力功率解释机械能的去向。位移以静平衡位置为原点，球心、图上亮点、余能百分比由同一解析解给出。初始位移 10 cm，阻尼角频率 π rad/s，衰减系数 ln(2)/4 每秒，比较时保持 k/m 不变。
+
+参考 [PhET 弹簧实验](https://phet.colorado.edu/en/simulation/masses-and-springs)、[UPV 阻尼振动视频](https://www.youtube.com/watch?v=dzBcG9Jq-48) 与 [MIT 单自由度振子课程](https://live.ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/resources/lecture-20-linear-system-modeling-a-single-degree-of-freedom-oscillator-1/)。借鉴 [Berenice Abbott 的物理摄影](https://arts.mit.edu/wp-content/uploads/2014/07/ABBOTT-PRESS-RELEASE-MIT1.pdf) 和 [Marey 的连续摄影](https://www.metmuseum.org/art/collection/search/265094)，用深底高亮点与连续曝光式轨迹连接装置和时间图。模拟为原创 SVG，不依赖外部媒体。
+
+本节后续覆盖：黏滞阻尼运动方程，弱阻尼的解、包络与周期，临界与过阻尼，周期驱动、瞬态和稳态、振幅与相位响应、共振及其应用。按教材逐页核对。

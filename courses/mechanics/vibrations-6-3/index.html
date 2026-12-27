@@ -1,33 +1,87 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-wuli-startup>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>§6.3 阻尼振动和受迫振动简介 · 悟理</title>
-  <link rel="stylesheet" href="../vibrations/chapter.css">
+  <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../shared/themes/optics.css">
+  <link rel="stylesheet" href="./decay.css">
 </head>
-<body data-mode="1">
-  <header><a href="../../../index.html"><b>Φ</b> 悟理 <small>WULI</small></a>
-    <a href="../vibrations/index.html">←　第六章目录</a></header>
-  <main>
-    <div class="copy">
-      <p class="kicker">§ 6.3　选学　 /　课件待发布</p>
-      <h1><span>阻尼振动和</span><wbr><span>受迫振动简介</span></h1>
-      <p class="question">振幅逐渐减小，轨迹怎样变化？<br>怎样才能维持振动？</p>
-      <a class="back" href="../vibrations/index.html">返回分节目录　→</a>
+<body>
+<a class="back-home" href="../vibrations/index.html">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="mv-6-3-01" data-background-color="#101e32" data-beat="0">
+  <header>§ 6.3　阻尼振动和受迫振动简介　 /　选学</header>
+  <h1>振幅变小，机械能去了哪里？</h1>
+  <svg id="dec-lab" viewBox="0 0 975 595" role="img" aria-label="竖直弹簧振子与位移时间图。以平衡位置为原点，向上为正。">
+    <defs>
+      <radialGradient id="dec-brass" cx=".32" cy=".23" r=".78">
+        <stop stop-color="#fffde3"/><stop offset=".15" stop-color="#ffdd92"/><stop offset=".48" stop-color="#cc8035"/><stop offset=".73" stop-color="#72371e"/><stop offset=".93" stop-color="#361f24"/><stop offset="1" stop-color="#eeb86c"/>
+      </radialGradient>
+      <linearGradient id="dec-steel"><stop stop-color="#547789"/><stop offset=".35" stop-color="#e3fbff"/><stop offset=".73" stop-color="#708b96"/><stop offset="1" stop-color="#aac1ce"/></linearGradient>
+      <linearGradient id="dec-ink"><stop stop-color="#ffdf93"/><stop offset=".55" stop-color="#ffac6d"/><stop offset="1" stop-color="#f58d82"/></linearGradient>
+      <pattern id="dec-grid" width="165" height="90" patternUnits="userSpaceOnUse" x="240" y="306"><path d="M165 0H0V90" stroke="#728a9e" stroke-width="1.8" fill="none" opacity=".44"/></pattern>
+      <filter id="dec-halo" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+    </defs>
+    <rect x="240" y="63" width="660" height="462" fill="url(#dec-grid)"/>
+    <g stroke="#a5bbc6" stroke-width="2" fill="none">
+      <path d="M240 525V51l-6 15m6 -15l6 15M240 306H943l-16 -6m16 6l-16 6"/>
+      <path d="M23 306H240" stroke-dasharray="8 7"/>
+    </g>
+    <g font-style="italic"><text x="223" y="38">x/cm</text><text x="913" y="351">t/s</text><text x="194" y="345">O</text></g>
+    <g id="dec-marks"></g>
+    <path id="dec-future" fill="none" stroke="#a2afbc" stroke-width="3" stroke-dasharray="6 8"/>
+    <g stroke="url(#dec-ink)" fill="none" stroke-linecap="round">
+      <path id="dec-glow" stroke-width="12" filter="url(#dec-halo)" opacity=".36"/>
+      <path id="dec-trail" stroke-width="5"/>
+    </g>
+    <g id="dec-peaks" fill="#ffe5ab" stroke="#101e32" stroke-width="3"></g>
+    <path id="dec-link" stroke="#ffdfa0" stroke-width="2" stroke-dasharray="5 7" opacity=".8"/>
+    <circle id="dec-pen" r="10" fill="#fff1b5" stroke="#402621" stroke-width="3"/>
+    <rect x="32" y="13" width="136" height="11" rx="3" fill="url(#dec-steel)"/>
+    <path id="dec-wire" stroke="url(#dec-steel)" fill="none" stroke-width="2.8"/>
+    <circle id="dec-ball" cx="100" r="36" fill="url(#dec-brass)"/>
+    <circle id="dec-center" cx="100" r="4" fill="#fff3c7"/>
+    <text x="32" y="585" id="dec-legend">模拟实验　 /　向上为正</text>
+    <text id="dec-read" x="935" y="585" text-anchor="end"></text>
+  </svg>
+  <div id="dec-text">
+    <div>
+      <h2>先让它自由振动</h2>
+      <p>以平衡位置为原点，将小球<br>向上提起 10 cm，静止释放。</p>
+      <p>若没有阻力，每次回到最高点，<br>小球都能达到原来的高度。</p>
+      <p class="dec-key">无阻尼自由振动</p>
+      <p>如果把它放进黏性介质呢？</p>
     </div>
-    <figure>
-      <canvas width="1600" height="1360" aria-label="振动绘图仪模拟，横、纵坐标各由一个振动决定，亮点表示当前笔尖。"></canvas>
-      <figcaption>
-        <div class="modes" role="group" aria-label="绘图模式"><strong>振动绘图仪</strong>
-          <button>同频</button><button>衰减</button><button>倍频</button>
-        </div>
-        <div class="panel"><button id="play">重绘</button><input type="range" min="0" max="1000" value="1000" aria-label="绘制进度"><button id="reset">复位</button></div>
-        <p id="caption" aria-live="polite"></p>
-      </figcaption>
-    </figure>
-  </main>
-  <script type="module" src="../vibrations/plot.js"></script>
-  
-</body>
-</html>
+    <div>
+      <h2>每次上升，都差一点</h2>
+      <p>保持初始位移和初速度不变，<br>只改变介质的阻力。</p>
+      <div class="dec-row" data-no-advance><button id="dec-none">无阻尼</button><button id="dec-weak">弱阻尼</button></div>
+      <p>阻力消耗机械能，小球偏离<br>平衡位置的最大距离逐渐减小。</p>
+      <p class="dec-key">这种振动称为阻尼振动。</p>
+    </div>
+    <div>
+      <h2>位移减半，能量也减半？</h2>
+      <p>比较相隔两个周期的最高点。<br>两次速度都为零，取平衡位置<br>为势能零点，机械能为</p>
+      <p>\(E=\dfrac12 kx^2\)</p>
+      <div class="dec-row" data-no-advance><button id="dec-first">0 s</button><button id="dec-last">4 s</button></div>
+      <p class="dec-key">\(\dfrac{E(4\,\mathrm{s})}{E(0)}=\left(\dfrac{5}{10}\right)^2=\dfrac14\)</p>
+    </div>
+    <div>
+      <h2>阻力做负功</h2>
+      <p>低速下，黏滞阻力可近似写成</p>
+      <p>\(F_{\text{阻}}=-\gamma v,\quad \gamma>0\)</p>
+      <p class="dec-key">\(\dfrac{\mathrm d E}{\mathrm d t}=F_{\text{阻}}v=-\gamma v^2\le 0\)</p>
+      <p>振子损失的机械能转化为<br>小球和介质的内能。</p>
+      <p>在转折点，能量损失率为零。</p>
+    </div>
+  </div>
+  <div id="dec-controls" data-no-advance><button id="dec-play">重播</button><input id="dec-clock" type="range" aria-label="时间，单位为百分之一秒" min="0" max="800" value="800"><output id="dec-time"></output><button id="dec-reset">复位</button></div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 124 页图 6.16、6.17，原课件第 59–61 页。用竖直弹簧（装置示意，弹簧长度不按比例）让位移图和球心等高，重力和恒定浮力计入静平衡位置。忽略介质附加质量。假设弹簧始终在线性范围，弱阻尼模型取 β=ln2/4 每秒、阻尼角频率 π rad/s，静止释放，2 个阻尼周期后峰值减半。无阻尼时保持质量和劲度系数不变。图中虚线预示后续轨迹。能量为振子相对平衡位置的机械能，转折点以外还须加动能。其他耗能方式包括干摩擦及向外辐射波。最后追问，转折点损失率为零，为什么小球还能返回？</aside>
+</section>
+</div></div>
+<script type="module" src="./lesson.js"></script>
+</body></html>
