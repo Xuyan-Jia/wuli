@@ -250,3 +250,9 @@
 精简版第 63 页。参考 [哈佛水波槽演示](https://sciencedemonstrations.fas.harvard.edu/presentations/ripple-tank-wave-phenomena)、[水波折射视频](https://www.youtube.com/watch?v=7wfEczDapHA)、[威斯康星大学的惠更斯演示](https://badger.physics.wisc.edu/javade/huygens.htm) 和 [Falstad 波动模拟](https://www.falstad.com/ripple/)。构图参考 [Josef Albers 的结构星座](https://www.museothyssen.org/en/collection/artists/albers-josef/structural-constellation-alpha) 中直线方向与空间层次的关系。自行绘制，未复制第三方图像、代码或视频。
 
 入射角 40°，波速比 0.50 至 1.20。入射、反射、折射波相位标记共享 2.4 秒的演示周期。图上波长分别为 68、68、68×波速比（逻辑像素）。按界面切向波数相等确定折射方向，各波面在界面有相同的交点间距。颜色区分传播分量，不表示能流、振幅或相移。
+
+## §7.4 P05 · 为什么反射角等于入射角？
+
+精简版第 64 页。参考 [Walter Fendt 惠更斯作图](https://www.walter-fendt.de/html5/phen/refractionhuygens_en.htm)、[水波反射视频](https://www.youtube.com/watch?v=HFckyHq594I)、[Falstad 水波槽](https://www.falstad.com/ripple/) 及 [普林斯顿大学收藏的 Byrne 彩色几何书](https://www.princeton.edu/~graphicarts/2008/05/euclid_in_color.html)。借鉴分时观察和用色彩对应图形与公式的方式。全部图形和动画由本页离线生成。
+
+图取入射角 32°，AC 长 L。时间以 Δt 归一化。在 AC 上距 A 为 fL 的点从时刻 f 开始发出子波，时刻 t 的半径为 (t−f)L sin i。取八个点示意连续波源。末态以 R=BC 作圆，利用直角三角形的投影关系从 C 求切点 D，其水平坐标相对 A 为 R²/L。证明仅用同速、等时和公切线性质。

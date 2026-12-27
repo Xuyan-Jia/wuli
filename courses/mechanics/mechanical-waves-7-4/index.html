@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./pair.css">
 <link rel="stylesheet" href="./slit.css">
 <link rel="stylesheet" href="./layer.css">
+<link rel="stylesheet" href="./proof.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -74,6 +75,22 @@
 <div class="layer-caption"><p>入射角从法线量起。图中波面与界面的锐角是多少？</p><p>比较法线两侧的波面间距。入射角和反射角有什么关系？</p><p>调节滑块。当波速比从 0.65 增大到 1，再增大到 1.20，折射波怎样偏转？</p></div>
 <div hidden><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">精简版第 63 页。选两种均匀、各向同性的介质，取同一类单频波，界面静止且有反射和透射。忽略模式转换。图中短线是相隔一波长的相位标记，长度、亮度不表示振幅或能量，略去反射附加相位。分步仅用于观察各分量，反射与透射同时发生。第一步，两组直线分别垂直，波面与界面的锐角也为 40°。第二步，反射波的频率、波速和波长不变。第三步，界面两侧同频，由 λ=u/f 得到波长比。依次试 0.65、1 和 1.20，分别向法线偏折、直行和远离法线。波速相等时仍可能因波阻抗不同而反射。滑块表示比较不同介质下的稳态。这里只预测角度的变化，后续再用子波作图证明。</aside>
+</section>
+<section id="mw-7-4-05" data-step="0" data-background-color="#081729">
+<header><span>§ 7.4　惠更斯原理　 /　 反射定律</span><span>均匀、各向同性介质　 /　 平面反射界面</span></header>
+<h2>为什么反射角等于入射角？</h2>
+<canvas width="2060" height="1080" aria-label="入射波面 AB 的 A 点先到界面，B 点沿垂线前进到 C。以 A 为圆心的子波与反射波面 CD 相切于 D，故 AD 垂直于 CD。"></canvas>
+<div class="proof-copy">
+<div><h3>谁先到达界面？</h3><p>入射波面 \(AB\) 刚到达 \(A\) 时，\(B\) 还在界面上方。</p><p>沿传播方向从 \(B\) 作射线，与界面交于 \(C\)。</p><p>\(AB\perp BC\)</p></div>
+<div><h3>同一段时间</h3><p>入射波从 \(B\) 传到 \(C\) 需要 \(\Delta t\)。这段时间里，\(A\) 发出的子波也在原介质中传播。</p><p>到达 \(C\) 时，子波半径为</p><p>\(R_A=u_1\Delta t=BC\)</p></div>
+<div><h3>找出反射波面</h3><p>过 \(C\) 作各子波的公切线，最大圆弧的切点为 \(D\)。</p><p>\(CD\) 是反射波面。反射波沿 \(AD\) 方向传播。</p><p>\(AD\perp CD\)</p></div>
+<div><h3>共用斜边 \(AC\)</h3><p>\(\displaystyle \sin i=\frac{BC}{AC}\)</p><p>\(\displaystyle \sin i'=\frac{AD}{AC}\)</p><p>\(BC=AD=u_1\Delta t\)</p><p>\(\displaystyle i'=i\)</p></div>
+</div>
+<div class="proof-time"><button type="button">重演</button><input type="range" min="0" max="100" value="100" aria-label="已用时间占总时间的百分比"><output></output></div>
+<div class="proof-focus"><button type="button" aria-pressed="false">△ ABC</button><button type="button" aria-pressed="false">△ CDA</button><button type="button" aria-pressed="true">叠看</button></div>
+<div class="proof-caption"><p>入射方向垂直于波面，法线垂直于界面，所以 \(\angle BAC=i\)。</p><p>界面上的点越晚接到入射波，它发出的子波半径就越小。</p><p>反射方向与法线的夹角为 \(i'\)。由两组垂线可知，\(\angle DCA=i'\)。</p><p>两角的正弦相等，且都在 \(0^\circ\) 到 \(90^\circ\) 之间，所以反射角等于入射角。</p></div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">精简版第 64 页。图为垂直于反射面的入射面内的截面，反射线、入射线、法线共面，反射线与入射线分居法线两侧。虚线 BC 先表示尚待走过的路程。第二步拖到零再播放，注意入射波面与界面的交点沿 AC 扫过，交点并非介质质点。图中只选取若干子波，每一个都与同一条直线相切。第三步先让学生尝试作切线，再指出半径垂直切线。第四步点亮两个直角三角形，说明两个角都由法线量起，也可以用斜边与一条直角边对应相等证明全等。本图选斜入射，正入射时作图退化，反射波沿原路返回。</aside>
 </section>
 </div></div>
 <script type="module" src="./front.js"></script>

@@ -1,3 +1,4 @@
+import {bindProof} from './proof.js';
 import {bindLayer} from './layer.js';
 import {bindSlit} from './slit.js';
 import {bindPair} from './pair.js';
@@ -101,6 +102,7 @@ createSlides().then(deck=>{
   bindPair(deck);
   bindSlit(deck);
   bindLayer(deck);
+  bindProof(deck);
   function sync(){
     stop();if(deck.getCurrentSlide()!==page)return;
     page.dataset.step=page.querySelectorAll('.fragment.visible').length;sample();

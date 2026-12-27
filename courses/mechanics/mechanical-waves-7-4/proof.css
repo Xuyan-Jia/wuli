@@ -1,0 +1,26 @@
+#mw-7-4-05{background:radial-gradient(ellipse at 33% 49%,#133d50,transparent 64%),#081729;color:#fff8ec;font-family:"Noto Serif CJK SC","Songti SC",serif;--ice:#89efea;--sun:#ffd18a}
+#mw-7-4-05 header{position:absolute;inset:42px 78px auto;display:flex;justify-content:space-between;color:var(--ice);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-4-05 h2{position:absolute;top:87px;left:74px;font-size:63px}
+#mw-7-4-05 canvas{position:absolute;top:168px;left:44px;width:1030px;height:540px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-4-05 .proof-copy{position:absolute;top:192px;left:1092px;width:438px;text-align:left;font-size:36px;line-height:1.55}
+#mw-7-4-05 h3{font-size:45px;line-height:1.4;color:var(--sun)}
+#mw-7-4-05 .proof-copy p{margin-top:22px}
+#mw-7-4-05 .proof-copy p:last-child{font-size:40px;color:var(--sun)}
+#mw-7-4-05 .proof-copy div:last-child p:nth-child(2){color:var(--ice)}
+#mw-7-4-05 .proof-copy div:last-child p:nth-child(3){color:var(--sun)}
+#mw-7-4-05 .proof-copy div:last-child p:last-child{font-size:55px;margin-top:6px}
+#mw-7-4-05 .proof-copy div,#mw-7-4-05 .proof-caption p{display:none}
+#mw-7-4-05[data-step="0"] :is(.proof-copy,.proof-caption)>:first-child,
+#mw-7-4-05[data-step="1"] :is(.proof-copy,.proof-caption)>:nth-child(2),
+#mw-7-4-05[data-step="2"] :is(.proof-copy,.proof-caption)>:nth-child(3),
+#mw-7-4-05[data-step="3"] :is(.proof-copy,.proof-caption)>:last-child{display:block}
+#mw-7-4-05 :is(.proof-time,.proof-focus){display:none;position:absolute;inset:706px auto auto 85px;width:910px;justify-content:center;gap:40px;align-items:center;font:33px var(--r-main-font);color:var(--ice)}
+#mw-7-4-05[data-step="1"] .proof-time,#mw-7-4-05[data-step="3"] .proof-focus{display:flex}
+#mw-7-4-05 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:2px 9px}
+#mw-7-4-05 .proof-focus button:first-child,#mw-7-4-05 .proof-focus button:nth-child(2){font:36px KaTeX_Main,serif}
+#mw-7-4-05 .proof-focus button:nth-child(2){color:var(--sun)}
+#mw-7-4-05 .proof-focus button:last-child{color:white}
+#mw-7-4-05 button[aria-pressed="true"]{border-bottom:3px solid currentColor}
+#mw-7-4-05 input{flex:1;accent-color:var(--sun);height:42px;cursor:ew-resize}
+#mw-7-4-05 output{font:36px KaTeX_Main,serif;width:190px;color:var(--sun)}
+#mw-7-4-05 .proof-caption{position:absolute;inset:790px 52px auto;font-size:39px;line-height:1.45;text-align:center}
