@@ -417,3 +417,9 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 地面系的向心力由拉力提供。盘系中，球相对盘静止，只有惯性离心力需要加入水平平衡式。第四步拆开接触处，分别画绳对球、球对绳的作用，避免把同一球上的两个等大反向项当成作用与反作用。
 - 可先在第四步问“剪绳后沿半径走还是沿切线走？”再进末步。以剪断时的半径向右为起点，地面系位置为 (R, Rq)，q = ωt，纵轴向上；转盘系将该向量旋转 −q。白点每隔 Δq = 0.2 取样。演示至 q = 1.6，球未离盘，两段演示的播放倍率不同。剪绳后球相对盘运动，转盘系除离心力外还有科里奥利力，末步只示轨迹。拖动进度或切换视角可比较同一时刻。
 - 参考[斯沃斯莫尔学院转盘演示](https://demos.swarthmore.edu/physics/2015/06/centrifugal-turntable/)、[转盘模拟器](https://www.st-andrews.ac.uk/~bds2/ltsn/Edinburgh/turntable/documentation.html)和[犹他州立大学旋转平台视频](https://www.youtube.com/watch?v=PFWdZHAhaho)。盘面参考[科学博物馆的中心力仪器](https://collection.sciencemuseumgroup.org.uk/objects/co1827/king-george-iiis-central-forces-machine)与 [MoMA 旋转光学作品](https://www.moma.org/collection/works/81432)的材质与运动节奏。图形、轨迹和交互均由本节原创，运行时不访问外部资源。
+
+## §2.4 P04　加速度计
+
+- 取原课件第 96–97 页的机械表。俯视水平面，表壳沿图中上下方向做不转动的平动，忽略轻杆、指针及弹簧的质量。两弹簧端部有横向无摩擦导向，合力始终沿测量轴。给定恒定加速度，待阻尼消除摆动再读数。图示不模拟瞬态，也不讨论倾斜时重力的分量。
+- 先投票再翻步。质量块和红色连接点分居支点两侧，臂长同为 L，两个平行力的力臂均为 L cos θ。惯性力和弹簧合力同向，力矩相反。取连接点上偏为正，平衡时 ma = kx，x = L sin θ。图示 L = 175/12 mm，m/k = 0.002 s²，刻度按反正弦定位。第四步可比较 ±3 m/s² 时的 ±6 mm。末步用匀速直线行驶检验对零读数的理解。
+- 参考 [Accelerometer Spring Toy 交互模型](https://iwant2study.moe.edu.sg/lookangejss/02_newtonianmechanics_8oscillations/ejss_model_SHOHorizontalWithAccelerometerwee/)、[弹簧振子测量视频](https://www.youtube.com/watch?v=ifFEnnKD1wc)和 [phyphox 实验](https://phyphox.org/experiment/?hardware=accelerometer)。表壳与刻度参考[科学博物馆藏记录式加速度计](https://collection.sciencemuseumgroup.org.uk/objects/co58319/cambridge-instrument-co-recording-accelerometer-1959-with-1-10-sec-1962-and-1-sec-1927-time-markers)及 [Braun BC22](https://store.moma.org/products/braun-bc22-alarm-clock)。仪表和交互均为原创，无外链依赖。

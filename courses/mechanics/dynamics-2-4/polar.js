@@ -1,3 +1,4 @@
+import {bindMeter} from './meter.js';
 import {bindDisc} from './disc.js';
 import {bindRail} from './rail.js';
 import {createSlides} from '../../../shared/components/slides.js';
@@ -104,6 +105,7 @@ try{
   bind(deck);
   bindRail(deck);
   bindDisc(deck);
+  bindMeter(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }catch(error){
   document.documentElement.dataset.wuliStartup='error';
