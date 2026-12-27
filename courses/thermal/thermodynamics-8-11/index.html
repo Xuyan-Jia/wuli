@@ -1,10 +1,46 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>§8.11 卡诺循环　卡诺定理 · 悟理</title>
-<link rel="stylesheet" href="../thermodynamics/thermal.css"></head>
-<body class="pending"><article>
-<a class="back" href="../thermodynamics/index.html">←　热力学　/　章节目录</a>
-<p>§8.11　卡诺循环　卡诺定理</p>
-<h1>热机的效率有多高，取决于工质还是热源温度？</h1><div class="thought">两台可逆热机使用不同工质，在同一对恒温热源之间工作。它们的效率会不同吗？</div>
-<footer>课前思考　·　课件待发布</footer>
-</article></body></html>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./cycle.css"></head>
+<body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="th-8-11-01" data-frame="0">
+<div id="ca-tag">§ 8.11　卡诺循环　卡诺定理　 /　正向循环</div>
+<h1 id="ca-title">怎样在两个热源之间完成一次可逆循环？</h1>
+<svg id="ca-chart" viewBox="0 0 800 560" role="img" aria-label="理想气体的压强体积图。沿顺时针方向，两条等温线由两条绝热线连接。">
+<defs><pattern id="ca-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V10" stroke="#c8a364" stroke-width="3"/></pattern></defs>
+<path d="M65 26V503H765" stroke="#173744" stroke-width="3" fill="none"/>
+<path fill="#173744" d="M56 34L65 8L74 34ZM759 494L786 503L759 512Z"/>
+<g font-size="42" font-style="italic" fill="#173744"><text x="21" y="38">p</text><text x="752" y="548">V</text><text x="17" y="546">O</text></g>
+<path id="ca-area" fill="url(#ca-hatch)"/>
+<g id="ca-lines" fill="none" stroke-linecap="round"></g><g id="ca-labels"></g>
+<circle id="ca-point" r="14" fill="#fff9e9" stroke="#152f3e" stroke-width="6"/>
+</svg>
+<div id="ca-copy">
+<div><h2>①　等温膨胀　\(a\to b\)</h2><p>气体与高温热源接触，缓慢膨胀。吸收的热量恰好补足对外做的功。</p><p class="law">\(T=T_1,\quad \Delta U=0,\quad Q=A>0\)</p></div>
+<div><h2>②　绝热膨胀　\(b\to c\)</h2><p>隔热后继续膨胀。气体靠消耗内能做功，直到温度降至低温热源的温度。</p><p class="law">\(Q=0,\quad \Delta U=-A<0\)</p></div>
+<div><h2>③　等温压缩　\(c\to d\)</h2><p>气体与低温热源接触。外界缓慢压缩气体，气体向低温热源放热。</p><p class="law">\(T=T_2,\quad \Delta U=0,\quad Q=A<0\)</p></div>
+<div><h2>④　绝热压缩　\(d\to a\)</h2><p>再次隔热。外界做功使气体内能增加，温度升回 \(T_1\)，气体回到初态。</p><p class="law">\(Q=0,\quad \Delta U=-A>0\)</p></div>
+</div>
+<svg id="ca-engine" viewBox="0 0 640 152" role="img" aria-label="气缸中活塞的位置表示体积，背景颜色和读数表示温度。">
+<defs><pattern id="ca-wall" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#566c74" stroke-width="3"/></pattern></defs>
+<rect id="ca-gas" x="17" y="14" height="87"/>
+<path d="M475 10H14V105H475" fill="none" stroke="#193b48" stroke-width="6"/>
+<rect id="ca-contact" x="11" y="111" width="463" height="12"/>
+<path id="ca-rod" stroke="#294755" stroke-width="12"/>
+<rect id="ca-piston" y="14" width="17" height="88" fill="#173744"/>
+<text id="ca-temp" x="557" y="68" text-anchor="middle" font-size="42"></text>
+<text id="ca-boundary" x="556" y="122" text-anchor="middle" font-size="34"></text>
+</svg>
+<div id="ca-controls"><button id="ca-play">重放本段</button><input id="ca-travel" type="range" min="0" max="1000" value="1000" aria-label="本段行程"></div>
+<nav id="ca-nav"><button>等温膨胀</button><button>绝热膨胀</button><button>等温压缩</button><button>绝热压缩</button></nav>
+<div id="ca-foot"><p>工质为单原子理想气体。约定气体吸热时 \(Q>0\)，对外做功时 \(A>0\)。</p>
+<p>从高温热源转向低温热源前，为什么要先让气体绝热膨胀？</p>
+<p>两段等温过程都保持内能不变，为什么一段吸热，另一段放热？</p>
+<p>两段可逆等温过程和两段可逆绝热过程首尾相接，构成卡诺循环。</p></div>
+<div id="ca-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">精简版第79页。先问学生，若把450 K的气体直接接到300 K的热源上，会发生什么？有限温差传热不可逆。等温换热取无限小温差极限，活塞无摩擦，压强差也取无限小。绝热段先把温度调到与下一个热源相同。图示取 γ=5/3，V₂/V₁=2.3，p、V 为线性坐标。拖动行程可比较相邻两段的端点。Q、A 均为有符号的过程量，低温等温段放热量的大小为 −Q。末步阴影表示循环净功。下一页再求效率，讨论工质的影响。</aside>
+</section></div></div><script type="module" src="./cycle.js"></script></body></html>

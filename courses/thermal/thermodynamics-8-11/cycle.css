@@ -1,0 +1,28 @@
+#th-8-11-01{background:#f8f3e7;color:#173744;font:37px/1.5 "Noto Serif CJK SC",serif}
+#th-8-11-01>:is(div,svg,h1,nav){position:absolute;left:80px}
+#ca-tag{top:43px;letter-spacing:3px;font-size:30px;color:#80552b}
+#th-8-11-01 h1{top:95px;font:600 59px/1.35 "Noto Serif CJK SC",serif}
+#th-8-11-01 svg{font-family:KaTeX_Main,"Noto Serif CJK SC",serif}
+#ca-chart{top:175px;width:772px}
+#th-8-11-01 #ca-copy,#th-8-11-01 #ca-engine,#th-8-11-01 #ca-controls{left:880px;width:640px}
+#ca-copy{top:214px}
+#ca-copy h2{font:600 43px/1.3 "Noto Serif CJK SC",serif;color:#9c421f}
+#ca-copy p{margin-top:15px}
+#ca-copy .law{font-size:35px;color:#125c68}
+#ca-engine{top:511px}
+#ca-controls,#ca-nav{display:flex;align-items:center;gap:16px}
+#ca-controls{top:675px}
+#ca-travel{flex:1;accent-color:#ac4826;height:40px;cursor:ew-resize}
+#ca-nav{top:735px}
+#th-8-11-01 button{border:2px solid #688083;background:transparent;color:#173744;padding:6px 19px;cursor:pointer;font:32px/1.3 system-ui;border-radius:4px}
+#th-8-11-01 button:hover{outline:2px solid #aa4929;outline-offset:3px}
+#th-8-11-01 button[aria-pressed=true]{color:#fff8e9;background:#173744}
+#ca-foot{top:811px;font-size:33px}
+#ca-steps,#ca-copy>div,#ca-foot p{display:none}
+#th-8-11-01[data-frame="0"] :is(#ca-copy>div,#ca-foot p):nth-child(1){display:block}
+#th-8-11-01[data-frame="1"] :is(#ca-copy>div,#ca-foot p):nth-child(2){display:block}
+#th-8-11-01[data-frame="2"] :is(#ca-copy>div,#ca-foot p):nth-child(3){display:block}
+#th-8-11-01[data-frame="3"] :is(#ca-copy>div,#ca-foot p):nth-child(4){display:block}
+#ca-chart{top:189px;width:757px}
+#ca-controls{top:686px}
+#ca-nav{top:741px}
