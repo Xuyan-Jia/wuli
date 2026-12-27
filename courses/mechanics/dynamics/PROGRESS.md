@@ -375,3 +375,10 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 由水平方向的牛顿第二定律消去非零的 sin θ，再用竖直平衡求 h。可先请学生猜换成更重的球会怎样。保持绳长与转速，拉力随质量成比例变化，夹角不变。
 - 末步可对照 0.71 和 0.70 转每秒。稳态解要求 h < l，等号对应零半径的极限。滑杆比较独立稳态，低于临界值只画静止参照，不模拟减速过渡。斜视图用正交投影，转动用四倍慢放，扇形细线表示绳在等相位间隔的位置。
 - 参考 [Tom Walsh 的 GeoGebra 圆锥摆](https://www.geogebra.org/m/CaWHRz98) 的视角切换和[课堂演示视频](https://www.youtube.com/watch?v=NfhGH68AVMs)的问题情境。黄铜摆球与锥面线束分别取意于[史密森尼圆锥摆钟](https://www.si.edu/object/clock-conical-pendulum%3Anmah_852096)和[加博的空间构成](https://chazen.wisc.edu/collection/21692/linear-construction-in-space-number-2/)。图形和交互均由本节原创，离线可用。
+
+## §2.3 P10　绞盘上的缆绳
+
+- 原课件第 80–81 页。绳轻而柔软，圆柱固定，各圈彼此不压叠，忽略螺距。图示半圈，包角从握持端 B 向负载端 A 以弧度累计，故与反向取角的原讲义相比微分式符号相反。箭头标示方向，绳元张角放大，力的长度不按比例。
+- 将向 A 滑动时，各处摩擦达到极限。径向合力平衡给出 dN = (2T + dT) sin(dθ/2)，切向为 df = dT cos(dθ/2)，取一阶项。一般静止且 A 端较紧时，1 ≤ T_A/T_B ≤ exp(μ_s θ₀)，不能一律取等号。
+- 先问多绕一圈是否会把最小握力减半。末步固定负载 200 N，最大可用握力 40 N，μ_s = 0.20。连续临界圈数 ln(5)/(0.4π) ≈ 1.281，四个选项中最少 1.5 圈。图上红虚线与曲线交点为连续临界值。本模型用于课堂推理。
+- 对照 [MIT 8.01 例 8.11](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter8.pdf#page=46)、[带传动临界滑动模拟](https://www.videophysics.com/belt-drive-tension)与[绳轮摩擦视频](https://www.youtube.com/watch?v=xj1Nj6_KrGk)，把临界条件改为可选择圈数的挑战。参考[海事博物馆绞盘模型](https://commons.wikimedia.org/wiki/File:CapstanCrewModel.jpg)及[航海绳结图版](https://www.mylasertools.com/art-library/nautical/knotted-rope-bend-01-knots-splices-and-rope-work-1912-acavx5)的绳股排线，仪器、受力图与曲线均原创绘制，无外部运行依赖。

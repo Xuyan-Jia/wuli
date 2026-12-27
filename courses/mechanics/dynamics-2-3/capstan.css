@@ -1,0 +1,21 @@
+.cap-lab {position:absolute;inset:0;background:radial-gradient(ellipse at 38% 39%,#fffbed,#f4ecd5);color:#123940;font:40px/1.53 "Noto Serif CJK SC",serif}
+#cp-plate {position:absolute;left:4px;top:30px;width:760px;height:840px}
+#cp-plate text {text-anchor:middle;font:italic 45px KaTeX_Math,serif}
+#cp-plate .cp-caption {font:40px KaTeX_Main,"Noto Serif CJK SC",serif}
+.cp-copy {position:absolute;left:776px;top:55px;width:805px}
+#cp-tag {font:27px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:4px;color:#406964}
+.reveal #cp-title {font:700 74px/1.4 "Noto Serif CJK SC",serif;letter-spacing:5px;margin:15px 0 25px;color:#123940}
+.reveal .cp-step h3 {font:700 44px/1.5 "Noto Serif CJK SC",serif;color:#9f381e}
+.cp-step {display:none}
+.cap-lab[data-step="0"] .cp-step:nth-child(3),
+.cap-lab[data-step="1"] .cp-step:nth-child(4),
+.cap-lab[data-step="2"] .cp-step:nth-child(5),
+.cap-lab[data-step="3"] .cp-step:nth-child(6),
+.cap-lab[data-step="4"] .cp-step:nth-child(7) {display:block}
+.cp-step p {margin:32px 0}
+.cap-lab[data-step="2"] p,.cap-lab[data-step="4"] p {margin:22px 0}
+#cp-goal,#cp-max,#cp-dt,#cp-ratio,#cp-verdict {color:#a53b20}
+#cp-buttons {display:flex;gap:16px}
+#cp-buttons button {border:2px solid #185752;border-radius:5px;background:transparent;color:#185752;font:40px/1.5 KaTeX_Main,"Noto Serif CJK SC",serif;padding:3px 21px;cursor:pointer}
+#cp-buttons button:hover,#cp-buttons button[aria-pressed=true] {background:#185752;color:#fff9de}
+.cap-lab[data-step="3"] p {margin:24px 0}
