@@ -1,3 +1,4 @@
+import {bindSail} from "./sail.js";
 import {bindAxis} from "./axis.js";
 import {bindOrbit} from "./orbit.js";
 import {createSlides} from '../../../shared/components/slides.js';
@@ -81,3 +82,4 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame)paus
 sync();
 bindOrbit(deck);
 bindAxis(deck);
+bindSail(deck);

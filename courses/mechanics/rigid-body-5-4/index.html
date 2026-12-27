@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./pass.css">
   <link rel="stylesheet" href="./orbit.css">
   <link rel="stylesheet" href="./axis.css">
+  <link rel="stylesheet" href="./sail.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -241,6 +242,80 @@
   </div>
   <div class="ax-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">先从俯视图认出金色动量箭头和它的平移副本。图示面积按两条边各自的比例尺换算，单位为千克平方米每秒。反向前先请大家用右手判断。第二幕为斜视投影，红箭头垂直于运动平面，不能在屏幕上量投影的夹角。第三幕回到俯视，φ 是两矢量的夹角，θ 是从位矢到动量的有向角。先试正负九十度，再试零度和一百八十度。共线时角动量为零，零矢量没有确定方向。最后固定圆心和运动平面，匀速绕行，金色箭头始终沿切线。请学生盯住红箭头，再回想上一页的行星。要让角动量改变，需要什么条件？</aside>
+</section>
+<section class="cover" id="rb-5-4-04" data-background-color="#09172a" data-step="0">
+  <p id="sail-folio">第五章　 /　 § 5.4　动量矩和动量矩守恒定律</p>
+  <h2 id="sail-title">相同时间内，哪一段扫过的面积更大？</h2>
+  <svg id="sail-map" viewBox="0 0 850 670" role="img" aria-label="太阳位于椭圆右焦点。青色和金色区域表示同一行星在两段等长时间内，日心位矢扫过的区域。">
+    <defs>
+      <radialGradient id="sail-glow"><stop stop-color="#fffbb6"/><stop offset=".22" stop-color="#ffbd64" stop-opacity=".79"/><stop offset="1" stop-color="#eb7635" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sail-amber" x2="1" y2=".35"><stop stop-color="#ffe39a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb047" stop-opacity=".95"/></linearGradient>
+      <linearGradient id="sail-teal" x2="1" y2=".55"><stop stop-color="#77e6ce" stop-opacity=".96"/><stop offset="1" stop-color="#388ea4" stop-opacity=".41"/></linearGradient>
+      <marker id="sail-vector" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="24" refX="27" refY="12" orient="auto"><path d="M0 0L28 12L0 24L6 12Z" fill="#ffd081"/></marker>
+    </defs>
+    <g id="sail-sky" fill="#caefff"/>
+    <g id="sail-ticks" stroke="#86a8b9" stroke-width="2"/>
+    <ellipse cx="420" cy="330" rx="320" ry="256" fill="#12364b" fill-opacity=".5" stroke="#a5c5ce" stroke-width="2"/>
+    <g id="sail-fans"></g>
+    <g class="sa-b">
+      <path d="M612 330L420 74H316Z" fill="#79dfd7" opacity=".48"/>
+      <path d="M316 74L612 330L420 74" fill="none" stroke="#86efdd" stroke-width="4"/>
+      <path d="M420 74H662M612 74V330" fill="none" stroke="#faf0d6" stroke-width="3" stroke-dasharray="8 7"/>
+      <path d="M590 74V96H612" fill="none" stroke="#faf0d6" stroke-width="3"/>
+      <path d="M420 74H316" stroke="#ffd081" stroke-width="6" marker-end="url(#sail-vector)"/>
+      <circle cx="420" cy="74" r="12" fill="#e8fffc"/>
+      <text x="307" y="48" fill="#ffd081">v dt</text>
+      <text x="635" y="246">d</text>
+      <text x="238" y="230" fill="#86efdd">dS</text>
+      <path d="M305 212L443 152" stroke="#86efdd" stroke-width="2"/>
+    </g>
+    <g class="sa-c">
+      <path d="M612 330L420 74" stroke="#86efdd" stroke-width="5"/>
+      <path d="M420 74L546 242" stroke="#ffd081" stroke-width="7" marker-end="url(#sail-vector)"/>
+      <circle cx="420" cy="74" r="14" fill="#e8fffc"/>
+      <text x="413" y="206" fill="#ffd081">F</text><text x="570" y="226" fill="#86efdd">r</text>
+    </g>
+    <circle cx="612" cy="330" r="85" fill="url(#sail-glow)"/>
+    <circle cx="612" cy="330" r="28" fill="none" stroke="#ffce77" stroke-width="6" stroke-dasharray="1 5"/>
+    <circle cx="612" cy="330" r="16" fill="#fff4bf"/>
+    <text class="sa-a" x="287" y="347" fill="#bcfff1">B</text>
+    <text class="sa-a" x="676" y="347" fill="#fff7cf">A</text>
+    <text class="sail-focus" x="575" y="395">O</text>
+  </svg>
+  <div class="sa-a">
+    <p id="sail-setup">同一颗行星，<br>两段时间都占周期的 \(\dfrac18\)。</p>
+    <p id="sail-near">近日点附近，走得快，<br>但离太阳近。</p>
+    <p id="sail-far">远日点附近，走得慢，<br>但离太阳远。</p>
+    <p id="sail-guess">\(S_A>S_B\)　\(S_A=S_B\)　\(S_A&lt;S_B\)</p>
+  </div>
+  <div class="sa-b">
+    <p id="sail-tiny">先看极短的一段时间</p>
+    <p id="sail-base">用切线近似一小段轨迹，<br>三角形的底为 \(v\,\mathrm dt\)，<br>高为太阳到切线的距离 \(d\)。</p>
+    <p id="sail-wedge">\(\mathrm dS=\dfrac12\,d\,v\,\mathrm dt\)</p>
+    <p id="sail-rate">\(\dfrac{\mathrm dS}{\mathrm dt}=\dfrac{pd}{2m}=\dfrac{L_O}{2m}\)</p>
+    <p id="sail-caption">微元示意，切向位移已放大</p>
+  </div>
+  <div class="sa-c">
+    <p id="sail-origin">太阳引力总指向 \(O\) 点。</p>
+    <p id="sail-zero">\(\vec M_O=\vec r\times\vec F=\vec 0\)</p>
+    <p id="sail-proof">\(\dfrac{\mathrm d\vec L_O}{\mathrm dt}=\vec M_O=\vec 0\)</p>
+    <p id="sail-logic">角动量守恒，面积速度恒定。</p>
+    <p id="sail-integral">\(\Delta S=\dfrac{L_O}{2m}\,\Delta t\)</p>
+    <p id="sail-assume">太阳视为固定，只考虑太阳引力</p>
+  </div>
+  <div class="sa-d">
+    <p id="sail-law">开普勒第二定律</p>
+    <p id="sail-equal">相等时间内，日心位矢<br>扫过相等的面积。</p>
+    <div id="sail-lab" data-no-advance>
+      <div><label for="sail-start">A 起点</label><input type="range" id="sail-start" min="0" max="800" value="750"><output id="sail-phase"></output></div>
+      <div><label for="sail-span">时长</label><input type="range" id="sail-span" min="1" max="10" value="5"><output id="sail-duration"></output></div>
+      <div id="sail-areas"><output id="sail-A"></output><output id="sail-B"></output></div>
+      <div><button id="sail-play">播放</button><button id="sail-reset">复位</button></div>
+    </div>
+    <p id="sail-unit">读数表示扇形面积占椭圆面积的百分比</p>
+  </div>
+  <div class="sail-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">沿用第二页的模型。参考点 O 是太阳中心，位于椭圆焦点。先请学生投票，再问弧长能否代替面积。第二步取时间微元，弧与切线之差为高阶小量。图中切向位移放大，只用于认底和高。第三步可在黑板补充，对固定点求导，速度与动量平行，所以位矢叉乘动量的导数只剩位矢叉乘力。面积速度用角动量的大小。最后两段弧代表同一颗行星相隔半周期的两段运动，两个亮点是各自末位置。滑块平移两段等时区间或同时改变时长。初始两段都以拱点为中心。提示学生，等面积并不要求等角度。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>
