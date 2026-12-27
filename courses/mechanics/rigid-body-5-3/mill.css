@@ -1,0 +1,48 @@
+#rb-5-3-07{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--ink:#143344;--red:#a5331c;--green:#16645e;color:var(--ink);background:#f6efdb;font:42px/1.56 var(--face);overflow:hidden}
+#rb-5-3-07 :is(h2,p),#mill-machine,#mill-lab{position:absolute;left:814px}
+#rb-5-3-07 #mill-folio{top:44px;left:78px;color:var(--red);font-size:25px;letter-spacing:2px}
+#rb-5-3-07 h2{top:92px;left:78px;font:600 67px/1.22 var(--face)}
+#rb-5-3-07 #mill-machine{left:38px;top:199px;width:750px;height:652px;font:italic 44px KaTeX_Main,serif;text-anchor:middle}
+#mill-block,#mill-load{fill:#fff6e2}
+#mill-model,#mill-split,#mill-force,#mill-brake,#mill-lab-title{top:220px}
+#rb-5-3-07 :is(#mill-given,#mill-constraint,#mill-legend,#mill-same){left:72px;top:543px;color:var(--green)}
+#mill-given{line-height:2.3}
+#mill-ask{top:588px;font-size:46px;color:var(--red)}
+#mill-work{top:344px;color:var(--green)}
+#rb-5-3-07 #mill-spin{top:465px;left:1030px;color:#89520b}
+#mill-v{top:590px}
+#mill-extra{top:774px;font-size:40px;color:var(--red)}
+#mill-a{top:326px}
+#mill-tensions{top:487px;line-height:2}
+#mill-diff{top:692px;color:var(--red);font-size:49px}
+#rb-5-3-07 #mill-legend{font-size:40px;width:450px;color:var(--red)}
+#mill-angle{top:328px}
+#mill-loss{top:460px;color:var(--red)}
+#mill-new{top:589px}
+#mill-demand{top:762px;font-size:40px}
+#mill-values{top:314px;font-size:40px}
+#mill-lab{top:426px;width:728px;font-size:40px}
+#mill-pick,#mill-parts,#mill-bar{display:flex;align-items:center;gap:18px}
+#mill-lab button{font:38px/1.5 KaTeX_Main,var(--face);color:inherit;border:2px solid var(--ink);border-radius:34px;background:transparent;padding:0 23px;cursor:pointer}
+#mill-lab [aria-pressed=true]{background:var(--ink);color:#fff5db}
+#mill-lab #mill-friction{margin:20px 0}
+#mill-bar{gap:0;width:670px;height:38px}
+#mill-bar i{height:100%;background:var(--green)}
+#mill-bar i:nth-child(2){background:#e5a628}
+#mill-bar i:last-child{background:var(--red)}
+#mill-parts,#mill-speed{font:40px/1.6 KaTeX_Main,var(--face);margin-top:16px}
+#mill-parts{gap:27px;color:var(--green)}
+#mill-parts span:nth-child(2){color:#89520b}
+#mill-parts span:last-child{color:var(--red)}
+#mill-speed{display:block}
+.mill-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-3-07:not([data-step="0"]) .ml-a,
+#rb-5-3-07:not([data-step="1"]) .ml-b,
+#rb-5-3-07:not([data-step="2"]) .ml-c,
+#rb-5-3-07:not([data-step="3"]) .ml-d,
+#rb-5-3-07:not([data-step="4"]) .ml-e{display:none}
+#rb-5-3-07 #mill-radius,#mill-readings{position:absolute;left:76px;top:510px}
+#mill-readings{top:590px;font:45px/1.65 KaTeX_Main,serif;color:var(--green)}
+#mill-readings sub{font-size:.68em;vertical-align:-.24em}
+#mill-machine[data-light="true"] #mill-disc{opacity:.28}
+#rb-5-3-07 #mill-legend{width:490px}

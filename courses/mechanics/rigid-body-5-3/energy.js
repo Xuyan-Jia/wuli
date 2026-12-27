@@ -1,3 +1,4 @@
+import {bindMill} from "./mill.js";
 import {bindTip} from "./tip.js";
 import {bindFall} from "./fall.js";
 import {bindStone} from "./stone.js";
@@ -111,3 +112,4 @@ bindPulse(deck);
 bindStone(deck);
 bindFall(deck);
 bindTip(deck);
+bindMill(deck);

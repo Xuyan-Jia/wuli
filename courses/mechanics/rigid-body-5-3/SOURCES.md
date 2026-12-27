@@ -36,3 +36,9 @@
 - 参考[倒立摆视频](https://www.youtube.com/watch?v=S_wGvZY3pFg)、[倒立摆平衡游戏](https://www.cs.colostate.edu/~anderson/code/pole-tcl.html)及 [myPhysicsLab 单摆](https://www.myphysicslab.com/pendulum/pendulum-en.html)。保留初始条件对比与慢放，固定底座，用均匀杆的转动惯量。0° 时显示静止，不虚构倒下时间。
 - 视觉取意 [Calder《Spider》](https://www.moma.org/collection/works/81431) 的支点与悬臂关系，以及[古根海姆康定斯基展览](https://www.guggenheim.org/wp-content/uploads/2021/10/guggenheim-press-kit-vasily-kandinsky-around-the-circle-20211005.pdf)的圆与线。原创 SVG，红点仅标棒端，内弧为质心轨迹。
 - 用 θ = θ₀ + u² 消除时间积分的起点奇性。2048 区间中点积分，按模型时间反查角度。计算只到第一次水平，四倍慢放。
+
+## P07 · 滑轮越重，重物落得越慢吗？
+
+- 配套课件第 69–73 页。接续 §5.2 的阿特伍德机，把问题改成同一落差下的能量分配。参考 [MIT 滑轮例题](https://learn.mit.edu/video/9512/ps-10-1-blocks-and-massive-pulley?playlist=9328)、[绳两端张力讲解](https://www.youtube.com/watch?v=zIb8wUOjLNA)和[新加坡改进型阿特伍德机交互模型](https://iwant2study.moe.edu.sg/lookangejss/02_newtonianmechanics_3dynamics/ejss_model_AtwoodMachine2wee/)，以六组可切换条件对比同一次下降的能量去向。
+- 参照[科学博物馆的阿特伍德机](https://collection.sciencemuseumgroup.org.uk/objects/co145680)的轮轴构造及 [Herbert Bayer 海报](https://www.moma.org/collection/works/5101)的几何秩序。原创 SVG，色块标识两物体、圆盘与耗散，条长按未舍入的能量绘制。
+- 轻绳两端位移相等，轮半径 92 画布单位对应 0.40 m。实验从静止下降 1 m，取 g = 10 m/s²。阻力矩大小 0 或 0.80 N·m，均小于驱动力矩。箭头示意方向，长度不作为测量依据。

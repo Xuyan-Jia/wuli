@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./stone.css">
   <link rel="stylesheet" href="./fall.css">
   <link rel="stylesheet" href="./tip.css">
+  <link rel="stylesheet" href="./mill.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -370,6 +371,104 @@
   </div>
   <div class="tip-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">忽略空气阻力，铰链静止。上一页的角度从水平起算，本页改从竖直向上起算。红点只标记棒端，没有附加质量。先让学生投票，再指出恰好竖直且无初速度时，角加速度为零，棒将一直静止。右偏后重力矩使偏角增大，左偏同理。第二步用转动定律求角加速度。第三步从有限偏角静止释放，先求下降高度和角速度，再令初始偏角趋于零。图中绿色虚线为初始位置，取十五度示意。给定角度处有极限速率，不代表棒能从严格静止的最高点自行出发。最后依次从 5° 和 1° 释放，再选 0° 观察静止状态。对比到达水平的时间，动画用四倍慢放，读数为模型时间。若追问角速度与角加速度的关系，可对能量式求导并在角速度非零时约去角速度。</aside>
+</section>
+<section class="cover" id="rb-5-3-07" data-background-color="#f6efdb" data-step="0">
+  <p id="mill-folio">第五章　 /　 § 5.3　绕定轴转动刚体的动能　动能定理</p>
+  <h2 id="mill-title">滑轮越重，重物落得越慢吗？</h2>
+  <svg id="mill-machine" viewBox="0 0 750 652" role="img" aria-label="滑块 A 在光滑桌面向右运动，重物 B 下降，绳带动均匀圆盘顺时针转动。">
+    <defs>
+      <pattern id="mill-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <path d="M0 0V9" stroke="#153345" stroke-width="3"/>
+      </pattern>
+    </defs>
+    <path d="M12 154H396V177H12Z" fill="#143344"/>
+    <path d="M12 177H396V203H12Z" fill="url(#mill-hatch)"/>
+    <path d="M337 177L510 216L524 194L385 158Z" fill="#143344"/>
+    <g transform="translate(524 194)">
+      <g id="mill-disc">
+        <circle r="92" fill="#e5a628"/>
+        <circle r="78" fill="none" stroke="#143344" stroke-width="2"/>
+        <path d="M0 0L-46 -79.67A92 92 0 0 1 46 -79.67Z" fill="#fff4ce"/>
+        <path d="M0 0V-92" stroke="#143344" stroke-width="3"/>
+        <circle cy="-70" r="9" fill="#ae351c"/>
+      </g>
+      <circle r="92" stroke="#143344" stroke-width="3" fill="none"/>
+      <circle r="20" fill="#143344"/><circle r="7" fill="#f6efdb"/>
+    </g>
+    <path id="mill-rope" fill="none" stroke="#143344" stroke-width="6"/>
+    <g id="mill-block">
+      <rect x="-53" y="-52" width="106" height="104" fill="#16645e"/>
+      <text y="16">A</text>
+    </g>
+    <g id="mill-load">
+      <rect x="-51" y="-52" width="102" height="104" fill="#16645e"/>
+      <text y="16">B</text>
+    </g>
+    <g class="ml-a">
+      <path d="M170 38H334M685 285V449" stroke="#a5331c" stroke-width="5"/>
+      <path d="M332 27L355 38L332 49ZM674 448L685 471L696 448Z" fill="#a5331c"/>
+    </g>
+    <g class="ml-b">
+      <path d="M667 348H725M667 578H725M700 348V578M690 367L700 348L710 367M690 559L700 578L710 559" stroke="#143344" stroke-width="3" fill="none"/>
+      <text x="726" y="440" fill="#143344">y</text>
+      <rect x="565" y="296" width="102" height="104" fill="none" stroke="#16645e" stroke-width="3" stroke-dasharray="7 7"/>
+    </g>
+    <g class="ml-c" fill="#a5331c">
+      <path d="M524 102H377M616 194V360" stroke="#a5331c" stroke-width="7"/>
+      <path d="M380 89L353 102L380 115ZM603 354L616 381L629 354Z"/>
+      <text x="395" y="78"><tspan>T</tspan><tspan dy="10" font-size="30">1</tspan></text><text x="665" y="306"><tspan>T</tspan><tspan dy="10" font-size="30">2</tspan></text>
+    </g>
+    <g class="ml-d" fill="#a5331c">
+      <path d="M647 194A123 123 0 0 0 524 71" stroke="#a5331c" fill="none" stroke-width="6"/>
+      <path d="M525 59L500 71L525 83Z"/>
+      <text x="650" y="92">M<tspan dy="10" font-size="30">f</tspan></text>
+    </g>
+  </svg>
+  <div class="ml-a">
+    <p id="mill-model">光滑桌面上的 \(A\) 与悬挂的 \(B\)<br>由不可伸长的轻绳相连。<br>绳与轮缘不打滑，轴无摩擦。</p>
+    <p id="mill-given">均匀圆盘，质量 \(M\)<br>半径 \(R\)　\(J=\dfrac12 MR^2\)</p>
+    <p id="mill-ask">从静止释放，\(B\) 下降同样的<br>距离，换个更重的轮会怎样？</p>
+  </div>
+  <div class="ml-b">
+    <p id="mill-split">重力势能转化为两部分动能</p>
+    <p id="mill-work">\(m_Bgy=\dfrac12(m_A+m_B)v^2\)</p>
+    <p id="mill-spin">\(+\ \dfrac12 J\!\left(\dfrac vR\right)^2\)</p>
+    <p id="mill-v">\(v=\sqrt{\dfrac{2m_Bgy}{m_A+m_B+M/2}}\)</p>
+    <p id="mill-constraint">绳与轮缘同速　\(v=R\omega\)</p>
+    <p id="mill-extra">轮越重，分给转动的能量越多。</p>
+  </div>
+  <div class="ml-c">
+    <p id="mill-force">由 \(v^2=2ay\) 得</p>
+    <p id="mill-a">\(a=\dfrac{m_Bg}{m_A+m_B+M/2}\)</p>
+    <p id="mill-tensions">\(T_1=m_Aa\)<br>\(T_2=m_B(g-a)\)</p>
+    <p id="mill-diff">\(T_2-T_1=\dfrac{M}{2}a\)</p>
+    <p id="mill-legend">红箭头表示绳对轮的拉力</p>
+  </div>
+  <div class="ml-d">
+    <p id="mill-brake">若轴上有恒定阻力矩 \(M_f\)</p>
+    <p id="mill-angle">\(B\) 下降 \(y\)，轮转过 \(\dfrac yR\)。</p>
+    <p id="mill-loss">\(W_f=-M_f\,\dfrac yR\)</p>
+    <p id="mill-new">\(a=\dfrac{m_Bg-M_f/R}{m_A+m_B+M/2}\)</p>
+    <p id="mill-demand">设 \(m_BgR>M_f\)，重物能下落。</p>
+    <p id="mill-same">仍有 \(T_1=m_Aa\)<br>　　 \(T_2=m_B(g-a)\)</p>
+  </div>
+  <div class="ml-e">
+    <p id="mill-radius">\(R=0.40\,\mathrm m\)</p>
+    <output id="mill-readings" aria-label="水平与竖直两段绳的张力"></output>
+    <p id="mill-lab-title">下降 \(1\,\mathrm m\)，这 \(10\,\mathrm J\) 去了哪里？</p>
+    <p id="mill-values">\(m_A=m_B=1\,\mathrm{kg}\)　\(g=10\,\mathrm{m/s^2}\)</p>
+    <div id="mill-lab" data-no-advance>
+      <div id="mill-pick" role="group" aria-label="滑轮质量">
+        <span>轮质量</span><button data-mass="0">0 kg</button><button data-mass="2">2 kg</button><button data-mass="4">4 kg</button>
+      </div>
+      <button id="mill-friction"></button>
+      <div id="mill-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <output id="mill-parts"></output>
+      <output id="mill-speed"></output>
+    </div>
+  </div>
+  <div class="mill-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">先问换一个同半径、更重的均匀滑轮，会不会改变重物到达同一高度时的速度。圆盘上的色块只是转角标记。把 A、B、滑轮和地球作为系统。绳不伸长，两物体等速率，绳不打滑使角速度为 v/R。固定轴的支持力不做功。各段张力对物块和轮的功成对抵消。由恒力和恒转动惯量可知加速度恒定，也可对速度平方关于位移求导。水平与竖直两段张力分别为 T₁、T₂，图中只标它们对轮的作用。轴有阻力时把损失从重力做功中扣除，张力差增加一项 M_f/R。实验固定半径 0.40 米，阻力矩打开时为 0.80 牛米，零质量是忽略轮惯量的理想极限。先比较三个轮，再保持轮质量不变开关摩擦。注意无摩擦时转动动能仍是机械能，摩擦耗散才减少机械能。</aside>
 </section>
 </div></div>
 <script type="module" src="./energy.js"></script>
