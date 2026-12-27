@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./coffee.css"></head>
+<link rel="stylesheet" href="./coffee.css"><link rel="stylesheet" href="./kelvin.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-9-01" data-frame="0">
@@ -68,5 +68,78 @@
 <p>达到热平衡时，热杯共放出 8 kJ，凉杯共吸收 8 kJ，两杯之间的净热流为零。</p></div>
 <div id="cf-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">精简版第70、72页。两个刚性容器各自近似均温，恒定热容。不考虑化学变化。正向与反向均由同一初态出发，反向只是假设。达到平衡时温度为50 ℃，无宏观净热流。最后让学生回忆第8.8节冰箱所需的外界输入功，再引向循环热机的限制。</aside>
+</section>
+<section id="th-8-9-02" data-frame="0">
+<div id="kv-tag">§ 8.9　热力学第二定律　 /　热与功</div>
+<h1 id="kv-title">热机能把吸收的热量全部变成功吗？</h1>
+<svg id="kv-plot" viewBox="0 0 800 530" role="img" aria-label="热机能量流向与单次等温膨胀的对照示意图">
+<defs>
+<pattern id="kv-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V10" stroke="#fff1c5" stroke-width="3"/></pattern>
+<linearGradient id="kv-brass"><stop stop-color="#9b5d34"/><stop offset=".36" stop-color="#ffda8c"/><stop offset="1" stop-color="#c47a43"/></linearGradient>
+</defs>
+<rect width="800" height="530" fill="#213c44"/>
+<path d="M0 0H511L170 530H0Z" fill="#294a50"/>
+<path d="M800 0H704L363 530H800Z" fill="#192f39"/>
+<g id="kv-engine">
+<rect x="43" y="21" width="469" height="71" fill="#ec905d"/>
+<path d="M43 21H160L112 92H43Z" fill="url(#kv-hatch)"/>
+<text x="278" y="69" text-anchor="middle" font-size="39" fill="#2f2323">高温热源</text>
+<path d="M252 92H302V126H322L277 159 232 126H252Z" fill="#ffad78"/>
+<text x="335" y="140" fill="#ffbf90" font-size="37">吸热 100 J</text>
+<g transform="translate(277 265)">
+<circle r="104" fill="#12252c" stroke="url(#kv-brass)" stroke-width="15"/>
+<path transform="rotate(0)" d="M-11 -23L-6 -96H6L11 -23Z" fill="#e7af67"/><path transform="rotate(45)" d="M-11 -23L-6 -96H6L11 -23Z" fill="#e7af67"/><path transform="rotate(90)" d="M-11 -23L-6 -96H6L11 -23Z" fill="#e7af67"/><path transform="rotate(135)" d="M-11 -23L-6 -96H6L11 -23Z" fill="#e7af67"/><path transform="rotate(180)" d="M-11 -23L-6 -96H6L11 -23Z" fill="#e7af67"/><path transform="rotate(225)" d="M-11 -23L-6 -96H6L11 -23Z" fill="#e7af67"/><path transform="rotate(270)" d="M-11 -23L-6 -96H6L11 -23Z" fill="#e7af67"/><path transform="rotate(315)" d="M-11 -23L-6 -96H6L11 -23Z" fill="#e7af67"/>
+<circle r="53" fill="#152e38" stroke="#ffe1a4" stroke-width="4"/>
+<text y="12" text-anchor="middle" fill="#fff1d5" font-size="36">循环</text>
+</g>
+<path d="M397 251H680V233L732 265 680 297V279H397Z" fill="#ffe18e"/>
+<text id="kv-work" x="562" y="226" text-anchor="middle" fill="#ffe18e" font-size="41"/>
+<g id="kv-sink"><path d="M261 381H293V412H311L277 439 243 412H261Z" fill="#81d6dc"/>
+<text x="335" y="421" fill="#abe6ed" font-size="37">放热 60 J</text>
+<rect x="43" y="439" width="469" height="71" fill="#86cdda"/>
+<path d="M43 439H160L112 510H43Z" fill="url(#kv-hatch)"/>
+<text x="278" y="487" text-anchor="middle" font-size="39" fill="#16333e">低温热源</text></g>
+<g id="kv-fiction"><path d="M50 442H522" stroke="#a9b7b3" stroke-dasharray="9 9" stroke-width="3"/>
+<text x="53" y="497" fill="#ffbb8d" font-size="40">假想装置　不向外放热</text></g>
+</g>
+<g id="kv-cylinder">
+<rect x="60" y="398" width="675" height="95" fill="#ec905d"/>
+<text x="398" y="461" fill="#362422" text-anchor="middle" font-size="42">恒温热源</text>
+<rect id="kv-gas" x="99" y="126" height="222" fill="#7ccbc4"/>
+<g id="kv-dots" fill="#184653"/>
+<path d="M606 120H94V354H606" stroke="#f9e4bb" stroke-width="12" fill="none"/>
+<g id="kv-piston"><path d="M0 237H165" stroke="#e2b777" stroke-width="19"/><rect width="32" y="126" height="222" fill="url(#kv-brass)"/></g>
+<path d="M320 110V365" stroke="#f8f0d8" stroke-width="3" stroke-dasharray="8 7"/>
+<text x="398" y="80" fill="#ffe7b7" font-size="42" text-anchor="middle" id="kv-volume"/>
+<path id="kv-heat" d="M190 398V385H170L210 358 250 385H230V398Z" fill="#ffbb76"/>
+</g>
+</svg>
+<div id="kv-copy">
+<div><h2>先看一台循环工作的热机</h2>
+<p>每循环从高温热源吸热 100 J，<br>向低温热源放热 60 J。</p>
+<p class="eq">\(A=100\,\mathrm J-60\,\mathrm J=40\,\mathrm J\)</p>
+<p>如果省去低温热源，能把剩下的<br>60 J 也变成对外做的功吗？</p></div>
+<div><h2>假设只从一个热源吸热</h2>
+<p>每循环吸热 100 J，做功 100 J，<br>除此以外没有其他影响。</p>
+<p class="eq">\(\Delta E=Q-A=0\)</p>
+<p>这台热机违反哪条定律？</p>
+<div id="kv-pick" data-no-advance><button>第一定律</button><button>第二定律</button><button>都不违反</button></div>
+<p id="kv-hint" aria-live="polite"></p></div>
+<div><h2>第二定律的开尔文表述</h2>
+<p class="eq">不可能制造出这样的循环热机，<br>它只从单一热源吸热，把所吸的热量全部转化为功，而不产生其他影响。</p>
+<p>这种假想装置叫作第二类永动机。<br>它的效率将达到 100%。</p></div>
+<div><h2>一次等温膨胀能做到吗？</h2>
+<p>理想气体可逆等温膨胀，<br>体积从 \(V_1\) 增大到 \(2V_1\)。</p>
+<div id="kv-switch" data-no-advance><button>初态</button><button>膨胀后</button></div>
+<p class="eq">\(\Delta E=0,\quad Q=A=nRT\ln 2\)</p>
+<p id="kv-explain" aria-live="polite"></p></div>
+</div>
+<div id="kv-nav" data-no-advance><button>热机</button><button>判断</button><button>定律</button><button>膨胀</button></div>
+<div id="kv-foot"><p>工质每循环回到初态，内能变化为零。这里用 \(A\) 表示热机对外做的净功。</p>
+<p>先检查能量收支，再想一想，能量守恒能否保证这台热机可以运行。</p>
+<p>第一定律要求能量守恒。第二定律进一步限制了热量转化为功的条件。</p>
+<p>若沿原路等温压缩回初态，就要消耗同样多的功。整个循环的净功为零。</p></div>
+<div id="kv-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">精简课件第70、71、73页。图为能流示意，箭头宽度不编码数值。示例可取高温热源600 K、低温热源300 K。先让学生检验工质是否复原，再查外界有无其他变化。等温膨胀只计体积功，体积加倍、压强减半，属于非循环过程。末步按钮切换两张状态图，初态按钮用于复位，不代表无代价地压缩。</aside>
 </section></div></div>
 <script type="module" src="./coffee.js"></script></body></html>
