@@ -1,17 +1,92 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-wuli-startup>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>牛顿运动定律的适用范围 · 悟理</title>
-  <link rel="stylesheet" href="../dynamics/dynamics.css">
+  <title>2.4 牛顿运动定律的适用范围 · 悟理</title>
+  <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="../../../shared/themes/optics.css">
+  <link rel="stylesheet" href="./polar.css">
 </head>
-<body class="pending">
-  <main>
-    <p class="kicker">第二章　/　§ 2.4</p>
-    <h1>牛顿运动定律的适用范围</h1>
-    <p>本节课件待发布</p>
-    <a href="../dynamics/index.html">← 返回第二章目录</a>
-  </main>
+<body class="dark-slide">
+<a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
+<div class="reveal"><div class="slides">
+<section id="dyn-2-4-01" data-background-color="#070f21" aria-label="地面是惯性系吗？">
+  <div class="polar" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <svg id="po-art" viewBox="0 0 800 900" role="img" aria-label="从北极上方俯视。金色刻度盘固定在地面，蓝色直线标示傅科摆的摆动方向。">
+      <defs>
+        <radialGradient id="po-night">
+          <stop stop-color="#134363"/><stop offset=".73" stop-color="#0a203f"/><stop offset="1" stop-color="#070f21"/>
+        </radialGradient>
+        <linearGradient id="po-metal" x2=".87" y2="1">
+          <stop stop-color="#886034"/><stop offset=".21" stop-color="#ffe4a4"/><stop offset=".45" stop-color="#985527"/>
+          <stop offset=".72" stop-color="#ffd68a"/><stop offset="1" stop-color="#ac7640"/>
+        </linearGradient>
+        <radialGradient id="po-sphere" cx=".29" cy=".27" r=".79">
+          <stop stop-color="#fffde4"/><stop offset=".17" stop-color="#ffe393"/><stop offset=".6" stop-color="#bb632c"/>
+          <stop offset=".86" stop-color="#642e1e"/><stop offset="1" stop-color="#ffbf61"/>
+        </radialGradient>
+        <radialGradient id="po-halo">
+          <stop stop-color="#77edff" stop-opacity=".8"/><stop offset="1" stop-color="#34ddff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g transform="translate(402 400)">
+        <circle r="466" fill="url(#po-night)"/>
+        <g id="po-sky"></g>
+        <g id="po-dial"></g>
+        <g id="po-arc"></g>
+        <g id="po-plane">
+          <path d="M0 -252V252" stroke="#71e6ff" opacity=".19" stroke-width="13"/>
+          <path d="M0 -252V252" stroke="#98f6ff" stroke-width="5"/>
+          <circle cy="-245" r="26" fill="url(#po-halo)"/><circle cy="245" r="26" fill="url(#po-halo)"/>
+          <circle cy="-245" r="7" fill="white"/><circle cy="245" r="7" fill="white"/>
+          <circle r="8" fill="#081a2d" stroke="#88efff" stroke-width="3"/>
+          <g id="po-ball"><circle cy="7" r="30" opacity=".36"/><circle r="29" fill="url(#po-sphere)" stroke="#ffda89" stroke-width="1.5"/></g>
+        </g>
+      </g>
+    </svg>
+    <div id="po-controls" data-no-advance data-prevent-swipe>
+      <button id="po-play">演示</button>
+      <input id="po-time" aria-label="经过的恒星时数" type="range" min="0" max="6" step="0.1" value="0">
+      <button id="po-zero">复位</button>
+    </div>
+    <div id="po-note">计时对应地球自转，摆球往复仅作示意。</div>
+    <div class="po-copy">
+      <div id="po-tag">§ 2.4　牛顿运动定律的适用范围</div>
+      <h2 id="po-title">地面是惯性系吗？</h2>
+      <div id="po-legend"><span>地面刻度盘</span><span>摆动方向</span></div>
+      <div class="po-step">
+        <h3 id="po-ask">在北极架起一座傅科摆</h3>
+        <p id="po-given">从北极上方俯视，摆球沿蓝线往复。<br>初始时，摆动方向对准金色标记。</p>
+        <p id="po-q">过几个小时，站在地面上看，<br>摆动方向还对着原来的标记吗？</p>
+      </div>
+      <div class="po-step">
+        <h3 id="po-star">让视线相对远方恒星固定</h3>
+        <p id="po-ideal">理想小角度摆动中，重力和拉力<br>都在摆面内，摆面方向保持不变。</p>
+        <p id="po-earth">地球自西向东转。从北极上方看，<br>金色刻度盘逆时针转动。</p>
+      </div>
+      <div class="po-step">
+        <h3 id="po-ground">现在，随地面一起转</h3>
+        <p id="po-same">金色标记固定在眼前。相对地面，<br>摆动方向却在顺时针偏转。</p>
+        <p id="po-rule">地面随地球自转，严格说是非惯性系。<br>要解释摆面偏转，就得计入自转。</p>
+      </div>
+      <div class="po-step">
+        <h3 id="po-test">多大的偏差可以忽略？</h3>
+        <p id="po-scale">在北极，摆面相对地面每恒星小时转<br>\(15^\circ\)，而 \(10\,\mathrm s\) 内只偏转约 \(0.042^\circ\)。</p>
+        <p id="po-answer">当自转等影响小于允许误差时，<br>可把地面近似看作惯性系。</p>
+      </div>
+      <div id="po-views" data-no-advance>
+        <button>相对恒星</button><button>相对地面</button>
+      </div>
+      <div id="po-readout"></div>
+    </div>
+  </div>
+</section>
+</div></div>
+<script type="module" src="./polar.js"></script>
 </body>
 </html>

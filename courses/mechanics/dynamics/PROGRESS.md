@@ -1,6 +1,6 @@
 # 第二章 牛顿运动定律
 
-首页与目录已建立。§2.1 已接入放映，P01 为气垫桌思想实验。§2.2、§2.3 已接入放映，§2.4 待发布。节名依据吴百诗主编《大学物理》彩色版修订本 B 上册目录，第 26、29、33、38 页。
+首页与目录已建立。§2.1 已接入放映，P01 为气垫桌思想实验。§2.2、§2.3、§2.4 已接入放映。节名依据吴百诗主编《大学物理》彩色版修订本 B 上册目录，第 26、29、33、38 页。
 
 ## 目录思想实验
 
@@ -396,3 +396,10 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 先预测压力是否超过整链重力。落盘期间 ℓ = gt²/2 − h，N/(mg) = (3ℓ+2h)/L。若 h > 0，初次接触时就有速度，读数由零跃至 2h/L。全部落完前的左极限为 3 + 2h/L，落完后为 1，虚线表示切换，不能把过程公式外推到完全静止的状态。
 - 播放按 8 倍慢放，L = 1 m，g = 9.8 m/s²，横轴为真实时间。滑杆可停在最后一环到达前后，末步可比较三种高度。链环只表示连续链的分段，曲线和数字均由连续模型算出。追问“高度加倍，峰值也加倍吗？”引导区分初始高度与链本身的长度。
 - 对照[落链视频](https://www.youtube.com/watch?v=OufI0NBIx4w)和[交互实验](https://sandboxphysics.com/labs/falling-chain-scale/)，将预测、放慢和切换高度结合。参阅[真实链条的落秤实验研究](https://arxiv.org/abs/1005.2887)，真实链条的弯曲与张力可能使自由落体假设失效。参考[科学博物馆的黄铜秤盘](https://collection.sciencemuseumgroup.org.uk/objects/co8633724/weighing-scales-in-box-scales-weighing-device)与[阿博特的运动摄影](https://www.moma.org/momaorg/shared/pdfs/docs/press_archives/3241/releases/MOMA_1964_0028_1964-05-25.pdf)，图形和动画由本节原创绘制。
+
+## §2.4 P01　地面是惯性系吗？
+
+- 吴百诗上册第 38 页 §2.4.1，原课件第 89–91 页。回扣 §2.1 中常用的地面惯性系近似。从北极上方俯视，初始摆向与地面零刻度对齐。先请学生预测，再依次固定远星、固定地面。在两个讲解步骤间切换保留时刻，首尾两步也可以自由选择参照系。金色扇形表示相对偏角，摆动方向为无向直线，本页演示限制在四分之一转。
+- 忽略公转等影响，以相对远星不转的地心系为近似惯性系。理想小角度摆动，悬点无扭矩干扰，初速度在初始竖直摆面内。地球逆时针自转，摆面相对北极地面顺时针偏转。一个恒星日约 86164 s，六个恒星小时对应 90°。10 s 的方位变化约 0.0418°。此为北极特例，不能直接用于其他纬度。摆球相位只作示意，星点不对应真实天区。
+- 追问“若实验允许 0.1° 的方向误差，10 s 与 3 个恒星小时能做相同近似吗？”地面是否可视作惯性系要结合具体运动、时空尺度和测量精度。接下来用平动加速系中的物体进一步辨析合力与加速度。
+- [亚利桑那州立大学演示](https://pirt.asu.edu/demos/1E20.10)、[达姆施塔特工业大学的傅科摆](https://www.physik.tu-darmstadt.de/der_fachbereich/ueber_den_fachbereich_physik/kunst_am_fachbereich_physik/foucoultpendel/index.en.jsp)、[交互视角演示](https://clickdeeper.com/concept/foucault-pendulum)用于核对运动和观察方式。参考[巴黎先贤祠教学图册](https://www.paris-pantheon.fr/enseignants/ressources-pedagogiques/documents/dossier-thematique-les-scientifiques-au-pantheon#page=13)及 [MoMA 藏 1906 年星图](https://www.moma.org/collection/works/51636)。星空、刻度、摆球与动画均由本节原创绘制。
