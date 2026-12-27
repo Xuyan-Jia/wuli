@@ -1,0 +1,26 @@
+.wedge {position:absolute;inset:0;background:#0b1729;color:#f3f3e9;font:40px/1.53 "Noto Serif CJK SC",serif}
+.wg-copy {position:absolute;top:53px;left:67px;width:735px}
+#wg-tag {font:27px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:4px;color:#a5c6dc}
+.reveal #wg-title {font:700 74px/1.45 "Noto Serif CJK SC",serif;letter-spacing:5px;margin:10px 0 22px}
+.reveal .wg-step h3 {font:700 46px/1.45 "Noto Serif CJK SC",serif;color:#ffc171}
+.wg-step {display:none}
+.wedge[data-step="0"] .wg-step:nth-child(3),
+.wedge[data-step="1"] .wg-step:nth-child(4),
+.wedge[data-step="2"] .wg-step:nth-child(5),
+.wedge[data-step="3"] .wg-step:nth-child(6),
+.wedge[data-step="4"] .wg-step:nth-child(7) {display:block}
+.wg-step p {margin:26px 0}
+.wg-step p:last-child {margin-bottom:0}
+#wg-sum,#wg-view,#wg-projection,#wg-balance,#wg-ar,#wg-result {color:#81f4eb}
+#wg-ae {color:#ffc171}
+.wedge[data-step="3"] p {margin:12px 0}
+#wg-art {position:absolute;left:804px;top:0;width:790px;height:690px}
+#wg-art text {font:italic 44px KaTeX_Math,serif;text-anchor:middle}
+#wg-caption {position:absolute;left:805px;width:775px;top:681px;text-align:center;font-size:40px;color:#f9d492}
+.wg-switch,.wg-controls,.wg-mass {display:flex;align-items:center;gap:28px}
+.wg-controls {position:absolute;left:880px;top:765px}
+.wedge button {font:40px/1.5 "Noto Serif CJK SC",serif;border:2px solid #6ec7ca;background:#0e2537;color:#b8fff7;cursor:pointer;padding:3px 22px;border-radius:5px}
+.wedge button[aria-pressed=true],.wedge button:hover {color:#0b1729;background:#90eee6}
+.wedge input {cursor:ew-resize;accent-color:#ffc171;width:320px}
+#wg-number {font:45px KaTeX_Main,serif}
+.wg-mass {margin:40px 0}
