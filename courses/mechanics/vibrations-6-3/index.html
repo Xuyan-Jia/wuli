@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./decay.css">
   <link rel="stylesheet" href="./forces.css">
   <link rel="stylesheet" href="./envelope.css">
+  <link rel="stylesheet" href="./meters.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -210,6 +211,45 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 124 页图 6.17、式（6.24）和（6.25），参考课件第 62 页。取 A 正，n 为阻尼因子。代换后 u 做简谐振动；x 不严格周期重复。前三步取 ω²=π²+1/16，n=0.25 每秒，ω′=π rad/s。第四步保持 A、φ、ω 不变，改变 n，初速度也随之改变。第二、三步虚线是正负包络，位移与包络相切处一般并非位移极值。零点箭头仅示运动方向；用同向过零测量衰减振动的周期，经过一周，速度乘以 exp(−nT′)。</aside>
+</section>
+<section id="mv-6-3-04" data-background-color="#102833" data-beat="0">
+  <header>§ 6.3　阻尼振动和受迫振动简介　 /　阻尼的三种情形</header>
+  <h1>阻尼越大，指针回零越快吗？</h1>
+  <div id="mt-law">\(\ddot x+2n\dot x+\omega^2x=0\)</div>
+  <div id="mt-bench">
+    <div><h2>欠阻尼　\(n&lt;\omega\)</h2><svg viewBox="0 0 480 350" aria-label="欠阻尼指针及相对偏角随时间的变化"></svg></div>
+    <div><h2>临界阻尼　\(n=\omega\)</h2><svg viewBox="0 0 480 350" aria-label="临界阻尼指针及相对偏角随时间的变化"></svg></div>
+    <div><h2>过阻尼　\(n&gt;\omega\)</h2><svg viewBox="0 0 480 350" aria-label="过阻尼指针及相对偏角随时间的变化"></svg></div>
+  </div>
+  <div id="mt-tools" data-no-advance>
+    <button id="mt-run">继续</button>
+    <input type="range" min="0" max="1200" step="1" id="mt-clock" aria-label="公共时间，单位为百分之一秒">
+    <output id="mt-time"></output>
+    <button id="mt-back">复位</button>
+    <span>\(\omega=1\,\mathrm{rad/s}\)</span>
+  </div>
+  <div id="mt-copy">
+    <div>
+      <h2>同一初始偏角，静止释放</h2>
+      <p>以偏角为 \(x\)，向右为正。表盘和曲线都显示 \(x/x_0\)。<br>只改变阻尼，哪根指针会越过零点？</p>
+    </div>
+    <div>
+      <h2>为什么只有左边的指针来回摆动？</h2>
+      <p>令 \(x=e^{rt}\)，特征根为 \(r=-n\pm\sqrt{n^2-\omega^2}\)。<br>欠阻尼时根有虚部，解中有振荡项。其余两种情形的根都是实数。</p>
+    </div>
+    <div>
+      <h2>不越过零点，谁先到达绿色刻线（初始偏角的 5%）？</h2>
+      <p>临界阻尼时，\(x/x_0=(1+\omega t)e^{-\omega t}\)。本例中过阻尼的指针回落更慢。</p>
+      <div id="mt-jump" data-no-advance><button id="mt-fast"></button><button id="mt-slow"></button></div>
+    </div>
+    <div>
+      <h2>给仪表和弹簧门选阻尼</h2>
+      <div id="mt-choice" data-no-advance><button data-usage="0">指针仪表</button><button data-usage="1">弹簧门</button></div>
+      <p id="mt-why"></p>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">教材第 124–125 页、原课件第 63 页。三只线性指针模型的固有角频率相同，初始正偏角 x₀ 相同、初速度为零，阻尼比依次为 0.2、1、2。图下曲线横轴为时间，范围 0–12 秒，纵轴与表盘均为相对偏角。先复位再播放。欠阻尼有共轭复根，临界阻尼有重根，过阻尼有两个不同的负实根。非振荡并不保证任意初速度下都不会越过零点。临界与过阻尼在本初态下渐近回零，5% 是示例读数阈值，不是到达零点所需时间。实际闭门器还要考虑限位、流量调节等因素。</aside>
 </section>
 </div></div>
 <script type="module" src="./lesson.js"></script>

@@ -1,0 +1,30 @@
+#mv-6-3-04{--song:"Songti SC","Noto Serif CJK SC",serif;background:linear-gradient(145deg,#183746,#0a1c29 85%);color:#fff5df;font:40px/1.42 Georgia,"Times New Roman",var(--song)}
+#mv-6-3-04 header{position:absolute;top:37px;left:64px;color:#aed2d6;letter-spacing:3px;font-size:29px}
+#mv-6-3-04 h1{position:absolute;left:60px;top:79px;font:700 64px/1.3 var(--song)}
+#mt-law{position:absolute;right:72px;top:87px;font-size:44px;color:#bfeadf}
+#mt-bench{position:absolute;top:166px;left:60px;width:1480px;display:flex;justify-content:space-between}
+#mt-bench>div{width:480px}
+#mt-bench h2,#mt-copy h2{font:700 41px/1.34 var(--song)}
+#mt-bench h2{text-align:center;color:#ffbe94}
+#mt-bench>div:nth-child(2) h2{color:#88e7d0}
+#mt-bench>div:nth-child(3) h2{color:#accfff}
+#mt-bench svg{display:block;width:480px;height:350px;margin-top:8px;font:34px Georgia,"Times New Roman",serif;text-anchor:middle}
+#mt-tools,#mt-choice,#mt-jump{display:flex;gap:23px;align-items:center}
+#mt-tools{position:absolute;left:69px;top:590px;width:1460px}
+#mt-tools span:last-child{margin-left:auto}
+#mt-clock{width:650px;cursor:pointer;accent-color:#ffcc8c}
+#mt-time{width:155px;text-align:center;color:#ffdb98}
+#mv-6-3-04 button{font:40px/1.3 Georgia,var(--song);padding:0 18px;background:none;border:2px solid #91b5bf;color:#fff6dd;cursor:pointer}
+#mv-6-3-04 button:hover,#mv-6-3-04 button[aria-pressed=true]{background:#ffd18a;border-color:#ffd18a;color:#102536}
+#mt-copy{position:absolute;left:64px;top:658px;width:1472px;border-top:1px solid #6b919b;padding-top:13px}
+#mt-copy>div{display:none}
+#mv-6-3-04[data-beat="0"] #mt-copy>div:first-child,
+#mv-6-3-04[data-beat="1"] #mt-copy>div:nth-child(2),
+#mv-6-3-04[data-beat="2"] #mt-copy>div:nth-child(3),
+#mv-6-3-04[data-beat="3"] #mt-copy>div:nth-child(4){display:block}
+#mt-copy h2{color:#ffda97;margin-bottom:8px}
+#mt-jump{margin-top:9px}
+#mt-choice{position:absolute;right:0;top:12px}
+#mt-why{margin-top:23px}
+#mt-bench .mt-target{display:none}
+#mv-6-3-04[data-beat="2"] .mt-target{display:block}
