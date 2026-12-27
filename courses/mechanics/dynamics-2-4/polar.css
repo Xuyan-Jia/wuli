@@ -1,0 +1,25 @@
+.polar {position:absolute;inset:0;background:#070f21;color:#faf1da;font:40px/1.52 "Noto Serif CJK SC",serif}
+#po-art {position:absolute;left:0;top:0;width:800px;height:900px}
+#po-art text {font:33px KaTeX_Main,serif;text-anchor:middle;fill:#ffe2a9}
+.po-copy {position:absolute;left:815px;top:58px;width:770px}
+#po-tag {color:#adc6d7;letter-spacing:4px;font:28px/1.45 "Noto Sans CJK SC",sans-serif}
+.reveal #po-title {font:700 75px/1.48 "Noto Serif CJK SC",serif;letter-spacing:4px;margin:12px 0 19px;color:#fff3d6}
+#po-legend {display:flex;align-items:center;gap:65px;color:#ffcf82}
+#po-legend span::before {content:'';display:inline-block;border-left:13px solid transparent;border-right:13px solid transparent;border-top:23px solid #ffcc72;margin:0 17px 6px 0}
+#po-legend span+span {color:#88e9ff}
+#po-legend span+span::before {border:0;width:45px;height:5px;background:#88e9ff;margin-bottom:13px}
+.po-step {display:none;margin-top:27px}
+.polar[data-step="0"] .po-step:nth-child(4),
+.polar[data-step="1"] .po-step:nth-child(5),
+.polar[data-step="2"] .po-step:nth-child(6),
+.polar[data-step="3"] .po-step:nth-child(7) {display:block}
+.reveal .po-step h3 {font:700 42px/1.45 "Noto Serif CJK SC",serif;color:#ffce81}
+.po-step p {margin:17px 0}
+#po-controls,#po-views {display:flex;align-items:center;gap:25px}
+#po-controls {position:absolute;left:61px;top:765px}
+#po-views {position:absolute;top:646px}
+#po-time {width:345px;accent-color:#ffca72;cursor:ew-resize}
+.polar button {border:2px solid #8bbed1;color:#adefff;background:#0c1d32;border-radius:6px;padding:2px 20px;font:40px/1.5 "Noto Serif CJK SC",serif;cursor:pointer}
+.polar button[aria-pressed=true],.polar button:hover {background:#99e9f8;color:#0a1b2e}
+#po-readout {position:absolute;top:733px;color:#b9e8fa;font:40px/1.45 KaTeX_Main,"Noto Serif CJK SC",serif}
+#po-note {position:absolute;top:850px;left:0;width:800px;text-align:center;color:#a8c0d5;font:28px/1.35 "Noto Sans CJK SC",sans-serif}
