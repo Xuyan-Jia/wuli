@@ -389,3 +389,10 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 由 p_y = λxv 得 F = λxg + λxa + λv²。最后一项是单位时间新提起的质量 λv 乘以速度变化 v。只有从 x = 0 静止开始且加速度恒定时，才可代入 v² = 2ax 得 λx(g + 3a)。
 - 前四步可拖动、暂停和重放。以 4 m/s² 匀加速，六倍慢放至 0.90 m，链环为连续柔链示意，箭头 F 标方向。末步固定 x = 0.50 m、v = 2 m/s，切换两次独立实验，力箭头和各分项条长分别按比例绘制。匀速实验需有此前的启动阶段，不能把 a = 0 代入静止起步的特解。切换前先请学生预测哪个条形会消失。
 - 参考[剑桥工程力学提链例题](https://www3.eng.cam.ac.uk/~hemh1/teaching/Part_IA_Mechanics_4_Dynamics_FILLED_IN.pdf#page=32)、[链条喷泉实验视频](https://www.youtube.com/watch?v=S5a8wUu1YjQ)和[落链测力交互实验](https://sandboxphysics.com/labs/falling-chain-scale/)，将力的分项比较用于本页。金属质感与悬链构图参考[大都会博物馆藏金链](https://www.metmuseum.org/art/collection/search/453186)和[Ruth Asawa的悬挂雕塑](https://www.moma.org/collection/works/216304)。图形、动画与交互均由本节原创实现。
+
+## §2.3 P12　落在秤上的链条
+
+- 对应原课件第 85–88 页，与 P11 的起链对照。选整条均匀柔链，取向下为正；空中段自由落体，落盘即停，无反弹，忽略堆积高度和秤的响应时间。地面对链的支持力与链对盘的压力大小相同。演示为理想模型，不是实测曲线。
+- 先预测压力是否超过整链重力。落盘期间 ℓ = gt²/2 − h，N/(mg) = (3ℓ+2h)/L。若 h > 0，初次接触时就有速度，读数由零跃至 2h/L。全部落完前的左极限为 3 + 2h/L，落完后为 1，虚线表示切换，不能把过程公式外推到完全静止的状态。
+- 播放按 8 倍慢放，L = 1 m，g = 9.8 m/s²，横轴为真实时间。滑杆可停在最后一环到达前后，末步可比较三种高度。链环只表示连续链的分段，曲线和数字均由连续模型算出。追问“高度加倍，峰值也加倍吗？”引导区分初始高度与链本身的长度。
+- 对照[落链视频](https://www.youtube.com/watch?v=OufI0NBIx4w)和[交互实验](https://sandboxphysics.com/labs/falling-chain-scale/)，将预测、放慢和切换高度结合。参阅[真实链条的落秤实验研究](https://arxiv.org/abs/1005.2887)，真实链条的弯曲与张力可能使自由落体假设失效。参考[科学博物馆的黄铜秤盘](https://collection.sciencemuseumgroup.org.uk/objects/co8633724/weighing-scales-in-box-scales-weighing-device)与[阿博特的运动摄影](https://www.moma.org/momaorg/shared/pdfs/docs/press_archives/3241/releases/MOMA_1964_0028_1964-05-25.pdf)，图形和动画由本节原创绘制。
