@@ -1,3 +1,4 @@
+import {mountPhasor} from './phasor.js';
 import {mountResponse} from './response.js';
 import {mountDriver} from './driver.js';
 import {mountMeters} from './meters.js';
@@ -76,4 +77,5 @@ mountEnvelope(deck);
 mountMeters(deck);
 mountDriver(deck);
 mountResponse(deck);
+mountPhasor(deck);
 document.documentElement.removeAttribute('data-wuli-startup');
