@@ -1,3 +1,4 @@
+import {mountResponse} from './response.js';
 import {mountDriver} from './driver.js';
 import {mountMeters} from './meters.js';
 import {mountEnvelope} from './envelope.js';
@@ -74,4 +75,5 @@ mountForces(deck);
 mountEnvelope(deck);
 mountMeters(deck);
 mountDriver(deck);
+mountResponse(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

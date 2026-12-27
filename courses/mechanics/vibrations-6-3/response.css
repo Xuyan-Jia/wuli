@@ -1,0 +1,20 @@
+#mv-6-3-06{--song:"Songti SC","Noto Serif CJK SC",serif;background:radial-gradient(ellipse at 16% 28%,#213d51,#0c1b2c 72%);color:#fff5e3;font:40px/1.44 Georgia,"Times New Roman",var(--song)}
+#mv-6-3-06 header{position:absolute;top:36px;left:65px;letter-spacing:3px;font-size:29px;color:#b0d3d9}
+#mv-6-3-06 h1{position:absolute;top:78px;left:60px;font:700 62px/1.35 var(--song)}
+#rs-law{position:absolute;top:82px;right:68px;color:#ffa68e;font-size:45px}
+#mv-6-3-06 #rs-plot{position:absolute;left:50px;top:161px;width:1500px;height:435px;fill:#c7dfeb;font:36px Georgia,"Times New Roman",var(--song)}
+#rs-panel{position:absolute;top:605px;left:64px;width:1472px;border-top:1px solid #6b899a;padding-top:17px}
+#rs-panel>div{display:none;grid-template-columns:732px 732px;gap:8px}
+#mv-6-3-06[data-beat="0"] #rs-panel>div:first-child,
+#mv-6-3-06[data-beat="1"] #rs-panel>div:nth-child(2),
+#mv-6-3-06[data-beat="2"] #rs-panel>div:nth-child(3),
+#mv-6-3-06[data-beat="3"] #rs-panel>div:nth-child(4){display:grid}
+#rs-panel h2{font:700 43px/1.42 var(--song);color:#ffdb99}
+#rs-panel p,#rs-panel [data-no-advance]{margin-top:14px}
+#rs-panel [data-no-advance]{display:flex;align-items:center;gap:25px}
+#rs-panel .rs-a{color:#ffd18d}
+#rs-panel .rs-b{color:#9cd5ff}
+#rs-panel .rs-c{color:#83ecd4}
+#rs-panel button{font:40px/1.4 Georgia,var(--song);background:none;color:#fff6de;border:2px solid #93b3bd;padding:0 19px;cursor:pointer}
+#rs-panel button:hover,#rs-panel button[aria-pressed=true]{color:#162a37;background:#ffd18d;border-color:#ffd18d}
+#rs-time{width:370px;accent-color:#ffd18d;cursor:pointer}
