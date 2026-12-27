@@ -1,0 +1,40 @@
+#th-8-10-02{background:#203943;color:#fff5df;font:38px/1.52 "Noto Serif CJK SC",serif}
+#ve-tag,#ve-title,#ve-plot,#ve-copy,#ve-nav,#ve-foot{position:absolute;left:82px}
+#ve-tag{top:49px;font-size:30px;letter-spacing:3px;color:#a9ded5}
+#th-8-10-02 h1{top:103px;font:600 58px/1.32 "Noto Serif CJK SC",serif}
+#ve-plot{top:222px;width:745px;font-family:KaTeX_Main,"Noto Serif CJK SC",serif}
+#ve-copy{left:850px;top:225px;width:680px}
+#th-8-10-02 h2{font:600 43px/1.45 "Noto Serif CJK SC",serif;color:#ffbf70}
+#ve-copy p,#ve-switch{margin-top:24px}
+#ve-copy .eq{font-size:41px;color:#acede3}
+#ve-nav,#ve-switch{display:flex;gap:18px}
+#ve-nav{top:730px;left:129px}
+#th-8-10-02 button{background:transparent;border:2px solid #97c3c3;border-radius:5px;padding:6px 24px;color:#fff5df;font:33px/1.35 system-ui;cursor:pointer}
+#th-8-10-02 button[aria-pressed=true]{background:#a8e2d8;color:#102e3c}
+#th-8-10-02 button:hover{outline:2px solid #ffbf70;outline-offset:3px}
+#ve-foot{top:807px;font-size:34px}
+#ve-steps,#ve-copy>div,#ve-foot p{display:none}
+#ve-pick{display:flex;gap:18px;margin-top:24px}
+#ve-hint{color:#ffdb99;font-size:34px}
+#ve-copy p{margin-top:20px}
+#ve-nav{left:104px;top:740px}
+#ve-plot{width:730px}
+#ve-foot{font-size:33px}
+#th-8-10-02 #ve-copy .eq{font-size:38px}
+#th-8-10-02[data-frame="0"] :is(#ve-copy>div,#ve-foot p):nth-child(1){display:block}
+#th-8-10-02[data-frame="1"] :is(#ve-copy>div,#ve-foot p):nth-child(2){display:block}
+#th-8-10-02[data-frame="2"] :is(#ve-copy>div,#ve-foot p):nth-child(3){display:block}
+#th-8-10-02[data-frame="3"] :is(#ve-copy>div,#ve-foot p):nth-child(4){display:block}
+
+#th-8-10-02[data-frame="2"] #ve-copy p{margin-top:15px}
+#ve-switch{margin-top:16px}
+
+
+#ve-plot{overflow:hidden}
+#ve-copy p{margin-top:15px}
+#ve-replay,#ve-track{margin-top:24px}
+#ve-slide{width:100%;margin:0;height:36px;accent-color:#ffd18e;cursor:ew-resize}
+#ve-track div{display:flex;justify-content:space-between;font-size:31px}
+#ve-copy #ve-hint{font-size:33px}
+#ve-nav{top:733px}
+#ve-foot{top:806px}

@@ -44,3 +44,6 @@ toggle.forEach((b,i)=>b.onclick=()=>{b.blur();model(i)});
 nav.forEach((b,i)=>b.onclick=()=>{b.blur();deck.slide(deck.getIndices(root).h,0,i-1);sync()});
 for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
 sync();
+
+import {bindVacuum} from "./vacuum.js";
+bindVacuum(deck);

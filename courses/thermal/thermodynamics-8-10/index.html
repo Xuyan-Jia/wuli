@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./stroke.css"></head>
+<link rel="stylesheet" href="./stroke.css"><link rel="stylesheet" href="./vacuum.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-10-01" data-frame="0">
@@ -71,4 +71,65 @@
 <div id="st-nav" data-no-advance><button>预测</button><button>压缩</button><button>回程</button><button>判据</button></div>
 <div id="st-steps" aria-hidden="true"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">原课件第74–76页。系统取气体，判断整个操作还须考察活塞、热源和驱动装置。忽略静摩擦、活塞动能变化以及其他耗散，等温传热在无限小温差极限下进行。气体两程的体积功抵消，滑动摩擦力对活塞的功不抵消。若可无其他代价地消除耗散，就能只从单一热源吸热并全部转化为功。粒子只示意密度，滑块回看预设过程。</aside>
+</section>
+<section id="th-8-10-02" data-frame="0">
+<div id="ve-tag">§ 8.10　可逆与不可逆过程　 /　自由膨胀</div>
+<h1 id="ve-title">气体压回去了，外界也能复原吗？</h1>
+<svg id="ve-plot" viewBox="0 0 800 520" role="img" aria-label="理想气体从左半室自由膨胀，再用活塞等温压回。下方显示外界累计输入功和热源累计吸热。">
+<defs>
+<pattern id="ve-edge" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="10" height="10" fill="#957044"/><path d="M0 0V10" stroke="#ffdf9a" stroke-width="4"/></pattern>
+<linearGradient id="ve-brass" x2="0" y2="1"><stop stop-color="#91623b"/><stop offset=".3" stop-color="#ffe6a9"/><stop offset="1" stop-color="#b77943"/></linearGradient>
+<radialGradient id="ve-field"><stop stop-color="#205765"/><stop offset="1" stop-color="#13323f"/></radialGradient>
+</defs>
+<rect width="800" height="520" fill="#102935" rx="8"/>
+<text id="ve-state" x="400" y="58" text-anchor="middle" fill="#fff1cb" font-size="39"/>
+<rect x="54" y="95" width="660" height="210" fill="url(#ve-field)"/>
+<g id="ve-dots" fill="#b6f5e2"/>
+<path d="M735 85H44V315H735" stroke="url(#ve-edge)" stroke-width="19" fill="none"/>
+<path d="M384 95V305" stroke="#fff4cc" stroke-dasharray="7 9" stroke-width="2" opacity=".5"/>
+<g id="ve-wall"><path d="M384 92V308" stroke="#ffd493" stroke-width="11"/><text x="550" y="214" text-anchor="middle" font-size="43" fill="#b0d9db">真空</text></g>
+<g id="ve-piston">
+<rect x="20" y="189" width="380" height="22" fill="url(#ve-brass)"/>
+<rect width="34" y="95" height="210" fill="url(#ve-brass)"/>
+<path d="M9 97V303M24 97V303" stroke="#78532d" stroke-width="4"/>
+</g>
+<g id="ve-arrows"><path id="ve-push" d="M180 139H65V125L34 149 65 173V159H180Z" fill="#ffda80"/><path d="M190 305V335H177L205 363 233 335H220V305Z" fill="#ff9b6f"/></g>
+<g text-anchor="middle" font-size="33">
+<text x="205" y="411" fill="#ffb58a">热源累计吸热</text>
+<text x="600" y="411" fill="#ffde92">外界累计做功</text>
+<path d="M400 380V500" stroke="#50828a" stroke-width="2"/>
+<text id="ve-heat" x="205" y="483" font-size="55" fill="#ffb58a"/>
+<text id="ve-work" x="600" y="483" font-size="55" fill="#ffde92"/>
+</g></svg>
+<div id="ve-copy">
+<div><h2>抽掉隔板，气体会降温吗？</h2>
+<p>1 mol 理想气体，初温 300 K。<br>气缸绝热，右半室为真空，<br>右端活塞锁定。</p>
+<p>气体充满两室并重新平衡后，<br>温度与原来相比会怎样？</p>
+<div id="ve-pick" data-no-advance><button>降低</button><button>不变</button><button>升高</button></div>
+<p id="ve-hint" aria-live="polite"></p></div>
+<div><h2>自由膨胀，初末温度相同</h2>
+<p>向真空膨胀，外压为零，气体不做功。气缸绝热，也没有热量交换。</p>
+<p class="eq">\(A=0,\quad Q=0,\quad\Delta E=0\)</p>
+<p>理想气体内能只取决于温度，<br>末温仍为 300 K。</p>
+<div id="ve-replay" data-no-advance><button>重看自由膨胀</button></div></div>
+<div><h2>让气体回到初态</h2>
+<p>接通 300 K 的恒温热源，<br>用无摩擦活塞可逆等温压缩。</p>
+<p class="eq">\(A_{\rm in}=nRT\ln\dfrac{2V_0}{V}\)</p>
+<p>拖动滑块，回看等温压缩过程。</p>
+<div id="ve-track" data-no-advance><input id="ve-slide" type="range" min="0" max="100" value="100" aria-label="活塞推入进度"><div><span>开始压缩</span><span>回到初态</span></div></div></div>
+<div><h2>气体复原了，外界呢？</h2>
+<div id="ve-switch" data-no-advance><button>膨胀前</button><button>压回后</button></div>
+<p>两次的温度、体积、压强都相同。<br>但外界付出的功变成了热源的内能。</p>
+<p class="eq">\(A_{\rm in}=nRT\ln 2\approx1.73\,\mathrm{kJ}\)</p>
+<p>如果只让热源把这笔热量全部变回功，就会违反开尔文表述。</p></div>
+</div>
+<div id="ve-nav" data-no-advance><button>预测</button><button>膨胀</button><button>压缩</button><button>比较</button></div>
+<div id="ve-foot">
+<p>隔板两侧容积各为 \(V_0\)。忽略移除隔板的功，图中粒子仅示意气体的分布。</p>
+<p>膨胀途中气体不处于平衡态，不能把它当成沿等温线进行的准静态膨胀。</p>
+<p>压缩时气体内能不变，外界做多少功，气体就向热源放出多少热量。</p>
+<p>气体回到了初态，外界却不能同时复原。因此，自由膨胀不可逆。</p>
+</div>
+<div id="ve-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">精简版第77页。A 为气体对外做功，压缩时 A_in=−A。滑块用于回看从 2V₀ 压到 V₀ 的各个平衡态。气体压回后可无代价插回隔板、复位活塞，忽略机械装置的损耗。若存在消除自由膨胀全部影响的逆过程，可将其接在从 V₀ 到 2V₀ 的可逆等温膨胀之后，构成单热源取热全做功的循环。动画为无相互作用粒子在刚壁间的弹性反射示意，不用于模拟碰撞弛豫时间。</aside>
 </section></div></div><script type="module" src="./stroke.js"></script></body></html>
