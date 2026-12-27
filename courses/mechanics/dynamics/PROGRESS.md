@@ -368,3 +368,10 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 原课件第 74–75 页。比较同一条均匀柔链由静止释放的三种初始垂长。理想光滑导向槽约束路径，忽略转弯段长度、重力和耗散。转弯处导向力改变速度方向，不能把下垂段重力直接说成整条链的矢量合力。对各微元沿切向列式再分段求和，转弯两侧张力大小相等，合并得到 a = gx/L。
 - 取 L = 1 m，g = 9.8 m/s²。按 x = L₀ cosh(t√(g/L)) 六倍慢放，表盘与数字读数给出物理速率。末步选择初始垂长后先显示对应的终态，重放可观察积分面积从零增长。可追问“如果 L₀ 恰为零会怎样？”理想静止解始终不动，不能把正垂长趋于零的末速极限当作该初值的实际离桌速率。
 - 对照[滑链讲解视频](https://www.youtube.com/watch?v=d5NJUhPoWOg)、[桌边滑链的数值模拟](https://content.wolfram.com/sites/19/2011/02/Vrbik_Chain.pdf)和[休斯敦大学机械课](https://engines.egr.uh.edu/episode/332)，将理想导向条件写入题面。链环与金属色参考[大都会艺术博物馆藏项链](https://www.metmuseum.org/art/collection/search/156243)，悬挂构图参考 [MoMA 动态雕塑观察卡](https://www.moma.org/momaorg/shared/pdfs/docs/learn/ArtCard_MOVEMENT_CALDER.pdf)。链环为连续柔链的示意纹理，图形与动画均由本节独立绘制。
+
+## §2.3 P09　圆锥摆
+
+- 原课件第 78–79 页。先看轻绳扫出的锥面，追问“谁在改变速度方向？”切到过悬点、圆心与小球的竖直截面。金色和珊瑚色分别表示拉力、重力，青色为合力，不能再加一个向心力。正视图按同一比例绘出力的大小。
+- 由水平方向的牛顿第二定律消去非零的 sin θ，再用竖直平衡求 h。可先请学生猜换成更重的球会怎样。保持绳长与转速，拉力随质量成比例变化，夹角不变。
+- 末步可对照 0.71 和 0.70 转每秒。稳态解要求 h < l，等号对应零半径的极限。滑杆比较独立稳态，低于临界值只画静止参照，不模拟减速过渡。斜视图用正交投影，转动用四倍慢放，扇形细线表示绳在等相位间隔的位置。
+- 参考 [Tom Walsh 的 GeoGebra 圆锥摆](https://www.geogebra.org/m/CaWHRz98) 的视角切换和[课堂演示视频](https://www.youtube.com/watch?v=NfhGH68AVMs)的问题情境。黄铜摆球与锥面线束分别取意于[史密森尼圆锥摆钟](https://www.si.edu/object/clock-conical-pendulum%3Anmah_852096)和[加博的空间构成](https://chazen.wisc.edu/collection/21692/linear-construction-in-space-number-2/)。图形和交互均由本节原创，离线可用。

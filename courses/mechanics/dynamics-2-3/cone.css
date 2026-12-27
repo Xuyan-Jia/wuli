@@ -1,0 +1,22 @@
+.cone-lab {position:absolute;inset:0;background:radial-gradient(ellipse at 24% 51%,#19415b,transparent 48%),#101e35;color:#fff4de;font:40px/1.52 "Noto Serif CJK SC",serif}
+#cn-art {position:absolute;left:0;top:25px;width:780px;height:710px}
+#cn-art text {text-anchor:middle;font:italic 46px KaTeX_Math,serif}
+#cn-art .cn-caption {font:40px "Noto Serif CJK SC",serif}
+.cn-copy {position:absolute;left:783px;top:53px;width:810px}
+#cn-tag {font:27px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:4px;color:#9bd6e7}
+.reveal #cn-title {font:700 76px/1.4 "Noto Serif CJK SC",serif;letter-spacing:9px;margin:13px 0 23px}
+.reveal .cn-step h3 {font:700 44px/1.5 "Noto Serif CJK SC",serif;color:#ffcb85}
+.cn-step {display:none}
+.cone-lab[data-step="0"] .cn-step:nth-child(3),
+.cone-lab[data-step="1"] .cn-step:nth-child(4),
+.cone-lab[data-step="2"] .cn-step:nth-child(5),
+.cone-lab[data-step="3"] .cn-step:nth-child(6),
+.cone-lab[data-step="4"] .cn-step:nth-child(7) {display:block}
+.cn-step p {margin:30px 0}
+.cone-lab[data-step="3"] p,.cone-lab[data-step="4"] p {margin:19px 0}
+#cn-goal,#cn-balance,#cn-tension,#cn-angle,#cn-live,#cn-h {color:#87f1ec}
+#cn-controls {position:absolute;left:53px;top:754px;display:flex;gap:21px;align-items:center;font:40px/1.5 KaTeX_Main,"Noto Serif CJK SC",serif}
+#cn-play {border:2px solid #89c9cf;color:#aaffed;background:#123450;padding:2px 20px;border-radius:6px;font:inherit;cursor:pointer}
+#cn-play:hover {background:#235779}
+#cn-rate input {width:208px;accent-color:#ffcb85;cursor:ew-resize;vertical-align:middle}
+#cn-controls[hidden],#cn-rate[hidden] {display:none}
