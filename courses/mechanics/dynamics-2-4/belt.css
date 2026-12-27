@@ -1,0 +1,21 @@
+.belt-lab {position:absolute;inset:0;background:#f6efdc;color:#152e35;font:40px/1.5 "Noto Serif CJK SC",serif}
+#bt-art {position:absolute;top:0;left:0;width:790px;height:900px;background:#123139}
+#bt-art text {font:40px "Noto Sans CJK SC",sans-serif;fill:#fff2d2;text-anchor:middle;paint-order:stroke;stroke:#123139;stroke-width:6;stroke-linejoin:round}
+.bt-copy {position:absolute;left:836px;top:62px;width:753px}
+#bt-tag {font:27px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:3px;color:#446964}
+.reveal #bt-title {font:700 73px/1.46 "Noto Serif CJK SC",serif;color:#132e35;margin:18px 0 32px;letter-spacing:2px}
+.bt-page {display:none}
+.belt-lab[data-step="0"] .bt-page:nth-child(3),
+.belt-lab[data-step="1"] .bt-page:nth-child(4),
+.belt-lab[data-step="2"] .bt-page:nth-child(5),
+.belt-lab[data-step="3"] .bt-page:nth-child(6),
+.belt-lab[data-step="4"] .bt-page:nth-child(7) {display:block}
+.reveal .bt-page h3 {font:700 44px/1.48 "Noto Serif CJK SC",serif;color:#a9381a}
+.bt-page p {margin:24px 0}
+#bt-eq,#bt-ahead,#bt-key,#bt-vote {color:#00665b}
+#bt-choices,#bt-mode,#bt-controls {display:flex;gap:23px;align-items:center}
+#bt-controls {position:absolute;top:696px}
+#bt-time {width:360px;accent-color:#b33a16;cursor:ew-resize}
+.belt-lab:not(:is([data-step="3"],[data-step="4"])) #bt-controls {display:none}
+.belt-lab button {font:40px/1.5 "Noto Serif CJK SC",serif;padding:3px 22px;color:#14464b;background:none;border:2px solid #215458;border-radius:5px;cursor:pointer}
+.belt-lab button:is(:hover,[aria-pressed=true]) {color:#fff3d5;background:#14464b}

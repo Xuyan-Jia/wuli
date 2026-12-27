@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./rail.css">
   <link rel="stylesheet" href="./disc.css">
   <link rel="stylesheet" href="./meter.css">
+  <link rel="stylesheet" href="./belt.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -305,6 +306,54 @@
       <label for="mt-range">表壳加速度</label>
       <input id="mt-range" type="range" min="-4" max="4" step=".25" value="0" aria-label="表壳加速度，米每二次方秒">
       <output id="mt-value" for="mt-range"></output>
+    </div>
+  </div>
+</section>
+<section id="dyn-2-4-05" data-background-color="#f6efdc" aria-label="刹车时，安全带为什么会锁住？">
+  <div class="belt-lab" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <svg id="bt-art" role="img" aria-label="随车侧视。摆锤与向右伸出的锁爪共用转轴，摆锤前移时锁爪上抬，卡住卷轴上的棘轮。" viewBox="0 0 790 900"></svg>
+    <div class="bt-copy">
+      <div id="bt-tag">2.4　惯性力的应用　 /　摆锤式卷收器</div>
+      <h2 id="bt-title">安全带为何会锁住？</h2>
+      <div class="bt-page">
+        <h3 id="bt-ask">车头朝右，司机突然刹车。</h3>
+        <p id="bt-pivot">图中摆锤和锁爪连成一体，<br>可绕同一根轴转动。</p>
+        <p id="bt-vote">相对车厢，摆锤开始往哪边摆？</p>
+        <div id="bt-choices" data-no-advance><button>向左</button><button>不动</button><button>向右</button></div>
+      </div>
+      <div class="bt-page">
+        <h3 id="bt-road">从地面看，谁先慢下来？</h3>
+        <p id="bt-speed">刹车前，转轴和摆锤一起向右运动。<br>刹车刚开始，转轴随车减速。</p>
+        <p id="bt-lag">起摆瞬间，摆锤所受水平合力为零，<br>它仍以原来的速度向右运动。</p>
+        <p id="bt-ahead">于是，摆锤相对转轴向前摆。</p>
+      </div>
+      <div class="bt-page">
+        <h3 id="bt-frame">换到车内，摆锤为何前摆？</h3>
+        <p id="bt-direction">车向右行驶，加速度却向左。<br>在车厢系中，惯性力指向右方。</p>
+        <p id="bt-eq">\(\vec F_{\mathrm i}=-m\vec a_{\text{车}}\)</p>
+        <p id="bt-arm">起摆瞬间，重力的作用线通过转轴。<br>惯性力对轴的力矩使摆锤向前摆，<br>锁爪随之抬起。</p>
+      </div>
+      <div class="bt-page">
+        <h3 id="bt-lock">锁爪卡住，织带停止放出</h3>
+        <p id="bt-tooth">锁爪抵住棘齿，阻止卷轴沿放带<br>方向转动。织带绷紧后，对乘客<br>施加向后的拉力。</p>
+        <p id="bt-note">拖动滑块，找到锁爪与棘齿<br>刚好接触的那一刻。</p>
+      </div>
+      <div class="bt-page">
+        <h3 id="bt-compare">匀速行驶也会触发锁止吗？</h3>
+        <p id="bt-level">水平直路上，两次初速度相同。</p>
+        <div id="bt-mode" data-no-advance><button>匀速直行</button><button>制动</button></div>
+        <p id="bt-result" aria-live="polite"></p>
+        <p id="bt-key">这只摆锤感受的是车的加速度。</p>
+      </div>
+      <div id="bt-controls" data-no-advance>
+        <button id="bt-play">慢放</button>
+        <input id="bt-time" type="range" min="0" max="1000" value="1000" aria-label="制动或匀速演示进度">
+        <button id="bt-reset">复位</button>
+      </div>
     </div>
   </div>
 </section>
