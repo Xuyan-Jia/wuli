@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P10、§6.3 P01–P04 已制作。下一页进入 §6.3.2 受迫振动，教材第 125 页图 6.18、式（6.26）和原课件第 64 页。
+§6.1 P01–P24、§6.2 P01–P10、§6.3 P01–P05 已制作。下一页依据教材第 125 页式（6.27）和原课件第 65 页区分瞬态与稳态，研究稳态频率由谁决定。
 
 ## 对照资料
 
@@ -273,3 +273,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 教材第 124–125 页，原课件第 63 页。将三种解映射到三只同步指针，取相同的初始正偏角，初速度为零，固有角频率为 1 rad/s。曲线、角度和读数用同一个解析解。用特征根区分是否振荡，以初始偏角的 5% 为示例阈值，再按教材区分仪表快速读数与弹簧门缓慢关闭。非振荡解在其他初速度下也可能越过零点。此页只比较给定初态。
 
 参考 [GeoGebra 阻尼实验](https://www.geogebra.org/m/cvveycvd)、[自由振动阻尼教学视频](https://www.youtube.com/watch?v=Tfl05iLlwYc)、[交互曲线实验](https://adnanmohamedk.github.io/damped-shm/)。观察 [Science Museum Group 动圈检流计](https://collection.sciencemuseumgroup.org.uk/objects/co156496/moving-coil-galvanometer) 与 [Cooper Hewitt 工业设计馆藏文章](https://www.cooperhewitt.org/2018/02/28/pleasing-the-eye-and-the-ear/) 后，采用浅色弧形刻度盘、红色指针和共用时钟。三只表盘均为程序绘制的理想模型，无外部媒体依赖。
+
+## §6.3 P05　撤去驱动力，振动会立刻停止吗？
+
+教材第 125 页图 6.18、式（6.26），课件第 64 页。相同初始位移和速度下比较无驱动、持续驱动、6 秒撤力。红色记录外加力，青色记录位移。接通时刻为 t=0，撤力后用撤力瞬间的位移和速度作齐次解初态。强调角频率记号的改变：本页 ω 表示驱动，ω₀ 表示系统固有角频率。运动方程、受迫振动定义和撤力后的运动构成本页重点。
+
+参考 [MIT 受迫振动课程](https://www.ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/part-i-mechanical-vibrations-and-waves/lecture-3/)、[教学视频](https://www.youtube.com/watch?v=j1ADxLi1wYg)、[PhET 共振实验](https://phet.colorado.edu/en/simulations/resonance) 和 [四川师范大学共振演示](https://phy.sicnu.edu.cn/p/9/?StId=st_app_news_i_x638451824710345381)。借鉴英国科学博物馆馆藏[记纹鼓](https://collection.sciencemuseumgroup.org.uk/objects/co114439/kymograph-mounted-on-a-trolley-and-powered-by-mains-electricity-kymograph)及[机械地震仪](https://collection.sciencemuseumgroup.org.uk/objects/co54021/five-photographs-of-cambridge-mechanical-seismograph)的纸带记录方式，以同一时标读出因果变化。自绘 SVG 和解析模型，无外部媒体依赖。

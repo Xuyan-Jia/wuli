@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./forces.css">
   <link rel="stylesheet" href="./envelope.css">
   <link rel="stylesheet" href="./meters.css">
+  <link rel="stylesheet" href="./driver.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -250,6 +251,82 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">教材第 124–125 页、原课件第 63 页。三只线性指针模型的固有角频率相同，初始正偏角 x₀ 相同、初速度为零，阻尼比依次为 0.2、1、2。图下曲线横轴为时间，范围 0–12 秒，纵轴与表盘均为相对偏角。先复位再播放。欠阻尼有共轭复根，临界阻尼有重根，过阻尼有两个不同的负实根。非振荡并不保证任意初速度下都不会越过零点。临界与过阻尼在本初态下渐近回零，5% 是示例读数阈值，不是到达零点所需时间。实际闭门器还要考虑限位、流量调节等因素。</aside>
+</section>
+<section id="mv-6-3-05" data-background-color="#0d202e" data-beat="0">
+  <header>§ 6.3.2　受迫振动　 /　周期驱动力</header>
+  <h1>撤去驱动力，振动会立刻停止吗？</h1>
+  <svg id="dr-lab" viewBox="0 0 892 590" role="img" aria-label="水平弹簧滑块。红色箭头表示外加驱动力，下面的记录纸同步显示驱动力和位移。">
+    <defs>
+      <linearGradient id="dr-alloy" x2="0" y2="1"><stop stop-color="#daecf0"/><stop offset=".16" stop-color="#698994"/><stop offset=".47" stop-color="#edf0d3"/><stop offset="1" stop-color="#839ea6"/></linearGradient>
+      <linearGradient id="dr-body" x2=".2" y2="1"><stop stop-color="#ffe3a0"/><stop offset=".22" stop-color="#e3a657"/><stop offset=".8" stop-color="#ac642f"/><stop offset="1" stop-color="#603623"/></linearGradient>
+      <pattern id="dr-hatch" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 13L13 0" stroke="#a3bac1" stroke-width="3"/></pattern>
+      <pattern id="dr-grid" x="126" y="318" width="60" height="40" patternUnits="userSpaceOnUse"><path d="M60 0H0V40" stroke="#bdb999" stroke-width="1.7" fill="none"/></pattern>
+    </defs>
+    <path d="M24 53H54V169H856V188H24Z" fill="url(#dr-hatch)"/>
+    <path d="M54 51V168H855" stroke="#cbdad7" stroke-width="5" fill="none"/>
+    <path id="dr-coil" stroke="url(#dr-alloy)" stroke-width="4.5" fill="none"/>
+    <path d="M428 170V206M74 208H846l-18 -7m18 7l-18 7" stroke="#9cb8bf" stroke-width="2" fill="none"/>
+    <g id="dr-block">
+      <rect x="-64" y="80" width="128" height="86" rx="6" fill="url(#dr-body)" stroke="#e7b976" stroke-width="2"/>
+      <path d="M-60 92H60" stroke="#f9d499" stroke-width="3"/>
+      <text y="140" fill="#231f22" font-style="italic">m</text>
+      <path d="M0 166V208" stroke="#ffe09b" stroke-width="3" stroke-dasharray="5 4"/>
+      <circle cy="208" r="6" fill="#ffe09b"/>
+      <path id="dr-arrow" fill="#ff8971"/>
+    </g>
+    <text x="428" y="240" font-style="italic">O</text><text x="868" y="217" font-style="italic">x</text>
+    <text id="dr-force" x="29" y="44" fill="#ffad95" text-anchor="start"/>
+    <text id="dr-pos" x="860" y="44" fill="#a6eadb" text-anchor="end"/>
+    <rect x="8" y="253" width="876" height="329" rx="6" fill="#faf2db"/>
+    <rect x="126" y="258" width="720" height="280" fill="url(#dr-grid)"/>
+    <path d="M126 260V541M126 318H856M126 478H856" stroke="#807e70" stroke-width="2"/>
+    <g font-size="35"><text x="65" y="330" fill="#b13824">F/N</text><text x="65" y="490" fill="#006966">x/cm</text></g>
+    <g id="dr-ticks" fill="#294048" font-size="33"/>
+    <g fill="#41504b" font-size="28" text-anchor="end">
+      <text x="117" y="279">1</text><text x="117" y="377">−1</text>
+      <text x="117" y="450">10</text><text x="117" y="525">−10</text>
+    </g>
+    <path d="M122 268h14M122 368h14M122 442h14M122 514h14" stroke="#3e5051" stroke-width="2"/>
+    <path id="dr-f" stroke="#bd4228" stroke-width="4.5" fill="none"/>
+    <path id="dr-x" stroke="#00726b" stroke-width="4.5" fill="none"/>
+    <path id="dr-cursor" stroke="#192938" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <circle id="dr-fdot" r="8" fill="#b13824" stroke="#fff7e0" stroke-width="3"/>
+    <circle id="dr-xdot" r="8" fill="#006760" stroke="#fff7e0" stroke-width="3"/>
+  </svg>
+  <div id="dr-controls" data-no-advance><button id="dr-play">继续</button><input id="dr-time" type="range" aria-label="时间，单位为百分之一秒" min="0" max="1200" value="0"><output id="dr-at"></output><button id="dr-reset">复位</button></div>
+  <div id="dr-copy">
+    <div>
+      <h2>给振子加一个周期力</h2>
+      <p>向右拉开 8 cm 后静止释放。<br>保持弹簧、质量和阻尼不变。</p>
+      <div class="dr-row" data-no-advance><button data-mode="free">无驱动</button><button data-mode="on">持续驱动</button></div>
+      <p>比较两次实验后半段的位移记录。</p>
+      <p class="dr-key">振子在周期性外力持续作用下<br>发生的振动，叫作受迫振动。</p>
+    </div>
+    <div>
+      <h2>驱动力怎样改变方向？</h2>
+      <p class="dr-coral">\(F(t)=F_0\cos\omega t\)</p>
+      <p>取 \(F_0=1\,\mathrm{N}\)，\(\omega=\pi\,\mathrm{rad/s}\)。<br>每过 2 s，驱动力重复一次。</p>
+      <div class="dr-row" data-no-advance><button data-ms="0">0 s</button><button data-ms="50">0.5 s</button><button data-ms="100">1 s</button></div>
+      <p>红箭头只表示驱动力。<br>弹力和黏滞阻力仍按原规律变化。</p>
+    </div>
+    <div>
+      <h2>从受力写出运动方程</h2>
+      <p>\(m\ddot x=-kx-\mu\dot x\) <span class="dr-coral">\(+F_0\cos\omega t\)</span></p>
+      <p>\(\omega_0^2=\dfrac{k}{m},\quad 2n=\dfrac{\mu}{m},\quad f=\dfrac{F_0}{m}\)</p>
+      <p class="dr-key">\(\ddot x+2n\dot x+\omega_0^2x=f\cos\omega t\)</p>
+      <p>固有角频率改记为 \(\omega_0\)，<br>驱动力的角频率记为 \(\omega\)。</p>
+      <p>本例中 \(\omega_0=4\,\mathrm{rad/s}\)，<br>\(f=1\,\mathrm{m/s^2}\)，与加速度同量纲。</p>
+    </div>
+    <div>
+      <h2>在第 6 秒撤去驱动力</h2>
+      <div class="dr-row" data-no-advance><button data-mode="on">持续驱动</button><button data-mode="cut">6 s 撤力</button></div>
+      <p id="dr-effect">撤力瞬间，位移和速度连续，<br>加速度发生突变。</p>
+      <p class="dr-key" id="dr-after">第 6 秒，滑块以约 0.195 m/s<br>向右运动，随后自由衰减。</p>
+      <p>持续驱动时，最终谁决定节奏？</p>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 125 页图 6.18、式（6.26），参考课件第 64 页。模拟的水平轨道光滑，介质静止，m=1 kg，k=16 N/m，μ=1 N·s/m，取向右为正。按钮切换整次实验的记录；红线为外加驱动力，青线为位移。无驱动与持续驱动使用相同的初态。6 秒时外力从 1 N 跳至 0，未施加冲量，所以加速度突变 −1 m/s²。方程中 f 为单位质量所受驱动力的幅值，量纲是加速度。下一页将拆分瞬态与稳态。</aside>
 </section>
 </div></div>
 <script type="module" src="./lesson.js"></script>
