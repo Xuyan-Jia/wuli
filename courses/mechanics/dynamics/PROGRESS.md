@@ -362,3 +362,9 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 先用加速度合成，再把滑块的对地加速度投影到沿坡向下方向。法向可核对 N = m(g cos θ − a_e sin θ)。整体水平方向无外力，消元后得到两加速度。提问“为什么相对斜楔的下滑加速度会大于固定斜面上的值？”再用大质量比检验。
 - 坡角 35°，初始 M/m = 1。相对路程 3.9 m，演示为四倍慢放，结束时滑块仍受支持。质量滑杆比较各次实验相同的归一化时间，调节时暂停。以出发点为基准，斜楔位移为相对路程乘 cos θ 再除以 (1 + M/m)。
 - [香港中文大学移动斜面解题材料](https://www.phy.cuhk.edu.hk/elearning/physproblems/Newtons_laws/Block_Sliding_on_a_Movable_Wedge_Analysed_by_Newtons_Laws/Solution.pdf)、[移动斜面视频](https://www.youtube.com/watch?v=-NtG9cY5YHg)、[GeoGebra 斜面模型](https://www.geogebra.org/m/rzgf9p53) 和 [PhET 力与运动](https://www.compadre.org/portal/items/detail.cfm?ID=11483) 用于比较受力图、运动与观察方式。参考[莫霍利-纳吉几何构成](https://www.nga.gov/artworks/152795-construction-ix)与 [MoMA 版画图录](https://www.moma.org/documents/moma_catalogue_1713_300296464.pdf#page=56)。几何图形、矢量和交互由本节原创实现。
+
+## §2.3 P08　滑出桌边的链条
+
+- 原课件第 74–75 页。比较同一条均匀柔链由静止释放的三种初始垂长。理想光滑导向槽约束路径，忽略转弯段长度、重力和耗散。转弯处导向力改变速度方向，不能把下垂段重力直接说成整条链的矢量合力。对各微元沿切向列式再分段求和，转弯两侧张力大小相等，合并得到 a = gx/L。
+- 取 L = 1 m，g = 9.8 m/s²。按 x = L₀ cosh(t√(g/L)) 六倍慢放，表盘与数字读数给出物理速率。末步选择初始垂长后先显示对应的终态，重放可观察积分面积从零增长。可追问“如果 L₀ 恰为零会怎样？”理想静止解始终不动，不能把正垂长趋于零的末速极限当作该初值的实际离桌速率。
+- 对照[滑链讲解视频](https://www.youtube.com/watch?v=d5NJUhPoWOg)、[桌边滑链的数值模拟](https://content.wolfram.com/sites/19/2011/02/Vrbik_Chain.pdf)和[休斯敦大学机械课](https://engines.egr.uh.edu/episode/332)，将理想导向条件写入题面。链环与金属色参考[大都会艺术博物馆藏项链](https://www.metmuseum.org/art/collection/search/156243)，悬挂构图参考 [MoMA 动态雕塑观察卡](https://www.moma.org/momaorg/shared/pdfs/docs/learn/ArtCard_MOVEMENT_CALDER.pdf)。链环为连续柔链的示意纹理，图形与动画均由本节独立绘制。

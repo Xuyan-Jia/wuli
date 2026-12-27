@@ -1,3 +1,4 @@
+import {bindChain} from './chain.js';
 import {bindWedge} from './wedge.js';
 import {bindTram} from './tram.js';
 import {bindRod} from './rod.js';
@@ -72,6 +73,7 @@ try{
   bindRod(deck);
   bindTram(deck);
   bindWedge(deck);
+  bindChain(deck);
   function sync(){
     if(deck.getCurrentSlide()!==lab.closest('section'))return;
     const step=lab.querySelectorAll('.fragment.visible').length;
