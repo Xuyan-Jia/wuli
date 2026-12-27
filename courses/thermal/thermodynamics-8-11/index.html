@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./cycle.css"></head>
+<link rel="stylesheet" href="./cycle.css"><link rel="stylesheet" href="./efficiency.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-11-01" data-frame="0">
@@ -43,4 +43,66 @@
 <p>两段可逆等温过程和两段可逆绝热过程首尾相接，构成卡诺循环。</p></div>
 <div id="ca-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">精简版第79页。先问学生，若把450 K的气体直接接到300 K的热源上，会发生什么？有限温差传热不可逆。等温换热取无限小温差极限，活塞无摩擦，压强差也取无限小。绝热段先把温度调到与下一个热源相同。图示取 γ=5/3，V₂/V₁=2.3，p、V 为线性坐标。拖动行程可比较相邻两段的端点。Q、A 均为有符号的过程量，低温等温段放热量的大小为 −Q。末步阴影表示循环净功。下一页再求效率，讨论工质的影响。</aside>
+</section>
+<section id="th-8-11-02" data-frame="0">
+<div id="ef-tag">§ 8.11　卡诺循环　卡诺定理　 /　热机效率</div>
+<h1 id="ef-title">膨胀得更多，卡诺热机的效率会更高吗？</h1>
+<svg id="ef-chart" viewBox="0 0 800 560" role="img" aria-label="理想气体的压强体积图。各状态标注体积下标。">
+<defs><pattern id="ef-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V10" stroke="#c8a364" stroke-width="3"/></pattern></defs>
+<path d="M65 26V503H765" stroke="#173744" stroke-width="3" fill="none"/>
+<path fill="#173744" d="M56 34L65 8L74 34ZM759 494L786 503L759 512Z"/>
+<g font-size="42" font-style="italic" fill="#173744"><text x="21" y="38">p</text><text x="752" y="548">V</text><text x="17" y="546">O</text></g>
+<path id="ef-area" fill="url(#ef-hatch)"/>
+<g id="ef-lines" fill="none" stroke-linecap="round"></g><g id="ef-labels"></g>
+</svg>
+<div id="ef-rulers">
+<p>对数体积尺　\(x=\ln(V/V_1)\)</p>
+<svg viewBox="0 0 720 300" role="img" aria-label="从小体积量到大体积，两段长度都是体积比的自然对数。">
+<path d="M44 92H680M44 205H680" stroke="#a9a79a" stroke-width="2"/>
+<g stroke="#a24a27" fill="#a24a27">
+<path d="M56 92H394M56 75V109M394 75V109" stroke-width="8"/>
+<g stroke="none"><text x="56" y="54">V₁</text><text x="394" y="54">V₂</text><text x="225" y="54">450 K</text></g></g>
+<g id="ef-guides" stroke="#587082" stroke-width="2" stroke-dasharray="6 7"><path d="M56 110V190M394 110V190"/></g>
+<g id="ef-low" stroke="#05667e" fill="#05667e">
+<path d="M56 205H394M56 188V222M394 188V222" stroke-width="8"/>
+<g stroke="none"><text x="56" y="269">V₄</text><text x="394" y="269">V₃</text><text x="225" y="269">300 K</text></g></g></svg>
+<button id="ef-align" aria-pressed="false">平移对齐</button>
+</div>
+<div id="ef-power">
+<p>1 mol 理想气体　·　450 K 与 300 K</p>
+<svg viewBox="0 0 720 288" role="img" aria-label="同一比例尺下，吸热量等于放热量和净功之和。">
+<text x="3" y="49">吸热</text><text id="ef-q1" x="707" y="49"/>
+<rect id="ef-in" x="4" y="72" height="56" fill="#b64623"/>
+<rect id="ef-out" x="4" y="143" height="56" fill="#086c80"/>
+<rect id="ef-work" y="143" height="56" fill="#bd8a2d"/>
+<text x="3" y="258" fill="#086c80">放热</text><text id="ef-q2" x="100" y="258" fill="#086c80"/>
+<text x="399" y="258" fill="#885411">净功</text><text id="ef-a" x="494" y="258" fill="#885411"/>
+</svg>
+<label for="ef-ratio">膨胀比　\(V_2/V_1=\) <output id="ef-value">2.3</output></label>
+<input id="ef-ratio" type="range" min="1.2" max="4" step=".1" value="2.3">
+</div>
+<div id="ef-copy">
+<div><h2>只有两段等温过程交换热量</h2>
+<p class="ef-hot">\(a\to b\quad Q_1=nRT_1\ln\dfrac{V_2}{V_1}\)</p>
+<p class="ef-cold">\(c\to d\quad Q_2=nRT_2\ln\dfrac{V_3}{V_4}\)</p>
+<p>一周后内能不变，净功为 \(Q_1-Q_2\)。</p>
+<p>\(\eta=\dfrac{A_{\text{净}}}{Q_1}=1-\dfrac{Q_2}{Q_1}\)</p></div>
+<div><h2>两条绝热线约束了四个体积</h2>
+<p>沿可逆绝热线，\(TV^{\gamma-1}\) 不变。</p>
+<p>\(b\to c\quad T_1V_2^{\gamma-1}=T_2V_3^{\gamma-1}\)</p>
+<p>\(d\to a\quad T_1V_1^{\gamma-1}=T_2V_4^{\gamma-1}\)</p>
+<p class="ef-cold">两式相除，得　\(\dfrac{V_2}{V_1}=\dfrac{V_3}{V_4}\)</p></div>
+<div><h2>两段等温过程的对数项相同</h2>
+<p>\(\ln\dfrac{V_2}{V_1}=\ln\dfrac{V_3}{V_4}\)</p>
+<p>用放热量除以吸热量，约去相同的因子。</p>
+<p>\(\dfrac{Q_2}{Q_1}=\dfrac{nRT_2\ln(V_3/V_4)}{nRT_1\ln(V_2/V_1)}=\dfrac{T_2}{T_1}\)</p></div>
+<div><h2>做功增多，效率不变</h2>
+<p class="ef-result">\(\eta_{\rm C}=1-\dfrac{T_2}{T_1}\)</p>
+<p>\(=1-\dfrac{300\,\mathrm K}{450\,\mathrm K}=\dfrac{1}{3}\)</p>
+<p>吸热量和净功同比例增大。每吸热 3 J，气体就对外做净功 1 J。</p></div>
+</div>
+<nav id="ef-nav"><button>热量</button><button>体积比</button><button>约去公因子</button><button>检验效率</button></nav>
+<div id="ef-foot"><p>这里 \(Q_1\)、\(Q_2\) 分别表示吸热量和放热量的大小，均取正值。</p><p>沿用上一页的单原子理想气体，\(\gamma=5/3\)。两条绝热线跨过同一对温度。</p><p>两段都从小体积量到大体积。平移只为比较长度，气体状态没有改变。</p><p>拖动滑块，比较两条色带。计算卡诺效率时，两个热源的温度都要用开尔文表示。</p></div>
+<div id="ef-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">精简版第80、81页。体积下标按 a、b、c、d 排列。等温段 ΔU=0，积分 p dV 得 nRT ln(V末/V初)，故放热大小为 −Qcd。第二步将两式相除后取 1/(γ−1) 次幂。第三步把低温尺向左平移 ln(V₄/V₁)，刻度同步平移。末步保持两热源温度、气体量和初态不变，改变等温膨胀比，每次比较一个完整循环。热量与功按未舍入值计算，显示值取两位小数。比值为 1 时循环退化，故不取。此处只推导了理想气体卡诺循环，推广到任意可逆热机还需卡诺定理。</aside>
 </section></div></div><script type="module" src="./cycle.js"></script></body></html>

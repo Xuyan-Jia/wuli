@@ -6,3 +6,11 @@
 - [MIT OCW 热机讲座](https://ocw.mit.edu/courses/3-020-thermodynamics-of-materials-spring-2021/resources/mit3_020s21_lecture_04_1080p_v3_mp4/) 从过程到效率的教学衔接。
 - [OpenLyceum](https://openlyceum.github.io/CarnotHeatEngine/) 与 [Tostox](https://tostox.itch.io/carnot-enginecicle-simulator) 分程控制和图像联动参考。
 - [包豪斯档案馆，克利《教学速写簿》](https://www.bauhaus.de/en/research/publications/bauhausbuecher-2-paul-kleepedagogical-sketchbook/) 以动点描线、闭线成面组织视觉顺序。
+
+## §8.11 P02 卡诺循环效率
+
+精简版第 80–81 页。原创对数尺与等比例能量条，无外部资源依赖。尺度与上一页一致，单原子理想气体，初始膨胀比 2.3。
+
+- [ERAU 课程讲义](https://physicsx.erau.edu/Courses/CoursesS2025/PS208/Lectures/chapter_20.pdf#page=10) 与 [MIT OCW 讲座](https://ocw.mit.edu/courses/3-020-thermodynamics-of-materials-spring-2021/resources/mit3_020s21_lecture_04_1080p_v3_mp4/) 用于核对效率推导与能量收支。
+- [Tostox 交互模拟](https://tostox.itch.io/carnot-enginecicle-simulator) 启发单变量对照，固定热源温度改变膨胀比。
+- [包豪斯档案馆海报收藏](https://www.bauhaus.de/en/discover/article/our-history-part-4-a-statement-with-a-message-the-poster-collection/) 与 [MoMA Word and Image](https://www.moma.org/documents/moma_catalogue_2753_300299007.pdf#page=60) 启发色带的对齐和重复。
