@@ -1,3 +1,4 @@
+import {bindRim} from "./rim.js";
 import {bindMill} from "./mill.js";
 import {bindTip} from "./tip.js";
 import {bindFall} from "./fall.js";
@@ -113,3 +114,4 @@ bindStone(deck);
 bindFall(deck);
 bindTip(deck);
 bindMill(deck);
+bindRim(deck);

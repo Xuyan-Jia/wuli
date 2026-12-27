@@ -1,0 +1,45 @@
+#rb-5-3-08{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--gold:#ffd181;--ice:#8de1cf;color:#fff2d9;background:#0b2332;font:42px/1.55 var(--face);overflow:hidden}
+#rb-5-3-08 :is(h2,p),#rim-art,#rim-poles,#rim-lab,#rim-player,#rim-clock{position:absolute;left:825px}
+#rb-5-3-08 #rim-folio{top:44px;left:78px;color:var(--ice);font-size:25px;letter-spacing:2px}
+#rb-5-3-08 h2{top:92px;left:78px;font:600 67px/1.22 var(--face)}
+#rb-5-3-08 #rim-art{left:22px;top:187px;width:760px;height:650px;fill:#fff2d9;font:italic 46px KaTeX_Main,serif}
+#rim-art text{stroke:#0b2332;stroke-width:5px;paint-order:stroke}
+#rim-invite,#rim-shape,#rim-question,#rim-set{top:222px}
+#rim-fixed{top:410px;color:var(--ice);font-size:40px}
+#rim-element{top:535px;color:var(--gold);font-size:52px}
+#rim-idea{top:724px;font-size:40px}
+#rim-J{top:336px}
+#rim-energy{top:480px;font-size:48px;color:var(--gold)}
+#rim-ratio{top:660px}
+#rim-condition{top:582px;color:var(--ice)}
+#rim-given{top:308px}
+#rim-lab{top:415px;width:706px}
+#rim-lab>div:first-child,#rim-player{display:flex;align-items:center;gap:25px;margin-bottom:23px}
+#rb-5-3-08 button{font:40px/1.4 var(--face);color:inherit;background:transparent;border:2px solid var(--ice);border-radius:40px;cursor:pointer;padding:0 25px}
+#rb-5-3-08 button[aria-pressed=true],#rb-5-3-08 #rim-play{background:var(--ice);color:#0b2332}
+#rb-5-3-08 input{width:318px;accent-color:var(--gold);cursor:pointer;vertical-align:middle;height:45px}
+#rim-cut{margin:0 30px}
+#rb-5-3-08 output{font:43px/1.55 KaTeX_Main,serif;color:var(--gold)}
+#rim-data{display:block;margin:16px 0}
+#rim-meter{width:644px;background:#30505b;height:17px}
+#rim-meter div{background:var(--gold);height:100%}
+#rim-more,#rim-equal{top:704px;font-size:40px}
+#rb-5-3-08 #rim-poles{left:28px;top:195px;width:780px;height:590px;font:43px KaTeX_Main,serif}
+#rim-alpha{top:397px;color:var(--gold);font-size:49px}
+#rim-result{top:540px}
+#rim-player{top:778px}
+#rb-5-3-08 #rim-clock{left:275px;top:780px}
+.rim-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-3-08:not([data-step="0"]) .rm-a,
+#rb-5-3-08:not([data-step="1"]) .rm-b,
+#rb-5-3-08:not([data-step="2"]) .rm-c,
+#rb-5-3-08:not([data-step="3"]) .rm-d,
+#rb-5-3-08[data-step="0"] .rim-model,
+#rb-5-3-08[data-step="3"] .rim-wheel,
+#rb-5-3-08[data-work="true"] #rim-more,
+#rb-5-3-08[data-work="false"] #rim-equal{display:none}
+#rim-condition{top:611px}
+#rim-ratio{top:685px}
+#rim-energy{top:465px}
+#rim-guess{top:540px}
+#rb-5-3-08[data-landed="false"] #rim-result,#rb-5-3-08[data-landed="true"] #rim-guess{display:none}

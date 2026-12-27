@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./fall.css">
   <link rel="stylesheet" href="./tip.css">
   <link rel="stylesheet" href="./mill.css">
+  <link rel="stylesheet" href="./rim.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -469,6 +470,87 @@
   </div>
   <div class="mill-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">先问换一个同半径、更重的均匀滑轮，会不会改变重物到达同一高度时的速度。圆盘上的色块只是转角标记。把 A、B、滑轮和地球作为系统。绳不伸长，两物体等速率，绳不打滑使角速度为 v/R。固定轴的支持力不做功。各段张力对物块和轮的功成对抵消。由恒力和恒转动惯量可知加速度恒定，也可对速度平方关于位移求导。水平与竖直两段张力分别为 T₁、T₂，图中只标它们对轮的作用。轴有阻力时把损失从重力做功中扣除，张力差增加一项 M_f/R。实验固定半径 0.40 米，阻力矩打开时为 0.80 牛米，零质量是忽略轮惯量的理想极限。先比较三个轮，再保持轮质量不变开关摩擦。注意无摩擦时转动动能仍是机械能，摩擦耗散才减少机械能。</aside>
+</section>
+<section class="cover" id="rb-5-3-08" data-background-color="#0b2332" data-step="0">
+  <p id="rim-folio">第五章　 /　 § 5.3　绕定轴转动刚体的动能　动能定理</p>
+  <h2 id="rim-title" class="rim-wheel">飞轮为什么要把质量集中在轮缘？</h2>
+  <svg id="rim-art" class="rim-wheel" viewBox="0 0 760 650" role="img" aria-label="轮缘厚、轮辐细的飞轮与均匀圆环模型。金色部分表示有质量的轮体。">
+    <defs>
+      <radialGradient id="rim-brass">
+        <stop stop-color="#ffd89a"/><stop offset=".71" stop-color="#e18c45"/><stop offset=".75" stop-color="#ffd180"/><stop offset=".9" stop-color="#d7833b"/><stop offset=".98" stop-color="#f8b45c"/><stop offset="1" stop-color="#ffe1a4"/>
+      </radialGradient>
+      <linearGradient id="rim-sheen" x1="0" y1="0" x2=".8" y2=".6">
+        <stop stop-color="#fff7dc"/><stop offset=".29" stop-color="#f5b768"/><stop offset=".48" stop-color="#884426"/><stop offset=".69" stop-color="#ffe7aa"/><stop offset="1" stop-color="#c47437"/>
+      </linearGradient>
+      <path id="rim-spoke" d="M-27 0Q-10 -71 -12 -171Q-12 -213 -37 -224H37Q12 -213 12 -171Q10 -71 27 0Z"/>
+    </defs>
+    <g transform="translate(380 316)">
+      <circle r="298" stroke="#4b777a" fill="none" stroke-width="2"/>
+      <g id="rim-marks" stroke="#8edacd"/>
+      <g class="rm-a" fill="url(#rim-sheen)">
+        <circle r="246" fill="none" stroke="url(#rim-sheen)" stroke-width="68"/>
+        <use href="#rim-spoke"/><use href="#rim-spoke" transform="rotate(60)"/>
+        <use href="#rim-spoke" transform="rotate(120)"/><use href="#rim-spoke" transform="rotate(180)"/>
+        <use href="#rim-spoke" transform="rotate(240)"/><use href="#rim-spoke" transform="rotate(300)"/>
+        <circle r="244" fill="none" stroke="url(#rim-brass)" stroke-width="44"/>
+        <circle r="218" fill="none" stroke="#572f26" stroke-width="3"/>
+        <circle r="271" fill="none" stroke="#ffe7aa" stroke-width="3"/>
+        <circle r="64"/><circle r="49" fill="#75442c"/><circle r="42"/>
+        <circle r="24" fill="#0b2332"/>
+      </g>
+      <g class="rim-model">
+        <circle r="280" fill="url(#rim-brass)"/>
+        <circle id="rim-hole" fill="#0b2332"/>
+        <path d="M0 0H280M280 -11V11" stroke="#113744" stroke-width="6"/>
+        <path d="M0 0H280M280 -11V11" stroke="#fff3db" stroke-width="3"/>
+        <path id="rim-inner" stroke="#83ead6" stroke-width="5" fill="none"/>
+        <circle r="8" fill="#fff5d6" stroke="#0b2332" stroke-width="3"/>
+        <text x="130" y="-21">R</text><text id="rim-r" x="-51" fill="#83ead6">r</text>
+      </g>
+    </g>
+  </svg>
+  <div class="rm-a">
+    <p id="rim-invite">同样多的材料，做成圆盘或薄环，<br>哪一种能储存更多动能？</p>
+    <p id="rim-fixed">限定质量、外半径和角速度相同。</p>
+    <p id="rim-element">\(\Delta E_k=\dfrac12\,\Delta m\,(\omega r_i)^2\)</p>
+    <p id="rim-idea">离轴越远，质元的线速度越大。</p>
+  </div>
+  <div class="rm-b">
+    <p id="rim-shape">把飞轮简化为均匀圆环</p>
+    <p id="rim-J">\(J=\dfrac12 M(R^2+r^2)\)</p>
+    <p id="rim-energy">\(E_k=\dfrac14 M(R^2+r^2)\omega^2\)</p>
+    <p id="rim-ratio">\(r\to R\) 时，薄环的动能趋近于<br>同质量、同外径圆盘的两倍。</p>
+    <p id="rim-condition">两者角速度相同</p>
+  </div>
+  <div class="rm-c">
+    <p id="rim-question">如果只给它们做同样多的功呢？</p>
+    <p id="rim-given">\(M=4\,\mathrm{kg}\)　\(R=0.50\,\mathrm m\)</p>
+    <div id="rim-lab" data-no-advance>
+      <div><button id="rim-fixed-speed">同转速</button><button id="rim-fixed-work">同净功</button></div>
+      <label for="rim-cut">内径比</label><input type="range" id="rim-cut" min="0" max="95" value="80" aria-label="内径与外径之比，百分数"><output id="rim-percent"></output>
+      <output id="rim-data"></output>
+      <div id="rim-meter" aria-hidden="true"><div></div></div>
+    </div>
+    <p id="rim-more">角速度相同，内径越大，储能越多。</p>
+    <p id="rim-equal">从静止起，合外力做功相同，<br>动能就相同，惯量大的转得慢。</p>
+  </div>
+  <div class="rm-d">
+    <h2 id="rim-poles-title">同样偏斜，长竿和短竿哪根先倒？</h2>
+    <svg id="rim-poles" viewBox="0 0 780 590" role="img" aria-label="两根均匀细竿分别绕固定下端从五度静止释放，轨迹只显示到水平。">
+      <g transform="translate(100 485)" id="rim-short"></g>
+      <g transform="translate(363 485)" id="rim-long"></g>
+    </svg>
+    <p id="rim-set">均匀竿下端固定在光滑铰链上，<br>都从偏离竖直 \(5^\circ\) 处静止释放。</p>
+    <p id="rim-alpha">\(\alpha=\dfrac{3g}{2\ell}\sin\theta\)</p>
+    <p id="rim-guess">两根竿的长度相差一倍，<br>倒到水平所需的时间<br>也相差一倍吗？</p>
+    <p id="rim-result">同一偏角下，长竿角加速度小，<br>留给人调整姿态的时间更长。<br>\(t_{\text{长}}/t_{\text{短}}=\sqrt{2}\)</p>
+    <div id="rim-player" data-no-advance>
+      <button id="rim-play">释放</button><input id="rim-time" aria-label="释放后的时间进度" type="range" min="0" max="1000" value="0"><button id="rim-reset">复位</button>
+    </div>
+    <output id="rim-clock"></output>
+  </div>
+  <div class="rim-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">先问动能是否只取决于飞轮有多重。轮辐用于连接轮缘和转轴，模型忽略轮辐与轮毂的质量。比较一组外半径和质量相同的均匀圆环，允许改变轴向厚度。这里的薄环是理想极限。内径比为零即实心圆盘。实验固定角速度为每秒 10 弧度，或从静止起让合外力做功 25 焦耳。色条满量程为 50 焦耳。每次调节均代表更换一个轮子。最后回到上一道倒杆问题，先让学生猜，再同时释放。长竿的重力矩更大，转动惯量随长度平方增长，角加速度反而更小。同一初始角下，倒至水平所需时间与长度的平方根成正比。取 g 为 9.8 米每二次方秒，四倍慢放，到水平后各自定格。固定支点模型只说明主动调整的时间尺度，不能保证真实表演的安全。</aside>
 </section>
 </div></div>
 <script type="module" src="./energy.js"></script>

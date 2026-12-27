@@ -42,3 +42,11 @@
 - 配套课件第 69–73 页。接续 §5.2 的阿特伍德机，把问题改成同一落差下的能量分配。参考 [MIT 滑轮例题](https://learn.mit.edu/video/9512/ps-10-1-blocks-and-massive-pulley?playlist=9328)、[绳两端张力讲解](https://www.youtube.com/watch?v=zIb8wUOjLNA)和[新加坡改进型阿特伍德机交互模型](https://iwant2study.moe.edu.sg/lookangejss/02_newtonianmechanics_3dynamics/ejss_model_AtwoodMachine2wee/)，以六组可切换条件对比同一次下降的能量去向。
 - 参照[科学博物馆的阿特伍德机](https://collection.sciencemuseumgroup.org.uk/objects/co145680)的轮轴构造及 [Herbert Bayer 海报](https://www.moma.org/collection/works/5101)的几何秩序。原创 SVG，色块标识两物体、圆盘与耗散，条长按未舍入的能量绘制。
 - 轻绳两端位移相等，轮半径 92 画布单位对应 0.40 m。实验从静止下降 1 m，取 g = 10 m/s²。阻力矩大小 0 或 0.80 N·m，均小于驱动力矩。箭头示意方向，长度不作为测量依据。
+
+## P08 · 飞轮与长竿
+
+- 配套课件第 74 页。结合[飞轮储能模拟器](https://videophysics.com/flywheel-energy-storage)和[飞轮储能动画](https://www.youtube.com/watch?v=oEQWbvqgTjo)，让学生切换同转速与同净功两个条件。滑块替换同质量、同外径、不同厚度的均匀环形轮，非旋转过程中移动材料。能量条满量程 50 J。
+- 从[科学博物馆蒸汽机藏品](https://collection.sciencemuseumgroup.org.uk/objects/co8414737/peel-williams-peel-steam-engine)和 [MoMA · Rotary Demisphere](https://www.moma.org/collection/works/81432) 提炼金属轮辐、同心圆与刻线，转化为测量内外半径的原创矢量图。
+- 参考 [IOP · Wobbly Stick](https://www.iop.org/explore-physics/at-home/episode-5-wobbly-stick/transcript) 和[平衡游戏](https://www.youtube.com/watch?v=c37l7-Uq_Rc)的长短对比。回扣 P06，用固定下端、均匀细竿、5° 初始偏角和零初速隔离长度因素。以 0.5 ms 步长积分一米竿的转动方程，另一根按长度平方根缩放时间。只演示到首次水平。
+
+两竿到水平后保留长度并显示各自的到达时间。1 m 与 2 m 竿分别用时约 0.949 s 和 1.342 s。比较的是同一偏角下的角加速度，不将长竿说成稳定平衡。
