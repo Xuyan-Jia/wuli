@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./tram.css">
   <link rel="stylesheet" href="./wedge.css">
   <link rel="stylesheet" href="./chain.css">
+  <link rel="stylesheet" href="./cone.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -737,6 +738,72 @@
         </div>
         <p id="ch-values"></p>
         <p id="ch-reason">增大 \(L_0\)，积分上限仍为 \(L\)，<br>阴影少了左边的一块。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="dyn-2-3-09" data-background-color="#101e35" aria-label="圆锥摆">
+  <div class="cone-lab" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <svg id="cn-art" viewBox="0 0 780 710" role="img" aria-label="圆锥摆的水平圆轨道与正视受力图。绳的拉力斜向悬点，重力竖直向下，合力水平指向圆心。">
+      <defs>
+        <radialGradient id="cn-brass" cx=".32" cy=".23" r=".8">
+          <stop stop-color="white"/><stop offset=".12" stop-color="#fff3bb"/><stop offset=".46" stop-color="#eead56"/>
+          <stop offset=".75" stop-color="#964820"/><stop offset=".91" stop-color="#582316"/><stop offset="1" stop-color="#ffc46a"/>
+        </radialGradient>
+        <linearGradient id="cn-silk" x2="0" y2="1">
+          <stop stop-color="#38baee" stop-opacity=".03"/><stop offset="1" stop-color="#55dbe8" stop-opacity=".22"/>
+        </linearGradient>
+      </defs>
+      <g id="cn-scene"></g>
+    </svg>
+    <div id="cn-controls" data-no-advance data-prevent-swipe>
+      <button id="cn-play">慢放</button>
+      <label id="cn-rate">转速 <input type="range" min="65" max="130" value="100" aria-label="转速，单位为百分之一转每秒"></label>
+      <output id="cn-read"></output>
+    </div>
+    <div class="cn-copy">
+      <div id="cn-tag">§ 2.3　牛顿运动定律的应用</div>
+      <h2 id="cn-title">圆锥摆</h2>
+      <div class="cn-step">
+        <h3 id="cn-ask">谁在不断改变小球的运动方向？</h3>
+        <p id="cn-given">长 \(l=0.50\,\mathrm m\) 的轻绳一端固定，<br>另一端系着质量为 \(m\) 的小球。</p>
+        <p id="cn-start">小球在水平面内做匀速圆周运动，<br>转速 \(n=1\,\mathrm{r/s}\)。忽略空气阻力。</p>
+        <p id="cn-goal">绳与竖直方向的夹角 \(\theta\) 有多大？</p>
+      </div>
+      <div class="cn-step">
+        <h3 id="cn-forces">小球只受两个力</h3>
+        <p id="cn-up">绳的拉力沿绳指向悬点，<br>重力竖直向下。</p>
+        <p id="cn-height">小球的高度不变，竖直加速度为零。</p>
+        <p id="cn-balance">\(T\cos\theta=mg\)</p>
+        <p id="cn-net">两力的合力水平指向圆心。</p>
+      </div>
+      <div class="cn-step">
+        <h3 id="cn-inward">拉力的水平分量提供向心力</h3>
+        <p id="cn-radius">半径 \(r=l\sin\theta\)，角速度 \(\omega=2\pi n\)。</p>
+        <p id="cn-radial">\(T\sin\theta=m\omega^2r=m\omega^2l\sin\theta\)</p>
+        <p id="cn-divide">圆轨道半径大于零，才能约去 \(\sin\theta\)。</p>
+        <p id="cn-tension">\(T=m\omega^2l\)</p>
+        <p id="cn-remind">再用竖直方向的平衡条件求夹角。</p>
+      </div>
+      <div class="cn-step">
+        <h3 id="cn-depth">转速决定悬点到轨道的高度差</h3>
+        <p id="cn-sub">由 \(T\cos\theta=mg\) 和 \(T=m\omega^2l\)，</p>
+        <p id="cn-h">\(h=l\cos\theta=\dfrac{g}{4\pi^2n^2}\)</p>
+        <p id="cn-numbers">取 \(g=9.8\,\mathrm{m/s^2}\)，\(n=1\,\mathrm{r/s}\)，</p>
+        <p id="cn-solve">\(h\approx0.248\,\mathrm m,\quad \cos\theta=\dfrac{h}{l}\)</p>
+        <p id="cn-angle">\(\theta\approx60.2^\circ\)，与小球质量无关。</p>
+      </div>
+      <div class="cn-step">
+        <h3 id="cn-limit">转得多慢，圆轨道就消失了？</h3>
+        <p id="cn-compare">改变转速，比较不同的稳态。</p>
+        <p id="cn-live"></p>
+        <p id="cn-test">要有非零半径，必须满足 \(h&lt;l\)。</p>
+        <p id="cn-threshold">\(n&gt;\dfrac{1}{2\pi}\sqrt{\dfrac{g}{l}}\approx0.705\,\mathrm{r/s}\)</p>
+        <p id="cn-end">转速越高，轨道越高，绳的偏角越大。</p>
       </div>
     </div>
   </div>
