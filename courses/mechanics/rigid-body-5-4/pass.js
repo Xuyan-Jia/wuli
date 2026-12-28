@@ -1,3 +1,4 @@
+import {bindDespin} from "./despin.js";
 import {bindBeacon} from "./beacon.js";
 import {bindProcession} from "./procession.js";
 import {bindClutch} from "./clutch.js";
@@ -115,3 +116,4 @@ bindCarom(deck);
 bindClutch(deck);
 bindProcession(deck);
 bindBeacon(deck);
+bindDespin(deck);

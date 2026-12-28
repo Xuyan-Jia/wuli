@@ -116,3 +116,9 @@
 - 原课件第 122–123 页。沿用理想化内核参数，将频率与角速度分列。参照 [NASA 中子星介绍](https://science.nasa.gov/universe/stories/quick-reads/neutron-stars-are-weird/)、[NASA 脉冲动画](https://svs.gsfc.nasa.gov/10582)、[NASA 伽马射线可视化](https://svs.gsfc.nasa.gov/20136) 和 [Pulsar Lab](https://099c.co.uk/pulsar-lab/)，让学生切换视线，观察周期信号的出现与消失。
 - 构图与冷暖配色参考 [Chandra 船帆座脉冲星图像](https://chandra.harvard.edu/photo/2013/vela/vela_hand.pdf) 和 [NASA X 射线灯塔动画](https://science.nasa.gov/photojournal/beacons-of-x-ray-light-animation/)。自主绘制星体、偶极场线和波束，图像与信号均为模型演示，不是观测数据。
 - 磁倾角 48°，双极辐射，波束半角 12°。以三维磁轴和视线的夹角计算相对强度，平面投影重合不保证收到辐射。信号曲线略去传播时延与噪声。为便于观察，将示例周期放慢至 2.88 秒。
+
+## P21 · 飞船怎样停止自转
+
+- 配套课件第 124–128 页。参考 [NASA Dawn 导航与姿态控制](https://science.nasa.gov/mission/dawn/technology/navigating/)、[ESA 飞船姿态动画](https://www.esa.int/ESA_Multimedia/Videos/2023/06/Orion_dance_with_Esprit) 和 [Spacecraft Flight Simulator](https://paoloarguelles.com/space/index.htm)。把原题改为三档定时关机演示，比较关机后的转向、角速度与朝向。
+- 视觉参考 [NASA Orion 资料图](https://www.nasa.gov/wp-content/uploads/2026/01/a2-reference-guide-012825.pdf#page=101) 与 [JPL Earth 海报](https://www.jpl.nasa.gov/images/earth-jpl-travel-poster/)。原创 SVG，采用轴向视图，喷流和推力随飞船转动，地球边缘及刻度提供固定方向参照。未嵌入第三方资源。
+- 近似忽略排气导致的惯量变化与喷口随船运动的速度，不计外力矩和压差推力。总质量流量 2 kg/s。模型用 8/3 s 作为临界关机时间，2.67 s 仅为四舍五入后的读数。
