@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./spindle.css">
   <link rel="stylesheet" href="./impulse.css">
   <link rel="stylesheet" href="./yolk.css">
+  <link rel="stylesheet" href="./iris.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -793,6 +794,82 @@
   </div>
   <div class="yk-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">俯视示意，忽略滚动、摇摆与桌面摩擦。甲为熟蛋，乙为生蛋。先让学生表决，再翻步揭示。按停近似瞬时，随后保持蛋壳静止，液体因黏滞作用不断损失角动量。松手后短时间内总角动量近似不变，但机械能会耗散。图中白点表示等效转子的方向，不追踪真实蛋黄。模型将壳和内部的转动惯量之比设为 1 比 4，液体在按住时的衰减时间常量设为 1 秒。先比较按住 0.3 秒和 4 秒，再讨论为什么真鸡蛋最终会停。演示时间有限，末帧冻结。</aside>
+</section>
+<section class="cover" id="rb-5-4-11" data-background-color="#081c26" data-step="0">
+  <p id="ir-folio">第五章　 /　 § 5.4　动量矩和动量矩守恒定律</p>
+  <h2 id="ir-title">配重向轴心靠拢，角速度变为几倍？</h2>
+  <svg id="ir-map" viewBox="-390 -320 780 640" role="img" aria-label="转盘俯视图，两个等质量配重沿同一条直径对称滑动，外圈刻度固定，内圈红色标记随盘转动">
+    <defs>
+      <linearGradient id="ir-brass" x1="0" y1="0" x2="1" y2=".9">
+        <stop stop-color="#935434"/><stop offset=".22" stop-color="#ffdd91"/><stop offset=".4" stop-color="#b27441"/><stop offset=".62" stop-color="#fff0b7"/><stop offset=".8" stop-color="#995632"/><stop offset="1" stop-color="#f6c575"/>
+      </linearGradient>
+      <linearGradient id="ir-beam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#754226"/><stop offset=".14" stop-color="#ffd78c"/><stop offset=".36" stop-color="#ba7d44"/><stop offset=".8" stop-color="#794423"/><stop offset="1" stop-color="#e8b872"/></linearGradient>
+      <radialGradient id="ir-weight" cx=".32" cy=".23" r=".79"><stop stop-color="#fffef1"/><stop offset=".21" stop-color="#ffe1a1"/><stop offset=".62" stop-color="#e89d4a"/><stop offset=".9" stop-color="#884624"/><stop offset="1" stop-color="#dc9857"/></radialGradient>
+      <radialGradient id="ir-face"><stop stop-color="#081d2b"/><stop offset=".75" stop-color="#154050"/><stop offset="1" stop-color="#0b2230"/></radialGradient>
+      <marker id="ir-arr" markerWidth="4" markerHeight="3" orient="auto" refX="4" refY="1.5"><path d="M0 0L4 1.5L0 3L.7 1.5Z" fill="#90f6dc"/></marker>
+      <g id="ir-bob"><circle r="36" fill="#03131a" opacity=".7"/><circle r="31" fill="url(#ir-weight)" stroke="#ffdb90" stroke-width="2"/></g>
+    </defs>
+    <circle r="310" fill="#091a24" stroke="url(#ir-brass)" stroke-width="3"/>
+    <g id="ir-ticks" stroke="#f3da9f"/>
+    <circle r="277" fill="url(#ir-face)" stroke="url(#ir-brass)" stroke-width="8"/>
+    <g id="ir-turn">
+      <g id="ir-filigree" fill="none" stroke="#8dd9d3" stroke-width="1.4" opacity=".39"/>
+      <path d="M0 -278l-13 26h26Z" fill="#ff8056"/>
+      <circle r="221" stroke="#fcdf9e" stroke-width="2" fill="none" stroke-dasharray="6 7"/>
+      <circle r="110.5" stroke="#8bf7dc" stroke-width="2" fill="none" stroke-dasharray="6 7"/>
+      <rect x="-262" y="-22" width="524" height="44" rx="15" fill="url(#ir-beam)"/>
+      <rect x="-243" y="-8" width="486" height="16" rx="8" fill="#172c32"/>
+      <circle r="44" fill="url(#ir-brass)"/><circle r="35" fill="#193947"/><circle r="18" fill="url(#ir-weight)"/>
+      <g class="ir-a" stroke="#90f6dc" stroke-width="7" marker-end="url(#ir-arr)">
+        <path d="M187 -45H86"/><path d="M-187 45H-86"/>
+      </g>
+      <g class="ir-c" stroke="#ffedb6" stroke-width="3" fill="none"><path d="M0 63H221M0 49V77M221 49V77"/></g>
+      <text class="ir-c" x="96" y="112" font-size="46" font-style="italic" fill="#ffedb6">r</text>
+    </g>
+    <use id="ir-left" href="#ir-bob"/><use id="ir-right" href="#ir-bob"/>
+  </svg>
+  <div class="ir-a">
+    <p id="ir-start">两枚相同的配重随盘转动。<br>盘内机构沿径向将它们拉近，<br>忽略轴承摩擦。</p>
+    <p id="ir-ask">配重到轴的距离减半，<br>角速度变为原来的几倍？</p>
+    <p id="ir-missing">只知道半径比，能确定吗？</p>
+    <p id="ir-cap1">俯视　·　转盘和两枚配重组成系统</p>
+  </div>
+  <div class="ir-b">
+    <p id="ir-law">先判断轴向角动量是否守恒</p>
+    <p id="ir-zero">\(M_z^{\text{外}}=\dfrac{\mathrm dL_z}{\mathrm dt}=0\)</p>
+    <p id="ir-cons">只要合外力矩的轴向分量<br>始终为零，系统的 \(L_z\) 就守恒。</p>
+    <p id="ir-fixed">若整个系统是定轴转动的刚体，<br>\(J_z\) 不变，角速度也不变。</p>
+    <p id="ir-cap2">配重能够滑动，系统的质量分布会改变</p>
+  </div>
+  <div class="ir-c">
+    <p id="ir-split">转盘本身也有转动惯量</p>
+    <p id="ir-one">每枚配重的切向速度为 \(r\omega\)，<br>径向速度对 \(L_z\) 没有贡献。</p>
+    <p id="ir-add">\(L_z=J_0\omega+2mr^2\omega\)</p>
+    <p id="ir-omega">\(\omega=\dfrac{L_z}{J_0+2mr^2}\)</p>
+    <p id="ir-factor">角速度增大的倍数取决于 \(J_0\)。</p>
+    <p id="ir-cap3">\(J_0\) 为转盘及机构的转动惯量，配重视为质点</p>
+  </div>
+  <div class="ir-d">
+    <p id="ir-labtitle">移动配重，观察转速</p>
+    <p id="ir-param">\(J_0=1\,\mathrm{kg\!\cdot\!m^2}\)　\(m=1\,\mathrm{kg}\)</p>
+    <div id="ir-lab" data-no-advance>
+      <div><label for="ir-radius">半径</label><input type="range" min="50" max="100" id="ir-radius" value="100"><output id="ir-r"></output></div>
+      <div><span>转动惯量</span><output id="ir-j"></output></div>
+      <div><span>角速度</span><output id="ir-w"></output></div>
+      <div><span>轴向角动量</span><output id="ir-l"></output></div>
+      <div><button id="ir-play">播放</button><button id="ir-move">收拢</button><button id="ir-reset">复位</button></div>
+    </div>
+    <p id="ir-cap4">红色标记随盘转动，外圈刻度固定</p>
+  </div>
+  <div class="ir-e">
+    <p id="ir-result">本例中，角速度变为两倍</p>
+    <p id="ir-ratio">\(\dfrac{\omega_2}{\omega_1}=\dfrac{J_1}{J_2}=\dfrac{3}{1.5}=2\)</p>
+    <p id="ir-energy">\(E_{\rm rot}=\dfrac{L_z^2}{2J_z}\)</p>
+    <p id="ir-work">转动动能从 1.5 J 增至 3 J。<br>多出的 1.5 J 来自收拢机构<br>对转盘和配重所做的功。</p>
+    <p id="ir-cap5">只有配重的转动惯量变为原来的四分之一</p>
+  </div>
+  <div class="ir-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">从正 z 轴向下看。转盘、机构和两枚配重均在系统内，轴承无摩擦，重力与支持力对竖直轴的力矩分量为零。本例配重受导轨约束，角速度与转盘相同。若有独立运动的质点，还要把各自位矢叉乘动量的轴向分量加入总量。先让学生判断只给半径比是否足够。用收拢按钮比较内外圈。只有配重部分的转动惯量变为四分之一。初末配重相对盘静止，忽略耗散。运动中还存在径向动能。读数独立四舍五入。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>

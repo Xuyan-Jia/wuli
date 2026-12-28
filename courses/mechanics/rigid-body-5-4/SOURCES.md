@@ -59,3 +59,9 @@
 - 配套课件第 98–100 页。参考 [Exploratorium 实验](https://annex.exploratorium.edu/cooking/eggs/activity-spin.html)、[Ingenium 课堂活动](https://ingeniumcanada.org/sites/default/files/2020-06/Try_this_out_eggsperiments_spin_test.pdf)、[按停与释放视频](https://www.youtube.com/watch?v=7LGi-Dlb8Vs) 与 [oPhysics 双转子模拟](https://ophysics.com/r9a.html)。借鉴先预测、按停后快速释放与改变耦合时间的观察方法。
 - 参考 [MoMA《Still Life with Egg and Twine》](https://www.moma.org/slideshows/37/691) 的静物光影。用并列构图、红色壳标与白色内部标记对比运动。剖面为原创 SVG 教学示意，不按真实蛋内结构比例绘制。
 - 理想化模型将生蛋分成同轴的壳和内部等效转子，惯量份额分别为 0.2 与 0.8，初角速度 3 rad/s。瞬时按停壳，保持期间液体角速度按 1 s 时间常量指数衰减。释放后忽略外力矩，以正比于相对角速度的黏滞力矩耦合，角速度差按 0.2 s 时间常量衰减。数值仅为教学示例。读数独立四舍五入，白点表示等效转子方位。演示在释放后 2 秒定格。
+
+## P11 · 双配重转盘
+
+- 原课件第 99–100 页。参考 [Weber State 双手持重物转台演示](https://physics.weber.edu/amiri/physicsvideos/part1/angular_momentum/default.asp)、[GeoGebra 转动惯量实验](https://www.geogebra.org/m/u3VWRUqy) 和 [oPhysics 角动量模拟](https://ophysics.com/r9a.html)，将半径控制、运动观察与总角动量读数联动。
+- 沿用章首页配重转盘的设计。参考 [大都会艺术博物馆星盘教学图](https://www.metmuseum.org/-/media/files/learn/for%20educators/publications%20for%20educators/islamic%20teacher%20resource/unit4.pdf) 的黄铜刻度与 [MoMA 收藏的旋转圆盘影片](https://www.moma.org/collection/works/304633)，以刻度和单个红标对比转速。原创 SVG，无外部请求。
+- 轴承无摩擦，忽略空气阻力。机构与转盘的转动惯量固定，两个配重视为质点。自动收拢或展开用两秒，静止端点之间按三次函数插值。利用角动量守恒得到瞬时角速度，再按时间积分绘制。转动动能只包含切向运动，比较的两个端点均无径向运动。

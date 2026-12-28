@@ -1,0 +1,29 @@
+#rb-5-4-11{--song:'Zhuque Fangsong','Noto Serif CJK SC',serif;--brass:#ffda91;--mint:#90f6dc;background:radial-gradient(ellipse 710px 625px at 405px 493px,#1c4851,#081c26);color:#fff3db;font:42px/1.54 var(--song);overflow:hidden}
+#rb-5-4-11 :is(h2,p),#ir-map,#ir-lab{position:absolute;left:850px}
+#rb-5-4-11 #ir-folio{top:45px;left:78px;font-size:26px;letter-spacing:2px;color:var(--mint)}
+#rb-5-4-11 h2{left:78px;top:92px;font:600 66px/1.22 var(--song)}
+#rb-5-4-11 #ir-map{left:47px;top:183px;width:742px;height:609px;font-family:KaTeX_Main,serif}
+#rb-5-4-11 [id^="ir-cap"]{left:15px;top:800px;width:812px;font-size:36px;text-align:center}
+#ir-start,#ir-law,#ir-split,#ir-labtitle,#ir-result{top:218px}
+#ir-law,#ir-split,#ir-labtitle,#ir-result{font-size:47px;color:var(--brass)}
+#ir-ask{top:490px;color:var(--brass);font-size:47px}
+#ir-missing{top:711px;color:var(--mint)}
+#ir-zero,#ir-one,#ir-param,#ir-ratio{top:339px}
+#ir-zero,#ir-ratio{font-size:50px}
+#ir-cons{top:509px;color:var(--mint)}
+#ir-fixed{top:692px}
+#ir-add{top:508px;font-size:48px}
+#ir-omega{top:609px;font-size:47px;color:var(--mint)}
+#ir-factor{top:765px}
+#ir-energy{top:488px;font-size:48px;color:var(--mint)}
+#ir-work{top:648px}
+#ir-lab{top:443px;width:636px;font-size:40px}
+#ir-lab div{display:flex;align-items:center;justify-content:space-between;height:74px}
+#ir-lab div:nth-child(4){color:var(--mint)}
+#ir-lab output{font:44px KaTeX_Main,serif}
+#ir-radius{width:325px;accent-color:var(--brass);cursor:pointer}
+#ir-lab div:last-child{margin-top:18px;justify-content:flex-start;gap:23px}
+#ir-lab button{background:none;border:2px solid var(--mint);border-radius:42px;color:inherit;font:38px/1.5 var(--song);padding:0 32px;cursor:pointer}
+#ir-lab #ir-move{background:var(--mint);color:#081c26}
+.ir-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-4-11:not([data-step="0"]) .ir-a,#rb-5-4-11:not([data-step="1"]) .ir-b,#rb-5-4-11:not([data-step="2"]) .ir-c,#rb-5-4-11:not([data-step="3"]) .ir-d,#rb-5-4-11:not([data-step="4"]) .ir-e{display:none}
