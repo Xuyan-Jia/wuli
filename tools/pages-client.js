@@ -12,7 +12,7 @@ async function prepare(files,version){
     show('loading','正在准备离线课件…');
     try{
         if(!navigator.serviceWorker.controller)await navigator.serviceWorker.register(new URL('sw.js',base));
-        else navigator.serviceWorker.register(new URL('sw.js',base)).catch(()=>{});
+        else if(navigator.onLine)navigator.serviceWorker.register(new URL('sw.js',base)).catch(()=>{});
         await navigator.serviceWorker.ready;
         const cache=await caches.open('wuli-pages-1');
         const read=async url=>{
@@ -26,8 +26,11 @@ async function prepare(files,version){
         async function warm(){
             while(next<files.length){
                 const url=new URL(files[next++],base);
-                if(!await cache.match(url))await cache.put(url,await read(url));
-                show('loading','正在缓存 '+Math.floor(99*++done/files.length)+'%');
+                if(!await cache.match(url)){
+                    const resource=await read(url);
+                    await cache.put(url,resource);
+                }
+                if(status.isConnected&&document.documentElement.dataset.offline==='loading')show('loading','正在缓存 '+Math.floor(99*++done/files.length)+'%');
             }
         }
         await Promise.all(Array.from({length:4},warm));
