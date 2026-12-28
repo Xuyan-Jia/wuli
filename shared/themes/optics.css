@@ -112,11 +112,11 @@ body.dark-slide .back-home { background:#132a38; color:#d1e2e8; border-color:#3d
 .presentation-toolbar button { cursor:pointer; font:inherit; background:none; border:0; color:inherit; border-radius:4px; min-width:28px; height:29px; }
 .presentation-toolbar button[data-action=prev],.presentation-toolbar button[data-action=next] { font-size:24px; line-height:1; }
 .presentation-toolbar button:disabled { opacity:.25; cursor:default; }
-.presentation-toolbar button:not(:disabled):hover { background:#dfe9e8; }
+@media (hover:hover) and (pointer:fine) { .presentation-toolbar button:not(:disabled):hover { background:#dfe9e8; } }
 .page-counter { min-width:43px; text-align:center; font-variant-numeric:tabular-nums; }
 .toolbar-divider { height:19px; width:1px; background:var(--line); }
 body.dark-slide .presentation-toolbar { color:#d1e2e8; background:#132a38; border-color:#3d5665; }
-body.dark-slide .presentation-toolbar button:not(:disabled):hover { background:#294453; }
+@media (hover:hover) and (pointer:fine) { body.dark-slide .presentation-toolbar button:not(:disabled):hover { background:#294453; } }
 :fullscreen .back-home { display:none; }
 :fullscreen .presentation-toolbar { opacity:0; transition:opacity .18s; }
 :fullscreen .presentation-toolbar:hover,:fullscreen .presentation-toolbar:focus-within { opacity:1; }
@@ -158,11 +158,11 @@ body.dark-slide .reveal {
 /* Keep presentation controls outside the scaled slide on narrow touch screens. */
 @media (pointer:coarse) and (max-width: 1100px), (max-width: 600px) {
     html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
-    body { --phone-h:100vh; --phone-bar:calc(46px + env(safe-area-inset-bottom,0px)); }
+    body { --phone-h:100vh; }
     @supports(height:100dvh) { body { --phone-h:100dvh; } }
     body .reveal {
-        top:calc((var(--phone-h) - var(--phone-bar))/2)!important;
-        height:min(calc(var(--phone-h) - var(--phone-bar)),56.25vw)!important;
+        top:calc(var(--phone-h)/2)!important;
+        height:min(var(--phone-h),56.25vw)!important;
         width:min(100vw,calc((var(--phone-h) - var(--phone-bar))*16/9))!important;
         touch-action:pan-y pinch-zoom;
     }
@@ -175,9 +175,22 @@ body.dark-slide .reveal {
     .back-home {left:4px}
     .presentation-toolbar {right:4px}
     .presentation-toolbar button {min-width:42px;height:44px}
-    .presentation-toolbar button:not(:disabled):hover {background:#263841}
+    .presentation-toolbar button { -webkit-tap-highlight-color:transparent; }
+    .presentation-toolbar button:not(:disabled):active {background:#263841}
     .presentation-toolbar .page-jump {font-size:16px!important}
     .fullscreen-button span {display:none}
     .presentation-toolbar button[hidden],.presentation-toolbar .toolbar-divider {display:none}
     .reveal button {touch-action:manipulation}
+}
+
+/* On wide phones the controls fit in the side gutters, even outside fullscreen. */
+@media (pointer:coarse) and (orientation:landscape) and (max-width:1100px) and (min-aspect-ratio:2/1) {
+    .presentation-toolbar,:fullscreen .presentation-toolbar {
+        right:max(3px,env(safe-area-inset-right,0px));
+        top:50%; bottom:auto; transform:translateY(-50%);
+        width:44px; height:auto; padding:3px 0; flex-direction:column;
+    }
+    .presentation-toolbar .page-counter {flex-direction:column;gap:0!important}
+    .presentation-toolbar .page-total {font-size:12px;opacity:.8}
+    .back-home {max-width:44px;box-sizing:border-box;text-align:center;line-height:1.3}
 }
