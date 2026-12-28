@@ -328,3 +328,9 @@
 精简版第 86–87 页。参考 [Walter Fendt 驻波动画](https://www.walter-fendt.de/html5/phen/standingwavereflection_en.htm)、[圣玛丽大学频闪实验](https://demos.smu.ca/demos/waves/98-standing-waves-and-the-strobe-effect)、[弦驻波实验视频](https://www.youtube.com/watch?v=Zk5_en0qgOU) 和 [Bridget Riley《Elysium》](https://www.metmuseum.org/art/collection/search/679069)。以竖线长度标记振动范围，用两种颜色区分空间系数的正负。图形由本地解析式绘制，不依赖外部媒体。
 
 原点取在波腹，P 固定在 −λ/2，Q 可跨过两个内部波节。位移、振幅、相位比较共用一个空间系数；波节处振幅为零，振动相位无定义。
+
+## §7.6 P06 · 弦拉直的一刻，能量在哪里？
+
+精简版第 88–89 页。参考 [UMD 驻波模拟](https://www.physics.umd.edu/perg/software/stwave.html)、[弦的驻波演示视频](https://www.youtube.com/watch?v=a5FeXj1BRyE)、[PhET 弦上的波](https://phet.colorado.edu/en/simulations/wave-on-a-string) 的暂停观察与时间控制。借鉴 [James Turrell《Breathing Light》](https://collections.lacma.org/object/163757) 的渐变光场，用冷暖色分辨两种能量，定量读数看厚度。原创 Canvas 离线绘制，无第三方媒体依赖。
+
+理想均匀弦，小斜率近似，沿用 P05 的波腹原点。按 2μA²ω² 归一化，弹性势能密度为 sin²(kx)cos²(ωt)，动能密度为 cos²(kx)sin²(ωt)。相邻波节和波腹之间的箭头只表示瞬时功率 −F y_x y_t 的方向。比较 T/8 和 3T/8 时相同的能量分布与相反的能流方向。

@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./free.css">
 <link rel="stylesheet" href="./scope.css">
 <link rel="stylesheet" href="./regions.css">
+<link rel="stylesheet" href="./flux.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -105,6 +106,21 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">讲义第 86–87 页。这里 k=2π/λ，m 为整数。弦以波腹为原点，屏幕截取三个半波长。竖线长度是振幅的两倍，振幅分布与时刻无关。波腹处的空间系数可为正或负。最后一步将 P 固定在 −λ/2，先比较同一段内的两个点，再把 Q 移到原点和 λ/2。两点之间有奇数个波节时反相，偶数个时同相。停在波节处时不能给 Q 指定振动相位。拖到 T/4，观察所有点同时过零，提醒学生不能只凭一张瞬时弦形判定相位。</aside>
-</section></div></div>
+</section>
+<section id="mw-7-6-06" data-step="0" data-background-color="#090f20">
+<header><span>§ 7.6　驻波　 /　 能量分布与流动</span><span>理想弦　　\(y=2A\cos(kx)\cos(\omega t)\)</span></header>
+<h2>弦拉直的一刻，能量在哪里？</h2>
+<canvas width="3040" height="840" aria-label="上图为瞬时弦形，下图为同一位置的单位长度弹性势能和动能，箭头表示能流方向。"></canvas>
+<div class="flux-tools"><button type="button">播放</button><label>时间<input type="range" min="0" max="400" value="0" aria-label="时间，以四百分之一周期为单位"></label><output></output><button type="button">复位</button></div>
+<div class="flux-copy">
+<div><p>各点速度为零，弦的振动能量全部是弹性势能。</p><p>波节处弦的斜率绝对值最大，弹性势能密度也最大。</p></div>
+<div><p>弦逐渐伸直，弹性势能转化为动能。两色高度之和表示总能量密度。</p><p>能量从波节附近流向波腹附近。</p></div>
+<div><p>弦经过平衡位置，弹性势能为零。</p><p>波腹处质点的速率最大，动能密度也最大。</p></div>
+<div><p>能量从波腹附近流回波节附近，动能转化为弹性势能。</p><p>能量在波节与波腹之间往返，各处的周期平均能流为零。</p></div>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">讲义第 88–89 页。沿用上页波腹原点，截取 −λ/4 到 3λ/4。均匀理想弦、小斜率，线密度 μ、张力 F，忽略初始预拉伸的常量势能。单位长度动能 μy_t²/2，弹性势能 Fy_x²/2，按 2μA²ω² 归一化，图中两色高度相加。两项面积之和不变。注意波节本身静止，弹性势能属于形变的弦段。沿正向的瞬时功率 −Fy_x y_t，箭头只示方向，波节和波腹处始终为零。暂停在 T/8，问总能量密度处处相同是否意味着无能流，再对比 3T/8。文字跟随时间变化，拖动后按复位返回。</aside>
+</section>
+</div></div>
 <script type="module" src="./standing.js"></script>
 </body></html>

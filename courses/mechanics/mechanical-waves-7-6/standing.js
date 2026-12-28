@@ -1,3 +1,4 @@
+import {bindFlux} from './flux.js';
 import {bindRegions} from './regions.js';
 import {bindScope} from './scope.js';
 import {bindFree} from './free.js';
@@ -5,6 +6,7 @@ import {bindModes} from './modes.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 createSlides().then(deck=>{
+  bindFlux(deck);
   bindModes(deck);
   bindFree(deck);
   bindScope(deck);
