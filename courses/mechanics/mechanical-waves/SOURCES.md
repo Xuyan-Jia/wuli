@@ -370,3 +370,9 @@
 - 项目《精简版 第七章 机械波》105–106 页与 [OpenStax 17.7](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect) 用于核对介质参考系和速度正方向。沿声源到静止听者的直线取正，声源匀速且速率小于声速。
 - [Ealing 水波槽演示](https://www.youtube.com/watch?v=v-QBLWJZ-_M)、[明尼苏达大学演示目录](https://spademos.umn.edu/3B40.60) 与 [Doppler 模拟](https://frdsimulations.com/sim/wave/doppler) 启发逐帧比较。保留两个发射位置，拖动速度时按新速度重算整个过程。
 - [Frank Stella, Protractor II](https://www.nga.gov/artworks/174080-protractor-ii) 启发双色圆弧与负空间。全部图形由本页代码生成，未嵌入外部媒体。
+
+### §7.7 P04 · 波源与听者同时运动
+
+- 项目精简讲义第 107 页、[OpenStax 17.7](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect) 用于核对两步频率变换。沿直线各自朝向对方为正。
+- 参考 [e-Doppler Effect 2](https://www2.biglobe.ne.jp/norimari/physicsjs/edoppler2.html) 的运动参数、[Khan Academy 视频](https://www.youtube.com/watch?v=2TTu0TvB6N0) 的听者视角和 [NSTA Dopplerball](https://www.nsta.org/resources/dopplerball) 的游戏教学思路，设计调速还原原音的课堂挑战。
+- [Bridget Riley《Current》](https://www.moma.org/collection/works/79998) 启发线束的疏密变化。三条时间记录的中心线是归一化简谐振动，旁线仅为纹理。图形和单频试听由代码生成，无外部媒体依赖。

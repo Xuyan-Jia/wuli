@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./passing.css">
 <link rel="stylesheet" href="./receiver.css">
 <link rel="stylesheet" href="./source.css">
+<link rel="stylesheet" href="./duet.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -62,6 +63,28 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">精简版第 105–106 页。静止均匀介质，亚声速点源沿听者所在直线匀速运动。画面只追踪在 0 和 T 发出的两个波峰，取沿听者方向的交点量距。圆心固定在发射点，金点是此刻声源。第二步停在 T，指出两段路程的差，再向后拖动时间验证间距不变。第三步比较上一页，静止听者的接收频率等于介质中固定点的频率。末步先看远离情形，vS 为负，调速会重新计算整个匀速实验。源速绝对值为声速四分之一时，靠近为 4/3 倍，远离为 4/5 倍。T 之前第二个波峰尚未发出，读数表示这组参数下的稳态频率。</aside>
+</section>
+<section id="mw-7-7-04" data-step="0" data-background-color="#081b24">
+<header><span>§ 7.7　多普勒效应　 /　 波源与听者</span><span>同一时长 \(4T\)　·　\(T\) 为声源的振动周期</span></header>
+<h2>声源和听者都在动，听到的音调有多高？</h2>
+<div class="tracks77">
+<button type="button" aria-label="试听声源"><span>声源发射 \(\nu_S\)</span><canvas width="1840" height="240"></canvas><output></output></button>
+<button type="button" aria-label="试听介质中固定点的声音"><span>固定点 \(\nu_w\)</span><canvas width="1840" height="240"></canvas><output></output></button>
+<button type="button" aria-label="试听听者接收的声音"><span>听者接收 \(\nu_R\)</span><canvas width="1840" height="240"></canvas><output></output></button>
+</div>
+<div class="mix77">
+<label>声源 \(v_S=\)<input type="range" min="-40" max="40" step="5" aria-label="声源速度，朝向听者为正"><output></output></label>
+<label>听者 \(v_R=\)<input type="range" min="-40" max="40" step="5" aria-label="听者速度，朝向声源为正"><output></output></label>
+<button type="button">复位</button>
+</div>
+<div class="duet77">
+<div><p>声源和听者相对介质静止。每行有几个周期？点击波形试听。</p><p>\(\nu_S=\nu_w=\nu_R\)</p></div>
+<div><p>声源向听者靠近，波长缩短。静止听者与介质固定点的频率相同。</p><p>\(\nu_w=\dfrac{u}{u-v_S}\,\nu_S=\nu_R\)</p></div>
+<div><p>两者相向运动。在同一段时间内，听者比固定点多接收一个周期。</p><p>\(\nu_R=\dfrac{u+v_R}{u}\,\nu_w=\dfrac{u+v_R}{u-v_S}\,\nu_S\)</p></div>
+<div><p>各自朝向对方为正。只调听者速度，怎样听到原来的音调？</p><p>\(\nu_R=\dfrac{u+v_R}{u-v_S}\,\nu_S\)　　 <output></output></p></div>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">讲义第 107 页。静止均匀介质中，声源与听者沿同一直线做亚声速匀速运动，尚未相遇，u 为声速。三条时间记录各自从峰值起算，只比较频率，不比较相位、传播延迟或响度。每行横跨四个发射周期，数相邻峰之间的完整间隔。先听 600 Hz，再让声源以 0.2u 靠近，固定点变为 750 Hz。听者也以 0.2u 迎上来，收到 900 Hz。末步保持声源速度，让听者以 0.2u 同向离开声源，vR=−vS，收到 600 Hz，固定点仍为 750 Hz。再令二者均为 −0.2u，彼此远离，收到 400 Hz。每次调速对应一组新的稳态实验。点击任一行试听约一秒，再点即停。</aside>
 </section>
 </div></div>
 <script type="module" src="./passing.js"></script>
