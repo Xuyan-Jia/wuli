@@ -1,3 +1,4 @@
+import {bindProcession} from "./procession.js";
 import {bindClutch} from "./clutch.js";
 import {bindCarom} from "./carom.js";
 import {bindCatch} from "./catch.js";
@@ -111,3 +112,4 @@ bindStrike(deck);
 bindCatch(deck);
 bindCarom(deck);
 bindClutch(deck);
+bindProcession(deck);

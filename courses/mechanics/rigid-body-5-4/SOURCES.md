@@ -104,3 +104,9 @@
 - 原课件第 116–117 页。保留双飞轮的初始转速、惯量和同步转速问题。参考 [How a Car Works 离合器示意](https://www.howacarworks.com/basics/how-a-car-clutch-works)、[oPhysics 交互模拟](https://ophysics.com/r9a.html) 和 [EPFL 转动动能课程](https://graphsearch.epfl.ch/en/lecture/0_h76k0dsa)。用相同初态、两档滑动摩擦力矩对照同步时间和内能增量。
 - 借鉴 [Charles Sheeler《Wheels》](https://www.moma.org/collection/works/44523) 与[英国科学博物馆的离合装置模型](https://collection.sciencemuseumgroup.org.uk/objects/co39375)的机械轮廓和轴向构图。原创 SVG，按各轮角速度积分驱动轮辐与标记点，无外部媒体依赖。
 - 为演示接合过程，假定滑动摩擦力矩为常量，忽略轴承损耗、离合器自身惯量和对外传热。显示时间为物理时间，动画四倍慢放。总动能与内能增量之和不变。同步前后摩擦力矩分段计算。
+
+## P19 · 在转盘上走一圈
+
+- 采用人沿均匀圆盘上固定半径行走的模型。教学研究参考 [弗吉尼亚大学角动量讲义](https://galileoandeinstein.phys.virginia.edu/142E/10_1425_web_ppt_pdfs/10_1425_web_Lec_22_MoreAngularMomentum.pdf)、[转台演示](https://www.youtube.com/watch?v=fwAjPOR28J0) 和 [克拉科夫科技博物馆旋转体验](https://www.mit.krakow.pl/en/physics-merry-go-round/)。同一时刻切换地面与转盘视角，分别追踪盘上起点和地面基准。
+- 参考 [Sonia Delaunay《Colored Rhythm》](https://www.moma.org/collection/works/38196) 的圆形色块节奏和 [George Bickham 的小步舞图解](https://www.metmuseum.org/art/collection/search/334060)。原创 SVG 与解析式动画，无外部运行依赖。
+- 图示取 M=135 kg、m=60 kg、r/R=0.75。视角切换相当于对全图减去观察者转角。人按质点处理，步态示意不参与动力学计算。红、蓝弧线均为对地累计转角。

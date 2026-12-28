@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="./catch.css">
   <link rel="stylesheet" href="./carom.css">
   <link rel="stylesheet" href="./clutch.css">
+  <link rel="stylesheet" href="./procession.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -1380,6 +1381,87 @@
   </div>
   <div class="fc-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">俯侧示意，A、B 同轴，轮宽与转动惯量不按比例。设接合过程中无外力矩，忽略轴承损耗、离合器惯量和对外传热。基准滑动摩擦力矩为 200π/3 N·m，持续 2 s。加倍后只持续 1 s，同步后力矩为零，继续匀速转动。动画按四分之一速度播放，标记点跟随角速度积分。让学生先预测，再比较两档的 1 s 截面和最终读数。损失动能只由初始状态和转动惯量决定，等于 J_A J_B (ω_A0−ω_B0)²/[2(J_A+J_B)]。</aside>
+</section>
+<section class="cover" id="rb-5-4-19" data-step="0" data-background-color="#faf1df">
+  <svg id="pr-art" viewBox="0 0 1600 900" aria-label="俯视转盘，黑三角固定在地面，黄色径线固定在盘上。人相对转盘逆时针走，转盘顺时针转。">
+    <path d="M0 768H1600V900H0Z" fill="#142f44"/>
+    <g transform="translate(392 452) scale(.97)">
+      <g id="pr-ground">
+        <circle r="287" fill="none" stroke="#b1a78c" stroke-width="30" stroke-dasharray="2 13.027"/>
+        <path d="M-18 -324H18L0 -302Z" fill="#142f44"/>
+        <path d="M-322 0h14M308 0h14M0 307v8" stroke="#142f44" stroke-width="4"/>
+      </g>
+      <g id="pr-traces" fill="none" stroke-width="13">
+        <path id="pr-red" stroke="#c93826"/><path id="pr-blue" stroke="#005b77"/>
+      </g>
+      <g id="pr-disk">
+        <circle r="260" fill="#083a50"/>
+        <path d="M0-257A257 257 0 0 1 0 257Z" fill="#12637a"/>
+        <circle r="225" fill="none" stroke="#228b8b" stroke-width="53" stroke-dasharray="270 83.43"/>
+        <circle r="195" stroke="#f9dfb3" stroke-width="3" stroke-dasharray="9 9" fill="none"/>
+        <path d="M0-171A171 171 0 0 0 0 171Z" fill="#298c88"/>
+        <path d="M0-170A170 170 0 0 1 170 0H0Z" fill="#eb8b50"/>
+        <circle r="121" fill="#153e58"/>
+        <path d="M-120 0A120 120 0 0 0 120 0Z" fill="#f7ce77"/>
+        <circle r="76" fill="#a4352c"/>
+        <path d="M0-75A75 75 0 0 0 0 75Z" fill="#e36143"/>
+        <path d="M0 0V-258" stroke="#ffdb73" stroke-width="9"/>
+        <path d="M-17-256H17L0-235Z" fill="#ffdb73"/>
+        <circle r="26" fill="#142f44" stroke="#f9e9c7" stroke-width="5"/>
+        <circle r="7" fill="#f9e9c7"/>
+      </g>
+      <g id="pr-walker">
+        <g transform="translate(0 -195)">
+          <ellipse cy="6" rx="36" ry="45" fill="#092e43" opacity=".35"/>
+          <g fill="#fdf3d8" stroke="#142f44" stroke-width="3">
+            <rect id="pr-footA" x="-32" y="-18" width="40" height="16" rx="8"/>
+            <rect id="pr-footB" x="-32" y="2" width="40" height="16" rx="8"/>
+          </g>
+          <rect x="-16" y="-40" width="39" height="80" rx="19" fill="#dd3825" stroke="#fff1d7" stroke-width="4"/>
+          <path d="M-7-32L16-20M-7 32L16 20" stroke="#fc8d51" stroke-width="8"/>
+          <circle r="20" fill="#172f44" stroke="#fff1d7" stroke-width="3"/>
+          <path d="M-16-13Q-43 0-16 13L-9 0Z" fill="#ffda77"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+  <h2 id="pr-title">走回盘上的起点，地面上的位置变了吗？</h2>
+  <div class="pr-a">
+    <p class="pr-head">人和转盘最初都静止</p>
+    <p>均匀圆盘质量为 \(M\)，半径为 \(R\)，<br>可绕中心竖直轴无摩擦转动。<br>质量为 \(m\) 的人沿半径为 \(r\) 的圆周<br>逆时针走，回到盘上的出发点。</p>
+    <p class="pr-end">转盘相对地面转了多少？</p>
+    <p class="pr-base">俯视转盘。黑三角固定在地面，黄色径线标出盘上的出发方向。</p>
+  </div>
+  <div class="pr-b">
+    <p class="pr-head">先分清三个转角</p>
+    <p>逆时针为正。人相对盘走过 \(\phi\)，<br>盘相对地面转过 \(\theta\)。</p>
+    <p class="pr-eq">人对地的转角　\(\alpha=\phi+\theta\)</p>
+    <p class="pr-end">人对地的角速度　\(\dot\alpha=\dot\phi+\dot\theta\)</p>
+    <p class="pr-base">红弧表示人对地的转角，蓝弧表示盘对地的转角。两者从同一条起始线量起。</p>
+  </div>
+  <div class="pr-c">
+    <p class="pr-head">人和盘的总角动量为零</p>
+    <p>系统对竖直轴的外力矩为零。<br>把人视作质点，盘的转动惯量为 \(J\)。</p>
+    <p class="pr-eq">\(mr^2(\dot\phi+\dot\theta)+J\dot\theta=0\)</p>
+    <p class="pr-end">\(\dot\theta=-\dfrac{mr^2}{J+mr^2}\,\dot\phi\)</p>
+    <p class="pr-base">盘的转向与人相对盘行走的方向相反。人走得越快，盘也反转得越快。</p>
+  </div>
+  <div class="pr-d">
+    <p class="pr-head">走完一圈，黄线转到了哪里？</p>
+    <p>沿固定半径行走，\(J=\tfrac12 MR^2\)。<br>对时间积分，代入 \(\phi=2\pi\)。</p>
+    <p class="pr-eq">\(\theta=-\dfrac{mr^2}{\tfrac12 MR^2+mr^2}\,2\pi\)</p>
+    <p class="pr-end">图中 \(J=2mr^2\)，盘顺时针转 \(120^\circ\)。</p>
+    <p class="pr-base">人回到黄线时，相对地面只逆时针转过 \(240^\circ\)。结果与步速无关。</p>
+  </div>
+  <div class="pr-e">
+    <div id="pr-modes" data-no-advance><button>站在地面看</button><button>跟着转盘看</button></div>
+    <p style="top:270px">\(M=135\,\mathrm{kg},\ m=60\,\mathrm{kg},\ r=0.75R\)</p>
+    <div id="pr-data"><span>人相对盘　\(\phi\)</span><output id="pr-phi"></output><span>人相对地面　\(\alpha\)</span><output id="pr-person"></output><span>盘相对地面　\(\theta\)</span><output id="pr-angle"></output></div>
+    <div id="pr-seek" data-no-advance><button id="pr-play">重放</button><input id="pr-progress" type="range" min="0" max="360" step="3" value="360" aria-label="人相对盘走过的角度，单位为度"></div>
+    <p class="pr-base">拖到半圈，切换观察位置。哪一个标记保持不动？哪两个转角相加等于第三个？</p>
+  </div>
+  <div class="pr-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">三个角均从初始时刻起累计。用地面惯性系写动量矩，不能把相对转盘的角速度直接代入。演示中人和盘的惯量比恒为 1∶2，盘上色块为标记，质量均匀。演示按相对角度推进，不模拟起步和刹停的用时。半圈时 φ=180°、θ=−60°、α=120°。切换视角时三个读数定义不变。人若停在盘上，系统总角动量仍为零，两者都停止，盘不会自动复位。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>
