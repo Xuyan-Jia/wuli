@@ -1,3 +1,4 @@
+import {bindEcho} from './echo.js';
 import {bindShift} from './shift.js';
 import {bindJoint} from './joint.js';
 import {bindFlux} from './flux.js';
@@ -8,6 +9,7 @@ import {bindModes} from './modes.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 createSlides().then(deck=>{
+  bindEcho(deck);
   bindShift(deck);
   bindJoint(deck);
   bindFlux(deck);

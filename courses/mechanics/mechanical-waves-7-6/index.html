@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./flux.css">
 <link rel="stylesheet" href="./joint.css">
 <link rel="stylesheet" href="./shift.css">
+<link rel="stylesheet" href="./echo.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -153,6 +154,21 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">精简版第 93–95 页。两端给定的是各自发出的行波，忽略返回波的反射，比较两列波已重叠的稳态。第一步问两波抵达中点时谁超前；第二步用白线处的 x 核对两段路程之和。第三步注意振幅为位置因子绝对值，淡线为一个周期内的弦形。末步从 0° 拖至 180°，虚线标出初始波节，金点跟踪同一阶。波节满足 kx+φ/2=(m+1/2)π，m 为整数；每个波节都平移 −φ/(2k)。π/2 时左移 λ/8。每个滑块位置单独对应一组恒定相差的波源，不模拟调相瞬态。播放只推进时间，确认金点不随时间移动。</aside>
+</section>
+
+<section id="mw-7-6-09" data-step="0" data-background-color="#090f20">
+<header><span>§ 7.6　驻波　 /　 固定端反射</span><span>入射波　\(y_i=A\cos(\omega t-kx+11\pi/6)\)　　\(k=2\pi/\lambda\)</span></header>
+<h2>反射时相差 π，回到原点还反相吗？</h2>
+<canvas width="3040" height="840" aria-label="左图为原点到固定端的波形。右图为观察点处的旋转矢量，水平投影表示分位移。"></canvas>
+<div class="echo-tools"><button type="button">播放</button><label>时间<input type="range" min="0" max="200" value="0" aria-label="时间，以二百分之一周期为单位"></label><output></output><label>观察点<input type="range" min="0" max="12" value="12" aria-label="观察位置，以十六分之一波长为单位"></label><output></output><button type="button">复位</button></div>
+<div class="echo-copy">
+<div><p>固定端 P 在 \(x_P=3\lambda/4\) 处。先求入射波到达 P 时的相位。</p><p>\(y_i(P,t)=A\cos(\omega t-3\pi/2+11\pi/6)=A\cos(\omega t+\pi/3)\)</p></div>
+<div><p>P 处两列波的位移始终相消。反射波的相位比入射波多 \(\pi\)。</p><p>\(y_r(P,t)=A\cos(\omega t+\pi/3+\pi)=A\cos(\omega t+4\pi/3)\)</p></div>
+<div><p>反射波向左传播，从 P 到 \(x\) 的路程是 \(x_P-x\)。</p><p>\(y_r(x,t)=A\cos[\omega t-k(x_P-x)+4\pi/3]=A\cos(\omega t+kx-\pi/6)\)</p></div>
+<div><p>\(y_i+y_r=2A\cos(kx)\cos(\omega t-\pi/6)\)</p><p>原点处两波同相，形成波腹。向右每隔 \(\lambda/4\)，波腹与波节交替出现。</p></div>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">精简版第 97–99 页，取全反射固定端。第一步仅分解出入射波，非固定端的实际运动。右图以水平向右为零相位，逆时针为正，水平投影代表位移。第二步从 P 点的反相条件求反射初相。第三步向左传播仍要减去路程对应的相位，展开后 x 的系数为正。11π/6 与 −π/6 模 2π 相同，同相时两矢量重合。也可将往返传播的 −3π 和反射的 π 相加。末步金线为合波，淡线为包络，拖动观察点到 λ/4、λ/2、3λ/4 分别检查。区分瞬时位移为零和始终为零。</aside>
 </section>
 </div></div>
 <script type="module" src="./standing.js"></script>
