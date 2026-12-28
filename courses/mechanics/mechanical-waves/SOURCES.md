@@ -346,3 +346,9 @@
 精简版第 93–95 页。参考 [Walter Fendt 驻波分解动画](https://www.walter-fendt.de/html5/phen/standingwavereflection_en.htm)、[Wolfram 横向驻波交互演示](https://demonstrations.wolfram.com/TransverseStandingWaves/)、[声驻波悬浮视频](https://www.youtube.com/watch?v=XpNbyfxxkWE) 与 [MoMA《The Machine》中的 Gabo 动态构成](https://assets.moma.org/documents/moma_catalogue_2776_300292931.pdf#page=108)。用同一周期的弦形叠出振动范围，跟踪一个位移波节；没有把声压波节直接当作弦的位移波节。全部图形由本地解析式绘制。
 
 取绳中点为原点，右端波源超前 φ。左右波分别经历 ℓ/2+x 与 ℓ/2−x 的路程。上图按行波相加，下图公式用和差化积。图示 ℓ=2λ，金点 x=λ/4−φ/(2k)。滑块比较不同恒定初相差的稳态，忽略反射和调相过渡。
+
+## §7.6 P09 · 反射时相差 π，回到原点还反相吗？
+
+精简版第 97–99 页，选用反射面不在原点的题目。参考 [Walter Fendt 驻波动画](https://www.walter-fendt.de/html5/phen/standingwavereflection_en.htm)、[固定端弦实验视频](https://www.youtube.com/watch?v=bjSEf5NNwVQ)、[FRD 弦驻波交互模型](https://frdsimulations.com/sim/wave/standing-waves) 和 [古根海姆美术馆藏康定斯基《几个圆》](https://www.guggenheim.org/artwork/1992)。以圆盘展示相位关系，分色线条、观察点和水平投影同步。原创离线绘制。
+
+理想固定端 x_P=3λ/4。以入射波初相 11π/6 为起点，在 P 得 π/3，反射后 4π/3，反向传播到原点再减 3π/2，得到 −π/6。相位圆用小夹角表示相差，逆时针为正。图只截取原点至固定端；原点并非第二个边界。
