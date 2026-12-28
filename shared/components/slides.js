@@ -1,3 +1,4 @@
+import {lessonNavigation} from './lesson-navigation.js';
 import 'virtual:wuli-fonts.css';
 import Reveal from 'reveal.js';
 import renderMathInElement from 'katex/contrib/auto-render';
@@ -37,6 +38,14 @@ export async function createSlides(options = {}) {
         ...(exporting && {hash:false, keyboard:false, transition:'none'})
     });
     await deck.initialize();
+    // Run a diagram on its own steps and once on exit to stop playback.
+    deck.onSlide=(id,event,handler)=>{
+        const owner=document.getElementById(id);
+        if(!owner)return deck.on(event,handler);
+        deck.on(event,e=>{
+            if(deck.getCurrentSlide()===owner || (event==='slidechanged' && e.previousSlide===owner))handler(e);
+        });
+    };
     const slides = deck.getSlides();
     const course = findCourse();
     const applier = layoutApplier(slides);
@@ -221,24 +230,7 @@ export async function createSlides(options = {}) {
         const style=document.createElement('style');
         style.textContent='.reveal .slides>section:not(.present) *{animation-play-state:paused!important} .reveal.fade .slides>section{transition-duration:160ms}';
         document.head.append(style);
-        function warmNext(){
-            sync();
-            const current=deck.getCurrentSlide();
-            const next=current?.nextElementSibling;
-            if(!next)return;
-            const warm=()=>{
-                if(current!==deck.getCurrentSlide())return;
-                for(const img of next.querySelectorAll('img[src]'))img.decode().catch(()=>{});
-                for(const el of next.querySelectorAll('h1,h2,h3,p')){
-                    const s=getComputedStyle(el);
-                    document.fonts.load(s.fontWeight+' '+s.fontSize+' '+s.fontFamily,el.textContent).catch(()=>{});
-                }
-            };
-            if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:800});
-            else setTimeout(warm,160);
-        }
-        deck.on('slidechanged',warmNext);
-        warmNext();
+        lessonNavigation(deck,sync);
     }
     window.addEventListener('resize', refresh);
     document.addEventListener('fullscreenchange', () => {
