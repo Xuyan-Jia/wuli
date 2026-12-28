@@ -29,7 +29,9 @@ body.dark-slide { background:var(--deep); }
 .reveal .katex-display { margin:0; }
 .reveal .katex { font-size:1.14em; }
 /* Explicit safety boundary. No nested scroll panels and no auto-scaling individual slides. */
-.lesson-frame {
+/* Entry CSS can precede the shared chunk after bundling. Lesson-specific
+   frames must win over the stock grid in either stylesheet order. */
+:where(.lesson-frame) {
     box-sizing:border-box; position:absolute; inset:56px 86px 52px;
     display:grid; grid-template-rows:126px minmax(0,1fr) 124px; gap:20px;
 }
@@ -201,4 +203,13 @@ body.dark-slide .reveal {
 .reveal.instant-navigation .backgrounds .slide-background,
 .reveal.instant-navigation .slides .fragment:not(.custom) {
     transition: none !important;
+}
+
+/* Teaching panels switched with the HTML hidden attribute. */
+@layer wuli-prepare {
+.reveal .slides [data-wuli-panel="inline"][style*="display: none;"],
+.reveal .slides [data-wuli-panel="hidden"][hidden] {
+    display:block!important; position:absolute!important; inset:0 auto auto 0!important;
+    width:100%!important; visibility:hidden!important; pointer-events:none!important;
+}
 }

@@ -6,7 +6,7 @@
 #we-3-2-01 .legend{position:absolute;bottom:52px;left:0;right:0;display:flex;justify-content:center;gap:94px;color:#fff3cd;font-size:42px}
 #we-3-2-01 .legend span:before{content:"";display:inline-block;width:65px;height:8px;margin-right:18px;vertical-align:middle;background:#073e48;box-shadow:0 0 0 3px #fff3d9}
 #we-3-2-01 .legend span+span:before{background:#a23219}
-#we-3-2-01 .notes{position:absolute;top:65px;left:913px;width:625px}
+#we-3-2-01 .valley-notes{position:absolute;top:65px;left:913px;width:625px}
 #valley-head{display:flex;justify-content:space-between;border-bottom:1px solid #8fa59a;padding-bottom:18px;font:29px/1.4 "Noto Sans CJK SC",sans-serif;letter-spacing:2px}
 #we-3-2-01 h1{font-size:66px;line-height:1.3;margin:35px 0 30px}
 #we-3-2-01 .s0 h1{font-size:89px;letter-spacing:6px;margin:45px 0 38px}

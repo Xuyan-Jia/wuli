@@ -1,3 +1,4 @@
+import {stepEvents,stepPanels} from './tools/lesson-navigation.js';
 import { defineConfig } from 'vite';
 import { catalog } from './tools/catalog.js';
 import { directory } from './tools/directory.js';
@@ -17,7 +18,8 @@ export default defineConfig(({mode}) => {
     return {
         base:'./',
         define:{__WULI_REGISTRY__:JSON.stringify({fonts,layoutFiles})},
-        plugins:[directory(book),layoutSave(book),sectionPDF(book)],
+        css:{postcss:{plugins:[stepPanels()]}},
+        plugins:[stepEvents(book),directory(book),layoutSave(book),sectionPDF(book)],
         server:{
             host:'127.0.0.1', port:5173, strictPort:true,
             // Saving a layout must not reset editor selection or undo history.
