@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindScope(deck){
   const page=document.getElementById('mw-7-6-04');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const [play,reset]=page.querySelectorAll('button'),[time,pos]=page.querySelectorAll('input');
   const [clock,where,amp,phase]=page.querySelectorAll('output');
   const blue='#82dfff',red='#ff9987',gold='#ffda8d',white='#fff8ec';

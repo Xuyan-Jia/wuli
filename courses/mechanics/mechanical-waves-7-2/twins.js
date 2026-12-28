@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindTwins(deck){
   const page=document.getElementById('mw-7-2-07');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const [play,reset]=page.querySelectorAll('button');
   const input=page.querySelector('input'),out=page.querySelector('output');
   const gold='#ffd186',paper='#fff9ed',O=995,L=720,P=O+L/4,A=63;

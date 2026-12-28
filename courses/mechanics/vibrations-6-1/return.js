@@ -25,7 +25,8 @@ import {mountComparison} from './compare.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 const slide=document.getElementById('mv-6-1-01');
-const el=id=>slide.querySelector('#'+id);
+const nodes=new Map([...slide.querySelectorAll('[id]')].map(el=>[el.id,el]));
+const el=id=>nodes.get(id);
 const deck=await createSlides();
 const run=el('run'), clock=el('clock');
 let frame=0, time=0;
@@ -38,6 +39,10 @@ const dots=Array.from({length:17},(_,i)=>{
   el('samples').append(dot);
   return dot;
 });
+// The graph is sampled in hundredths of a second. Append samples only
+// when advancing, and retain an exact endpoint for manual scrubbing.
+const samples=Array.from({length:401},(_,i)=>'L'+graph(i/100).join(' '));
+let trace='M67 140',last=0,shown=-1;
 function draw(t){
   time=t;
   const x=820+410*position(t),v=-Math.cos(Math.PI*t/2);
@@ -57,13 +62,21 @@ function draw(t){
   }
   el('coil-back').setAttribute('d',back+'M156 170V208');
   el('coil').setAttribute('d',front+'Q'+(x-87)+' 208 '+(x-84)+' 170H'+(x-74));
-  let line='M67 140';
-  for(let j=1;j<=Math.ceil(100*t);j++)line+='L'+graph(Math.min(j/100,t)).join(' ');
-  el('curve').setAttribute('d',line);
-  dots.forEach((dot,i)=>dot.setAttribute('visibility',i/4<=t?'visible':'hidden'));
+  const index=Math.floor(t*100);
+  if(index<last){last=0;trace='M67 140'}
+  while(last<index)trace+=samples[++last];
   const [px,py]=graph(t);
+  el('curve').setAttribute('d',index/100===t?trace:trace+'L'+px+' '+py);
+  const count=Math.floor(t*4);
+  if(shown!==count){
+    dots.forEach((dot,i)=>{
+      if(shown<0 || (i<=shown)!==(i<=count))dot.setAttribute('visibility',i<=count?'visible':'hidden');
+    });
+    shown=count;
+  }
   el('pen').setAttribute('cx',px);el('pen').setAttribute('cy',py);
-  slide.dataset.step=t%2===0?String(t/2):'moving';
+  const step=t%2===0?String(t/2):'moving';
+  if(slide.dataset.step!==step)slide.dataset.step=step;
   clock.value=t;
   el('time').value=t.toFixed(2)+' s';
 }
@@ -72,6 +85,7 @@ function pause(){
   run.textContent=time===4?'重播':time===0?'播放':'继续';
 }
 function sync(){
+  if(deck.getCurrentSlide()!==slide){pause();return}
   draw(slide.querySelectorAll('.fragment.visible').length*2);
   pause();
 }

@@ -1,9 +1,10 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindFluid(deck){
   const slide=document.getElementById('dyn-2-2-10');
   const lab=slide.querySelector('.fluid');
   const el=id=>document.getElementById('fl-'+id);
   const canvas=el('field'),ctx=canvas.getContext('2d');
-  ctx.scale(2,2);
+  scaleCanvas(ctx);
   const gold='#ffca80',mint='#8cf4ed',white='#f9f4e6';
   const speed=el('speed'),ratio=el('ratio'),mach=el('mach');
   let step=0,sign=1,paused=false,phase=0,last=0,frame=0,lines;

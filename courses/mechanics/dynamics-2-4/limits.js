@@ -1,8 +1,10 @@
+import {prepareArt,finishArt} from '../../../shared/components/prepare-art.js';
 
 const el=id=>document.getElementById('lm-'+id);
 const ivory='#fff1c9',gold='#ffc76f',mint='#7af3e4';
 const line=(d,c,w=2,dash='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
 const label=(x,y,t,c=ivory)=>`<text x="${x}" y="${y}" style="fill:${c}">${t}</text>`;
+let curve;
 function graph(){
   const b=Number(el('beta').value)/100;
   const x=v=>105+585*v,y=p=>592-152*p,rel=v=>v/Math.sqrt(1-v*v);
@@ -13,8 +15,10 @@ function graph(){
     if(i)d+=label(x(i/5),631,i/5);
   }
   d+=line('M105 94V592H690',ivory,3);
-  let curve='M105 592';
-  for(let i=1;i<=950;i++)curve+=`L${x(i/1000)} ${y(rel(i/1000))}`;
+  if(!curve){
+    curve='M105 592';
+    for(let i=1;i<=950;i++)curve+=`L${x(i/1000)} ${y(rel(i/1000))}`;
+  }
   d+=line(`M105 592L${x(.95)} ${y(.95)}`,mint,5)+line(curve,gold,5)
     +line(`M${x(b)} 94V592`,ivory,2,'7 8')
     +line('M126 683H195',mint,6)+label(265,696,'牛顿',mint)
@@ -30,15 +34,43 @@ function detector(){
   const ctx=el('screen').getContext('2d'),points=[];
   let seed=47;
   const rand=()=>((seed=seed*16807%2147483647)/2147483647);
-  while(points.length<15000){
-    const x=rand()*2-1,y=rand()*2-1;
-    if(x*x+y*y>1)continue;
-    const u=1.1*Math.PI*x;
-    if(rand()<(Math.sin(u)/u*Math.cos(5*Math.PI*x))**2)points.push([x,y]);
+  function sample(n){
+    while(points.length<n){
+      const x=rand()*2-1,y=rand()*2-1;
+      if(x*x+y*y>1)continue;
+      const u=1.1*Math.PI*x;
+      if(rand()<(Math.sin(u)/u*Math.cos(5*Math.PI*x))**2)points.push([x,y]);
+    }
   }
+  // Both replay and the preset use the same seeded stream. Construct a
+  // snapshot independently, so entering the final state is one image copy.
+  function paint(ctx,from,n){
+    sample(n);
+    ctx.globalCompositeOperation='lighter';
+    for(let i=from;i<n;i++){
+      const [x,y]=points[i];
+      ctx.fillStyle='#3acbe636';
+      ctx.beginPath();ctx.arc(x*325,y*325,4.2,0,2*Math.PI);ctx.fill();
+      ctx.fillStyle=i%5?'#a2e6ec':'#ffda85';
+      ctx.beginPath();ctx.arc(x*325,y*325,1.65,0,2*Math.PI);ctx.fill();
+    }
+    ctx.globalCompositeOperation='source-over';
+  }
+  let snapshot;
+  prepareArt(function*(){
+    const layer=document.createElement('canvas');
+    layer.width=layer.height=1400;
+    const ink=layer.getContext('2d');
+    ink.setTransform(2,0,0,2,700,700);
+    for(let i=0;i<10000;i+=100){
+      paint(ink,i,i+100);
+      yield;
+    }
+    snapshot=layer;
+  });
   let shown=0;
   return n=>{
-    if(n<shown||shown===0){
+    if(n<shown||shown===0||(snapshot && n===10000 && shown<10000)){
       ctx.setTransform(2,0,0,2,700,700);
       ctx.clearRect(-350,-350,700,700);
       ctx.fillStyle='#040c1b';
@@ -51,17 +83,16 @@ function detector(){
       }
       shown=0;
     }
-    ctx.globalCompositeOperation='lighter';
-    for(;shown<n;shown++){
-      const [x,y]=points[shown];
-      ctx.fillStyle='#3acbe636';
-      ctx.beginPath();ctx.arc(x*325,y*325,4.2,0,2*Math.PI);ctx.fill();
-      ctx.fillStyle=shown%5?'#a2e6ec':'#ffda85';
-      ctx.beginPath();ctx.arc(x*325,y*325,1.65,0,2*Math.PI);ctx.fill();
+    if(snapshot && n>=10000 && shown===0){
+      ctx.globalCompositeOperation='lighter';
+      ctx.drawImage(snapshot,-350,-350,700,700);
+      ctx.globalCompositeOperation='source-over';
+      shown=10000;
     }
-    ctx.globalCompositeOperation='source-over';
+    paint(ctx,shown,n);
+    shown=n;
     el('count').textContent=`双缝模拟　 /　 ${n.toLocaleString('en-US')} 个电子`;
-    el('add').disabled=n>=points.length;
+    el('add').disabled=n>=15000;
   };
 }
 export function bindLimits(deck){
@@ -73,6 +104,7 @@ export function bindLimits(deck){
   });
   el('beta').oninput=graph;
   let draw,n=0,frame=0;
+  if(document.querySelector('.instant-navigation'))draw=detector();
   function show(value){
     draw??=detector();
     n=value;draw(n);

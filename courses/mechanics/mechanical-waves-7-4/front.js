@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 import {bindBend} from './bend.js';
 import {bindProof} from './proof.js';
 import {bindLayer} from './layer.js';
@@ -7,7 +8,7 @@ import {createSlides} from '../../../shared/components/slides.js';
 
 const page=document.getElementById('mw-7-4-01');
 const c=page.querySelector('canvas').getContext('2d');
-c.scale(2,2);
+scaleCanvas(c);
 const [play,reset]=page.querySelectorAll('button');
 const slider=page.querySelector('input'),out=page.querySelector('output');
 const origin=455,mid=225,lambda=226,gold='#ffcd83',ice='#aaefef';

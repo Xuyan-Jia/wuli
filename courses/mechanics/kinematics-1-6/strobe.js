@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 const cream='#fff4cc',dark='#0b2231',mint='#70f7d3',orange='#ff6737',gold='#ffc659';
 const scale=100, signed=n=>n===0?'0':(n>0?'+':'−')+Math.abs(n);
 const ball=(t,A,car)=>[(car?430:140)+scale*(car?-A*t*t/2:4*t),181-scale*5*t*(1-t)];
@@ -76,7 +77,7 @@ function strip(c,t,A,car,step){
 }
 export function bindStrobe(deck){
   const el=document.querySelector('#mk-1-6-04'),get=s=>el.querySelector(s);
-  const c=get('canvas').getContext('2d');c.scale(2,2);
+  const c=get('canvas').getContext('2d');scaleCanvas(c);
   const slider=get('.sb-row input'),acc=get('#sb-a'),play=get('.sb-run'),check=get('.sb-check'),proof=get('.sb-proof');
   let frame=0,step=0,start=0;
   function draw(){

@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindPhase(deck){
   const page=document.getElementById('mw-7-2-03');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const input=page.querySelector('input'),output=page.querySelector('output');
   const gold='#ffd18a',mint='#91f9e2',white='#fff7e5',grid='#6294a4';
   const cx=235,cy=160,R=113,O=480,L=928,tau=2*Math.PI;

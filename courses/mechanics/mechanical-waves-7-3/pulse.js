@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 import {bindAbsorb} from './absorb.js';
 import {bindSpread} from './spread.js';
 import {bindUltrasound} from './ultrasound.js';
@@ -12,7 +13,7 @@ const c=page.querySelector('canvas').getContext('2d');
 const [play,reset]=page.querySelectorAll('button');
 const slider=page.querySelector('input');
 const gold='#ffd184',ice='#a4f6ef';
-c.scale(2,2);
+scaleCanvas(c);
 
 // Material coordinate X. Only the displacement in the upper view is exaggerated.
 function draw(){

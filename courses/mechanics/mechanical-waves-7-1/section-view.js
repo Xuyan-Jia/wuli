@@ -1,8 +1,9 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 // Orthographic projection of two equal-radius surfaces, cut at z = 0.
 export function bindSectionView(deck){
   const slide=document.getElementById('mw-7-1-07');
   const ctx=slide.querySelector('canvas').getContext('2d');
-  ctx.scale(2,2);
+  scaleCanvas(ctx);
   const range=slide.querySelector('#cv-angle'),toggle=slide.querySelector('#cv-surface');
   const tau=2*Math.PI,R=166,H=135,amber='#ffd28c';
   let step=0,visible=false;
@@ -40,12 +41,13 @@ export function bindSectionView(deck){
       const wire=[new Path2D(),new Path2D()];
       // Classify each segment by the sign of its normal's depth component.
       function trace(fn,n){
-        let last;
+        let last,side;
         for(let i=0;i<=n;i++){
           const [x,y,z]=fn(i/n),pt=project(x,y,z);
           if(last){
             const p=wire[Number(y*s+(cylinder?0:z*c)>=0)];
-            p.moveTo(...last);p.lineTo(...pt);
+            if(p!==side)p.moveTo(...last);
+            p.lineTo(...pt);side=p;
           }
           last=pt;
         }
@@ -53,14 +55,14 @@ export function bindSectionView(deck){
       for(let j=-10;j<=10;j++){
         const phi=j*Math.PI/22;
         const r=cylinder?R:R*Math.cos(phi),z=cylinder?H*j/10:R*Math.sin(phi);
-        trace(u=>[r*Math.cos(tau*u),r*Math.sin(tau*u),z],120);
+        trace(u=>[r*Math.cos(tau*u),r*Math.sin(tau*u),z],80);
       }
       for(let i=0;i<40;i++){
         const a=i*tau/40;
         trace(u=>{
           const phi=(u-.5)*Math.PI,r=cylinder?R:R*Math.cos(phi);
           return [r*Math.cos(a),r*Math.sin(a),cylinder?(2*u-1)*H:R*Math.sin(phi)];
-        },cylinder?1:64);
+        },cylinder?1:40);
       }
       stroke(wire[0],'#65cdd558',1.3);
       stroke(wire[1],'#85e8debc',1.65);

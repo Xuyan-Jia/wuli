@@ -1,23 +1,26 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 // Orthographic view. The observation plane through S is parallel to the screen.
 export function bindFront(deck){
   const slide=document.getElementById('mw-7-1-05');
   const ctx=slide.querySelector('canvas').getContext('2d');
-  ctx.scale(2,2);ctx.translate(358,358);
+  scaleCanvas(ctx);ctx.translate(358,358);
   const slice=slide.querySelector('#fr-slice'), time=slide.querySelector('input');
   const play=slide.querySelector('#fr-play');
   const tau=2*Math.PI, ice='#9ef3ec',gold='#ffd18b';
   const pos=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
   let flat=true,step=0,n=0,raf=0;
   // Precompute front and back halves of tilted parallels and meridians.
-  const mesh=[new Path2D(),new Path2D()];
+  const mesh=[[],[]];
   function trace(point){
-    let last;
-    for(let k=0;k<=160;k++){
-      const [x,y,z]=point(k*tau/160);
+    let last,side;
+    const pair=mesh.map(lines=>{const path=new Path2D();lines.push(path);return path});
+    for(let k=0;k<=96;k++){
+      const [x,y,z]=point(k*tau/96);
       const v=.8*y-.6*z;
-      const p=mesh[Number(.6*y+.8*z>=0)];
+      const p=pair[Number(.6*y+.8*z>=0)];
       const a=.8*x+.6*v,b=-.6*x+.8*v;
-      if(last){p.moveTo(...last);p.lineTo(a,b)}
+      if(last){if(p!==side)p.moveTo(...last);p.lineTo(a,b)}
+      side=p;
       last=[a,b];
     }
   }
@@ -36,22 +39,40 @@ export function bindFront(deck){
   function disk(r,fill){
     ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.fillStyle=fill;ctx.fill();
   }
+  // The projection and the orientation are fixed. Render each wireframe
+  // once, then move the wavefronts by scaling those two transparent layers.
+  const layers=new Map();
+  function wireframe(focus,c){
+    if(layers.has(c))return layers.get(c);
+    const layer=document.createElement('canvas');
+    const radius=ctx.canvas.width/2;
+    layer.width=layer.height=2*radius;
+    const ink=layer.getContext('2d');
+    ink.translate(radius,radius);
+    ink.scale(radius-2,radius-2);
+    for(let i=0;i<2;i++){
+      ink.strokeStyle=c+(i?(focus?'86':'58'):'20');
+      ink.lineWidth=(focus?1.45:1)/235;
+      for(const curve of mesh[i])ink.stroke(curve);
+    }
+    layers.set(c,layer);
+    return layer;
+  }
+  if(slide.closest('.instant-navigation') && window.requestIdleCallback){
+    requestIdleCallback(()=>wireframe(false,ice));
+    requestIdleCallback(()=>wireframe(true,gold));
+  }
   function shell(r,focus){
     const c=focus?gold:ice;
     const g=ctx.createRadialGradient(0,0,0,0,0,r);
     g.addColorStop(0,c+'00');g.addColorStop(.82,c+'08');g.addColorStop(.97,c+'24');g.addColorStop(1,c+'48');
     disk(r,g);
-    ctx.save();
     if(!flat){
-      ctx.scale(r,r);
-      for(let i=0;i<2;i++){
-        ctx.strokeStyle=c+(i?(focus?'86':'58'):'20');
-        ctx.lineWidth=(focus?1.45:1)/r;ctx.stroke(mesh[i]);
-      }
+      const size=r*ctx.canvas.width/(ctx.canvas.width-4);
+      ctx.drawImage(wireframe(focus,c),-size,-size,size*2,size*2);
     }
-    ctx.restore();
-    ctx.strokeStyle=c;ctx.lineWidth=focus?4:2.3;
-    ctx.shadowBlur=18;ctx.shadowColor=c;ctx.stroke();ctx.shadowBlur=0;
+    ctx.strokeStyle=c+'22';ctx.lineWidth=10;ctx.stroke();
+    ctx.strokeStyle=c;ctx.lineWidth=focus?4:2.3;ctx.stroke();
   }
   function marker(id,r,a,dx,dy){
     const [x,y]=pos(r,a),label=slide.querySelector('.fr-'+id);

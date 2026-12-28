@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindSnapshot(deck){
   const page=document.getElementById('mw-7-2-05');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const input=page.querySelector('input'),out=page.querySelector('output');
   const O=165,L=640,H=223,A=109,tau=2*Math.PI;
   const gold='#ffd18a',mint='#96f6e4',white='#fff9ec',axis='#9dbac9';

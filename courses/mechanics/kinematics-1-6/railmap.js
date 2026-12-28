@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 const navy='#173f57',teal='#00685f',orange='#b53b23',paper='#f7f1df';
 const zero=84,level=337,unit=172;
 const px=x=>zero+x*unit;
@@ -83,7 +84,7 @@ function paint(c,step,t,X){
 export function bindMap(deck){
   const el=document.querySelector('#mk-1-6-02'),get=s=>el.querySelector(s);
   const chart=get('canvas'),c=chart.getContext('2d'),slider=get('input');
-  c.scale(2,2);
+  scaleCanvas(c);
   const stories=[...el.querySelectorAll('.rm-story>div')],read=el.querySelectorAll('.rm-read span');
   const prompts=stories.map(n=>n.querySelector('small').textContent);
   let step=0,answered=false;

@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindFar(deck){
   const slide=document.getElementById('mw-7-1-06');
   const ctx=slide.querySelector('canvas').getContext('2d');
@@ -5,7 +6,7 @@ export function bindFar(deck){
   const label=slide.querySelector('.far-source');
   const angle=slide.querySelector('output'),spread=96;
   const gold='#ffd18b',white='#fff8df';
-  ctx.scale(2,2);ctx.translate(800,205);
+  scaleCanvas(ctx);ctx.translate(800,205);
   let step=0,plane=false;
   function stroke(path,color,w){
     ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke(path);

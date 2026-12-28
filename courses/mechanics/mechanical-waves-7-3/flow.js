@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindFlow(deck){
   const page=document.getElementById('mw-7-3-04');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);c.translate(0,90);
+  scaleCanvas(c);c.translate(0,90);
   const [play,reset]=page.querySelectorAll('button');
   const slider=page.querySelector('input'),out=page.querySelector('output');
   const ink='#fff9ef',mint='#91f7e2',gold='#ffd184';

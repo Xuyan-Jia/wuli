@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindAbsorb(deck){
   const page=document.querySelector('#mw-7-3-08');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const slider=page.querySelector('input'),[play,reset]=page.querySelectorAll('button');
   const [distance,amplitude,intensity]=page.querySelectorAll('output');
   const gold='#ffd283',sea='#8cf4db',ink='#fff8e9';

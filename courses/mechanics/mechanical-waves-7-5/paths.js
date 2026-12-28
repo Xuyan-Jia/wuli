@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindPaths(deck){
   const page=document.getElementById('mw-7-5-03');
   const [scene,graph]=Array.from(page.querySelectorAll('canvas'),e=>e.getContext('2d'));
-  scene.scale(2,2);graph.scale(2,2);
+  scaleCanvas(scene);scaleCanvas(graph);
   const [play,reset,flip]=page.querySelectorAll('button');
   const slider=page.querySelector('input'),out=page.querySelector('output');
   const ice='#88f3ed',fire='#ffa186',paper='#fff8ea',gold='#ffd48d';
