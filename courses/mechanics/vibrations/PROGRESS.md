@@ -309,3 +309,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 原课件第 70 页，教材第 126 页。用筛机与人行桥对照利用共振和抑制共振。固定力幅，先调频率比，再改变阻尼比，最后让学生预测两个同频、等幅的简谐载荷分量能否抵消。单模态图示仅为教学模型，半周期反相不代表便步会完全消除激励。后续辨析风致颤振与受迫共振。
 
 参考 [Binder+Co 共振筛产品图](https://www.binder-co.com/fileadmin-binder/user_upload/Downloads/Sieben/Binder_Co_Vibratory_screens.pdf#page=8)、[PhET 共振实验](https://phet.colorado.edu/en/simulations/resonance)、[音叉共鸣演示视频](https://www.youtube.com/watch?v=722ev4GqArY)、[剑桥大学人行桥振动研究](https://www.repository.cam.ac.uk/items/b7f5e976-5e85-4fe1-8536-1656e9318175) 和 [WSDOT 塔科马大桥史](https://apps.wsdot.wa.gov/TNBhistory/bridges-failure.htm)。取意于[英国科学博物馆的悬索桥钢版画](https://collection.sciencemuseumgroup.org.uk/objects/co66517/steel-engraving-suspension-bridge-print)和[美国国会图书馆桥梁立面图](https://www.loc.gov/item/95860260/)，用密集吊索、网面与水纹组织画面。插图和响应曲线均为自绘 SVG，离线可用。
+
+## §6.3 P11　风速即使稳定，桥面为何仍会越扭越厉害？
+
+对照原课件第 71、75、76 页与教材第 126 页的能量观点。1940 年 7 月 1 日通车，11 月 7 日倒塌。先辨竖弯和扭转，再拖动相位观察反对称扭转的跨中节点。以受迫响应和失稳初期的不同时间历程引入等效阻尼。切换每周期风输入与结构耗散的关系，三档同初始条件、同纵轴。模型不拟合实桥，不能据此倒推临界风速。最终扭转破坏不宜用周期外力共振或卡门涡街直接解释。
+
+参阅 [WSDOT 桥史](https://apps.wsdot.wa.gov/TNBhistory/bridges-failure.htm)、[Billah 与 Scanlan 的物理教学分析](https://ketchum.org/billah/Billah-Scanlan.pdf)、[UW 影像档案介绍](https://www.washington.edu/news/2013/03/04/lost-and-found-films-the-tacoma-narrows-bridge-and-more-1940/)、[历史录像入口](https://www.compadre.org/Precollege/items/detail.cfm?ID=8760)、[探索馆颤振实验](https://annex.exploratorium.edu/texnet/exhibits/motion/fluttering_bridge/) 和 [桥梁重建立面图](https://cdm16977.contentdm.oclc.org/digital/api/collection/p16977coll6/id/5688/download)。借鉴档案长镜头与工程立面的固定视点，以双色边线、横截面和静止标记引导观察。原创 SVG，不嵌入外部影片。

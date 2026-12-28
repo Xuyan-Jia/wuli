@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./peak.css">
   <link rel="stylesheet" href="./velocity.css">
   <link rel="stylesheet" href="./engineering.css">
+  <link rel="stylesheet" href="./flutter.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -556,6 +557,47 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">原课件第 70 页，联系吴百诗上册第 126 页关于阻尼的讨论。左图为装置示意。筛上用双向箭头示意运动方向，可类比音叉和共鸣箱。两张幅频图是恒幅简谐力、线性黏性阻尼的单自由度教学模型，桥取一个竖向模态，不代表实际设备的实测参数。r=1 接近但并非恰在位移峰，ζ=0.1 时峰位约为 0.990。桥梁还可采用调谐质量阻尼器。末步假设两人在同一振型上作用位置等效，每人的简谐分量幅值为 F₁，半周期错开是理想极限；便步不保证完全抵消，真实载荷还有高次谐波。不要把所有桥梁振动都归结为周期外力共振。塔科马海峡大桥于 1940 年 11 月 7 日倒塌，最终破坏涉及气动弹性扭转颤振。</aside>
+</section>
+<section id="mv-6-3-11" data-beat="0" data-background-color="#0c1b2c">
+  <header>§ 6.3.2　受迫振动　/　塔科马海峡大桥</header>
+  <h1>风速即使稳定，桥面为何仍会越扭越厉害？</h1>
+  <svg id="tc-plot" viewBox="0 0 1500 436" role="img" aria-label="桥面振型与等效阻尼示意"></svg>
+  <div id="tc-panel">
+    <div>
+      <div><h2>1940 年，美国华盛顿州</h2>
+        <p>7 月 1 日通车，11 月 7 日倒塌。</p>
+        <p>当天桥面先上下起伏，后来剧烈扭转。</p></div>
+      <div><h2>观察同一横截面的两端</h2>
+        <div data-no-advance><button data-mode="0">竖向弯曲</button><button data-mode="1">扭转</button></div>
+        <p id="tc-motion"></p></div>
+    </div>
+    <div>
+      <div><h2>沿桥面看，两个半跨反向扭转</h2>
+        <p>跨中是扭转节点，转角始终为零。</p>
+        <p>拖动相位，观察两条彩色边线。</p></div>
+      <div><h2>一个周期内的振型示意</h2>
+        <div data-no-advance><button id="tc-play">播放</button><input type="range" id="tc-phase" aria-label="振动相位，单位度" min="0" max="360" value="0"><button id="tc-reset">复位</button></div>
+        <p id="tc-value"></p></div>
+    </div>
+    <div>
+      <div><h2>受迫共振　外力给定节拍</h2>
+        <p>周期外力的频率接近固有频率。</p>
+        <p>有正阻尼时，稳态振幅有限。</p></div>
+      <div><h2>颤振　运动改变气动力</h2>
+        <p>桥面扭转改变气流和气动力矩。</p>
+        <p>力矩反过来可能使扭转加剧。</p></div>
+    </div>
+    <div>
+      <div><h2>每周期，风输入的能量够吗？</h2>
+        <div data-no-advance><button data-rate="1">小于耗散</button><button data-rate="0">等于耗散</button><button data-rate="-1">大于耗散</button></div>
+        <p id="tc-energy"></p></div>
+      <div><h2>塔科马大桥的扭转颤振</h2>
+        <p>桥面运动改变气流，气动力矩</p>
+        <p>又对桥面做功，形成正反馈。</p></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">原课件第 71、75、76 页。订正通车日与倒塌日。沿用教材第 126 页功与能观点。史料区分早期竖向振动与最终破坏性的反对称扭转。第一步只用一个竖弯模态演示两缘同向运动，不复原现场波数。第二步 θ(s,t)=θₘ sin(2πs/L) cos(ωt)，截面刚性转动，宽度和转角夸张，非实测或原片回放。标点在四分之一跨。第三步左侧为正阻尼线性振子从静止开始受固有频率简谐力激励，右侧为线性失稳示例，各图单独定标。外力在一个周期内可以有正功和负功。第四步以扭转模态坐标 q 表示，I q″+c_eff q′+κq=0，气动力矩中与速度同向的部分降低等效阻尼。dE/dt=−c_eff q′²。临界时输入抵消损耗。等效负阻尼模型只描述初期增长，不能外推到破坏时刻。卡门涡街可引起周期激励，不能据此将最终扭转归为简单受迫共振。</aside>
 </section>
 </div></div>
 <script type="module" src="./lesson.js"></script>
