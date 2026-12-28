@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./cycle.css"><link rel="stylesheet" href="./efficiency.css"><link rel="stylesheet" href="./limits.css"><link rel="stylesheet" href="./reverse.css"><link rel="stylesheet" href="./room.css"><link rel="stylesheet" href="./theorem.css"></head>
+<link rel="stylesheet" href="./cycle.css"><link rel="stylesheet" href="./efficiency.css"><link rel="stylesheet" href="./limits.css"><link rel="stylesheet" href="./reverse.css"><link rel="stylesheet" href="./room.css"><link rel="stylesheet" href="./theorem.css"><link rel="stylesheet" href="./coda.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-11-01" data-frame="0">
@@ -401,4 +401,87 @@
 <p>减少摩擦等不可逆损失，效率就能接近上限。降低温度比 \(T_2/T_1\)，才能提高上限。</p></div>
 <div id="ct-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">精简版第86页。热源、冷源分别指高、低温热源，不允许其他净影响。图中箭头表示方向。两机按相同净输出功归一化。第三步切换时，X 由热源吸热 A/η，向冷源放热 A/η−A。净热量取流入高温热源为正。第四步反证得到 ≤；若不可逆机也达到等号，配合逆向可逆机能使系统和外界全部复原，与不可逆的定义矛盾。因此等号只属于可逆机。末步改为相同吸热量比较净功，温度均取绝对温度。可追问上一页相同功率下实际制冷量能否高于理想值。</aside>
+</section>
+<section id="th-8-11-07" data-frame="0">
+<div id="cd-tag">第八章　热力学　 /　回顾与作业</div>
+<h1 id="cd-title">送进暖气的热量，能超过燃料放出的热量吗？</h1>
+<svg id="cd-plot" viewBox="0 0 760 530" role="img" aria-label="锅炉向蒸汽机供热，蒸汽机驱动制冷机从蓄水池取热。两台机器都向暖气放热。">
+<defs>
+<linearGradient id="cd-flame" x2="0" y2="1"><stop stop-color="#fff0b1"/><stop offset="1" stop-color="#f57a49"/></linearGradient>
+<linearGradient id="cd-lake" x2="0" y2="1"><stop stop-color="#80e5dc"/><stop offset="1" stop-color="#327e9b"/></linearGradient>
+<pattern id="cd-wave" width="44" height="13" patternUnits="userSpaceOnUse"><path d="M0 7Q11 -2 22 7T44 7" fill="none" stroke="#d9fbef" stroke-width="2"/></pattern>
+<pattern id="cd-window" width="18" height="21" patternUnits="userSpaceOnUse"><path d="M3 4H12V16H3Z" fill="#ffcc81"/></pattern>
+<g id="cd-cog" stroke="#7eb5be" fill="#123343"><circle r="68" stroke-width="3"/><circle r="59" stroke-width="6" stroke-dasharray="2 8.298"/></g>
+</defs>
+<g font-size="36" text-anchor="middle" fill="#fff4d9">
+<g id="cd-source">
+<path d="M6 103V33Q6 10 30 10H326V103Z" fill="#6d372c" stroke="#f9a66e" stroke-width="2"/>
+<path d="M38 87C7 58 53 49 47 20Q83 46 71 65L90 45Q104 69 82 87Z" fill="url(#cd-flame)"/>
+<path d="M50 87Q39 77 60 56Q56 72 74 78L69 87Z" fill="#fff6cf"/>
+<text x="210" y="70">锅炉 210 °C</text>
+<path d="M434 103V10H729Q754 10 754 33V103Z" fill="#13465b" stroke="#75dace" stroke-width="2"/>
+<path d="M435 71Q511 45 590 76T753 62V102H435Z" fill="url(#cd-lake)"/>
+<path d="M435 71Q511 45 590 76T753 62V102H435Z" fill="url(#cd-wave)"/>
+<text x="594" y="54">蓄水池 15 °C</text>
+</g>
+<rect id="cd-outline" x="64" y="170" width="632" height="180" rx="90" fill="#1b3c4a" stroke="#f9df9a" stroke-width="3" stroke-dasharray="10 8"/>
+<path d="M155 103H177V159H192L166 190L140 159H155Z" fill="#ff995e"/>
+<path d="M583 103H605V159H620L594 190L568 159H583Z" fill="#78dbd4"/>
+<text x="91" y="151" fill="#ffb37b">吸热</text><text x="667" y="151" fill="#86eee0">吸热</text>
+<g id="cd-devices">
+<use href="#cd-cog" x="166" y="260"/><use href="#cd-cog" x="594" y="260"/>
+<text x="166" y="272" font-size="32">蒸汽机</text><text x="594" y="272" font-size="32">制冷机</text>
+<g id="cd-link">
+<path d="M236 251H493V236L524 260L493 284V269H236Z" fill="#f8cf71"/>
+<text x="380" y="228" fill="#ffdf96">做功 A</text>
+<path d="M255 247L270 260L255 273M295 247L310 260L295 273M335 247L350 260L335 273" stroke="#163545" stroke-width="5" fill="none"/>
+</g></g>
+<g id="cd-delivery" fill="#ffb369">
+<path d="M155 330H177V384H192L166 415L140 384H155ZM583 330H605V384H620L594 415L568 384H583Z"/>
+<text x="91" y="388">放热</text><text x="667" y="388">放热</text>
+</g>
+<rect x="6" y="417" width="748" height="106" fill="#683e30" stroke="#efab70" stroke-width="2"/>
+<path id="cd-houses" d="M18 522V480L51 454L84 480V522ZM94 522V443H152V522ZM162 522V480L194 456L226 480V522ZM535 522V468H589V522ZM598 522V455L631 437L664 455V522ZM672 522V482L705 454L741 482V522Z" fill="#372e31" stroke="#ffbe81" stroke-width="1.5"/>
+<path id="cd-lights" d="M18 522V480L51 454L84 480V522ZM94 522V443H152V522ZM162 522V480L194 456L226 480V522ZM535 522V468H589V522ZM598 522V455L631 437L664 455V522ZM672 522V482L705 454L741 482V522Z" fill="url(#cd-window)" />
+<text x="380" y="485" font-size="40">暖气 60 °C</text>
+<g id="cd-boundary">
+
+<text x="380" y="321" fill="#ffdf96" font-size="32">内部传功</text></g>
+</g></svg>
+<div id="cd-copy">
+<div><h2>先找出供暖的热量来源</h2>
+<p>锅炉把燃料放出的热量全部传给蒸汽机。蒸汽机用全部净功驱动制冷机，从蓄水池取热。</p>
+<p>两台机器都向暖气放热。它们合计送出的热量能超过燃料放热量吗？</p>
+<div id="cd-pick"><button>能</button><button>不能</button></div>
+<p id="cd-reply" aria-live="polite"></p></div>
+<div><h2>从一个过程到完整循环</h2>
+<p>吸热为正，对外做功为正。内能变化只看初末态，功和热量还要看路径。</p>
+<p class="cd-eq">\(Q=\Delta U+A\)</p>
+<p>工质回到初态，\(\Delta U=0\)。蒸汽机吸收的热量分成两部分。</p>
+<p class="cd-eq">\(Q_{\text{锅炉}}=A+Q_{\text{汽机排热}}\)</p></div>
+<div><h2>第二定律给出两道上限</h2>
+<p>蒸汽机最多能把多少热量变成功？</p>
+<p class="cd-eq">\(\eta=\dfrac{A}{Q_{\text{锅炉}}}\leq 1-\dfrac{333}{483}\)</p>
+<p>靠这份功，制冷机最多能从水池吸收多少热量？</p>
+<p class="cd-eq">\(w=\dfrac{Q_{\text{水池}}}{A}\leq\dfrac{288}{333-288}\)</p></div>
+<div><h2>换个边界，功去了哪里？</h2>
+<div id="cd-switch"><button>合在一起</button><button>分开看</button></div>
+<div id="cd-whole"><p>两台机器之间传递的功留在虚线内。穿过边界的只有热量。</p>
+<p class="cd-eq">\(Q_{\text{供暖}}=Q_{\text{锅炉}}+Q_{\text{水池}}\)</p>
+<p>供暖量可以超过燃料放热量。多出的那一份，来自蓄水池。</p></div>
+<div id="cd-parts"><p>蒸汽机向暖气放热</p><p class="cd-eq">\(Q_{\text{汽机排热}}=Q_{\text{锅炉}}-A\)</p>
+<p>制冷机向暖气放热</p><p class="cd-eq">\(Q_{\text{冷机排热}}=Q_{\text{水池}}+A\)</p></div></div>
+<div><h2>课后练习　·　教材第 189 页</h2>
+<p><b>8.26</b>　热端升高 100 K 或冷端降低 100 K，哪种方法使卡诺效率提高得更多？</p>
+<p><b>8.27</b>　冰箱取出一定热量，最少要做多少功？给定取热速率时，怎样求最小功率？</p>
+<p><b>8.28</b>　回到左图。每燃烧 1 kg 燃料，理想情况下能为暖气提供多少热量？</p></div>
+</div>
+<nav id="cd-nav"><button>预测</button><button>守恒</button><button>上限</button><button>边界</button><button>作业</button></nav>
+<div id="cd-foot"><p>从锅炉、蓄水池一直追到暖气。箭头表示能量传递方向，粗细不表示大小。</p>
+<p>在 \(p\text{-}V\) 图上，准静态过程的功为 \(\int p\,\mathrm dV\)。顺时针循环围成的面积等于净输出功。</p>
+<p>温度取整数开尔文。对蒸汽机，暖气是冷源。对制冷机，暖气是热源。可逆时才取等号。</p>
+<p>把两台机器分别列式再相加，看看一正一负的两项功是怎样抵消的。</p>
+<p>吴百诗《大学物理》上册　第八章　｜　第 8.28 题给出的燃料热值为 \(2.09\times10^7\,\mathrm{J/kg}\)。</p></div>
+<div id="cd-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">原课件第87页指定教材第八章26、27、28题。按教材印刷页189（PDF第202页）核对。先问“多出的热量从哪里来”，让学生找两条进入边界的箭头。题设按理想传热、传动无损、无其他能量交换处理，工质各完成整数个循环。除第一定律的带符号量外，图上的热量和传功量均指大小。8.26 理论效率分别提高约2.73和10个百分点。8.27 约32.2 kJ、32.2 W。8.28 两机均可逆时最大供热量为燃料能量乘以 1＋ηw，约62.4 MJ。蓄水池同时失热。别把内部功重复相加。结课时回问，若水池水温逐渐降低，供暖效果将怎样变化？</aside>
 </section></div></div><script type="module" src="./cycle.js"></script></body></html>

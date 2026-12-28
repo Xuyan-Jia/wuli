@@ -46,3 +46,11 @@
 - [Caltech 统计物理讲义](https://www.tapir.caltech.edu/~sperhake/Lectures/Notes/StatPhys/notes.pdf#page=63)、[NYU 热学讲义](https://research.engineering.nyu.edu/~jbain/heat/Lectures/09.Smith2.pdf#page=13) 反证与两机耦合。
 - [Khan Academy 反转循环视频](https://www.youtube.com/watch?v=pQWwP7YYH6o)、[热机极限交互实验](https://cosmosmap.org/play/lab/heat-engine/) 参考方向切换与参数试探。
 - [SFMOMA 展览 Otl Aicher](https://www.sfmoma.org/exhibition/otl-aicher/) 借鉴几何图形、定向标识与受限色彩。
+
+## §8.11 P07 全章回顾与作业
+
+按精简版第87页，题号对应吴百诗《大学物理》上册印刷第189页（项目 PDF 第202页）8.26–8.28。以 8.28 为全章收束，课堂留出数值计算。图与交互原创，无外部运行依赖。
+
+- [MIT 热力学习题](https://web.mit.edu/16.unified/www/archives%202007-2008/pset7/Pset6-%20T11-T12.pdf) 与 [Illinois 热学讲义](https://courses.physics.illinois.edu/phys213/fa2013/lectures/lecture15.pdf#page=13) 参考热机与逆循环的能量收支。
+- [美国能源部热泵课程](https://bsesc.energy.gov/teaching-materials/building-science-education-4-4-heat-pumps) 与 [制冷模拟](https://scikool.com/thermodynamics/refrigerator/) 启发对热量来源和系统边界的追问。
+- [多伦多大学图书馆能流图展](https://fisherdigitus.library.utoronto.ca/exhibits/show/emerging-patterns--data-visual/network-diagrams/network-diagrams--sankey-and-v) 借鉴路径组织。图中仅表示方向，箭宽不编码数值。
