@@ -1,0 +1,19 @@
+#mw-7-7-02{background:#081b24;color:#fff7df;font-family:"Noto Serif CJK SC",serif;--aqua:#86ebdc;--amber:#ffcf79}
+#mw-7-7-02 header{position:absolute;inset:39px 78px auto;display:flex;justify-content:space-between;color:var(--aqua);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-7-02 h2{position:absolute;left:74px;top:82px;font-size:65px;letter-spacing:2px}
+#mw-7-7-02 button{background:none;padding:0;border:none;color:inherit;font:inherit;cursor:pointer}
+#mw-7-7-02 output{font:42px KaTeX_Main,serif}
+#mw-7-7-02 .receiver-tools{position:absolute;inset:593px 0 auto;display:flex;align-items:center;justify-content:center;gap:26px;font:35px var(--r-main-font);color:var(--aqua)}
+#mw-7-7-02 label{display:flex;gap:14px;align-items:center}
+#mw-7-7-02 input{width:260px;accent-color:var(--amber);height:42px;cursor:ew-resize}
+#mw-7-7-02 .receiver-tools output{width:174px;color:var(--amber)}
+#mw-7-7-02 .receiver-copy{position:absolute;inset:661px 35px auto;text-align:center;font-size:41px;line-height:1.52}
+#mw-7-7-02 .receiver-copy p+p{color:var(--amber)}
+#mw-7-7-02 .receiver-copy div{display:none}
+#mw-7-7-02[data-step="0"] .receiver-copy div:first-child,
+#mw-7-7-02[data-step="1"] .receiver-copy div:nth-child(2),
+#mw-7-7-02[data-step="2"] .receiver-copy div:nth-child(3),
+#mw-7-7-02[data-step="3"] .receiver-copy div:last-child{display:block}
+#mw-7-7-02 canvas{position:absolute;left:40px;top:165px;width:1520px;height:415px;max-height:none;max-width:none;pointer-events:none}
+#mw-7-7-02 .receiver-copy p+p{margin-top:12px}
+#mw-7-7-02:not([data-step="3"]) .receiver-tools :is(label,output):nth-of-type(2){display:none}

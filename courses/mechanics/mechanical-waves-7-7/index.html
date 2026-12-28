@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./passing.css">
+<link rel="stylesheet" href="./receiver.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -32,6 +33,21 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">沿用讲义开头的介质参考系。将警笛理想化为恒定单音的点声源，忽略风、衰减、反射与声源指向性。图为通过声源运动直线的截面，车辆图标不按比例。听者标记在波峰经过时亮起。每个圆心留在发声时的位置，半径随时间按声速增长。两听者与声源共线，车在两者之间，示意驶近和远离两段。T 为发射周期，u 为声速。第二、三步车速为 0.10u。末步滑动改变不同匀速实验，不模拟加速。接收频率为 600/(1±v/u) Hz，后方取加号，读数四舍五入，试听用未取整的频率。画面慢放，音频实时。静止时发射频率、介质固定点的波动频率和接收频率三者相等。</aside>
-</section></div></div>
+</section>
+<section id="mw-7-7-02" data-step="0" data-background-color="#081b24">
+<header><span>§ 7.7　多普勒效应　 /　 观察者运动</span><span>声源 S 静止　·　介质参考系　·　声速 \(u\)</span></header>
+<h2>波长没变，为什么听到的音调变了？</h2>
+<canvas width="3040" height="830" aria-label="静止声源向右发出等间隔波峰。上图显示听者运动，下图用同一时间轴记录固定点与听者遇到波峰的时刻。"></canvas>
+<div class="receiver-tools"><button type="button">播放</button><label>时间<input type="range" min="0" max="400" value="400" aria-label="时间，单位为百分之一发射周期"></label><output></output><label>听者速度<input type="range" min="-50" max="50" step="5" value="0" aria-label="听者速度占声速的百分比，正值表示靠近"></label><output></output><button type="button">复位</button></div>
+<div class="receiver-copy">
+<div><p>听者 R 静止在青色圆环处。每隔一个发射周期 \(T\)，到达一个波峰。</p><p>\(\lambda=uT\)　　　　\(\nu_R=\nu_w=\nu_S\)</p></div>
+<div><p>听者以 \(u/4\) 迎向声源。经过 \(4T\)，听者向左移动一个波长。</p><p>固定点记录 4 次，听者记录 5 次。　\(\nu_R=\dfrac54\,\nu_S\)</p></div>
+<div><p>迎向声源时，波峰与听者的相对速率是 \(u+v_R\)，波长仍为 \(\lambda\)。</p><p>\(\nu_R=\dfrac{u+v_R}{\lambda}=\left(1+\dfrac{v_R}{u}\right)\nu_S\)</p></div>
+<div><p>取朝向声源为正，远离时 \(v_R&lt;0\)。拖动速度滑块，比较两行记录。</p><p>\(\nu_R=\left(1+\dfrac{v_R}{u}\right)\nu_S\)　　　　<output></output></p></div>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">讲义第 101–104 页。青色圆环标记固定点。取听者初始位置为介质中的固定参照点，开始时恰有一个波峰经过。计数区间为 (0,t]，不计起点。两行短线各代表一次到达。发射频率 νS，介质固定点频率 νw，接收频率 νR。声源静止，νw=νS。沿传播直线运动，听者朝向声源取正。任意时间内相对路程除以波长给出经历的周期数，可以有小数；短线只计实际经过的波峰。末步先看远离时的三次到达，再调至零或正值。调速会重新计算整段匀速运动。接收频率由相遇间隔确定，不用截断后的次数除以时间。</aside>
+</section>
+</div></div>
 <script type="module" src="./passing.js"></script>
 </body></html>

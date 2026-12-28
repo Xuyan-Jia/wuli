@@ -358,3 +358,9 @@
 教学顺序参照本节引入与介质参考系。参考 [Penn State 的波面动画](https://www.acs.psu.edu/drussell/Demos/doppler/doppler.html)、[UNSW Physclips 听觉演示](https://www.animations.physics.unsw.edu.au/jw/doppler.htm)、[移动点源交互模型](https://psrc.aapt.org/psrc/items/detail.cfm?ID=6362) 和 [多普勒演示视频](https://www.youtube.com/watch?v=VYVWhBCwipE)。参考 [MoMA 馆藏 Müller-Brockmann 的 Musica Viva](https://www.moma.org/collection/works/4885/) 中几何构图与节奏的组织方式。原创 Canvas 波面与车辆图标，Web Audio 按点击生成短正弦测试音，无外部资源请求。
 
 静止空气、共线静止接收者、亚声速匀速点源。以源周期 T 和 uT 为时间、长度单位。第 j 个波峰圆心是声源在 jT 时的位置，半径为 u(t−jT)。动画慢放，声源原音 600 Hz，前后方接收频率分别为 600/(1−v/u) 与 600/(1+v/u) Hz。车速滑块切换不同匀速情形。忽略救护车警笛自身的调制和强度差。
+
+## §7.7 P02 · 波长没变，为什么听到的音调变了？
+
+精简版第 101–104 页。参考 [Khan Academy 移动观察者推导](https://www.youtube.com/watch?v=2TTu0TvB6N0)、[波面交互模拟](https://fractarium.net/en/labs/doppler-wavefront-observatory/)、[多普勒演示视频](https://www.youtube.com/watch?v=SqGtp6RQy_8) 和 [Karl Gerstner 的网格设计](https://openlab.citytech.cuny.edu/langecomd3504fa2020-monday/files/2018/10/Gerstner_DesigningProgrammes.pdf#page=5)。原创离线动画，空间波面与两条时间记录共享同一时钟。金色记录听者，青色记录固定点。
+
+初始距离 6λ，朝向声源为正。令 b=v_R/u，在 t/T=τ 时听者距离为 (6−bτ)λ。记录区间 (0,t] 内的到达次数为 floor((1+b)τ)，相邻两次间隔 T/(1+b)。改变速度后重算整个匀速实验。
