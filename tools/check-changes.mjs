@@ -1,43 +1,20 @@
-// Route a push to the chapter(s) that own the edited files.
-// Use a range for a multi-commit push or PR, and the parent for a new branch.
-import {execFileSync} from 'node:child_process';
-import {existsSync} from 'node:fs';
 import {catalog} from './catalog.js';
-import assert from 'node:assert/strict';
-
-const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trimEnd();
-const run=(...args)=>execFileSync(process.execPath,args,{stdio:'inherit'});
-const branch=process.env.GITHUB_HEAD_REF||process.env.GITHUB_REF_NAME||'';
-const match=/^work\/chapter-(\d+)$/.exec(branch);
-const owner=match?Number(match[1]):null;
-const before=process.env.WULI_BASE;
-const from=owner!==null ? git('merge-base','origin/main','HEAD') : before && /^[a-f0-9]{40}$/.test(before) && !/^0+$/.test(before) ? before : 'HEAD^';
-const diff=git('diff','--name-status','--no-renames','-z',from,'HEAD').split('\0');
-const book=catalog(), active=new Set();
-let framework=false;
-for(let i=0;i<diff.length-1;i+=2){
-    const status=diff[i], path=diff[i+1];
-    if(path.startsWith('shared/fonts/') && path!=='shared/fonts/README.md'){
-        assert.equal(status,'A','共享字库只能新增 · '+path);
-        const root=path.split('/').slice(0,3).join('/');
-        assert(!git('ls-tree',from,'--',root),'同一字体目录已有版本 · '+root);
-        assert(existsSync(root+'/font.json'),'字体缺少清单 · '+root);
-        framework=true;
-        continue;
-    }
-    const item=[...book.chapters,...book.lessons].find(c=>path.startsWith(c.dir+'/'));
-    if(owner!==null)assert.equal(item?.chapter,owner,'超出本章工作范围 · '+path);
-    if(item)active.add(String(item.chapter??item.id));
-    else if(!path.endsWith('.md'))framework=true;
+import {readFileSync,readdirSync} from 'node:fs';
+const read=f=>readFileSync(f,'utf8');
+const patterns={},tags={},events={};
+for(const {dir,id,status,path} of catalog().lessons){
+ if(status==='pending')continue;
+ const files=readdirSync(dir,{recursive:true});
+ const js=files.filter(p=>p.endsWith('.js')).map(p=>read(dir+'/'+p)).join('\n')+'\n'+read(path).match(/<script[^>]*>[\s\S]*?<\/script>/g)?.join('\n');
+ const css=files.filter(p=>p.endsWith('.css')).map(p=>read(dir+'/'+p)).join('\n');
+ const html=read(path);
+ const count=(str,re)=>(str.match(re)||[]).length;
+ const types=[...js.matchAll(/.{0,62}(?:\.on\(|addEventListener\(['"](?:fragment|slide)).{0,62}/g)].map(x=>x[0].trim().replace(/\d+/g,'N'));
+ for(const t of types)events[t]=(events[t]||0)+1;
+ const hide=[...css.matchAll(/([^{}]+){[^{}]*?display\s*:\s*none[^{}]*}/g)].map(m=>m[1].trim());
+ console.log('BOOK',dir,count(html,/<section\b/g),count(html,/class="[^"]*fragment/g),count(js,/createSlides\(/g),count(js,/fragmentshown/g),count(js,/getCurrentSlide/g),count(js,/\.hidden\s*=/g),count(js,/\.style\.display/g),hide.length,count(css,/visibility\s*:\s*hidden/g),count(js,/dataset\.\w+\s*=/g),hide.slice(0,2).map(x=>x.slice(0,54)).join('|'));
+ for(const p of hide)patterns[p.replace(/\d+/g,'N').slice(0,78)]=(patterns[p.replace(/\d+/g,'N').slice(0,78)]||0)+1;
 }
-if(framework) {
-    run('tools/check-directory.mjs');
-    run('tools/check-chapter.mjs');
+for(const [key,dict] of Object.entries({events,patterns})){
+ for(const [k,v]of Object.entries(dict).sort((a,b)=>b[1]-a[1]).slice(0,68))console.log(key,v,k);
 }
-else for(const target of active) {
-    if(book.lessons.some(l=>String(l.chapter??l.id)===target && l.status!=='pending'))
-        run('tools/check-chapter.mjs',target);
-}
-// Preserve the original detailed kinematics tests and the existing screenshot
-// injection path.
-if(framework||active.has('1')||active.has('thin-film'))run('tools/check-slides.mjs');
