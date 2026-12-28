@@ -1,3 +1,4 @@
+import {bindBrake} from "./brake.js";
 import {bindLarmor} from "./larmor.js";
 import {bindTurbine} from "./turbine.js";
 import {bindBend} from "./bend.js";
@@ -125,3 +126,4 @@ bindGyro(deck);
 bindBend(deck);
 bindTurbine(deck);
 bindLarmor(deck);
+bindBrake(deck);

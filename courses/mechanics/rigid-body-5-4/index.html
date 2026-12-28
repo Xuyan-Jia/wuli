@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="./bend.css">
   <link rel="stylesheet" href="./turbine.css">
   <link rel="stylesheet" href="./larmor.css">
+  <link rel="stylesheet" href="./brake.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -1921,6 +1922,86 @@
   </div>
   <div class="lm-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">原课件第 133 页。轨道角动量和自旋角动量都能贡献原子磁矩。这里单独讨论电子自旋，只有恒定均匀外磁场的塞曼相互作用，不考虑轨道耦合、环境弛豫或测量。S 与 μ 均指期望值，图为纯态，箭头共用原点、各用独立比例。可将期望值理解为对同样制备的大量电子分别测量各分量所得的平均值。若初始方向与磁场平行或反平行，力矩为零，箭头不动。末步是相同初态的三次独立实验，切换保留比较时刻。初始显示四分之一周期，原场、加倍、反向分别转过 +90°、+180°、−90°。可拖到半周期比较方向重合与转角相同的区别。</aside>
+</section>
+<section class="cover" id="rb-5-4-26" data-step="0" data-background-color="#f6f1e3">
+  <h2 id="br-title">同时停下，转过的角度也相同吗？</h2>
+  <svg id="br-art" viewBox="0 0 840 622" role="img" aria-label="甲乙两只相同的飞轮逆时针转动。甲的制动力矩从大到小，乙从小到大。图中的时间游标和飞轮同步。">
+    <defs>
+      <pattern id="br-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#ba4322" stroke-width="3"/></pattern>
+      <g id="br-rim">
+        <circle r="116" fill="#172e36"/>
+        <circle r="108" stroke="#faf0d9" fill="none" stroke-width="2"/>
+        <circle r="94" stroke="currentColor" fill="none" stroke-width="12"/>
+        <circle r="80" stroke="#ffefd7" fill="none" stroke-width="1.5"/>
+        <g id="br-spokes"></g>
+        <circle r="35" fill="currentColor" stroke="#fcf0d9" stroke-width="3"/>
+        <circle r="19" fill="#132933" stroke="#fcf0d9" stroke-width="2"/>
+        <path d="M-7-12H7L14 0 7 12H-7L-14 0Z" fill="#f6edda"/>
+        <path d="M0-40V-103" stroke="#ffefbe" stroke-width="9"/>
+        <circle cy="-96" r="11" fill="#fff8e6"/>
+      </g>
+      <g id="br-scale">
+        <circle r="146" stroke="#c6beac" stroke-width="10" fill="none"/>
+        <circle r="128" stroke="#304348" stroke-width="8" fill="none" stroke-dasharray="2 11.404"/>
+        <path d="M0-119L-10-136H10Z" fill="#192d34"/>
+      </g>
+    </defs>
+    <g transform="translate(221 163)" color="#c34722"><use href="#br-scale"/><use id="br-a" href="#br-rim"/><path id="br-path-a" stroke="currentColor"/></g>
+    <g transform="translate(620 163)" color="#007474"><use href="#br-scale"/><use id="br-b" href="#br-rim"/><path id="br-path-b" stroke="currentColor"/></g>
+    <text id="br-name-a" x="221" y="359" fill="#af3818">甲　先重后轻</text>
+    <text id="br-name-b" x="620" y="359" fill="#006763">乙　先轻后重</text>
+    <g transform="translate(145 404)">
+      <g id="br-shade"></g>
+      <path d="M0 0H582M0 84H582M194 0V168M388 0V168M582 0V168" fill="none" stroke="#988f7e" stroke-dasharray="5 7" stroke-width="2"/>
+      <path d="M0-16V168H614" fill="none" stroke="#192e36" stroke-width="3"/>
+      <path d="M0-20L-7-4H7ZM617 168L601 161V175Z" fill="#192e36"/>
+      <text x="-56" y="13" id="br-y">M₀</text>
+      <text x="-28" y="179">0</text>
+      <text x="194" y="209">1</text><text x="388" y="209">2</text><text x="582" y="209">3</text>
+      <text x="658" y="180">t / s</text>
+      <path id="br-ca" stroke="#b83c1a"/><path id="br-cb" stroke="#007474"/>
+      <g id="br-pointer">
+        <path d="M0-8V177" stroke="#132938" stroke-width="3"/>
+        <circle id="br-da" r="8" fill="#b83c1a" stroke="#fff6e3" stroke-width="3"/>
+        <circle id="br-db" r="8" fill="#007474" stroke="#fff6e3" stroke-width="3"/>
+      </g>
+    </g>
+  </svg>
+  <div class="br-a">
+    <p class="br-h">两只相同的定轴飞轮</p>
+    <p>初角速度均为 \(\pi\,\mathrm{rad/s}\)，<br>只受图示制动力矩作用，<br>都在 \(3\,\mathrm s\) 后停下。</p>
+    <p class="br-eq">甲先重刹，乙后重刹。</p>
+    <p class="br-q">猜一猜，谁转过的角度更大？<br>谁损失的动能更多？</p>
+    <p class="br-foot">纵轴表示制动力矩的大小，\(M_0\) 为峰值。两只飞轮均逆时针转动。</p>
+  </div>
+  <div class="br-b">
+    <p class="br-h">先比较角动量的变化</p>
+    <p>取逆时针为正，制动力矩为负。<br>图中两个三角形的面积相等。</p>
+    <p class="br-eq">\(\Delta L_z=-\dfrac12 M_0 T\)</p>
+    <p class="br-q">两轮受到的角冲量相同，<br>都恰好抵消初角动量。</p>
+    <p class="br-foot">制动时间 \(T=3\,\mathrm s\)。两轮的转动惯量均为 \(J\)，所以 \(\frac12 M_0 T=J\omega_0\)。</p>
+  </div>
+  <div class="br-c">
+    <p class="br-h">再看角速度怎样变化</p>
+    <p>由 \(J\alpha=M_z\)，甲起初减速<br>更快。停车前，乙的角速度更大。</p>
+    <p class="br-eq">\(\omega_{\text{甲}}=\omega_0(1-u)^2\)<br>\(\omega_{\text{乙}}=\omega_0(1-u^2)\)</p>
+    <p class="br-foot">令 \(u=t/T\)。图中纵轴已换成角速度，\(\omega_0=\pi\,\mathrm{rad/s}\)。</p>
+  </div>
+  <div class="br-d">
+    <p class="br-h">曲线下的面积给出转角</p>
+    <p>\(\Delta\varphi=\displaystyle\int_0^T\omega\,\mathrm dt\)</p>
+    <p class="br-eq">甲　\(\dfrac13\,\omega_0T=\pi\)<br>乙　\(\dfrac23\,\omega_0T=2\pi\)</p>
+    <p class="br-foot">从开始到停下，甲转了半圈，乙转了一整圈。两条曲线之间的面积对应半圈。</p>
+  </div>
+  <div class="br-e">
+    <p class="br-h">转角不同，制动功却相同</p>
+    <p>两轮的初动能均为 \(E_0\)，<br>最后都停下。由动能定理，</p>
+    <p class="br-eq">\(W=\displaystyle\int_{0}^{\Delta\varphi} M_z\,\mathrm d\varphi=-\dfrac12J\omega_0^2\)</p>
+    <p class="br-foot">纵轴为动能。力矩对时间积分得到角冲量，对转角积分得到功。</p>
+  </div>
+  <div id="br-panel" data-no-advance><button id="br-play">播放</button><input type="range" min="0" max="3000" value="0" id="br-time" aria-label="制动时间，单位毫秒"><output id="br-read"></output></div>
+  <div class="br-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">第五章综合回顾。两轮分别只受一个绕定轴的外制动力矩，忽略轴摩擦，停车瞬间解除制动。峰值由同时停下确定。令 u=t/T，甲乙力矩分别是 −M₀(1−u) 与 −M₀u。从转动定律积分得两条角速度曲线，两者之差为 2ω₀u(1−u)。提醒学生先辨认纵轴，力矩图给出的是绝对值，角冲量需补负号。第四步拖动后阴影显示截至当前的累计转角，右边公式给全过程结果。第五步观察归一化动能随时间的变化。制动功相同并不要求转角相同，不能用峰值力矩乘总转角。可追问若只知道同时停车，能否确定角位移。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>

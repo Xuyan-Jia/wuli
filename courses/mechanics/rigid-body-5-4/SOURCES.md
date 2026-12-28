@@ -146,3 +146,9 @@
 - 配套课件第 133 页的微观延伸。参照 [得州大学量子力学讲义 Spin Precession](https://farside.ph.utexas.edu/teaching/qmech/Quantum/node91.html)、[MIT 8.05 第 16 讲](https://www.youtube.com/watch?v=TUenwZezzdk) 与 [Bloch 交互演示](https://mbolding.github.io/bloch/index.html)。用三组独立的静磁场实验比较相同初态、相同时间下的转角。
 - 视觉参考 [Moholy-Nagy 的 Space Modulator](https://www.guggenheim.org/artwork/2987) 和 [Gjon Mili 的光绘摄影](https://artsandculture.google.com/asset/picasso-drawing-with-light/SwFEZ4qdWNdVlQ?hl=en)。球面、锥面、光迹与矢量均为原创 SVG，未嵌入外部资源。
 - 纯态、均匀恒定磁场、无弛豫。只保留自旋塞曼项。取电子带符号的旋磁比为负，自旋期望值按右手规则绕正向磁场进动。以原场周期为单位，时间 t 对应的方位角增量为 2πt 乘以带符号的场强比。显示时间放慢到每个原场周期 8 秒。磁矩和角动量用不同标度。
+
+## P26 · 第五章回顾：两种制动过程
+
+- 原创等时制动对照实验。参考 [曼彻斯特大学转动讲义](https://personalpages.manchester.ac.uk/staff/david.d.apsley/lectures/mechanics/rotation.pdf#page=21)、[PhET Torque 模拟](https://clixplatform.tiss.ac.in/phet/en/simulation/torque.html) 和 [车轮角动量课堂演示](https://www.youtube.com/watch?v=BcjOxVJyu8w)，以同一时间轴比较制动力矩、角速度和动能。
+- 视觉参考 [Smithsonian 馆藏 Müller-Brockmann 的贝多芬海报](https://collections.si.edu/search/detail/edanmdm%3Achndm_2019-22-6) 的同心弧线与 [瑞士相机博物馆的运动分解展](https://www.cameramuseum.ch/en/discover/permanent-exhibition/the-century-of-the-film/breaking-down-movement/) 的等时观察。轮缘累计弧、指针与曲线均由原创 SVG 和解析模型生成。
+- 模型取初角速度 π rad/s、停车时间 3 s。以 u=t/T 表示进度，两轮制动力矩大小分别为峰值的 1−u 和 u 倍。回归测试对两种过程分别检验角速度、角加速度以及全程的角冲量和制动功。
