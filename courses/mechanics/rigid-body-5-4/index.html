@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="./iris.css">
   <link rel="stylesheet" href="./gimbal.css">
   <link rel="stylesheet" href="./flight.css">
+  <link rel="stylesheet" href="./duet.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -1013,6 +1014,64 @@
   </div>
   <div class="ft-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">侧视理想模型，逆时针为正。重力场均匀，忽略空气力矩，骑手和车架固定，略去发动机内部转件的角动量变化。以质心为矩心，前轮无轴向驱动力矩，自转角速度在地面系中恒定。J 为锁定两轮时整车对质心的俯仰惯量扣除两个轮的自转惯量。后轮角速度按相对地面的转向取正负。驱动通过内力矩交换角动量，不能改变质心的轨迹。末幕三组模型的初始条件完全一致，以四分之一速度慢放，车身放大示意，不模拟落地。加速使车头相对原运动趋势上抬，实际结果还取决于初始俯仰角速度和作用时间。仅作物理分析。</aside>
+</section>
+<section class="cover" id="rb-5-4-14" data-step="0" data-background-color="#f6f1e2">
+  <svg id="du-stage" viewBox="0 0 1600 900" aria-label="左侧滑块向右加速，右侧飞轮逆时针加速。两者各自从静止开始运动。">
+    <defs>
+      <pattern id="du-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="#17283a" stroke-width="3"/></pattern>
+      <pattern id="du-tick" width="21" height="15" x="143" patternUnits="userSpaceOnUse"><path d="M0 0V15" stroke="#17283a" stroke-width="3"/></pattern>
+    </defs>
+    <path d="M72 149H1528M72 483H1528M800 176V636" stroke="#17283a" stroke-width="2"/>
+    <g fill="#17283a" font-family="Zhuque Fangsong,serif" font-size="43">
+      <text x="80" y="220">直线运动</text><text x="851" y="220">定轴转动</text>
+    </g>
+    <path d="M83 350H718" stroke="#17283a" stroke-width="6"/>
+    <path fill="url(#du-tick)" d="M143 354H670V369H143Z"/>
+    <path d="M143 354v28m105-28v28m105-28v28m105-28v28m105-28v28m105-28v28" stroke="#17283a" stroke-width="4"/>
+    <line id="du-line" x1="143" y1="304" y2="304" stroke="#c74727" stroke-width="8"/>
+    <g id="du-block">
+      <path d="M78 346v-83h130v83Z" fill="url(#du-hatch)"/>
+      <path d="M89 346v-94h108v94Z" fill="#c74727"/>
+      <circle cx="143" cy="304" r="9" fill="#fff6dc"/>
+      <path class="du-drive" fill="#17283a" d="M143 300H247V289L275 304L247 319V308H143Z"/>
+    </g>
+    <g transform="translate(0 -19)">
+      <circle cx="1185" cy="312" r="117" fill="url(#du-hatch)"/>
+      <circle cx="1185" cy="312" r="98" fill="#00636a"/>
+      <circle cx="1185" cy="312" r="76" stroke="#a3d6c9" stroke-width="2" fill="none"/>
+      <path d="M1185 312h154" stroke="#17283a" stroke-width="3" stroke-dasharray="8 6"/>
+      <path id="du-sweep" fill="none" stroke="#e35127" stroke-width="13"/>
+      <path class="du-drive" fill="#17283a" d="M1304 392A143 143 0 0 0 1304 232L1295 239L1296 205L1328 218L1311 227A152 152 0 0 1 1311 397Z"/>
+      <g id="du-wheel"><path d="M1185 302L1283 312L1185 322Z" fill="#fff2cb"/><circle cx="1261" cy="312" r="10" fill="#fff2cb"/></g>
+      <circle cx="1185" cy="312" r="15" fill="#17283a" stroke="#fff2cb" stroke-width="5"/>
+    </g>
+  </svg>
+  <h2 id="du-title">从直线到转轴</h2>
+  <p id="du-model">两系统均从静止出发，质量与转动惯量恒定</p>
+  <output id="du-left"></output><output id="du-right"></output>
+  <div class="du-row du-a">
+    <p>\(v=\dfrac{\mathrm dx}{\mathrm dt},\quad a=\dfrac{\mathrm dv}{\mathrm dt}\)</p>
+    <p>\(\omega=\dfrac{\mathrm d\theta}{\mathrm dt},\quad\alpha=\dfrac{\mathrm d\omega}{\mathrm dt}\)</p>
+    <p>位置对时间的变化率是速度，转角对时间的变化率是角速度。</p>
+  </div>
+  <div class="du-row du-b">
+    <p>\(m=2\,\mathrm{kg},\quad F=ma\)</p>
+    <p>\(J=1.5\,\mathrm{kg\,m^2},\quad M=J\alpha\)</p>
+    <p>恒定的合外力产生恒加速度，恒定的合外力矩产生恒角加速度。</p>
+  </div>
+  <div class="du-row du-c">
+    <p>\(p=mv,\quad\int_0^t F\,\mathrm dt=\Delta p\)</p>
+    <p>\(L=J\omega,\quad\int_0^t M\,\mathrm dt=\Delta L\)</p>
+    <p>对时间积分，冲量改变动量，冲量矩改变动量矩。</p>
+  </div>
+  <div class="du-row du-d">
+    <p>\(\int_0^x F\,\mathrm dx=\Delta\!\left(\tfrac12 mv^2\right)\)</p>
+    <p>\(\int_0^\theta M\,\mathrm d\theta=\Delta\!\left(\tfrac12 J\omega^2\right)\)</p>
+    <p>沿位移或转角积分，合外力或合外力矩做的功等于动能的变化。</p>
+  </div>
+  <div id="du-controls" data-no-advance><button id="du-play">重放</button><input id="du-clock" type="range" min="0" max="300" value="300" aria-label="时间，单位百分之一秒"><output id="du-time"></output><span>向右、逆时针为正</span></div>
+  <div class="du-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">两装置彼此独立。黑箭头分别标出合外力方向和合外力矩对应的转向。左侧质点沿直线运动，右侧刚体绕固定轴转动，M 和 L 均取轴向分量，角度用弧度。初始位置和转角均取零。选取参数使加速度与角加速度的数值都为 1，量纲不同。先拖到 1 s，再到 2 s，比较动量和动能分别变为几倍。时间加倍，动量与动量矩均加倍，动能均变为四倍。变力时仍可用积分式。注意合外力为零与合外力矩为零是两个独立条件。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>

@@ -77,3 +77,8 @@
 - 配套课件第 104 页。参考 [普渡大学 Bike jumping and angular momentum](https://www.purdue.edu/freeform/me274/course-material/animations/bike-jumping/)、[MIT 车轮角动量演示](https://www.youtube.com/watch?v=iaauRiRX4do) 与[西北大学角动量机器人](https://hades.mech.northwestern.edu/index.php/Conservation_of_Angular_Momentum_Locomotion_Robot_%28Fluffbot%29)。将后轮自转和车身俯仰分开观察，同一时刻切换三种条件。
 - 参考 [越野摩托腾空照片](https://commons.wikimedia.org/wiki/File:Motocross_jumper.jpg)、[Cooper Hewitt 运动图形设计](https://www.cooperhewitt.org/2017/12/29/faster-higher-stronger/) 和 [MoMA Automania](https://press.moma.org/wp-content/uploads/2021/06/2-MoMA_Automania_Checklist_FINAL.pdf) 的几何剪影、动势和斜线构图。原创矢量绘图，未嵌入外部媒体。
 - 模型参数用于教学。侧视地面系中逆时针为正，初始前后轮角速度均为 −36 rad/s，后轮角加速度取 −20、0 或 +20 rad/s²，I/J=1/55，前轮自由转动。骑手姿势固定，忽略空气力矩、发动机内部转件和悬架运动。质心轨迹按 g=9.8 m/s² 绘制，车与人放大示意，播放速度为实际时间的四分之一。仅模拟 1.40 s 腾空片段，不推断落地结果。
+
+## P14 · 从直线到转轴
+
+- 原课件第 105 页。参照 [OpenStax 10.3](https://openstax.org/books/university-physics-volume-1/pages/10-3-relating-angular-and-translational-quantities)、[MIT 转动动能视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/29-1-kinetic-energy-of-rotation/)、[PhET 旋转模拟](https://phet.colorado.edu/en/simulations/rotation) 和 [The Physics Classroom 力矩活动](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Balance-and-Rotation/Torque-and-Rotation/Exercise/TorqueAndRotation.pdf?lang=en-US)。以飞轮上的跟踪点显示转角，用同一时钟对照两个独立系统的运动。左侧标尺大格为 1 m。
+- 构图参考 [El Lissitzky，Proun 1 A](https://www.moma.org/collection/works/165512) 中几何体与线条的组织。滑块、飞轮、刻度与版纹均为原创 SVG，动画由解析式驱动，不依赖外部素材。

@@ -1,0 +1,21 @@
+#rb-5-4-14{background:#f6f1e2;color:#17283a;--du-l:#a32f1b;--du-r:#005e65;font:42px/1.3 'Zhuque Fangsong','Noto Serif CJK SC',serif}
+#du-stage{position:absolute;inset:0;width:1600px;height:900px}
+#rb-5-4-14 :is(h2,p,output,.du-row,.du-cues,#du-controls){position:absolute;margin:0}
+#du-title{left:72px;top:40px;font:600 65px/1.3 'Zhuque Fangsong',serif}
+#du-model{top:64px;right:72px;font-size:40px}
+#du-left,#du-right{top:411px;width:720px;text-align:center;font:44px/1.3 KaTeX_Main,serif}
+#du-left{left:21px;color:var(--du-l)}
+#du-right{left:825px;color:var(--du-r)}
+#rb-5-4-14 .du-row{inset:0;display:none;pointer-events:none}
+#rb-5-4-14[data-step="0"] .du-a,#rb-5-4-14[data-step="1"] .du-b,#rb-5-4-14[data-step="2"] .du-c,#rb-5-4-14[data-step="3"] .du-d{display:block}
+#rb-5-4-14 .du-row p{width:743px;top:525px;text-align:center;font-size:45px}
+#rb-5-4-14 .du-row p:nth-child(1){left:12px}
+#rb-5-4-14 .du-row p:nth-child(2){right:12px}
+#rb-5-4-14 .du-row p:nth-child(3){width:1600px;top:676px;letter-spacing:1px;font-size:43px}
+#rb-5-4-14 #du-controls{left:0;bottom:0;width:1600px;height:130px;background:#17283a;color:#faf0d8;display:flex;align-items:center;gap:34px;padding:0 76px;box-sizing:border-box}
+#du-play{color:inherit;background:none;border:2px solid;border-radius:5px;font:40px/1.4 'Zhuque Fangsong',serif;cursor:pointer;width:140px}
+#du-clock{width:650px;accent-color:#ffad64;cursor:pointer;height:45px}
+#rb-5-4-14 #du-time{position:static;font:43px KaTeX_Main,serif;width:140px}
+#du-controls span{font-size:40px}
+.du-cues{width:1px;height:1px;overflow:hidden}
+#rb-5-4-14[data-step="0"] .du-drive{display:none}
