@@ -364,3 +364,9 @@
 精简版第 101–104 页。参考 [Khan Academy 移动观察者推导](https://www.youtube.com/watch?v=2TTu0TvB6N0)、[波面交互模拟](https://fractarium.net/en/labs/doppler-wavefront-observatory/)、[多普勒演示视频](https://www.youtube.com/watch?v=SqGtp6RQy_8) 和 [Karl Gerstner 的网格设计](https://openlab.citytech.cuny.edu/langecomd3504fa2020-monday/files/2018/10/Gerstner_DesigningProgrammes.pdf#page=5)。原创离线动画，空间波面与两条时间记录共享同一时钟。金色记录听者，青色记录固定点。
 
 初始距离 6λ，朝向声源为正。令 b=v_R/u，在 t/T=τ 时听者距离为 (6−bτ)λ。记录区间 (0,t] 内的到达次数为 floor((1+b)τ)，相邻两次间隔 T/(1+b)。改变速度后重算整个匀速实验。
+
+### §7.7 P03 · 观察者静止，波源运动
+
+- 项目《精简版 第七章 机械波》105–106 页与 [OpenStax 17.7](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect) 用于核对介质参考系和速度正方向。沿声源到静止听者的直线取正，声源匀速且速率小于声速。
+- [Ealing 水波槽演示](https://www.youtube.com/watch?v=v-QBLWJZ-_M)、[明尼苏达大学演示目录](https://spademos.umn.edu/3B40.60) 与 [Doppler 模拟](https://frdsimulations.com/sim/wave/doppler) 启发逐帧比较。保留两个发射位置，拖动速度时按新速度重算整个过程。
+- [Frank Stella, Protractor II](https://www.nga.gov/artworks/174080-protractor-ii) 启发双色圆弧与负空间。全部图形由本页代码生成，未嵌入外部媒体。

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./passing.css">
 <link rel="stylesheet" href="./receiver.css">
+<link rel="stylesheet" href="./source.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -47,6 +48,20 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">讲义第 101–104 页。青色圆环标记固定点。取听者初始位置为介质中的固定参照点，开始时恰有一个波峰经过。计数区间为 (0,t]，不计起点。两行短线各代表一次到达。发射频率 νS，介质固定点频率 νw，接收频率 νR。声源静止，νw=νS。沿传播直线运动，听者朝向声源取正。任意时间内相对路程除以波长给出经历的周期数，可以有小数；短线只计实际经过的波峰。末步先看远离时的三次到达，再调至零或正值。调速会重新计算整段匀速运动。接收频率由相遇间隔确定，不用截断后的次数除以时间。</aside>
+</section>
+<section id="mw-7-7-03" data-step="0" data-background-color="#081b24">
+<header><span>§ 7.7　多普勒效应　 /　 波源运动</span><span>听者 R 静止　·　声速 \(u\)　·　发射周期 \(T\)</span></header>
+<h2>声源向前走，两个波峰相距多远？</h2>
+<canvas width="3040" height="830" aria-label="青色波峰在零时刻发出，橙色波峰在一个周期后发出。波面各自以发射位置为圆心扩展。金点表示声源，听者固定在右侧。"></canvas>
+<div class="source-tools"><button type="button">播放</button><label>时间<input type="range" min="0" max="200" value="100" aria-label="时间，以发射周期的百分之一为单位"></label><output></output><label>声源速度<input type="range" min="-50" max="50" step="5" value="0" aria-label="声源速度占声速的百分比，朝向听者为正"></label><output></output><button type="button">复位</button></div>
+<div class="source-copy">
+<div><p>声源静止。第一个波峰走过 \(uT\) 时，第二个波峰刚好发出。</p><p>相邻波峰的间距就是波长。　\(\lambda=uT\)</p></div>
+<div><p>声源向右移动 \(v_ST\)，第二个波峰从更靠近听者的位置发出。</p><p>\(\lambda'=uT-v_ST=(u-v_S)T\)</p></div>
+<div><p>两个波峰都以声速 \(u\) 向右传播。间距缩短，静止听者接收得更频繁。</p><p>\(\nu_R=\nu_w=\dfrac{u}{\lambda'}=\dfrac{u}{u-v_S}\,\nu_S\)</p></div>
+<div><p>取朝向听者为正。改变声源速度，比较波长与接收频率。</p><p>\(\nu_R=\dfrac{u}{u-v_S}\,\nu_S\)　　　<output></output></p></div>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">精简版第 105–106 页。静止均匀介质，亚声速点源沿听者所在直线匀速运动。画面只追踪在 0 和 T 发出的两个波峰，取沿听者方向的交点量距。圆心固定在发射点，金点是此刻声源。第二步停在 T，指出两段路程的差，再向后拖动时间验证间距不变。第三步比较上一页，静止听者的接收频率等于介质中固定点的频率。末步先看远离情形，vS 为负，调速会重新计算整个匀速实验。源速绝对值为声速四分之一时，靠近为 4/3 倍，远离为 4/5 倍。T 之前第二个波峰尚未发出，读数表示这组参数下的稳态频率。</aside>
 </section>
 </div></div>
 <script type="module" src="./passing.js"></script>

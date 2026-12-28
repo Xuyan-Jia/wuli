@@ -1,7 +1,9 @@
+import {bindSource} from './source.js';
 import {bindReceiver} from './receiver.js';
 import {createSlides} from '../../../shared/components/slides.js';
 
 createSlides().then(deck=>{
+  bindSource(deck);
   bindReceiver(deck);
   const page=document.getElementById('mw-7-7-01');
   const c=page.querySelector('canvas').getContext('2d');
