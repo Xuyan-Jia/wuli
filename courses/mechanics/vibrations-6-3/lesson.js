@@ -1,3 +1,4 @@
+import {mountVortex} from './vortex.js';
 import {mountFlutter} from './flutter.js';
 import {mountEngineering} from './engineering.js';
 import {mountVelocity} from './velocity.js';
@@ -86,4 +87,5 @@ mountPeak(deck);
 mountVelocity(deck);
 mountEngineering(deck);
 mountFlutter(deck);
+mountVortex(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

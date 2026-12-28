@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="./velocity.css">
   <link rel="stylesheet" href="./engineering.css">
   <link rel="stylesheet" href="./flutter.css">
+  <link rel="stylesheet" href="./vortex.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -598,6 +599,40 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">原课件第 71、75、76 页。订正通车日与倒塌日。沿用教材第 126 页功与能观点。史料区分早期竖向振动与最终破坏性的反对称扭转。第一步只用一个竖弯模态演示两缘同向运动，不复原现场波数。第二步 θ(s,t)=θₘ sin(2πs/L) cos(ωt)，截面刚性转动，宽度和转角夸张，非实测或原片回放。标点在四分之一跨。第三步左侧为正阻尼线性振子从静止开始受固有频率简谐力激励，右侧为线性失稳示例，各图单独定标。外力在一个周期内可以有正功和负功。第四步以扭转模态坐标 q 表示，I q″+c_eff q′+κq=0，气动力矩中与速度同向的部分降低等效阻尼。dE/dt=−c_eff q′²。临界时输入抵消损耗。等效负阻尼模型只描述初期增长，不能外推到破坏时刻。卡门涡街可引起周期激励，不能据此将最终扭转归为简单受迫共振。</aside>
+</section>
+<section id="mv-6-3-12" data-background-color="#081f2b" data-beat="0">
+  <header>§ 6.3.2　受迫振动　/　卡门涡街</header>
+  <h1>稳定的来流，怎样产生周期性的力？</h1>
+  <svg id="vk-wake" viewBox="0 0 1500 410" role="img" aria-label="固定圆柱上侧顺时针、下侧逆时针的涡交替形成，随来流向右移动"></svg>
+  <div id="vk-controls" data-no-advance>
+    <button id="vk-play">慢放</button><button id="vk-half">推进半周期</button><button id="vk-reset">复位</button>
+  </div>
+  <div id="vk-panel">
+    <div>
+      <div><h2>盯住圆柱后方</h2><p>慢放时，观察新涡从哪一侧脱落。</p><p>再看上下两列涡的旋转方向。</p></div>
+      <div><h2>卡门涡街</h2><p>圆柱两侧交替脱涡，形成两列</p><p>旋向相反、彼此错开的涡。</p></div>
+    </div>
+    <div>
+      <div><h2>过半个周期，横向力反向</h2><p>两侧的压强分布随脱涡交替变化，</p><p>圆柱受到的横向合力也随之振荡。</p></div>
+      <div><h2>怎样数一个周期？</h2><p>同一侧连续两次脱涡，间隔为 \(T\)。</p><p>横向力的主频 \(f_s=1/T\)。</p></div>
+    </div>
+    <div>
+      <div><h2>斯特劳哈尔数　\(St=f_s D/U\)</h2><p>固定圆柱直径 \(D=0.20\,\mathrm{m}\)，</p><p>在本例流速范围内取 \(St\approx 0.20\)。</p></div>
+      <div><h2>来流速度加倍，频率怎样变？</h2><p>从 4 调到 8 m/s，比较两次读数。</p><p>\(f_s\approx 0.20\,U/D\)</p></div>
+    </div>
+    <div>
+      <div><h2>若圆柱可动，固有频率为 5 Hz</h2><p>调节风速，让估算的脱涡频率</p><p>接近固有频率，再试着偏离它。</p></div>
+      <div><h2 id="vk-result"></h2><p>频率接近时，涡激振动可能增强，</p><p>实际脱涡频率可能被振动锁定。</p></div>
+    </div>
+  </div>
+  <div id="vk-tune" data-no-advance>
+    <label for="vk-speed">风速 <span id="vk-u"></span></label>
+    <input id="vk-speed" type="range" min="2" max="8" step="0.5" value="4">
+    <output id="vk-f" for="vk-speed"></output>
+    <span id="vk-diff"></span>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">原课件第 76 页。自左向右的均匀来流绕过固定圆柱，在合适的雷诺数范围形成交替涡街。颜色区分旋向，线纹是卷起的示意，不是计算流线。慢放用 4 秒表示基准风速 4 m/s 下的一个周期。横向力仅画主谐波，不标定力与涡位置的相位差。相邻异侧脱涡相隔半周期，不能把两侧涡总数当作横向力的振动次数。空气运动黏度约 1.5×10⁻⁵ m²/s，Re 约 2.7 万至 10.7 万。St 随 Re 等因素而变。最后一步先用固定圆柱估计，5 m/s 时估算值与固有频率相等。接近时可能发生较强涡激振动，锁定区间还与质量、阻尼等有关。不要用这一估算解释塔科马大桥最终的扭转颤振。</aside>
 </section>
 </div></div>
 <script type="module" src="./lesson.js"></script>
