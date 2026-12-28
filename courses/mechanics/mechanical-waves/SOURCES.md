@@ -286,3 +286,9 @@
 精简版第 72–73 页。参考 [The Physics Classroom 的 Wave Addition](https://www.physicsclassroom.com/Physics-Interactives/Waves-and-Sound/Wave-Addition)、[相量叠加动画](https://www.youtube.com/watch?v=2cfSsm1P6Uk)、[Khan Academy 波的干涉](https://www.youtube.com/watch?v=lpee2Qddqjo) 与 [Naum Gabo 的空间线构成](https://chazen.wisc.edu/collection/21692/linear-construction-in-space-number-2/)。把可调相位与分振幅比较结合，用一组细线呈现各个相位差下可能的合相量。全部本地绘制，无外部媒体依赖。
 
 固定第一相量，第二相量的终点沿半圆移动。图上读数直接由合相量长度归一化得到。共线附近将箭头平移分开显示。波程判据仅用于同相源，反相抵消还要求两分振幅相等。
+
+## §7.5 P05 · 最强处的强度为什么是单列波的四倍？
+
+精简版第 74 页。参考 [OpenStax 波的强度](https://openstax.org/books/college-physics-ap-courses/pages/16-11-energy-in-waves-intensity)、[PhET 干涉模拟](https://psrc.aapt.org/items/detail.cfm?ID=4545)、[双源水波演示视频](https://www.youtube.com/watch?v=UMkAXvWIRY4) 和 [杉本博司《Colors of Shadow》](https://fraenkelgallery.com/exhibitions/hiroshi-sugimoto-colors-of-shadow)。采用探针联动观察条纹和强度曲线，借鉴明暗渐变的构图，本地计算全部图形，无外部媒体依赖。
+
+同相等强平面波对称小角度交叉，观察面上波程差线性变化。横轴为波程差与波长之比，上方为强度示意，曲线、探针、增减区域均由同一强度函数计算。末步比较一个条纹周期内的空间平均与单点读数。
