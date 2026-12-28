@@ -41,3 +41,9 @@
 - 配套课件第 87–90 页。用 [Orbital Mechanics & Astrodynamics 的双曲轨道几何](https://orbital-mechanics.space/the-orbit-equation/hyperbolic-trajectories.html) 核对瞄准距离与近心距。参考 [PhET 引力与轨道](https://phet.colorado.edu/en/simulations/gravity-and-orbits) 的变量控制和 [ʻOumuamua 轨迹对照动画](https://www.youtube.com/watch?v=imKjVEVq_vs) 的双线比较。本页以虚线表示入射渐近线，实线表示仅受万有引力时的轨道。
 - 参考 [Hubble 拍摄的 2I/Borisov](https://science.nasa.gov/asset/webb/interstellar-comet-2iborisov-hubble/) 的亮度层次与 [Burritt 星图集](https://www.loc.gov/static/classroom-materials/understanding-the-cosmos-changing-models-of-the-solar-system-and-the-universe/documents/stars.pdf) 的细线构图。原创 SVG，光迹表示刚经过的路径，星点为示意背景。无外部媒体依赖。
 - 以 a=GM/v₀²、v₀ 和 a/v₀ 为单位，记 B=b/a，e=√(1+B²)。在近心方向与切向组成的正交基底内，位置为 (e−cosh H, B sinh H)。旋转至从左向右入射，按 t=e sinh H−H 求解双曲偏近点角 H。守恒量测试由位置差分求速度，包含全部 151 档瞄准距离。模型忽略恒星反冲和两者半径。
+
+## P08 · 斜棒的角动量
+
+- 原课件第 91–95 页。参考 [MIT 工程动力学例 3b](https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/resources/example-3b-computing-external-and-internal-structural-torques-using-dh-dt-angular-momentum-vector-not-aligned-with-the-axis-o/) 和 [Fowler 定轴转动](https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Graduate_Classical_Mechanics_%28Fowler%29/24%3A_Motion_of_a_Rigid_Body_-_the_Inertia_Tensor/24.02%3A_Rotation_of_a_Body_about_a_Fixed_Axis)。借鉴 [oPhysics 转动惯量实验](https://www.ophysics.com/r5.html) 的控制变量方法，用半周前后的侧视图分离水平分量与轴向分量。
+- 参考 [Calder 的 Red Gongs](https://calder.org/works/hanging-mobile/red-gongs-1951-2/) 与 [Gabo 的空间线构成](https://www.moma.org/collection/works/81917)，用暖色金属杆和细线呈现转动扫出的双锥面。原创 SVG，侧视正投影，无联网依赖。
+- 设倾角 α 相对水平面，轴向角速度为正。以过中点且垂直于棒的轴的转动惯量乘角速度为单位，两个时刻的总角动量分量为 (∓sinα cosα, 0, cos²α)。单质元与全棒分别用独立的箭长比例尺。滑块切换安装倾角，不模拟改变倾角的瞬态过程。

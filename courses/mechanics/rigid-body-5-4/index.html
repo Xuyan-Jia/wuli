@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./reel.css">
   <link rel="stylesheet" href="./pivot.css">
   <link rel="stylesheet" href="./flyby.css">
+  <link rel="stylesheet" href="./spindle.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -534,6 +535,106 @@
   </div>
   <div class="fly-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">恒星质量 M 远大于陨石质量 m，视为固定质点，忽略碰撞。b 大于零。先请学生指出虚线与轨道的区别。无穷远处的角动量大小取极限，等于入射动量乘瞄准距离。最近点的切线垂直于位矢。联立两条守恒式，a 是双曲线半实轴长度。比较 r_s 与 b，再问离开后回到无穷远处的速率是多少。末幕金色箭头标出无穷远和最近点的速度，箭长之比为速率之比。光点按双曲开普勒方程运动，同一时标下播放有限轨道段。恒星和陨石的图标不代表实际大小。</aside>
+</section>
+<section class="cover" id="rb-5-4-08" data-background-color="#0c1e26" data-step="0">
+  <p id="sp-folio">第五章　 /　 § 5.4　动量矩和动量矩守恒定律</p>
+  <h2 id="sp-title">绕固定轴转动，角动量一定沿轴吗？</h2>
+  <svg id="sp-map" viewBox="0 0 840 650" role="img" aria-label="侧视绕竖直轴旋转的均匀细棒，支点 O 在棒的中点。总角动量垂直于细棒，虚线标明轴向投影。">
+    <defs>
+      <linearGradient id="sp-copper" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#973921"/><stop offset=".18" stop-color="#ff9b69"/><stop offset=".34" stop-color="#ffe3ae"/><stop offset=".6" stop-color="#ea7744"/><stop offset="1" stop-color="#85332a"/>
+      </linearGradient>
+      <radialGradient id="sp-hub" cx=".36" cy=".32"><stop stop-color="white"/><stop offset=".6" stop-color="#bcdcd8"/><stop offset="1" stop-color="#416372"/></radialGradient>
+      <marker id="sp-mint" orient="auto" markerWidth="4" markerHeight="3" refX="4" refY="1.5"><path d="M0 0L4 1.5L0 3L.8 1.5Z" fill="#86f2da"/></marker>
+      <marker id="sp-gold" orient="auto" markerWidth="4" markerHeight="3" refX="4" refY="1.5"><path d="M0 0L4 1.5L0 3L.8 1.5Z" fill="#ffe091"/></marker>
+    </defs>
+    <g transform="translate(420 340)">
+      <g id="sp-dial" fill="none" stroke="#bce7de"/>
+      <g id="sp-wire" stroke="#ffc090" fill="none"/>
+      <path d="M-376 0H376" stroke="#80bbb9" stroke-width="2" stroke-dasharray="9 9"/>
+      <path d="M0 290V-307" stroke="#d9eaea" stroke-width="4"/>
+      <path d="M0 -319L-10 -292H10Z" fill="#d9eaea"/>
+      <text x="19" y="-282">z</text>
+      <g id="sp-rod">
+        <rect x="-316" y="-14" width="632" height="28" rx="8" fill="url(#sp-copper)"/>
+        <path id="sp-cuts" stroke="#5e2a1f" stroke-width="2"/>
+        <rect class="sp-sample" x="234" y="-16" width="26" height="32" fill="#fff3c8" stroke="#ffe09d" stroke-width="2"/>
+      </g>
+      <g class="sp-sample">
+        <path d="M0 -123.5H214" stroke="#ffe091" stroke-width="4" stroke-dasharray="9 6"/>
+        <path d="M0 -106H18V-123.5" fill="none" stroke="#ffe091" stroke-width="3"/>
+        <text x="94" y="-144" fill="#ffe091">r<tspan dy="10" class="sp-sub">i</tspan></text>
+        <text x="98" y="49">R<tspan dy="10" class="sp-sub">i</tspan></text>
+        <g class="sp-one">
+          <path d="M214 -144V-191H257" stroke="#fff2d1" stroke-width="2" fill="none"/>
+          <text x="268" y="-176">Δm<tspan dy="10" class="sp-sub">i</tspan></text>
+        </g>
+        <g class="sp-tangent">
+          <circle cx="214" cy="-123.5" r="20" fill="#0b2630" stroke="#fff4ce" stroke-width="4"/>
+          <path d="M201 -136.5l26 26m0 -26l-26 26" stroke="#fff4ce" stroke-width="4"/>
+          <text x="245" y="-70">v<tspan dy="10" class="sp-sub">i</tspan></text>
+        </g>
+      </g>
+      <g class="sp-proj">
+        <path id="sp-drop" stroke="#ffe091" stroke-width="3" stroke-dasharray="8 7"/>
+        <path id="sp-z" stroke="#ffe091" stroke-width="10" marker-end="url(#sp-gold)"/>
+      </g>
+      <g class="sp-vector">
+        <path id="sp-l" stroke="#86f2da" stroke-width="9" marker-end="url(#sp-mint)"/>
+        <text id="sp-label" fill="#86f2da"></text>
+      </g>
+      <g class="sp-three">
+        <path d="M165 0A165 165 0 0 0 142.894 -82.5 M0 -96A96 96 0 0 0 -48 -83.138" stroke="#fff0b8" stroke-width="3" fill="none"/>
+        <text x="185" y="-25">α</text><text x="-55" y="-115">α</text>
+      </g>
+      <circle r="21" fill="url(#sp-hub)" stroke="#dcfffd" stroke-width="2"/>
+      <text id="sp-o" x="-46" y="79">O</text>
+    </g>
+  </svg>
+  <div class="sp-one">
+    <p id="sp-given">竖直转轴穿过均匀细棒的中点<br>\(O\)，角速度沿 \(+z\) 方向。</p>
+    <p id="sp-sum">各质元对同一点的角动量<br>要按矢量相加。</p>
+    <p id="sp-all">\(\vec L_O=\sum_i\vec R_i\times(\Delta m_i\vec v_i)\)</p>
+    <p id="sp-cap1">\(R_i\) 是到中点的距离，\(r_i\) 是到轴的距离</p>
+  </div>
+  <div class="sp-two">
+    <p id="sp-which">先看右上方的一个质元</p>
+    <p id="sp-into">此刻速度指向屏内，<br>与位矢垂直。</p>
+    <p id="sp-cross">\(\Delta\vec L_i=\vec R_i\times(\Delta m_i\vec v_i)\)</p>
+    <p id="sp-size">\(\Delta L_i=R_i\,\Delta m_i\,v_i\)</p>
+    <p id="sp-other">棒另一端的角动量朝哪边？</p>
+    <p id="sp-cap2">另一端的位矢和速度同时反向</p>
+  </div>
+  <div class="sp-three">
+    <p id="sp-aligned">两端的角动量同向</p>
+    <p id="sp-project">设棒与水平面的夹角为 \(\alpha\)，<br>质元角动量与 \(+z\) 轴也成 \(\alpha\) 角。</p>
+    <p id="sp-cos">\(\Delta L_{iz}=\Delta L_i\cos\alpha\)</p>
+    <p id="sp-radius">\(=\Delta m_i\,r_i v_i\)</p>
+    <p id="sp-square">\(=\Delta m_i\,r_i^2\omega\)</p>
+    <p id="sp-cap3">\(r_i=R_i\cos\alpha\)　　\(v_i=r_i\omega\)</p>
+  </div>
+  <div class="sp-four">
+    <p id="sp-add">把所有质元的轴向分量相加</p>
+    <p id="sp-total">\(L_z=\sum_i\Delta L_{iz}\)</p>
+    <p id="sp-inertia">\(=\Big(\sum_i\Delta m_i\,r_i^2\Big)\omega\)</p>
+    <p id="sp-key">\(L_z=J_z\,\omega\)</p>
+    <p id="sp-note">\(J_z\) 是细棒对该轴的转动惯量。</p>
+    <p id="sp-cap4">青色为总角动量，金色为轴向分量</p>
+  </div>
+  <div class="sp-five">
+    <p id="sp-compare">转过半圈，什么变了？</p>
+    <p id="sp-instruct">保持倾角和角速度不变，<br>比较相隔半圈的两个时刻。</p>
+    <div id="sp-lab" data-no-advance>
+      <div><button id="sp-flip">转过半圈</button><button id="sp-reset">复位</button></div>
+      <div><label for="sp-tilt">倾角</label><input type="range" id="sp-tilt" min="0" max="60" value="30"><output id="sp-deg"></output></div>
+      <output id="sp-ratio"></output>
+    </div>
+    <p id="sp-flat">水平时，角动量沿转轴，<br>转过半圈后方向不变。</p>
+    <p id="sp-conclude">斜棒的角动量方向随棒转动，<br>轴向分量保持不变。</p>
+    <p id="sp-cap5">\(L_z=J_z\omega\)　　\(L_z/L_O=\cos\alpha\)</p>
+  </div>
+  <div class="sp-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">只研究细棒，理想细棒忽略横截面。O 为惯性系中的固定点。侧视图取棒在屏幕内的时刻，正 z 向上，右上质元速度入屏。两侧叉积同向。角速度取正值。半圈按钮切换两个瞬时侧视图，滑块比较不同的固定倾角，改变倾角相当于重新安装细棒。图中总角动量按相同角速度、质量、棒长绘制。水平时两个箭头重合。匀速斜棒的角动量矢量在变，轴承可以提供垂直于转轴的力矩。请学生区分角动量的大小、方向与轴向分量。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>
