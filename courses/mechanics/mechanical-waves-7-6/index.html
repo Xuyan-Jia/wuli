@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./standing.css">
 <link rel="stylesheet" href="./modes.css">
+<link rel="stylesheet" href="./free.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -50,6 +51,23 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">讲义第 80、82 页。弦振动实验的理想化模拟。用同一根弦依次激发不同模式，观察稳定振动的弦段数。假设两端位移严格为零，忽略弯曲刚度、阻尼和驱动器自身位移。图中各行是独立的自由振动，取相同的示意振幅、相同的初相，时间单位为基频周期 T₁。第 n 阶位移为 a sin(nπx/L) cos(2πnt/T₁)。白点含两个端点。固定端允许的半波长数为正整数，零阶对应弦始终不动。第三步在 T₁/4 时，第一、三阶过平衡位置，第二阶与初始形状上下颠倒，各波腹位移大小最大。末步先预测第六阶波腹数和频率，再选择验证。弦的任意自由振动可以是多个简正模式的叠加。</aside>
+</section>
+<section id="mw-7-6-03" data-step="0" data-background-color="#090f20">
+<header><span>§ 7.6　驻波　 /　 一端固定，一端自由</span><span>理想均匀弦　·　小振幅　·　张力恒定</span></header>
+<h2>为什么第二阶的频率是基频的三倍？</h2>
+<canvas width="3040" height="740" aria-label="左端固定，右端轻环沿光滑竖杆上下滑动。弦在右端的切线水平。下方标尺以四分之一波长为单位。"></canvas>
+<div class="free-tools">
+<button type="button">播放</button><input type="range" min="0" max="200" value="0" aria-label="时间，以基频周期的二百分之一为单位"><output></output><button type="button">复位</button>
+<label>阶数 <select aria-label="选择简正模式阶数"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+</div>
+<div class="free-copy">
+<div><p>左端固定，是波节。右端的轻环能沿光滑竖杆自由滑动。</p><p>忽略环的质量，张力的竖直分量必须为零，弦在右端的切线始终水平。</p></div>
+<div><p>自由端是波腹。从波节到最近的波腹，距离为四分之一波长。</p><p>\(L=\dfrac{\lambda_1}{4}\qquad \lambda_1=4L\qquad f_1=\dfrac{u}{4L}\)</p></div>
+<div><p>第二阶比第一阶多一个内部波节，弦长等于波长的四分之三。</p><p>\(L=\dfrac{3\lambda_2}{4}\qquad \lambda_2=\dfrac{4L}{3}\qquad f_2=3f_1\)</p></div>
+<div><p>从波节到波腹，先走四分之一波长，再走整数个半波长。</p><p>\(L=(2n-1)\dfrac{\lambda_n}{4}\qquad f_n=(2n-1)\dfrac{u}{4L}=(2n-1)f_1\)</p></div>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">精简版第 83 页。承接两端固定弦，保持弦长 L 和波速 u 不变，只改变右端约束。理想轻环没有惯性，竖杆不提供竖直力，故右端斜率为零。沿弦有 y=a sin[(2n−1)πx/(2L)] cos[(2n−1)2πt/T₁]，n 为正整数，T₁ 是本页基频周期。弦端经过平衡位置时仍为波腹。第一阶基频是同长同波速两端固定弦基频的一半。第二阶对应第三谐波。末步先请学生预测第四阶有几个四分之一波长，再切换验证。白点是波节，金环是自由端，细线为极限弦形。图中位移放大示意。</aside>
 </section></div></div>
 <script type="module" src="./standing.js"></script>
 </body></html>

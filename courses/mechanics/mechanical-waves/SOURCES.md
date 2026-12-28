@@ -310,3 +310,9 @@
 精简版第 80、82 页。参考 [得州大学梅尔德弦振动演示](https://lecturedemos.ph.utexas.edu/demo/125)、[梅尔德实验录像](https://www.youtube.com/watch?v=Zk5_en0qgOU)、[两端固定的弦模拟](https://www.compadre.org/Precollege/items/detail.cfm?ID=4882) 和 [Berenice Abbott 的波动摄影](https://www.moma.org/collection/works/45285)。使用同一标尺并排比较独立模式，细线表示多次曝光效果。弦形由本地解析式实时绘制，不嵌入外部媒体。
 
 假设两端固定，理想均匀弦在小振幅下自由振动。用基频周期作时间单位，比较不同阶数的波腹数和振动次数。三行不是一根弦同时处于三种单一模式。各阶振幅相同仅为便于比较。
+
+## §7.6 P03 · 为什么第二阶的频率是基频的三倍？
+
+精简版第 83 页。参考 [MIT 波动教材](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=134)、[固定端与自由端推导录像](https://www.youtube.com/watch?v=IuHByTlOHiE)、[PhET 弦波模拟](https://www.compadre.org/Informal/items/detail.cfm?ID=3576) 和 [Calder《Four Directions》](https://www.metmuseum.org/art/collection/search/490231)。以细杆、轻环和弦线的运动呈现约束，标尺标出每个四分之一波长。图形本地计算，无外部媒体依赖。
+
+理想轻环沿光滑竖杆运动，忽略重力及弦的弯曲刚度。左端位移为零，右端斜率为零。时间以本页第一阶周期为单位，阶数切换保留时刻，比较独立模式。
