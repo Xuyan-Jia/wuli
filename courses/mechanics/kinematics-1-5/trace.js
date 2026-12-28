@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 const mint='#70ffcf',gold='#ffbd5d',white='#fff6dc',dim='#bbd9d2';
 const radians=d=>d*Math.PI/180;
 function position(d,k,correct){
@@ -9,7 +10,7 @@ function position(d,k,correct){
   return {y,error,estimate:y+error};
 }
 function pen(c){
-  c.scale(2,2);
+  scaleCanvas(c);
   function path(points,color,w=2,dash=[]){
     c.beginPath();c.setLineDash(dash);
     for(const [x,y] of points)c.lineTo(x,y);
@@ -65,9 +66,9 @@ function graph({c,path,dot,text},k,correct,challenge){
   }
   c.beginPath();c.moveTo(104,434);for(const pt of err)c.lineTo(...pt);c.closePath();
   const g=c.createLinearGradient(0,324,0,434);g.addColorStop(0,'#ffb95863');g.addColorStop(1,'#ffc56708');
-  c.fillStyle=g;c.fill();c.shadowColor=mint;c.shadowBlur=14;path(exact,mint,6);
+  c.fillStyle=g;c.fill();c.shadowColor=mint;c.shadowBlur=c.canvas.width<1680?0:14;path(exact,mint,6);
   c.shadowColor=gold;path(err,gold,4);c.shadowBlur=0;path(approx,gold,3.5,[13,10]);
-  const bg=document.createElement('canvas');bg.width=1680;bg.height=992;bg.getContext('2d').drawImage(c.canvas,0,0);
+  const bg=document.createElement('canvas');bg.width=c.canvas.width;bg.height=c.canvas.height;bg.getContext('2d').drawImage(c.canvas,0,0);
   return d=>{
     c.drawImage(bg,0,0,840,496);
     const p=position(d,k,correct);
@@ -91,11 +92,16 @@ export function bindTrace(deck){
     val.textContent='精确位置　'+(Math.abs(p.y)<.00005?0:p.y).toFixed(4)+' r';
     err.textContent='误差　'+p.error.toFixed(4)+' r';
   }
+  let lastGraph;
   function refresh(){
     k=Number(rod.value);
     get('.t9-key span+span').textContent=correct?'┄　修正近似':'┄　余弦近似';
     toggle.textContent=correct?'对照余弦近似':'切回修正近似';
-    paint=graph(scope,k,correct,step===4);
+    const key=[k,correct,step===4].join('/');
+    if(key!==lastGraph){
+      paint=graph(scope,k,correct,step===4);
+      lastGraph=key;
+    }
     const max=position(90,k,true).error;
     get('.t9-rod output').textContent='k = '+k;
     get('.t9-max').textContent='最大误差　'+max.toFixed(4)+' r';

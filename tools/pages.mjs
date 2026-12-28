@@ -201,7 +201,7 @@ try{
         }finally{await phone.context().setOffline(false)}
         console.log('§6.1 mobile offline navigation and oscillator passed');
     }
-    // Mobile release must advance synchronously, once per release, even
+    // Mobile release must advance synchronously, once per gesture, even
     // when the current simulation is running and the network is gone.
     const waves=book.lessons.find(l=>l.id==='mechanical-waves-7-1' && l.status==='published');
     if(waves){
@@ -220,7 +220,12 @@ try{
                 await events.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:x+dx,y}]});
             assert.equal(await step(),'0','a drag is not a tap');
             await phone.evaluate(()=>{
+                window.stepsOnContact=[];
                 window.stepsAtRelease=[];
+                document.addEventListener('touchstart',e=>{
+                    const slide=document.querySelector('.slides>section.present');
+                    window.stepsOnContact.push([slide.id,slide.dataset.step,e.defaultPrevented]);
+                });
                 document.addEventListener('touchend',e=>{
                     const slide=document.querySelector('.slides>section.present');
                     window.stepsAtRelease.push([slide.id,slide.dataset.step,e.defaultPrevented]);
@@ -232,6 +237,10 @@ try{
             await forward();
             await forward();
             await phone.locator('[data-action=prev]').tap();
+            assert.deepEqual(await phone.evaluate(()=>window.stepsOnContact),[
+                ['mw-7-1-01','0',false],['mw-7-1-01','2',true],
+                ['mw-7-1-02','0',true],['mw-7-1-01','2',true]
+            ]);
             assert.deepEqual(await phone.evaluate(()=>window.stepsAtRelease),[
                 ['mw-7-1-01','1',true],['mw-7-1-01','2',true],
                 ['mw-7-1-02','0',true],['mw-7-1-01','2',true]
