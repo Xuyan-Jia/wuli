@@ -1,28 +1,29 @@
+import {prepareArt} from '../../../shared/components/prepare-art.js';
 import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 // Orthographic projection of two equal-radius surfaces, cut at z = 0.
 export function bindSectionView(deck){
   const slide=document.getElementById('mw-7-1-07');
   const ctx=slide.querySelector('canvas').getContext('2d');
-  scaleCanvas(ctx);
+  const density=scaleCanvas(ctx);
   const range=slide.querySelector('#cv-angle'),toggle=slide.querySelector('#cv-surface');
   const tau=2*Math.PI,R=166,H=135,amber='#ffd28c';
   let step=0,visible=false;
-  function stroke(p,c,w){
-    ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke(p);
-  }
-  function line(a,b,c,w){
-    const p=new Path2D();p.moveTo(...a);p.lineTo(...b);stroke(p,c,w);
-  }
-  function arrow([x,y],[a,b]){
-    const length=Math.hypot(a-x,b-y);
-    if(length<26)return;
-    ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(b-y,a-x));
-    line([0,0],[length,0],'#072333',6);
-    line([0,0],[length,0],'#fff9dd',3.5);
-    const p=new Path2D();p.moveTo(length,0);p.lineTo(length-20,-8);p.lineTo(length-20,8);
-    ctx.fillStyle='#fff9dd';ctx.fill(p);ctx.restore();
-  }
-  function drawShape(cylinder,angle){
+  function paint(ctx,visible,step,angle,cylinder){
+    function stroke(p,c,w){
+      ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke(p);
+    }
+    function line(a,b,c,w){
+      const p=new Path2D();p.moveTo(...a);p.lineTo(...b);stroke(p,c,w);
+    }
+    function arrow([x,y],[a,b]){
+      const length=Math.hypot(a-x,b-y);
+      if(length<26)return;
+      ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(b-y,a-x));
+      line([0,0],[length,0],'#072333',6);
+      line([0,0],[length,0],'#fff9dd',3.5);
+      const p=new Path2D();p.moveTo(length,0);p.lineTo(length-20,-8);p.lineTo(length-20,8);
+      ctx.fillStyle='#fff9dd';ctx.fill(p);ctx.restore();
+    }
     const s=Math.sin(angle),c=Math.cos(angle);
     const project=(x,y,z)=>[x,y*c-z*s];
     ctx.save();ctx.translate(cylinder?1245:506,225);
@@ -103,15 +104,35 @@ export function bindSectionView(deck){
     }
     ctx.restore();
   }
+  // Prepare only the two preset projections. Never change the slider or
+  // the active step while drawing a background layer. Keep manual angles live.
+  const degrees=[0,62,90],views=new Map();
+  if(density<2)prepareArt(function*(){
+    for(const index of [1,2]){
+      const layer=document.createElement('canvas');
+      layer.width=ctx.canvas.width;layer.height=ctx.canvas.height;
+      const pen=layer.getContext('2d');
+      pen.scale(layer.width/1600,layer.height/450);
+      for(const cylinder of [false,true]){
+        paint(pen,true,index,degrees[index]*Math.PI/180,cylinder);
+        yield;
+      }
+      views.set(index,layer);
+    }
+  });
   function draw(){
     slide.dataset.view=visible?(step===2?2:1):0;
     slide.dataset.axial=String(+range.value===0);
     toggle.setAttribute('aria-pressed',String(visible));
     range.setAttribute('aria-valuetext',range.value+'°');
     ctx.clearRect(0,0,1600,450);
-    for(const cylinder of [false,true])drawShape(cylinder,+range.value*Math.PI/180);
+    if(visible && +range.value===degrees[step] && views.has(step)){
+      ctx.drawImage(views.get(step),0,0,1600,450);
+    }else{
+      for(const cylinder of [false,true])paint(ctx,visible,step,+range.value*Math.PI/180,cylinder);
+    }
   }
-  function reset(){visible=step!==0;range.value=[0,62,90][step];draw()}
+  function reset(){visible=step!==0;range.value=degrees[step];draw()}
   range.oninput=()=>{visible=true;draw()};
   toggle.onclick=e=>{visible=!visible;draw();if(e.detail)toggle.blur()};
   slide.querySelector('#cv-reset').onclick=e=>{reset();if(e.detail)e.currentTarget.blur()};
