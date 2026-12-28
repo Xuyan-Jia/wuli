@@ -102,3 +102,6 @@ bindReverse(deck);
 
 import {bindRoom} from "./room.js";
 bindRoom(deck);
+
+import {bindTheorem} from "./theorem.js";
+bindTheorem(deck);

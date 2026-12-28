@@ -1,0 +1,44 @@
+#th-8-11-06{background:#f8f3e7;color:#173744;font:37px/1.5 "Noto Serif CJK SC",serif}
+#th-8-11-06>:is(div,svg,h1,nav){position:absolute;left:80px}
+#ct-tag{top:43px;letter-spacing:3px;font-size:30px;color:#80552b}
+#th-8-11-06 h1{top:95px;font:600 59px/1.35 "Noto Serif CJK SC",serif}
+#th-8-11-06 svg{font-family:KaTeX_Main,"Noto Serif CJK SC",serif}
+#ct-copy{top:214px}
+#ct-copy h2{font:600 43px/1.3 "Noto Serif CJK SC",serif;color:#9c421f}
+#ct-copy p{margin-top:15px}
+#ct-nav{top:735px}
+#th-8-11-06 button{border:2px solid #688083;background:transparent;color:#173744;padding:6px 19px;cursor:pointer;font:32px/1.3 system-ui;border-radius:4px}
+#th-8-11-06 button:hover{outline:2px solid #aa4929;outline-offset:3px}
+#th-8-11-06 button[aria-pressed=true]{color:#fff8e9;background:#173744}
+#ct-foot{top:811px;font-size:33px}
+#ct-steps,#ct-copy>div,#ct-foot p{display:none}
+#th-8-11-06[data-frame="0"] :is(#ct-copy>div,#ct-foot p):nth-child(1){display:block}
+#th-8-11-06[data-frame="1"] :is(#ct-copy>div,#ct-foot p):nth-child(2){display:block}
+#th-8-11-06[data-frame="2"] :is(#ct-copy>div,#ct-foot p):nth-child(3){display:block}
+#th-8-11-06[data-frame="3"] :is(#ct-copy>div,#ct-foot p):nth-child(4){display:block}
+#ct-nav{top:741px}
+
+#ct-plot{top:193px;width:737px}
+#th-8-11-06 #ct-copy{left:853px;width:680px;top:202px}
+#ct-copy h2{font-size:42px}
+#ct-copy p{margin-top:20px}
+#ct-nav,#ct-try{display:flex;gap:15px;align-items:center}
+#ct-try{margin-top:23px}
+#ct-copy .ct-eq{color:#075e73}
+#ct-copy #ct-feedback{font-size:35px}
+#th-8-11-06 button[aria-pressed=true]{color:#fff8e9;background:#173744}
+#th-8-11-06[data-frame="4"] :is(#ct-copy>div,#ct-foot p):nth-child(5){display:block}
+#ct-net,#ct-cap,#ct-shaft{display:none}
+#th-8-11-06:is([data-frame="1"],[data-frame="3"]) #ct-separate,
+#th-8-11-06:is([data-frame="2"],[data-frame="4"]) #ct-pair,
+#th-8-11-06[data-frame="4"] #ct-baths{display:none}
+#th-8-11-06:is([data-frame="1"],[data-frame="3"]) #ct-shaft,
+#th-8-11-06[data-frame="2"] #ct-net,
+#th-8-11-06[data-frame="4"] #ct-cap{display:block}
+#th-8-11-06:is([data-frame="1"],[data-frame="3"]) #ct-turn{transform:translateY(520px) scaleY(-1)}
+#th-8-11-06:is([data-frame="1"],[data-frame="3"]) #ct-wheel{transform:translateX(1128px) scaleX(-1)}
+
+#th-8-11-06:is([data-frame="1"],[data-frame="3"]) #ct-turn use:first-child{fill:#086a81}
+#th-8-11-06:is([data-frame="1"],[data-frame="3"]) #ct-turn use:last-child{fill:#b44626}
+#ct-copy .katex{white-space:nowrap}
+#th-8-11-06[data-frame="3"] #ct-pair text{font-family:KaTeX_Main,serif}

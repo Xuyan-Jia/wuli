@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
-<link rel="stylesheet" href="./cycle.css"><link rel="stylesheet" href="./efficiency.css"><link rel="stylesheet" href="./limits.css"><link rel="stylesheet" href="./reverse.css"><link rel="stylesheet" href="./room.css"></head>
+<link rel="stylesheet" href="./cycle.css"><link rel="stylesheet" href="./efficiency.css"><link rel="stylesheet" href="./limits.css"><link rel="stylesheet" href="./reverse.css"><link rel="stylesheet" href="./room.css"><link rel="stylesheet" href="./theorem.css"></head>
 <body><a class="back-home" href="../thermodynamics/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="th-8-11-01" data-frame="0">
@@ -316,4 +316,89 @@
 <p>拖动时间滑块，观察三项累计能量。输入功率始终为 15 kW，两端温度保持不变。</p></div>
 <div id="cr-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
 <aside class="notes">精简版第85页。按题设视作两个恒温热源上的理想卡诺制冷机，运行时间按稳态平均功率计算。沿用原课件的整数开尔文近似，先保留 263/30 再乘，避免中间舍入。用 263.15 K 和 293.15 K 则为 7.8945 MJ 和 8.7945 MJ，取到百分位结果一致。图为能量方向示意，箭头粗细不代表大小。0 s 时三项累计量均为零，不能用 0/0 求系数。最后可问，真实制冷机在同样条件下能吸走更多热量吗？引出卡诺定理。</aside>
+</section>
+<section id="th-8-11-06" data-frame="0">
+<div id="ct-tag">§ 8.11　卡诺循环　卡诺定理　 /　卡诺定理</div>
+<h1 id="ct-title">换一种工质，能超过卡诺效率吗？</h1>
+<svg id="ct-plot" viewBox="0 0 740 520" role="img" aria-label="同一对热源之间的两台装置。假想热机驱动逆向卡诺机，比较两个热源的净热量。">
+<defs>
+<pattern id="ct-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M1 0V10" stroke="#fff" stroke-width="3" opacity=".34"/></pattern>
+<g id="ct-arrow"><path d="M-9 0H9V74H23L0 105L-23 74H-9Z"/></g>
+<g id="ct-engine">
+<circle r="75" fill="#193c4b"/><circle r="66" fill="none" stroke="#b2d6cf" stroke-width="2"/>
+<path d="M-46 22A51 51 0 1 1 45 24" fill="none" stroke="#ffcf76" stroke-width="5"/>
+<path d="M36 12L40 36L60 21Z" fill="#ffcf76"/>
+</g>
+</defs>
+<g fill="#173744" text-anchor="middle" font-size="38">
+<g id="ct-baths">
+<path d="M12 6H728V81H12Z" fill="#a03921"/><path d="M12 439H728V514H12Z" fill="#075d71"/>
+<path d="M12 6H113V81H12ZM627 6H728V81H627ZM12 439H113V514H12ZM627 439H728V514H627Z" fill="url(#ct-hatch)"/>
+<g fill="#fff7e7"><text x="370" y="56" id="ct-hot">高温热源　450 K</text><text x="370" y="490" id="ct-cold">低温热源　300 K</text></g>
+</g>
+<g id="ct-pair">
+<use href="#ct-arrow" x="176" y="81" fill="#b44626"/><use href="#ct-arrow" x="176" y="334" fill="#086a81"/>
+<g id="ct-turn">
+<use href="#ct-arrow" x="564" y="81" fill="#b44626"/><use href="#ct-arrow" x="564" y="334" fill="#086a81"/>
+</g>
+<use href="#ct-engine" x="176" y="260"/>
+<g id="ct-wheel"><use href="#ct-engine" x="564" y="260"/></g>
+<g fill="#fff8ed" font-size="45" font-style="italic"><text x="176" y="276">X</text><text x="564" y="276">R</text></g>
+<text x="282" y="148" id="ct-xh">100 J</text><text x="282" y="402" id="ct-xc">60 J</text>
+<text x="458" y="148" id="ct-rh">120 J</text><text x="458" y="402" id="ct-rc">80 J</text>
+<g id="ct-separate"><path d="M101 252H47V238L14 260L47 282V268H101ZM639 252H693V238L726 260L693 282V268H639Z" fill="#a97412"/>
+<text x="370" y="232" font-size="34">各输出</text><text x="370" y="291" font-size="45" fill="#885716">40 J</text></g>
+<g id="ct-shaft"><path d="M251 251H454V235L489 260L454 285V269H251Z" fill="#b98019"/>
+<text x="370" y="231" id="ct-work" fill="#80521a">40 J</text></g>
+</g>
+<g id="ct-net">
+<path id="ct-netarrow" d="M158 439V153H129L188 81L247 153H218V439Z" fill="#b87a19"/>
+<text x="472" y="192" id="ct-direction">冷源 → 热源</text>
+<text x="472" y="287" fill="#984023" font-size="72" id="ct-amount">20 J</text>
+<text x="472" y="374">外界净输入功为零</text>
+</g>
+<g id="ct-cap">
+<text x="370" y="59">同样从 450 K 热源吸热 120 J</text>
+<text x="16" y="148" text-anchor="start">可逆热机</text><text x="720" y="148" text-anchor="end" fill="#935418">净功 40 J</text>
+<path d="M18 175H487V238H18Z" fill="#097287"/><path d="M487 175H722V238H487Z" fill="#d39831"/>
+<text x="252" y="220" fill="#fffaf0">放热 80 J</text>
+<text x="16" y="322" text-anchor="start">不可逆热机示例</text><text x="720" y="322" text-anchor="end" fill="#935418">净功 30 J</text>
+<path d="M18 349H546V412H18Z" fill="#097287"/><path d="M546 349H722V412H546Z" fill="#d39831"/>
+<text x="282" y="394" fill="#fffaf0">放热 90 J</text>
+<path d="M487 239V437" stroke="#173744" stroke-width="3" stroke-dasharray="7 7"/>
+<text x="370" y="493">向 300 K 冷源多放热 10 J</text>
+</g></g></svg>
+<div id="ct-copy">
+<div><h2>假设有一台更高效的热机</h2>
+<p>两台热机只与同一对恒温热源换热。调整规模，让它们各做 40 J 净功。</p>
+<p>可逆卡诺机 \(R\) 的效率为</p>
+<p class="ct-eq">\(\eta_R=1-\dfrac{300}{450}=\dfrac13\)</p>
+<p>假想热机 \(X\) 只需吸热 100 J，效率就有 40%。这可能吗？</p></div>
+<div><h2>让 \(X\) 驱动反向运行的 \(R\)</h2>
+<p>\(R\) 可逆，反向时消耗 40 J 功，从冷源吸热 80 J，向热源放热 120 J。</p>
+<p class="ct-eq">热源净得　\(120-100=20\,\mathrm J\)</p>
+<p class="ct-eq">冷源净失　\(80-60=20\,\mathrm J\)</p>
+<p>\(X\) 输出的功恰好全部供给 \(R\)。两台装置都回到了初态。</p></div>
+<div><h2>看两个热源的净变化</h2>
+<p>保持 \(X\) 输出 40 J 净功，改变它的假设效率，观察净传热方向。</p>
+<div id="ct-try"><button>25%</button><button>1/3</button><button>40%</button></div>
+<p class="ct-eq" id="ct-balance"></p><p id="ct-feedback" aria-live="polite"></p></div>
+<div><h2>任意热机都不能超过可逆机</h2>
+<p>设两机正向输出相同的净功 \(A\)。<br>若 \(\eta_X>\eta_R\)，则吸热量满足</p>
+<p class="ct-eq">\(Q_X=\dfrac A{\eta_X}&lt;\dfrac A{\eta_R}=Q_R\)</p>
+<p>把 \(R\) 倒转，唯一效果就是把 \(Q_R-Q_X\) 的热量从冷源送到热源，违反热力学第二定律。</p></div>
+<div><h2>卡诺定理</h2>
+<p>在同一对恒温热源之间，所有可逆热机的效率相等，与工质无关。</p>
+<p class="ct-eq">\(\eta_{\text{可逆}}=1-\dfrac{T_2}{T_1}\)</p>
+<p>若能达到上限，就能借逆向卡诺机消除全部影响。因此不可逆热机必有</p>
+<p class="ct-eq">\(\eta_{\text{不可逆}}&lt;\eta_{\text{可逆}}\)</p></div>
+</div>
+<nav id="ct-nav"><button>假设</button><button>反转</button><button>合并</button><button>推广</button><button>定理</button></nav>
+<div id="ct-foot"><p>两台热机的能量收支都平衡。仅靠热力学第一定律，能排除这台假想热机吗？</p>
+<p>只有可逆机才能让全部热量和功等量反向。图中反转的是卡诺机 \(R\)。</p>
+<p>比较时固定净功。高温热源的净得热量等于逆向卡诺机送回的热量减去 \(X\) 取走的热量。</p>
+<p>若 \(X\) 也可逆，交换两机角色又得 \(\eta_R\leq\eta_X\)。结合 \(\eta_X\leq\eta_R\)，可知二者相等。</p>
+<p>减少摩擦等不可逆损失，效率就能接近上限。降低温度比 \(T_2/T_1\)，才能提高上限。</p></div>
+<div id="ct-steps"><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i></div>
+<aside class="notes">精简版第86页。热源、冷源分别指高、低温热源，不允许其他净影响。图中箭头表示方向。两机按相同净输出功归一化。第三步切换时，X 由热源吸热 A/η，向冷源放热 A/η−A。净热量取流入高温热源为正。第四步反证得到 ≤；若不可逆机也达到等号，配合逆向可逆机能使系统和外界全部复原，与不可逆的定义矛盾。因此等号只属于可逆机。末步改为相同吸热量比较净功，温度均取绝对温度。可追问上一页相同功率下实际制冷量能否高于理想值。</aside>
 </section></div></div><script type="module" src="./cycle.js"></script></body></html>
