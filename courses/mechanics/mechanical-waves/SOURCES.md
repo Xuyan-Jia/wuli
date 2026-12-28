@@ -298,3 +298,9 @@
 精简版第 76–78 页。参考 [Dan Russell 的波叠加动画](https://www.acs.psu.edu/drussell/Demos/superposition/superposition.html)、[Playful Physics 叠加与驻波实验](https://playfulphysics.com/oscillations-waves/superposition-standing-waves)、[贝尔实验室波动机视频](https://www.youtube.com/watch?v=woA-inH3L_k) 和 [Barbara Hepworth 的《Wave》](https://www.nationalgalleries.org/art-and-artists/57366/wave)。沿同一标尺对照两列反向行波与合位移，以线构成表现不同时刻的快照，全部本地计算。
 
 采用一维无衰减模型，A 源初相比 B 源落后 π。五个静止点与每隔半个周期出现的全线过零分别用固定标记和慢放停帧验证。横轴单位为米，位移按示意比例放大。
+
+## §7.6 P01 · 两列波都在走，为什么波节不动？
+
+精简版第 79–81 页。参考 [爱荷华州立大学电机驱动弦实验](https://learning.physics.iastate.edu/standing-waves-driven-motor)、[驻波演示录像](https://www.youtube.com/watch?v=-gr7KmTOrx0)、[PhET 弦波模拟](https://psrc.aapt.org/items/detail.cfm?ID=3576) 和 [Anthony McCall 光线装置](https://www.modernamuseet.se/en/stockholm/exhibitions/moderna-museet-now-anthony-mccall/more-about-anthony-mccall/)。借鉴光线勾画空间的方式，把一个周期的合波轮廓叠放在同一坐标系中。图形均为本地计算，不依赖外部媒体。
+
+两列行波纵向标度一致，横轴覆盖两个波长。切换波节、波腹时保持时间不变，直接比较同一位置上的两个分位移和合位移。波节处始终相消，波腹过平衡位置时速率最大。

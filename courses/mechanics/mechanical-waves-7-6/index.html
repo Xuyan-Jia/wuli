@@ -1,18 +1,34 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-wuli-startup>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="../../../shared/themes/home.css">
-<link rel="stylesheet" href="../mechanical-waves/waves.css">
-<title>驻波 · 悟理</title></head>
-<body>
-<header class="mw-shell mw-bar">
-<a class="wordmark" href="../../../index.html" aria-label="悟理首页"><span class="mark" aria-hidden="true">Φ</span><span class="name">悟理<small>WULI</small></span></a>
-<a href="../mechanical-waves/index.html#sections">第七章　机械波</a></header>
-<main class="mw-shell mw-pending">
-<p class="mw-kicker">§ 7.6　 /　 课件待发布</p>
-<h1>驻波</h1>
-<p class="mw-question">一根正在振动的弦上，为什么有些点始终不动？</p>
-<a class="mw-jump" href="../mechanical-waves/index.html#sections">←　返回分节目录</a>
-</main></body></html>
+<title>§7.6 驻波 · 悟理</title>
+<link rel="stylesheet" href="../../../node_modules/reveal.js/dist/reveal.css">
+<link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
+<link rel="stylesheet" href="../../../shared/themes/optics.css">
+<link rel="stylesheet" href="./standing.css">
+</head>
+<body class="dark-slide">
+<a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
+<div class="reveal"><div class="slides">
+<section id="mw-7-6-01" data-step="0" data-background-color="#090f20">
+<header><span>§ 7.6　驻波　 /　 STANDING WAVES</span><span>同一根弦　·　同频、等振幅、同波速、振动方向相同</span></header>
+<h1>两列波都在走，为什么波节不动？</h1>
+<canvas width="3040" height="920" aria-label="同一位置的两个分位移与合位移。蓝色波向右，珊瑚色波向左，金色表示合波。白线为观察位置。"></canvas>
+<div class="sw-key"><span>右行波 →</span><span>左行波 ←</span><span>合波</span></div>
+<div class="sw-controls">
+<button type="button">播放</button><input type="range" min="0" max="100" value="12" aria-label="时间，以百分之一周期为单位"><output></output>
+<button type="button">看波节</button><button type="button">看波腹</button><button type="button">复位</button>
+</div>
+<div class="sw-copy">
+<div><p>两列简谐波沿弦相向传播，在每一点，两个分位移相加。</p><p>播放时先看两列行波的波峰往哪走，再找出合波中始终不动的点。</p></div>
+<div><p>波节处，两个分振动始终反相，合位移恒为零。</p><p>拖动时间，观察白线上两个分位移的大小和方向。</p></div>
+<div><p>波腹处，两个分振动始终同相，合振幅是单列波振幅的两倍。</p><p>把时间拖到 \(T/4\)。波腹也经过平衡位置，此时它的速度为零吗？</p></div>
+<div><p>这就是驻波。波节和波腹的位置固定，波节以外的质点往复振动。</p><p>相邻波节相距 \(\lambda/2\)，波节与最近的波腹相距 \(\lambda/4\)。</p></div>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">讲义第 79–81 页。沿用上节反向传播的等振幅行波，平移坐标原点到一个波节。弦均匀，波速大小相同，取 y₁=a sin(kx−ωt)，y₂=a sin(kx+ωt)，合位移 2a sin(kx)cos(ωt)。三行是同一根弦上的两个分量和合量，纵向标度相同。水平显示两个波长。白线对应同一个平衡位置。先辨认波峰移动方向，再比较同一点的分位移。波腹在四分之一周期时速度大小最大。末步细线标记合波在不同时间的形状，固定的是振幅分布。波节不振动，波腹处质点沿竖直方向运动。切换观察点不改变时间。下一页转到弦线实验和边界条件。</aside>
+</section></div></div>
+<script type="module" src="./standing.js"></script>
+</body></html>
