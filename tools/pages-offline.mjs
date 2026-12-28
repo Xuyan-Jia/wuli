@@ -1,4 +1,4 @@
-import {writeFile,copyFile,unlink} from 'node:fs/promises';
+import {readFile,writeFile,copyFile,unlink} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 
 // Follow static and lazy imports, including CSS, image and font dependencies.
@@ -22,6 +22,14 @@ export async function offline(book){
         visit(lesson.path);
         // HTML images may be emitted independently of the JS module graph.
         for(const {file} of Object.values(manifest))if(file.startsWith('assets/')&&html.includes(file))files.add(file);
+        for(const file of files){
+            if(!file.endsWith('.css'))continue;
+            const css=await readFile('dist/'+file,'utf8');
+            for(const match of css.matchAll(/url\(\s*["']?([^"')\s]+)/g)){
+                const u=new URL(match[1],'https://local/'+file);
+                if(u.origin==='https://local'&&u.pathname.startsWith('/assets/'))files.add(u.pathname.slice(1));
+            }
+        }
         const list=JSON.stringify([...files]);
         const version=createHash('sha256').update(html+list+client).digest('hex').slice(0,20);
         const script='<script type="module" data-build="'+version+'">'+client+'\nprepare('+list+',"'+version+'");</script>';
