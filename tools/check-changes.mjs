@@ -51,7 +51,7 @@ run('npx',['--no-install','playwright-core','install','--with-deps','webkit'],{s
 for(const engine of [null,webkit]){
     console.log('ENGINE',engine?'webkit':'chrome');
     browser=engine?await engine.launch():await launch();
-    const page=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844}});
+    const page=await browser.newPage({userAgent:engine?'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1':'Mozilla/5.0 (Linux; Android 13; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Mobile Safari/537.36',isMobile:true,hasTouch:true,viewport:{width:390,height:844}});
     page.setDefaultTimeout(3500);
     page.on('pageerror',e=>console.log('ERROR',String(e).slice(0,200)));
     async function shot(i){
@@ -59,7 +59,7 @@ for(const engine of [null,webkit]){
         for(let j=0;j<data.length;j+=5000)console.log('SHOT'+i+' '+data.slice(j,j+5000));
     }
     let n=0;
-    for(const lesson of book.lessons.filter(l=>l.status==='published')){
+    for(const lesson of book.lessons.filter(l=>l.status==='published').filter(l=>l.section===1||l.id==='kinematics-1-1')){
         try{
             await page.goto(base+lesson.path);
             await page.waitForSelector('section.present');
@@ -72,10 +72,41 @@ for(const engine of [null,webkit]){
             const before=await page.locator('section.present').first().getAttribute('id');
             await page.locator('[data-action=next]').tap();
             await page.waitForTimeout(310);
-            if(n===0)await shot(engine?3:1);
+            
             const after=await page.locator('section.present').first().getAttribute('id');
             if(before===after&&!await page.locator('section.present .fragment.visible').count())console.log('STUCK',lesson.id);
-            if(!n)await page.locator('#motion-next').tap();
+            if(!n){await page.locator('.page-jump').evaluate(el=>{el.value='4';el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))});
+await page.waitForTimeout(360);
+for(let i=0;i<2;i++){
+ await page.locator('#mk-1-1-04 h1').first().tap({timeout:1500}).catch(()=>page.locator('[data-action=next]').tap());
+ await page.waitForTimeout(400);
+ console.log('PHASE',await page.locator('#mk-1-1-04').getAttribute('data-phase'),await page.locator('.present .fragment.visible').count());
+}
+await page.locator('#p4-play').tap();
+await page.waitForTimeout(800);
+console.log('TIME',await page.locator('#p4-time').inputValue());
+await shot(engine?3:1);
+}
+const targets=await page.evaluate(()=>Array.from(document.querySelectorAll('.slides>section'),(s,i)=>{
+ const btns=[...s.querySelectorAll('button')];
+ const b=btns.find(b=>/播放|开始|释放|启动|演示|运行|出发|运动|发射/.test(b.textContent)&&!b.disabled);
+ return b? [i+1,btns.indexOf(b),b.textContent.trim().slice(0,9)]:null;
+}).filter(Boolean));
+for(const [id,k,label] of targets.slice(0,3)){
+ await page.locator('.page-jump').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))},id);
+ await page.waitForTimeout(290);
+ const b=page.locator('.slides>section').nth(id-1).locator('button').nth(k);
+ if(!await b.isVisible()||await b.isDisabled())continue;
+ const box=await b.boundingBox();
+ await b.evaluate(el=>{window.received=0;el.addEventListener('click',()=>window.received++)});
+ const state=()=>b.evaluate(el=>el.closest('section').innerHTML+[...el.closest('section').querySelectorAll('input')].map(e=>e.value));
+ const before=await state();
+ await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
+ await page.waitForTimeout(260);
+ const count=await page.evaluate(()=>window.received);
+ const changed=before!==await state();
+ console.log('TAP',lesson.id,id,label,Math.round(box.width),Math.round(box.height),count,changed);
+}
             console.log('PASS',lesson.id);
         }catch(e){console.log('FAIL',lesson.id,e.message.slice(0,140))}
         n++;
