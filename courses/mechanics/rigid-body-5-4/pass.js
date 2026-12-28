@@ -1,3 +1,4 @@
+import {bindBend} from "./bend.js";
 import {bindGyro} from "./gyro.js";
 import {bindDespin} from "./despin.js";
 import {bindBeacon} from "./beacon.js";
@@ -119,3 +120,4 @@ bindProcession(deck);
 bindBeacon(deck);
 bindDespin(deck);
 bindGyro(deck);
+bindBend(deck);

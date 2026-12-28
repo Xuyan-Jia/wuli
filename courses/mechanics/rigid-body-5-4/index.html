@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="./beacon.css">
   <link rel="stylesheet" href="./despin.css">
   <link rel="stylesheet" href="./gyro.css">
+  <link rel="stylesheet" href="./bend.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -1639,6 +1640,108 @@
   <div id="gy-panel" data-no-advance><button id="gy-play">播放</button><input id="gy-time" type="range" value="0" min="0" max="1000" aria-label="演示进度"></div>
   <div class="gy-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">先播放，分辨盘面的快转和转轴的慢转。匀速进动指轴线以恒定倾角绕竖直线转动。本页采用高速对称陀螺慢进动近似，忽略章动、摩擦及进动贡献的角动量。图示自转角动量沿支点指向轴端，进动从上往下看为逆时针。角动量、重力、力矩各用独立比例，力矩平移至矢端表示方向。非竖直时才可约去正弦因子。末步两次实验各自从同一方位开始，按钮会重放。两档均采用示意时间，轴线长度固定，不表示角动量大小。</aside>
+</section>
+<section class="cover" id="rb-5-4-23" data-step="0" data-background-color="#faf0d8">
+  <svg id="bk-art" viewBox="0 0 760 900" role="img" aria-label="从后方看骑手向右转弯。支点在轮胎下方，地面静摩擦力指向右侧圆心。">
+    <defs>
+      <linearGradient id="bk-sky" x2="0" y2="1"><stop stop-color="#2d828b"/><stop offset=".6" stop-color="#ffdf98"/></linearGradient>
+      <linearGradient id="bk-road" x2="0" y2="1"><stop stop-color="#34616a"/><stop offset="1" stop-color="#092637"/></linearGradient>
+      <linearGradient id="bk-jersey"><stop stop-color="#a22b22"/><stop offset=".46" stop-color="#ef4e26"/><stop offset="1" stop-color="#ff8845"/></linearGradient>
+      <marker id="bk-mint" markerWidth="24" markerHeight="22" refX="23" refY="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L24 11 0 22Z" fill="#79fce1"/></marker>
+      <marker id="bk-gold" markerWidth="24" markerHeight="22" refX="23" refY="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L24 11 0 22Z" fill="#ffce57"/></marker>
+      <marker id="bk-white" markerWidth="24" markerHeight="22" refX="23" refY="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L24 11 0 22Z" fill="#fff7dc"/></marker>
+    </defs>
+    <rect width="760" height="900" fill="url(#bk-sky)"/>
+    <circle cx="529" cy="235" r="153" fill="#fff1be"/>
+    <path fill="#fff1be" opacity=".77" d="M-12 151L371 142 222 159H0M760 98L554 107 760 113M0 205L262 193 102 208Z"/>
+    <path fill="#d3855e" d="M0 384L242 232 355 315 502 207 576 250 709 134 760 180V540H0"/>
+    <path fill="#ffdea0" d="M709 134L652 229 680 213 615 298 738 218 760 235V180ZM502 207L442 283 488 259 466 298 544 232Z"/>
+    <path fill="#78545a" d="M0 242L194 352 296 301 486 413 760 242V551H0"/>
+    <path fill="#184656" d="M0 327L208 395 400 471 760 328V593H0"/>
+    <path fill="#0c3242" d="M0 394L314 484 760 416V900H0"/>
+    <path fill="url(#bk-road)" d="M760 453Q86 492 -160 900H760Z"/>
+    <path fill="#f7c786" d="M760 453Q86 492 -160 900H-83Q108 500 760 455Z"/>
+    <path fill="#ea633c" d="M760 449Q30 492 -256 900H-160Q86 492 760 453Z"/>
+    <path d="M760 467Q236 517 48 900" fill="none" stroke="#fff1be" stroke-width="8" stroke-dasharray="52 38" opacity=".42"/>
+    <path d="M760 504Q522 625 602 900H760Z" fill="#173c4b"/>
+    <path d="M760 504Q522 625 602 900H652Q537 640 760 504" fill="#f5bb79"/>
+    <path d="M760 504Q569 635 674 900H719Q580 652 760 504" fill="#df5735"/>
+    <path d="M228 750L0 784V822L300 761Z" fill="#031923" opacity=".68"/>
+    <g id="bk-lean" transform="translate(228 750) rotate(26.565)">
+      <g id="bk-rider">
+        <!-- Rear elevation. The two legs are at opposite crank phases. -->
+        <path d="M-90-355L-61-282M90-355L61-282M-37-184H37M0-286V-110" stroke="#b9b7a2" stroke-width="11" fill="none"/>
+        <path d="M0-269L-21-121H21Z" stroke="#f05832" stroke-width="8" fill="none"/>
+        <path d="M-32-294H32L22-276H-22Z" fill="#162433"/>
+        <path d="M-55-93L-35-93M34-201H60M-37-93L37-201" fill="none" stroke="#efc479" stroke-width="9"/>
+        <path d="M-65-219Q-72-183-59-159L-53-111H-35L-32-178 -28-216M32-256L37-214 61-207 73-270Z" fill="#cf7149"/>
+        <path d="M-62-151L-37-159 -38-109 -54-105ZM38-243L67-241 62-211 39-211Z" fill="#fff0c4"/>
+        <path fill="#102435" stroke="#fcdfac" stroke-width="3" d="M-56-115L-35-117 -30-95H-64ZM38-225L61-225 69-204H29Z"/>
+        <path fill="#101e30" d="M-58-355Q-80-316-66-203L-25-203 -4-297 27-240 75-255Q81-319 56-354Z"/>
+        <path fill="#35485a" d="M-54-334L-59-225 -43-230 -19-310ZM35-317L59-264 73-269 55-332Z"/>
+        <path d="M-68-214L-26-214M26-249L75-265" stroke="#ffe7aa" stroke-width="9"/>
+        <path fill="#ce6846" d="M-96-403L-119-363 -83-306 -66-315 -83-366 -66-387M96-403L119-363 83-306 66-315 83-366 66-387"/>
+        <path fill="#112738" d="M-40-444Q-57-514 0-517Q55-514 40-444Z"/>
+        <path fill="#fff2c7" d="M-43-465Q-46-522 0-524Q46-522 43-465L19-447H-19Z"/>
+        <path d="M-31-500L-20-465M0-514V-463M31-500L20-465" stroke="#153344" stroke-width="11"/>
+        <path fill="url(#bk-jersey)" d="M-30-457Q-87-456-107-402L-69-382 -57-404 -61-345Q0-320 61-345L57-404 69-382 107-402Q87-456 30-457Z"/>
+        <path fill="#ffedbb" d="M-60-410L59-410 60-384H-60ZM-108-402L-71-383 -76-374 -112-393ZM108-402L71-383 76-374 112-393Z"/>
+        <path d="M-57-357Q0-340 57-357" stroke="#8b2825" stroke-width="6" fill="none"/>
+        <rect x="-16" y="-250" width="32" height="250" rx="16" fill="#081423" stroke="#f7c16d" stroke-width="4"/>
+        <path d="M-5-239V-14" stroke="#60727a" stroke-width="6" stroke-dasharray="9 5"/>
+        <rect x="-12" y="-279" width="24" height="18" rx="5" fill="#ff4524" stroke="#ffc582" stroke-width="3"/>
+      </g>
+    </g>
+    <g id="bk-diagram" transform="translate(228 750)" stroke-width="7">
+      <path id="bk-normal" stroke="#79fce1" d="M0 0V-240" marker-end="url(#bk-mint)"/>
+      <path id="bk-friction" stroke="#ffce57" marker-end="url(#bk-gold)"/>
+      <g id="bk-mass"><path id="bk-weight" d="M0 0V240" stroke="#fff7dc" marker-end="url(#bk-white)"/><text id="bk-mg" x="17" y="204">mg</text><circle r="10" fill="#fff7dc" stroke="#102636" stroke-width="3"/><text x="19" y="-8">C</text></g>
+      <text id="bk-n" x="-56" y="-230" fill="#79fce1">N</text>
+      <text id="bk-f" y="51" fill="#ffce57">f</text>
+      <g id="bk-tilt">
+        <path id="bk-guide" fill="none" stroke="#ffce57" stroke-dasharray="9 7" stroke-width="3"/>
+        <path id="bk-extension" fill="none" stroke="#fff7dc" stroke-dasharray="9 7" stroke-width="4"/>
+        <path id="bk-total" stroke="#fff7dc" marker-end="url(#bk-white)"/>
+        <path id="bk-arc" stroke="#fff7dc" stroke-width="3" fill="none"/>
+        <text id="bk-theta" y="-155">θ</text>
+      </g>
+      <circle r="7" fill="#fff7dc"/><text x="-46" y="39">P</text>
+    </g>
+  </svg>
+  <h2 id="bk-title">过弯时，为什么要内倾？</h2>
+  <div class="bk-a">
+    <p class="bk-head">谁提供向心力？</p>
+    <p>从后方看，骑手正向右转弯。<br>路面水平，车速和转弯半径不变，<br>轮胎没有打滑。</p>
+    <p class="bk-end">地面对轮胎的摩擦力<br>指向弯内，还是弯外？</p>
+  </div>
+  <div class="bk-b">
+    <p class="bk-head">静摩擦力指向弯内</p>
+    <p>把人和车看作一个整体。<br>竖直方向上，支持力平衡重力。</p>
+    <p class="bk-eq">\(N=mg\)</p>
+    <p class="bk-end">水平方向上，静摩擦力提供<br>向心力，\(f=m v^2/R\)。</p>
+  </div>
+  <div class="bk-c">
+    <button id="bk-compare" data-no-advance>切换到内倾</button><p class="bk-head">为什么不能直立过弯？</p>
+    <p>若质心 \(C\) 在接地点 \(P\) 正上方，<br>摩擦力对质心有使车向弯外<br>倾倒的力矩。</p>
+    <p class="bk-end">内倾时，若地面合力通过质心，<br>侧倾力矩就能平衡。</p>
+  </div>
+  <div class="bk-d">
+    <p class="bk-head">倾角取决于速度和弯道半径</p>
+    <p>设 \(PC\) 与竖直方向的夹角为 \(\theta\)。<br>由图中的力三角形可得</p>
+    <p class="bk-eq">\(\tan\theta=\dfrac{f}{N}=\dfrac{v^2}{gR}\)</p>
+    <p class="bk-end">弯道半径不变，速度越大，<br>所需的倾角就越大。</p>
+  </div>
+  <div class="bk-e">
+    <p class="bk-head">倾得更多，就一定能过弯吗？</p>
+    <p>\(R=20\,\mathrm m\)，\(g=10\,\mathrm{m/s^2}\)<br>静摩擦系数 \(\mu_{\rm s}=0.50\)</p>
+    <div id="bk-lab" data-no-advance><output id="bk-v"></output><input id="bk-speed" type="range" min="6" max="13" step="0.5" value="10" aria-label="车速，单位米每秒"></div>
+    <p id="bk-read"></p>
+    <p id="bk-state"></p>
+    <p id="bk-limit">\(v_{\max}=\sqrt{\mu_{\rm s}gR}=10\,\mathrm{m/s}\)</p>
+  </div>
+  <p id="bk-note">单点接触模型，忽略风阻和车轮回转效应。</p>
+  <div class="bk-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">对应原课件第132页。图为弯道横截面，骑手背向观察者，圆心在右。采用窄轮、质心随车身内倾的单轨模型，R 指质心轨迹半径。不计滚动阻力、驱动与制动。对质心的侧倾力矩近似平衡。车轮角动量随转向改变，实际会有额外力矩，这里只求主要效应。第三步先比较直立时的力矩，再让学生指出合力应经过哪里。末步超过极限时只画所需的力与倾角，不能维持这一圆周运动。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>

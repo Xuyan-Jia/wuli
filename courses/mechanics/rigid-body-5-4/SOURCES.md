@@ -128,3 +128,9 @@
 - 配套课件第 129–131 页。参照 [OpenStax University Physics Vol. 1 §11.4](https://www.theexpertta.com/book-files/OpenStaxUniversityPhysicsVol1/UP1_Ch11.%20Angular%20Momentum.pdf#page=27)、[MIT 自行车轮陀螺实验](https://www.youtube.com/watch?v=8H98BgRzpOM) 与 [Falstad 对称陀螺模拟](https://falstad.com/top/directions.html)，将演示改为固定支点、等时比较的双速实验。
 - 参考 [Die Neue Sammlung 收藏的 Hirschfeld-Mack 彩色陀螺](https://www.die-neue-sammlung.de/en/objekt/colour-spinning-top-2/?tpid=36721)，以同心色环和单根金色刻线辨认自转，轴端轨迹显示进动。程序原创绘制，未引入外部素材或脚本。
 - 采用高速对称陀螺慢进动模型。无量纲进度为 t，自转倍率为 k，欧拉自转角增量为 32πkt，方位角增量为 πt/k。两次演示均为 8 秒。只比较相对角速度，不拟合实物；一般释放条件下还会发生章动。
+
+## P23 · 骑车过弯与静摩擦
+
+- 对应配套课件第 132 页。参考 [伊利诺伊大学 Physics Van 关于骑车内倾的讨论](https://van.physics.illinois.edu/ask/listing/14948)、[Cycling Canada 公路骑行教学手册](https://cyclingcanada.ca/wp-content/uploads/2014/11/EN_Road-Skills-and-Tactics_Final.pdf#page=140) 和 [双质量滑板自行车实验视频](https://www.youtube.com/watch?v=YdtE3aIUhbU)。区分过弯的横向受力与自行车的自稳定性，后者不在本页推导范围内。
+- 构图取意于 [Poster House 装饰艺术海报图录中的 Cycles Brilliant](https://posterhouse.org/wp-content/uploads/2023/04/PH_Exh_Deco_Archive-1.pdf#page=5)。山脊、弯道、背视骑手及受力图均为原创 SVG，未嵌入第三方素材。
+- 图中车身姿态按 PC 与竖直线的夹角旋转。直立对比时同一比例缩短全部力箭头，防止共线箭头重叠。末步按所需静摩擦力作图，超过极限后不模拟打滑轨迹。参数仅供课堂建模。
