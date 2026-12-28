@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="./gyro.css">
   <link rel="stylesheet" href="./bend.css">
   <link rel="stylesheet" href="./turbine.css">
+  <link rel="stylesheet" href="./larmor.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -1842,6 +1843,84 @@
   </div>
   <div class="tb-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">对应原课件第133页的轮船案例。以船首、左舷、竖直向上为右手系。转子自转角动量远大于进动角动量，船体水平匀速转弯。对转子质心取矩，忽略俯仰、横摇及其他附加载荷。转子所需力矩指向左舷，在右舷侧视图里指入屏幕。轴承对转子的力偶与转子对船体的反作用力偶方向相反。公式用大小，最后一步用方向组合验证叉乘的符号。直航仍有重力等常规载荷。可回扣陀螺一页，比较给定力矩求进动与给定进动求力矩。</aside>
+</section>
+<section class="cover" id="rb-5-4-25" data-step="0" data-background-color="#0b1027">
+  <h2 id="lm-title">磁场中的电子，什么在进动？</h2>
+  <svg id="lm-art" viewBox="0 0 800 640" role="img" aria-label="自旋角动量期望值用青色箭头表示，磁矩用金色箭头表示。青色箭头的尖端在球面上沿纬线运动。">
+    <defs>
+      <radialGradient id="lm-glass" cx=".36" cy=".3" r=".74">
+        <stop stop-color="#5485a2" stop-opacity=".36"/><stop offset=".6" stop-color="#141e47" stop-opacity=".41"/>
+        <stop offset=".89" stop-color="#3e3c82" stop-opacity=".38"/><stop offset="1" stop-color="#ac89ff" stop-opacity=".5"/>
+      </radialGradient>
+      <linearGradient id="lm-light" x2=".75" y2="1"><stop stop-color="#a2fff8"/><stop offset=".55" stop-color="#9b93ff" stop-opacity=".22"/><stop offset="1" stop-color="#e4bcff"/></linearGradient>
+      <linearGradient id="lm-cone" x2="0" y2="1"><stop stop-color="#57eadf" stop-opacity=".3"/><stop offset="1" stop-color="#57eadf" stop-opacity="0"/></linearGradient>
+      <marker id="lm-tip" markerWidth="23" markerHeight="20" refX="22" refY="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L23 10 0 20Z" fill="#e1c8ff"/></marker>
+    </defs>
+    <g transform="translate(410 322)">
+      <g id="lm-field" stroke="#e1c8ff" fill="none" marker-end="url(#lm-tip)">
+        <path d="M-309 196V-196M309 196V-196" stroke-width="4"/>
+        <path d="M0 296V-296" stroke-width="3" stroke-dasharray="12 9"/>
+      </g>
+      <text x="-372" y="-133" fill="#e1c8ff">B</text>
+      <circle r="261" fill="url(#lm-glass)" stroke="url(#lm-light)" stroke-width="3"/>
+      <g id="lm-grid" fill="none" stroke="#acc2ff" stroke-width="1.5" opacity=".24"></g>
+      <ellipse rx="261" ry="89.27" fill="none" stroke="#b1bfff" stroke-width="2" opacity=".65" stroke-dasharray="8 6"/>
+      <g id="lm-orbit">
+        <path id="lm-shade" fill="url(#lm-cone)"/>
+        <ellipse id="lm-ring" fill="none" stroke="#78ffee" stroke-width="3" opacity=".75"/>
+        <path id="lm-initial" stroke="#ffdc95" stroke-width="3" stroke-dasharray="7 8"/>
+        <g id="lm-trail" fill="none" stroke="#96fff1" stroke-linecap="round"></g>
+      </g>
+      <g id="lm-moment" fill="#ffbc6c"><path d="M0-4H149V-13L177 0 149 13V4H0Z"/></g>
+      <text id="lm-mu" fill="#ffbc6c">μ</text>
+      <path id="lm-spin" fill="#7fffea"/>
+      <text id="lm-s" fill="#7fffea">S</text>
+      <g id="lm-torque">
+        <path id="lm-arrow" fill="#fff6de"/>
+        <text id="lm-m" fill="#fff6de">M</text>
+      </g>
+      <circle r="7" fill="#fff5d6"/>
+    </g>
+  </svg>
+  <div class="lm-a">
+    <p class="lm-h">这支箭头表示什么？</p>
+    <p>电子有一种内禀的角动量，<br>称为自旋。青色箭头表示<br>自旋角动量的期望值 \(\vec S\)。</p>
+    <p class="lm-q">只考虑匀强磁场的作用，<br>箭头会逐渐转向磁场吗？</p>
+    <p class="lm-foot">球面用来表示方向。自旋是电子的量子属性，不能把电子想象成自转的小球。</p>
+  </div>
+  <div class="lm-b">
+    <p class="lm-h">电子自旋伴有磁矩</p>
+    <p>电子带负电，自旋磁矩 \(\vec\mu\)<br>与自旋角动量 \(\vec S\) 方向相反。</p>
+    <p class="lm-eq">\(\vec\mu=\gamma_e\vec S,\quad\gamma_e&lt;0\)</p>
+    <p class="lm-q">磁场对磁矩施加力矩<br>\(\vec M=\vec\mu\times\vec B\)</p>
+    <p class="lm-foot">\(\gamma_e\) 是电子的旋磁比。金色箭头表示磁矩，紫色箭头表示磁场方向。</p>
+  </div>
+  <div class="lm-c">
+    <p class="lm-h">力矩指向圆周的切线方向</p>
+    <p>力矩既垂直于 \(\vec S\)，也垂直于 \(\vec B\)。<br>它改变 \(\vec S\) 的方向，保持其大小<br>和沿磁场的分量不变。</p>
+    <p class="lm-eq">\(\dfrac{\mathrm d\vec S}{\mathrm dt}=\vec M\)</p>
+    <p class="lm-q">\(\vec S\) 与磁场的夹角保持不变。</p>
+    <p class="lm-foot">把白色力矩箭头平移到 \(\vec S\) 的尖端，就能看出下一瞬间它将往哪里移动。</p>
+  </div>
+  <div class="lm-d">
+    <p class="lm-h">拉莫尔进动</p>
+    <p>把角动量定理写成进动的形式</p>
+    <p class="lm-eq">\(\dfrac{\mathrm d\vec S}{\mathrm dt}=(-\gamma_e\vec B)\times\vec S\)</p>
+    <p class="lm-q">\(\vec\Omega=-\gamma_e\vec B\)<br>磁场越强，进动越快。</p>
+    <p class="lm-foot">青色光迹描出矢量尖端的路径。它描述自旋状态的变化，不代表电子的空间轨道。</p>
+  </div>
+  <div class="lm-e">
+    <p class="lm-h">同一时刻，箭头转过了多少？</p>
+    <div id="lm-modes" data-no-advance><button>原场</button><button>加倍</button><button>反向</button></div>
+    <p id="lm-fieldname"></p>
+    <p id="lm-read"></p>
+    <p class="lm-foot">金色虚线表示初始方向，\(T_0\) 是原场下的进动周期。从上往下看，逆时针为正。</p>
+  </div>
+  <div id="lm-panel" data-no-advance>
+    <button id="lm-play">播放</button><input id="lm-time" type="range" min="0" max="1000" value="250" aria-label="时间，以原场周期的千分之一为单位"><output id="lm-clock"></output>
+  </div>
+  <div class="lm-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">原课件第 133 页。轨道角动量和自旋角动量都能贡献原子磁矩。这里单独讨论电子自旋，只有恒定均匀外磁场的塞曼相互作用，不考虑轨道耦合、环境弛豫或测量。S 与 μ 均指期望值，图为纯态，箭头共用原点、各用独立比例。可将期望值理解为对同样制备的大量电子分别测量各分量所得的平均值。若初始方向与磁场平行或反平行，力矩为零，箭头不动。末步是相同初态的三次独立实验，切换保留比较时刻。初始显示四分之一周期，原场、加倍、反向分别转过 +90°、+180°、−90°。可拖到半周期比较方向重合与转角相同的区别。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>

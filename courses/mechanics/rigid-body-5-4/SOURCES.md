@@ -140,3 +140,9 @@
 - 对应配套课件第 133 页船舶案例。参照 [MRCET 机械动力学讲义](https://mrcet.com/downloads/digital_notes/ME/II%20year/Dynamics%20of%20Machinery.pdf#page=30)、[船舶回转效应教学视频](https://www.youtube.com/watch?v=esrF3MY5c8o) 与 [Gyroscopic Precession Lab](https://www.azrscorp.com/quickfix/simulations/gyroscope-precession-lab/)，将左右转、直航与两种转子自转方向组合成六种可比较的工况。
 - 造型参考 [格林尼治皇家博物馆 Parsons 船用汽轮机转子](https://www.rmg.co.uk/collections/objects/rmgc-object-534219) 与 [索菲亚王后博物馆收藏的 Cassandre 海报 Normandie](https://www.museoreinasofia.es/en/collections/artwork/normandie/)。原创 SVG 示意，不按实船比例，未复制馆藏图像。
 - 船首为 x 正向，左舷为 y 正向，竖直向上为 z 正向。左转且自转角动量向前时，转子所受力矩指向左舷。轴承对转子施加前下后上的力偶，转子对轴承施加前上后下的力偶。俯视图始终以船首向右展示瞬时方向，各类矢量采用独立比例。
+
+## P25 · 电子自旋的拉莫尔进动
+
+- 配套课件第 133 页的微观延伸。参照 [得州大学量子力学讲义 Spin Precession](https://farside.ph.utexas.edu/teaching/qmech/Quantum/node91.html)、[MIT 8.05 第 16 讲](https://www.youtube.com/watch?v=TUenwZezzdk) 与 [Bloch 交互演示](https://mbolding.github.io/bloch/index.html)。用三组独立的静磁场实验比较相同初态、相同时间下的转角。
+- 视觉参考 [Moholy-Nagy 的 Space Modulator](https://www.guggenheim.org/artwork/2987) 和 [Gjon Mili 的光绘摄影](https://artsandculture.google.com/asset/picasso-drawing-with-light/SwFEZ4qdWNdVlQ?hl=en)。球面、锥面、光迹与矢量均为原创 SVG，未嵌入外部资源。
+- 纯态、均匀恒定磁场、无弛豫。只保留自旋塞曼项。取电子带符号的旋磁比为负，自旋期望值按右手规则绕正向磁场进动。以原场周期为单位，时间 t 对应的方位角增量为 2πt 乘以带符号的场强比。显示时间放慢到每个原场周期 8 秒。磁矩和角动量用不同标度。
