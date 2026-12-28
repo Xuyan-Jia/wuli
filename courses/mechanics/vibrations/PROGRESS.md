@@ -297,3 +297,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 原课件第 67 页。先让学生从 P07 相位滞后 90° 的状态向左试调，再放大峰顶，辨认 3.937 rad/s 与 4 rad/s 的差别。将振幅分母的平方配方，检查最小值是否落在正频率范围。四档阻尼在同一比例下对照，n=3 s⁻¹ 时仍是欠阻尼，却已没有非零频率的位移共振峰。下一页比较速度共振。
 
 参考 [MIT 受迫振动课](https://www.youtube.com/watch?v=Ahv7Akj2xs4)、[机械振子演示](https://www.youtube.com/watch?v=lS3IKMUf9pU)、[PhET 共振](https://phet.colorado.edu/en/simulations/resonance)、[Driven Oscillator MicroSim](https://dmccreary.github.io/intro-to-physics-course/sims/driven-oscillator/) 的调频与对照实验，借鉴 [MoMA 馆藏 Müller-Brockmann 音乐会海报](https://www.moma.org/collection/works/7233/) 的重复几何与节奏。自绘 SVG，曲线、探针、峰值共用解析模型，不依赖在线素材。
+
+## §6.3 P09　位移与速度，何时各达峰值？
+
+吴百诗上册第 126 页图 6.21 下方的功和能讨论，原课件第 66、69 页。两条幅频曲线共用横坐标，以 n=2 s⁻¹ 拉开峰距。从速度振幅分母的非负平方项推出速度峰位，再切换阻尼，检查弱阻尼和位移峰消失两种极限情形。最后以一个周期的三条同步记录比较同相和错相时的正负功。所有曲线由解析式计算，功率按 F₀vₘ 归一化；各档图形只比较符号与相位。下一页衔接共振的应用与防止。
+
+参考 [MIT 共振演示](https://www.youtube.com/watch?v=Ahv7Akj2xs4)、[PhET 共振实验](https://phet.colorado.edu/en/simulations/resonance) 和 [受迫振子交互图](https://yushengsluo.github.io/IntroDynamics/apps/forced-oscillator/index.html)。从 [Tektronix 双束示波器](https://vintagetek.org/dual-beam-oscilloscopes/) 借鉴共用时基的描迹方式，参考 [Vera Molnár 的线条作品](https://www.nga.gov/artworks/216160-interruptions) 中重复与间断的节奏，用珊瑚色标出短暂的负功区间。自绘 SVG，无在线媒体依赖。

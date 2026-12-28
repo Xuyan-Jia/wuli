@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./response.css">
   <link rel="stylesheet" href="./phasor.css">
   <link rel="stylesheet" href="./peak.css">
+  <link rel="stylesheet" href="./velocity.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -472,6 +473,47 @@
   <div id="pk-key">\(f=F_0/m=1\,\mathrm{m/s^2}\)　　 \(\omega_0=4\,\mathrm{rad/s}\)　　 <span id="pk-caption"></span></div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">原课件第 67 页。每个频率点都取同一个系统在该频率下的稳态，曲线不是连续扫频时的瞬时位移。ω=0 给出静力平衡偏移 f/ω₀²。先从上一页相位差 90° 的状态出发，试调至 3.94 rad/s。第二步两轴都局部放大，纵轴不从零开始。第三步横纵坐标仍用 n=0.5 的算例，配方后的常数与 ω 无关。第四步逐个选择阻尼，虚线保留其他曲线作参照。临界值约为 2.828 s⁻¹，此处指共振峰消失的界限，与临界阻尼 n=ω₀ 不同。弱阻尼时 ωᵣ≈ω₀。若改为考察速度振幅，峰值又在哪里？</aside>
+</section>
+<section id="mv-6-3-09" data-background-color="#0e1b30" data-beat="0">
+  <header>§ 6.3.2　受迫振动　/　速度共振</header>
+  <h1>位移与速度，何时各达峰值？</h1>
+  <div id="vr-fixed">\(\omega_0=4\,\mathrm{rad/s}\)　\(f=1\,\mathrm{m/s^2}\)</div>
+  <svg id="vr-plot" viewBox="0 0 1500 432" aria-label="位移和速度的幅频曲线及驱动力做功对照" role="img"></svg>
+  <div id="vr-info">
+    <div>
+      <div><h2>同一振子，两种振幅</h2>
+        <p>\(x=A\cos(\omega t-\varphi)\)</p>
+        <p>\(v=\omega A\cos(\omega t-\varphi+\pi/2)\)</p></div>
+      <div><h2>沿同一条频率轴找峰顶</h2>
+        <p>取 \(n=2\,\mathrm{s^{-1}}\)，保持驱动力幅值不变。</p>
+        <p>速度振幅 <strong>\(v_m=\omega A\)</strong>，多了一个 \(\omega\)。</p></div>
+    </div>
+    <div>
+      <div><h2>当 \(\omega>0\) 时，分子分母同除以 \(\omega\)</h2>
+        <p>\(\displaystyle v_m=\frac{f}{\sqrt{(\omega_0^2/\omega-\omega)^2+4n^2}}\)</p></div>
+      <div><h2>速度共振</h2>
+        <p>当 \(\omega=\omega_0\) 时，平方项为零。</p>
+        <p>速度振幅达到最大值 <strong>\(\displaystyle \frac{f}{2n}\)</strong>。</p></div>
+    </div>
+    <div>
+      <div><h2>改变阻尼，哪个峰会移动？</h2>
+        <div data-no-advance id="vr-n">\(n\,/\,\mathrm{s^{-1}}\)<button data-damp="0.5">0.5</button><button data-damp="2">2</button><button data-damp="3">3</button></div>
+        <p id="vr-compare"></p></div>
+      <div><h2>比较共振角频率</h2>
+        <p class="vr-x" id="vr-xpeak"></p>
+        <p class="vr-v">速度峰　\(\omega_v=\omega_0=4\,\mathrm{rad/s}\)</p></div>
+    </div>
+    <div>
+      <div><h2>驱动力何时不做负功？</h2>
+        <div data-no-advance id="vr-w">\(\omega\,/\,(\mathrm{rad/s})\)<button data-drive="2">2</button><button data-drive="4">4</button><button data-drive="6">6</button></div>
+        <p>\(n=2\,\mathrm{s^{-1}}\)　观察一个驱动周期。</p></div>
+      <div><h2 id="vr-phase"></h2>
+        <p id="vr-work"></p>
+        <p>瞬时功率　\(P=Fv\)</p></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">吴百诗上册第 126 页图 6.21 下方的功和能讨论，原课件第 66、69 页。沿用 m=1 kg、F₀=1 N 和 ω₀=4 rad/s。以各频率下的稳态比较，速度振幅是每周期的最大速率。第一步用上一页的 n=2 档拉开峰距。上下图纵轴单位不同，只比较横坐标。第二步假定 n、ω 为正，ω=0 取极限。第三步切换时纵轴随峰高重新定标。位移峰仅在 0&lt;n&lt;ω₀/√2 时存在，弱阻尼时两峰接近。第四步纵轴各按图示量归一化。速度超前位移 π/2，故在 ω=ω₀ 时与驱动力同相，功率为 F₀vₘ cos²ωt，除速度为零的时刻外均为正。稳态下驱动力输入的能量由阻尼耗散。偏离共振时部分时段做负功，周期平均功率仍为正。</aside>
 </section>
 </div></div>
 <script type="module" src="./lesson.js"></script>
