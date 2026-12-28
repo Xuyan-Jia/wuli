@@ -322,3 +322,9 @@
 精简版第 85–87 页。参考 [oPhysics 交互演示](https://www.ophysics.com/w7.html)、[驻波实验](https://activities.zornscience.org/standing-waves-lab/)、[驻波视频](https://www.youtube.com/watch?v=DUPLRe5PHvE) 和 [Ben Laposky 示波器艺术](https://digitalartmuseum.org/laposky/index.html)。借鉴示波器的发光轨迹，用两个同步光点对照空间波形与单点振动。曲线由本地解析式计算，无外部媒体依赖。
 
 把原点选在波腹，位置与时间分别用波长和周期归一化。区分带符号的空间系数与振幅的大小，波节处不指定振动相位。
+
+## §7.6 P05 · 振幅不同的两个点，能同相振动吗？
+
+精简版第 86–87 页。参考 [Walter Fendt 驻波动画](https://www.walter-fendt.de/html5/phen/standingwavereflection_en.htm)、[圣玛丽大学频闪实验](https://demos.smu.ca/demos/waves/98-standing-waves-and-the-strobe-effect)、[弦驻波实验视频](https://www.youtube.com/watch?v=Zk5_en0qgOU) 和 [Bridget Riley《Elysium》](https://www.metmuseum.org/art/collection/search/679069)。以竖线长度标记振动范围，用两种颜色区分空间系数的正负。图形由本地解析式绘制，不依赖外部媒体。
+
+原点取在波腹，P 固定在 −λ/2，Q 可跨过两个内部波节。位移、振幅、相位比较共用一个空间系数；波节处振幅为零，振动相位无定义。

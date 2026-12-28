@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="./modes.css">
 <link rel="stylesheet" href="./free.css">
 <link rel="stylesheet" href="./scope.css">
+<link rel="stylesheet" href="./regions.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -90,6 +91,20 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">讲义第 85–87 页。与本节第一页相比，坐标原点改在波腹，选 t=0 时原点正向位移最大。两列反向行波各自振幅为 A。用 cos(α−β)+cos(α+β)=2 cos α cos β。两个图共用纵向标度，左图横坐标是位置，右图横坐标是时间。虚线为原点的振动参照（第一步除外），左图浅色曲线为正负振幅包络。第三步在负系数处观察，再拖至 λ/4 处，振幅为零，静止点没有定义振动相位。第四步比较原点和半波长处，负号相当于初相增加 π。节点位置 (2m+1)λ/4，波腹位置 mλ/2，m 取整数。下一页系统讨论空间分布。</aside>
+</section>
+<section id="mw-7-6-05" data-step="0" data-background-color="#090f20">
+<header><span>§ 7.6　驻波　 /　 振幅与相位分布</span><span>原点取在波腹　　\(y=2A\cos(kx)\cos(\omega t)\)</span></header>
+<h2>振幅不同的两个点，能同相振动吗？</h2>
+<canvas width="3040" height="820" aria-label="驻波从负四分之三波长到正四分之三波长。明线是当前弦形，竖线表示质点振动范围。末步固定 P 点，移动 Q 点比较振动相位。"></canvas>
+<div class="region-tools"><button type="button">播放</button><label>时间<input type="range" min="0" max="100" value="10" aria-label="时间，以百分之一周期为单位"></label><output></output><label>移动 Q<input type="range" min="-40" max="75" value="-35" aria-label="Q 的位置，以百分之一波长为单位"></label><output></output><button type="button">复位</button></div>
+<div class="region-copy">
+<div><p>亮线是这一刻的弦形，竖线标出各质点的振动范围。</p><p>从平衡位置到竖线顶端的距离就是振幅　\(A_{\text{振}}(x)=2A|\cos kx|\)。</p></div>
+<div><p>波节始终静止，振幅为零。相邻波节相距 \(\lambda/2\)。</p><p>\(\cos kx=0\quad\Longrightarrow\quad x=(2m+1)\dfrac{\lambda}{4},\quad m\in\mathbb Z\)</p></div>
+<div><p>波腹的振幅最大，等于 \(2A\)。相邻波腹也相距 \(\lambda/2\)。</p><p>\(|\cos kx|=1\quad\Longrightarrow\quad x=m\dfrac{\lambda}{2},\quad m\in\mathbb Z\)</p></div>
+<div><p><output></output></p><p>相邻波节之间的质点同相。每跨过一个波节，相位改变 \(\pi\)。</p></div>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">讲义第 86–87 页。这里 k=2π/λ，m 为整数。弦以波腹为原点，屏幕截取三个半波长。竖线长度是振幅的两倍，振幅分布与时刻无关。波腹处的空间系数可为正或负。最后一步将 P 固定在 −λ/2，先比较同一段内的两个点，再把 Q 移到原点和 λ/2。两点之间有奇数个波节时反相，偶数个时同相。停在波节处时不能给 Q 指定振动相位。拖到 T/4，观察所有点同时过零，提醒学生不能只凭一张瞬时弦形判定相位。</aside>
 </section></div></div>
 <script type="module" src="./standing.js"></script>
 </body></html>

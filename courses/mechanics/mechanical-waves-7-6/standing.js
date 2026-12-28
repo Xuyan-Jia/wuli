@@ -1,3 +1,4 @@
+import {bindRegions} from './regions.js';
 import {bindScope} from './scope.js';
 import {bindFree} from './free.js';
 import {bindModes} from './modes.js';
@@ -7,6 +8,7 @@ createSlides().then(deck=>{
   bindModes(deck);
   bindFree(deck);
   bindScope(deck);
+  bindRegions(deck);
   const page=document.getElementById('mw-7-6-01');
   const c=page.querySelector('canvas').getContext('2d');
   c.scale(2,2);
