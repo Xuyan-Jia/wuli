@@ -304,3 +304,9 @@
 精简版第 79–81 页。参考 [爱荷华州立大学电机驱动弦实验](https://learning.physics.iastate.edu/standing-waves-driven-motor)、[驻波演示录像](https://www.youtube.com/watch?v=-gr7KmTOrx0)、[PhET 弦波模拟](https://psrc.aapt.org/items/detail.cfm?ID=3576) 和 [Anthony McCall 光线装置](https://www.modernamuseet.se/en/stockholm/exhibitions/moderna-museet-now-anthony-mccall/more-about-anthony-mccall/)。借鉴光线勾画空间的方式，把一个周期的合波轮廓叠放在同一坐标系中。图形均为本地计算，不依赖外部媒体。
 
 两列行波纵向标度一致，横轴覆盖两个波长。切换波节、波腹时保持时间不变，直接比较同一位置上的两个分位移和合位移。波节处始终相消，波腹过平衡位置时速率最大。
+
+## §7.6 P02 · 一根弦能以哪些频率振动？
+
+精简版第 80、82 页。参考 [得州大学梅尔德弦振动演示](https://lecturedemos.ph.utexas.edu/demo/125)、[梅尔德实验录像](https://www.youtube.com/watch?v=Zk5_en0qgOU)、[两端固定的弦模拟](https://www.compadre.org/Precollege/items/detail.cfm?ID=4882) 和 [Berenice Abbott 的波动摄影](https://www.moma.org/collection/works/45285)。使用同一标尺并排比较独立模式，细线表示多次曝光效果。弦形由本地解析式实时绘制，不嵌入外部媒体。
+
+假设两端固定，理想均匀弦在小振幅下自由振动。用基频周期作时间单位，比较不同阶数的波腹数和振动次数。三行不是一根弦同时处于三种单一模式。各阶振幅相同仅为便于比较。

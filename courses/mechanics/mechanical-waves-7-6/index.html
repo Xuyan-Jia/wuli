@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../../node_modules/katex/dist/katex.min.css">
 <link rel="stylesheet" href="../../../shared/themes/optics.css">
 <link rel="stylesheet" href="./standing.css">
+<link rel="stylesheet" href="./modes.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -29,6 +30,26 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">讲义第 79–81 页。沿用上节反向传播的等振幅行波，平移坐标原点到一个波节。弦均匀，波速大小相同，取 y₁=a sin(kx−ωt)，y₂=a sin(kx+ωt)，合位移 2a sin(kx)cos(ωt)。三行是同一根弦上的两个分量和合量，纵向标度相同。水平显示两个波长。白线对应同一个平衡位置。先辨认波峰移动方向，再比较同一点的分位移。波腹在四分之一周期时速度大小最大。末步细线标记合波在不同时间的形状，固定的是振幅分布。波节不振动，波腹处质点沿竖直方向运动。切换观察点不改变时间。下一页转到弦线实验和边界条件。</aside>
+</section>
+<section id="mw-7-6-02" data-step="0" data-background-color="#090f20">
+<header><span>§ 7.6　驻波　 /　 弦的简正模式</span><span>理想均匀弦　·　两端固定　·　张力不变</span></header>
+<h2>一根弦能以哪些频率振动？</h2>
+<canvas width="2040" height="920" aria-label="依次比较同一根弦的前三阶简正模式。白点为波节，彩色曲线为当前弦形，细线为各时刻弦形。"></canvas>
+<div class="mode-copy">
+<div><h3>两端都必须是波节</h3><p>弦长为 \(L\)，波速为 \(u\)。</p><p>相邻波节相距半个波长。</p><p>弦上只有一个波腹时，<br>波长是弦长的几倍？</p></div>
+<div><h3>第一阶　基振动</h3><p>\(L=\dfrac{\lambda_1}{2}\)</p><p>\(\lambda_1=2L\)</p><p>\(f_1=\dfrac{u}{2L}\)</p></div>
+<div><h3>第二阶与第三阶</h3><p>\(L=2\,\dfrac{\lambda_2}{2}\quad f_2=2f_1\)</p><p>\(L=3\,\dfrac{\lambda_3}{2}\quad f_3=3f_1\)</p><p>第一阶振动一次，<br>其余两阶各振动几次？</p></div>
+<div><h3>第 \(n\) 阶简正模式</h3><p>\(L=n\,\dfrac{\lambda_n}{2}\)</p><p>\(\lambda_n=\dfrac{2L}{n}\)</p><p>\(f_n=\dfrac{nu}{2L}=nf_1\)</p></div>
+</div>
+<div class="mode-tools"><button type="button">播放</button><input type="range" min="0" max="200" value="0" aria-label="时间，以基频周期的二百分之一为单位"><output></output><button type="button">复位</button><label>末行阶数<select aria-label="末行阶数"><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+<div class="mode-foot">
+<div>播放慢动作，观察两个固定端和弦的中点。</div>
+<div>最低的固有频率 \(f_1\) 称为基频，对应的周期为 \(T_1=1/f_1\)。</div>
+<div>同一根弦的三种振型中，当时间为 \(T_1/4\) 时，哪一阶的波腹位移大小最大？</div>
+<div>弦上有 \(n\) 个波腹、\(n+1\) 个波节，\(n=1,2,3,\ldots\)。</div>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">讲义第 80、82 页。弦振动实验的理想化模拟。用同一根弦依次激发不同模式，观察稳定振动的弦段数。假设两端位移严格为零，忽略弯曲刚度、阻尼和驱动器自身位移。图中各行是独立的自由振动，取相同的示意振幅、相同的初相，时间单位为基频周期 T₁。第 n 阶位移为 a sin(nπx/L) cos(2πnt/T₁)。白点含两个端点。固定端允许的半波长数为正整数，零阶对应弦始终不动。第三步在 T₁/4 时，第一、三阶过平衡位置，第二阶与初始形状上下颠倒，各波腹位移大小最大。末步先预测第六阶波腹数和频率，再选择验证。弦的任意自由振动可以是多个简正模式的叠加。</aside>
 </section></div></div>
 <script type="module" src="./standing.js"></script>
 </body></html>

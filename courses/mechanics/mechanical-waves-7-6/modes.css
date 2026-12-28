@@ -1,0 +1,19 @@
+#mw-7-6-02{--blue:#82dfff;--red:#ff9987;--gold:#ffda8d;background:radial-gradient(ellipse at 57% 48%,#1d2b43,transparent 71%),#090f20;color:#fff8ec;font-family:"Noto Serif CJK SC","Songti SC",serif}
+#mw-7-6-02 header{position:absolute;inset:40px 80px auto;display:flex;justify-content:space-between;color:var(--blue);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-6-02 h2{position:absolute;top:83px;left:76px;font-size:65px;letter-spacing:2px}
+#mw-7-6-02 canvas{position:absolute;top:168px;left:40px;width:1020px;height:460px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-6-02 .mode-copy{position:absolute;left:1080px;top:191px;width:470px;font-size:40px;line-height:1.5}
+#mw-7-6-02 h3{font-size:45px;color:var(--gold)}
+#mw-7-6-02 p{margin-top:30px}
+#mw-7-6-02 .mode-copy p:last-child{color:var(--blue)}
+#mw-7-6-02 .mode-tools{position:absolute;inset:655px 0 auto;display:flex;align-items:center;justify-content:center;gap:42px;font:36px var(--r-main-font);color:var(--blue)}
+#mw-7-6-02 button,#mw-7-6-02 select{font:inherit;cursor:pointer;padding:0;border:none;color:inherit;background:transparent}
+#mw-7-6-02 select{background:#1d2b43;padding:2px 12px;margin-left:20px;color:var(--gold)}
+#mw-7-6-02 input{width:480px;accent-color:var(--gold);cursor:ew-resize;height:46px}
+#mw-7-6-02 output{width:240px;font:40px KaTeX_Main,serif;color:var(--gold)}
+#mw-7-6-02 .mode-foot{position:absolute;inset:768px 25px auto;font-size:40px;text-align:center}
+#mw-7-6-02 :is(.mode-copy,.mode-foot)>div,#mw-7-6-02:not([data-step="3"]) label{display:none}
+#mw-7-6-02[data-step="0"] :is(.mode-copy,.mode-foot)>:first-child,
+#mw-7-6-02[data-step="1"] :is(.mode-copy,.mode-foot)>:nth-child(2),
+#mw-7-6-02[data-step="2"] :is(.mode-copy,.mode-foot)>:nth-child(3),
+#mw-7-6-02[data-step="3"] :is(.mode-copy,.mode-foot)>:last-child{display:block}
