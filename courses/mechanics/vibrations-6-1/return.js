@@ -1,3 +1,4 @@
+import {mountBuoyancy} from './buoyancy.js';
 import {mountCrossing} from './crossing.js';
 import {mountFork} from './fork.js';
 import {mountTangent} from './tangent.js';
@@ -120,4 +121,5 @@ mountRotor(deck);
 mountTangent(deck);
 mountFork(deck);
 mountCrossing(deck);
+mountBuoyancy(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

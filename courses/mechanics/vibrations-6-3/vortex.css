@@ -6,7 +6,7 @@
 #vk-controls button{font:40px/1.34 var(--song);color:inherit;background:none;border:2px solid #85adb3;padding:0 13px;cursor:pointer}
 #vk-controls button:hover{background:#ffdc94;color:#081f2b}
 #vk-panel{position:absolute;top:590px;left:65px;width:1470px;border-top:1px solid #749ba1;padding-top:19px}
-#vk-panel>div{display:none;grid-template-columns:747px 745px}
+#vk-panel>div{display:none;grid-template-columns:747px minmax(0,1fr)}
 #mv-6-3-12[data-beat="0"] #vk-panel>div:first-child,
 #mv-6-3-12[data-beat="1"] #vk-panel>div:nth-child(2),
 #mv-6-3-12[data-beat="2"] #vk-panel>div:nth-child(3),

@@ -1,0 +1,20 @@
+#mv-6-1-25{--song:"Songti SC","Noto Serif CJK SC",serif;background:#f6f0e3;color:#153f46;font:40px/1.44 Georgia,"Times New Roman",var(--song)}
+#mv-6-1-25 header{position:absolute;top:39px;left:65px;letter-spacing:3px;font-size:29px}
+#mv-6-1-25 h1{position:absolute;left:60px;top:78px;font:700 64px/1.36 var(--song)}
+#mv-6-1-25 #bu-sea{position:absolute;top:186px;left:60px;width:820px;height:540px;font-size:40px}
+#bu-copy{position:absolute;left:925px;top:180px;width:632px}
+#bu-copy>div,#mv-6-1-25[data-beat="0"] #bu-bar{display:none}
+#mv-6-1-25[data-beat="0"] #bu-copy>div:first-child,
+#mv-6-1-25[data-beat="1"] #bu-copy>div:nth-child(2),
+#mv-6-1-25[data-beat="2"] #bu-copy>div:nth-child(3),
+#mv-6-1-25[data-beat="3"] #bu-copy>div:nth-child(4){display:block}
+#bu-copy h2{font:700 44px/1.42 var(--song);border-bottom:2px solid #98aaa5;padding-bottom:14px}
+#bu-copy p{margin-top:21px}
+#bu-copy .katex{font-size:1.08em}
+#bu-copy .bu-key{color:#aa3e1d}
+#bu-bar{display:flex;align-items:center;gap:22px;position:absolute;left:60px;top:766px}
+#bu-bar button{cursor:pointer;font:40px/1.4 var(--song);padding:0 15px;border:2px solid #346265;background:none;color:inherit}
+#bu-bar button:hover{background:#153f46;color:#fff4de}
+#bu-clock{width:360px;accent-color:#ae4424;cursor:pointer}
+#bu-time{width:460px}
+#bu-force{width:305px;color:#a03b1d}
