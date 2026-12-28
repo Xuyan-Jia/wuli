@@ -1,3 +1,4 @@
+import {mountFlutter} from './flutter.js';
 import {mountEngineering} from './engineering.js';
 import {mountVelocity} from './velocity.js';
 import {mountPeak} from './peak.js';
@@ -84,4 +85,5 @@ mountPhasor(deck);
 mountPeak(deck);
 mountVelocity(deck);
 mountEngineering(deck);
+mountFlutter(deck);
 document.documentElement.removeAttribute('data-wuli-startup');
