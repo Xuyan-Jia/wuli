@@ -382,3 +382,9 @@
 《习题-上册》第七章第 6 题，两问数据照录。精简讲义第 108 页列出的 29、31 与本习题册编号不同，不作对应。最后一步保留接近速率，改变两车各自相对空气的速度，用作反例。
 
 参考 [OpenStax 声波频移](https://openstax.org/books/physics/pages/14-3-doppler-effect)、[NetLogo Doppler](https://ccl.northwestern.edu/netlogo/models/Doppler) 和 [鸣笛演示](https://www.youtube.com/watch?v=P8wx2ckyENk) 设计先预测再分位置试听。取意于 [Hopper《Gas》](https://www.moma.org/collection/works/80000) 的暮色与局部暖光、[美国国家公园海报](https://www.visitthecapitol.gov/artifact/national-parks-preserve-wild-life-poster-ca-1939) 的分层色块。原创 SVG，三段短弧仅标示鸣笛，不作波长测量。按钮触发 Web Audio 实时生成正弦音，无外部媒体。
+
+### §7.7 P06 · 单站雷达测得什么速度
+
+精简讲义第 109–110 页。参考 [美国国家气象局径向速度图示](https://www.weather.gov/media/tbw/workouts/2022jan25_ww_radarSatellite.pdf#page=21)、[测速雷达演示](https://www.youtube.com/watch?v=DAwW7_nYG0c)、[VideoPhysics 模拟实验](https://videophysics.com/simulators) 与 [双站几何的频移表达式](https://etheses.bham.ac.uk/id/eprint/7831/1/Daniel17PhD.pdf#page=42) 的收发同址特例。以汽车为原点，朝向雷达为正，视线方向的投影即距离减小率。仅比较回波与发射频率的高低，不计车轮微多普勒或设备角度补偿。
+
+参考 [MoMA 康定斯基《Orange》教学图录](https://www.moma.org/momaorg/shared/pdfs/moma_learning/docs/MAI4_3.pdf#page=1) 的扇面、直线与圆弧关系。原创 Canvas 角度盘，角度可直接拖动或用滑块微调。无外部媒体依赖。

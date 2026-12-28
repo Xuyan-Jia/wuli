@@ -1,0 +1,21 @@
+#mw-7-7-06{background:#081b24;color:#fff7df;font-family:"Noto Serif CJK SC",serif;--aqua:#86ebdc;--amber:#ffcf79}
+#mw-7-7-06 header{position:absolute;inset:39px 78px auto;display:flex;justify-content:space-between;color:var(--aqua);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-7-06 h2{position:absolute;left:74px;top:82px;font-size:62px;letter-spacing:2px}
+#mw-7-7-06 button{background:none;padding:0;border:none;color:inherit;font:inherit;cursor:pointer}
+#mw-7-7-06 canvas{position:absolute;left:32px;top:163px;width:910px;height:500px;max-width:none;max-height:none;touch-action:none}
+#mw-7-7-06 .meter76{position:absolute;top:193px;left:986px;width:540px;text-align:left;font:41px var(--r-main-font)}
+#mw-7-7-06 .meter76 p:first-child{color:var(--amber)}
+#mw-7-7-06 label{display:flex;align-items:center;gap:16px;height:99px;border-bottom:1px solid #86ebdc59;margin-bottom:24px}
+#mw-7-7-06 input{width:259px;height:46px;accent-color:var(--amber);cursor:ew-resize}
+#mw-7-7-06 input:disabled{visibility:hidden}
+#mw-7-7-06 label output{font:50px KaTeX_Main,serif;color:var(--amber);min-width:104px;text-align:right}
+#mw-7-7-06 .meter76>output{display:block;color:var(--aqua);font:74px/1.5 KaTeX_Main,serif}
+#mw-7-7-06 .meter76>div{display:flex;justify-content:space-between;align-items:center}
+#mw-7-7-06 .meter76 div output{color:var(--aqua)}
+#mw-7-7-06 .radial-copy{position:absolute;inset:682px 30px auto;text-align:center;font-size:42px;line-height:1.65}
+#mw-7-7-06 .radial-copy p+p{color:var(--amber)}
+#mw-7-7-06 .radial-copy div{display:none}
+#mw-7-7-06[data-step="0"] .radial-copy div:first-child,
+#mw-7-7-06[data-step="1"] .radial-copy div:nth-child(2),
+#mw-7-7-06[data-step="2"] .radial-copy div:nth-child(3),
+#mw-7-7-06[data-step="3"] .radial-copy div:last-child{display:block}
