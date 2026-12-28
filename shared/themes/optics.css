@@ -195,3 +195,10 @@ body.dark-slide .reveal {
     .back-home {font-size:0}
     .back-home::before {content:'←';font-size:24px;width:36px}
 }
+
+/* Only suppress Reveal navigation effects, never the motion inside a diagram. */
+.reveal.instant-navigation .slides > section,
+.reveal.instant-navigation .backgrounds .slide-background,
+.reveal.instant-navigation .slides .fragment:not(.custom) {
+    transition: none !important;
+}
