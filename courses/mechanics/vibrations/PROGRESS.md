@@ -303,3 +303,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 吴百诗上册第 126 页图 6.21 下方的功和能讨论，原课件第 66、69 页。两条幅频曲线共用横坐标，以 n=2 s⁻¹ 拉开峰距。从速度振幅分母的非负平方项推出速度峰位，再切换阻尼，检查弱阻尼和位移峰消失两种极限情形。最后以一个周期的三条同步记录比较同相和错相时的正负功。所有曲线由解析式计算，功率按 F₀vₘ 归一化；各档图形只比较符号与相位。下一页衔接共振的应用与防止。
 
 参考 [MIT 共振演示](https://www.youtube.com/watch?v=Ahv7Akj2xs4)、[PhET 共振实验](https://phet.colorado.edu/en/simulations/resonance) 和 [受迫振子交互图](https://yushengsluo.github.io/IntroDynamics/apps/forced-oscillator/index.html)。从 [Tektronix 双束示波器](https://vintagetek.org/dual-beam-oscilloscopes/) 借鉴共用时基的描迹方式，参考 [Vera Molnár 的线条作品](https://www.nga.gov/artworks/216160-interruptions) 中重复与间断的节奏，用珊瑚色标出短暂的负功区间。自绘 SVG，无在线媒体依赖。
+
+## §6.3 P10　同一个共振峰，为什么一边要靠近，一边要避开？
+
+原课件第 70 页，教材第 126 页。用筛机与人行桥对照利用共振和抑制共振。固定力幅，先调频率比，再改变阻尼比，最后让学生预测两个同频、等幅的简谐载荷分量能否抵消。单模态图示仅为教学模型，半周期反相不代表便步会完全消除激励。后续辨析风致颤振与受迫共振。
+
+参考 [Binder+Co 共振筛产品图](https://www.binder-co.com/fileadmin-binder/user_upload/Downloads/Sieben/Binder_Co_Vibratory_screens.pdf#page=8)、[PhET 共振实验](https://phet.colorado.edu/en/simulations/resonance)、[音叉共鸣演示视频](https://www.youtube.com/watch?v=722ev4GqArY)、[剑桥大学人行桥振动研究](https://www.repository.cam.ac.uk/items/b7f5e976-5e85-4fe1-8536-1656e9318175) 和 [WSDOT 塔科马大桥史](https://apps.wsdot.wa.gov/TNBhistory/bridges-failure.htm)。取意于[英国科学博物馆的悬索桥钢版画](https://collection.sciencemuseumgroup.org.uk/objects/co66517/steel-engraving-suspension-bridge-print)和[美国国会图书馆桥梁立面图](https://www.loc.gov/item/95860260/)，用密集吊索、网面与水纹组织画面。插图和响应曲线均为自绘 SVG，离线可用。
