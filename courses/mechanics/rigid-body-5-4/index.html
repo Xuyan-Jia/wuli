@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./flyby.css">
   <link rel="stylesheet" href="./spindle.css">
   <link rel="stylesheet" href="./impulse.css">
+  <link rel="stylesheet" href="./yolk.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -730,6 +731,68 @@
   </div>
   <div class="im-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">从正 z 轴看向原点，逆时针为正。图中的 M 是轴向合外力矩，已计入阻力。先让学生投票，再读角动量图。在两秒处力矩突变，角动量连续，折点两侧斜率不同。每格横向一秒。冲量矩的单位牛米秒与角动量单位相同。第四幕仍保留单飞轮图作参照，类比同轴多物体系统时按带符号的角速度求和。最后可在两秒处暂停，比较零秒、两秒和四秒。恢复初速不等于回到初始角位置。</aside>
+</section>
+<section class="cover" id="rb-5-4-10" data-background-color="#101c2d" data-step="0">
+  <p id="yk-folio">第五章　 /　 § 5.4　动量矩和动量矩守恒定律</p>
+  <h2 id="yk-title">按停蛋壳再松手，哪枚蛋会重新转动？</h2>
+  <svg id="yk-pair" viewBox="0 0 850 488" role="img" aria-label="俯视两枚鸡蛋。朱红色短线标出蛋壳的方位，金色内部的白点标出内容物的转动。">
+    <defs>
+      <radialGradient id="yk-ivory" cx=".32" cy=".24" r=".78">
+        <stop stop-color="#fffef5"/><stop offset=".36" stop-color="#ffebc9"/><stop offset=".75" stop-color="#e0b481"/><stop offset=".94" stop-color="#986a50"/><stop offset="1" stop-color="#5e4440"/>
+      </radialGradient>
+      <radialGradient id="yk-yolk" cx=".32" cy=".26" r=".8">
+        <stop stop-color="#fff2af"/><stop offset=".32" stop-color="#ffc145"/><stop offset=".74" stop-color="#ef821e"/><stop offset="1" stop-color="#af430c"/>
+      </radialGradient>
+      <radialGradient id="yk-glass"><stop stop-color="#5696a4"/><stop offset=".85" stop-color="#8dc1bc"/><stop offset=".97" stop-color="#d1ead6"/><stop offset="1" stop-color="#6e8580"/></radialGradient>
+      <radialGradient id="yk-shadow"><stop stop-opacity=".85"/><stop offset=".75" stop-opacity=".5"/><stop offset="1" stop-opacity="0"/></radialGradient>
+      <path id="yk-oval" d="M0 -165C75 -165 135 -48 135 33C135 120 78 165 0 165S-135 120 -135 33C-135 -48 -75 -165 0 -165Z"/>
+      <g id="yk-dial" stroke="#c2e2da"/>
+      <g id="yk-speckle" fill="#794b31"/>
+    </defs>
+    <g id="yk-scenes"></g>
+  </svg>
+  <p id="yk-A">甲</p><p id="yk-B">乙</p>
+  <div class="yk-reveal">
+    <p id="yk-boiled">熟鸡蛋</p><p id="yk-raw">生鸡蛋</p>
+    <div id="yk-meter">
+      <div><span>蛋壳</span><i><b id="yk-outer"></b></i><output id="yk-shell"></output></div>
+      <div><span>内部</span><i><b id="yk-inner"></b></i><output id="yk-core"></output></div>
+    </div>
+    <p id="yk-caption">生蛋角动量　·　按停前总量为 100%</p>
+  </div>
+  <div class="yk-a">
+    <p id="yk-task">一枚生蛋，一枚熟蛋。<br>先让它们转起来，再用手指<br>短暂按停蛋壳，立即松手。</p>
+    <p id="yk-ask">哪枚蛋会沿原方向再转起来？</p>
+    <div id="yk-vote" data-no-advance>
+      <button data-pick="生蛋">生蛋</button><button data-pick="熟蛋">熟蛋</button><button data-pick="都不转">都不转</button>
+    </div>
+    <p id="yk-intro">俯视　·　红色标记随蛋壳转动</p>
+  </div>
+  <div class="yk-b">
+    <p id="yk-hold">按住时，手指施加外力矩</p>
+    <p id="yk-solid">熟蛋近似刚体，蛋壳停下时，<br>内部也随之停下。</p>
+    <p id="yk-liquid">按住生蛋 0.3 秒，壳已停下，<br>内部液体仍在转动。</p>
+    <p id="yk-loss">手指给整枚蛋一个反向冲量矩，<br>总角动量减小。</p>
+  </div>
+  <div class="yk-c">
+    <p id="yk-answer">松手后，生鸡蛋重新转动</p>
+    <p id="yk-drag">液体通过黏滞作用带动蛋壳，<br>自身转得慢了。</p>
+    <p id="yk-assume">短时间内忽略桌面的阻力矩，</p>
+    <p id="yk-equation">\(L_{z,\text{壳}}+L_{z,\text{液}}\approx\text{常量}\)</p>
+    <p id="yk-transfer">蛋壳增加的角动量，<br>来自内部液体。</p>
+  </div>
+  <div class="yk-d">
+    <p id="yk-try">按得久一点，还会复转吗？</p>
+    <div id="yk-lab" data-no-advance>
+      <div><label for="yk-duration">按住</label><input id="yk-duration" type="range" min="1" max="40" value="3"><output id="yk-seconds"></output></div>
+      <output id="yk-stage"></output>
+      <div><button id="yk-play">重放</button><button id="yk-reset">复位</button></div>
+    </div>
+    <p id="yk-long">按住越久，液体剩余的角动量<br>越小，松手后复转越不明显。</p>
+    <p id="yk-model">双转子模型，读数为模拟值</p>
+  </div>
+  <div class="yk-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">俯视示意，忽略滚动、摇摆与桌面摩擦。甲为熟蛋，乙为生蛋。先让学生表决，再翻步揭示。按停近似瞬时，随后保持蛋壳静止，液体因黏滞作用不断损失角动量。松手后短时间内总角动量近似不变，但机械能会耗散。图中白点表示等效转子的方向，不追踪真实蛋黄。模型将壳和内部的转动惯量之比设为 1 比 4，液体在按住时的衰减时间常量设为 1 秒。先比较按住 0.3 秒和 4 秒，再讨论为什么真鸡蛋最终会停。演示时间有限，末帧冻结。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>

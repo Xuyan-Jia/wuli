@@ -1,3 +1,4 @@
+import {bindYolk} from "./yolk.js";
 import {bindImpulse} from "./impulse.js";
 import {bindSpindle} from "./spindle.js";
 import {bindFlyby} from "./flyby.js";
@@ -93,3 +94,4 @@ bindPivot(deck);
 bindFlyby(deck);
 bindSpindle(deck);
 bindImpulse(deck);
+bindYolk(deck);

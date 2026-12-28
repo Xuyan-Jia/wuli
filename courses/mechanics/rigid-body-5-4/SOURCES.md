@@ -53,3 +53,9 @@
 - 原课件第 96–97 页。参考 [MIT OCW Angular Impulse](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/34-3-angular-impulse/)、[Simistry 角动量交互](https://simistry.app/ap-physics-1/angular-momentum) 与 [Physics Classroom 转动活动](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Balance-and-Rotation/Torque-and-Rotation/Exercise/TorqueAndRotation.pdf?lang=en-US)。把预测、面积累积和转速读数放在同一时间轴上。
 - 参考 [Cooper Hewitt 馆藏解读中的 Herbert Bayer 信息图](https://www.cooperhewitt.org/2019/11/25/herbert-bayer-master-of-the-universe/) 的几何构图。两种色块分别叠加斜线和网点，黑白投影也能区分符号。原创 SVG，无外部媒体依赖。
 - 飞轮转动惯量为 1 kg·m²。时间用秒，令 u=max(t−2,0)，角位移为 t+t²−2u² 弧度。力矩在 2 s 时突变，虚线标示跳变。取样每隔 0.01 s，以梯形积分独立核对角位移。最终转过 12 rad，角速度恢复初值。
+
+## P10 · 生熟鸡蛋的停转实验
+
+- 配套课件第 98–100 页。参考 [Exploratorium 实验](https://annex.exploratorium.edu/cooking/eggs/activity-spin.html)、[Ingenium 课堂活动](https://ingeniumcanada.org/sites/default/files/2020-06/Try_this_out_eggsperiments_spin_test.pdf)、[按停与释放视频](https://www.youtube.com/watch?v=7LGi-Dlb8Vs) 与 [oPhysics 双转子模拟](https://ophysics.com/r9a.html)。借鉴先预测、按停后快速释放与改变耦合时间的观察方法。
+- 参考 [MoMA《Still Life with Egg and Twine》](https://www.moma.org/slideshows/37/691) 的静物光影。用并列构图、红色壳标与白色内部标记对比运动。剖面为原创 SVG 教学示意，不按真实蛋内结构比例绘制。
+- 理想化模型将生蛋分成同轴的壳和内部等效转子，惯量份额分别为 0.2 与 0.8，初角速度 3 rad/s。瞬时按停壳，保持期间液体角速度按 1 s 时间常量指数衰减。释放后忽略外力矩，以正比于相对角速度的黏滞力矩耦合，角速度差按 0.2 s 时间常量衰减。数值仅为教学示例。读数独立四舍五入，白点表示等效转子方位。演示在释放后 2 秒定格。
