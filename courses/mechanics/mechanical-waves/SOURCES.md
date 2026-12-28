@@ -376,3 +376,9 @@
 - 项目精简讲义第 107 页、[OpenStax 17.7](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect) 用于核对两步频率变换。沿直线各自朝向对方为正。
 - 参考 [e-Doppler Effect 2](https://www2.biglobe.ne.jp/norimari/physicsjs/edoppler2.html) 的运动参数、[Khan Academy 视频](https://www.youtube.com/watch?v=2TTu0TvB6N0) 的听者视角和 [NSTA Dopplerball](https://www.nsta.org/resources/dopplerball) 的游戏教学思路，设计调速还原原音的课堂挑战。
 - [Bridget Riley《Current》](https://www.moma.org/collection/works/79998) 启发线束的疏密变化。三条时间记录的中心线是归一化简谐振动，旁线仅为纹理。图形和单频试听由代码生成，无外部媒体依赖。
+
+### §7.7 P05 · 同一声喇叭
+
+《习题-上册》第七章第 6 题，两问数据照录。精简讲义第 108 页列出的 29、31 与本习题册编号不同，不作对应。最后一步保留接近速率，改变两车各自相对空气的速度，用作反例。
+
+参考 [OpenStax 声波频移](https://openstax.org/books/physics/pages/14-3-doppler-effect)、[NetLogo Doppler](https://ccl.northwestern.edu/netlogo/models/Doppler) 和 [鸣笛演示](https://www.youtube.com/watch?v=P8wx2ckyENk) 设计先预测再分位置试听。取意于 [Hopper《Gas》](https://www.moma.org/collection/works/80000) 的暮色与局部暖光、[美国国家公园海报](https://www.visitthecapitol.gov/artifact/national-parks-preserve-wild-life-poster-ca-1939) 的分层色块。原创 SVG，三段短弧仅标示鸣笛，不作波长测量。按钮触发 Web Audio 实时生成正弦音，无外部媒体。
