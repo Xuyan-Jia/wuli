@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="./flight.css">
   <link rel="stylesheet" href="./duet.css">
   <link rel="stylesheet" href="./strike.css">
+  <link rel="stylesheet" href="./catch.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -1153,6 +1154,88 @@
   </div>
   <div class="st-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">滑块按质点处理，图标大小仅作示意，碰撞点在棒端，滑块向左为正。碰后分离，忽略二次接触，假定滑块仅受地面动摩擦减速。碰撞不预设弹性。静态分解图不表示同一时刻，滑行时棒的竖直虚线为碰撞参考位置。对于恢复系数在零到一之间的瞬时碰撞，3/32 ≤ μs/ℓ ≤ 3/8，所选三例均符合。注意原课件末式对应相对最低点的上升量。角速度为零时细棒留在最低点。摆落按非线性物理摆方程积分，残影等时间隔，播放时间为示意。</aside>
+</section>
+<section class="cover" id="rb-5-4-16" data-step="0" data-background-color="#f7f2e2">
+  <svg id="ct-art" viewBox="0 0 1600 900" aria-label="冲击摆侧视图。小球从左向右水平撞入竖直杆，杆和球绕顶端固定轴一起摆起三十度。">
+    <defs>
+      <linearGradient id="ct-brass"><stop stop-color="#83521e"/><stop offset=".28" stop-color="#f3ce79"/><stop offset=".62" stop-color="#ffe3a5"/><stop offset="1" stop-color="#965828"/></linearGradient>
+      <radialGradient id="ct-red" cx=".32" cy=".26" r=".76"><stop stop-color="#ffb778"/><stop offset=".5" stop-color="#d24620"/><stop offset="1" stop-color="#83231a"/></radialGradient>
+    </defs>
+    <path d="M70 155H1530" stroke="#9f8859" stroke-width="2"/>
+    <path d="M0 739H1600V900H0Z" fill="#103735"/>
+    <g transform="translate(276 209)">
+      <path d="M0 0V481A481 481 0 0 0 416.56 240.5Z" fill="#ebdfbf"/>
+      <path d="M0 432A432 432 0 0 0 374.123 216L418.29 241.5A483 483 0 0 1 0 483Z" fill="#124944" stroke="#88632f" stroke-width="4"/>
+      <g id="ct-ticks" stroke="#ffdd95"></g>
+      <g font-style="normal" font-size="40" text-anchor="middle">
+        <text x="0" y="523">0°</text><text x="256" y="457" fill="#a8351d">30°</text><text x="451" y="272">60°</text>
+      </g>
+      <path d="M0 0V428M0 0L214 370.66M0 0L369 213" fill="none" stroke="#766542" stroke-width="3" stroke-dasharray="6 8"/>
+      <path d="M0 400A400 400 0 0 0 346.41 200M0 280A280 280 0 0 0 242.49 140" stroke="#9f8755" fill="none" stroke-width="2" opacity=".65"/>
+      <path class="ct-high" d="M0 0V147A147 147 0 0 0 73.5 127.306Z" fill="#c54824" opacity=".25"/>
+      <g class="ct-a">
+        <path d="M-25 0H-134V280M-144 280H-124" fill="none" stroke="#173431" stroke-width="3"/>
+        <text x="-168" y="148">a</text>
+        <path d="M-113 280H-51" stroke="#a8351d" stroke-width="7"/><path d="M-60 266L-24 280L-60 294Z" fill="#a8351d"/>
+        <text x="-100" y="248" fill="#a8351d">v</text><text x="-232" y="344">m</text>
+        <text x="38" y="208">M, ℓ</text>
+      </g>
+      <g class="ct-c">
+        <path d="M100 173.205H-72M0 200H-72M140 242.487H-72M0 280H-72" stroke="#47695e" fill="none" stroke-dasharray="7 6" stroke-width="2.5"/>
+        <path d="M-57 173.205V200M-67 173.205H-47M-67 200H-47" stroke="#173431" stroke-width="4"/>
+        <path d="M-57 242.487V280M-67 242.487H-47M-67 280H-47" stroke="#a8351d" stroke-width="4"/>
+        <g font-family="Zhuque Fangsong,serif" font-size="40" font-style="normal"><text x="-224" y="200">杆质心</text><text x="-185" y="276" fill="#a8351d">小球</text></g>
+      </g>
+      <g id="ct-beam">
+        <rect x="-14" width="28" height="400" rx="5" fill="url(#ct-brass)" stroke="#795422" stroke-width="3"/>
+        <path d="M0 25V395" stroke="#795422" stroke-width="2"/>
+        <circle cy="200" r="8" fill="#123c38"/>
+        <circle id="ct-pellet" r="22" fill="url(#ct-red)" stroke="#782912" stroke-width="2"/>
+      </g>
+      <circle r="37" fill="#144b45" stroke="#a07b39" stroke-width="4"/>
+      <circle r="24" fill="url(#ct-brass)"/><path d="M-12 10L12-10" stroke="#4e4024" stroke-width="5"/>
+      <text x="52" y="14">O</text>
+    </g>
+  </svg>
+  <h2 id="ct-title">只看摆角，能测出小球的入射速度吗？</h2>
+  <div class="ct-a">
+    <p class="ct-label">冲击摆　·　从角度反推速度</p>
+    <p>均匀细杆长 \(\ell\)，质量为 \(M\)，<br>静止悬挂在光滑水平轴 \(O\) 上。<br>质量为 \(m\) 的小球水平撞入细杆，<br>嵌在距轴 \(a\) 处，随杆摆起 \(30^\circ\)<br>后瞬间静止。求入射速率 \(v\)。</p>
+    <p class="ct-base">从小球撞入到摆至最高点，能直接用机械能守恒吗？</p>
+  </div>
+  <div class="ct-b">
+    <p class="ct-label">嵌入瞬间　·　对轴取矩</p>
+    <p>碰撞时间极短，重力的冲量矩可忽略。<br>支点冲量对 \(O\) 轴的矩为零。</p>
+    <p class="ct-one">\(J=\dfrac13 M\ell^2+ma^2\)</p>
+    <p class="ct-two">\(mva=J\omega_0\)</p>
+    <p class="ct-base">球和杆对轴的角动量近似守恒。部分动能转化为内能。</p>
+  </div>
+  <div class="ct-c">
+    <p class="ct-label">共同摆起　·　机械能守恒</p>
+    <p>杆的质心与小球到轴的距离不同，<br>它们上升的高度也要分别计算。</p>
+    <p class="ct-one">\(\Delta h_{\text{杆}}=\dfrac{\ell}{2}(1-\cos\theta)\)</p>
+    <p class="ct-two">\(\Delta h_{\text{球}}=a(1-\cos\theta)\)</p>
+    <p class="ct-base">\(\dfrac12 J\omega_0^2=Mg\Delta h_{\text{杆}}+mg\Delta h_{\text{球}}\)，其中 \(\theta=30^\circ\)。</p>
+  </div>
+  <div class="ct-d">
+    <p class="ct-label">由最大摆角反推入射速率</p>
+    <p>记球和杆增加的重力势能为 \(U\)。</p>
+    <p style="top:376px">\(U=g\left(\dfrac{M\ell}{2}+ma\right)(1-\cos30^\circ)\)</p>
+    <p class="ct-two" style="top:532px">\(v=\dfrac{J\omega_0}{ma}=\dfrac{\sqrt{2JU}}{ma}\)</p>
+    <p class="ct-base">只知道摆角还不够，还要知道撞击位置和球、杆的质量等参数。</p>
+  </div>
+  <div class="ct-e">
+    <p class="ct-label">保持摆角 \(30^\circ\)，改变撞击位置</p>
+    <p>\(\ell=1.00\,\mathrm m,\quad M=0.60\,\mathrm{kg}\)<br>\(m=0.10\,\mathrm{kg},\quad g=9.8\,\mathrm{m/s^2}\)</p>
+    <div id="ct-panel" data-no-advance>
+      <output id="ct-pos"></output>
+      <input type="range" id="ct-a" min="40" max="100" value="70" aria-label="撞击点到轴的距离，单位厘米">
+      <button id="ct-play">重放</button><span>入射速率　</span><output id="ct-speed"></output>
+    </div>
+    <p class="ct-base">在这组参数下，撞击点越靠近转轴，要达到同一摆角，入射速率就越大。</p>
+  </div>
+  <div class="ct-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">取球为质点，忽略空气阻力。嵌入为完全非弹性碰撞，支点会提供外冲量，不能直接用线动量守恒。上摆阶段以球、杆、地球为系统，支点不做功，机械能守恒。杆中点为深色圆点，球心为质量点。动画从碰前水平入射的局部匀速示意切换到非线性物理摆，时间放慢六倍，碰撞本身瞬时完成。最后一步先选撞击位置，再重放，比较相同摆角所需的速度。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>

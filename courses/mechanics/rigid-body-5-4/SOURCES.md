@@ -87,3 +87,8 @@
 
 - 配套课件第 106–109 页。区分题干的离地高度 H 与原解末式的上升量 Δh，明确碰撞时对轴的外力冲量矩近似为零。参考 [MIT 角冲量视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/34-3-angular-impulse/)、[转杆模拟](https://osp.berry.edu/rodSimNoFriction.html) 和 [PhET 碰撞实验室](https://phet.colorado.edu/en/simulations/collision-lab)，把连续摆落与瞬时碰撞分开，设置三种滑行距离供课堂预测。
 - 视觉研究参考大都会博物馆收藏的 [马雷连续摄影](https://www.metmuseum.org/art/collection/search/265094) 和 [飞鸟运动研究](https://www.metmuseum.org/art/collection/search/286544)。原创 SVG 使用深色底片与等时残影。摆落采用速度 Verlet 法积分，时间单位为 √(ℓ/g)，碰后端点位置按解析式绘制。图中滑块以右下角为质点位置，末两步的两个极值位置通常不同时出现。
+
+## P16 · 冲击摆
+
+- 原课件第 110–112 页。改用小球嵌入均匀细杆的模型。参考 [PASCO 冲击摆实验手册](https://cdn.pasco.com/product_document/Ballistic-Pendulum-Manual-ME-6830.pdf)、[GeoGebra 冲击摆](https://www.geogebra.org/m/cCjT8U5y)、[PraxiLabs 实验演示](https://www.youtube.com/watch?v=cpV3-prvd3o) 与 [PhET 碰撞实验室](https://phet.colorado.edu/en/simulations/collision-lab)。将实验改成固定最大摆角、移动撞击点的反推演示。碰撞前仅显示水平匀速入射的局部示意，碰后用速度 Verlet 积分计算首个摆动极值。
+- 参考英国科学博物馆集团的[黄铜象限仪](https://collection.sciencemuseumgroup.org.uk/objects/co56804)和大都会博物馆的[平面星盘](https://www.metmuseum.org/art/collection/search/451699)，以黄铜、深绿和朱红区分杆、角刻度与质量点。原创建模与 SVG 绘制，无外部媒体依赖。

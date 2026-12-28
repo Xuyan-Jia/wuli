@@ -1,0 +1,16 @@
+#rb-5-4-16{background:#f7f2e2;color:#172e2d;--rust:#a8351d;--jade:#075d56;font:42px/1.53 'Zhuque Fangsong','Noto Serif CJK SC',serif}
+#rb-5-4-16 :is(h2,p,svg,output,.ct-cues,#ct-panel){position:absolute;margin:0}
+#rb-5-4-16 h2{left:72px;top:58px;font:600 66px/1.2 'Zhuque Fangsong',serif}
+#ct-art{left:0;top:0;width:1600px;height:900px;font:italic 46px KaTeX_Main,serif;fill:#173431}
+#rb-5-4-16 p{left:807px;top:283px;width:770px}
+#rb-5-4-16 p.ct-label{top:187px;color:var(--rust);font-size:48px}
+#rb-5-4-16 p.ct-one{top:449px;font-size:44px}
+#rb-5-4-16 p.ct-two{top:565px;color:var(--jade);font-size:44px}
+#rb-5-4-16 p.ct-base{left:56px;top:764px;width:1488px;text-align:center;color:#fff8de;font-size:43px}
+#rb-5-4-16 #ct-panel{left:805px;top:440px;width:707px}
+#rb-5-4-16 #ct-panel output{position:static;font:46px KaTeX_Main,serif}
+#ct-a{display:block;width:660px;height:46px;accent-color:#075d56;cursor:pointer;margin:10px 0 23px}
+#ct-play{background:#09524d;border:none;color:#fff9e6;font:41px/1.5 'Zhuque Fangsong',serif;padding:3px 26px;border-radius:6px;margin-right:28px;cursor:pointer}
+#ct-speed{color:var(--rust)}
+.ct-cues{width:1px;height:1px;overflow:hidden}
+#rb-5-4-16:not([data-step="0"]) .ct-a,#rb-5-4-16:not([data-step="1"]) .ct-b,#rb-5-4-16:not([data-step="2"]) .ct-c,#rb-5-4-16:not([data-step="3"]) .ct-d,#rb-5-4-16:not([data-step="4"]) .ct-e,#rb-5-4-16:is([data-step="0"],[data-step="1"]) .ct-high{display:none}
