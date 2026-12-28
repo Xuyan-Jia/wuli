@@ -1,3 +1,18 @@
+import {readFileSync,readdirSync} from 'node:fs';
+for(const {dir,id,status,path} of catalog().lessons){
+ if(status==='pending')continue;
+ const files=readdirSync(dir,{recursive:true}), html=readFileSync(path,'utf8');
+ const ids=[...html.matchAll(/<section\b[^>]*?\bid="([^"]+)"/g)].map(m=>m[1]);
+ const seen=[];
+ for(const f of files.filter(p=>p.endsWith('.js'))){
+  const s=readFileSync(dir+'/'+f,'utf8');
+  if(!s.includes('fragmentshown'))continue;
+  const matches=ids.filter(k=>['"'+k+'"',"'" +k+"'", "'#"+k+"'",'"#'+k+'"'].some(t=>s.includes(t)));
+  if(matches.length===1)seen.push(...matches);
+  else console.log("MISS",id,f,matches.length,s.split('\n').filter(l=>/const (?:s|slide|root)\s*=/.test(l)).map(l=>l.slice(0,80)).join(' ').slice(0,112));
+ }
+ console.log('SCOPE',id,seen.length,ids.length,ids.filter(k=>!seen.includes(k)).join(','));
+}
 // Build the classroom version and test published sections under the Pages prefix.
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -44,21 +59,6 @@ const base='http://127.0.0.1:'+server.address().port+prefix;
 let browser;
 try{
     browser=await launch();
-import {readFileSync,readdirSync} from 'node:fs';
-for(const {dir,id,status,path} of catalog().lessons){
- if(status==='pending')continue;
- const files=readdirSync(dir,{recursive:true}), html=readFileSync(path,'utf8');
- const ids=[...html.matchAll(/<section\b[^>]*?\bid="([^"]+)"/g)].map(m=>m[1]);
- const seen=[];
- for(const f of files.filter(p=>p.endsWith('.js'))){
-  const s=readFileSync(dir+'/'+f,'utf8');
-  if(!s.includes('fragmentshown'))continue;
-  const matches=ids.filter(k=>['"'+k+'"',"'" +k+"'", "'#"+k+"'",'"#'+k+'"'].some(t=>s.includes(t)));
-  if(matches.length===1)seen.push(...matches);
-  else console.log("MISS",id,f,matches.length,s.split('\n').filter(l=>/const (?:s|slide|root)\s*=/.test(l)).map(l=>l.slice(0,80)).join(' ').slice(0,112));
- }
- console.log('SCOPE',id,seen.length,ids.length,ids.filter(k=>!seen.includes(k)).join(','));
-}
 
 const p=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:820,height:368}});
 p.on('pageerror',e=>bad.push(String(e)));
