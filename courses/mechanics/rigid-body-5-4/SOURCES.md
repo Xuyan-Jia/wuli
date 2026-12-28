@@ -82,3 +82,8 @@
 
 - 原课件第 105 页。参照 [OpenStax 10.3](https://openstax.org/books/university-physics-volume-1/pages/10-3-relating-angular-and-translational-quantities)、[MIT 转动动能视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/29-1-kinetic-energy-of-rotation/)、[PhET 旋转模拟](https://phet.colorado.edu/en/simulations/rotation) 和 [The Physics Classroom 力矩活动](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Balance-and-Rotation/Torque-and-Rotation/Exercise/TorqueAndRotation.pdf?lang=en-US)。以飞轮上的跟踪点显示转角，用同一时钟对照两个独立系统的运动。左侧标尺大格为 1 m。
 - 构图参考 [El Lissitzky，Proun 1 A](https://www.moma.org/collection/works/165512) 中几何体与线条的组织。滑块、飞轮、刻度与版纹均为原创 SVG，动画由解析式驱动，不依赖外部素材。
+
+## P15 · 细棒与滑块
+
+- 配套课件第 106–109 页。区分题干的离地高度 H 与原解末式的上升量 Δh，明确碰撞时对轴的外力冲量矩近似为零。参考 [MIT 角冲量视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/34-3-angular-impulse/)、[转杆模拟](https://osp.berry.edu/rodSimNoFriction.html) 和 [PhET 碰撞实验室](https://phet.colorado.edu/en/simulations/collision-lab)，把连续摆落与瞬时碰撞分开，设置三种滑行距离供课堂预测。
+- 视觉研究参考大都会博物馆收藏的 [马雷连续摄影](https://www.metmuseum.org/art/collection/search/265094) 和 [飞鸟运动研究](https://www.metmuseum.org/art/collection/search/286544)。原创 SVG 使用深色底片与等时残影。摆落采用速度 Verlet 法积分，时间单位为 √(ℓ/g)，碰后端点位置按解析式绘制。图中滑块以右下角为质点位置，末两步的两个极值位置通常不同时出现。
