@@ -1,4 +1,4 @@
-// Exercise the release on an ordinary file server with a subdirectory prefix.
+// Build the classroom version and test published sections under the Pages prefix.
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
@@ -47,7 +47,7 @@ try{
     let i=0; async function shot(){const data=(await page.screenshot({type:"jpeg",quality:42})).toString("base64"); for(let j=0;j<data.length;j+=5800) console.log("SHOT"+i+" "+data.slice(j,j+5800));i++} await shot();for(const lesson of book.lessons.filter(l=>l.status==='published')){
         const chapter=book.chapters.find(c=>c.chapter===lesson.chapter);
         await page.goto(base+(chapter?.path||'index.html'));
-        const link=page.locator('a[title][href$="/'+lesson.id+'/index.html"]').last();
+        const link=page.locator('a.ready[href$="/'+lesson.id+'/index.html"]').last();
         assert.equal(await link.count(),1,lesson.id);
         await page.goto(await link.evaluate(a=>a.href));
         await page.waitForSelector('.reveal .slides section.present',{timeout:8000});
