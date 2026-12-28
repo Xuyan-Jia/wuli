@@ -122,3 +122,9 @@
 - 配套课件第 124–128 页。参考 [NASA Dawn 导航与姿态控制](https://science.nasa.gov/mission/dawn/technology/navigating/)、[ESA 飞船姿态动画](https://www.esa.int/ESA_Multimedia/Videos/2023/06/Orion_dance_with_Esprit) 和 [Spacecraft Flight Simulator](https://paoloarguelles.com/space/index.htm)。把原题改为三档定时关机演示，比较关机后的转向、角速度与朝向。
 - 视觉参考 [NASA Orion 资料图](https://www.nasa.gov/wp-content/uploads/2026/01/a2-reference-guide-012825.pdf#page=101) 与 [JPL Earth 海报](https://www.jpl.nasa.gov/images/earth-jpl-travel-poster/)。原创 SVG，采用轴向视图，喷流和推力随飞船转动，地球边缘及刻度提供固定方向参照。未嵌入第三方资源。
 - 近似忽略排气导致的惯量变化与喷口随船运动的速度，不计外力矩和压差推力。总质量流量 2 kg/s。模型用 8/3 s 作为临界关机时间，2.67 s 仅为四舍五入后的读数。
+
+## P22 · 陀螺的进动
+
+- 配套课件第 129–131 页。参照 [OpenStax University Physics Vol. 1 §11.4](https://www.theexpertta.com/book-files/OpenStaxUniversityPhysicsVol1/UP1_Ch11.%20Angular%20Momentum.pdf#page=27)、[MIT 自行车轮陀螺实验](https://www.youtube.com/watch?v=8H98BgRzpOM) 与 [Falstad 对称陀螺模拟](https://falstad.com/top/directions.html)，将演示改为固定支点、等时比较的双速实验。
+- 参考 [Die Neue Sammlung 收藏的 Hirschfeld-Mack 彩色陀螺](https://www.die-neue-sammlung.de/en/objekt/colour-spinning-top-2/?tpid=36721)，以同心色环和单根金色刻线辨认自转，轴端轨迹显示进动。程序原创绘制，未引入外部素材或脚本。
+- 采用高速对称陀螺慢进动模型。无量纲进度为 t，自转倍率为 k，欧拉自转角增量为 32πkt，方位角增量为 πt/k。两次演示均为 8 秒。只比较相对角速度，不拟合实物；一般释放条件下还会发生章动。

@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="./procession.css">
   <link rel="stylesheet" href="./beacon.css">
   <link rel="stylesheet" href="./despin.css">
+  <link rel="stylesheet" href="./gyro.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -1597,6 +1598,47 @@
   </div>
   <div class="ds-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">采用第125至128页的理想化数据，视角沿轴向，图形尺寸仅为示意。喷管推力仅计相对排气的动量流，忽略压差项及飞船惯量变化。两个喷口在半径相反的位置，均顺着当地旋转方向排气，故两股气体带走的角动量同号。精确停转时刻取模型值 8/3 秒，显示值 2.67 秒为近似。动画在关机后继续至 6 秒。恰好停转时已转过 4/15 弧度，约 15.3 度。真实姿态控制还要考虑惯量变化和其他扰动。</aside>
+</section>
+<section class="cover" id="rb-5-4-22" data-step="0" data-background-color="#061c24">
+  <h2 id="gy-title">陀螺的轴，为什么会绕着竖直线转？</h2>
+  <canvas id="gy-art" width="1600" height="1280" role="img" aria-label="固定支点 O 上的高速陀螺。青色表示角动量，金色表示重力矩方向，虚线圆是轴端轨迹。"></canvas>
+  <div class="gy-a">
+    <p class="gy-h">自转与进动</p>
+    <p>看盘面上的金色刻线，它随陀螺<br>绕自身的对称轴旋转。</p>
+    <p class="gy-eq">再看轴端，它绕竖直轴画圆。<br>转轴的这种转动叫作<strong>进动</strong>。</p>
+    <p class="gy-foot">支点 \(O\) 固定。高速自转的陀螺做匀速进动时，倾角保持不变。</p>
+  </div>
+  <div class="gy-b">
+    <p class="gy-h">重力矩改变角动量的方向</p>
+    <p>对支点 \(O\) 取矩，支承力矩为零。<br>重力作用于质心 \(C\)。</p>
+    <p class="gy-eq">\(\vec M=\overrightarrow{OC}\times m\vec g\)</p>
+    <p class="gy-end">\(\mathrm d\vec L=\vec M\,\mathrm dt\)</p>
+    <p class="gy-foot">高速自转时，\(\vec L\) 近似沿对称轴。重力矩与它垂直，指向圆周的切线方向。</p>
+  </div>
+  <div class="gy-c">
+    <p class="gy-h">角动量矢端走过一小段圆弧</p>
+    <p>设转轴与竖直线夹角为 \(\theta\)，<br>在 \(\mathrm dt\) 内，方位角增加 \(\mathrm d\varphi\)。</p>
+    <p class="gy-eq">\(|\mathrm d\vec L|=L\sin\theta\,\mathrm d\varphi\)</p>
+    <p class="gy-end">\(M\,\mathrm dt=L\sin\theta\,\mathrm d\varphi\)</p>
+    <p class="gy-foot">圆的半径是角动量的水平分量 \(L\sin\theta\)。图中为便于观察，放大了转角。</p>
+  </div>
+  <div class="gy-d">
+    <p class="gy-h">进动角速度</p>
+    <p>记 \(OC=\ell\)，自转角速度为 \(\omega\)，<br>绕对称轴的转动惯量为 \(J\)。</p>
+    <p class="gy-eq">\(\Omega=\dfrac{\mathrm d\varphi}{\mathrm dt}=\dfrac{M}{L\sin\theta}\)</p>
+    <p class="gy-end">\(\Omega\approx\dfrac{mg\ell\sin\theta}{J\omega\sin\theta}=\dfrac{mg\ell}{J\omega}\)</p>
+    <p class="gy-foot">高速自转、缓慢进动，\(L\approx J\omega\)。同一陀螺自转越快，进动越慢。</p>
+  </div>
+  <div class="gy-e">
+    <p class="gy-h">同样长的时间，轴端走多远？</p>
+    <p>保持质量、支点和倾角不变，<br>比较两种自转角速度。</p>
+    <div id="gy-speed" data-no-advance><button>原速</button><button>两倍速</button></div>
+    <output id="gy-angle"></output>
+    <p class="gy-foot">自转角速度加倍，进动角速度减半。同样时间内，半圈变成四分之一圈。</p>
+  </div>
+  <div id="gy-panel" data-no-advance><button id="gy-play">播放</button><input id="gy-time" type="range" value="0" min="0" max="1000" aria-label="演示进度"></div>
+  <div class="gy-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">先播放，分辨盘面的快转和转轴的慢转。匀速进动指轴线以恒定倾角绕竖直线转动。本页采用高速对称陀螺慢进动近似，忽略章动、摩擦及进动贡献的角动量。图示自转角动量沿支点指向轴端，进动从上往下看为逆时针。角动量、重力、力矩各用独立比例，力矩平移至矢端表示方向。非竖直时才可约去正弦因子。末步两次实验各自从同一方位开始，按钮会重放。两档均采用示意时间，轴线长度固定，不表示角动量大小。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>
