@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 import {bindOrbit} from './orbit.js';
 import {bindWedge} from './wedge.js';
 import {bindCanopy} from './canopy.js';
@@ -24,13 +25,13 @@ function brush(c){
 }
 
 // Paint the scenery once. The nearer layers travel farther in the moving view.
-function landscape(){
+function landscape(density){
   let seed=79;
   const rand=()=>((seed=seed*16807%2147483647)/2147483647);
   function layer(rate,paint){
-    const sheet=document.createElement('canvas');sheet.width=3150;sheet.height=660;
-    const c=sheet.getContext('2d');c.scale(1.5,1.5);paint(c,brush(c));
-    return (ctx,offset)=>ctx.drawImage(sheet,-rate*offset,0,2100,440);
+    const sheet=document.createElement('canvas');sheet.width=2100*density;sheet.height=440*density;
+    const c=sheet.getContext('2d');c.scale(density,density);paint(c,brush(c));
+    return (ctx,offset)=>ctx.drawImage(sheet,rate*offset*density,0,1600*density,440*density,0,0,1600,440);
   }
   return [
     layer(0,(c,{rect,dot,path})=>{
@@ -41,7 +42,10 @@ function landscape(){
         const x=rand()*2040,y=rand()*160,w=25+rand()*230;
         path([[x,y],[x+w*.45,y-1-rand()*6],[x+w,y],[x+15,y+2]],'#fff3ce59');
       }
-      for(let i=0;i<43000;i++)rect(rand()*1700,rand()*290,1.4,1.4,rand()<.5?'#fff4c724':'#71312a14');
+      for(let i=0;i<43000;i++){
+        const x=rand()*1700,y=rand()*290,color=rand()<.5?'#fff4c724':'#71312a14';
+        if(density===1.5 || i%3===0)rect(x,y,1.4,1.4,color);
+      }
     }),
     layer(.06,(c,{path})=>{
       const mountains=[[0,132,272],[193,80,285],[516,157,234],[780,195,283],[1050,146,278],[1516,67,310],[1310,22,355],[1750,97,265]];
@@ -93,6 +97,7 @@ function render(c,layers,step,time,train){
   // An open test wagon between two passenger coaches.
   for(let i=-3;i<=2;i++){
     const left=i*510-255;
+    if(x+left>1610 || x+left+526<0)continue;
     rect(left-6,338,526,10,ink);
     for(const a of [56,99,411,454]){
       dot(left+a,352,20,ink);dot(left+a,352,13,'#516168');dot(left+a,352,6,'#ebb779');
@@ -152,8 +157,8 @@ function render(c,layers,step,time,train){
 }
 function bind(deck){
   const el=document.querySelector('#mk-1-6-01'),get=s=>el.querySelector(s);
-  const c=get('canvas').getContext('2d'),layers=landscape();
-  c.scale(1.5,1.5);
+  const c=get('canvas').getContext('2d'),density=scaleCanvas(c,1.5);
+  const layers=landscape(density);
   const slider=get('input'),play=get('.sm-play'),note=get('.sm-note');
   const frames=[...el.querySelectorAll('.sm-frames button')],votes=[...el.querySelectorAll('.sm-vote button')];
   let step=0,train=false,frame=0,start=0;
@@ -168,7 +173,9 @@ function bind(deck){
   }
   function stop(){cancelAnimationFrame(frame);frame=0;play.textContent=Number(slider.value)%100?'继续':'回放'}
   function tick(now){
-    slider.value=Math.min(100,Math.round((now-start)/40));draw();
+    const old=slider.value;
+    slider.value=Math.min(100,Math.round((now-start)/40));
+    if(slider.value!==old)draw();
     if(slider.value==='100')stop();else frame=requestAnimationFrame(tick);
   }
   play.onclick=()=>{

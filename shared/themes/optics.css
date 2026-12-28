@@ -201,7 +201,10 @@ body.dark-slide .reveal {
 /* Only suppress Reveal navigation effects, never the motion inside a diagram. */
 .reveal.instant-navigation .slides > section,
 .reveal.instant-navigation .backgrounds .slide-background,
-.reveal.instant-navigation .slides .fragment:not(.custom) {
+.reveal.instant-navigation .slides .fragment,
+.reveal.instant-navigation .slides .kin-model img.p3-earth,
+.reveal.instant-navigation .slides .kin-model .p3-spin-draw,
+.reveal.instant-navigation .slides .kin-model .p3-orbit-draw {
     transition: none !important;
 }
 

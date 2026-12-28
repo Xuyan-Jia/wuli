@@ -19,7 +19,8 @@ function rope(d){
   const path=document.createElementNS('http://www.w3.org/2000/svg','path');
   path.setAttribute('d',d);
   let fibres='';
-  for(let i=9;i<path.getTotalLength()-8;i+=17){
+  const limit=path.getTotalLength()-8;
+  for(let i=9;i<limit;i+=17){
     const p=path.getPointAtLength(i),q=path.getPointAtLength(i+1);
     const a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
     fibres+=`<g transform="translate(${p.x} ${p.y}) rotate(${a})">
@@ -78,6 +79,19 @@ function plot(n){
 }
 export function bindCapstan(deck){
   const lab=document.querySelector('.cap-lab'),buttons=[...el('buttons').children];
+  // The two drawings are immutable. Preserve their SVG nodes between
+  // steps and compute the rope tangents only once per drawing.
+  const drawings=new Map();
+  function illustration(draw){
+    const root=el('art');
+    if(!drawings.has(draw)){
+      const group=document.createElementNS('http://www.w3.org/2000/svg','g');
+      group.innerHTML=draw();
+      drawings.set(draw,group);
+    }
+    const group=drawings.get(draw);
+    if(group.parentNode!==root)root.replaceChildren(group);
+  }
   function choose(n){
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===(i+1)/2)));
     el('art').innerHTML=plot(n);
@@ -91,7 +105,7 @@ export function bindCapstan(deck){
     const step=lab.querySelectorAll('.fragment.visible').length;
     lab.dataset.step=step;
     if(step===4)choose(1);
-    else el('art').innerHTML=step===1||step===2?element():drum();
+    else illustration(step===1||step===2?element:drum);
   }
   for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
   sync();
