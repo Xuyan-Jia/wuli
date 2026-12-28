@@ -1,3 +1,4 @@
+import {bindNodes} from './nodes.js';
 import {bindFringe} from './fringe.js';
 import {bindSum} from './sum.js';
 import {bindPaths} from './paths.js';
@@ -91,6 +92,7 @@ createSlides().then(deck=>{
   bindPaths(deck);
   bindSum(deck);
   bindFringe(deck);
+  bindNodes(deck);
   function sync(){
     stop();if(deck.getCurrentSlide()!==page)return;
     const step=page.querySelectorAll('.fragment.visible').length;

@@ -292,3 +292,9 @@
 精简版第 74 页。参考 [OpenStax 波的强度](https://openstax.org/books/college-physics-ap-courses/pages/16-11-energy-in-waves-intensity)、[PhET 干涉模拟](https://psrc.aapt.org/items/detail.cfm?ID=4545)、[双源水波演示视频](https://www.youtube.com/watch?v=UMkAXvWIRY4) 和 [杉本博司《Colors of Shadow》](https://fraenkelgallery.com/exhibitions/hiroshi-sugimoto-colors-of-shadow)。采用探针联动观察条纹和强度曲线，借鉴明暗渐变的构图，本地计算全部图形，无外部媒体依赖。
 
 同相等强平面波对称小角度交叉，观察面上波程差线性变化。横轴为波程差与波长之比，上方为强度示意，曲线、探针、增减区域均由同一强度函数计算。末步比较一个条纹周期内的空间平均与单点读数。
+
+## §7.5 P06 · 两个反相波源之间，哪些点始终静止？
+
+精简版第 76–78 页。参考 [Dan Russell 的波叠加动画](https://www.acs.psu.edu/drussell/Demos/superposition/superposition.html)、[Playful Physics 叠加与驻波实验](https://playfulphysics.com/oscillations-waves/superposition-standing-waves)、[贝尔实验室波动机视频](https://www.youtube.com/watch?v=woA-inH3L_k) 和 [Barbara Hepworth 的《Wave》](https://www.nationalgalleries.org/art-and-artists/57366/wave)。沿同一标尺对照两列反向行波与合位移，以线构成表现不同时刻的快照，全部本地计算。
+
+采用一维无衰减模型，A 源初相比 B 源落后 π。五个静止点与每隔半个周期出现的全线过零分别用固定标记和慢放停帧验证。横轴单位为米，位移按示意比例放大。
