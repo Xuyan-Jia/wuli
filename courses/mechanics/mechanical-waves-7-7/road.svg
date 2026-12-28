@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 294">
+<defs>
+ <linearGradient id="dusk" x2="0" y2="1">
+  <stop stop-color="#081b24"/><stop offset=".31" stop-color="#305566"/><stop offset=".63" stop-color="#d88369"/><stop offset=".84" stop-color="#ffd391"/>
+ </linearGradient>
+ <linearGradient id="beam"><stop stop-color="#fff5b4" stop-opacity=".6"/><stop offset="1" stop-color="#ffbd76" stop-opacity="0"/></linearGradient>
+ <g id="tire"><circle r="22" fill="#06131a" stroke="#030b10" stroke-width="4"/><circle r="13" stroke="#8ca0a2" stroke-width="3" fill="#203643"/><circle r="6" fill="#c5c5ac"/></g>
+ <g id="car">
+  <path d="M144 -40L410 -50V1H144" fill="url(#beam)"/>
+  <path d="M-156 -17L-153 -53L-109 -62Q-68 -97 -40 -97L27 -97Q46 -97 93 -61L143 -51Q158 -46 158 -18L146 -10H-140Z" fill="currentColor"/>
+  <path d="M-91 -61Q-59 -90 -39 -90H-19V-61ZM-10 -90H26Q41 -89 78 -61H-10Z" fill="#102837"/>
+  <path d="M-151 -32H151V-17H-151Z" opacity=".25"/>
+  <path d="M-147 -52H-127V-41H-149Z" fill="#ff5031"/>
+  <path d="M126 -49L152 -46L155 -36H138Z" fill="#fff8c6"/>
+  <path d="M-110 -57H87M-6 -52H12M-76 -52H-60" stroke="#fff7cd" stroke-width="3"/>
+  <path d="M-13 -58V-19H59L70 -57" fill="none" stroke="#142934" opacity=".45"/>
+  <use href="#tire" x="-95" y="-22"/><use href="#tire" x="98" y="-22"/>
+ </g>
+ <path id="pine" d="M0 0L-13 55L-7 51L-22 86L-12 81L-30 113H-4V145H4V113H30L12 81L22 86L7 51L13 55Z"/>
+</defs>
+<path fill="url(#dusk)" d="M0 0H1600V268H0Z"/>
+<circle cx="999" cy="110" r="69" fill="#ffe6a9"/>
+<path fill="#995a58" d="M0 107L164 153L311 78L435 147L560 105L700 167L837 113L900 140L1119 101L1211 138L1440 66L1600 142V255H0Z"/>
+<path fill="#483c50" d="M0 113L106 67L244 162L337 138L429 172L535 151L710 201L872 165L943 184L1178 117L1265 153L1456 128L1600 76V256H0Z"/>
+<path fill="#142f3e" d="M0 142L343 211L576 169L690 201L762 185L840 202L1174 163L1260 189L1600 121V260H0Z"/>
+<g fill="#091e29">
+<use href="#pine" transform="translate(24 14) scale(1.8)"/><use href="#pine" transform="translate(84 68) scale(1.4)"/><use href="#pine" x="130" y="97"/>
+<use href="#pine" transform="translate(1570 2) scale(1.9)"/><use href="#pine" transform="translate(1510 78) scale(1.3)"/>
+<use href="#pine" x="1466" y="86"/><use href="#pine" x="1104" y="119"/><use href="#pine" transform="translate(1060 144) scale(.68)"/>
+<path d="M0 199Q203 164 492 219T890 225Q1360 173 1600 207V263H0Z"/>
+</g>
+<path fill="#112734" d="M0 250H1600V294H0Z"/>
+<path stroke="#e0b084" stroke-width="3" d="M0 252H1600"/><path stroke-dasharray="92 56" stroke="#f5c8a0" stroke-width="4" d="M0 278H1600"/>
+<use href="#car" transform="translate(266 254)" color="#ffc25d"/>
+<use href="#car" transform="translate(1334 254) scale(-1 1)" color="#ff7962"/>
+<g transform="translate(800 250)">
+<path d="M-13 -53L-19 0H-6L0 -38L7 0H21L13 -54Z" fill="#759ba6"/>
+<circle cy="-105" r="12" fill="#ffcf97"/>
+<path d="M-13 -106Q-11 -127 6 -116Q15 -113 12 -96L1 -100L-2 -108Z" fill="#081b24"/>
+<path d="M-15 -87L0 -95L16 -88L26 -48L19 -46L12 -71L16 -46H-16L-12 -72L-23 -48L-28 -51Z" fill="#83e6d5"/>
+</g>
+<g fill="none" stroke="#ffdf95" stroke-width="4">
+<path d="M462 191q16 17 0 34M478 178q29 30 0 60M495 165q43 43 0 86"/>
+</g>
+</svg>
