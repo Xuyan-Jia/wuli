@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P10、§6.3 P01–P06 已制作。下一页依据教材第 125 页图 6.19 和式（6.29）用旋转矢量法求稳态振幅与相位滞后。
+§6.1 P01–P24、§6.2 P01–P10、§6.3 P01–P12 已制作，共 46 页、183 个放映状态。
 
 ## 对照资料
 
@@ -315,3 +315,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 对照原课件第 71、75、76 页与教材第 126 页的能量观点。1940 年 7 月 1 日通车，11 月 7 日倒塌。先辨竖弯和扭转，再拖动相位观察反对称扭转的跨中节点。以受迫响应和失稳初期的不同时间历程引入等效阻尼。切换每周期风输入与结构耗散的关系，三档同初始条件、同纵轴。模型不拟合实桥，不能据此倒推临界风速。最终扭转破坏不宜用周期外力共振或卡门涡街直接解释。
 
 参阅 [WSDOT 桥史](https://apps.wsdot.wa.gov/TNBhistory/bridges-failure.htm)、[Billah 与 Scanlan 的物理教学分析](https://ketchum.org/billah/Billah-Scanlan.pdf)、[UW 影像档案介绍](https://www.washington.edu/news/2013/03/04/lost-and-found-films-the-tacoma-narrows-bridge-and-more-1940/)、[历史录像入口](https://www.compadre.org/Precollege/items/detail.cfm?ID=8760)、[探索馆颤振实验](https://annex.exploratorium.edu/texnet/exhibits/motion/fluttering_bridge/) 和 [桥梁重建立面图](https://cdm16977.contentdm.oclc.org/digital/api/collection/p16977coll6/id/5688/download)。借鉴档案长镜头与工程立面的固定视点，以双色边线、横截面和静止标记引导观察。原创 SVG，不嵌入外部影片。
+
+## §6.3 P12　稳定的来流，怎样产生周期性的力？
+
+对照原课件第 76 页。先观察上下两列涡，再推进半周期辨认横向力反向。同侧两次脱涡给出主周期。用直径 0.20 m 的固定圆柱估算频率，最后以固有频率 5 Hz 的弹性支承为例比较频差。只作初筛，不由频差判定锁定区间或振幅。塔科马大桥的最终扭转颤振另见 P11。
+
+参考 [MIT 水动力学第 16 讲](https://ocw.mit.edu/courses/2-20-marine-hydrodynamics-13-021-spring-2005/a3e133727b50505f1c1403f1929ca5db_lecture16.pdf)、[NASA 岛屿背风侧云涡](https://science.nasa.gov/earth/earth-observatory/von-karman-vortices-2613/)、[圆柱尾流视频](https://www.youtube.com/watch?v=QouhxL-qfo0)、[FLUIDITY 交互实验](https://oddurs.github.io/fluidity/)、[亚洲艺术博物馆藏《鸣门涡潮》](https://searchcollection.asianart.org/objects/21985/awa-province-whirlpool-at-naruto)。取卫星俯视构图与木版画层叠线纹，原创 SVG 用反旋双色线束和时间推进表现交替性。没有复制外部素材。示意图不求解流场，不读出流线或力与涡的相位关系。
