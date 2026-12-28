@@ -6,7 +6,7 @@ export function bindPositionLesson(deck, warn=console.error) {
       slide.dataset.step=String(slide.querySelectorAll('.st-cues .visible').length);
       slide.querySelectorAll('.st-control input,.st-control button').forEach(e=>e.disabled=deck.getCurrentSlide()!==slide);
     };
-    for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,sync);
+    for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.onSlide(slide.id,event,sync);
     sync();
   }
   init('P06 坐标法',()=>{
