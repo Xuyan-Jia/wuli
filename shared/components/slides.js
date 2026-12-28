@@ -19,6 +19,9 @@ export async function createSlides(options = {}) {
     const deck = new Reveal(container, {
         width:1600, height:900, margin:0,
         embedded:true,
+        // Keep the same live SVG nodes and event handlers when a phone rotates.
+        // Reveal's narrow scroll view rebuilds the slide DOM on exit.
+        scrollActivationWidth:null,
         minScale:0.01,
         maxScale:10,
         controls:false, progress:false, slideNumber:false,

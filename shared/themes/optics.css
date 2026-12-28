@@ -154,3 +154,30 @@ body.dark-slide .reveal {
     background: var(--deep);
 }
 
+
+/* Keep presentation controls outside the scaled slide on narrow touch screens. */
+@media (pointer:coarse) and (max-width: 1100px), (max-width: 600px) {
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body { --phone-h:100vh; --phone-bar:calc(46px + env(safe-area-inset-bottom,0px)); }
+    @supports(height:100dvh) { body { --phone-h:100dvh; } }
+    body .reveal {
+        top:calc((var(--phone-h) - var(--phone-bar))/2)!important;
+        height:min(calc(var(--phone-h) - var(--phone-bar)),56.25vw)!important;
+        width:min(100vw,calc((var(--phone-h) - var(--phone-bar))*16/9))!important;
+        touch-action:pan-y pinch-zoom;
+    }
+    .back-home,.presentation-toolbar,:fullscreen .presentation-toolbar {
+        bottom:env(safe-area-inset-bottom,0px); top:auto; opacity:1;
+        background:#10191e!important; border:none; color:white!important;
+        height:44px; padding:0 4px; display:flex; align-items:center;
+        font-size:13px; gap:2px; touch-action:manipulation;
+    }
+    .back-home {left:4px}
+    .presentation-toolbar {right:4px}
+    .presentation-toolbar button {min-width:42px;height:44px}
+    .presentation-toolbar button:not(:disabled):hover {background:#263841}
+    .presentation-toolbar .page-jump {font-size:16px!important}
+    .fullscreen-button span {display:none}
+    .presentation-toolbar button[hidden],.presentation-toolbar .toolbar-divider {display:none}
+    .reveal button {touch-action:manipulation}
+}
