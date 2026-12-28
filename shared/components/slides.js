@@ -1,3 +1,4 @@
+import {bindTaps} from './fast-touch.js';
 import {lessonNavigation} from './lesson-navigation.js';
 import 'virtual:wuli-fonts.css';
 import Reveal from 'reveal.js';
@@ -34,7 +35,7 @@ export async function createSlides(options = {}) {
         loop:false, touch:false, fragments:true,
         keyboardCondition: e => !e.target?.closest?.('input, select, textarea, button, [contenteditable]'),
         ...deckOptions,
-        ...(instant && {transition:'none',backgroundTransition:'none'}),
+        ...(instant && {transition:'none',backgroundTransition:'none',viewDistance:1,mobileViewDistance:1}),
         ...(exporting && {hash:false, keyboard:false, transition:'none'})
     });
     await deck.initialize();
@@ -218,6 +219,7 @@ export async function createSlides(options = {}) {
         '.presentation-toolbar'
     ].join(',');
 
+    if(instant && !import.meta.env.DEV)bindTaps(container,bar,interactiveSelector,deck);
     container.addEventListener('click', event => {
         if (event.defaultPrevented || event.button !== 0) return;
         if (event.ctrlKey || event.metaKey ||
@@ -240,7 +242,7 @@ export async function createSlides(options = {}) {
     if(import.meta.env.DEV||exporting)deck.on('slidechanged',refresh);
     else {
         const style=document.createElement('style');
-        style.textContent='.reveal .slides>section:not(.present) *{animation-play-state:paused!important} .reveal.fade .slides>section{transition-duration:160ms}';
+        style.textContent=instant?'':'.reveal .slides>section:not(.present) *{animation-play-state:paused!important} .reveal.fade .slides>section{transition-duration:160ms}';
         document.head.append(style);
         lessonNavigation(deck,sync);
     }

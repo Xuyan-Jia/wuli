@@ -1,3 +1,4 @@
+import {prepareArt,finishArt} from '../../../shared/components/prepare-art.js';
 export function bindSolar(deck){
   const slide=document.getElementById('dyn-2-2-11');
   const lab=slide.querySelector('.solar');
@@ -31,36 +32,41 @@ export function bindSolar(deck){
   }
   // Cached, seeded multi-scale surface texture. An illustration, not solar data.
   let sun;
-  function makeSun(){
-    sun=document.createElement('canvas');sun.width=sun.height=1080;
+  function* makeSun(){
+    const sun=document.createElement('canvas');sun.width=sun.height=1080;
     const ctx=sun.getContext('2d'),img=ctx.createImageData(1080,1080);
-    const samples=Float32Array.from({length:65536},random);
+    const samples=new Float32Array(65536);
+    for(let i=0;i<samples.length;i++)samples[i]=random();
     function noise(x,y){
       const i=Math.floor(x),j=Math.floor(y),p=i+256*j;
       let u=x-i,v=y-j;u*=u*(3-2*u);v*=v*(3-2*v);
       return (samples[p&65535]*(1-u)+samples[(p+1)&65535]*u)*(1-v)+
         (samples[(p+256)&65535]*(1-u)+samples[(p+257)&65535]*u)*v;
     }
-    for(let j=0;j<1080;j++)for(let i=0;i<1080;i++){
-      const r2=((i-540)**2+(j-540)**2)/540**2;
-      if(r2>1)continue;
-      const z=Math.sqrt(1-r2);
-      const x=i+42*noise(i/86,j/86)+8*noise(j/19,i/19);
-      const y=j+46*noise(i/99,j/99)+9*noise(j/15,i/15);
-      let sum=0;
-      for(let k=0;k<6;k++){
-        const size=120/2**k;
-        sum+=Math.abs(noise(x/size,y/size)-.5)*(.97-.07*k);
+    for(let j=0;j<1080;j++){
+      if(j%4===0)yield;
+      for(let i=0;i<1080;i++){
+        const r2=((i-540)**2+(j-540)**2)/540**2;
+        if(r2>1)continue;
+        const z=Math.sqrt(1-r2);
+        const x=i+42*noise(i/86,j/86)+8*noise(j/19,i/19);
+        const y=j+46*noise(i/99,j/99)+9*noise(j/15,i/15);
+        let sum=0;
+        for(let k=0;k<6;k++){
+          const size=120/2**k;
+          sum+=Math.abs(noise(x/size,y/size)-.5)*(.97-.07*k);
+        }
+        const h=(1.05-sum*.55+.19*random())*(.55+.59*z)+.75*Math.exp(-z*17);
+        const p=4*(i+1080*j);
+        img.data[p]=150+210*h;img.data[p+1]=5+260*h*h;
+        img.data[p+2]=6+125*h**4;img.data[p+3]=255;
       }
-      const h=(1.05-sum*.55+.19*random())*(.55+.59*z)+.75*Math.exp(-z*17);
-      const p=4*(i+1080*j);
-      img.data[p]=150+210*h;img.data[p+1]=5+260*h*h;
-      img.data[p+2]=6+125*h**4;img.data[p+3]=255;
     }
     ctx.putImageData(img,0,0);
+    return sun;
   }
   function solarDisk(cut){
-    if(!sun)makeSun();
+    if(!sun && !preparing)sun=finishArt(makeSun());
     g.save();g.translate(424,350);
     halo(0,0,414,'#ff6d0870');halo(0,0,322,'#ff720acc');
     g.globalCompositeOperation='lighter';
@@ -73,7 +79,9 @@ export function bindSolar(deck){
         g.bezierCurveTo(255+h,-76+j,259+h*.85,54-j*.59,233,51+j*.5);g.stroke();
       }
     }
-    g.restore();g.drawImage(sun,154,80,540,540);
+    g.restore();
+    if(sun)g.drawImage(sun,154,80,540,540);
+    else disk(424,350,270,gradient(424,350,270,[[0,'#fff6bd'],[.85,'#ffaf31'],[1,'#ff6816']]));
     if(!cut)return;
     g.save();g.translate(424,350);
     g.beginPath();g.moveTo(0,0);g.arc(0,0,271,-.79,.79);g.closePath();g.clip();
@@ -194,6 +202,10 @@ export function bindSolar(deck){
   }));
   click(el('next'),()=>{question=(question+1)%questions.length;quiz();});
   click(el('again'),()=>{ranges=!ranges;});
+  const preparing=prepareArt(makeSun,texture=>{
+    sun=texture;
+    if(deck.getCurrentSlide()===slide)draw();
+  });
   function sync(){
     if(deck.getCurrentSlide()!==slide)return;
     step=slide.querySelectorAll('.fragment.visible').length;
