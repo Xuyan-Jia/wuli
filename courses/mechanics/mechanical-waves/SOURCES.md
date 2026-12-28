@@ -394,3 +394,9 @@
 精简讲义第 111 页。参考 [NCBI 的双工超声原理](https://www.ncbi.nlm.nih.gov/books/NBK459266/)、[ASE 多普勒定量原理](https://anesthesia.bidmc.harvard.edu/ADEL/documents/echo/ASE%20Recommendations%20for%20Quantification%20of%20Doppler%20Echo%202001.pdf)、[夹角演示视频](https://www.youtube.com/watch?v=mKZx3IPZgpM) 与 [交互模拟](https://www.mysimulator.uk/medtech/medical-imaging-science-visualization/)。固定声束与血管轴夹角，正反向对比。示例数值用于演示一阶近似，非临床数据。
 
 参考 [NIGMS 红细胞扫描电镜图](https://www.nigms.nih.gov/image-gallery/1101) 的中央凹陷和 [David Goodsell《Blood》](https://pdb101.west.k8s.rcsb.org/sci-art/goodsell-gallery/blood) 的剖面构图。原创放大示意图，细胞尺寸、间距与声路不按比例。试听为回波与发射波的差频绝对值合成纯音，无外部媒体。
+
+### §7.7 P08 · 超声反射测速
+
+保留精简讲义第 112–113 页的 100 MHz、110 MHz 和 330 m/s。对照 [Khan Academy 运动物体反射](https://www.youtube.com/watch?v=i4ZiV6NIs98) 与 [移动墙面讲解](https://www.youtube.com/watch?v=l77-3Qv5X1o)，分别突出移动接收者和移动声源。参照 [TI 空气超声测距资料](https://www.ti.com/jp/lit/ug/jaju747/jaju747.pdf#page=6) 区分理想化例题与实际空气衰减条件。
+
+借鉴 [Tekscope 1974 年第 6 卷第 4 期](https://w140.com/tekwiki/images/5/53/Tekscope_1974_V6_N4.pdf) 的示波器分格与余辉。波形、车身和探头均由本页代码绘制，记录按相同起始相位比较周期数，不推断传播时间。滑块允许改变回波，用精确的经典声学公式反演速度。

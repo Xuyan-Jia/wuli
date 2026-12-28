@@ -1,0 +1,18 @@
+#mw-7-7-08{background:#081b24;color:#fff7df;font-family:"Noto Serif CJK SC",serif;--aqua:#86ebdc;--amber:#ffcf79}
+#mw-7-7-08 header{position:absolute;inset:39px 78px auto;display:flex;justify-content:space-between;color:var(--aqua);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-7-08 h2{position:absolute;left:74px;top:82px;font-size:62px;letter-spacing:2px}
+#mw-7-7-08 button{background:none;padding:0;border:none;color:inherit;font:inherit;cursor:pointer}
+#mw-7-7-08 .echo-stem{position:absolute;top:171px;left:78px;font-size:41px}
+#mw-7-7-08 canvas{position:absolute;left:60px;top:246px;width:1480px;height:370px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-7-08 .echo-copy{position:absolute;inset:641px 30px auto;text-align:center;line-height:1.4;font-size:42px}
+#mw-7-7-08 .echo-copy div{display:none}
+#mw-7-7-08 .echo-copy p+p{color:var(--amber);margin-top:18px}
+#mw-7-7-08[data-step="0"] .echo-copy div:first-child,
+#mw-7-7-08[data-step="1"] .echo-copy div:nth-child(2),
+#mw-7-7-08[data-step="2"] .echo-copy div:nth-child(3),
+#mw-7-7-08[data-step="3"] .echo-copy div:last-child{display:block}
+#mw-7-7-08 label{display:flex;align-items:center;justify-content:center;gap:25px;font:40px var(--r-main-font);margin-top:22px;color:var(--aqua)}
+#mw-7-7-08 input{width:425px;height:45px;accent-color:var(--amber);cursor:ew-resize}
+#mw-7-7-08 output{font:50px KaTeX_Main,serif;color:var(--amber)}
+#mw-7-7-08 label output{width:190px;font-size:43px}
+#mw-7-7-08 button{border-bottom:2px solid currentColor}
