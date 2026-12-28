@@ -1,3 +1,4 @@
+import {mountEngineering} from './engineering.js';
 import {mountVelocity} from './velocity.js';
 import {mountPeak} from './peak.js';
 import {mountPhasor} from './phasor.js';
@@ -82,4 +83,5 @@ mountResponse(deck);
 mountPhasor(deck);
 mountPeak(deck);
 mountVelocity(deck);
+mountEngineering(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

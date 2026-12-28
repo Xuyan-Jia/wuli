@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./phasor.css">
   <link rel="stylesheet" href="./peak.css">
   <link rel="stylesheet" href="./velocity.css">
+  <link rel="stylesheet" href="./engineering.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -514,6 +515,47 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">吴百诗上册第 126 页图 6.21 下方的功和能讨论，原课件第 66、69 页。沿用 m=1 kg、F₀=1 N 和 ω₀=4 rad/s。以各频率下的稳态比较，速度振幅是每周期的最大速率。第一步用上一页的 n=2 档拉开峰距。上下图纵轴单位不同，只比较横坐标。第二步假定 n、ω 为正，ω=0 取极限。第三步切换时纵轴随峰高重新定标。位移峰仅在 0&lt;n&lt;ω₀/√2 时存在，弱阻尼时两峰接近。第四步纵轴各按图示量归一化。速度超前位移 π/2，故在 ω=ω₀ 时与驱动力同相，功率为 F₀vₘ cos²ωt，除速度为零的时刻外均为正。稳态下驱动力输入的能量由阻尼耗散。偏离共振时部分时段做负功，周期平均功率仍为正。</aside>
+</section>
+<section id="mv-6-3-10" data-beat="0" data-background-color="#0c1b2c">
+  <header>§ 6.3.2　受迫振动　/　共振的应用与防止</header>
+  <h1>同一个共振峰，为什么一边要靠近，一边要避开？</h1>
+  <svg id="eng-art" viewBox="0 0 1500 430" role="img" aria-label="共振筛、人行桥与单模态受迫振动的计算示意"></svg>
+  <div id="eng-panel">
+    <div>
+      <div><h2>共振筛　让筛面振起来</h2>
+        <p>筛面带动物料振动，小颗粒穿过筛孔。</p>
+        <p>怎样用较小的驱动力获得所需振幅？</p></div>
+      <div><h2>人行桥　让桥面稳下来</h2>
+        <p>脚步的周期载荷可能激起桥面振动。</p>
+        <p>如果步频接近桥的某一阶固有频率呢？</p></div>
+    </div>
+    <div>
+      <div><h2>调节激振频率，靠近位移峰</h2>
+        <div data-no-advance>频率比 \(r=\omega/\omega_0\)<button data-tune="0.5">0.5</button><button data-tune="1">1</button><button data-tune="1.5">1.5</button></div>
+        <p>固定驱动力幅值，取 \(\zeta=n/\omega_0=0.1\)。</p></div>
+      <div><h2 id="eng-gain"></h2>
+        <p>以静位移 \(A_{\rm st}=F_0/k\) 为标尺。</p>
+        <p>实际筛机要限制行程，避免振幅过大。</p></div>
+    </div>
+    <div>
+      <div><h2>桥面减振　增大阻尼</h2>
+        <div data-no-advance>阻尼比 \(\zeta\)<button data-loss="0.1">0.1</button><button data-loss="0.2">0.2</button><button data-loss="0.4">0.4</button></div>
+        <p>保持载荷幅值不变，取 \(r=\omega/\omega_0=1\)。</p></div>
+      <div><h2 id="eng-reduce"></h2>
+        <p>阻尼器耗散机械能，压低共振峰。</p>
+        <p>也可改变刚度，让固有频率远离激励。</p></div>
+    </div>
+    <div>
+      <div><h2>从源头减小周期载荷</h2>
+        <div data-no-advance><button data-stepkind="0">齐步</button><button data-stepkind="1">错开半周期</button></div>
+        <p>两人步频相同，只改变落脚的时差。</p></div>
+      <div><h2 id="eng-sum"></h2>
+        <p>只看竖直载荷中同频的正弦分量。</p>
+        <p>便步可减弱同步激励，桥仍承受体重。</p></div>
+    </div>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">原课件第 70 页，联系吴百诗上册第 126 页关于阻尼的讨论。左图为装置示意。筛上用双向箭头示意运动方向，可类比音叉和共鸣箱。两张幅频图是恒幅简谐力、线性黏性阻尼的单自由度教学模型，桥取一个竖向模态，不代表实际设备的实测参数。r=1 接近但并非恰在位移峰，ζ=0.1 时峰位约为 0.990。桥梁还可采用调谐质量阻尼器。末步假设两人在同一振型上作用位置等效，每人的简谐分量幅值为 F₁，半周期错开是理想极限；便步不保证完全抵消，真实载荷还有高次谐波。不要把所有桥梁振动都归结为周期外力共振。塔科马海峡大桥于 1940 年 11 月 7 日倒塌，最终破坏涉及气动弹性扭转颤振。</aside>
 </section>
 </div></div>
 <script type="module" src="./lesson.js"></script>

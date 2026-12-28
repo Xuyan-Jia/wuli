@@ -1,0 +1,17 @@
+#mv-6-3-10{--song:"Songti SC","Noto Serif CJK SC",serif;background:radial-gradient(ellipse at 33% 45%,#1b3c50,#0c1b2c 76%);color:#fff5e3;font:40px/1.42 Georgia,"Times New Roman",var(--song)}
+#mv-6-3-10 header{position:absolute;top:36px;left:65px;letter-spacing:3px;font-size:29px;color:#b0d3d9}
+#mv-6-3-10 h1{position:absolute;top:78px;left:60px;font:700 59px/1.35 var(--song)}
+#mv-6-3-10 #eng-art{position:absolute;left:50px;top:158px;width:1500px;height:432px;font:36px Georgia,"Times New Roman",var(--song);fill:#d3e7ed}
+#eng-panel{position:absolute;top:598px;left:65px;width:1470px;border-top:1px solid #6b899a;padding-top:17px}
+#eng-panel>div{display:none;grid-template-columns:751px 739px}
+#mv-6-3-10[data-beat="0"] #eng-panel>div:first-child,
+#mv-6-3-10[data-beat="1"] #eng-panel>div:nth-child(2),
+#mv-6-3-10[data-beat="2"] #eng-panel>div:nth-child(3),
+#mv-6-3-10[data-beat="3"] #eng-panel>div:nth-child(4){display:grid}
+#eng-panel h2{font:700 43px/1.38 var(--song);color:#ffda98}
+#eng-panel p,#eng-panel [data-no-advance]{margin-top:15px}
+#eng-panel [data-no-advance]{display:flex;gap:18px;align-items:center}
+#eng-panel button{font:40px/1.34 Georgia,var(--song);color:inherit;background:none;border:2px solid #87acbf;padding:0 22px;cursor:pointer}
+#eng-panel button:hover,#eng-panel button[aria-pressed=true]{background:#ffd18d;color:#102337}
+#eng-art text{paint-order:stroke;stroke:#102437;stroke-width:4px;stroke-linejoin:round}
+#eng-panel p{letter-spacing:-.6px}
