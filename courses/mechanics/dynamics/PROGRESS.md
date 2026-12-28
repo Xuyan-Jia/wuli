@@ -435,3 +435,10 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 对应原课件第 103–104 页。保留 60 kg、上行加速度 0.5 m/s²、g = 9.8 m/s² 和电梯系解法。承接 §2.1 P08，这次取乘客为研究对象，在只做平动的电梯系中列平衡式。N 表示支持力大小，测力秤读出人对秤的压力大小，单位牛顿。实线示重力与支持力，虚线惯性力仅示方向，箭头平移到乘客两侧便于比较。
 - 第四步先定格在第 5 秒，请学生区分速度和加速度。首次播放从起点开始，可暂停、拖动和复位。理想测力秤响应无延迟。电梯从静止出发，0–2、2–4、4–6 秒的加速度分别为 +0.5、0、−0.5 m/s²。峰值速度 1 m/s，总上升 4 m，窗景下移量与位移成正比。分界处采用下一段的示数，阶跃为理想化处理。到站后读数恢复为 588 N。末步是独立的自由落体思想实验，忽略空气阻力，乘客与秤初速度相同。
 - 参考 [TED-Ed 电梯动画](https://www.youtube.com/watch?v=2k-2IlJcaHg)、[电梯例题视频](https://www.youtube.com/watch?v=IEoFgpWZnZA)、[Build Physics 电梯互动实验](https://buildphysics.com/?experiment=elevator&source=experiment-library)及 [NASA 自由落体说明](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/free-fall-without-air-resistance/)。从 [Martin Lewis《城市之光》](https://www.moma.org/collection/works/71790)借鉴人物剪影与远处窗灯的明暗关系，从 [Hugh Ferriss 建筑立面图](https://www.metmuseum.org/art/collection/search/380577)借鉴对称竖向构图。夜景、人物、测力秤与曲线均为原创矢量绘制，离线运行。
+
+## §2.4 P07　牛顿的世界，有多大？
+
+- 章末回到吴百诗上册第 38 页 §2.4.2。首尾复用本章目录的轨道图，金线为圆轨道，虚线为撤去引力后的切线。近地圆轨道速率取约 8 km/s，图中距离不按比例。地心近似惯性系、弱引力、宏观卫星、普通精度下可用牛顿力学。精密计时等任务须另行评估误差。
+- 以同一有静质量的粒子为例，比较动量大小。横轴 β = v/c，纵轴 p/(mc)，牛顿值为 β，相对论值为 β/√(1−β²)。显示的相对差以相对论值为分母。将滑块从 0.80 拉到 0.10，相对差从 40% 降到约 0.501%。没有适用于所有问题的固定速率分界线。
+- 即使速率远小于光速，也可能观察到量子干涉。模拟相干等宽双缝、无路径信息、远场小角近似。探测屏内的横坐标 x 以半径为单位，按 sinc²(1.1πx) cos²(5πx) 在圆内拒绝采样，sinc(u) = sin(u)/u。亮点是模拟探测事件，不表示飞行轨迹或实验原始数据。固定随机种子便于前后对照。先展示 32 个点，再展示同一序列的前一万个点。可重演、暂停、继续或手动累加至 15000 个。微观粒子也可能有经典近似，关键在于所研究的效应和要求的精度。
+- [OpenStax 相对论动量](https://openstax.org/books/university-physics-volume-3/pages/5-summary)和 [MIT 光速游戏](https://gamelab.mit.edu/games/a-slower-speed-of-light/)用于设计速度比较。[Bach 等人双缝实验](https://iopscience.iop.org/article/10.1088/1367-2630/15/3/033018)、[电子干涉累积视频](https://www.youtube.com/watch?v=PanqoHa_B6c)与 [PhET 量子干涉活动](https://quantum.vssec.vic.edu.au/download/PhET-ACTIVITY-QUANTUM-WAVE-INTERFERENCE.pdf)启发从单次事件转向统计分布。视觉参考 [Powers of Ten](https://eames.com/en/powers-of-ten) 的尺度往返和[康定斯基的圆形构图](https://www.guggenheim.org/artwork/1992)。本页绘图、交互均在本地运行。

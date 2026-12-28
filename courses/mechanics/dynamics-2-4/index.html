@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./meter.css">
   <link rel="stylesheet" href="./belt.css">
   <link rel="stylesheet" href="./lift.css">
+  <link rel="stylesheet" href="./limits.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -404,6 +405,56 @@
         <p id="lf-limit">\(N=m(g-g)=0\)</p>
         <p id="lf-free">在电梯系中，惯性力与重力平衡。<br>人不再压秤，处于完全失重状态。</p>
         <p id="lf-end">示数为零，重力仍为 588 N。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="dyn-2-4-07" data-background-color="#060e1e" aria-label="牛顿的世界，有多大？">
+  <div class="limits" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <div class="lm-view">
+      <img id="lm-earth" src="../dynamics/assets/orbit.svg" alt="金色圆弧是卫星的圆轨道，虚线是撤去引力后的切线。">
+      <svg id="lm-graph" viewBox="0 0 770 720" role="img" aria-label="动量随速度变化。低速时两条曲线接近，高速时相对论动量增长得更快。"></svg>
+      <canvas id="lm-screen" width="1400" height="1400" role="img" aria-label="双缝远场电子探测屏模拟，每个亮点代表一次位置测量。"></canvas>
+      <div id="lm-count"></div>
+    </div>
+    <div class="lm-copy">
+      <div id="lm-tag">第二章　牛顿运动定律　 /　2.4.2　适用范围</div>
+      <h2 id="lm-title">牛顿的世界，有多大？</h2>
+      <div class="lm-step">
+        <h3 id="lm-orbit">还记得章首那颗卫星吗？</h3>
+        <p id="lm-question">近地卫星每秒飞过约 8 千米。<br>这样的速度，算快还是慢？</p>
+        <p id="lm-compare">若只考虑速度带来的误差，<br>该把卫星的速度和什么比？</p>
+        <div id="lm-vote" data-no-advance><button>声速</button><button>光速</button><button>地球自转线速度</button></div>
+      </div>
+      <div class="lm-step">
+        <h3 id="lm-fast">速度与光速相比有多大？</h3>
+        <p id="lm-momentum">比较同一粒子在同一速率下的动量。</p>
+        <p id="lm-eq">\(p_{\text{牛}}=mv\qquad p_{\text{相}}=\dfrac{mv}{\sqrt{1-v^2/c^2}}\)</p>
+        <div id="lm-control" data-no-advance><label for="lm-beta">速率</label><input id="lm-beta" type="range" min="1" max="95" value="80" aria-label="速率占光速的百分比"><output id="lm-speed" for="lm-beta"></output></div>
+        <p id="lm-error"></p>
+        <p id="lm-slow">速率越低，两种预测越接近。</p>
+      </div>
+      <div class="lm-step">
+        <h3 id="lm-small">速度很低，就一定够用吗？</h3>
+        <p id="lm-setup">让低速电子一个接一个地通过<br>双缝装置，不探测它走哪条缝。</p>
+        <p id="lm-dot">屏上每次只出现一个亮点。<br>许多亮点叠起来，会是什么图案？</p>
+        <p id="lm-guess">两道亮带，还是一排条纹？</p>
+      </div>
+      <div class="lm-step">
+        <h3 id="lm-fringe">一个个落点，显出干涉条纹</h3>
+        <p id="lm-why">如果只把两条缝各自的落点分布<br>相加，就得不到这些暗纹。</p>
+        <p id="lm-quantum">两条路径的概率幅发生干涉。<br>要预测落点分布，需要量子力学。</p>
+        <div id="lm-actions" data-no-advance><button id="lm-run">重演</button><button id="lm-add">再加 500 个</button><button id="lm-clear">复位</button></div>
+      </div>
+      <div class="lm-step">
+        <h3 id="lm-return">和光相比，卫星飞得很慢。</h3>
+        <p id="lm-ratio">\( \dfrac{v}{c}\approx\dfrac{8}{300\,000}\approx 2.7\times10^{-5} \)</p>
+        <p id="lm-scale">在地球附近的弱引力场中，估算<br>这颗宏观卫星的轨道，牛顿力学<br>已经足够准确。</p>
+        <p id="lm-end">接近光速时，须考虑相对论效应。<br>电子干涉则需要量子力学来解释。</p>
       </div>
     </div>
   </div>

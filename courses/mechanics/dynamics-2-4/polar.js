@@ -1,3 +1,4 @@
+import {bindLimits} from './limits.js';
 import {bindLift} from './lift.js';
 import {bindBelt} from './belt.js';
 import {bindMeter} from './meter.js';
@@ -110,6 +111,7 @@ try{
   bindMeter(deck);
   bindBelt(deck);
   bindLift(deck);
+  bindLimits(deck);
   document.documentElement.removeAttribute('data-wuli-startup');
 }catch(error){
   document.documentElement.dataset.wuliStartup='error';

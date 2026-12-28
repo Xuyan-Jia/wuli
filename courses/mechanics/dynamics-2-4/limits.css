@@ -1,0 +1,28 @@
+.limits {position:absolute;inset:0;background:radial-gradient(ellipse at 22% 47%,#12334a,#060e1e 62%);color:#fff5db;font:40px/1.55 "Noto Serif CJK SC",serif}
+.lm-view {position:absolute;inset:0 auto 0 0;width:800px;overflow:hidden}
+.lm-view>* {display:none;position:absolute}
+.limits:is([data-step="0"],[data-step="4"]) #lm-earth {display:block;left:-245px;top:0;height:900px;width:1600px;max-width:none;max-height:none;mask-image:linear-gradient(to right,#000 50%,transparent 65%)}
+.limits[data-step="1"] #lm-graph {display:block;top:80px;left:15px;width:770px}
+#lm-graph text {font:38px KaTeX_Main,"Noto Serif CJK SC",serif;fill:#fcf7e1;text-anchor:middle}
+.limits:is([data-step="2"],[data-step="3"]) :is(#lm-screen,#lm-count) {display:block}
+#lm-screen {width:700px;height:700px;top:55px;left:53px}
+#lm-count {text-align:center;width:100%;top:771px;font:38px/1.5 KaTeX_Main,"Noto Serif CJK SC",serif;color:#ffd28b}
+.lm-copy {position:absolute;left:825px;top:67px;width:764px}
+#lm-tag {font:27px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:3px;color:#a0c8d5}
+.reveal #lm-title {font:700 70px/1.45 "Noto Serif CJK SC",serif;letter-spacing:1px;margin:22px 0 32px;color:#fff6d9}
+.lm-step {display:none}
+.limits[data-step="0"] .lm-step:nth-child(3),
+.limits[data-step="1"] .lm-step:nth-child(4),
+.limits[data-step="2"] .lm-step:nth-child(5),
+.limits[data-step="3"] .lm-step:nth-child(6),
+.limits[data-step="4"] .lm-step:nth-child(7) {display:block}
+.reveal .lm-step h3 {font:700 45px/1.5 "Noto Serif CJK SC",serif;color:#ffd18a}
+.lm-step p {margin:24px 0}
+#lm-compare,#lm-error,#lm-guess,#lm-ratio,#lm-end,#lm-quantum {color:#91efdf}
+#lm-vote,#lm-actions,#lm-control {display:flex;align-items:center;gap:20px;margin-top:34px}
+.limits button {border:2px solid #8fdddc;border-radius:5px;background:transparent;padding:4px 20px;color:#a6f4e6;font:40px/1.5 "Noto Serif CJK SC",serif;cursor:pointer}
+.limits button:is(:hover,[aria-pressed=true]) {color:#061a2e;background:#a6f4e6}
+.limits button:disabled {opacity:.55;cursor:default}
+#lm-beta {accent-color:#ffd18a;width:380px;cursor:ew-resize}
+#lm-speed {font:46px KaTeX_Main,serif}
+#lm-momentum {letter-spacing:-.3px}
