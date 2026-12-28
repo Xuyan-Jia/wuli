@@ -48,9 +48,18 @@ export function mountForce(deck){
   function stop(){
     cancelAnimationFrame(frame);frame=0;play.textContent='播放';
   }
+  // Paint the first panel first. Prepare the rest during the first quiet
+  // frame without blocking entry or delaying fast taps.
+  function prepare(){
+    if(deck.getCurrentSlide()===slide)slide.classList.add('fl-ready');
+  }
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==slide)return;
+    if(!slide.classList.contains('fl-ready')){
+      if(window.requestIdleCallback)requestIdleCallback(prepare,{timeout:300});
+      else setTimeout(prepare,80);
+    }
     const stage=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.stage=stage;
     draw([300,60,120,0][stage]*rad);
