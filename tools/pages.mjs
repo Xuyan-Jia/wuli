@@ -138,6 +138,14 @@ try{
                 const count=await slide.locator('.fragment').count();
                 for(let k=0;k<=count;k++){
                     if(k)await forward.tap();
+                    if(n===3){
+                        if(!k)await phone.waitForSelector('#mv-6-1-03.fl-ready');
+                        const panels=await slide.locator('.fl-text').evaluateAll(nodes=>nodes.map(node=>({
+                            ready:node.querySelector('.katex').getBoundingClientRect().width>0,
+                            visible:getComputedStyle(node).visibility==='visible'
+                        })));
+                        assert.deepEqual(panels,[0,1,2,3].map(i=>({ready:true,visible:i===k})));
+                    }
                     const state=await slide.evaluate(s=>({
                         step:Number(s.dataset.beat??s.dataset.stage??s.dataset.step),
                         duration:getComputedStyle(s).transitionDuration,
@@ -146,11 +154,19 @@ try{
                     assert.deepEqual(state,{step:k,duration:'0s',fragment:'0s'},'§6.1 P'+n+' step '+k);
                 }
                 if(n===3){
+                    await phone.locator('[data-action=prev]').tap();
+                    await slide.locator('.fl-newton').waitFor();
+                    await forward.tap();
+                    await slide.locator('.fl-sol').waitFor();
                     const play=slide.locator('#fl-play');
                     const initial=await slide.locator('#fl-phase').inputValue();
                     await play.tap();
                     await phone.waitForFunction(v=>document.querySelector('#fl-phase').value!==v,initial);
-                    await play.tap();
+                    // Leaving the experiment must stop its animation.
+                    await forward.tap();
+                    await phone.waitForSelector('#mv-6-1-04.present');
+                    assert.equal(await phone.locator('#fl-play').textContent(),'播放');
+                    continue;
                 }
                 if(n<7)await forward.tap();
             }
