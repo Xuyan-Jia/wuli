@@ -316,3 +316,9 @@
 精简版第 83 页。参考 [MIT 波动教材](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf#page=134)、[固定端与自由端推导录像](https://www.youtube.com/watch?v=IuHByTlOHiE)、[PhET 弦波模拟](https://www.compadre.org/Informal/items/detail.cfm?ID=3576) 和 [Calder《Four Directions》](https://www.metmuseum.org/art/collection/search/490231)。以细杆、轻环和弦线的运动呈现约束，标尺标出每个四分之一波长。图形本地计算，无外部媒体依赖。
 
 理想轻环沿光滑竖杆运动，忽略重力及弦的弯曲刚度。左端位移为零，右端斜率为零。时间以本页第一阶周期为单位，阶数切换保留时刻，比较独立模式。
+
+## §7.6 P04 · 驻波方程里，负号表示什么？
+
+精简版第 85–87 页。参考 [oPhysics 交互演示](https://www.ophysics.com/w7.html)、[驻波实验](https://activities.zornscience.org/standing-waves-lab/)、[驻波视频](https://www.youtube.com/watch?v=DUPLRe5PHvE) 和 [Ben Laposky 示波器艺术](https://digitalartmuseum.org/laposky/index.html)。借鉴示波器的发光轨迹，用两个同步光点对照空间波形与单点振动。曲线由本地解析式计算，无外部媒体依赖。
+
+把原点选在波腹，位置与时间分别用波长和周期归一化。区分带符号的空间系数与振幅的大小，波节处不指定振动相位。

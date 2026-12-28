@@ -1,0 +1,22 @@
+#mw-7-6-04{--blue:#82dfff;--red:#ff9987;--gold:#ffda8d;background:radial-gradient(ellipse at 57% 48%,#1d2b43,transparent 71%),#090f20;color:#fff8ec;font-family:"Noto Serif CJK SC","Songti SC",serif}
+#mw-7-6-04 header{position:absolute;inset:40px 80px auto;display:flex;justify-content:space-between;color:var(--blue);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-6-04 h2{position:absolute;top:83px;left:76px;font-size:65px;letter-spacing:2px}
+#mw-7-6-04 .scope-copy{position:absolute;inset:167px 30px auto;font-size:43px;text-align:center}
+#mw-7-6-04 .scope-copy p>span:nth-child(2){color:var(--gold)}
+#mw-7-6-04 .scope-head{position:absolute;inset:252px 50px auto;display:grid;grid-template-columns:1fr 1fr;text-align:center;color:var(--blue);font-size:40px}
+#mw-7-6-04 canvas{position:absolute;left:50px;top:309px;width:1500px;height:275px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-6-04 .scope-tools{position:absolute;inset:607px 0 auto;display:flex;justify-content:center;align-items:center;gap:29px;font:35px var(--r-main-font);color:var(--blue)}
+#mw-7-6-04 button{background:none;padding:0;border:none;font:inherit;color:inherit;cursor:pointer}
+#mw-7-6-04 label{display:flex;align-items:center;gap:17px}
+#mw-7-6-04 input{width:295px;accent-color:var(--gold);height:44px;cursor:ew-resize}
+#mw-7-6-04 output{color:var(--gold);font-family:KaTeX_Main,var(--r-main-font)}
+#mw-7-6-04 .scope-tools output{width:170px;font-size:39px}
+#mw-7-6-04 .scope-foot{position:absolute;inset:684px 35px auto;text-align:center;font-size:41px;line-height:1.65}
+#mw-7-6-04 .scope-foot p:first-child{color:var(--gold)}
+#mw-7-6-04 :is(.scope-copy,.scope-foot)>div{display:none}
+#mw-7-6-04[data-step="0"] :is(.scope-copy,.scope-foot)>:first-child,
+#mw-7-6-04[data-step="1"] :is(.scope-copy,.scope-foot)>:nth-child(2),
+#mw-7-6-04[data-step="2"] :is(.scope-copy,.scope-foot)>:nth-child(3),
+#mw-7-6-04[data-step="3"] :is(.scope-copy,.scope-foot)>:last-child{display:block}
+#mw-7-6-04 .scope-copy div:first-child p>span:first-child{color:var(--blue)}
+#mw-7-6-04 .scope-copy div:first-child p>span:nth-child(2){color:var(--red)}
