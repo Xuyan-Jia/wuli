@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./disc.css">
   <link rel="stylesheet" href="./meter.css">
   <link rel="stylesheet" href="./belt.css">
+  <link rel="stylesheet" href="./lift.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../dynamics/index.html">← 返回第二章</a>
@@ -353,6 +354,56 @@
         <button id="bt-play">慢放</button>
         <input id="bt-time" type="range" min="0" max="1000" value="1000" aria-label="制动或匀速演示进度">
         <button id="bt-reset">复位</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="dyn-2-4-06" data-background-color="#11172f" aria-label="上楼时，人一定超重吗？">
+  <div class="lift-lab" data-step="0">
+    <div class="fragment" data-fragment-index="0"></div>
+    <div class="fragment" data-fragment-index="1"></div>
+    <div class="fragment" data-fragment-index="2"></div>
+    <div class="fragment" data-fragment-index="3"></div>
+    <svg id="lf-art" viewBox="0 0 800 900" role="img" aria-label="夜色中的观光电梯。乘客站在测力秤上，轿厢顶部显示运动状态，下方显示压力大小。"></svg>
+    <div class="lf-copy">
+      <div id="lf-tag">2.4　惯性力的应用　 /　电梯里的测力秤</div>
+      <h2 id="lf-title">上楼时，人一定超重吗？</h2>
+      <div class="lf-page">
+        <h3 id="lf-start">先看电梯起步的这几秒</h3>
+        <p id="lf-given">质量 \(60\,\mathrm{kg}\) 的乘客站在秤上。<br>电梯以 \(0.5\,\mathrm{m/s^2}\) 的加速度<br>匀加速上升。取 \(g=9.8\,\mathrm{m/s^2}\)。</p>
+        <p id="lf-vote">与静止时相比，秤的读数怎样变？</p>
+        <div id="lf-choices" data-no-advance><button>变大</button><button>不变</button><button>变小</button></div>
+      </div>
+      <div class="lf-page">
+        <h3 id="lf-frame">在电梯里，乘客相对静止</h3>
+        <p id="lf-sign">取竖直向上为正，电梯加速度为 \(a\)。<br>除重力和支持力外，在电梯系中<br>还要计入惯性力。</p>
+        <p id="lf-inertia">\(F_{\mathrm i,y}=-ma=-30\,\mathrm N\)</p>
+        <p id="lf-sum">\(N-mg-ma=0\)</p>
+        <p id="lf-dir">虚线箭头只表示惯性力的方向。</p>
+      </div>
+      <div class="lf-page">
+        <h3 id="lf-reading">秤测的是人对秤的压力</h3>
+        <p id="lf-third">根据牛顿第三定律，压力的大小<br>等于秤对人的支持力大小 \(N\)。</p>
+        <p id="lf-solve">\(N=m(g+a)\)<br>\(\phantom{N}=60(9.8+0.5)\,\mathrm N\)<br>\(\phantom{N}=618\,\mathrm N\)</p>
+        <p id="lf-diff">超重时，读数比静止时多了 \(30\,\mathrm N\)，<br>人的重力仍为 \(588\,\mathrm N\)。</p>
+      </div>
+      <div class="lf-page">
+        <h3 id="lf-trip">同样在上升，读数却变了</h3>
+        <p id="lf-now" aria-live="polite"></p>
+        <svg id="lf-plot" viewBox="0 0 720 210" role="img" aria-label="上行时秤的示数随时间变化。加速、匀速、减速各持续两秒。"></svg>
+        <div id="lf-controls" data-no-advance>
+          <button id="lf-play">播放</button>
+          <input id="lf-time" type="range" min="0" max="600" value="500" aria-label="上行时间，单位为百分之一秒">
+          <button id="lf-reset">复位</button>
+        </div>
+        <p id="lf-conclusion">制动时，速度向上，加速度向下。</p>
+      </div>
+      <div class="lf-page">
+        <h3 id="lf-fall">如果人和秤一起自由下落呢？</h3>
+        <p id="lf-ideal">从地面看，人只受重力作用。<br>人和电梯的加速度均为 \(a=-g\)。</p>
+        <p id="lf-limit">\(N=m(g-g)=0\)</p>
+        <p id="lf-free">在电梯系中，惯性力与重力平衡。<br>人不再压秤，处于完全失重状态。</p>
+        <p id="lf-end">示数为零，重力仍为 588 N。</p>
       </div>
     </div>
   </div>

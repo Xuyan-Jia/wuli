@@ -1,0 +1,25 @@
+.lift-lab {position:absolute;inset:0;background:#11172f;color:#fff6e3;font:40px/1.54 "Noto Serif CJK SC",serif}
+#lf-art {position:absolute;left:0;top:0;width:800px;height:900px}
+#lf-art text,#lf-plot text {font:40px "Noto Sans CJK SC",sans-serif;text-anchor:middle;fill:#fff4d8}
+#lf-art .lf-number {font:70px KaTeX_Main,serif;fill:#9cffe5}
+#lf-art .lf-symbol {font:italic 45px KaTeX_Math,serif;paint-order:stroke;stroke:#161a37;stroke-width:8;stroke-linejoin:round}
+.lf-copy {position:absolute;left:802px;top:63px;width:787px}
+#lf-tag {color:#c0c7ed;font:27px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:3px}
+.reveal #lf-title {font:700 68px/1.48 "Noto Serif CJK SC",serif;color:#fff5da;letter-spacing:1px;margin:19px 0 33px}
+.lf-page {display:none}
+.lift-lab[data-step="0"] .lf-page:nth-child(3),
+.lift-lab[data-step="1"] .lf-page:nth-child(4),
+.lift-lab[data-step="2"] .lf-page:nth-child(5),
+.lift-lab[data-step="3"] .lf-page:nth-child(6),
+.lift-lab[data-step="4"] .lf-page:nth-child(7) {display:block}
+.reveal .lf-page h3 {font:700 45px/1.5 "Noto Serif CJK SC",serif;color:#ffd290}
+.lf-page p {margin:18px 0}
+#lf-solve,#lf-inertia,#lf-sum,#lf-limit,#lf-end,#lf-vote,#lf-now {color:#97f4de}
+#lf-solve {line-height:1.50}
+#lf-controls,#lf-choices {display:flex;align-items:center;gap:25px}
+#lf-time {width:391px;accent-color:#ffd290;cursor:ew-resize}
+.lift-lab button {font:40px/1.5 "Noto Serif CJK SC",serif;color:#a9f8e5;background:transparent;padding:3px 22px;cursor:pointer;border:2px solid #97f4de;border-radius:5px}
+.lift-lab button:is(:hover,[aria-pressed=true]) {color:#11172f;background:#97f4de}
+#lf-plot {display:block;width:720px;height:210px;margin:5px 0 24px}
+#lf-plot text {font:36px KaTeX_Main,serif}
+#lf-now {font:40px/1.5 KaTeX_Main,"Noto Serif CJK SC",serif}
