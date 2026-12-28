@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="./carom.css">
   <link rel="stylesheet" href="./clutch.css">
   <link rel="stylesheet" href="./procession.css">
+  <link rel="stylesheet" href="./beacon.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -1462,6 +1463,51 @@
   </div>
   <div class="pr-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">三个角均从初始时刻起累计。用地面惯性系写动量矩，不能把相对转盘的角速度直接代入。演示中人和盘的惯量比恒为 1∶2，盘上色块为标记，质量均匀。演示按相对角度推进，不模拟起步和刹停的用时。半圈时 φ=180°、θ=−60°、α=120°。切换视角时三个读数定义不变。人若停在盘上，系统总角动量仍为零，两者都停止，盘不会自动复位。</aside>
+</section>
+<section class="cover" id="rb-5-4-20" data-step="0" data-background-color="#08112b">
+  <canvas id="bn-sky" width="760" height="620" aria-label="中子星示意图。磁轴倾斜，辐射束随恒星自转扫过空间。"></canvas>
+  <h2 id="bn-title">恒星内核坍缩后，“一天”还有多长？</h2>
+  <div class="bn-a">
+    <p class="bn-head">从恒星内核到中子星</p>
+    <p>一颗恒星的内核原先每 45 天转一周。<br>超新星爆发时，外层物质被抛出，<br>内核坍缩成一颗中子星。</p>
+    <p class="bn-eq" style="top:510px">\(R_0=2\times10^7\,\mathrm m\)</p>
+    <p class="bn-end">\(R=6\times10^3\,\mathrm m\)</p>
+    <p class="bn-foot">假设内核质量和角动量不变，坍缩前后均为均匀球。它会转得多快？</p>
+  </div>
+  <div class="bn-b">
+    <p class="bn-head">半径缩小，转动惯量减小</p>
+    <p>只研究内核。忽略外力矩，<br>它在坍缩前后的角动量相等。</p>
+    <p class="bn-eq">\(J_0\omega_0=J\omega,\quad J=\dfrac25 MR^2\)</p>
+    <p class="bn-end">\(\dfrac{\omega}{\omega_0}=\left(\dfrac{R_0}{R}\right)^2\approx1.11\times10^7\)</p>
+    <p class="bn-foot">半径缩小到原来的一半，角速度就增至原来的四倍。这里的平方来自哪里？</p>
+  </div>
+  <div class="bn-c">
+    <p class="bn-head">从 45 天到 0.35 秒</p>
+    <p>\(T=T_0\left(\dfrac{R}{R_0}\right)^2\approx0.350\,\mathrm s\)</p>
+    <p class="bn-eq">\(f=\dfrac{1}{T}\approx2.86\,\mathrm{Hz}\)</p>
+    <p class="bn-end">\(\omega=2\pi f\approx18.0\,\mathrm{rad/s}\)</p>
+    <p class="bn-foot">每秒约转 2.86 圈，每圈是 \(2\pi\) 弧度。频率和角速度的数值相差 \(2\pi\) 倍。</p>
+  </div>
+  <div class="bn-d">
+    <p class="bn-head">为什么收到的是脉冲？</p>
+    <p>中子星的磁轴与自转轴可以不重合。<br>从磁极附近发出的窄束辐射，<br>随自转扫过空间。</p>
+    <p class="bn-end" style="top:536px">当辐射束扫过观测者时，<br>接收信号就出现一个峰。</p>
+    <p class="bn-foot">金色虚线指向观测者。辐射持续发出，观测者却可能只收到短脉冲。</p>
+  </div>
+  <div class="bn-e">
+    <p class="bn-head" style="top:151px">改变视线与自转轴的夹角</p>
+    <div id="bn-modes" data-no-advance><button>视角 48°</button><button>视角 22°</button></div>
+    <svg id="bn-chart" viewBox="0 0 600 130" aria-label="相对信号强度随时间变化，最右侧是当前时刻">
+      <path d="M0 10H580M0 59H580M0 109H580" stroke="#475777" stroke-width="1.5"/>
+      <path id="bn-trace" fill="none" stroke="#8ddfff" stroke-width="4"/>
+      <path d="M580 0V120" stroke="#ffce89" stroke-width="3"/>
+    </svg>
+    <p id="bn-status"></p>
+    <div id="bn-seek" data-no-advance><button id="bn-play">重放</button><input id="bn-phase" type="range" min="0" max="1080" value="1080" aria-label="自转角度，单位度"></div>
+    <p class="bn-foot">曲线表示接收强度，右端是当前时刻。只改变视角，自转周期不变。</p>
+  </div>
+  <div class="bn-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">标题中的一天指自转周期。原题半径 6 km 仅为理想化算例，实际塌缩会损失质量和角动量，真实密度也不均匀。频率的单位是 Hz，角速度用 rad/s。自转动能增加的能量来自引力势能的释放。后两步为简化的灯塔模型，非实拍。磁倾角 48°，波束半张角 12°，忽略相对论效应，动画每圈 2.88 秒。以视线与三维磁轴夹角计算相对强度，曲线约含 2.7 个周期，右侧金线表示现在。其他几何条件下也可能看到双峰。不能把所有中子星都称为可观测的脉冲星。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>

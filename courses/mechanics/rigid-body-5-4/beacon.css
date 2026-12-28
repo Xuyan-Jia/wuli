@@ -1,0 +1,18 @@
+#rb-5-4-20{background:#08112b;color:#f6f3e9;font:43px/1.5 'Zhuque Fangsong','Noto Serif CJK SC',serif;--ice:#8ddfff;--sun:#ffce89}
+#rb-5-4-20 :is(h2,p,canvas,.bn-cues,#bn-modes,#bn-seek,#bn-chart){position:absolute;margin:0}
+#rb-5-4-20 h2{top:48px;left:66px;font:600 65px/1.22 'Zhuque Fangsong',serif}
+#bn-sky{top:131px;left:12px;width:760px;height:620px}
+#rb-5-4-20 p{left:807px;top:274px;width:760px}
+#rb-5-4-20 p.bn-head{top:175px;color:var(--sun);font-size:48px}
+#rb-5-4-20 p.bn-eq{top:450px;font-size:46px}
+#rb-5-4-20 p.bn-end{top:596px;color:var(--ice);font-size:45px}
+#rb-5-4-20 p.bn-foot{top:756px;left:65px;width:1470px;border-top:2px solid #536584;padding-top:27px;text-align:center;font-size:42px}
+#rb-5-4-20 button{background:transparent;border:2px solid currentColor;color:var(--ice);font:41px/1.4 'Zhuque Fangsong',serif;padding:4px 24px;border-radius:6px;cursor:pointer}
+#rb-5-4-20 button[aria-pressed=true]{background:var(--ice);color:#08112b}
+#bn-modes,#bn-seek{display:flex;gap:25px;left:807px;top:250px;align-items:center}
+#bn-seek{top:635px}
+#bn-phase{width:495px;accent-color:var(--sun);height:47px}
+#bn-chart{left:810px;top:369px;width:650px;height:140px}
+#rb-5-4-20 #bn-status{top:527px;color:var(--ice)}
+.bn-cues{width:1px;height:1px;overflow:hidden}
+#rb-5-4-20:not([data-step="0"]) .bn-a,#rb-5-4-20:not([data-step="1"]) .bn-b,#rb-5-4-20:not([data-step="2"]) .bn-c,#rb-5-4-20:not([data-step="3"]) .bn-d,#rb-5-4-20:not([data-step="4"]) .bn-e{display:none}

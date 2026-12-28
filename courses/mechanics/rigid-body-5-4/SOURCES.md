@@ -110,3 +110,9 @@
 - 采用人沿均匀圆盘上固定半径行走的模型。教学研究参考 [弗吉尼亚大学角动量讲义](https://galileoandeinstein.phys.virginia.edu/142E/10_1425_web_ppt_pdfs/10_1425_web_Lec_22_MoreAngularMomentum.pdf)、[转台演示](https://www.youtube.com/watch?v=fwAjPOR28J0) 和 [克拉科夫科技博物馆旋转体验](https://www.mit.krakow.pl/en/physics-merry-go-round/)。同一时刻切换地面与转盘视角，分别追踪盘上起点和地面基准。
 - 参考 [Sonia Delaunay《Colored Rhythm》](https://www.moma.org/collection/works/38196) 的圆形色块节奏和 [George Bickham 的小步舞图解](https://www.metmuseum.org/art/collection/search/334060)。原创 SVG 与解析式动画，无外部运行依赖。
 - 图示取 M=135 kg、m=60 kg、r/R=0.75。视角切换相当于对全图减去观察者转角。人按质点处理，步态示意不参与动力学计算。红、蓝弧线均为对地累计转角。
+
+## P20 · 中子星的自转与脉冲
+
+- 原课件第 122–123 页。沿用理想化内核参数，将频率与角速度分列。参照 [NASA 中子星介绍](https://science.nasa.gov/universe/stories/quick-reads/neutron-stars-are-weird/)、[NASA 脉冲动画](https://svs.gsfc.nasa.gov/10582)、[NASA 伽马射线可视化](https://svs.gsfc.nasa.gov/20136) 和 [Pulsar Lab](https://099c.co.uk/pulsar-lab/)，让学生切换视线，观察周期信号的出现与消失。
+- 构图与冷暖配色参考 [Chandra 船帆座脉冲星图像](https://chandra.harvard.edu/photo/2013/vela/vela_hand.pdf) 和 [NASA X 射线灯塔动画](https://science.nasa.gov/photojournal/beacons-of-x-ray-light-animation/)。自主绘制星体、偶极场线和波束，图像与信号均为模型演示，不是观测数据。
+- 磁倾角 48°，双极辐射，波束半角 12°。以三维磁轴和视线的夹角计算相对强度，平面投影重合不保证收到辐射。信号曲线略去传播时延与噪声。为便于观察，将示例周期放慢至 2.88 秒。
