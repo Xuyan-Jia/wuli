@@ -1,3 +1,4 @@
+import {bindGimbal} from "./gimbal.js";
 import {bindIris} from "./iris.js";
 import {bindYolk} from "./yolk.js";
 import {bindImpulse} from "./impulse.js";
@@ -97,3 +98,4 @@ bindSpindle(deck);
 bindImpulse(deck);
 bindYolk(deck);
 bindIris(deck);
+bindGimbal(deck);

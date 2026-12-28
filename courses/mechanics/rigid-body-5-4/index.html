@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="./impulse.css">
   <link rel="stylesheet" href="./yolk.css">
   <link rel="stylesheet" href="./iris.css">
+  <link rel="stylesheet" href="./gimbal.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -870,6 +871,50 @@
   </div>
   <div class="ir-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">从正 z 轴向下看。转盘、机构和两枚配重均在系统内，轴承无摩擦，重力与支持力对竖直轴的力矩分量为零。本例配重受导轨约束，角速度与转盘相同。若有独立运动的质点，还要把各自位矢叉乘动量的轴向分量加入总量。先让学生判断只给半径比是否足够。用收拢按钮比较内外圈。只有配重部分的转动惯量变为四分之一。初末配重相对盘静止，忽略耗散。运动中还存在径向动能。读数独立四舍五入。</aside>
+</section>
+<section class="cover" id="rb-5-4-12" data-background-color="#101829" data-step="0">
+  <p id="gm-folio">第五章　 /　 § 5.4　动量矩和动量矩守恒定律</p>
+  <h2 id="gm-title">外框倾斜，转轴也会跟着偏转吗？</h2>
+  <canvas id="gm-model" width="1560" height="1290" role="img" aria-label="常平架模型。青色线表示陀螺自转轴或香盂的对称轴，红色标记随外框转动。"></canvas>
+  <div class="gm-a">
+    <p id="gm-question">让转子绕自身的对称轴高速<br>旋转，再缓慢倾转外框。</p>
+    <p id="gm-watch">两层环架可以相对转动，<br>各转轴交于转子质心。</p>
+    <p id="gm-guess">转轴会跟着外框走，<br>还是保持原来的指向？</p>
+    <p id="gm-cap1">自由陀螺　·　红色标记固定在外框上</p>
+  </div>
+  <div class="gm-b">
+    <p id="gm-fixed">取固定的质心 O 为参考点</p>
+    <p id="gm-balance">重力通过 O，轴承摩擦忽略。<br>理想支承对 O 不产生合力矩。</p>
+    <p id="gm-law">\(\dfrac{\mathrm d\vec L_O}{\mathrm dt}=\vec M_O^{\text{外}}=\vec 0\)</p>
+    <p id="gm-why">角动量矢量保持不变。转子<br>绕对称轴自转，角速度与角动量<br>同向，转轴保持原指向。</p>
+    <p id="gm-cap2">青色箭头表示角动量方向</p>
+  </div>
+  <div class="gm-c">
+    <p id="gm-test">试着转动外框</p>
+    <p id="gm-observe">盯住红色标记，再看青色箭头。<br>它们相对教室的方向怎样变？</p>
+    <p id="gm-note">只有一个轴向分量不变，<br>还不足以保证方向不变。</p>
+    <p id="gm-cap3">观察方向固定　·　可慢放转子自转</p>
+  </div>
+  <div class="gm-d">
+    <p id="gm-history">唐代香囊里的常平架</p>
+    <p id="gm-vessel">香盂悬在环架内，重心 G<br>低于支点 O。香盂一旦倾斜，<br>重力就会产生回复力矩。</p>
+    <p id="gm-torque">\(M=-mg\ell\sin\theta\)</p>
+    <p id="gm-theta">\(\ell=OG\)，\(\theta\) 为偏离竖直的角度。<br>有阻尼时，摆动逐渐平息。</p>
+    <p id="gm-cap4">香盂偏斜瞬间　·　正视剖面示意</p>
+  </div>
+  <div class="gm-e">
+    <p id="gm-compare">同样的环架，两种作用</p>
+    <p id="gm-difference">自由陀螺保持原来的指向。<br>香盂在重力作用下趋于水平。</p>
+    <p id="gm-slow">缓慢倾转外框，比较两者。<br>香盂无需高速自转。</p>
+    <p id="gm-cap5">香囊省略外壳　·　香盂按静力平衡显示</p>
+  </div>
+  <div id="gm-lab" data-no-advance>
+    <div><label for="gm-tilt">外框转角</label><input type="range" id="gm-tilt" min="-35" max="35" value="25"><output id="gm-deg"></output></div>
+    <div class="gm-c"><button id="gm-run">慢放自转</button><button id="gm-reset">复位</button></div>
+    <div class="gm-e"><button id="gm-gyro">自由陀螺</button><button id="gm-bowl">唐代香囊</button></div>
+  </div>
+  <div class="gm-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">第一幕先预测。取教室近似为惯性系，O 固定。只研究理想轴对称转子，初始纯自转，环架质量忽略，轴承无摩擦，不讨论框架锁定。保持方向的条件比上一页强，要求合外力矩矢量为零。第三幕转角绕一条支承轴测量，自转标记为慢放。第四幕为解释回复力矩，取香盂和载荷的共同重心 G，绕垂直画面的水平轴，以逆时针为正。末幕只显示缓慢移动时的平衡姿态，省略香囊部分外壳和装饰。两种模型初始轴向不同，切换前后比较各自倾转时的变化。不能只凭结构相似断定发明传承。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>

@@ -65,3 +65,9 @@
 - 原课件第 99–100 页。参考 [Weber State 双手持重物转台演示](https://physics.weber.edu/amiri/physicsvideos/part1/angular_momentum/default.asp)、[GeoGebra 转动惯量实验](https://www.geogebra.org/m/u3VWRUqy) 和 [oPhysics 角动量模拟](https://ophysics.com/r9a.html)，将半径控制、运动观察与总角动量读数联动。
 - 沿用章首页配重转盘的设计。参考 [大都会艺术博物馆星盘教学图](https://www.metmuseum.org/-/media/files/learn/for%20educators/publications%20for%20educators/islamic%20teacher%20resource/unit4.pdf) 的黄铜刻度与 [MoMA 收藏的旋转圆盘影片](https://www.moma.org/collection/works/304633)，以刻度和单个红标对比转速。原创 SVG，无外部请求。
 - 轴承无摩擦，忽略空气阻力。机构与转盘的转动惯量固定，两个配重视为质点。自动收拢或展开用两秒，静止端点之间按三次函数插值。利用角动量守恒得到瞬时角速度，再按时间积分绘制。转动动能只包含切向运动，比较的两个端点均无径向运动。
+
+## P12 · 自由陀螺与唐代香囊
+
+- 配套课件第 101–103 页。参考 [爱荷华大学陀螺演示](https://instructional-resources.physics.uiowa.edu/1q5070-gyroscopes)、[常平架演示视频](https://www.youtube.com/watch?v=oj7v3MXJL3M) 和 [Falstad 对称陀螺模拟](https://falstad.com/top/directions.html)。仅讨论固定质心、无合外力矩、初始绕对称轴纯自转的情形。模型只倾转外框的一条支承轴，慢放不代表实测速率。
+- 对照 [大都会艺术博物馆唐代球形香炉](https://www.metmuseum.org/art/collection/search/49560) 与 [科学博物馆藏钢制黄铜陀螺仪](https://collection.sciencemuseumgroup.org.uk/objects/co56130/gyroscope-with-geared-rotation-mechanism)。借鉴金属光泽、同心结构和铆钉细节，采用原创 Canvas 正投影示意，未嵌入馆藏照片。香囊省略外壳，环架与香盂按教学需要简化。
+- 仅比较结构及力学机制。未采用原课件中缺少确证的器物传承和人物归属。设香盂连同载荷的重心低于支点，静止平衡时盂口水平。偏斜图取正视剖面，重力作用线与支点的横向距离为力臂。末幕不模拟快速晃动、阻尼瞬态或框架锁定。
