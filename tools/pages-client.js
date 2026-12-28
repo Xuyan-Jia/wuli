@@ -39,6 +39,15 @@ async function prepare(files,version){
             if(!html.includes('data-build="'+version+'"'))throw Error('版本已更新，请刷新');
             await cache.put(page,new Response(html,{headers:{'Content-Type':'text/html;charset=utf-8','X-Wuli-Version':version}}));
         }
+        // The cache contains bytes, not decoded font faces. Prepare the
+        // common math faces from the local cache before announcing readiness.
+        // Do not block the slide player or eagerly load the CJK font library.
+        if(document.fonts && document.querySelector('.instant-navigation .katex')){
+            const math=/^KaTeX_(?:Main|Math|AMS|Size[1-4])$/;
+            const fonts=Array.from(document.fonts).filter(face=>
+                math.test(face.family) && face.status==='unloaded');
+            await Promise.all(fonts.map(face=>face.load().catch(()=>{})));
+        }
         show('ready','✓ 本节可离线播放');
     }catch(error){
         console.warn('离线准备失败',error);
