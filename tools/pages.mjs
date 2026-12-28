@@ -57,6 +57,30 @@ try{
         await page.waitForSelector('.reveal .slides section.present',{timeout:8000});
         await page.evaluate(()=>document.fonts.ready);
         await page.waitForSelector('html[data-offline="ready"]',{timeout:12000});
+        // Cover both CSS-switched steps and JS-driven panels from different chapters.
+        if(['work-energy-3-2','momentum-4-4','thermodynamics-8-7'].includes(lesson.id)){
+            await page.waitForFunction(()=>[...document.querySelectorAll('.present [data-wuli-panel] .katex')]
+                .some(el=>el.offsetWidth && getComputedStyle(el).visibility==='hidden'));
+            const check=await page.evaluate(()=>{
+                const slide=document.querySelector('.slides>section.present');
+                const next=document.querySelector('[data-action=next]');
+                const formulas=[...slide.querySelectorAll('[data-wuli-panel] .katex')]
+                    .filter(el=>el.offsetWidth && getComputedStyle(el).visibility==='hidden');
+                const observer=new MutationObserver(()=>{});
+                for(const other of document.querySelectorAll('.slides>section:not(.present)'))
+                    observer.observe(other,{childList:true,attributes:true,subtree:true});
+                const steps=new Set([...slide.querySelectorAll('.fragment')].map(f=>f.dataset.fragmentIndex));
+                let shown=false;
+                for(let i=0;i<steps.size;i++){
+                    next.click();
+                    shown ||= formulas.some(el=>el.offsetWidth && getComputedStyle(el).visibility==='visible');
+                }
+                const updates=observer.takeRecords().length;
+                observer.disconnect();
+                return {shown,updates};
+            });
+            assert.deepEqual(check,{shown:true,updates:0},lesson.id+' hidden panels and event scope');
+        }
         console.log('OK',lesson.id);
         if(lesson.id==='kinematics-1-1'){
             page.on('requestfailed',r=>{if(r.url().includes('/assets/') && r.failure()?.errorText!=='net::ERR_ABORTED')bad.push(r.url())});

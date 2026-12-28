@@ -95,45 +95,31 @@ run.onclick=()=>{
 };
 clock.oninput=()=>seek(Number(clock.value));
 el('reset').onclick=()=>seek(0);
-// A step only updates its own experiment. On slide changes also let the
-// outgoing experiment stop playback and clear transient controls.
-function eventsFor(number){
-  const owner=document.getElementById('mv-6-1-'+number);
-  return {
-    getCurrentSlide:()=>deck.getCurrentSlide(),
-    on(event,handler){
-      deck.on(event,e=>{
-        if(deck.getCurrentSlide()===owner || (event==='slidechanged' && e.previousSlide===owner))handler(e);
-      });
-    }
-  };
-}
-const introduction=eventsFor('01');
-for(const event of ['fragmentshown','fragmenthidden','slidechanged'])introduction.on(event,sync);
+for(const event of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(event,sync);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 sync();
-mountComparison(eventsFor('02'));
-mountForce(eventsFor('03'));
-mountTraces(eventsFor('04'));
-mountMeasure(eventsFor('05'));
-mountPhase(eventsFor('06'));
-mountDuet(eventsFor('07'));
-mountReadout(eventsFor('08'));
-mountTrio(eventsFor('09'));
-mountSprings(eventsFor('10'));
-mountInitial(eventsFor('11'));
-mountGuess(eventsFor('12'));
-mountExample(eventsFor('13'));
-mountVertical(eventsFor('14'));
-mountEnergy(eventsFor('15'));
-mountTwice(eventsFor('16'));
-mountMean(eventsFor('17'));
-mountPendulum(eventsFor('18'));
-mountCompound(eventsFor('19'));
-mountSpringPend(eventsFor('20'));
-mountRotor(eventsFor('21'));
-mountTangent(eventsFor('22'));
-mountFork(eventsFor('23'));
-mountCrossing(eventsFor('24'));
-mountBuoyancy(eventsFor('25'));
+mountComparison(deck);
+mountForce(deck);
+mountTraces(deck);
+mountMeasure(deck);
+mountPhase(deck);
+mountDuet(deck);
+mountReadout(deck);
+mountTrio(deck);
+mountSprings(deck);
+mountInitial(deck);
+mountGuess(deck);
+mountExample(deck);
+mountVertical(deck);
+mountEnergy(deck);
+mountTwice(deck);
+mountMean(deck);
+mountPendulum(deck);
+mountCompound(deck);
+mountSpringPend(deck);
+mountRotor(deck);
+mountTangent(deck);
+mountFork(deck);
+mountCrossing(deck);
+mountBuoyancy(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

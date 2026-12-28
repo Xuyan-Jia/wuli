@@ -61,3 +61,18 @@ experiments/ 在完整交互实验具有实际复用需求时建立。
 - 动态读数由课件计算，只改样式。选择整段数字后，位数改变时格式跟随数值。KaTeX 公式仍整体排版。位图、视频和画布里的像素文字没有可编辑的文本节点。
 
 新字体统一注册在 `shared/editor/schema.js` 的 `fonts`。网页字体需在所有相应课件加载。新动态读数使用 `output` 或为容器加 `data-live-value`，动画通过容器的 `textContent` 更新。局部样式保存为原文、文字段编号与不重叠的半开区间，写入各课件现有的 `layout.overrides.json`。文字按纯文本渲染，无需改动旧版排版文件。源码更改文案后，原文失配的记录不会套在新句子上。
+
+## 课堂放映的逐步更新
+
+新实验在初始化时执行一次同步。后续用以下方式订阅本页的步骤变化，跨页离开时也会收到一次通知，用于停止动画。
+
+```js
+for (const event of ['slidechanged','fragmentshown','fragmenthidden']) {
+    deck.onSlide(slide.id,event,sync);
+}
+sync();
+```
+
+工具栏等全局功能仍使用 `deck.on`。构建时，`tools/lesson-navigation.js` 为旧课件里能确定单页归属的三事件循环补上页号。多页共用一个模块时请显式调用 `deck.onSlide`。
+
+课堂版在空闲时准备当前页的隐藏文字和公式，并解码下一页的图片。普通步骤面板可继续用 `hidden`、行内 `display` 或同一份 CSS 内的 `data-*` 步骤选择器切换。原生 Reveal 片段、媒体和交互图形由原逻辑控制。自行管理排版的容器可标注 `data-no-prelayout`。调整课件时，用 `node tools/pages.mjs` 验证发布包的离线播放和步骤切换。
