@@ -1,6 +1,6 @@
 # 第六章　机械振动基础
 
-§6.1 P01–P24、§6.2 P01–P10、§6.3 P01–P12 已制作，共 46 页、183 个放映状态。
+§6.1 P01–P24、§6.2 P01–P10、§6.3 P01–P13 已制作，共 47 页、187 个放映状态。
 
 ## 对照资料
 
@@ -321,3 +321,9 @@ node --test example.test.mjs 检查两初相、半秒时刻、过零时刻及 48
 对照原课件第 76 页。先观察上下两列涡，再推进半周期辨认横向力反向。同侧两次脱涡给出主周期。用直径 0.20 m 的固定圆柱估算频率，最后以固有频率 5 Hz 的弹性支承为例比较频差。只作初筛，不由频差判定锁定区间或振幅。塔科马大桥的最终扭转颤振另见 P11。
 
 参考 [MIT 水动力学第 16 讲](https://ocw.mit.edu/courses/2-20-marine-hydrodynamics-13-021-spring-2005/a3e133727b50505f1c1403f1929ca5db_lecture16.pdf)、[NASA 岛屿背风侧云涡](https://science.nasa.gov/earth/earth-observatory/von-karman-vortices-2613/)、[圆柱尾流视频](https://www.youtube.com/watch?v=QouhxL-qfo0)、[FLUIDITY 交互实验](https://oddurs.github.io/fluidity/)、[亚洲艺术博物馆藏《鸣门涡潮》](https://searchcollection.asianart.org/objects/21985/awa-province-whirlpool-at-naruto)。取卫星俯视构图与木版画层叠线纹，原创 SVG 用反旋双色线束和时间推进表现交替性。没有复制外部素材。示意图不求解流场，不读出流线或力与涡的相位关系。
+
+## §6.3 P13　章末实验 · 重绘振动绘图仪
+
+原课件结束于第 76 页。自编一道综合观察题回扣章首页，串联相位、正交振动合成与阻尼。先让学生从完整笔迹提出猜想，再保留共同衰减、消除频差，观察同相位采样点。接着只保留频差，算每个横向周期的相位差增量。最后独立切换两个参数，在同一时刻比较四种轨迹。频率比指实际频率之比。模型参数与章节 plot.js 的衰减模式一致。
+
+参考 [Andy Giger 交互绘图仪](https://andygiger.com/science/harmonograph/index.html)、[ScienceWorks 双摆作画视频](https://www.youtube.com/watch?v=pjj-MdNGN2s)、[SFMOMA 馆藏 Abbott 摆球多重曝光](https://www.sfmoma.org/artwork/97.530/) 和 [Ben Laposky 的电子抽象图像](https://digitalartmuseum.org/laposky/index.html)。从定时曝光和示波器光迹吸收采样与连续描线的对比方法。使用本章解析模型实时绘制，无外部媒体或代码依赖。

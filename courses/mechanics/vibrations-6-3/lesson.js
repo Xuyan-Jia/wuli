@@ -1,3 +1,4 @@
+import {mountHarmonograph} from './harmonograph.js';
 import {mountVortex} from './vortex.js';
 import {mountFlutter} from './flutter.js';
 import {mountEngineering} from './engineering.js';
@@ -88,4 +89,5 @@ mountVelocity(deck);
 mountEngineering(deck);
 mountFlutter(deck);
 mountVortex(deck);
+mountHarmonograph(deck);
 document.documentElement.removeAttribute('data-wuli-startup');

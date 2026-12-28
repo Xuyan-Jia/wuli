@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="./engineering.css">
   <link rel="stylesheet" href="./flutter.css">
   <link rel="stylesheet" href="./vortex.css">
+  <link rel="stylesheet" href="./harmonograph.css">
 </head>
 <body>
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
@@ -633,6 +634,53 @@
   </div>
   <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">原课件第 76 页。自左向右的均匀来流绕过固定圆柱，在合适的雷诺数范围形成交替涡街。颜色区分旋向，线纹是卷起的示意，不是计算流线。慢放用 4 秒表示基准风速 4 m/s 下的一个周期。横向力仅画主谐波，不标定力与涡位置的相位差。相邻异侧脱涡相隔半周期，不能把两侧涡总数当作横向力的振动次数。空气运动黏度约 1.5×10⁻⁵ m²/s，Re 约 2.7 万至 10.7 万。St 随 Re 等因素而变。最后一步先用固定圆柱估计，5 m/s 时估算值与固有频率相等。接近时可能发生较强涡激振动，锁定区间还与质量、阻尼等有关。不要用这一估算解释塔科马大桥最终的扭转颤振。</aside>
+</section>
+<section id="mv-6-3-13" data-beat="0" data-background-color="#0d1627">
+  <header>第六章　 /　机械振动基础　　　　　　　　　章末实验　·　振动绘图仪</header>
+  <canvas id="hg-paper" width="1600" height="1360" role="img" aria-label="笔尖沿两个垂直方向振动留下的轨迹，亮点为当前笔尖"></canvas>
+  <div id="hg-copy">
+    <div>
+      <h1>认得这幅画吗？</h1>
+      <p>这是章首那支笔留下的轨迹。</p>
+      <p>横向和纵向各有一个振子，<br>笔尖同时记录两个方向的位移。</p>
+      <h2>倒过来读这幅画</h2>
+      <p>线圈为什么逐渐缩小？<br>为什么连形状也在变化？</p>
+    </div>
+    <div>
+      <h1>只留下阻尼</h1>
+      <p>让两个方向同频、同衰减率，<br>相位差保持为 \(0.28\,\mathrm{rad}\)。</p>
+      <h2>沿亮点看，每周缩小多少？</h2>
+      <p>\(\boldsymbol r(t+T)=e^{-0.028}\boldsymbol r(t)\)</p>
+      <p>相邻采样点相隔一个周期，<br>到中心的距离缩至约 97.2%。</p>
+    </div>
+    <div>
+      <h1>只留下频差</h1>
+      <p>去掉阻尼，让纵向频率比<br>横向频率高 1.8%。</p>
+      <h2>横向每振动一周</h2>
+      <p>\((\omega_y-\omega_x)T_x=2\pi\times0.018\)</p>
+      <p>纵向相位多增加 6.48°。<br>两轴振幅不变，笔迹却在变形。</p>
+    </div>
+    <div>
+      <h1>重绘章首的轨迹</h1>
+      <p>用横向周期计时，令 \(n=t/T_x\)。</p>
+      <p>\(x=A e^{-dn}\sin(2\pi n)\)</p>
+      <p>\(y=B e^{-dn}\sin(2\pi r n+0.28)\)</p>
+      <div id="hg-switch" data-no-advance>
+        <button id="hg-r" aria-label="切换频率比"></button>
+        <button id="hg-d" aria-label="切换衰减系数"></button>
+      </div>
+      <p id="hg-finding"></p>
+    </div>
+  </div>
+  <div id="hg-bar" data-no-advance>
+    <button id="hg-play">重绘</button>
+    <input type="range" min="0" max="4200" value="4200" id="hg-range" aria-label="已绘制的横向周期数，百分之一周期为一步">
+    <output id="hg-time" for="hg-range"></output>
+    <button id="hg-step">再画一周</button>
+    <button id="hg-all">全迹</button>
+  </div>
+  <div aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">回看章首页绘图仪。第一步让学生先预测哪种改变会使线圈收缩，哪种改变会使它逐圈变形。假设两轴相互独立、无持续驱动、使用相同的指数包络，r 是两轴实际振动频率之比，d 是横向一周期的对数衰减量。各组直接指定实际频率和衰减率，并非固定弹簧刚度而只改变阻力。第二步沿右上方的亮点取样，n=k+1/4，k 为非负整数。第二步的粗亮线为最近一个横向周期，比较同相位的位置，单圈并不闭合。第三步读的是相位差的增量，起始相位差仍为 0.28 rad。r=509/500，无阻尼时要过 500 个横向周期才完整重复，两轴同时归位不一定恢复原速度。第四步点击两个参数比较四种情形，先都关掉，再逐一打开。颜色沿纸面渐变，不表示能量。模型可复现图样，仅凭有限笔迹不能唯一反演振子参数。</aside>
 </section>
 </div></div>
 <script type="module" src="./lesson.js"></script>
