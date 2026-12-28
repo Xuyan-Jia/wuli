@@ -124,6 +124,39 @@ try{
     const stage=await phone.locator('.reveal').boundingBox();
     const controls=await phone.locator('.presentation-toolbar').boundingBox();
     assert(Math.abs(stage.y)<1 && stage.x+stage.width<=controls.x);
+    // Test real lesson state after each tap. Avoid timing thresholds on shared runners.
+    const vibration=book.lessons.find(l=>l.id==='vibrations-6-1'&&l.status==='published');
+    if(vibration){
+        await phone.goto(base+vibration.path);
+        await phone.waitForSelector('html[data-offline="ready"]:not([data-wuli-startup])');
+        await phone.context().setOffline(true);
+        try{
+            const forward=phone.locator('[data-action=next]');
+            for(let n=1;n<=7;n++){
+                const slide=phone.locator('#mv-6-1-0'+n+'.present');
+                await slide.waitFor();
+                const count=await slide.locator('.fragment').count();
+                for(let k=0;k<=count;k++){
+                    if(k)await forward.tap();
+                    const state=await slide.evaluate(s=>({
+                        step:Number(s.dataset.beat??s.dataset.stage??s.dataset.step),
+                        duration:getComputedStyle(s).transitionDuration,
+                        fragment:getComputedStyle(s.querySelector('.fragment')).transitionDuration
+                    }));
+                    assert.deepEqual(state,{step:k,duration:'0s',fragment:'0s'},'§6.1 P'+n+' step '+k);
+                }
+                if(n===3){
+                    const play=slide.locator('#fl-play');
+                    const initial=await slide.locator('#fl-phase').inputValue();
+                    await play.tap();
+                    await phone.waitForFunction(v=>document.querySelector('#fl-phase').value!==v,initial);
+                    await play.tap();
+                }
+                if(n<7)await forward.tap();
+            }
+        }finally{await phone.context().setOffline(false)}
+        console.log('§6.1 mobile offline navigation and oscillator passed');
+    }
     await phone.close();
     console.log('Mobile rotation, fragment sync and braking animation passed');
     assert.deepEqual(bad,[]);

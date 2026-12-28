@@ -16,6 +16,9 @@ export async function createSlides(options = {}) {
         throwOnError: false
     });
     const exporting = new URLSearchParams(location.search).has('wuli-pdf');
+    // Phones: show the new step immediately. Keep lesson animation timelines intact.
+    const instant = !exporting && matchMedia('(pointer:coarse), (hover:none) and (max-width:1100px)').matches;
+    container.classList.toggle('instant-navigation', instant);
     const deck = new Reveal(container, {
         width:1600, height:900, margin:0,
         embedded:true,
@@ -30,6 +33,7 @@ export async function createSlides(options = {}) {
         loop:false, touch:false, fragments:true,
         keyboardCondition: e => !e.target?.closest?.('input, select, textarea, button, [contenteditable]'),
         ...deckOptions,
+        ...(instant && {transition:'none',backgroundTransition:'none'}),
         ...(exporting && {hash:false, keyboard:false, transition:'none'})
     });
     await deck.initialize();
@@ -117,23 +121,24 @@ export async function createSlides(options = {}) {
         sync();
     });
 
+    const total = bar.querySelector('.page-total');
+    total.textContent = `/ ${slides.length}`;
+    function updateButton(button,disabled,title) {
+        if(button.disabled!==disabled) button.disabled=disabled;
+        if(button.title!==title){
+            button.title=title;
+            button.setAttribute('aria-label',title);
+        }
+    }
     function sync() {
-        const slides = deck.getSlides();
         const current = deck.getCurrentSlide();
         const index = slides.indexOf(current);
-        if (document.activeElement !== pageJump) {
+        if (document.activeElement !== pageJump && pageJump.value !== String(index+1)) {
             pageJump.value = String(index+1);
         }
-        bar.querySelector('.page-total').textContent = `/ ${slides.length}`;
         const fragments = deck.availableFragments();
-        previous.disabled = index <= 0 && !fragments.prev;
-        next.disabled = index >= slides.length-1 && !fragments.next;
-
-        previous.title = fragments.prev ? '上一步动画' : '上一页';
-        next.title = fragments.next ? '下一步动画' : '下一页';
-
-        previous.setAttribute('aria-label', previous.title);
-        next.setAttribute('aria-label', next.title);
+        updateButton(previous, index <= 0 && !fragments.prev, fragments.prev ? '上一步动画' : '上一页');
+        updateButton(next, index >= slides.length-1 && !fragments.next, fragments.next ? '下一步动画' : '下一页');
         document.body.classList.toggle('dark-slide', current?.classList.contains('cover') ?? false);
     }
     previous.addEventListener('click', e => { deck.prev(); if(e.detail) previous.blur(); });
