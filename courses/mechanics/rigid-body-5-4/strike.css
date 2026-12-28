@@ -1,0 +1,22 @@
+#rb-5-4-15{background:radial-gradient(ellipse at 21% 46%,#153d49,#091c2a 53%,#071725);color:#fff3da;font:42px/1.5 'Zhuque Fangsong','Noto Serif CJK SC',serif;--mint:#86e6d3;--gold:#ffc171}
+#rb-5-4-15 :is(h2,p,svg,button,output,.st-cues,#st-choices){position:absolute;margin:0}
+#rb-5-4-15 h2{top:59px;left:68px;font:600 65px/1.2 'Zhuque Fangsong',serif}
+#st-art{inset:0;width:1600px;height:900px;font:italic 46px KaTeX_Main,serif;fill:#fff3da}
+#rb-5-4-15 p{left:829px;top:289px;width:753px}
+#rb-5-4-15 p.st-head{top:187px;color:var(--gold);font-size:48px}
+#rb-5-4-15 p.st-eq{top:462px;font-size:44px}
+#rb-5-4-15 p.st-end{top:597px;color:var(--mint);font-size:45px}
+#rb-5-4-15 p.st-foot{top:757px;left:55px;width:1490px;text-align:center;font-size:42px}
+#rb-5-4-15 button{cursor:pointer;background:#102e3a;color:var(--mint);border:2px solid currentColor;border-radius:6px;padding:6px 21px;font:42px/1.35 'Zhuque Fangsong',serif}
+#st-play{top:621px;left:525px}
+#st-choices{top:364px;left:830px;display:flex;gap:18px}
+#rb-5-4-15 #st-choices button{position:static;font-family:KaTeX_Main,serif}
+#rb-5-4-15 #st-choices button[aria-pressed=true]{color:#091c2a;background:var(--mint)}
+#rb-5-4-15 #st-sense{top:475px;font-size:49px;color:var(--gold)}
+#rb-5-4-15 output{left:829px;top:566px;font:48px KaTeX_Main,serif}
+#rb-5-4-15 #st-read{top:636px;color:var(--mint)}
+.st-cues{width:1px;height:1px;overflow:hidden}
+#rb-5-4-15:not([data-step="0"]) .st-a,#rb-5-4-15:not([data-step="1"]) .st-b,#rb-5-4-15:not([data-step="2"]) .st-c,#rb-5-4-15:not([data-step="3"]) .st-d,#rb-5-4-15:not([data-step="4"]) .st-e,#rb-5-4-15:not([data-step="5"]) .st-f,
+#rb-5-4-15:is([data-step="0"],[data-step="1"],[data-step="2"]) .st-slide,
+#rb-5-4-15:not([data-step="4"],[data-step="5"]) .st-high{display:none}
+#rb-5-4-15[data-step="3"] #st-rod{opacity:.24}

@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="./gimbal.css">
   <link rel="stylesheet" href="./flight.css">
   <link rel="stylesheet" href="./duet.css">
+  <link rel="stylesheet" href="./strike.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -1072,6 +1073,86 @@
   <div id="du-controls" data-no-advance><button id="du-play">重放</button><input id="du-clock" type="range" min="0" max="300" value="300" aria-label="时间，单位百分之一秒"><output id="du-time"></output><span>向右、逆时针为正</span></div>
   <div class="du-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">两装置彼此独立。黑箭头分别标出合外力方向和合外力矩对应的转向。左侧质点沿直线运动，右侧刚体绕固定轴转动，M 和 L 均取轴向分量，角度用弧度。初始位置和转角均取零。选取参数使加速度与角加速度的数值都为 1，量纲不同。先拖到 1 s，再到 2 s，比较动量和动能分别变为几倍。时间加倍，动量与动量矩均加倍，动能均变为四倍。变力时仍可用积分式。注意合外力为零与合外力矩为零是两个独立条件。</aside>
+</section>
+<section class="cover" id="rb-5-4-15" data-step="0" data-background-color="#091c2a">
+  <svg id="st-art" viewBox="0 0 1600 900" aria-label="均匀细棒从水平位置顺时针摆下，末端在最低点撞击滑块。滑块向左，棒可能反弹。">
+    <defs>
+      <linearGradient id="st-metal" x2="0" y2="1"><stop stop-color="#fff8d8"/><stop offset=".4" stop-color="#ffc171"/><stop offset="1" stop-color="#b56833"/></linearGradient>
+      <pattern id="st-ground" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14L14 0" stroke="#97c8c6" stroke-width="2"/></pattern>
+    </defs>
+    <path d="M68 729H1532M794 174V697" stroke="#54717c" stroke-width="2"/>
+    <path d="M48 611H757V633H48Z" fill="url(#st-ground)" opacity=".56"/>
+    <path d="M48 609H757" stroke="#bae1d8" stroke-width="4"/>
+    <path d="M4 229A380 380 0 0 0 764 229M194 229A190 190 0 0 0 574 229M384 229V609H764" stroke="#92c5c6" stroke-width="2" stroke-dasharray="6 10" fill="none" opacity=".58"/>
+    <path d="M384 229H764" stroke="#ffc171" stroke-opacity=".4" stroke-width="6"/>
+    <g id="st-ghost" stroke="#ffcb86" stroke-width="5" opacity=".2"></g>
+    <g class="st-slide">
+      <path d="M310 553H384V607H310Z" stroke="#8ce4dc" stroke-dasharray="6 7" fill="none" stroke-width="3"/>
+      <path id="st-measure" stroke="#86e6d3" stroke-width="3"/>
+      <text id="st-s" text-anchor="middle" y="711" fill="#86e6d3">s</text>
+    </g>
+    <g id="st-mass"><rect x="310" y="553" width="74" height="54" rx="4" fill="#86e6d3"/><text x="326" y="594" fill="#0b2b34">m</text></g>
+    <g id="st-rod">
+      <rect x="384" y="218" width="380" height="22" rx="10" fill="url(#st-metal)"/>
+      <circle cx="574" cy="229" r="13" fill="#102639" stroke="#ffedae" stroke-width="5"/>
+    </g>
+    <circle cx="384" cy="229" r="23" fill="#132d39" stroke="#ffe4b1" stroke-width="5"/>
+    <circle cx="384" cy="229" r="7" fill="#ffe4b1"/>
+    <text x="321" y="215">O</text>
+    <g class="st-a"><text x="558" y="193">C</text><text x="631" y="194">m, ℓ</text></g>
+    <g class="st-c"><path d="M303 575H151" stroke="#86e6d3" stroke-width="7"/><path d="M158 561L125 575L158 589Z" fill="#86e6d3"/><text x="178" y="550">v</text></g>
+    <g class="st-e" fill="#86e6d3">
+      <path d="M384 419H608M590 419V371.5" fill="none" stroke="#86e6d3" stroke-width="3" stroke-dasharray="7 5"/>
+      <text x="601" y="412" font-size="41">Δh</text>
+      <text x="450" y="389">C</text>
+    </g>
+    <g class="st-high"><path id="st-height" stroke="#ffc171" stroke-width="3" fill="none"/><text id="st-h" x="682" fill="#ffc171">H</text></g>
+  </svg>
+  <h2 id="st-title">从滑行距离，能看出细棒会不会反弹吗？</h2>
+  <div class="st-a">
+    <p class="st-head">一根细棒，一个滑块</p>
+    <p>长为 \(\ell\) 的均匀细棒从水平位置<br>静止释放，绕光滑水平轴 \(O\) 转动。<br>棒端在最低点撞上静止的滑块。</p>
+    <p class="st-eq" style="top:521px">两者质量均为 \(m\)。滑块与地面间<br>的动摩擦因数为 \(\mu\)，滑行 \(s\) 后停止。</p>
+    <p class="st-foot">求碰后质心 \(C\) 的最大离地高度 \(H\)。碰撞前后，哪些量守恒？</p>
+  </div>
+  <div class="st-b">
+    <p class="st-head">摆落　·　只看细棒</p>
+    <p>质心下降 \(\ell/2\)，重力势能转化为<br>转动动能。取顺时针为正。</p>
+    <p class="st-eq">\(mg\dfrac{\ell}{2}=\dfrac12 J\omega^2\)</p>
+    <p class="st-end">\(J=\dfrac13 m\ell^2,\quad \omega=\sqrt{\dfrac{3g}{\ell}}\)</p>
+    <button id="st-play" data-no-advance>重放摆落</button>
+    <p class="st-foot">轴的支点不动，支点力不做功。碰前棒端的速度向左。</p>
+  </div>
+  <div class="st-c">
+    <p class="st-head">碰撞　·　细棒与滑块</p>
+    <p>支点冲量对 \(O\) 的矩为零。碰撞极短，<br>其余外力的冲量矩可忽略。</p>
+    <p class="st-eq">\(J\omega=J\omega'+mv\ell\)</p>
+    <p class="st-end">\(\omega'=\omega-\dfrac{3v}{\ell}\)</p>
+    <p class="st-foot">系统对 \(O\) 轴的角动量近似守恒。支点有冲量，系统的线动量一般不守恒。</p>
+  </div>
+  <div class="st-d">
+    <p class="st-head">滑行　·　只看滑块</p>
+    <p>滑块向左滑行，摩擦力做负功。<br>由停止距离反推碰后速率 \(v\)。</p>
+    <p class="st-eq">\(-\mu mgs=0-\dfrac12 mv^2\)</p>
+    <p class="st-end">\(v=\sqrt{2\mu gs}\)</p>
+    <p class="st-foot">代回碰撞方程，得 \(\displaystyle\omega'=\sqrt{\frac{3g}{\ell}}-\frac{3\sqrt{2\mu gs}}{\ell}\)。若 \(\omega'&lt;0\)，棒反弹。</p>
+  </div>
+  <div class="st-e">
+    <p class="st-head">回升　·　再看细棒</p>
+    <p>碰后质心从最低点上升 \(\Delta h\)。<br>在第一次摆到最高点时，角速度为零。</p>
+    <p class="st-eq">\(mg\Delta h=\dfrac12 J{\omega'}^2\)</p>
+    <p class="st-end">\(\Delta h=\dfrac12\left(\sqrt{\ell}-\sqrt{6\mu s}\right)^2\)</p>
+    <p class="st-foot">最低点离地 \(\ell/2\)，所以 \(\displaystyle H=\frac{\ell}{2}+\Delta h=\ell+3\mu s-\sqrt{6\mu s\ell}\)。</p>
+  </div>
+  <div class="st-f">
+    <p class="st-head">滑得多远，细棒才会反弹？</p>
+    <p>取 \(\mu=0.50\)，选择滑行距离 \(s\)。</p>
+    <div id="st-choices" data-no-advance><button>0.24 ℓ</button><button>ℓ / 3</button><button>0.75 ℓ</button></div>
+    <p id="st-sense"></p><output id="st-ratio"></output><output id="st-read"></output>
+    <p class="st-foot">当 \(s&gt;\ell/(6\mu)\) 时，\(\omega'&lt;0\)，细棒反弹。图示两者各自的极限位置。</p>
+  </div>
+  <div class="st-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">滑块按质点处理，图标大小仅作示意，碰撞点在棒端，滑块向左为正。碰后分离，忽略二次接触，假定滑块仅受地面动摩擦减速。碰撞不预设弹性。静态分解图不表示同一时刻，滑行时棒的竖直虚线为碰撞参考位置。对于恢复系数在零到一之间的瞬时碰撞，3/32 ≤ μs/ℓ ≤ 3/8，所选三例均符合。注意原课件末式对应相对最低点的上升量。角速度为零时细棒留在最低点。摆落按非线性物理摆方程积分，残影等时间隔，播放时间为示意。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>
