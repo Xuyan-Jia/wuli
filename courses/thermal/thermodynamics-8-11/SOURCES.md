@@ -30,3 +30,11 @@
 - [OpenStax 大学物理](https://assets.openstax.org/oscms-prodcms/media/documents/university-physics-volume-2_-_WEB.pdf#page=158) 与 [MIT 制冷机示意图](https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/resources/16-050f02/) 用于核对制冷系数和能量方向。
 - [逆循环教学视频](https://www.youtube.com/watch?v=JXWHuBGJc4s) 和 [交互热机与制冷机](https://engineersuniverse.com/labs/science-math/thermo-heat/carnot-cycle) 启发同图切换与逐步对照。
 - [Cooper Hewitt 馆藏 Herbert Bayer](https://www.cooperhewitt.org/channel/bayer/) 的几何构成和方向指示启发能流合并图。
+
+## §8.11 P05 冷藏室的制冷量
+
+依据精简版第 85 页。剖面图和时间实验为原创；无外部素材加载。设备只是能量交换示意，不把真实压缩机当成可逆机。
+
+- [OpenStax 习题](https://openstax.org/books/university-physics-volume-2/pages/4-problems) 与 [LearnChemE 制冷系数模拟](https://learncheme.com/simulations/thermodynamics/thermo-1/refrigeration-cycle-coefficient-of-performance/) 为功率辨析与参数交互的参考。
+- [冷库装配图](https://www.uscooler.com/wp-content/uploads/2017/11/Walk-In-Cooler-and-Freezer-Manual.pdf#page=20)、[Danfoss 制冷原理](https://www.danfoss.com/en-us/service-and-support/fix-and-troubleshooting/air-condition-and-refrigeration-installer-hub/the-fridge-how-it-works/) 和 [制冷动画](https://www.youtube.com/watch?v=JUQ2Aw8W3BI) 启发保温墙板与室内换热器的画法。
+- [休斯敦大学建筑剖轴测](https://www.uh.edu/architecture/newsroom/news-articles/super-jury-2020/4_melendez1182846.pdf#page=13) 参考去除前墙的空间表达。

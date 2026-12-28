@@ -99,3 +99,6 @@ bindLimits(deck);
 
 import {bindReverse} from "./reverse.js";
 bindReverse(deck);
+
+import {bindRoom} from "./room.js";
+bindRoom(deck);
