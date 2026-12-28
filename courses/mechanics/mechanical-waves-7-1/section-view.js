@@ -1,8 +1,9 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 // Orthographic projection of two equal-radius surfaces, cut at z = 0.
 export function bindSectionView(deck){
   const slide=document.getElementById('mw-7-1-07');
   const ctx=slide.querySelector('canvas').getContext('2d');
-  ctx.scale(2,2);
+  scaleCanvas(ctx);
   const range=slide.querySelector('#cv-angle'),toggle=slide.querySelector('#cv-surface');
   const tau=2*Math.PI,R=166,H=135,amber='#ffd28c';
   let step=0,visible=false;

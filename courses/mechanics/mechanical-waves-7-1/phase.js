@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindPhase(deck){
   const slide=document.getElementById('mw-7-1-04');
   const ctx=slide.querySelector('canvas').getContext('2d');
-  ctx.scale(2,2);
+  scaleCanvas(ctx);
   const numbers=slide.querySelectorAll('.ph-labels span');
   const buttons=[...slide.querySelectorAll('button')];
   const red='#af351d',teal='#00686c',ink='#173941';

@@ -1,3 +1,4 @@
+import {bindTaps} from './fast-touch.js';
 import {lessonNavigation} from './lesson-navigation.js';
 import 'virtual:wuli-fonts.css';
 import Reveal from 'reveal.js';
@@ -218,6 +219,7 @@ export async function createSlides(options = {}) {
         '.presentation-toolbar'
     ].join(',');
 
+    if(instant && !import.meta.env.DEV)bindTaps(container,bar,interactiveSelector,deck);
     container.addEventListener('click', event => {
         if (event.defaultPrevented || event.button !== 0) return;
         if (event.ctrlKey || event.metaKey ||

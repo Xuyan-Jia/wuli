@@ -1,9 +1,10 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindStrings(deck){
   const slide=document.getElementById('mw-7-1-10');
   const el=id=>slide.querySelector('#sr-'+id);
   const play=el('play'),time=el('time'),freq=el('frequency'),force=el('force');
   const canvas=slide.querySelector('canvas'),ctx=canvas.getContext('2d');
-  ctx.scale(2,2);
+  scaleCanvas(ctx);
   let step=0,hz=10,tension=4,frame=0;
   const left=80,scale=130,density=.010;
   function line(x,y,a,b,color,w=2){
