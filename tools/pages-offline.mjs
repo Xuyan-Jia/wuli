@@ -1,3 +1,4 @@
+import {existsSync} from 'node:fs';
 import {readFile,writeFile,copyFile,unlink} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 
@@ -27,7 +28,7 @@ export async function offline(book){
             const css=await readFile('dist/'+file,'utf8');
             for(const match of css.matchAll(/url\(\s*["']?([^"')\s]+)/g)){
                 const u=new URL(match[1],'https://local/'+file);
-                if(u.origin==='https://local'&&u.pathname.startsWith('/assets/'))files.add(u.pathname.slice(1));
+                if(existsSync('dist'+u.pathname)&&u.origin==='https://local'&&u.pathname.startsWith('/assets/'))files.add(u.pathname.slice(1));
             }
         }
         const list=JSON.stringify([...files]);

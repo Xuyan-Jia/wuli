@@ -59,6 +59,7 @@ try{
         await page.waitForSelector('html[data-offline="ready"]',{timeout:12000});
         console.log('OK',lesson.id);
         if(lesson.id==='kinematics-1-1'){
+            page.on('requestfailed',r=>console.log('FAILED',r.url(),r.failure()));
             const cdp=await page.context().newCDPSession(page);
             await cdp.send('Network.clearBrowserCache');
             await page.context().setOffline(true);
@@ -75,6 +76,12 @@ try{
             await page.locator('#motion-next').click({timeout:3000});
             assert.notEqual(await frame.textContent(),previous);
             await page.evaluate(()=>document.fonts.ready);
+            for(let i=3;i<=11;i++){
+                await page.locator('.page-jump').fill(String(i));
+                await page.locator('.page-jump').press('Enter');
+                await page.waitForSelector('#mk-1-1-'+String(i).padStart(2,'0')+'.present',{timeout:3000});
+                await page.evaluate(()=>document.fonts.ready);
+            }
             await page.context().setOffline(false);
             await cdp.detach();
             const shot=(await page.screenshot({type:'jpeg',quality:35})).toString('base64');
