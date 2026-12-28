@@ -98,3 +98,9 @@
 - 原课件第 113–115 页。与上一页的完全非弹性碰撞对照。参考 [MIT 碰撞课程视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/26-1-momentum-in-collisions/)、[香港中文大学冲击问题](https://www.phy.cuhk.edu.hk/elearning/physproblems/Rotational_motion/Center_of_percussion/Solution.pdf) 与 [PhET 碰撞实验室](https://phet.colorado.edu/en/simulations/collision-lab)，将杆端切向等效质量作为判断球速度方向的依据。
 - 视觉参考 [Moholy-Nagy 的摄影作品](https://www.moma.org/collection/works/54349) 与 [Edgerton 的频闪摄影](https://www.metmuseum.org/art/collection/search/281772)。从俯视球台的直线标记与轴心刻度辨认球路和杆端圆弧。原创 SVG，未引入在线依赖。
 - 以半杆长 R 和入射速率为单位。三组分别取 M/m = 1、3、9，显示相同时长。球和杆的接触按瞬时正碰处理，忽略转轴摩擦、球的自旋与杆宽。
+
+## P18 · 飞轮与摩擦离合器
+
+- 原课件第 116–117 页。保留双飞轮的初始转速、惯量和同步转速问题。参考 [How a Car Works 离合器示意](https://www.howacarworks.com/basics/how-a-car-clutch-works)、[oPhysics 交互模拟](https://ophysics.com/r9a.html) 和 [EPFL 转动动能课程](https://graphsearch.epfl.ch/en/lecture/0_h76k0dsa)。用相同初态、两档滑动摩擦力矩对照同步时间和内能增量。
+- 借鉴 [Charles Sheeler《Wheels》](https://www.moma.org/collection/works/44523) 与[英国科学博物馆的离合装置模型](https://collection.sciencemuseumgroup.org.uk/objects/co39375)的机械轮廓和轴向构图。原创 SVG，按各轮角速度积分驱动轮辐与标记点，无外部媒体依赖。
+- 为演示接合过程，假定滑动摩擦力矩为常量，忽略轴承损耗、离合器自身惯量和对外传热。显示时间为物理时间，动画四倍慢放。总动能与内能增量之和不变。同步前后摩擦力矩分段计算。
