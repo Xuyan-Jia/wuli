@@ -429,3 +429,9 @@ P02 从阻力过渡到理想化。后续覆盖惯性系、质点平衡及分量�
 - 将原课件第 98–102 页的惯性触发应用改为车感式安全带卷收器。只讨论水平直线运动时的平动惯性，不展开原例的旋转保险结构。先投票，再从地面解释相对前移，换到车厢系解释起摆的力矩，最后拖动时间并对比初速度相同的匀速与制动。图始终随车观察，第二步的箭头表示相对运动，第三步只标示车的加速度和惯性力。
 - 轻杆、轻爪刚接，质量集中在摆锤，转轴无摩擦。由竖直向前取正角 θ，减速度大小 b，Lθ″ = b cos θ − g sin θ。地面系下，起摆瞬间摆锤水平合力为零，只适用于这个瞬间。演示选 L = 12 mm，b = 6 或 0 m/s²，g = 9.8 m/s²，演示前 55 ms。25° 为示意接触角，接触后定格。假设卷轴初始静止，仅显示锁爪接触，不模拟碰撞、织带拉出及乘员动力学。模型参数不代表实车规格，也不涵盖织带感应等其他锁止方式。
 - 参考[车感式卷收器实物演示](https://www.youtube.com/watch?v=cyYRd8oQMxI)、[摆锤结构专利图](https://patents.google.com/patent/US4343444)、[三维动画](https://www.youtube.com/watch?v=QvhfotG6jGI)及[牛顿定律交互实验](https://digisimlab.com/newtons-laws-of-motion-lab/)。色块与倾斜构图参考 [MoMA 交通海报资料](https://press.moma.org/wp-content/uploads/2021/06/2-MoMA_Automania_Checklist_FINAL.pdf#page=18)。剖面图、织带纹理和交互均为本节原创，无在线资源依赖。
+
+## §2.4 P06　上楼时，人一定超重吗？
+
+- 对应原课件第 103–104 页。保留 60 kg、上行加速度 0.5 m/s²、g = 9.8 m/s² 和电梯系解法。承接 §2.1 P08，这次取乘客为研究对象，在只做平动的电梯系中列平衡式。N 表示支持力大小，测力秤读出人对秤的压力大小，单位牛顿。实线示重力与支持力，虚线惯性力仅示方向，箭头平移到乘客两侧便于比较。
+- 第四步先定格在第 5 秒，请学生区分速度和加速度。首次播放从起点开始，可暂停、拖动和复位。理想测力秤响应无延迟。电梯从静止出发，0–2、2–4、4–6 秒的加速度分别为 +0.5、0、−0.5 m/s²。峰值速度 1 m/s，总上升 4 m，窗景下移量与位移成正比。分界处采用下一段的示数，阶跃为理想化处理。到站后读数恢复为 588 N。末步是独立的自由落体思想实验，忽略空气阻力，乘客与秤初速度相同。
+- 参考 [TED-Ed 电梯动画](https://www.youtube.com/watch?v=2k-2IlJcaHg)、[电梯例题视频](https://www.youtube.com/watch?v=IEoFgpWZnZA)、[Build Physics 电梯互动实验](https://buildphysics.com/?experiment=elevator&source=experiment-library)及 [NASA 自由落体说明](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/free-fall-without-air-resistance/)。从 [Martin Lewis《城市之光》](https://www.moma.org/collection/works/71790)借鉴人物剪影与远处窗灯的明暗关系，从 [Hugh Ferriss 建筑立面图](https://www.metmuseum.org/art/collection/search/380577)借鉴对称竖向构图。夜景、人物、测力秤与曲线均为原创矢量绘制，离线运行。
