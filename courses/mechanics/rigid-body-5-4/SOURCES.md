@@ -92,3 +92,9 @@
 
 - 原课件第 110–112 页。改用小球嵌入均匀细杆的模型。参考 [PASCO 冲击摆实验手册](https://cdn.pasco.com/product_document/Ballistic-Pendulum-Manual-ME-6830.pdf)、[GeoGebra 冲击摆](https://www.geogebra.org/m/cCjT8U5y)、[PraxiLabs 实验演示](https://www.youtube.com/watch?v=cpV3-prvd3o) 与 [PhET 碰撞实验室](https://phet.colorado.edu/en/simulations/collision-lab)。将实验改成固定最大摆角、移动撞击点的反推演示。碰撞前仅显示水平匀速入射的局部示意，碰后用速度 Verlet 积分计算首个摆动极值。
 - 参考英国科学博物馆集团的[黄铜象限仪](https://collection.sciencemuseumgroup.org.uk/objects/co56804)和大都会博物馆的[平面星盘](https://www.metmuseum.org/art/collection/search/451699)，以黄铜、深绿和朱红区分杆、角刻度与质量点。原创建模与 SVG 绘制，无外部媒体依赖。
+
+## P17 · 杆端的弹性碰撞
+
+- 原课件第 113–115 页。与上一页的完全非弹性碰撞对照。参考 [MIT 碰撞课程视频](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/26-1-momentum-in-collisions/)、[香港中文大学冲击问题](https://www.phy.cuhk.edu.hk/elearning/physproblems/Rotational_motion/Center_of_percussion/Solution.pdf) 与 [PhET 碰撞实验室](https://phet.colorado.edu/en/simulations/collision-lab)，将杆端切向等效质量作为判断球速度方向的依据。
+- 视觉参考 [Moholy-Nagy 的摄影作品](https://www.moma.org/collection/works/54349) 与 [Edgerton 的频闪摄影](https://www.metmuseum.org/art/collection/search/281772)。从俯视球台的直线标记与轴心刻度辨认球路和杆端圆弧。原创 SVG，未引入在线依赖。
+- 以半杆长 R 和入射速率为单位。三组分别取 M/m = 1、3、9，显示相同时长。球和杆的接触按瞬时正碰处理，忽略转轴摩擦、球的自旋与杆宽。
