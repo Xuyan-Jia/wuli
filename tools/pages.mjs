@@ -114,6 +114,16 @@ try{
     await phone.waitForFunction(()=>document.querySelector('.reveal').clientWidth<450);
     await phone.locator('[data-action=prev]').tap();
     await phone.waitForSelector('#mk-1-1-04[data-phase="1"]');
+    await phone.setViewportSize({width:820,height:368});
+    await phone.waitForFunction(()=>document.querySelector('.reveal').clientHeight===368);
+    await phone.locator('.page-jump').fill('9');
+    await phone.locator('.page-jump').press('Enter');
+    await phone.waitForSelector('#mk-1-1-09.present');
+    await phone.locator('[data-action=next]').tap();
+    await phone.waitForFunction(()=>getComputedStyle(document.querySelector('[data-action=next]')).backgroundColor==='rgba(0, 0, 0, 0)');
+    const stage=await phone.locator('.reveal').boundingBox();
+    const controls=await phone.locator('.presentation-toolbar').boundingBox();
+    assert(Math.abs(stage.y)<1 && stage.x+stage.width<=controls.x);
     await phone.close();
     console.log('Mobile rotation, fragment sync and braking animation passed');
     assert.deepEqual(bad,[]);
