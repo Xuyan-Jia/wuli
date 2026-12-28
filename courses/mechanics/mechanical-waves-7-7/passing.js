@@ -1,3 +1,4 @@
+import {bindBlood} from './blood.js';
 import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 import {bindRadial} from './radial.js';
 import {bindRoad} from './road.js';
@@ -11,6 +12,7 @@ createSlides().then(deck=>{
   bindDuet(deck);
   bindRoad(deck);
   bindRadial(deck);
+  bindBlood(deck);
   bindReceiver(deck);
   const page=document.getElementById('mw-7-7-01');
   const c=page.querySelector('canvas').getContext('2d');

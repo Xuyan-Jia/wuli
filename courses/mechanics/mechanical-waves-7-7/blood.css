@@ -1,0 +1,22 @@
+#mw-7-7-07{background:#081b24;color:#fff7df;font-family:"Noto Serif CJK SC",serif;--aqua:#86ebdc;--amber:#ffcf79}
+#mw-7-7-07 header{position:absolute;inset:39px 78px auto;display:flex;justify-content:space-between;color:var(--aqua);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-7-07 h2{position:absolute;left:74px;top:82px;font-size:62px;letter-spacing:2px}
+#mw-7-7-07 button{background:none;padding:0;border:none;color:inherit;font:inherit;cursor:pointer}
+#mw-7-7-07 canvas{position:absolute;left:35px;top:154px;width:860px;height:520px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-7-07 .blood-copy{position:absolute;top:193px;left:937px;width:647px;font-size:41px;text-align:left}
+#mw-7-7-07 .blood-copy p:first-child{color:var(--aqua);font:47px var(--r-main-font)}
+#mw-7-7-07 .blood-copy p+p{margin-top:28px}
+#mw-7-7-07 .blood-copy p:nth-child(n+3){color:var(--amber);font-size:43px;margin-top:34px}
+#mw-7-7-07 .blood-copy p:nth-child(n+4){margin-top:23px}
+#mw-7-7-07 .blood-copy label{display:block;margin:31px 0 20px}
+#mw-7-7-07 input{display:block;accent-color:var(--aqua);width:540px;height:44px;cursor:ew-resize;margin:12px 0}
+#mw-7-7-07 output{font:45px KaTeX_Main,serif;color:var(--amber)}
+#mw-7-7-07 button{color:var(--aqua);font:40px var(--r-main-font);border-bottom:2px solid currentColor;margin-top:22px}
+#mw-7-7-07 button:disabled{color:#becaca}
+#mw-7-7-07 .blood-foot{position:absolute;inset:685px 20px auto;text-align:center;font-size:41px;line-height:1.4}
+#mw-7-7-07 .blood-foot p+p{color:var(--amber);margin-top:14px}
+#mw-7-7-07 :is(.blood-copy,.blood-foot)>div{display:none}
+#mw-7-7-07[data-step="0"] :is(.blood-copy,.blood-foot)>div:first-child,
+#mw-7-7-07[data-step="1"] :is(.blood-copy,.blood-foot)>div:nth-child(2),
+#mw-7-7-07[data-step="2"] :is(.blood-copy,.blood-foot)>div:nth-child(3),
+#mw-7-7-07[data-step="3"] :is(.blood-copy,.blood-foot)>div:last-child{display:block}

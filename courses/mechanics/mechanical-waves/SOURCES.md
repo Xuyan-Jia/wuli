@@ -388,3 +388,9 @@
 精简讲义第 109–110 页。参考 [美国国家气象局径向速度图示](https://www.weather.gov/media/tbw/workouts/2022jan25_ww_radarSatellite.pdf#page=21)、[测速雷达演示](https://www.youtube.com/watch?v=DAwW7_nYG0c)、[VideoPhysics 模拟实验](https://videophysics.com/simulators) 与 [双站几何的频移表达式](https://etheses.bham.ac.uk/id/eprint/7831/1/Daniel17PhD.pdf#page=42) 的收发同址特例。以汽车为原点，朝向雷达为正，视线方向的投影即距离减小率。仅比较回波与发射频率的高低，不计车轮微多普勒或设备角度补偿。
 
 参考 [MoMA 康定斯基《Orange》教学图录](https://www.moma.org/momaorg/shared/pdfs/moma_learning/docs/MAI4_3.pdf#page=1) 的扇面、直线与圆弧关系。原创 Canvas 角度盘，角度可直接拖动或用滑块微调。无外部媒体依赖。
+
+### §7.7 P07 · 超声血流测速
+
+精简讲义第 111 页。参考 [NCBI 的双工超声原理](https://www.ncbi.nlm.nih.gov/books/NBK459266/)、[ASE 多普勒定量原理](https://anesthesia.bidmc.harvard.edu/ADEL/documents/echo/ASE%20Recommendations%20for%20Quantification%20of%20Doppler%20Echo%202001.pdf)、[夹角演示视频](https://www.youtube.com/watch?v=mKZx3IPZgpM) 与 [交互模拟](https://www.mysimulator.uk/medtech/medical-imaging-science-visualization/)。固定声束与血管轴夹角，正反向对比。示例数值用于演示一阶近似，非临床数据。
+
+参考 [NIGMS 红细胞扫描电镜图](https://www.nigms.nih.gov/image-gallery/1101) 的中央凹陷和 [David Goodsell《Blood》](https://pdb101.west.k8s.rcsb.org/sci-art/goodsell-gallery/blood) 的剖面构图。原创放大示意图，细胞尺寸、间距与声路不按比例。试听为回波与发射波的差频绝对值合成纯音，无外部媒体。
