@@ -334,3 +334,9 @@
 精简版第 88–89 页。参考 [UMD 驻波模拟](https://www.physics.umd.edu/perg/software/stwave.html)、[弦的驻波演示视频](https://www.youtube.com/watch?v=a5FeXj1BRyE)、[PhET 弦上的波](https://phet.colorado.edu/en/simulations/wave-on-a-string) 的暂停观察与时间控制。借鉴 [James Turrell《Breathing Light》](https://collections.lacma.org/object/163757) 的渐变光场，用冷暖色分辨两种能量，定量读数看厚度。原创 Canvas 离线绘制，无第三方媒体依赖。
 
 理想均匀弦，小斜率近似，沿用 P05 的波腹原点。按 2μA²ω² 归一化，弹性势能密度为 sin²(kx)cos²(ωt)，动能密度为 cos²(kx)sin²(ωt)。相邻波节和波腹之间的箭头只表示瞬时功率 −F y_x y_t 的方向。比较 T/8 和 3T/8 时相同的能量分布与相反的能流方向。
+
+## §7.6 P07 · 反射波反相，接点就一定不动吗？
+
+精简版第 90–92 页。参考 [Daniel Russell 的边界反射动画](https://www.acs.psu.edu/drussell/demos/reflect/reflect.html)、[弹簧反射与透射演示](https://www.youtube.com/watch?v=ocLGb28_8UQ)、[阻抗交互模拟](https://phys.libretexts.org/Courses/Joliet_Junior_College/Physics_110_-_by_Conceptual_Objective/17%3A_Conceptual_Objective_17/17.05%3A_Impedance_Simulation) 与 [Ben Laposky 的示波器艺术](https://digitalartmuseum.org/laposky/index.html)。以同一条垂线对齐各分量和接点位移，使用原创离线解析动画。
+
+张力相同，Z=μu，k₂/k₁=Z₂/Z₁。对比固定端及阻抗比 3、1/3、1。位移反射系数 r=(Z₁−Z₂)/(Z₁+Z₂)，透射位移系数为 1+r；有限正阻抗下功率比满足 r²+(Z₂/Z₁)(1+r)²=1。相位比较限于接点，反相并不保证完全抵消。
