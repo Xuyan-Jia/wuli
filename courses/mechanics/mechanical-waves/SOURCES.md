@@ -340,3 +340,9 @@
 精简版第 90–92 页。参考 [Daniel Russell 的边界反射动画](https://www.acs.psu.edu/drussell/demos/reflect/reflect.html)、[弹簧反射与透射演示](https://www.youtube.com/watch?v=ocLGb28_8UQ)、[阻抗交互模拟](https://phys.libretexts.org/Courses/Joliet_Junior_College/Physics_110_-_by_Conceptual_Objective/17%3A_Conceptual_Objective_17/17.05%3A_Impedance_Simulation) 与 [Ben Laposky 的示波器艺术](https://digitalartmuseum.org/laposky/index.html)。以同一条垂线对齐各分量和接点位移，使用原创离线解析动画。
 
 张力相同，Z=μu，k₂/k₁=Z₂/Z₁。对比固定端及阻抗比 3、1/3、1。位移反射系数 r=(Z₁−Z₂)/(Z₁+Z₂)，透射位移系数为 1+r；有限正阻抗下功率比满足 r²+(Z₂/Z₁)(1+r)²=1。相位比较限于接点，反相并不保证完全抵消。
+
+## §7.6 P08 · 右端相位超前，波节往哪边移？
+
+精简版第 93–95 页。参考 [Walter Fendt 驻波分解动画](https://www.walter-fendt.de/html5/phen/standingwavereflection_en.htm)、[Wolfram 横向驻波交互演示](https://demonstrations.wolfram.com/TransverseStandingWaves/)、[声驻波悬浮视频](https://www.youtube.com/watch?v=XpNbyfxxkWE) 与 [MoMA《The Machine》中的 Gabo 动态构成](https://assets.moma.org/documents/moma_catalogue_2776_300292931.pdf#page=108)。用同一周期的弦形叠出振动范围，跟踪一个位移波节；没有把声压波节直接当作弦的位移波节。全部图形由本地解析式绘制。
+
+取绳中点为原点，右端波源超前 φ。左右波分别经历 ℓ/2+x 与 ℓ/2−x 的路程。上图按行波相加，下图公式用和差化积。图示 ℓ=2λ，金点 x=λ/4−φ/(2k)。滑块比较不同恒定初相差的稳态，忽略反射和调相过渡。

@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="./regions.css">
 <link rel="stylesheet" href="./flux.css">
 <link rel="stylesheet" href="./joint.css">
+<link rel="stylesheet" href="./shift.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -137,6 +138,21 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">精简版第 90–92 页。均匀理想弦，小振幅横波，接点无质量。入射振幅 A，线密度 μ，波速 u，张力 F。以 B 为原点，入射、反射、透射位移分别为 A cos(ωt−k₁x)、rA cos(ωt+k₁x)、(1+r)A cos(ωt−k₂x)。由位移连续和横向力平衡得 Z₁(1−r)=Z₂(1+r)。负号等效于相位差 π，与能量损失无关。入射侧只有在全反射时才能形成纯驻波；Z₂ 趋零对应自由端，r 趋于 1。把时间拖到 T/4，此刻接点过零，能否凭这一帧判定它是波节？平面弹性波正入射的位移可类比，用单位面积阻抗 ρu。声压的反射系数符号相反。非磁性透明介质中光正入射时，电场从低折射率到高折射率反射有 π 相变。</aside>
+</section>
+
+<section id="mw-7-6-08" data-step="0" data-background-color="#090f20">
+<header><span>§ 7.6　驻波　 /　 双端激振</span><span>忽略反射　　\(k=\omega/u\)　　图取 \(\ell=2\lambda\)</span></header>
+<h2>右端相位超前，波节往哪边移？</h2>
+<canvas width="3040" height="840" aria-label="绳的中点为原点。两列波分别从左右两端发出，末步标记原来在四分之一波长处的波节。"></canvas>
+<div class="shift-tools"><button type="button">播放</button><label>时间<input type="range" min="0" max="200" value="0" aria-label="时间，单位为二百分之一周期"></label><output></output><label>右端超前<input type="range" min="0" max="180" value="90" aria-label="右端波源超前相位，单位为度"></label><output></output><button type="button">复位</button></div>
+<div class="shift-copy">
+<div><p>长为 \(\ell\) 的绳上，两端发出等振幅、同频率的波，波速均为 \(u\)。</p><p>左端波源　\(A\cos\omega t\)　　　　右端波源　\(A\cos(\omega t+\varphi)\)</p></div>
+<div><p>\(y_1=A\cos\!\left[\omega t-k(\ell/2+x)\right]\)</p><p>\(y_2=A\cos\!\left[\omega t-k(\ell/2-x)+\varphi\right]\)</p></div>
+<div><p>两列波相加，用和差化积把位置与时间分开。</p><p>\(y=2A\cos\!\left(kx+\dfrac{\varphi}{2}\right)\cos\!\left(\omega t-\dfrac{k\ell}{2}+\dfrac{\varphi}{2}\right)\)</p></div>
+<div><p>随 \(\varphi\) 增大，波节向左移。　\(x_{\mathrm{节}}=\dfrac{\lambda}{4}-\dfrac{\varphi}{2k}\)　（图中金点）</p><p>右端由同相变为超前 \(\pi\)，波节左移 \(\lambda/4\)，中点由波腹变为波节。</p></div>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">精简版第 93–95 页。两端给定的是各自发出的行波，忽略返回波的反射，比较两列波已重叠的稳态。第一步问两波抵达中点时谁超前；第二步用白线处的 x 核对两段路程之和。第三步注意振幅为位置因子绝对值，淡线为一个周期内的弦形。末步从 0° 拖至 180°，虚线标出初始波节，金点跟踪同一阶。波节满足 kx+φ/2=(m+1/2)π，m 为整数；每个波节都平移 −φ/(2k)。π/2 时左移 λ/8。每个滑块位置单独对应一组恒定相差的波源，不模拟调相瞬态。播放只推进时间，确认金点不随时间移动。</aside>
 </section>
 </div></div>
 <script type="module" src="./standing.js"></script>
