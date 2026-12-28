@@ -91,7 +91,7 @@ function detector(){
     }
     paint(ctx,shown,n);
     shown=n;
-    el('count').textContent=`双缝模拟　 /　 ${n.toLocaleString('en-US')} 个电子`;
+    el('count').textContent=`双缝模拟　 /　 ${String(n).replace(/(\d)(\d{3})$/, '$1,$2')} 个电子`;
     el('add').disabled=n>=15000;
   };
 }

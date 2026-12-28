@@ -241,9 +241,11 @@ export async function createSlides(options = {}) {
 
     if(import.meta.env.DEV||exporting)deck.on('slidechanged',refresh);
     else {
-        const style=document.createElement('style');
-        style.textContent=instant?'':'.reveal .slides>section:not(.present) *{animation-play-state:paused!important} .reveal.fade .slides>section{transition-duration:160ms}';
-        document.head.append(style);
+        if(!instant){
+            const style=document.createElement('style');
+            style.textContent='.reveal .slides>section:not(.present) *{animation-play-state:paused!important} .reveal.fade .slides>section{transition-duration:160ms}';
+            document.head.append(style);
+        }
         lessonNavigation(deck,sync);
     }
     window.addEventListener('resize', refresh);

@@ -19,6 +19,17 @@ function preparePanels(slide){
 }
 
 export function lessonNavigation(deck,sync){
+    // Keep only the incoming and outgoing slide laid out. CSS continues
+    // to hide those neighbors from the screen and from pointer input.
+    const phone=document.querySelector('.reveal.instant-navigation');
+    let neighbors=[];
+    function prepareNeighbors(slide){
+        if(!phone)return;
+        const pair=[slide.previousElementSibling,slide.nextElementSibling].filter(el=>el?.matches('section'));
+        for(const el of neighbors)if(!pair.includes(el))el.classList.remove('wuli-neighbor');
+        for(const el of pair)el.classList.add('wuli-neighbor');
+        neighbors=pair;
+    }
     const prepared=new WeakSet();
     let pending;
     const idle=window.requestIdleCallback
@@ -32,6 +43,7 @@ export function lessonNavigation(deck,sync){
         if(!current)return;
         pending=idle(()=>{
             if(current!==deck.getCurrentSlide())return;
+            prepareNeighbors(current);
             if(!prepared.has(current)){
                 preparePanels(current);
                 prepared.add(current);
