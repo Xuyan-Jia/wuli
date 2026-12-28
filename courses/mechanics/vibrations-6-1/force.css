@@ -21,16 +21,17 @@
 #mv-6-1-03 input{appearance:none;background:transparent;accent-color:#ffd287;cursor:pointer;flex:1;height:40px}
 #mv-6-1-03 input::-webkit-slider-runnable-track{background:#7699a2;height:6px;border-radius:3px}
 #mv-6-1-03 input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;background:#ffd287;border-radius:50%;margin-top:-10px}
-#mv-6-1-03 .fl-paper{position:absolute;inset:0 0 0 986px;padding:0 43px;background:#f7f2e6;color:#18363c}
+/* Stack the four derivations in one cell so KaTeX is laid out before the first tap. */
+#mv-6-1-03 .fl-paper{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;position:absolute;inset:0 0 0 986px;padding:0 43px;background:#f7f2e6;color:#18363c}
 #mv-6-1-03 .fl-top{font-size:28px;letter-spacing:1px;color:#53655d;border-bottom:2px solid #abb6ad;padding:54px 0 24px}
-#mv-6-1-03 .fl-text{display:none;margin-top:38px}
+#mv-6-1-03 .fl-text{grid-area:2 / 1;align-self:start;visibility:hidden;margin-top:38px}
 #mv-6-1-03 h2{font:600 46px/1.45 var(--song);margin-bottom:24px;color:#075d66}
 #mv-6-1-03 .fl-text p{font-size:40px;line-height:1.52;margin-top:20px}
 #mv-6-1-03 .fl-text .fl-math{font-size:42px;color:#9d3f23}
 #mv-6-1-03 .fl-text .fl-tip{border-left:5px solid #ac542d;padding-left:19px;margin-top:28px}
 #mv-6-1-03 .fl-data{position:absolute;left:43px;right:43px;top:746px;border-top:2px solid #abb6ad;padding-top:22px;font-size:31px}
 #mv-6-1-03[data-stage="0"] .fl-q,#mv-6-1-03[data-stage="1"] .fl-hooke,
-#mv-6-1-03[data-stage="2"] .fl-newton,#mv-6-1-03[data-stage="3"] .fl-sol{display:block}
+#mv-6-1-03[data-stage="2"] .fl-newton,#mv-6-1-03[data-stage="3"] .fl-sol{visibility:inherit}
 #mv-6-1-03 .fl-axis text,#mv-6-1-03 #fl-pull text{paint-order:stroke;stroke:#102e38;stroke-width:5px}
 #mv-6-1-03 .fl-axis text{font-size:33px}
 #mv-6-1-03 .fl-data{font-size:33px}
