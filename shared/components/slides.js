@@ -173,7 +173,7 @@ export async function createSlides(options = {}) {
     function refresh() {
         cancelAnimationFrame(frameRequest);
         frameRequest = requestAnimationFrame(() => {
-            deck.layout(); sync(); checkLayout();
+            deck.layout(); sync(); if(import.meta.env.DEV)checkLayout();
         });
     }
 
@@ -208,7 +208,30 @@ export async function createSlides(options = {}) {
     deck.on('fragmentshown', sync);
     deck.on('fragmenthidden', sync);
 
-    deck.on('slidechanged', refresh);
+    if(import.meta.env.DEV||exporting)deck.on('slidechanged',refresh);
+    else {
+        const style=document.createElement('style');
+        style.textContent='.reveal .slides>section:not(.present) *{animation-play-state:paused!important} .reveal.fade .slides>section{transition-duration:160ms}';
+        document.head.append(style);
+        function warmNext(){
+            sync();
+            const current=deck.getCurrentSlide();
+            const next=current?.nextElementSibling;
+            if(!next)return;
+            const warm=()=>{
+                if(current!==deck.getCurrentSlide())return;
+                for(const img of next.querySelectorAll('img[src]'))img.decode().catch(()=>{});
+                for(const el of next.querySelectorAll('h1,h2,h3,p')){
+                    const s=getComputedStyle(el);
+                    document.fonts.load(s.fontWeight+' '+s.fontSize+' '+s.fontFamily,el.textContent).catch(()=>{});
+                }
+            };
+            if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:800});
+            else setTimeout(warm,160);
+        }
+        deck.on('slidechanged',warmNext);
+        warmNext();
+    }
     window.addEventListener('resize', refresh);
     document.addEventListener('fullscreenchange', () => {
         const active = Boolean(document.fullscreenElement);
