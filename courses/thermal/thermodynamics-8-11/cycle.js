@@ -105,3 +105,6 @@ bindRoom(deck);
 
 import {bindTheorem} from "./theorem.js";
 bindTheorem(deck);
+
+import {bindCoda} from "./coda.js";
+bindCoda(deck);
