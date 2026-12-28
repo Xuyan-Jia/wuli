@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindJoint(deck){
   const page=document.getElementById('mw-7-6-07');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const [play,reset]=page.querySelectorAll('button'),time=page.querySelector('input');
   const [readout,clock]=page.querySelectorAll('output');
   const blue='#80deff',red='#ff897c',gold='#ffd180',paper='#fff8ec';

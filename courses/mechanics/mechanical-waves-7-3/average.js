@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindAverage(deck){
   const page=document.getElementById('mw-7-3-03');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const [play,reset]=page.querySelectorAll('button');
   const slider=page.querySelector('input'),out=page.querySelector('output');
   const ink='#fff9ef',mint='#91f7e2',gold='#ffd184';

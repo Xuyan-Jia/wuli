@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindModes(deck){
   const page=document.getElementById('mw-7-6-02');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const [play,reset]=page.querySelectorAll('button'),time=page.querySelector('input');
   const order=page.querySelector('select'),out=page.querySelector('output');
   const colors=['#82dfff','#ff9987','#ffda8d'],white='#fff8ec';

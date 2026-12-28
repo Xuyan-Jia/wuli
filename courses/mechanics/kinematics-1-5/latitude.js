@@ -1,3 +1,4 @@
+import {prepareArt,finishArt} from '../../../shared/components/prepare-art.js';
 import land from './land.js';
 
 const rad=Math.PI/180,omega=2*Math.PI/86400;
@@ -9,7 +10,7 @@ const cities=[['北京',40,116],['上海',31,121],['广州',23,113]];
 
 // Cache the inverse orthographic projection. Each frame shifts only the
 // longitude read from the offline land mask, leaving the illumination fixed.
-function globe(canvas){
+function* globe(canvas){
   const map=document.createElement('canvas');
   map.width=1440;map.height=720;
   const ctx=map.getContext('2d');
@@ -20,8 +21,9 @@ function globe(canvas){
   const start=new Int32Array(pixels.length).fill(-1),lon=new Uint16Array(pixels.length);
   const sea=new Uint32Array(pixels.length),earth=new Uint32Array(pixels.length);
   const rgba=new Uint8ClampedArray(4),packed=new Uint32Array(rgba.buffer);
-  function color(r,g,b){rgba.set([r,g,b,255]);return packed[0]}
+  function color(r,g,b){rgba[0]=r;rgba[1]=g;rgba[2]=b;rgba[3]=255;return packed[0]}
   for(let i=0;i<pixels.length;i++){
+    if(i%4096===0)yield;
     const x=(i%640-319.5)/320,y=(319.5-Math.floor(i/640))/320;
     if(x*x+y*y>=1)continue;
     const z=Math.sqrt(1-x*x-y*y);
@@ -31,8 +33,11 @@ function globe(canvas){
     sea[i]=color(4+6*light+55*edge,27+49*light+145*edge,66+94*light+169*edge);
     earth[i]=color(11+85*light+70*edge,63+130*light+135*edge,88+88*light+140*edge);
   }
+  let previous;
   return degrees=>{
     const shift=Math.round(degrees*4);
+    if(previous===shift)return;
+    previous=shift;
     for(let i=0;i<pixels.length;i++){
       if(start[i]<0)continue;
       const ix=start[i]+(lon[i]+shift+1440)%1440;
@@ -103,7 +108,7 @@ export function bindLatitude(deck){
     draw();
   }
   function pause(){cancelAnimationFrame(raf);raf=0;play.textContent='演示自转'}
-  function home(){pause();angle=0;paint(92);setLatitude(0)}
+  function home(){pause();angle=0;paint?.(92);setLatitude(0)}
   play.onclick=()=>{
     play.blur();
     if(raf)return pause();
@@ -111,7 +116,7 @@ export function bindLatitude(deck){
     play.textContent='暂停';
     function tick(now){
       angle=Math.max(0,(now-start)*0.03)%360;
-      paint(92-angle);draw();
+      paint?.(92-angle);draw();
       raf=requestAnimationFrame(tick);
     }
     raf=requestAnimationFrame(tick);
@@ -129,6 +134,10 @@ export function bindLatitude(deck){
       23:'对，广州离地轴最远，纬线圈最长。'
     }[b.dataset.city];
   });
+  const preparing=prepareArt(()=>globe(get('canvas')),render=>{
+    paint=render;
+    paint?.(92-(angle||0));
+  });
   function update(){
     pause();
     if(deck.getCurrentSlide()!==el)return;
@@ -137,8 +146,8 @@ export function bindLatitude(deck){
     el.querySelectorAll('.lt-story>div').forEach((node,i)=>node.hidden=i!==step);
     get('#lt-reply').textContent='';select('city',null);
     get('.lt-map svg').innerHTML=frame();
-    paint??=globe(get('canvas'));
-    angle=0;paint(92);
+    if(!paint && !preparing)paint=finishArt(globe(get('canvas')));
+    angle=0;paint?.(92);
     setLatitude(step===4?0:40);
   }
   for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,update);

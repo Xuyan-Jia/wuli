@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindBend(deck){
   const page=document.getElementById('mw-7-2-11');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const input=page.querySelector('input'),out=page.querySelector('output');
   const [space,time]=page.querySelectorAll('.be-read .be-sign');
   const mint='#8df5df',gold='#ffd28b',paper='#fff8ed',pink='#ffb0b0';

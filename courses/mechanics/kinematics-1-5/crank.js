@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 const ink='#15383e',red='#c94321',paper='#fff7e4',teal='#08716e';
 const O=662,Y=230,r=128,M=O-3*r;
 function geometry(degrees){
@@ -88,7 +89,7 @@ function diagram(c,angle,step){
 export function bindCrank(deck){
   const el=document.querySelector('#mk-1-5-08'),get=s=>el.querySelector(s);
   const c=get('canvas').getContext('2d'),slider=get('input'),play=get('.ck-play');
-  c.scale(2,2);
+  scaleCanvas(c);
   const [deg,pos]=el.querySelectorAll('output');
   const proof=get('.ck-proof'),check=get('.ck-check');
   let step=0,frame=0,last=0,phase=0;

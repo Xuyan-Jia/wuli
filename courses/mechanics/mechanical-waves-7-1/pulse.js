@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 import {bindScope} from './scope.js';
 import {bindElastic} from './elastic.js';
 import {bindStrings} from './strings.js';
@@ -20,7 +21,7 @@ const reset = slide.querySelector('#pulse-rewind');
 const anchor = 800, baseline = 330, amplitude = 225, halfWidth = 345;
 const stops = [0,500,1000];
 let frame = 0, step = 0, position = 0;
-ctx.scale(2,2);
+scaleCanvas(ctx);
 
 // Raised cosine with compact support. Apparent vertical displacement is magnified.
 // All fibers and the tracer use the same transverse displacement at fixed x.
@@ -44,22 +45,22 @@ function glow(x,y,r,color){
 }
 function curve(center){
   const p=new Path2D();
-  for(let x=-4;x<=1604;x+=2)p.lineTo(x,height(x,center));
+  for(let x=-4;x<=1604;x+=4)p.lineTo(x,height(x,center));
   return p;
 }
 function cord(center){
   const p=curve(center);
   for(const [color,width] of [['#68edf008',78],['#68edf00c',46],['#68edf018',30],['#061824',24],['#5298a3',21],['#a9dad4',16]])line(p,color,width);
   // Three twisted strands, with a narrow highlight on each raised ridge.
+  const strand=new Path2D();
   for(let x=-16;x<1620;x+=12){
-    const strand=new Path2D();
-    for(let i=-10;i<=10;i++){
-      const a=x-i*.65;
-      strand.lineTo(a,height(a,center)+i);
+    for(let i=-10;i<=10;i+=5){
+      const a=x-i*.65, b=height(a,center)+i;
+      if(i===-10)strand.moveTo(a,b);else strand.lineTo(a,b);
     }
-    line(strand,'#1b5365',4);
-    ctx.save();ctx.translate(3,0);line(strand,'#f0ffef',2);ctx.restore();
   }
+  line(strand,'#1b5365',4);
+  ctx.save();ctx.translate(3,0);line(strand,'#f0ffef',2);ctx.restore();
   ctx.save();
   ctx.translate(0,-6);line(p,'#f4ffef99',4);
   ctx.translate(0,13);line(p,'#09364baa',6);
@@ -76,6 +77,9 @@ function marker(y){
   ctx.beginPath();ctx.arc(0,0,29,0,Math.PI*2);ctx.strokeStyle='#ffcf80';ctx.stroke();
   ctx.restore();
 }
+const historyLines=[380,800].map(x=>[x,curve(x)]);
+const grid=new Path2D();
+for(let x=32;x<1600;x+=32)for(let y=42;y<400;y+=32)grid.rect(x,y,2,2);
 function render(value){
   position=value;
   const center=380+value*.84;
@@ -84,19 +88,17 @@ function render(value){
   ctx.clearRect(0,0,1600,450);
   ctx.save();ctx.translate(center,160);ctx.scale(2.2,1);glow(0,0,158,'#0d777c70');ctx.restore();
   slide.classList.toggle('has-history',value>40);
-  for(let x=32;x<1600;x+=32)for(let y=42;y<400;y+=32){
-    ctx.fillStyle='#a7cfd13b';ctx.fillRect(x,y,2,2);
-  }
+  ctx.fillStyle='#a7cfd13b';ctx.fill(grid);
   const y=height(anchor,center);
   ctx.setLineDash([7,9]);
   segment(anchor,64,anchor,376,'#ffce80cf',2);
   segment(0,baseline,1600,baseline,'#c9f6f584',2);
   ctx.setLineDash([]);
-  for(const old of [380,800]){
+  for(const [old,trace] of historyLines){
     if(center<=old+33.6)continue;
     ctx.save();
     ctx.globalAlpha=Math.min(1,(center-old-33.6)/125);
-    line(curve(old),'#75b4b9',3);
+    line(trace,'#75b4b9',3);
     ctx.restore();
   }
   // A short arrow moves with the crest, while the particle stays on its guide.

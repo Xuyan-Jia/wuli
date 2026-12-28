@@ -1,10 +1,12 @@
+import {prepareArt,finishArt} from '../../../shared/components/prepare-art.js';
 const el=id=>document.getElementById('alt-'+id);
 
 // Seeded cloud bands and a grazing light over the illustrated horizon.
-function paintEarth(){
+function* paintEarth(){
   let seed=71;
   const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
-  const map=Float32Array.from({length:65536},random);
+  const map=new Float32Array(65536);
+  for(let i=0;i<map.length;i++)map[i]=random();
   const at=(x,y)=>map[(x&255)+256*(y&255)];
   function noise(x,y){
     const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j;
@@ -15,37 +17,40 @@ function paintEarth(){
     const canvas=el(name),ctx=canvas.getContext('2d');
     const {width:w,height:h}=canvas;
     const image=ctx.createImageData(w,h);
-    for(let j=0;j<h;j++)for(let i=0;i<w;i++){
-      const x=(i-w/2)/250,y=(j-250)/250;
-      const z=Math.sqrt(Math.max(0,1-x*x-y*y));
-      const depth=sky?j-328-(i-605)**2/5400:250*(1-Math.hypot(x,y));
-      if(!sky&&depth<0)continue;
-      const sun=sky?Math.exp(-((i-615)**2/42000+(j-330)**2/2300)):0;
-      const k=4*(j*w+i);
-      let red,green,blue;
-      if(depth<0){
-        const haze=Math.exp(depth/23);
-        const line=Math.exp(depth/5);
-        red=3+10*haze+160*line;
-        green=12+105*haze+130*line;
-        blue=29+196*haze+80*line;
-      }else{
-        const u=sky?i/73:Math.atan2(x,z)*4;
-        const v=sky?Math.sqrt(depth)*1.15:y*5;
-        const swirl=v+.86*Math.sin(u+.45*v)+noise(u,v);
-        const land=noise(u*.64,swirl*.71)+.22*noise(u*2,v*2)>.73;
-        const f=noise(u*2,swirl*2)*.48+noise(u*7,v*7)*.25+noise(u*19,v*21)*.17+random()*.1;
-        const cloud=Math.min(1,Math.max(0,(f-.45)*3.45));
-        const light=sky?Math.exp(-depth/165):.13+.91*Math.max(0,.74*z-.56*x-.37*y);
-        const rim=Math.exp(-depth/(sky?27:7));
-        red=4+light*((land?55:5)+cloud*158)+rim*139;
-        green=15+light*((land?106:76)+cloud*132)+rim*148;
-        blue=29+light*((land?102:150)+cloud*96)+rim*122;
+    for(let j=0;j<h;j++){
+      if(j%4===0)yield;
+      for(let i=0;i<w;i++){
+        const x=(i-w/2)/250,y=(j-250)/250;
+        const z=Math.sqrt(Math.max(0,1-x*x-y*y));
+        const depth=sky?j-328-(i-605)**2/5400:250*(1-Math.hypot(x,y));
+        if(!sky&&depth<0)continue;
+        const sun=sky?Math.exp(-((i-615)**2/42000+(j-330)**2/2300)):0;
+        const k=4*(j*w+i);
+        let red,green,blue;
+        if(depth<0){
+          const haze=Math.exp(depth/23);
+          const line=Math.exp(depth/5);
+          red=3+10*haze+160*line;
+          green=12+105*haze+130*line;
+          blue=29+196*haze+80*line;
+        }else{
+          const u=sky?i/73:Math.atan2(x,z)*4;
+          const v=sky?Math.sqrt(depth)*1.15:y*5;
+          const swirl=v+.86*Math.sin(u+.45*v)+noise(u,v);
+          const land=noise(u*.64,swirl*.71)+.22*noise(u*2,v*2)>.73;
+          const f=noise(u*2,swirl*2)*.48+noise(u*7,v*7)*.25+noise(u*19,v*21)*.17+random()*.1;
+          const cloud=Math.min(1,Math.max(0,(f-.45)*3.45));
+          const light=sky?Math.exp(-depth/165):.13+.91*Math.max(0,.74*z-.56*x-.37*y);
+          const rim=Math.exp(-depth/(sky?27:7));
+          red=4+light*((land?55:5)+cloud*158)+rim*139;
+          green=15+light*((land?106:76)+cloud*132)+rim*148;
+          blue=29+light*((land?102:150)+cloud*96)+rim*122;
+        }
+        image.data[k]=red+sun*420;
+        image.data[k+1]=green+sun*200;
+        image.data[k+2]=blue+sun*80;
+        image.data[k+3]=255;
       }
-      image.data[k]=red+sun*420;
-      image.data[k+1]=green+sun*200;
-      image.data[k+2]=blue+sun*80;
-      image.data[k+3]=255;
     }
     ctx.putImageData(image,0,0);
     if(sky){
@@ -63,7 +68,7 @@ export function bindAltitude(deck){
   const slider=el('slider');
   const votes=lab.querySelectorAll('.alt-vote button');
   const presets=lab.querySelectorAll('.alt-controls button');
-  let painted=false;
+  let painted=prepareArt(paintEarth);
   const R=6370,g0=9.8;
   const ratio=u=>1/(1+u)**2;
   const X=u=>115+540*u,Y=p=>705-540*p;
@@ -106,7 +111,7 @@ export function bindAltitude(deck){
   slider.onpointerup=()=>slider.blur();
   function sync(){
     if(deck.getCurrentSlide()!==slide)return;
-    if(!painted){paintEarth();painted=true;}
+    if(!painted){finishArt(paintEarth());painted=true;}
     const step=slide.querySelectorAll('.fragment.visible').length;
     lab.dataset.step=step;
     if(!step)vote(-1);

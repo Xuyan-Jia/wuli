@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindLayer(deck){
   const page=document.querySelector('#mw-7-3-02');
   const ctx=page.querySelector('canvas').getContext('2d');
-  ctx.scale(2,2);
+  scaleCanvas(ctx);
   const [play,reset]=page.querySelectorAll('button');
   const slider=page.querySelector('input'),out=page.querySelector('output');
   const ice='#99f1e5',gold='#ffcb77';

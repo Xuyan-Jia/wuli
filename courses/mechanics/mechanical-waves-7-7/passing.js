@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 import {bindRoad} from './road.js';
 import {bindDuet} from './duet.js';
 import {bindSource} from './source.js';
@@ -11,7 +12,7 @@ createSlides().then(deck=>{
   bindReceiver(deck);
   const page=document.getElementById('mw-7-7-01');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const ears=[...page.querySelectorAll('.ears77 button')];
   const [play,reset]=page.querySelectorAll('.controls77 button');
   const [clock,speed]=page.querySelectorAll('input');

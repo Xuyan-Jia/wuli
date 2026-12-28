@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindAxis(deck){
   const page=document.getElementById('mw-7-2-10');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const input=page.querySelector('input'),out=page.querySelector('output');
   const [flip,reset]=page.querySelectorAll('button');
   const mint='#8df5de',gold='#ffd18b',paper='#fff8e9',pink='#ffc1bf';

@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindTrace(deck){
   const page=document.getElementById('mw-7-2-04');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const [play,reset]=page.querySelectorAll('button');
   const slider=page.querySelector('input'),out=page.querySelector('output');
   const gold='#ffd187',mint='#90f5e0',paper='#fff9ee',axis='#a4bfcb';

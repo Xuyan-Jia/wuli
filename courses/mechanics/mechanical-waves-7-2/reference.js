@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindReference(deck){
   const page=document.getElementById('mw-7-2-08');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const input=page.querySelector('input'),out=page.querySelector('output');
   const gold='#ffd18c',mint='#91f7e2',paper='#fff9ec',grid='#85b8ce';
   const X=1000,L=800,O=X-L/4,H=210,A=104,C=264,R=118,tau=2*Math.PI;
