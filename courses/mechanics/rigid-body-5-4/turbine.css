@@ -1,0 +1,19 @@
+#rb-5-4-24{background:#061e32;color:#fff3d7;font:41px/1.55 'Zhuque Fangsong','Noto Serif CJK SC',serif;--aqua:#6ff9ec;--copper:#ffaf60}
+#rb-5-4-24 :is(h2,svg,p,#tb-turn,#tb-spin){position:absolute;margin:0}
+#tb-title{left:66px;top:39px;font:600 60px/1.35 'Zhuque Fangsong',serif}
+#rb-5-4-24 #tb-art{left:44px;top:134px;width:848px;height:631px;max-width:none;max-height:none}
+#tb-art text{font:italic 47px KaTeX_Main,serif;stroke:#061e32;stroke-width:6;paint-order:stroke}
+#tb-art text.tb-cn{font:37px 'Zhuque Fangsong',serif;fill:#fff3d7}
+#rb-5-4-24 p{left:935px;width:650px;top:238px}
+#rb-5-4-24 p.tb-h{top:141px;font-size:47px;color:var(--copper)}
+#rb-5-4-24 p.tb-eq{top:452px;font-size:44px;color:var(--aqua)}
+#rb-5-4-24 p.tb-q{top:590px}
+#rb-5-4-24 .tb-a .tb-q{top:515px;font-size:45px;color:var(--aqua)}
+#rb-5-4-24 p.tb-foot{top:775px;left:50px;width:1500px;text-align:center;border-top:2px solid #476580;padding-top:15px;font-size:38px}
+#tb-turn,#tb-spin{display:flex;gap:19px;left:935px;top:250px}
+#tb-spin{top:357px}
+#rb-5-4-24 button{border-radius:5px;border:2px solid currentColor;padding:5px 18px;font:39px/1.52 'Zhuque Fangsong',serif;cursor:pointer;color:var(--aqua);background:none}
+#rb-5-4-24 button[aria-pressed=true]{color:#061e32;background:var(--aqua)}
+#rb-5-4-24 #tb-result{top:479px;font-size:44px;color:var(--copper)}
+.tb-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-4-24:not([data-step="0"]) .tb-a,#rb-5-4-24:not([data-step="1"]) .tb-b,#rb-5-4-24:not([data-step="2"]) .tb-c,#rb-5-4-24:not([data-step="3"]) .tb-d,#rb-5-4-24:not([data-step="4"]) .tb-e{display:none}

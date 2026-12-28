@@ -134,3 +134,9 @@
 - 对应配套课件第 132 页。参考 [伊利诺伊大学 Physics Van 关于骑车内倾的讨论](https://van.physics.illinois.edu/ask/listing/14948)、[Cycling Canada 公路骑行教学手册](https://cyclingcanada.ca/wp-content/uploads/2014/11/EN_Road-Skills-and-Tactics_Final.pdf#page=140) 和 [双质量滑板自行车实验视频](https://www.youtube.com/watch?v=YdtE3aIUhbU)。区分过弯的横向受力与自行车的自稳定性，后者不在本页推导范围内。
 - 构图取意于 [Poster House 装饰艺术海报图录中的 Cycles Brilliant](https://posterhouse.org/wp-content/uploads/2023/04/PH_Exh_Deco_Archive-1.pdf#page=5)。山脊、弯道、背视骑手及受力图均为原创 SVG，未嵌入第三方素材。
 - 图中车身姿态按 PC 与竖直线的夹角旋转。直立对比时同一比例缩短全部力箭头，防止共线箭头重叠。末步按所需静摩擦力作图，超过极限后不模拟打滑轨迹。参数仅供课堂建模。
+
+## P24 · 轮船转向时的轴承载荷
+
+- 对应配套课件第 133 页船舶案例。参照 [MRCET 机械动力学讲义](https://mrcet.com/downloads/digital_notes/ME/II%20year/Dynamics%20of%20Machinery.pdf#page=30)、[船舶回转效应教学视频](https://www.youtube.com/watch?v=esrF3MY5c8o) 与 [Gyroscopic Precession Lab](https://www.azrscorp.com/quickfix/simulations/gyroscope-precession-lab/)，将左右转、直航与两种转子自转方向组合成六种可比较的工况。
+- 造型参考 [格林尼治皇家博物馆 Parsons 船用汽轮机转子](https://www.rmg.co.uk/collections/objects/rmgc-object-534219) 与 [索菲亚王后博物馆收藏的 Cassandre 海报 Normandie](https://www.museoreinasofia.es/en/collections/artwork/normandie/)。原创 SVG 示意，不按实船比例，未复制馆藏图像。
+- 船首为 x 正向，左舷为 y 正向，竖直向上为 z 正向。左转且自转角动量向前时，转子所受力矩指向左舷。轴承对转子施加前下后上的力偶，转子对轴承施加前上后下的力偶。俯视图始终以船首向右展示瞬时方向，各类矢量采用独立比例。

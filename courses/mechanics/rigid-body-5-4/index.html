@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="./despin.css">
   <link rel="stylesheet" href="./gyro.css">
   <link rel="stylesheet" href="./bend.css">
+  <link rel="stylesheet" href="./turbine.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -1011,7 +1012,7 @@
     <p id="ft-legend">两个角速度，取同一参考系</p>
     <p id="ft-terms">\(\Omega\)　车身的俯仰角速度<br>\(\omega\)　后轮相对地面的角速度</p>
     <p id="ft-eqn">\(\Delta\Omega=-\dfrac I J\,\Delta\omega\)</p>
-    <p id="ft-cap4">\(I\) 为后轮自转惯量。\(J\) 包含人车俯仰时两轮轮心绕质心运动的贡献。</p>
+    <p id="ft-cap4">\(I\) 为后轮绕自转轴的转动惯量。\(J\) 包含人车俯仰时两轮轮心绕质心运动的贡献。</p>
   </div>
   <div class="ft-e">
     <div id="ft-controls" data-no-advance>
@@ -1022,7 +1023,7 @@
     <p id="ft-hint">青色虚线为质心轨迹</p>
   </div>
   <div class="ft-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
-  <aside class="notes">侧视理想模型，逆时针为正。重力场均匀，忽略空气力矩，骑手和车架固定，略去发动机内部转件的角动量变化。以质心为矩心，前轮无轴向驱动力矩，自转角速度在地面系中恒定。J 为锁定两轮时整车对质心的俯仰惯量扣除两个轮的自转惯量。后轮角速度按相对地面的转向取正负。驱动通过内力矩交换角动量，不能改变质心的轨迹。末幕三组模型的初始条件完全一致，以四分之一速度慢放，车身放大示意，不模拟落地。加速使车头相对原运动趋势上抬，实际结果还取决于初始俯仰角速度和作用时间。仅作物理分析。</aside>
+  <aside class="notes">侧视理想模型，逆时针为正。重力场均匀，忽略空气力矩，骑手和车架固定，略去发动机内部转件的角动量变化。以质心为矩心，前轮无轴向驱动力矩，自转角速度在地面系中恒定。J 为锁定两轮时整车对质心的俯仰惯量扣除两个轮的绕自转轴的转动惯量。后轮角速度按相对地面的转向取正负。驱动通过内力矩交换角动量，不能改变质心的轨迹。末幕三组模型的初始条件完全一致，以四分之一速度慢放，车身放大示意，不模拟落地。加速使车头相对原运动趋势上抬，实际结果还取决于初始俯仰角速度和作用时间。仅作物理分析。</aside>
 </section>
 <section class="cover" id="rb-5-4-14" data-step="0" data-background-color="#f6f1e2">
   <svg id="du-stage" viewBox="0 0 1600 900" aria-label="左侧滑块向右加速，右侧飞轮逆时针加速。两者各自从静止开始运动。">
@@ -1742,6 +1743,105 @@
   <p id="bk-note">单点接触模型，忽略风阻和车轮回转效应。</p>
   <div class="bk-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">对应原课件第132页。图为弯道横截面，骑手背向观察者，圆心在右。采用窄轮、质心随车身内倾的单轨模型，R 指质心轨迹半径。不计滚动阻力、驱动与制动。对质心的侧倾力矩近似平衡。车轮角动量随转向改变，实际会有额外力矩，这里只求主要效应。第三步先比较直立时的力矩，再让学生指出合力应经过哪里。末步超过极限时只画所需的力与倾角，不能维持这一圆周运动。</aside>
+</section>
+<section class="cover" id="rb-5-4-24" data-step="0" data-background-color="#061e32">
+  <h2 id="tb-title">轮船转弯，轴承为何承受额外的力？</h2>
+  <svg id="tb-art" viewBox="0 0 860 640" role="img" aria-label="上图俯视轮船，船首在右。下图从右舷看纵向涡轮转子和前后轴承。">
+    <defs>
+      <linearGradient id="tb-water" x2="0" y2="1"><stop stop-color="#092b41"/><stop offset="0.6" stop-color="#10536a"/><stop offset="1" stop-color="#092b41"/></linearGradient>
+      <linearGradient id="tb-metal" x2="0" y2="1"><stop stop-color="#457388"/><stop offset=".19" stop-color="#d3f3ee"/><stop offset=".32" stop-color="#6895a5"/><stop offset=".58" stop-color="#19405a"/><stop offset=".9" stop-color="#0a2136"/><stop offset="1" stop-color="#568697"/></linearGradient>
+      <linearGradient id="tb-brass" x2="0" y2="1"><stop stop-color="#be692f"/><stop offset=".2" stop-color="#ffdfa0"/><stop offset=".48" stop-color="#d68245"/><stop offset=".8" stop-color="#643627"/><stop offset="1" stop-color="#db8445"/></linearGradient>
+      <pattern id="tb-wave" width="116" height="29" patternUnits="userSpaceOnUse"><path d="M0 6h58m16 0h13M29 22h66" stroke="#a4eede" stroke-width="2" opacity=".13"/></pattern>
+      <g id="tb-bearing">
+        <path d="M-55 68H55L42 48V-35L25-53H-25L-42-35V48Z" fill="#29526b" stroke="#b2d7d9" stroke-width="3"/>
+        <rect x="-44" y="-32" width="88" height="65" rx="9" fill="url(#tb-brass)"/>
+        <path d="M-52 48H52M-58 68H58" stroke="#88b2bf" stroke-width="6"/>
+        <path d="M-23-42H23M-29 40H29" stroke="#081d31" stroke-dasharray="7 8" stroke-width="8"/>
+      </g>
+      <marker id="tb-white" markerWidth="20" markerHeight="18" refX="19" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L20 9 0 18Z" fill="#fff1cb"/></marker>
+      <marker id="tb-blue" markerWidth="25" markerHeight="22" refX="24" refY="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L25 11 0 22Z" fill="#6ff9ec"/></marker>
+      <marker id="tb-orange" markerWidth="25" markerHeight="22" refX="24" refY="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L25 11 0 22Z" fill="#ffaf60"/></marker>
+    </defs>
+    <rect width="860" height="309" fill="url(#tb-water)"/>
+    <rect width="860" height="309" fill="url(#tb-wave)"/>
+    <path id="tb-turnarc" d="M565 80Q670 77 710 22" fill="none" stroke="#fff1cb" stroke-width="4" marker-end="url(#tb-white)"/>
+    <g id="tb-wake" fill="none" stroke="#b1eee4">
+      <path d="M0 107Q63 140 156 151M0 179Q57 185 152 169" stroke-width="10" opacity=".5"/>
+      <path d="M0 142Q76 161 164 159M0 91Q63 132 177 146M0 206Q72 211 175 184" stroke-width="4" opacity=".72"/>
+    </g>
+    <g transform="translate(0 160)">
+      <path d="M56-110L598-61Q738-54 810 0Q732 57 604 64L66 112" fill="none" stroke="#a7eee5" stroke-width="4" opacity=".48"/>
+      <path d="M84-88L599-57Q746-51 790 0Q730 57 585 56L84 88" fill="#9de7dc" opacity=".21"/>
+      <path d="M133-42Q96 0 133 42L578 51Q716 45 795 0Q719-45 578-51Z" fill="#102033" stroke="#ffe0aa" stroke-width="4"/>
+      <path d="M148-31Q116 0 148 31L595 42Q683 37 763 0Q683-37 595-42Z" fill="#ca754d"/>
+      <rect x="209" y="-35" width="418" height="70" rx="28" fill="#ffebbc"/>
+      <rect x="254" y="-27" width="342" height="54" rx="18" fill="#6e9293"/>
+      <path d="M590-39H621L650 0 621 39H590Z" fill="#ffebbc" stroke="#143148" stroke-width="4"/>
+      <path d="M179-27V27M687-18V18" stroke="#132d41" stroke-width="9"/>
+      <g id="tb-stacks"></g>
+    </g>
+    <g stroke-width="9" fill="none">
+      <path id="tb-L" stroke="#6ff9ec" marker-end="url(#tb-blue)"/>
+      <path id="tb-M" stroke="#ffaf60" marker-end="url(#tb-orange)"/>
+    </g>
+    <circle cx="430" cy="160" r="8" fill="#fff3cd" stroke="#09243b" stroke-width="3"/>
+    <text id="tb-Llabel" y="133" fill="#6ff9ec">L</text>
+    <text id="tb-Mlabel" x="459" fill="#ffaf60">M</text>
+    <text class="tb-cn" x="25" y="48">俯视</text>
+    <text class="tb-cn" x="671" y="286">船首 →</text>
+    <g transform="translate(430 468)">
+      <path d="M-364 90H364M-333 103H333" stroke="#406680" stroke-width="3"/>
+      <path d="M-352-20H352V20H-352Z" fill="url(#tb-metal)" stroke="#87bec6" stroke-width="2"/>
+      <use href="#tb-bearing" x="-272"/><use href="#tb-bearing" x="272"/>
+      <rect x="-210" y="-46" width="420" height="92" rx="12" fill="url(#tb-metal)"/>
+      <g id="tb-blades"></g>
+      <path d="M-367 0H367" stroke="#92cad0" stroke-width="2" stroke-dasharray="20 6 3 6"/>
+      <path d="M-272 140v11h544v-11" stroke="#88aeb9" fill="none" stroke-width="3"/>
+      <rect x="-27" y="128" width="54" height="44" fill="#061e32"/>
+      <text x="-12" y="162" fill="#fff2ce">d</text>
+      <g id="tb-forces" fill="none" stroke-width="10"><path id="tb-rear"/><path id="tb-front"/></g>
+    </g>
+    <text class="tb-cn" x="18" y="367">侧视</text>
+    <text class="tb-cn" x="11" y="486">后</text>
+    <text class="tb-cn" x="811" y="486">前</text>
+  </svg>
+  <div class="tb-a">
+    <p class="tb-h">转速不变，角动量变吗？</p>
+    <p>涡轮转轴沿船身纵向安装。<br>转子高速自转，角动量 \(\vec L\)<br>指向船首。</p>
+    <p class="tb-q">船向左转，转轴也跟着转。<br>谁给了转子这个力矩？</p>
+    <p class="tb-foot">上图从船顶往下看，下图从右舷看。两幅图中，船首都在右边。</p>
+  </div>
+  <div class="tb-b">
+    <p class="tb-h">转轴随船进动</p>
+    <p>船以角速度 \(\vec\Omega\) 左转，<br>\(\vec L\) 的大小不变，矢端向左舷移动。</p>
+    <p class="tb-eq">\(\vec M=\dfrac{\mathrm d\vec L}{\mathrm dt}=\vec\Omega\times\vec L\)</p>
+    <p class="tb-q">转子所受的力矩指向左舷，<br>在俯视图中指向上方。</p>
+    <p class="tb-foot">青色箭头表示自转角动量，橙色箭头表示改变它方向所需的力矩。</p>
+  </div>
+  <div class="tb-c">
+    <p class="tb-h">轴承怎样推转子？</p>
+    <p>后轴承向上推，前轴承向下压。<br>两力大小相等，方向相反，<br>构成力偶。</p>
+    <p class="tb-eq">\(Fd=M=\Omega L\)</p>
+    <p class="tb-q">侧视图中，力偶使转子有<br>顺时针转动的趋势。</p>
+    <p class="tb-foot">橙色箭头画在转子上。这里只考虑回转效应引起的附加力，\(d\) 是两轴承间距。</p>
+  </div>
+  <div class="tb-d">
+    <p class="tb-h">换个研究对象，看轴承</p>
+    <p>根据牛顿第三定律，<br>转子向下压后轴承，<br>向上推前轴承。</p>
+    <p class="tb-eq">\(F=\dfrac{J\omega\Omega}{d}\)</p>
+    <p class="tb-q">转向越快，附加力越大。</p>
+    <p class="tb-foot">青色竖箭头表示附加力。\(J\) 为绕自转轴的转动惯量，\(\omega\) 为自转角速度大小。</p>
+  </div>
+  <div class="tb-e">
+    <p class="tb-h">怎样让这对力反向？</p>
+    <div id="tb-turn" data-no-advance><button>左转</button><button>直航</button><button>右转</button></div>
+    <div id="tb-spin" data-no-advance><button>角动量向前</button><button>角动量向后</button></div>
+    <p id="tb-result"></p>
+    <p class="tb-q">若转弯和自转的方向<br>同时反过来，结果会怎样？</p>
+    <p class="tb-foot">俯视图看转子所受的力矩，侧视图看轴承受到的附加力。直航时，回转力矩为零。</p>
+  </div>
+  <div class="tb-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">对应原课件第133页的轮船案例。以船首、左舷、竖直向上为右手系。转子自转角动量远大于进动角动量，船体水平匀速转弯。对转子质心取矩，忽略俯仰、横摇及其他附加载荷。转子所需力矩指向左舷，在右舷侧视图里指入屏幕。轴承对转子的力偶与转子对船体的反作用力偶方向相反。公式用大小，最后一步用方向组合验证叉乘的符号。直航仍有重力等常规载荷。可回扣陀螺一页，比较给定力矩求进动与给定进动求力矩。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>
