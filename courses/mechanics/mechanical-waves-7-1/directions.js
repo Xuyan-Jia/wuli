@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindDirections(deck){
   const slide=document.getElementById('mw-7-1-03');
   const ctx=slide.querySelector('canvas').getContext('2d');
@@ -12,7 +13,7 @@ export function bindDirections(deck){
   const mid=615, period=480, tau=2*Math.PI;
   const gold='#ffd38a';
   let step=0, raf=0, frame=0;
-  ctx.scale(2,2);
+  scaleCanvas(ctx);
   function path(points,ink,width){
     ctx.beginPath();
     for(const [x,y] of points)ctx.lineTo(x,y);
@@ -48,21 +49,22 @@ export function bindDirections(deck){
     ctx.setLineDash([]);
     // Continuous shading avoids interference fringes when scaled down.
     const cord=[];
-    for(let X=0;X<=1230;X+=2)cord.push([X,y(X)]);
+    for(let X=0;X<=1230;X+=5)cord.push([X,y(X)]);
     for(const [dy,width,ink] of [[0,22,'#266276'],[-2,17,'#429ca7'],[-5,9,'#75c8c5'],[-6,3,'#c3faf0']]){
       ctx.save();ctx.translate(0,dy);path(cord,ink,width);ctx.restore();
     }
     // One continuous helix, viewed slightly obliquely. The marker is on its front.
     for(const side of [-1,1]){
-      const points=[];
+      ctx.beginPath();
       for(let j=-42;j<=42;j++){
-        points.length=0;
-        for(let k=-16;k<=16;k++){
+        for(let k=-16;k<=16;k+=2){
           const a=k*tau/64+(side===1?0:Math.PI);
-          points.push([x(mid+16*(j+a/tau))+9*Math.cos(a)-9,345+53*Math.sin(a)]);
+          const u=x(mid+16*(j+a/tau))+9*Math.cos(a)-9,v=345+53*Math.sin(a);
+          if(k===-16)ctx.moveTo(u,v);else ctx.lineTo(u,v);
         }
-        path(points,side===1?'#97e5de':'#35798a',side===1?3.7:2.5);
       }
+      ctx.strokeStyle=side===1?'#97e5de':'#35798a';
+      ctx.lineWidth=side===1?3.7:2.5;ctx.stroke();
     }
     if(step){
       axis(mid,116,Math.PI/2,99);

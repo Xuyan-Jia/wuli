@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 import { bindShell } from './shell.js';
 import { bindBend } from './bend.js';
 import { bindAxis } from './axis.js';
@@ -13,7 +14,7 @@ import {createSlides} from '../../../shared/components/slides.js';
 
 const slide=document.getElementById('mw-7-2-01');
 const ctx=slide.querySelector('canvas').getContext('2d');
-ctx.scale(2,2);
+scaleCanvas(ctx);
 document.fonts.load('50px KaTeX_Math').then(()=>draw(+time.value));
 const play=slide.querySelector('#pl-play'),move=slide.querySelector('#pl-move');
 const time=slide.querySelector('input'),out=slide.querySelector('output');

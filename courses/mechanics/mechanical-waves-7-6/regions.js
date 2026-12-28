@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindRegions(deck){
   const page=document.getElementById('mw-7-6-05');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const [play,reset]=page.querySelectorAll('button'),[time,pos]=page.querySelectorAll('input');
   const [clock,where,result]=page.querySelectorAll('output');
   const X=x=>748+880*x,Y=199,blue='#82dfff',coral='#ff9987',gold='#ffda8d',paper='#fff8ec';

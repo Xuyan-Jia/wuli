@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindCrest(deck){
   const page=document.getElementById('mw-7-2-06');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const [play,reset]=page.querySelectorAll('button');
   const input=page.querySelector('input'),out=page.querySelector('output');
   const gold='#ffd287',red='#ff9e90',mint='#8cfae6',white='#fff9ed';

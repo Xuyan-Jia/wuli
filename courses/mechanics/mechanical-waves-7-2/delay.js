@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindDelay(deck){
   const slide=document.getElementById('mw-7-2-02');
   const ctx=slide.querySelector('canvas').getContext('2d');
-  ctx.scale(2,2);
+  scaleCanvas(ctx);
   const slider=slide.querySelector('input'),out=slide.querySelector('output');
   const O=455,L=832,amp=62,top=111,bottom=320;
   const gold='#ffd18a',ice='#89f1e1',paper='#fff9ed';

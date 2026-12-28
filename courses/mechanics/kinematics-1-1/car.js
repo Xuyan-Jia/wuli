@@ -20,7 +20,8 @@ const attributes = (el, values) => Object.entries(values).forEach(([k,v])=>el.se
 export function bindCarStudy(deck) {
   const slide=document.getElementById('mk-1-1-04');
   if(!slide)return;
-  const get=id=>slide.querySelector('#p4-'+id);
+  const nodes=new Map([...slide.querySelectorAll('[id^="p4-"]')].map(el=>[el.id.slice(3),el]));
+  const get=id=>nodes.get(id);
   const input=get('time'), play=get('play'), progress=get('progress');
   const pointMode=get('point-mode'), bodyMode=get('body-mode'), svg=get('art');
   const cues=[...slide.querySelectorAll('.p4-cues .fragment')];

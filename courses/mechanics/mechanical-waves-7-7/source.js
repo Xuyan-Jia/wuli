@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindSource(deck){
   const page=document.getElementById('mw-7-7-03');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const [play,reset]=page.querySelectorAll('button');
   const [clock,speed]=page.querySelectorAll('input');
   const [time,velocity,result]=page.querySelectorAll('output');

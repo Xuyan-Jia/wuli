@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 // Gunn & Kinzer (1949). Equivalent diameter in mm, terminal speed in m/s.
 const samples=[2.06,2.47,3.27,4.03,4.64,5.17,5.65,6.09,6.49,6.90,7.27,7.57,7.82,8.06,8.26,8.44,8.60,8.72,8.83,8.92,8.98,9.03,9.07,9.09,9.12,9.14,9.16];
 const diameter=i=>i===0 ? .5 : (i+2)/5;
@@ -5,7 +6,7 @@ const el=id=>document.getElementById('rain-'+id);
 
 function shower(){
   const c=el('land').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   let seed=2304;
   const rand=()=>((seed=seed*16807%2147483647)/2147483647);
   function stroke(d,color,w=1){

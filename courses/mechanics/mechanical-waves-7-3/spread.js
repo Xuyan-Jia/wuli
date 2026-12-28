@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindSpread(deck){
   const page=document.querySelector('#mw-7-3-07');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const slider=page.querySelector('input'),reset=page.querySelector('button');
   const readings=page.querySelectorAll('.sp-read output');
   const gold='#ffd281',front='#84f6e9bb',back='#6fdedc40',ref='#fff6e3';

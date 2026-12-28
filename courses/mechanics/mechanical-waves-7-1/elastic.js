@@ -1,9 +1,10 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindElastic(deck){
   const slide=document.getElementById('mw-7-1-11');
   const canvas=slide.querySelector('canvas'),ctx=canvas.getContext('2d');
   const play=slide.querySelector('#em-play'),time=slide.querySelector('input');
   const output=slide.querySelector('output');
-  ctx.scale(2,2);
+  scaleCanvas(ctx);
   let frame=0,step=0;
   const k=2*Math.PI/504;
   function path(points,ink,width,fill){

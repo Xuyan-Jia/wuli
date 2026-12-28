@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 import {solve,frames} from './lattice.js';
 
 export function bindChain(deck){
@@ -10,24 +11,34 @@ export function bindChain(deck){
   const peak=j=>history.reduce((k,u,n)=>u[j]>history[k][j]?n:k,0);
   const stops=[peak(0),peak(5),peak(11)];
   let overview=true, linked=false, step=0, n=0, raf=0;
-  ctx.scale(2,2);
+  scaleCanvas(ctx);
   function line(x0,y0,x1,y1,color,w=1){
     ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);
     ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke();
   }
-  function disk(cx,cy,r,fill){
+  function disk(ctx,cx,cy,r,fill){
     ctx.beginPath();ctx.arc(cx,cy,r,0,2*Math.PI);ctx.fillStyle=fill;ctx.fill();
   }
+  const beads=new Map();
   function bead(j,y){
+    const type=j===0?0:j===5||j===11?1:2;
+    if(!beads.has(type))beads.set(type,makeBead(j));
+    ctx.drawImage(beads.get(type),x(j)-50,y-50,100,100);
+  }
+  function makeBead(j){
+    const tile=document.createElement('canvas');
+    tile.width=tile.height=200;
+    const ctx=tile.getContext('2d');
+    ctx.scale(2,2);
     const key=j===0||j===5||j===11;
     const r=key?28:21;
-    ctx.save();ctx.translate(x(j),y);
+    ctx.translate(50,50);
     const g=ctx.createRadialGradient(-r*.37,-r*.46,1,0,0,r*1.05);
     const colors=j===0?['#ffdf90','#ff8c43','#d33c18','#862011','#ef6638']:
       ['#eafcf4','#75c5bd','#176c73','#043943','#438e8c'];
     [0,.22,.6,.87,1].forEach((v,k)=>g.addColorStop(v,colors[k]));
     ctx.shadowColor='#17283155';ctx.shadowBlur=15;ctx.shadowOffsetY=10;
-    disk(0,0,r,g);
+    disk(ctx,0,0,r,g);
     ctx.shadowColor='transparent';
     ctx.beginPath();ctx.arc(0,0,r-3,.39,2.35);
     ctx.strokeStyle='#fff7c188';ctx.lineWidth=1.3;ctx.stroke();
@@ -35,7 +46,7 @@ export function bindChain(deck){
       ctx.beginPath();ctx.arc(0,0,r+7,0,Math.PI*2);
       ctx.strokeStyle=j?'#146369':'#a93620';ctx.lineWidth=2;ctx.stroke();
     }
-    ctx.restore();
+    return tile;
   }
   function draw(frame){
     n=frame;

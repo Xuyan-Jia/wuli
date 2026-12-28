@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindFlux(deck){
   const page=document.getElementById('mw-7-3-05');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const area=page.querySelector('input'),reset=page.querySelector('button');
   const gold='#ffd589',sea='#9deedf',x0=238,x1=554,y=230;
   function line(x,y,u,v,color,width=2){

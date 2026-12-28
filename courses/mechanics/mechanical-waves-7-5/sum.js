@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindSum(deck){
   const page=document.getElementById('mw-7-5-04');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const slider=page.querySelector('input'),[toggle,reset]=page.querySelectorAll('button');
   const [second,total,angle]=page.querySelectorAll('output');
   const ice='#88f3ed',fire='#ffa186',gold='#ffd48d';

@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindScope(deck){
   const slide=document.getElementById('mw-7-1-12');
   const ctx=slide.querySelector('canvas').getContext('2d');
-  ctx.scale(2,2);
+  scaleCanvas(ctx);
   const range=slide.querySelector('input'), output=slide.querySelector('output');
   const ice='#79f4e4',gold='#ffc66f',white='#fffaea';
   const x0=180,period=820,mid=194,amp=105;

@@ -1,6 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
+import {prepareArt,finishArt} from '../../../shared/components/prepare-art.js';
 // Coherent parallel line sources (cylindrical spreading approximation) on a circular arc, in a plane through the focus.
 // This qualitative field is independent of the example's specified intensity.
-function pressureField(){
+function* pressureField(){
   const map=document.createElement('canvas');
   map.width=390;map.height=184;
   const g=map.getContext('2d'),im=g.createImageData(390,184);
@@ -13,22 +15,25 @@ function pressureField(){
     const a=.5*j/32;
     sources.push([422-332*Math.cos(a),184+332*Math.sin(a)]);
   }
-  for(let row=0;row<92;row++)for(let col=0;col<390;col++){
-    const x=2*col+1,y=2*row+1;
-    if(x<422 && (422-x)**2+(184-y)**2>332**2)continue;
-    let a=0,b=0;
-    for(let j=0;j<sources.length;j++){
-      const dx=x-sources[j][0],dy=y-sources[j][1];
-      const n=Math.round(4*Math.sqrt(dx*dx+dy*dy));
-      a+=re[n];b+=imPart[n];
-    }
-    const p=Math.min(1,Math.sqrt(a*a+b*b)*Math.sqrt(332)/sources.length);
-    const light=Math.pow(p,.53),hot=Math.pow(p,1.65);
-    const alpha=Math.min(1,x/60,(780-x)/84,y/32)*light;
-    for(const k of [row,183-row]){
-      const i=4*(k*390+col);
-      im.data[i]=31+224*hot;im.data[i+1]=165+80*light;
-      im.data[i+2]=203+40*light-129*hot;im.data[i+3]=255*alpha;
+  for(let row=0;row<92;row++){
+    yield;
+    for(let col=0;col<390;col++){
+      const x=2*col+1,y=2*row+1;
+      if(x<422 && (422-x)**2+(184-y)**2>332**2)continue;
+      let a=0,b=0;
+      for(let j=0;j<sources.length;j++){
+        const dx=x-sources[j][0],dy=y-sources[j][1];
+        const n=Math.round(4*Math.sqrt(dx*dx+dy*dy));
+        a+=re[n];b+=imPart[n];
+      }
+      const p=Math.min(1,Math.sqrt(a*a+b*b)*Math.sqrt(332)/sources.length);
+      const light=Math.pow(p,.53),hot=Math.pow(p,1.65);
+      const alpha=Math.min(1,x/60,(780-x)/84,y/32)*light;
+      for(const k of [row,183-row]){
+        const i=4*(k*390+col);
+        im.data[i]=31+224*hot;im.data[i+1]=165+80*light;
+        im.data[i+2]=203+40*light-129*hot;im.data[i+3]=255*alpha;
+      }
     }
   }
   g.putImageData(im,0,0);return map;
@@ -36,12 +41,13 @@ function pressureField(){
 
 export function bindUltrasound(deck){
   const page=document.querySelector('#mw-7-3-06'),c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const [play,reset]=page.querySelectorAll('button');
   const slider=page.querySelector('input'),out=page.querySelector('output');
   const gold='#ffd489',ice='#9deede',white='#fff9ed';
   const amplitude=40/Math.PI; // micrometres
   let field,frame=0;
+  prepareArt(pressureField,map=>{field??=map});
   function label(s,x,y,size,color=white,align='center'){
     c.fillStyle=color;c.textAlign=align;c.font=size+'px KaTeX_Main,"Noto Sans CJK SC",serif';c.fillText(s,x,y);
   }
@@ -65,7 +71,7 @@ export function bindUltrasound(deck){
   }
   function render(){
     c.clearRect(0,0,780,520);
-    field??=pressureField();c.drawImage(field,0,0,780,368);
+    field??=finishArt(pressureField());c.drawImage(field,0,0,780,368);
     c.beginPath();c.arc(422,184,332,Math.PI-.5,Math.PI+.5);c.strokeStyle=ice;c.lineWidth=8;c.stroke();
     line(422,184,530,62,gold);label('几何焦点',620,68,37,gold);
     c.beginPath();c.arc(422,184,8,0,2*Math.PI);c.strokeStyle=white;c.lineWidth=3;c.stroke();

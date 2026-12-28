@@ -1,6 +1,7 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 function illuminate(canvas){
   const c=canvas.getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   let seed=2356;
   const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
   const light=c.createRadialGradient(314,-115,30,314,-115,940);

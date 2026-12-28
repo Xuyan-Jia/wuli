@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindRulers(deck){
   const page=document.getElementById('mw-7-2-09');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const input=page.querySelector('input'),out=page.querySelector('output');
   const [toggle,reset]=page.querySelectorAll('button');
   const mint='#91f4df',gold='#ffd28a',white='#fff9ec',rose='#ffac9e';

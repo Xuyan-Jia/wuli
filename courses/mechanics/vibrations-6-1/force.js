@@ -6,16 +6,19 @@ export function state(phase){
 }
 export function mountForce(deck){
   const slide=document.getElementById('mv-6-1-03');
-  const el=id=>slide.querySelector('#fl-'+id);
+  const nodes=new Map([...slide.querySelectorAll('[id^="fl-"]')].map(el=>[el.id.slice(3),el]));
+  const el=id=>nodes.get(id);
   const range=el('phase'),play=el('play'),swap=el('swap');
   const rad=Math.PI/180;
   let phase,frame=0;
-  function arrow(id,cx,cy,dx){
-    const group=el(id),label=group.querySelector('text');
+  const arrows=['speed','pull'].map(el).map(group=>({
+    group,label:group.querySelector('text'),path:group.querySelector('path')
+  }));
+  function arrow({group,label,path},cx,cy,dx){
     group.setAttribute('visibility',Math.abs(dx)<1e-7?'hidden':'visible');
     group.setAttribute('transform','translate('+cx+' '+cy+')');
     const neck=dx-Math.sign(dx)*Math.min(19,Math.abs(dx)*.42);
-    group.querySelector('path').setAttribute('d','M0 -3H'+neck+'V-11L'+dx+' 0L'+neck+' 11V3H0Z');
+    path.setAttribute('d','M0 -3H'+neck+'V-11L'+dx+' 0L'+neck+' 11V3H0Z');
     label.setAttribute('x',dx+Math.sign(dx)*30);
     label.setAttribute('y',12);
   }
@@ -37,26 +40,29 @@ export function mountForce(deck){
     }
     el('front').setAttribute('d',front+'V112H'+(cx-45));
     el('back').setAttribute('d',back);
-    arrow('speed',cx,35,v*174);
-    arrow('pull',cx,180,F*114);
+    arrow(arrows[0],cx,35,v*174);
+    arrow(arrows[1],cx,180,F*114);
     el('point').setAttribute('cx',cx);el('point').setAttribute('cy',fy);
     el('guide').setAttribute('d','M'+cx+' 151V'+fy+'H500');
     const signed=(n,digits=2)=>(Math.abs(n)<.5*10**-digits?'':n>0?'+':'−')+Math.abs(n).toFixed(digits);
     el('x').value=signed(x,3)+' m';el('f').value=signed(F)+' N';
-    swap.disabled=Math.abs(v)<1e-8;
+    if(swap.disabled!==(Math.abs(v)<1e-8))swap.disabled=Math.abs(v)<1e-8;
   }
   function stop(){
     cancelAnimationFrame(frame);frame=0;play.textContent='播放';
   }
   // Paint the first panel first. Prepare the rest during the first quiet
   // frame without blocking entry or delaying fast taps.
+  let queued=false;
   function prepare(){
+    queued=false;
     if(deck.getCurrentSlide()===slide)slide.classList.add('fl-ready');
   }
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==slide)return;
-    if(!slide.classList.contains('fl-ready')){
+    if(!queued && !slide.classList.contains('fl-ready')){
+      queued=true;
       if(window.requestIdleCallback)requestIdleCallback(prepare,{timeout:300});
       else setTimeout(prepare,80);
     }

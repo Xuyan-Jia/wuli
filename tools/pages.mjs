@@ -201,6 +201,46 @@ try{
         }finally{await phone.context().setOffline(false)}
         console.log('§6.1 mobile offline navigation and oscillator passed');
     }
+    // Mobile release must advance synchronously, once per release, even
+    // when the current simulation is running and the network is gone.
+    const waves=book.lessons.find(l=>l.id==='mechanical-waves-7-1' && l.status==='published');
+    if(waves){
+        await phone.goto(base+waves.path);
+        await phone.waitForSelector('html[data-offline="ready"]:not([data-wuli-startup])');
+        await phone.context().setOffline(true);
+        try{
+            const btn=phone.locator('#pulse-play');
+            await btn.tap();
+            await phone.waitForFunction(()=>document.querySelector('#pulse-play').textContent==='暂停');
+            const stage=await phone.locator('.reveal').boundingBox();
+            const x=stage.x+10,y=stage.y+10;
+            const step=()=>phone.evaluate(()=>document.querySelector('.slides>section.present').dataset.step);
+            const events=await phone.context().newCDPSession(phone);
+            for(const [type,dx] of [['touchStart',0],['touchMove',60],['touchEnd',60]])
+                await events.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:x+dx,y}]});
+            assert.equal(await step(),'0','a drag is not a tap');
+            await phone.evaluate(()=>{
+                window.stepsAtRelease=[];
+                document.addEventListener('touchend',e=>{
+                    const slide=document.querySelector('.slides>section.present');
+                    window.stepsAtRelease.push([slide.id,slide.dataset.step,e.defaultPrevented]);
+                });
+            });
+            const next=await phone.locator('[data-action=next]').boundingBox();
+            const forward=()=>phone.touchscreen.tap(next.x+next.width/2,next.y+next.height/2);
+            await phone.touchscreen.tap(x,y);
+            await forward();
+            await forward();
+            await phone.locator('[data-action=prev]').tap();
+            assert.deepEqual(await phone.evaluate(()=>window.stepsAtRelease),[
+                ['mw-7-1-01','1',true],['mw-7-1-01','2',true],
+                ['mw-7-1-02','0',true],['mw-7-1-01','2',true]
+            ]);
+            assert.equal(await step(),'2');
+            assert.notEqual(await btn.textContent(),'暂停');
+            console.log('Offline touch release, animation interruption, drag and rapid navigation passed');
+        }finally{await phone.context().setOffline(false)}
+    }
     await phone.close();
     console.log('Mobile rotation, fragment sync and braking animation passed');
     assert.deepEqual(bad,[]);

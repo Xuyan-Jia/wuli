@@ -213,3 +213,12 @@ body.dark-slide .reveal {
     width:100%!important; visibility:hidden!important; pointer-events:none!important;
 }
 }
+
+/* Reveal still owns the current page, accessibility and fragment state.
+   A prepared neighbor only keeps its layout tree until the next turn. */
+.reveal.instant-navigation:not(.overview) .slides>section.wuli-neighbor:not(.present) {
+    display:block!important;
+    opacity:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+}

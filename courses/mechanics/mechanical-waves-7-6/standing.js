@@ -1,3 +1,4 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 import {bindEcho} from './echo.js';
 import {bindShift} from './shift.js';
 import {bindJoint} from './joint.js';
@@ -19,7 +20,7 @@ createSlides().then(deck=>{
   bindRegions(deck);
   const page=document.getElementById('mw-7-6-01');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const [play,node,belly,reset]=page.querySelectorAll('button');
   const time=page.querySelector('input'),out=page.querySelector('output');
   const tau=2*Math.PI,X=q=>244+608*q,rows=[67,182,344];

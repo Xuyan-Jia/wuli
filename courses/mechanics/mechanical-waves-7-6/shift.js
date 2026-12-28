@@ -1,7 +1,8 @@
+import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindShift(deck){
   const page=document.getElementById('mw-7-6-08');
   const c=page.querySelector('canvas').getContext('2d');
-  c.scale(2,2);
+  scaleCanvas(c);
   const [play,reset]=page.querySelectorAll('button'),[time,phase]=page.querySelectorAll('input');
   const [clock,angle]=page.querySelectorAll('output');
   const blue='#82dfff',red='#ff9987',gold='#ffda8d',paper='#fff8ec';
