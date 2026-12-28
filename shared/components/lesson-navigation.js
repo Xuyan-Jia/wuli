@@ -31,26 +31,53 @@ export function lessonNavigation(deck,sync){
         neighbors=pair;
     }
     const prepared=new WeakSet();
-    let pending;
+    let pending,waiting,contact=false;
     const idle=window.requestIdleCallback
         ? callback=>requestIdleCallback(callback,{timeout:500})
         : callback=>setTimeout(callback,90);
     const cancel=window.cancelIdleCallback?token=>cancelIdleCallback(token):clearTimeout;
+    // A press can change the current page before the finger is lifted.
+    // Leave the main thread free for that frame and for the next gesture.
+    function schedule(task){
+        waiting=task;
+        if(contact)return;
+        pending=idle(()=>{
+            pending=undefined;
+            waiting=undefined;
+            task();
+        });
+    }
+    if(phone){
+        function updateContact(e){
+            contact=e.touches.length>0;
+            if(contact && pending!==undefined){
+                cancel(pending);
+                pending=undefined;
+            }else if(!contact && waiting && pending===undefined){
+                schedule(waiting);
+            }
+        }
+        for(const type of ['touchstart','touchend','touchcancel'])
+            document.addEventListener(type,updateContact,{passive:true,capture:true});
+    }
     function warm(){
         sync();
         if(pending!==undefined)cancel(pending);
+        pending=waiting=undefined;
         const current=deck.getCurrentSlide();
         if(!current)return;
-        pending=idle(()=>{
+        schedule(()=>{
             if(current!==deck.getCurrentSlide())return;
-            prepareNeighbors(current);
             if(!prepared.has(current)){
                 preparePanels(current);
                 prepared.add(current);
             }
+            // Perform panel reads before changing any neighbor styles.
+            // Decode images and inspect next-page fonts in a later idle slot.
+            prepareNeighbors(current);
             const next=current.nextElementSibling;
             if(!next)return;
-            pending=idle(()=>{
+            schedule(()=>{
                 if(current!==deck.getCurrentSlide())return;
                 for(const img of next.querySelectorAll('img[src]'))img.decode().catch(()=>{});
                 for(const el of next.querySelectorAll('h1,h2,h3,p')){

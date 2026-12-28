@@ -19,7 +19,8 @@ export async function createSlides(options = {}) {
     });
     const exporting = new URLSearchParams(location.search).has('wuli-pdf');
     // Phones: show the new step immediately. Keep lesson animation timelines intact.
-    const instant = !exporting && matchMedia('(pointer:coarse), (hover:none) and (max-width:1100px)').matches;
+    const instant = !exporting && (matchMedia('(pointer:coarse), (hover:none) and (max-width:1100px)').matches ||
+        (navigator.maxTouchPoints>0 && Math.min(screen.width,screen.height)<=600));
     container.classList.toggle('instant-navigation', instant);
     const deck = new Reveal(container, {
         width:1600, height:900, margin:0,
