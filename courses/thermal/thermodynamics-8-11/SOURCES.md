@@ -38,3 +38,11 @@
 - [OpenStax 习题](https://openstax.org/books/university-physics-volume-2/pages/4-problems) 与 [LearnChemE 制冷系数模拟](https://learncheme.com/simulations/thermodynamics/thermo-1/refrigeration-cycle-coefficient-of-performance/) 为功率辨析与参数交互的参考。
 - [冷库装配图](https://www.uscooler.com/wp-content/uploads/2017/11/Walk-In-Cooler-and-Freezer-Manual.pdf#page=20)、[Danfoss 制冷原理](https://www.danfoss.com/en-us/service-and-support/fix-and-troubleshooting/air-condition-and-refrigeration-installer-hub/the-fridge-how-it-works/) 和 [制冷动画](https://www.youtube.com/watch?v=JUQ2Aw8W3BI) 启发保温墙板与室内换热器的画法。
 - [休斯敦大学建筑剖轴测](https://www.uh.edu/architecture/newsroom/news-articles/super-jury-2020/4_melendez1182846.pdf#page=13) 参考去除前墙的空间表达。
+
+## §8.11 P06 卡诺定理
+
+原课件第 86 页。原创同功反证与同热量对照。工作在同一对恒温热源之间，除热量、功外无其他净影响。双机图的箭头只示方向，末步条长表示能量。
+
+- [Caltech 统计物理讲义](https://www.tapir.caltech.edu/~sperhake/Lectures/Notes/StatPhys/notes.pdf#page=63)、[NYU 热学讲义](https://research.engineering.nyu.edu/~jbain/heat/Lectures/09.Smith2.pdf#page=13) 反证与两机耦合。
+- [Khan Academy 反转循环视频](https://www.youtube.com/watch?v=pQWwP7YYH6o)、[热机极限交互实验](https://cosmosmap.org/play/lab/heat-engine/) 参考方向切换与参数试探。
+- [SFMOMA 展览 Otl Aicher](https://www.sfmoma.org/exhibition/otl-aicher/) 借鉴几何图形、定向标识与受限色彩。
