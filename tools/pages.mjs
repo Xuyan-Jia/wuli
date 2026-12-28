@@ -6,12 +6,14 @@ import {resolve,sep,extname} from 'node:path';
 import {catalog} from './catalog.js';
 import {launch} from './section-pdf.js';
 
+import {offline} from './pages-offline.mjs';
 import {build} from 'vite';
 import {execFileSync} from 'node:child_process';
-await build({mode:'release',logLevel:'error',plugins:[{
+await build({mode:'release',build:{manifest:'manifest.json'},logLevel:'error',plugins:[{
     name:'pages-only',enforce:'pre',
     load(id){if(id.endsWith('/shared/components/section-export.js'))return 'export {};';}
 }]});
+await offline(catalog());
 const size=parseInt(execFileSync('du',['-sb','dist'],{encoding:'utf8'}));
 console.log('Website bytes',size);
 assert(size<1e9);
@@ -21,12 +23,14 @@ const prefix='/wuli/';
 const types={'.js':'text/javascript','.css':'text/css','.html':'text/html','.pdf':'application/pdf',
     '.woff2':'font/woff2','.svg':'image/svg+xml','.webp':'image/webp'};
 const bad=[];
+let disconnected=false;
 const server=createServer(async (req,res)=>{
     try{
         const url=decodeURIComponent(req.url.split('?')[0]);
         if(url==='/favicon.ico'){res.writeHead(204);res.end();return;}
         const path=resolve(root,url.slice(prefix.length));
         if(!url.startsWith(prefix)||!path.startsWith(root)||req.method!=='GET')throw Error();
+        if(disconnected){bad.push(url);res.destroy();return;}
         const body=await readFile(path);
         res.writeHead(200,{'content-type':types[extname(path)]||'application/octet-stream','content-length':body.length});
         res.end(body);
@@ -41,7 +45,7 @@ let browser;
 try{
     browser=await launch();
     const page=await browser.newPage({acceptDownloads:true});
-    page.on('pageerror',e=>bad.push(String(e)));
+    page.on('console',m=>{if(m.type()==='error'||m.text().includes('离线'))console.log(m.text().slice(0,160))}); page.on('pageerror',e=>bad.push(String(e)));
     await page.goto(base+'index.html');
     await page.locator('h1').first().waitFor();
     for(const lesson of book.lessons.filter(l=>l.status==='published')){
@@ -52,7 +56,26 @@ try{
         await page.goto(await link.evaluate(a=>a.href));
         await page.waitForSelector('.reveal .slides section.present',{timeout:8000});
         await page.evaluate(()=>document.fonts.ready);
+        await page.waitForSelector('html[data-offline="ready"]',{timeout:12000});
         console.log('OK',lesson.id);
+        if(lesson.id==='kinematics-1-1'){
+            disconnected=true;
+            await page.reload();
+            await page.waitForSelector('html[data-offline="ready"]',{timeout:10000});
+            await page.waitForSelector('#mk-1-1-01.present');
+            const start=Date.now();
+            await page.keyboard.press('ArrowRight');
+            await page.waitForSelector('#mk-1-1-02.present',{timeout:3000});
+            console.log('Offline key to slide (ms)',Date.now()-start);
+            const frame=page.locator('#motion-number');
+            const previous=await frame.textContent();
+            await page.locator('#motion-next').click({timeout:3000});
+            assert.notEqual(await frame.textContent(),previous);
+            await page.evaluate(()=>document.fonts.ready);
+            const shot=(await page.screenshot({type:'jpeg',quality:35})).toString('base64');
+            for(let j=0;j<shot.length;j+=5000)console.log('SHOT '+shot.slice(j,j+5000));
+            disconnected=false;
+        }
     }
     assert.deepEqual(bad,[]);
 } finally{await browser?.close();server.close();}
