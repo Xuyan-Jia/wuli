@@ -1,9 +1,11 @@
+import {prepareArt,finishArt} from '../../../shared/components/prepare-art.js';
 // Fourier series of a uniformly illuminated slit. Propagate each transverse
 // wavenumber independently, retaining decaying terms near the aperture.
-function aperture(a){
+function* aperture(a){
   const period=4096,k=Math.PI/32, re=new Float32Array(401*131),im=re.slice();
   const y=new Float64Array(131);
   for(let n=0;n<=128;n++){
+    if(n%4===0)yield;
     const q=2*Math.PI*n/period, coef=n?2*Math.sin(q*a/2)/(n*Math.PI):a/period;
     const h=Math.sqrt(Math.abs(k*k-q*q));
     for(let j=0;j<=130;j++)y[j]=coef*Math.cos(2*j*q);
@@ -30,11 +32,23 @@ export function bindSlit(deck){
     colors[i]=(255<<24)|(rgb[2]<<16)|(rgb[1]<<8)|rgb[0];
   }
   let phase=0,frame=0,step=0;
+  // Both preset fields are independent of time. Work in small batches
+  // while the earlier slides are on screen, and resume on a direct jump.
+  const jobs=new Map([256,64].map(a=>[a,aperture(a)]));
+  prepareArt(function*(){
+    for(const [a,job] of jobs){
+      while(!cache.has(a)){
+        const part=job.next();
+        if(part.done)cache.set(a,part.value);
+        yield;
+      }
+    }
+  });
   function draw(){
     const a=32*slider.value,C=Math.cos(phase),S=Math.sin(phase);
     out.textContent='a = '+a/64+' λ';
     slider.setAttribute('aria-valuetext',a/64+' 倍波长');
-    if(!cache.has(a))cache.set(a,aperture(a));
+    if(!cache.has(a))cache.set(a,finishArt(jobs.get(a)??aperture(a)));
     const {re,im}=cache.get(a);
     // Same nonlinear display curve at all slit widths.
     const color=u=>colors[Math.max(0,Math.min(512,Math.round(256+135*u)))];
