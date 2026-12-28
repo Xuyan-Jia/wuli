@@ -89,5 +89,32 @@ try{
             disconnected=false;
         }
     }
+    // A portrait start followed by rotation used to detach the lesson handlers.
+    const phone=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844}});
+    phone.setDefaultTimeout(8000);
+    phone.on('pageerror',err=>bad.push(String(err)));
+    await phone.goto(base+book.lessons.find(l=>l.id==='kinematics-1-1').path);
+    await phone.waitForSelector('#mk-1-1-04[data-phase="0"]',{state:'attached'});
+    const play=await phone.locator('#p4-play').elementHandle();
+    await phone.setViewportSize({width:844,height:390});
+    await phone.waitForFunction(()=>document.querySelector('.reveal').clientWidth>600);
+    await phone.locator('.page-jump').fill('4');
+    await phone.locator('.page-jump').press('Enter');
+    await phone.waitForSelector('#mk-1-1-04.present');
+    for(const step of [1,2]){
+        await phone.locator('[data-action=next]').tap();
+        await phone.waitForSelector('#mk-1-1-04[data-phase="'+step+'"]');
+    }
+    assert(await play.evaluate(el=>el===document.getElementById('p4-play')));
+    await play.tap();
+    await phone.waitForFunction(()=>document.querySelector('#p4-play').getAttribute('aria-pressed')==='true');
+    const pose=await phone.locator('#p4-body').getAttribute('transform');
+    await phone.waitForFunction(old=>document.querySelector('#p4-body').getAttribute('transform')!==old,pose);
+    await phone.setViewportSize({width:390,height:844});
+    await phone.waitForFunction(()=>document.querySelector('.reveal').clientWidth<450);
+    await phone.locator('[data-action=prev]').tap();
+    await phone.waitForSelector('#mk-1-1-04[data-phase="1"]');
+    await phone.close();
+    console.log('Mobile rotation, fragment sync and braking animation passed');
     assert.deepEqual(bad,[]);
 } finally{await browser?.close();server.close();}
