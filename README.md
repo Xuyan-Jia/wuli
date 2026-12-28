@@ -98,8 +98,8 @@ cover、alt 和 intro 为封面卡片必填字段。每章只添加一个入口�
 - `npm run test:chapter -- 1` 检查指定章。`npm run test:chapter` 检查所有已制作的课件，逐步核对页面和片段顺序。它不能替代真实截图审查。原有 `npm run test:slides` 继续保留。
 - Slide readability 按提交差异选章。work/chapter-NN 的越界修改会导致测试失败。涉及公共代码时执行全站分步检查和原有专项测试。CI 结果是审核信号，直接写 main 的聊天仍须遵守上述边界。
 - `npm run build` 配合 `npm run preview` 供本机预览。开发和预览服务器支持通过已安装的 Chrome、Edge 或 Playwright Chromium 即时生成 PDF。缺少可用浏览器时运行 `npx playwright-core install chromium`。右键章节目录中的小节标题，选择“导出整节 PDF”。每个放映步骤生成一张横向 16∶9 页面。
-- 正式托管使用 `npm run release`，再运行 `node tools/check-static.mjs`。前者生成静态网页和每节的 lesson.pdf，后者用独立子路径模拟纯静态站点并验证下载。仅上传 dist 内的全部内容并保留目录结构。静态站点提供播放、交互和 PDF 下载，编辑器和写入接口只在本地制作环境启用。不要将 Vite 开发服务器直接对外开放。
-- 日常制作只检查课件。各章聊天无需运行整站打包、批量生成 PDF 或验证静态下载。保留本地右键按需导出。等教师决定托管方案后再确定线上 PDF 的提供方式。现有 WULI static site 仅在 Actions 中手动触发。Actions 中的 wuli-site 压缩包保留 7 天。未变化的小节可复用 PDF 缓存。需要全量重建时清理 node_modules/.cache/wuli-pdf 后重新生成。发布包准备好后再接入教师指定的托管服务，打包不会自动公开上线。
+- 需要另行制作含 PDF 的静态包时使用 `npm run release`，再运行 `node tools/check-static.mjs`。前者生成静态网页和每节的 lesson.pdf，后者用独立子路径模拟纯静态站点并验证下载。仅上传 dist 内的全部内容并保留目录结构。静态站点提供播放、交互和 PDF 下载，编辑器和写入接口只在本地制作环境启用。不要将 Vite 开发服务器直接对外开放。
+- 日常制作只检查课件。各章聊天无需运行整站打包、批量生成 PDF 或验证静态下载。保留本地右键按需导出。GitHub Pages 首次设置在 Settings → Pages → Source 选择 GitHub Actions。需要更新课堂网站时，到 Actions → Publish WULI → Run workflow 选择 main。流程用 node tools/pages.mjs 构建，在 /wuli/ 下逐节检查后发布，不生成 PDF。日常提交不触发上线。独立的 WULI static site 用于手动制作含 PDF 的离线包。Actions 中的 wuli-site 压缩包保留 7 天。未变化的小节可复用 PDF 缓存。需要全量重建时清理 node_modules/.cache/wuli-pdf 后重新生成。离线包不会自动上线。
 
 ## 四、L4 科学美学标准
 
