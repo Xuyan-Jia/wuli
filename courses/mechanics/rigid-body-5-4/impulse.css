@@ -1,0 +1,32 @@
+#rb-5-4-09{--song:'Zhuque Fangsong','Noto Serif CJK SC',serif;--rust:#ac361d;--deep:#08675f;background:#f7f0dd;color:#203441;font:42px/1.52 var(--song);overflow:hidden}
+#rb-5-4-09 :is(h2,p),#im-graph,#im-machine,#im-lab{position:absolute;left:870px}
+#rb-5-4-09 #im-folio{top:45px;left:78px;font-size:26px;letter-spacing:2px;color:var(--deep)}
+#rb-5-4-09 h2{top:92px;left:78px;font:600 66px/1.22 var(--song)}
+#rb-5-4-09 #im-graph{left:24px;top:184px;width:830px;height:684px;font:39px KaTeX_Main,serif;fill:#203441}
+#im-graph .im-sub{font-size:28px}
+#rb-5-4-09 #im-machine{left:105px;top:535px;width:316px;height:316px}
+#rb-5-4-09 #im-J{left:464px;top:663px}
+#im-first,#im-rate,#im-area,#im-many,#im-check{top:217px}
+#im-load{top:417px;color:var(--deep)}
+#im-predict{top:626px;color:var(--rust);font-size:47px}
+#im-rate,#im-area,#im-many,#im-check{font-size:48px;color:var(--rust)}
+#im-derivative,#im-integral,#im-sign{top:331px}
+#im-rigid,#im-word{top:470px}
+#im-alpha{top:566px;color:var(--deep)}
+#im-decrease{top:711px}
+#im-plus{top:612px;color:var(--rust)}
+#im-minus{top:682px;color:var(--deep)}
+#im-end{top:772px}
+#im-sum{top:490px;color:var(--deep);font-size:47px}
+#im-system{top:600px}
+#im-internal{top:723px}
+#rb-5-4-09[data-step="4"] #im-machine{left:1249px;top:303px;width:270px;height:270px}
+#im-lab{top:330px;width:645px}
+#im-lab output{display:block;font:43px/1.58 KaTeX_Main,serif}
+#im-lab button{font:36px/1.48 var(--song);background:none;color:var(--deep);border:2px solid var(--deep);border-radius:4px;padding:0 29px;margin:21px 16px 0 0;cursor:pointer}
+#im-lab #im-play{color:#fff;background:var(--deep)}
+#im-range{display:block;margin-top:54px;width:630px;height:33px;accent-color:var(--rust);cursor:pointer}
+#im-conclusion{top:652px}
+.im-cues{position:absolute;width:1px;height:1px;overflow:hidden}
+#rb-5-4-09:not([data-step="0"]) .im-a,#rb-5-4-09:not([data-step="1"]) .im-b,#rb-5-4-09:not([data-step="2"]) .im-c,#rb-5-4-09:not([data-step="3"]) .im-d,#rb-5-4-09:not([data-step="4"]) .im-e,#rb-5-4-09[data-step="0"] .im-chart,#rb-5-4-09:is([data-step="0"],[data-step="1"]) .im-fill,#rb-5-4-09:not([data-step="0"],[data-step="4"]) #im-machine{display:none}
+#im-rate{font-size:44px}

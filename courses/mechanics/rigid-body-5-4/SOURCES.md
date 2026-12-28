@@ -47,3 +47,9 @@
 - 原课件第 91–95 页。参考 [MIT 工程动力学例 3b](https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/resources/example-3b-computing-external-and-internal-structural-torques-using-dh-dt-angular-momentum-vector-not-aligned-with-the-axis-o/) 和 [Fowler 定轴转动](https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Graduate_Classical_Mechanics_%28Fowler%29/24%3A_Motion_of_a_Rigid_Body_-_the_Inertia_Tensor/24.02%3A_Rotation_of_a_Body_about_a_Fixed_Axis)。借鉴 [oPhysics 转动惯量实验](https://www.ophysics.com/r5.html) 的控制变量方法，用半周前后的侧视图分离水平分量与轴向分量。
 - 参考 [Calder 的 Red Gongs](https://calder.org/works/hanging-mobile/red-gongs-1951-2/) 与 [Gabo 的空间线构成](https://www.moma.org/collection/works/81917)，用暖色金属杆和细线呈现转动扫出的双锥面。原创 SVG，侧视正投影，无联网依赖。
 - 设倾角 α 相对水平面，轴向角速度为正。以过中点且垂直于棒的轴的转动惯量乘角速度为单位，两个时刻的总角动量分量为 (∓sinα cosα, 0, cos²α)。单质元与全棒分别用独立的箭长比例尺。滑块切换安装倾角，不模拟改变倾角的瞬态过程。
+
+## P09 · 反向力矩与冲量矩
+
+- 原课件第 96–97 页。参考 [MIT OCW Angular Impulse](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/34-3-angular-impulse/)、[Simistry 角动量交互](https://simistry.app/ap-physics-1/angular-momentum) 与 [Physics Classroom 转动活动](https://www.physicsclassroom.com/getattachment/Physics-Interactives/Balance-and-Rotation/Torque-and-Rotation/Exercise/TorqueAndRotation.pdf?lang=en-US)。把预测、面积累积和转速读数放在同一时间轴上。
+- 参考 [Cooper Hewitt 馆藏解读中的 Herbert Bayer 信息图](https://www.cooperhewitt.org/2019/11/25/herbert-bayer-master-of-the-universe/) 的几何构图。两种色块分别叠加斜线和网点，黑白投影也能区分符号。原创 SVG，无外部媒体依赖。
+- 飞轮转动惯量为 1 kg·m²。时间用秒，令 u=max(t−2,0)，角位移为 t+t²−2u² 弧度。力矩在 2 s 时突变，虚线标示跳变。取样每隔 0.01 s，以梯形积分独立核对角位移。最终转过 12 rad，角速度恢复初值。
