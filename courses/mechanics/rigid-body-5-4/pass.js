@@ -1,3 +1,4 @@
+import {bindFlight} from "./flight.js";
 import {bindGimbal} from "./gimbal.js";
 import {bindIris} from "./iris.js";
 import {bindYolk} from "./yolk.js";
@@ -99,3 +100,4 @@ bindImpulse(deck);
 bindYolk(deck);
 bindIris(deck);
 bindGimbal(deck);
+bindFlight(deck);

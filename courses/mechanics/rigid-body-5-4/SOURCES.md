@@ -71,3 +71,9 @@
 - 配套课件第 101–103 页。参考 [爱荷华大学陀螺演示](https://instructional-resources.physics.uiowa.edu/1q5070-gyroscopes)、[常平架演示视频](https://www.youtube.com/watch?v=oj7v3MXJL3M) 和 [Falstad 对称陀螺模拟](https://falstad.com/top/directions.html)。仅讨论固定质心、无合外力矩、初始绕对称轴纯自转的情形。模型只倾转外框的一条支承轴，慢放不代表实测速率。
 - 对照 [大都会艺术博物馆唐代球形香炉](https://www.metmuseum.org/art/collection/search/49560) 与 [科学博物馆藏钢制黄铜陀螺仪](https://collection.sciencemuseumgroup.org.uk/objects/co56130/gyroscope-with-geared-rotation-mechanism)。借鉴金属光泽、同心结构和铆钉细节，采用原创 Canvas 正投影示意，未嵌入馆藏照片。香囊省略外壳，环架与香盂按教学需要简化。
 - 仅比较结构及力学机制。未采用原课件中缺少确证的器物传承和人物归属。设香盂连同载荷的重心低于支点，静止平衡时盂口水平。偏斜图取正视剖面，重力作用线与支点的横向距离为力臂。末幕不模拟快速晃动、阻尼瞬态或框架锁定。
+
+## P13 · 摩托车飞跃
+
+- 配套课件第 104 页。参考 [普渡大学 Bike jumping and angular momentum](https://www.purdue.edu/freeform/me274/course-material/animations/bike-jumping/)、[MIT 车轮角动量演示](https://www.youtube.com/watch?v=iaauRiRX4do) 与[西北大学角动量机器人](https://hades.mech.northwestern.edu/index.php/Conservation_of_Angular_Momentum_Locomotion_Robot_%28Fluffbot%29)。将后轮自转和车身俯仰分开观察，同一时刻切换三种条件。
+- 参考 [越野摩托腾空照片](https://commons.wikimedia.org/wiki/File:Motocross_jumper.jpg)、[Cooper Hewitt 运动图形设计](https://www.cooperhewitt.org/2017/12/29/faster-higher-stronger/) 和 [MoMA Automania](https://press.moma.org/wp-content/uploads/2021/06/2-MoMA_Automania_Checklist_FINAL.pdf) 的几何剪影、动势和斜线构图。原创矢量绘图，未嵌入外部媒体。
+- 模型参数用于教学。侧视地面系中逆时针为正，初始前后轮角速度均为 −36 rad/s，后轮角加速度取 −20、0 或 +20 rad/s²，I/J=1/55，前轮自由转动。骑手姿势固定，忽略空气力矩、发动机内部转件和悬架运动。质心轨迹按 g=9.8 m/s² 绘制，车与人放大示意，播放速度为实际时间的四分之一。仅模拟 1.40 s 腾空片段，不推断落地结果。

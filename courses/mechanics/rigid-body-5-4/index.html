@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="./yolk.css">
   <link rel="stylesheet" href="./iris.css">
   <link rel="stylesheet" href="./gimbal.css">
+  <link rel="stylesheet" href="./flight.css">
 </head>
 <body>
 <a class="back-home" href="../rigid-body/index.html">← 返回章节</a>
@@ -915,6 +916,103 @@
   </div>
   <div class="gm-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
   <aside class="notes">第一幕先预测。取教室近似为惯性系，O 固定。只研究理想轴对称转子，初始纯自转，环架质量忽略，轴承无摩擦，不讨论框架锁定。保持方向的条件比上一页强，要求合外力矩矢量为零。第三幕转角绕一条支承轴测量，自转标记为慢放。第四幕为解释回复力矩，取香盂和载荷的共同重心 G，绕垂直画面的水平轴，以逆时针为正。末幕只显示缓慢移动时的平衡姿态，省略香囊部分外壳和装饰。两种模型初始轴向不同，切换前后比较各自倾转时的变化。不能只凭结构相似断定发明传承。</aside>
+</section>
+<section class="cover" id="rb-5-4-13" data-background-color="#f9e7c6" data-step="0">
+  <svg id="ft-art" viewBox="0 0 1600 900" role="img" aria-label="向右飞行的摩托车。标记 C 是人车系统质心。后轮顺时针加速，车身相对质心逆时针转动。">
+    <defs>
+      <linearGradient id="ft-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4da"/><stop offset=".65" stop-color="#ffdda7"/><stop offset="1" stop-color="#ea864f"/></linearGradient>
+      <pattern id="ft-screen" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#fff5d7"/></pattern>
+      <marker id="ft-tip" markerWidth="4" markerHeight="3" refX="4" refY="1.5" orient="auto"><path d="M0 0L4 1.5L0 3L.8 1.5Z" fill="#a92719"/></marker>
+      <marker id="ft-green" markerWidth="4" markerHeight="3" refX="4" refY="1.5" orient="auto"><path d="M0 0L4 1.5L0 3L.8 1.5Z" fill="#00625f"/></marker>
+      <g id="ft-wheel">
+        <circle r="67" fill="#fff4da" fill-opacity=".35" stroke="#152338" stroke-width="18"/>
+        <circle r="75" fill="none" stroke="#152338" stroke-width="7" stroke-dasharray="9 5"/>
+        <circle r="56" fill="none" stroke="#436071" stroke-width="5"/>
+        <path id="ft-spokes" stroke="#162b3c" stroke-width="2"/>
+        <circle r="22" fill="#607988" stroke="#18293b" stroke-width="4"/>
+        <circle r="9" fill="#f7ce82" stroke="#172539" stroke-width="3"/>
+        <path d="M-12 -65H12" stroke="#fa6337" stroke-width="10"/>
+      </g>
+    </defs>
+    <rect width="1600" height="900" fill="url(#ft-sky)"/>
+    <g id="ft-sun"><circle r="211" fill="#f59b5c"/><circle r="211" fill="url(#ft-screen)" opacity=".65"/></g>
+    <path fill="#dc8a58" d="M0 568L130 624L230 585L433 665L615 620L750 674L1081 611L1320 660L1503 599L1600 613V900H0Z"/>
+    <path fill="#9b5250" d="M0 645L120 675L308 635L611 715L900 647L1197 706L1445 637L1600 615V900H0Z"/>
+    <path fill="#37445a" d="M0 689L253 655L524 742L853 703L1040 714L1385 659L1600 688V900H0Z"/>
+    <path fill="#14283b" d="M0 652L199 715H1600V900H0Z"/>
+    <rect class="ft-e" y="665" width="1600" height="235" fill="#14283b"/>
+    <path id="ft-arc" fill="none" stroke="#075956" stroke-width="4" stroke-dasharray="12 10"/>
+    <g id="ft-bike">
+      <use href="#ft-wheel" id="ft-back"/>
+      <use href="#ft-wheel" id="ft-front"/>
+      <g stroke="#142438" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-151 75L-17 39L-7 65Z" fill="#8396a1" stroke-width="6"/>
+        <path d="M-66 -15L-31 62H37L83 -36L-55 -34Z" fill="#273e51" stroke-width="9"/>
+        <path d="M18 47L-17 24L0 -17L38 -9Z" fill="#9da8a5" stroke-width="6"/>
+        <path d="M45 34H83L67 54H13" stroke-width="9" fill="none"/>
+        <path d="M96 -64L151 75" stroke-width="18"/>
+        <path d="M111 -29L147 64" stroke="#e69a42" stroke-width="7"/>
+        <path d="M95 -54L89 -74H115" fill="none" stroke-width="8"/>
+        <path d="M96 -11Q151 -34 214 5L161 -6L114 1ZM-202 -51L-79 -39L-18 -47L57 -70L88 -34L40 -9L-39 -11L-117 -28Z" fill="#e34521" stroke-width="5"/>
+        <path d="M-167 -47L-48 -39L17 -56" stroke-width="12" fill="none"/>
+        <path d="M-157 -23L-82 -5" stroke-width="18"/>
+        <path d="M-150 -23L-87 -8" stroke-width="8" stroke="#a2aead"/>
+        <path d="M-74 -60Q-61 -100 8 -129L39 -103L-29 -46Z" fill="#193246" stroke-width="6"/>
+        <path d="M-52 -79L-1 -117L17 -100L-40 -56Z" fill="#eb4b25" stroke="none"/>
+        <path d="M-66 -59L-1 -34L-32 30" fill="none" stroke-width="36"/>
+        <path d="M-61 -55L-2 -34L-28 18" fill="none" stroke="#345568" stroke-width="18"/>
+        <path d="M-34 12L-40 51L0 54L-2 42L-21 34L-16 14Z" fill="#f5d59f" stroke-width="5"/>
+        <path d="M13 -110L47 -69L101 -74" fill="none" stroke-width="23"/>
+        <path d="M17 -109L47 -74" stroke-width="11" stroke="#ee552d"/>
+        <path d="M10 -127Q0 -159 29 -173Q58 -183 75 -151L89 -151L70 -141L64 -111L35 -107Z" stroke-width="5" fill="#fff1c9"/>
+        <path d="M31 -151L74 -151L60 -130L40 -133Z" fill="#153045" stroke-width="4"/>
+        <path d="M12 -148L38 -171L61 -163L33 -151Z" fill="#e44a26" stroke="none"/>
+      </g>
+      <g id="ft-center"><circle r="11" fill="#fffbd4" stroke="#00625f" stroke-width="5"/><text x="14" y="33" font-size="38" font-style="italic" fill="#052d3d" stroke="#fff1cb" stroke-width="5" paint-order="stroke">C</text></g>
+    </g>
+    <g class="ft-b" stroke="#a92719" marker-end="url(#ft-tip)" stroke-width="8"><path d="M417 454V671"/></g>
+    <text class="ft-b" x="451" y="630" font-style="italic" font-size="48" fill="#762318">Mg</text>
+    <g class="ft-c" fill="none" stroke-width="9">
+      <path d="M121 543A117 117 0 0 1 287 423" stroke="#a92719" marker-end="url(#ft-tip)"/>
+      <path d="M712 479A290 290 0 0 0 565 217" stroke="#00625f" marker-end="url(#ft-green)"/>
+    </g>
+  </svg>
+  <p id="ft-folio">第五章　 /　 § 5.4　动量矩和动量矩守恒定律</p>
+  <h2 id="ft-title">腾空之后，后轮怎样影响车身姿态？</h2>
+  <div class="ft-a">
+    <p id="ft-ask">车向右飞，后轮顺时针转动。<br>此时后轮转得更快，<br>车身会向哪边转？</p>
+    <div id="ft-vote" data-no-advance><button>抬头</button><button>低头</button><button>不变</button></div>
+    <p id="ft-cap1">假设骑手姿势固定，离地时车身水平，俯仰角速度为零。</p>
+  </div>
+  <div class="ft-b">
+    <p id="ft-system">把人和车看作一个系统</p>
+    <p id="ft-gravity">忽略空气阻力。重力的合力<br>通过质心 \(C\)，对质心力矩为零。</p>
+    <p id="ft-law">\(\dfrac{\mathrm d\vec L_C}{\mathrm dt}=\vec M_C^{\text{外}}=\vec 0\)</p>
+    <p id="ft-cap2">质心沿抛物线运动，系统对质心的角动量守恒。</p>
+  </div>
+  <div class="ft-c">
+    <p id="ft-sign">从图中看，逆时针为正</p>
+    <p id="ft-rear">前轮转速不变，后轮顺时针加速。<br>后轮自转角动量的变化为负。</p>
+    <p id="ft-balance">\(J\,\Delta\Omega+I\,\Delta\omega=0\)</p>
+    <p id="ft-rise">\(\Delta\omega&lt;0\quad\Rightarrow\quad\Delta\Omega&gt;0\)</p>
+    <p id="ft-cap3">后轮转得更快，车身逆时针转动，车头抬起。</p>
+  </div>
+  <div class="ft-d">
+    <p id="ft-legend">两个角速度，取同一参考系</p>
+    <p id="ft-terms">\(\Omega\)　车身的俯仰角速度<br>\(\omega\)　后轮相对地面的角速度</p>
+    <p id="ft-eqn">\(\Delta\Omega=-\dfrac I J\,\Delta\omega\)</p>
+    <p id="ft-cap4">\(I\) 为后轮自转惯量。\(J\) 包含人车俯仰时两轮轮心绕质心运动的贡献。</p>
+  </div>
+  <div class="ft-e">
+    <div id="ft-controls" data-no-advance>
+      <div id="ft-options"><button data-drive="1">后轮加速</button><button data-drive="0">转速不变</button><button data-drive="-1">后轮减速</button></div>
+      <div id="ft-scrub"><button id="ft-play">重放</button><input id="ft-time" type="range" min="0" max="140" value="140" aria-label="飞行时间，单位百分之一秒"><output id="ft-sec"></output></div>
+      <output id="ft-angle"></output>
+    </div>
+    <p id="ft-hint">青色虚线为质心轨迹</p>
+  </div>
+  <div class="ft-cues" aria-hidden="true"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+  <aside class="notes">侧视理想模型，逆时针为正。重力场均匀，忽略空气力矩，骑手和车架固定，略去发动机内部转件的角动量变化。以质心为矩心，前轮无轴向驱动力矩，自转角速度在地面系中恒定。J 为锁定两轮时整车对质心的俯仰惯量扣除两个轮的自转惯量。后轮角速度按相对地面的转向取正负。驱动通过内力矩交换角动量，不能改变质心的轨迹。末幕三组模型的初始条件完全一致，以四分之一速度慢放，车身放大示意，不模拟落地。加速使车头相对原运动趋势上抬，实际结果还取决于初始俯仰角速度和作用时间。仅作物理分析。</aside>
 </section>
 </div></div>
 <script type="module" src="./pass.js"></script>
