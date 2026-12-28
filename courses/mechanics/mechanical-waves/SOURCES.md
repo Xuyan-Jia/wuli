@@ -352,3 +352,9 @@
 精简版第 97–99 页，选用反射面不在原点的题目。参考 [Walter Fendt 驻波动画](https://www.walter-fendt.de/html5/phen/standingwavereflection_en.htm)、[固定端弦实验视频](https://www.youtube.com/watch?v=bjSEf5NNwVQ)、[FRD 弦驻波交互模型](https://frdsimulations.com/sim/wave/standing-waves) 和 [古根海姆美术馆藏康定斯基《几个圆》](https://www.guggenheim.org/artwork/1992)。以圆盘展示相位关系，分色线条、观察点和水平投影同步。原创离线绘制。
 
 理想固定端 x_P=3λ/4。以入射波初相 11π/6 为起点，在 P 得 π/3，反射后 4π/3，反向传播到原点再减 3π/2，得到 −π/6。相位圆用小夹角表示相差，逆时针为正。图只截取原点至固定端；原点并非第二个边界。
+
+## §7.7 P01 · 同一声警笛，前后听到的音调一样吗？
+
+教学顺序参照本节引入与介质参考系。参考 [Penn State 的波面动画](https://www.acs.psu.edu/drussell/Demos/doppler/doppler.html)、[UNSW Physclips 听觉演示](https://www.animations.physics.unsw.edu.au/jw/doppler.htm)、[移动点源交互模型](https://psrc.aapt.org/psrc/items/detail.cfm?ID=6362) 和 [多普勒演示视频](https://www.youtube.com/watch?v=VYVWhBCwipE)。参考 [MoMA 馆藏 Müller-Brockmann 的 Musica Viva](https://www.moma.org/collection/works/4885/) 中几何构图与节奏的组织方式。原创 Canvas 波面与车辆图标，Web Audio 按点击生成短正弦测试音，无外部资源请求。
+
+静止空气、共线静止接收者、亚声速匀速点源。以源周期 T 和 uT 为时间、长度单位。第 j 个波峰圆心是声源在 jT 时的位置，半径为 u(t−jT)。动画慢放，声源原音 600 Hz，前后方接收频率分别为 600/(1−v/u) 与 600/(1+v/u) Hz。车速滑块切换不同匀速情形。忽略救护车警笛自身的调制和强度差。

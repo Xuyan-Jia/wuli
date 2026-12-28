@@ -1,0 +1,27 @@
+html[data-wuli-startup] .reveal{visibility:hidden}
+#mw-7-7-01{background:#081b24;color:#fff7df;font-family:"Noto Serif CJK SC",serif;--aqua:#86ebdc;--amber:#ffcf79}
+#mw-7-7-01 header{position:absolute;inset:39px 78px auto;display:flex;justify-content:space-between;color:var(--aqua);font:27px var(--r-main-font);letter-spacing:1px}
+#mw-7-7-01 h1{position:absolute;left:74px;top:82px;font-size:65px;letter-spacing:2px}
+#mw-7-7-01 .stage77{position:absolute;inset:175px 40px auto;height:395px;background:radial-gradient(ellipse at 50% 55%,#174754,transparent 75%),#0a2530}
+#mw-7-7-01 canvas{width:1520px;height:395px;max-width:none;max-height:none;pointer-events:none}
+#mw-7-7-01 button{background:none;padding:0;border:none;color:inherit;font:inherit;cursor:pointer}
+#mw-7-7-01 .ears77{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;background:linear-gradient(#081b24 60%,transparent);height:118px;align-items:start;font:40px var(--r-main-font)}
+#mw-7-7-01 .ears77 button{width:360px;line-height:1.4;color:var(--aqua)}
+#mw-7-7-01 .ears77 button:nth-child(2){color:var(--amber)}
+#mw-7-7-01 .ears77 button:last-child{color:#ffab91}
+#mw-7-7-01 .ears77 button:is(:hover,:focus-visible,.playing){text-decoration:underline;text-underline-offset:10px}
+#mw-7-7-01 output{font:42px KaTeX_Main,serif}
+#mw-7-7-01 .ears77 output{margin-left:18px}
+#mw-7-7-01 .controls77{position:absolute;inset:593px 0 auto;display:flex;align-items:center;justify-content:center;gap:26px;font:35px var(--r-main-font);color:var(--aqua)}
+#mw-7-7-01 label{display:flex;gap:14px;align-items:center}
+#mw-7-7-01 input{width:280px;accent-color:var(--amber);height:42px;cursor:ew-resize}
+#mw-7-7-01 .controls77 output{width:147px;color:var(--amber)}
+#mw-7-7-01 .copy77{position:absolute;inset:670px 35px auto;text-align:center;font-size:41px;line-height:1.67}
+#mw-7-7-01 .copy77 p+p{color:var(--amber)}
+#mw-7-7-01 .copy77 div{display:none}
+#mw-7-7-01[data-step="0"] .copy77 div:first-child,
+#mw-7-7-01[data-step="1"] .copy77 div:nth-child(2),
+#mw-7-7-01[data-step="2"] .copy77 div:nth-child(3),
+#mw-7-7-01[data-step="3"] .copy77 div:last-child{display:block}
+#mw-7-7-01 .controls77 input:disabled{cursor:default}
+#mw-7-7-01 .ears77 button:hover{text-decoration:none;color:#fffaed}
