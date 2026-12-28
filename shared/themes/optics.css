@@ -202,3 +202,12 @@ body.dark-slide .reveal {
 .reveal.instant-navigation .slides .fragment:not(.custom) {
     transition: none !important;
 }
+
+/* Teaching panels switched with the HTML hidden attribute. */
+@layer wuli-prepare {
+.reveal .slides [data-wuli-panel="inline"][style*="display: none;"],
+.reveal .slides [data-wuli-panel="hidden"][hidden] {
+    display:block!important; position:absolute!important; inset:0 auto auto 0!important;
+    width:100%!important; visibility:hidden!important; pointer-events:none!important;
+}
+}

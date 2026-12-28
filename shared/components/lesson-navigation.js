@@ -1,0 +1,48 @@
+// Only prepare static teaching copy. Keep native Reveal fragments, controls,
+// SVG diagrams, media and layout-sensitive inline styles under their owners.
+const copy='article,div,p,h1,h2,h3,li,blockquote,footer';
+const interactive='button,input,textarea,select,a,video,audio,canvas,iframe,.fragment,[contenteditable],svg:not(.katex svg)';
+
+function preparePanels(slide){
+    if(!CSS.supports('display','revert-layer'))return;
+    const panels=[];
+    for(const el of slide.querySelectorAll(copy)){
+        if(el.hasAttribute('data-wuli-panel')||(el.style.display && el.style.display!=='none')||
+           el.closest('.notes,.fragment,.katex,svg,.fl-text')||
+           !el.textContent.trim()||getComputedStyle(el).display!=='none')continue;
+        if(el.querySelector(interactive))continue;
+        panels.push(el);
+    }
+    // Batch writes after all reads. The cascade will handle subsequent steps.
+    for(const el of panels)el.dataset.wuliPanel=el.hidden?'hidden':el.style.display==='none'?'inline':'step';
+}
+
+export function lessonNavigation(deck,sync){
+    let pending;
+    const idle=window.requestIdleCallback
+        ? callback=>requestIdleCallback(callback,{timeout:500})
+        : callback=>setTimeout(callback,90);
+    const cancel=window.cancelIdleCallback?token=>cancelIdleCallback(token):clearTimeout;
+    function warm(){
+        sync();
+        if(pending!==undefined)cancel(pending);
+        const current=deck.getCurrentSlide();
+        if(!current)return;
+        pending=idle(()=>{
+            if(current!==deck.getCurrentSlide())return;
+            preparePanels(current);
+            const next=current.nextElementSibling;
+            if(!next)return;
+            pending=idle(()=>{
+                if(current!==deck.getCurrentSlide())return;
+                for(const img of next.querySelectorAll('img[src]'))img.decode().catch(()=>{});
+                for(const el of next.querySelectorAll('h1,h2,h3,p')){
+                    const s=getComputedStyle(el);
+                    document.fonts.load(s.fontWeight+' '+s.fontSize+' '+s.fontFamily,el.textContent).catch(()=>{});
+                }
+            });
+        });
+    }
+    deck.on('slidechanged',warm);
+    warm();
+}
