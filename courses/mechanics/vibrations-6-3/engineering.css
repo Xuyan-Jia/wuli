@@ -3,7 +3,7 @@
 #mv-6-3-10 h1{position:absolute;top:78px;left:60px;font:700 59px/1.35 var(--song)}
 #mv-6-3-10 #eng-art{position:absolute;left:50px;top:158px;width:1500px;height:432px;font:36px Georgia,"Times New Roman",var(--song);fill:#d3e7ed}
 #eng-panel{position:absolute;top:598px;left:65px;width:1470px;border-top:1px solid #6b899a;padding-top:17px}
-#eng-panel>div{display:none;grid-template-columns:751px 739px}
+#eng-panel>div{display:none;grid-template-columns:751px minmax(0,1fr)}
 #mv-6-3-10[data-beat="0"] #eng-panel>div:first-child,
 #mv-6-3-10[data-beat="1"] #eng-panel>div:nth-child(2),
 #mv-6-3-10[data-beat="2"] #eng-panel>div:nth-child(3),

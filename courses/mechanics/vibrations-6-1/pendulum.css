@@ -8,7 +8,7 @@
 #mv-6-1-18 .pd-gold,#pd-diff{color:#ffce80}
 #mv-6-1-18 .pd-mint{color:#74f3df}
 #mv-6-1-18 .pd-under{position:absolute;left:48px;top:763px;width:810px;text-align:center}
-#mv-6-1-18 button{background:none;color:#ffe2a4;border:2px solid #d7ba86;font:38px/1.5 Georgia,var(--pd-serif);padding:0 16px;cursor:pointer}
+#mv-6-1-18 button{background:none;color:#ffe2a4;border:2px solid #d7ba86;font:40px/1.5 Georgia,var(--pd-serif);padding:0 16px;cursor:pointer}
 #mv-6-1-18 button[aria-pressed=true],#mv-6-1-18 button:hover{color:#0b2a36;background:#ffda97}
 #mv-6-1-18 .pd-choice button{width:108px;margin-right:20px}
 #mv-6-1-18 .pd-control>div{display:flex;align-items:center;gap:16px}

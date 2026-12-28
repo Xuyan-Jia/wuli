@@ -33,7 +33,7 @@ export function mountPendulum(deck){
     ticks+='M'+point(d*rad,434)+'L'+point(d*rad,d%10===0?457:d%5===0?449:440);
     if(d%30===0){
       const label=document.createElementNS('http://www.w3.org/2000/svg','text');
-      const [x,y]=point(d*rad,478);
+      const [x,y]=Math.abs(d)===60?[425+Math.sign(d)*350,206]:point(d*rad,478);
       label.setAttribute('x',x);label.setAttribute('y',y+12);
       label.textContent=(d<0?'−':'')+Math.abs(d)+'°';
       el('degrees').append(label);
