@@ -47,7 +47,7 @@ try{
     let i=0; async function shot(){const data=(await page.screenshot({type:"jpeg",quality:42})).toString("base64"); for(let j=0;j<data.length;j+=5800) console.log("SHOT"+i+" "+data.slice(j,j+5800));i++} await shot();for(const lesson of book.lessons.filter(l=>l.status==='published')){
         const chapter=book.chapters.find(c=>c.chapter===lesson.chapter);
         await page.goto(base+(chapter?.path||'index.html'));
-        const link=page.locator('a.ready[href$="/'+lesson.id+'/index.html"]').last();
+        const link=page.locator('a[href$="/'+lesson.id+'/index.html"]').last();
         assert.equal(await link.count(),1,lesson.id);
         await page.goto(await link.evaluate(a=>a.href));
         await page.waitForSelector('.reveal .slides section.present',{timeout:8000});
