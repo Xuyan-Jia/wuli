@@ -1,3 +1,4 @@
+import {bindClutch} from "./clutch.js";
 import {bindCarom} from "./carom.js";
 import {bindCatch} from "./catch.js";
 import {bindStrike} from "./strike.js";
@@ -109,3 +110,4 @@ bindDuet(deck);
 bindStrike(deck);
 bindCatch(deck);
 bindCarom(deck);
+bindClutch(deck);
