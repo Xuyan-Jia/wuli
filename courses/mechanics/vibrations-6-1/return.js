@@ -72,6 +72,10 @@ function pause(){
   run.textContent=time===4?'重播':time===0?'播放':'继续';
 }
 function sync(){
+  if(deck.getCurrentSlide()!==slide){
+    if(frame)pause();
+    return;
+  }
   draw(slide.querySelectorAll('.fragment.visible').length*2);
   pause();
 }
