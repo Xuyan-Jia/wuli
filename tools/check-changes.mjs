@@ -47,15 +47,6 @@ process.env.NODE_ENV="development";
 const dev=await makeDev({server:{host:'127.0.0.1',port:0},logLevel:'error'});
 await dev.listen();
 const local='http://127.0.0.1:'+dev.httpServer.address().port+'/';
-import {readdirSync,readFileSync} from 'node:fs';
-for(const l of book.lessons.filter(l=>l.status==='published')){
- const js=readdirSync(l.dir).filter(f=>f.endsWith('.js'));
- for(const file of js){
-   const source=readFileSync(l.dir+'/'+file,'utf8'),key=l.id+'/'+file;
-   for(const line of source.split('\n'))if(/import\.meta\.env|\.wuli-player|instant-navigation|\.wuli-prepared|addEventListener\(['"](?:touch|click|pointer)/.test(line)&&!/button|\.btn|\.play|querySelector\(['"]#|\.reset/.test(line))console.log('SRC',key,line.trim().slice(0,130));
- }
- let txt=readFileSync(l.path,'utf8');if(/<style|<link[^>]+?href="\.\.\/[^.]/.test(txt))console.log('INL',l.id,(txt.match(/<link[^>]*?href="\.\.\/[^.][^"]*/g)||[]).slice(-5));
-}
 import {webkit} from 'playwright-core';
 execFileSync('./node_modules/.bin/playwright-core',['install','--with-deps','webkit'],{stdio:'inherit'});
 let browser;
@@ -66,15 +57,13 @@ try{
    await p.waitForSelector(site===base?'html[data-offline="ready"]:not([data-wuli-startup])':'.presentation-toolbar .we-entry',{timeout:16000});
    await p.evaluate(()=>document.fonts.ready);
 await p.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
-await p.evaluate(async()=>{
- const fonts=Array.from(document.fonts).filter(f=>/^(KaTeX_|Wuli-)/.test(f.family));
- await Promise.all(fonts.map(f=>f.load()));await document.fonts.load('40px "Zhuque Fangsong"',document.querySelector('.slides').textContent);await document.fonts.ready;
-});
+await p.waitForSelector('html[data-wuli-preparation="ready"]',{timeout:16000});await p.evaluate(()=>document.fonts.ready);
  };
  const shot=async(p,id)=>{
    const img=(await p.screenshot({type:'jpeg',quality:76,scale:'css'})).toString('base64');
    for(let i=0;i<img.length;i+=5600)console.log('SHOT '+id+' '+img.slice(i,i+5600));
  };
+
 
 const mobile=false;
 const list=book.lessons.filter(l=>l.status==='published');
@@ -95,7 +84,7 @@ for(const lesson of list){
      const read=(el,css,props)=>props.map(prop=>css[prop].replace(/url\(.*?\)/g,'url()')).join('|');
      let metrics={slides:0,steps:0,boxes:0,text:0,controls:0,draw:0,anim:0};
      for(const s of document.querySelectorAll('.slides>section')){
-       if(metrics.slides%5===0)await new Promise(r=>setTimeout(r,3));
+       await new Promise(requestAnimationFrame);
        metrics.slides++;
        const count=new Set([...s.querySelectorAll('.fragment')].map(f=>f.dataset.fragmentIndex)).size;
        for(let step=0;step<=count;step++){
@@ -158,7 +147,7 @@ for(const lesson of list){
    const diff=(kind,key,l,r,prop='')=>{
       const code=id.split('+')[0]+' '+kind+' '+prop;
       const d=groups[code]??={n:0,ex:[]};d.n++;
-      if(d.ex.length<2)d.ex.push([id,key,String(l).slice(0,120),String(r).slice(0,120)]);
+      if(d.ex.length<2)d.ex.push([id,key,String(l).slice(0,360),String(r).slice(0,360)]);
    };
    for(const key of new Set([...Object.keys(x),...Object.keys(y)])){
      const l=x[key],r=y[key];

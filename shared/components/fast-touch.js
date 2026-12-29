@@ -3,7 +3,8 @@
 export function bindTaps(container,bar,interactive,deck){
     let gesture,handled=false;
     const moved=t=>Math.hypot(t.clientX-gesture.x,t.clientY-gesture.y)>10;
-    const single=e=>!e.defaultPrevented && e.touches.length===1 &&
+    const editing=()=>document.body.matches('.we-armed,.we-active');
+    const single=e=>!editing() && !e.defaultPrevented && e.touches.length===1 &&
         !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey;
     const releaseFocus=()=>{
         if(document.activeElement?.matches('input,textarea,button'))document.activeElement.blur();
@@ -42,7 +43,7 @@ export function bindTaps(container,bar,interactive,deck){
         if(!tap || !t || t.identifier!==tap.id)return;
         const drag=tap.drag || moved(t);
         gesture=null;
-        if(e.defaultPrevented || !e.cancelable || e.touches.length ||
+        if(editing() || e.defaultPrevented || !e.cancelable || e.touches.length ||
            deck.isOverview() || deck.isPaused() || window.getSelection()?.isCollapsed===false)return;
         e.preventDefault();
         handled=true;
