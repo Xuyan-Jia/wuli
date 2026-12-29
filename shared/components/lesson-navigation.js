@@ -1,3 +1,5 @@
+import {idleWork,prepareLesson} from './prepare-art.js';
+
 // Prepare text panels, including formulas next to controls. Leave native
 // Reveal fragments, live diagrams and media under their original owners.
 const copy='article,div,p,h1,h2,h3,li,blockquote,footer';
@@ -18,75 +20,85 @@ function preparePanels(slide){
     for(const el of panels)el.dataset.wuliPanel=el.hidden?'hidden':el.style.display==='none'?'inline':'step';
 }
 
-export function lessonNavigation(deck,sync){
-    // Keep only the incoming and outgoing slide laid out. CSS continues
-    // to hide those neighbors from the screen and from pointer input.
-    const phone=document.querySelector('.reveal.instant-navigation');
-    let neighbors=[];
-    function prepareNeighbors(slide){
-        if(!phone)return;
-        const pair=[slide.previousElementSibling,slide.nextElementSibling].filter(el=>el?.matches('section'));
-        for(const el of neighbors)if(!pair.includes(el))el.classList.remove('wuli-neighbor');
-        for(const el of pair)if(!neighbors.includes(el))el.classList.add('wuli-neighbor');
-        neighbors=pair;
+// Load the text actually used by each style. This also covers edited spans,
+// SVG labels and local unicode-range subsets in otherwise hidden panels.
+function collectFonts(slide,fonts){
+    const texts=document.createTreeWalker(slide,NodeFilter.SHOW_TEXT);
+    for(let node=texts.nextNode();node;node=texts.nextNode()){
+        const el=node.parentElement;
+        if(!node.data.trim() || el.closest('.katex,aside.notes,script,style'))continue;
+        const s=getComputedStyle(el);
+        const key=s.fontStyle+' '+s.fontWeight+' 32px '+s.fontFamily;
+        fonts.set(key,(fonts.get(key)||'')+node.data);
     }
-    const prepared=new WeakSet();
-    let pending,waiting,contact=false;
-    const idle=window.requestIdleCallback
-        ? callback=>requestIdleCallback(callback,{timeout:500})
-        : callback=>setTimeout(callback,90);
-    const cancel=window.cancelIdleCallback?token=>cancelIdleCallback(token):clearTimeout;
-    // A press can change the current page before the finger is lifted.
-    // Leave the main thread free for that frame and for the next gesture.
-    function schedule(task){
-        waiting=task;
-        if(contact)return;
-        pending=idle(()=>{
-            pending=undefined;
-            waiting=undefined;
-            task();
-        });
+}
+
+async function prepareDeck(deck,firstFrame){
+    const slides=deck.getSlides(),fonts=new Map();
+    const work=new Set(slides);
+    let complete=true;
+    function failed(error){
+        complete=false;
+        console.warn('课件预备未完成',error);
     }
-    if(phone){
-        function updateContact(e){
-            contact=e.touches.length>0;
-            if(contact && pending!==undefined){
-                cancel(pending);
-                pending=undefined;
-            }else if(!contact && waiting && pending===undefined){
-                schedule(waiting);
-            }
+    // The current slide and its successor take priority even after a jump.
+    function* layout(){
+        while(work.size){
+            const active=deck.getCurrentSlide();
+            const next=active?.nextElementSibling;
+            const slide=work.has(active)?active:work.has(next)?next:work.values().next().value;
+            work.delete(slide);
+            slide.classList.add('wuli-prepared');
+            yield;
+            preparePanels(slide);
+            yield;
+            if(document.fonts)collectFonts(slide,fonts);
+            // Include panel writes in this page's layout before yielding.
+            void slide.offsetWidth;
+            yield;
         }
-        for(const type of ['touchstart','touchend','touchcancel'])
-            document.addEventListener(type,updateContact,{passive:true,capture:true});
     }
-    function warm(){
-        sync();
-        if(pending!==undefined)cancel(pending);
-        pending=waiting=undefined;
-        const current=deck.getCurrentSlide();
-        if(!current)return;
-        schedule(()=>{
-            if(current!==deck.getCurrentSlide())return;
-            if(!prepared.has(current)){
-                preparePanels(current);
-                prepared.add(current);
-            }
-            // Perform panel reads before changing any neighbor styles.
-            // Decode images and inspect next-page fonts in a later idle slot.
-            prepareNeighbors(current);
-            const next=current.nextElementSibling;
-            if(!next)return;
-            schedule(()=>{
-                if(current!==deck.getCurrentSlide())return;
-                for(const img of next.querySelectorAll('img[src]'))img.decode().catch(()=>{});
-                for(const el of next.querySelectorAll('h1,h2,h3,p')){
-                    const s=getComputedStyle(el);
-                    document.fonts.load(s.fontWeight+' '+s.fontSize+' '+s.fontFamily,el.textContent).catch(()=>{});
-                }
-            });
-        });
+    const settled=task=>task.catch(failed);
+    const images=Array.from(document.querySelectorAll('.slides img[src],.slides img[srcset]'));
+    async function decodeImages(){
+        for(const image of images){
+            if(image.decode)await settled(image.decode());
+        }
     }
-    deck.on('slidechanged',warm);
-    warm();
+    const math=/^KaTeX_(?:Main|Math|AMS|Size[1-4])$/;
+    const formulas=document.fonts && document.querySelector('.slides .katex')
+        ? Array.from(document.fonts).filter(face=>math.test(face.family) && face.status==='unloaded')
+        : [];
+    const [art]=await Promise.all([prepareLesson(layout()),decodeImages(),
+        ...formulas.map(face=>settled(face.load()))]);
+    if(art.includes(false))complete=false;
+    if(document.fonts){
+        await Promise.all(Array.from(fonts,([key,text])=>settled(document.fonts.load(key,text))));
+        await document.fonts.ready;
+    }
+    // Draw once using final fonts and prepared textures. Reuse the original
+    // canvas rather than allocating bitmaps for each step or animation frame.
+    function* draw(){
+        for(const slide of slides){
+            try{firstFrame(slide)}catch(error){failed(error)}
+            yield;
+            void slide.offsetWidth;
+            yield;
+        }
+    }
+    await idleWork(draw());
+    if(document.fonts)await document.fonts.ready;
+    return complete;
+}
+
+export function lessonNavigation(deck,sync,firstFrame){
+    deck.on('slidechanged',sync);
+    sync();
+    prepareDeck(deck,firstFrame).catch(error=>{
+        console.warn('预备课件失败，将按需绘制',error);
+        return false;
+    }).then(complete=>{
+        document.documentElement.dataset.wuliPreparation=complete?'ready':'partial';
+        document.dispatchEvent(new Event('wuli-prepared'));
+    });
 }

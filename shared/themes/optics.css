@@ -218,8 +218,9 @@ body.dark-slide .reveal {
 }
 
 /* Reveal still owns the current page, accessibility and fragment state.
-   A prepared neighbor only keeps its layout tree until the next turn. */
-.reveal.instant-navigation:not(.overview) .slides>section.wuli-neighbor:not(.present) {
+   Preserve the fixed-size layout tree, but keep inactive pages out of view. */
+.reveal:not(.overview) .slides>section.wuli-prepared:not(.present) {
+    transition:none!important;
     display:block!important;
     opacity:0!important;
     visibility:hidden!important;

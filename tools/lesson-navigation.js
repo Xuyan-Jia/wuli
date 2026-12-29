@@ -31,9 +31,28 @@ export function stepEvents(book){
             }
             if(owners.size!==1)return;
             const owner=JSON.stringify([...owners][0]);
-            const result=code.replace(/(for\s*\(const\s+(\w+)\s+of\s+\[(?:['"](?:slidechanged|fragmentshown|fragmenthidden)['"],?\s*){3}\]\)\s*)deck\.on\((\2,\s*\w+\))/g,
+            let result=code.replace(/(for\s*\(const\s+(\w+)\s+of\s+\[(?:['"](?:slidechanged|fragmentshown|fragmenthidden)['"],?\s*){3}\]\)\s*)deck\.on\((\2,\s*\w+\))/g,
                 (_,loop,name,args)=>loop+'deck.onSlide('+owner+','+args);
-            if(result!==code)return {code:result,map:null};
+            if(result===code)return;
+            // Only the initial, synchronous drawing of an unvisited page is
+            // eligible. Never impersonate the current slide or emit a deck event.
+            // Leave callbacks with arguments, timers or navigation alone.
+            const call=/deck\.onSlide\("[\w-]+",\w+,\s*(\w+)\)/;
+            const name=call.exec(result)?.[1];
+            if(name && !result.includes('wuliPreview')){
+                const declaration='function '+name+'()';
+                const start=result.indexOf(declaration);
+                const end=result.indexOf('deck.onSlide(',start);
+                const body=result.slice(start,end);
+                const guard=/if\s*\(\s*deck\.getCurrentSlide\(\)\s*!==\s*(\w+)\s*\)/;
+                if(start>=0 && end>start && result.lastIndexOf(declaration)===start &&
+                    guard.test(body.slice(0,220)) && !/requestAnimationFrame|setInterval|setTimeout|deck\.slide\(|\.play\(/.test(body)){
+                    const warm=body.replace(declaration,'function '+name+'(wuliPreview)')
+                        .replace(guard,'if(deck.getCurrentSlide()!==$1 && wuliPreview!==$1)');
+                    result=result.slice(0,start)+warm+result.slice(end).replace(call,m=>m.slice(0,-1)+',true)');
+                }
+            }
+            return {code:result,map:null};
         }
     };
 }
