@@ -1,0 +1,14 @@
+/* 读数和刻度使用与本章公式一致的等宽齐线数字。其余字形仍由正文和图注字体提供。 */
+@font-face {
+  font-family: "Wuli Six Figures";
+  src: url("../../../node_modules/katex/dist/fonts/KaTeX_Main-Regular.woff2") format("woff2");
+  unicode-range: U+0030-0039;
+  font-display: swap;
+}
+
+#vibrations-lesson .slides section,
+#vibrations-lesson .slides section :is(output, svg text),
+#vibrations-lesson .slides section:not(:where(#mv-6-1-01)) button {
+  font-family: "Wuli Six Figures", Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}

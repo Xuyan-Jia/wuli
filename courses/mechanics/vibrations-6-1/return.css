@@ -17,11 +17,11 @@
 #mv-6-1-01 .trace text{font-size:33px}
 #mv-6-1-01 .times text{font-style:normal}
 #mv-6-1-01 .return-controls{position:absolute;top:806px;left:88px;width:605px;display:flex;align-items:center;gap:22px}
-#mv-6-1-01 button{font:500 30px/1.6 "PingFang SC","Noto Sans CJK SC",sans-serif;cursor:pointer;background:none;color:#c1dada;border:0;padding:0;white-space:nowrap}
+#mv-6-1-01 button{font:500 40px/1.6 "PingFang SC","Noto Sans CJK SC",sans-serif;cursor:pointer;background:none;color:#c1dada;border:0;padding:0;white-space:nowrap}
 #mv-6-1-01 #run{color:var(--amber);border-bottom:2px solid}
 #mv-6-1-01 button:hover{color:white}
 #mv-6-1-01 input{flex:1;min-width:0;height:36px;cursor:pointer;accent-color:#ffcc86}
-#mv-6-1-01 output{font:32px/1.5 Georgia,serif;min-width:98px;color:#ffdc9e;font-variant-numeric:tabular-nums}
+#mv-6-1-01 output{font:40px/1.5 Georgia,serif;min-width:122px;color:#ffdc9e;font-variant-numeric:tabular-nums}
 #mv-6-1-01 .reading>div{display:none}
 #mv-6-1-01[data-step="0"] #start-copy,#mv-6-1-01[data-step="1"] #half-copy,
 #mv-6-1-01[data-step="2"] #full-copy,#mv-6-1-01[data-step="moving"] #motion-copy{display:block}

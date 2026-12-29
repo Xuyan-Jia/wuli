@@ -10,7 +10,7 @@
 #mv-6-1-02 .wave-key{position:absolute;left:117px;top:207px;display:flex;gap:58px;font-size:40px;font-weight:600}
 #mv-6-1-02 .wave-key span::before{content:"";display:inline-block;width:58px;vertical-align:middle;margin-right:14px;border-top:6px solid}
 #mv-6-1-02 .wave-key .tone-b::before{border-top-style:dashed}
-#mv-6-1-02 .wave-key output{display:inline-block;text-align:right;font-size:38px;width:176px;font-weight:400}
+#mv-6-1-02 .wave-key output{display:inline-block;text-align:right;font-size:40px;width:176px;font-weight:400}
 #mv-6-1-02 .tone-a{color:var(--blue)}
 #mv-6-1-02 .tone-b{color:var(--rust)}
 #mv-6-1-02 .wave-side{position:absolute;top:215px;left:1000px;width:550px}
@@ -24,9 +24,9 @@
 #mv-6-1-02 .wave-vote button{font-size:40px;line-height:1.9;border:2px solid #8e9e96;border-radius:5px}
 #mv-6-1-02 .wave-vote button:hover{border-color:var(--blue)}
 #mv-6-1-02 .wave-vote button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
-#mv-6-1-02 .wave-play{position:absolute;top:737px;left:114px;width:810px;display:flex;align-items:center;gap:22px;font-size:30px;color:var(--blue)}
+#mv-6-1-02 .wave-play{position:absolute;top:737px;left:114px;width:810px;display:flex;align-items:center;gap:22px;font-size:40px;color:var(--blue)}
 #mv-6-1-02 .wave-play input{flex:1;cursor:pointer;height:30px;accent-color:var(--blue)}
-#mv-6-1-02 .wave-play output{width:100px;text-align:center;font-size:34px}
+#mv-6-1-02 .wave-play output{width:127px;text-align:center;font-size:40px}
 #mv-6-1-02 footer{position:absolute;top:794px;left:80px;right:80px;border-top:2px solid #a2b2ac;padding-top:9px}
 #mv-6-1-02 footer p{font-size:40px}
 #mv-6-1-02:not([data-beat="0"]) .wave-play{display:none}

@@ -11,7 +11,7 @@
 #mv-6-1-21 .rv21-lab{position:absolute;left:773px;top:171px;width:785px;text-align:center}
 #mv-6-1-21 .rv21-lab svg{display:block;width:785px;height:540px}
 #rv21-law,#rv21-choices{margin-top:28px}
-#mv-6-1-21 button{font:38px/1.45 Georgia,var(--rv-font);cursor:pointer;background:transparent;color:#ffda95;border:2px solid #ae9b79;padding:0 17px}
+#mv-6-1-21 button{font:40px/1.45 Georgia,var(--rv-font);cursor:pointer;background:transparent;color:#ffda95;border:2px solid #ae9b79;padding:0 17px}
 #mv-6-1-21 button:hover,#mv-6-1-21 button[aria-pressed=true]{background:#ffda95;color:#0a2432}
 #rv21-choices button{margin-right:18px;width:143px}
 #mv-6-1-21 .rv21-controls{position:absolute;left:64px;top:803px;display:flex;align-items:center;gap:20px;font-size:35px}

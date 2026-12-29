@@ -16,7 +16,7 @@ function grid(time=false){
   let s='';
   for(let i=0;i<=8;i++){
     s+=path('M'+X(i)+' 14V371','#4c7082',1.4);
-    if(!time||i%2===0)s+=label(X(i),415,time?['0','¼','½','¾','1'][i/2]:i);
+    if(!time||i%2===0)s+=label(X(i),415,time?['0','1/4','1/2','3/4','1'][i/2]:i);
   }
   return s+label(1494,415,time?'t / T':'ω / (rad/s)',ice,'end');
 }
