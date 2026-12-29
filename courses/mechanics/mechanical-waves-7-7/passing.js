@@ -1,3 +1,4 @@
+import {bindSpectrum} from './spectrum.js';
 import {bindEcho} from './echo.js';
 import {bindBlood} from './blood.js';
 import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
@@ -15,6 +16,7 @@ createSlides().then(deck=>{
   bindRadial(deck);
   bindBlood(deck);
   bindEcho(deck);
+  bindSpectrum(deck);
   bindReceiver(deck);
   const page=document.getElementById('mw-7-7-01');
   const c=page.querySelector('canvas').getContext('2d');

@@ -400,3 +400,9 @@
 保留精简讲义第 112–113 页的 100 MHz、110 MHz 和 330 m/s。对照 [Khan Academy 运动物体反射](https://www.youtube.com/watch?v=i4ZiV6NIs98) 与 [移动墙面讲解](https://www.youtube.com/watch?v=l77-3Qv5X1o)，分别突出移动接收者和移动声源。参照 [TI 空气超声测距资料](https://www.ti.com/jp/lit/ug/jaju747/jaju747.pdf#page=6) 区分理想化例题与实际空气衰减条件。
 
 借鉴 [Tekscope 1974 年第 6 卷第 4 期](https://w140.com/tekwiki/images/5/53/Tekscope_1974_V6_N4.pdf) 的示波器分格与余辉。波形、车身和探头均由本页代码绘制，记录按相同起始相位比较周期数，不推断传播时间。滑块允许改变回波，用精确的经典声学公式反演速度。
+
+### §7.7 P09　恒星光谱与红移
+
+- 《精简版 第七章 机械波》第 109、114 页。按讲义以接近为正。[MIT 纵向频移](https://courses.media.mit.edu/2022spring/mas836/lectures/Class12-RadarAndCoherent.pdf#page=27)与 [NASA 宇宙学红移](https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-beyond-temperature-and-composition/)用于区分局部相对运动与宇宙膨胀。
+- [SDSS DR7 谱线表](https://classic.sdss.org/dr7/algorithms/linestable.php)的氢线真空波长由 Å 换算为 nm，Hδ、Hγ、Hβ、Hα 分别取 410.289、434.168、486.268、656.461。仅模拟中心位置，线宽、颜色和速度幅度为课堂示意。
+- 参照[德国博物馆夫琅禾费光谱图](https://www.deutsches-museum.de/en/museum-island/exhibitions/classical-optics/tracing-fraunhofer/enigmas)的暗线标注、[NASA 频移动画](https://imagine.gsfc.nasa.gov/descriptions/blackhole_blobs.html)的运动对照及[红移交互实验](https://www.azrscorp.com/quickfix/simulations/hubbles-law-redshift-lab/)的谱线比对。双谱带、连线与滑块均为本页原创，无外部媒体依赖。

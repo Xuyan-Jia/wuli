@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./radial.css">
 <link rel="stylesheet" href="./blood.css">
 <link rel="stylesheet" href="./echo.css">
+<link rel="stylesheet" href="./spectrum.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -161,6 +162,22 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">精简讲义第 112–113 页。题设发射 100 MHz，原题回波 110 MHz，分别取 100 ns 的时间窗，从相同相位起画，仅比较周期数，不表示回波延时。车速 v 取靠近探头为正。汽车先作为接收者，车载参考系中入射和反射频率同为 f₁。探头接收频率为 f₂，f₂/f₀=11/10。交叉相乘得 u(f₂−f₀)=v(f₂+f₀)，所以 v=330×10/210=110/7 m/s，约 15.7 m/s，即 56.6 km/h。若直接使用上一页一阶近似会得到 16.5 m/s。本页用经典声学精确式。末步拖动滑块替换回波数据，回到 100 MHz 时车辆静止。声束路径分开绘制以示方向。100 MHz 在空气中衰减很强，题设用来演示频率比，不代表道路测速设备的工作参数。</aside>
+</section>
+<section id="mw-7-7-09" data-step="0" data-background-color="#081b24">
+<header><span>§ 7.7　多普勒效应　 /　 电磁波</span><span>氢的巴耳末系　·　真空波长　·　模拟光谱</span></header>
+<h2>从星光里，怎样看出恒星正在远离？</h2>
+<canvas width="2960" height="744" aria-label="上方是静止参考光谱，下方是观测光谱。连接线标出四条对应的氢吸收线，向右波长增大。"></canvas>
+<div class="spec-read"><span>Hα 线</span><output></output><output></output></div>
+<div class="spec-copy">
+<div><p>光在真空中传播，无需介质。先比较上下两排暗线的位置。</p><p>光源与观测者相对静止时，对应的吸收线重合。</p></div>
+<div><p>恒星沿视线靠近，谱线移向短波端，称为蓝移（紫移）。</p><p>接收频率升高，观测波长变短。　\(\nu_R>\nu_S,\quad\lambda_R\lt \lambda_S\)</p></div>
+<div><p>恒星沿视线远离，谱线移向长波端，称为红移。</p><p>接收频率降低，观测波长变长。　\(\nu_R\lt \nu_S,\quad\lambda_R>\lambda_S\)</p></div>
+<div><p>\(\dfrac{\nu_R}{\nu_S}=\dfrac{\lambda_S}{\lambda_R}=\sqrt{\dfrac{c+V}{c-V}}\)</p>
+<label>沿视线运动，接近为正　\(V/c\)<input type="range" min="-50" max="50" step="1" value="-40" aria-label="相对速度与光速之比，以千分之一为单位"><output></output><button type="button">归零</button></label></div>
+<div><p>遥远星系的光在传播途中，波长也会随宇宙膨胀而伸长。</p><p>波长增加了 5%（\(z=0.05\)），不能据此直接推算星系的本动速度。</p></div>
+</div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">精简讲义第 109、114 页。上方是静止系参考波长，下方是模拟的观测谱。直线连接同一条氢吸收线。线宽、颜色、强度与相对速度为教学示意，速度刻意放大。前三步比较相对静止、沿视线以 0.04c 接近和远离。第四步是狭义相对论纵向多普勒公式，c 为真空光速，S 是光源静止系，R 是接收者静止系，V 为带符号的相对速度。光速不变，不能把声波公式里的声速换成光速。各谱线的波长比相同，故长波端位移更大。低速时 (λ_R−λ_S)/λ_S≈−V/c。末步另设共动星系，忽略引力和本动，尺度因子增至发射时的 1.05 倍，z=0.05。宇宙学红移反映光在传播期间宇宙尺度因子的变化，不宜直接用局部相对运动公式解释。单条谱线的偏移不足以区分红移机制。</aside>
 </section>
 </div></div>
 <script type="module" src="./passing.js"></script>
