@@ -52,10 +52,14 @@ async function prepareDeck(deck,firstFrame){
             const next=active?.nextElementSibling;
             const slide=work.has(active)?active:work.has(next)?next:work.values().next().value;
             work.delete(slide);
-            slide.classList.add('wuli-prepared');
-            yield;
-            preparePanels(slide);
-            yield;
+            // The editor needs the original visibility of each panel for
+            // selection. Load the same fonts and artwork in both modes.
+            if(firstFrame){
+                slide.classList.add('wuli-prepared');
+                yield;
+                preparePanels(slide);
+                yield;
+            }
             if(document.fonts)collectFonts(slide,fonts);
             // Include panel writes in this page's layout before yielding.
             void slide.offsetWidth;
@@ -90,7 +94,7 @@ async function prepareDeck(deck,firstFrame){
             yield;
         }
     }
-    await idleWork(draw());
+    if(firstFrame)await idleWork(draw());
     if(document.fonts)await document.fonts.ready;
     return complete;
 }
