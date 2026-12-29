@@ -4,21 +4,38 @@ import {dirname,resolve} from 'node:path';
 // Identify only the owner's guarded, synchronous reset function. Insert a
 // second way to enter that function, never a simulated slide/fragment event.
 function painter(code,ast,name){
-    const declarations=[];
-    function visit(node){
-        if(node?.type==='FunctionDeclaration' && node.id?.name===name)declarations.push(node);
+    const functions=new Map();
+    function walk(node,visit){
         if(!node?.type)return;
+        visit(node);
         for(const child of Object.values(node)){
-            if(Array.isArray(child))child.forEach(visit);
-            else if(child?.type)visit(child);
+            if(Array.isArray(child))child.forEach(item=>walk(item,visit));
+            else if(child?.type)walk(child,visit);
         }
     }
-    visit(ast);
-    if(declarations.length!==1)return;
+    walk(ast,node=>{
+        const fn=node.type==='VariableDeclarator'?node.init:node;
+        if(!node.id?.name || !['FunctionDeclaration','FunctionExpression','ArrowFunctionExpression'].includes(fn?.type))return;
+        const group=functions.get(node.id.name)||[];
+        group.push(fn);
+        functions.set(node.id.name,group);
+    });
+    const declarations=functions.get(name);
+    if(declarations?.length!==1)return;
     const fn=declarations[0];
-    if(fn.params.length || fn.async || fn.generator)return;
-    const body=code.slice(fn.body.start,fn.body.end);
-    if(/requestAnimationFrame|setInterval|setTimeout|deck\.slide\(|\.play\(/.test(body))return;
+    if(fn.type!=='FunctionDeclaration'||fn.params.length)return;
+    // A reset can start an animation through a helper (e.g. update → animate
+    // → requestAnimationFrame). Only prepaint synchronous call chains.
+    const pending=new Set([fn]);
+    for(const helper of pending){
+        const body=code.slice(helper.body.start,helper.body.end);
+        if(helper.async||helper.generator||
+           /requestAnimationFrame|setInterval|setTimeout|queueMicrotask|deck\.slide\(|\.(play|animate)\(/.test(body))return;
+        walk(helper.body,node=>{
+            if(node.type==='CallExpression' && node.callee.type==='Identifier')
+                for(const target of functions.get(node.callee.name)||[])pending.add(target);
+        });
+    }
     for(const item of fn.body.body){
         if(item.type!=='IfStatement')continue;
         const {start,end}=item.test;
