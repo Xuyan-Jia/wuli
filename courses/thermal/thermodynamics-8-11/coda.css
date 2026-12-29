@@ -26,9 +26,9 @@
 #cd-pick,#cd-switch{margin-top:25px}
 #cd-copy .cd-eq,#cd-copy b{color:#94e7df}
 #cd-copy #cd-reply{color:#ffcf8b;font-size:33px}
-#cd-copy b{font:42px KaTeX_Main,serif}
+#cd-copy b{position:absolute;left:0;font:39px/1.25 KaTeX_Main,serif}
 #th-8-11-07[data-frame="4"] :is(#cd-copy>div,#cd-foot p):nth-child(5){display:block}
-#th-8-11-07[data-frame="4"] #cd-copy p{font-size:35px;line-height:1.45;margin-top:18px}
+#th-8-11-07[data-frame="4"] #cd-copy p{position:relative;padding-left:85px;font-size:33px;line-height:1.55;margin-top:22px}
 #th-8-11-07:not([data-frame="3"]) #cd-boundary,
 #th-8-11-07[data-combined="true"] #cd-parts,
 #th-8-11-07[data-combined="false"] :is(#cd-whole,#cd-boundary){display:none}

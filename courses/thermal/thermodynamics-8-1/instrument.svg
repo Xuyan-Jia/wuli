@@ -68,7 +68,7 @@
 <path transform="rotate(108)" d="M0 -162v10" stroke="#172e35" stroke-width="2"/>
 <path transform="rotate(114)" d="M0 -162v10" stroke="#172e35" stroke-width="2"/>
 <path transform="rotate(120)" d="M0 -162v21" stroke="#172e35" stroke-width="4"/>
-<g fill="#102c34" font-family="Georgia,serif" font-size="29" text-anchor="middle">
-<text x="-104" y="69">0</text><text x="-104" y="-51">50</text><text x="0" y="-111">100</text><text x="104" y="-51">150</text><text x="104" y="69">200</text>
+<g fill="#102c34" font-family="Arial, Liberation Sans, sans-serif" style="font-variant-numeric:lining-nums tabular-nums" font-size="28" text-anchor="middle">
+<text x="-94" y="64">0</text><text x="-94" y="-45">50</text><text x="0" y="-100">100</text><text x="94" y="-45">150</text><text x="94" y="64">200</text>
 <text y="59" font-family="sans-serif" font-size="22" letter-spacing="3">绝对压强</text>
 </g></g></svg>

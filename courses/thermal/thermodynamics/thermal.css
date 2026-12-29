@@ -26,7 +26,7 @@ ol{list-style:none;padding:0;display:grid;flex:1}
 li{display:flex;border-bottom:1px solid #cdc7ba}
 .book-section{width:100%;padding:10px 0;gap:1vw;transition:background .18s,color .18s}
 .book-section:hover,.book-section:focus-visible{background:#ece2d2;color:var(--rust)}
-.chapter-number{font:clamp(17px,1.48vw,30px) Georgia,serif;min-width:3.1em;color:var(--rust)}
+.chapter-number{font:clamp(17px,1.48vw,30px)/1.4 Arial,"Liberation Sans",sans-serif;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;min-width:3.1em;color:var(--rust)}
 .book-section-info{display:flex;align-items:center;justify-content:space-between;gap:1em;flex:1}
 .book-section-title{font-size:clamp(18px,1.5vw,32px);line-height:1.5;font-weight:600}
 .chapter-phrase:not(:only-child){display:block}
