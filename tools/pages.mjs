@@ -71,6 +71,10 @@ try{
         });
         assert.deepEqual(preflight,{themeFirst:true,empty:[]},lesson.id+' · 主题顺序与隐藏内容宽度');
         if(lesson.id==='kinematics-1-2'){
+            // A reset may call an animation helper. It must not run while
+            // the slide is still offscreen, even after a long stay on P01.
+            const car=page.locator('#b-car');
+            assert.equal(await car.getAttribute('transform'),null,'§1.2 P06 · 赛车提前起跑');
             const jump=page.locator('.page-jump');
             await jump.fill('4');
             await jump.press('Enter');
@@ -94,6 +98,14 @@ try{
                 assert.deepEqual(state,{step,visible:step?1:0,fits:true,size:Math.round(43*1.07*100)},
                     '§1.2 P04 · 两行公式和实时读数');
             }
+            await jump.fill('6');
+            await jump.press('Enter');
+            await page.waitForSelector('#mk-1-2-06.present');
+            const start=await car.getAttribute('transform');
+            assert(start,'§1.2 P06 · 赛车未出现');
+            await page.waitForFunction(t=>document.getElementById('b-car').getAttribute('transform')!==t,
+                start,{timeout:4000});
+            console.log('§1.2 P06 starts on entry after section warm-up');
         }
         // Cover both CSS-switched steps and JS-driven panels from different chapters.
         if(['work-energy-3-2','momentum-4-4','thermodynamics-8-7'].includes(lesson.id)){

@@ -55,10 +55,7 @@ try{
    await p.waitForSelector(site===base?'html[data-offline="ready"]:not([data-wuli-startup])':'.presentation-toolbar .we-entry',{timeout:16000});
    await p.evaluate(()=>document.fonts.ready);
 await p.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
-await p.evaluate(async()=>{
- const fonts=Array.from(document.fonts).filter(f=>/^(KaTeX_|Wuli-)/.test(f.family));
- await Promise.all(fonts.map(f=>f.load()));await document.fonts.ready;
-});
+await p.waitForSelector('html[data-wuli-preparation="ready"]',{timeout:16000});await p.evaluate(()=>document.fonts.ready);
  };
  const shot=async(p,id)=>{
    const img=(await p.screenshot({type:'jpeg',quality:76,scale:'css'})).toString('base64');
@@ -138,6 +135,16 @@ for(const lesson of list){
      return {res,metrics,fields,styleFields};
    });
  }));
+ if(['momentum-4-4','rigid-body-5-2','kinematics-1-2'].includes(lesson.id)){
+  for(const [i,p] of pages.entries()){
+   const [to,k]=lesson.id==='kinematics-1-2'?[6,0]:lesson.id==='momentum-4-4'?[1,4]:[3,1];
+   const jump=p.locator('.page-jump');
+   await jump.fill(''+to);await jump.press('Enter');
+   for(let step=0;step<k;step++)await p.keyboard.press('ArrowRight');
+   await p.waitForTimeout(290);
+   await shot(p,lesson.id+'-'+i)
+  }
+ }
  const [a,b]=pair;
  for(const f in metrics)metrics[f]+=b.metrics[f];
  const groups={};
@@ -147,7 +154,7 @@ for(const lesson of list){
    const diff=(kind,key,l,r,prop='')=>{
       const code=id.split('+')[0]+' '+kind+' '+prop;
       const d=groups[code]??={n:0,ex:[]};d.n++;
-      if(d.ex.length<2)d.ex.push([id,key,String(l).slice(0,120),String(r).slice(0,120)]);
+      if(d.ex.length<2)d.ex.push([id,key,String(l).slice(0,360),String(r).slice(0,360)]);
    };
    for(const key of new Set([...Object.keys(x),...Object.keys(y)])){
      const l=x[key],r=y[key];
