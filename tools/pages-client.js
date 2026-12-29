@@ -3,7 +3,7 @@ async function prepare(files,version){
     const page=new URL(location.pathname,base);
     const status=document.createElement('output');
     status.setAttribute('role','status');
-    status.style.cssText='position:fixed;right:1rem;top:1rem;z-index:99999;color:#fff;background:#10222eee;border-radius:6px;padding:6px 12px;font:14px system-ui;pointer-events:none';
+    status.className='wuli-status';
     document.body.append(status);
     const show=(state,text)=>{
         document.documentElement.dataset.offline=state;
@@ -47,7 +47,7 @@ async function prepare(files,version){
             await new Promise(resolve=>document.addEventListener('wuli-prepared',resolve,{once:true}));
         }
         show('ready',root.dataset.wuliPreparation==='ready'
-            ?'✓ 本节已就绪，可离线播放':'✓ 本节可离线播放');
+            ?'本节已就绪\n可离线播放':'✓ 本节可离线播放');
     }catch(error){
         console.warn('离线准备失败',error);
         show('error','本节缓存未完成');

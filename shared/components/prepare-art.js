@@ -36,7 +36,7 @@ export function idleWork(rows){
 const artwork=[];
 export function prepareArt(generate,done=()=>{}){
     if(import.meta.env.DEV || new URLSearchParams(location.search).has('wuli-pdf') ||
-        !matchMedia('(pointer:coarse), (hover:none) and (max-width:1100px)').matches)return false;
+        !document.querySelector('.reveal.instant-navigation'))return false;
     artwork.push(idleWork(generate()).then(done).catch(error=>{
         console.warn('插图预备失败',error);
         return false;
