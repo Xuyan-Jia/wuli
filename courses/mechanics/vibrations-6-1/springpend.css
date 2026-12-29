@@ -15,7 +15,7 @@
 #ep20-el{background:#ffa19a}
 #mv-6-1-20 .ep20-key{display:flex;justify-content:space-between;margin-top:9px}
 #mv-6-1-20 .ep20-controls{margin-top:17px;display:flex;align-items:center;gap:17px}
-#mv-6-1-20 button{background:transparent;color:#ffdc99;border:2px solid #b69868;cursor:pointer;font:37px/1.5 var(--ep20-song);padding:0 15px}
+#mv-6-1-20 button{background:transparent;color:#ffdc99;border:2px solid #b69868;cursor:pointer;font:40px/1.5 var(--ep20-song);padding:0 15px}
 #mv-6-1-20 button:hover{background:#ffdc99;color:#0c323c}
 #mv-6-1-20 input{cursor:pointer;accent-color:#f7c16c;vertical-align:middle}
 #ep20-time{width:279px}
@@ -31,7 +31,7 @@
 #mv-6-1-20[data-beat="2"] .ep20-page>div:nth-child(3),
 #mv-6-1-20[data-beat="3"] .ep20-page>div:nth-child(4),
 #mv-6-1-20[data-beat="4"] .ep20-page>div:last-child{display:block}
-#mv-6-1-20 .ep20-note{font-size:36px;color:#c8e0dc;margin-top:15px}
+#mv-6-1-20 .ep20-note{font-size:40px;color:#c8e0dc;margin-top:15px}
 #mv-6-1-20[data-beat="4"] .ep20-note{display:none}
 #mv-6-1-20 .ep20-data{font-size:39px}
 #mv-6-1-20[data-beat="4"] .ep20-page p{margin-top:25px}

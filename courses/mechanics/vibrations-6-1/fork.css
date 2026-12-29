@@ -8,13 +8,13 @@
 #mv-6-1-23 .fk23-gold,#fk23-comment{color:#ffd07a}
 #mv-6-1-23 .fk23-eq{color:#7df3de;font-size:43px}
 #mv-6-1-23 footer{margin-top:27px;color:#e5ddcb;font-size:40px}
-#mv-6-1-23 button{font:38px/1.5 var(--fk-font);cursor:pointer;border:2px solid #cfb37e;color:#ffdc9a;background:none;padding:0 17px}
+#mv-6-1-23 button{font:40px/1.5 var(--fk-font);cursor:pointer;border:2px solid #cfb37e;color:#ffdc9a;background:none;padding:0 17px}
 #mv-6-1-23 button:hover,#mv-6-1-23 button[aria-pressed=true]{background:#ffdc9a;color:#103139}
 #mv-6-1-23 .fk23-choices button{width:162px;margin-right:23px}
 #mv-6-1-23 .fk23-tools{position:absolute;top:746px;left:54px;display:flex;gap:18px;align-items:center}
 #fk23-time{width:187px;text-align:center;font-size:35px}
 #fk23-clock{width:290px;accent-color:#ffd37d;cursor:pointer}
-#mv-6-1-23 .fk23-scale{position:absolute;top:824px;left:59px;color:#b1d3ce;font-size:32px}
+#mv-6-1-23 .fk23-scale{position:absolute;top:824px;left:59px;color:#b1d3ce;font-size:40px}
 #mv-6-1-23 .fk23-page>div,#mv-6-1-23:not([data-pick="wait"]) #fk23-pair,
 #mv-6-1-23[data-pick="wait"] :is(#fk23-hand,#fk23-drop,#fk23-v,.fk23-tools),
 #mv-6-1-23:not([data-pick="plus"]) #fk23-eq3,

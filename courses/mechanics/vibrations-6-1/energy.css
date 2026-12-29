@@ -15,7 +15,7 @@
 #mv-6-1-15 .en-copy{display:none}
 #mv-6-1-15[data-beat="0"] .en-copy:nth-child(2),#mv-6-1-15[data-beat="1"] .en-copy:nth-child(3),#mv-6-1-15[data-beat="2"] .en-copy:nth-child(4),#mv-6-1-15[data-beat="3"] .en-copy:nth-child(5){display:block}
 #mv-6-1-15 .en-tools{position:absolute;top:787px;left:65px;display:flex;align-items:center;gap:25px}
-#mv-6-1-15 button{cursor:pointer;background:transparent;font:36px/1.5 var(--serif);color:#ffdcaa;border:2px solid #baab88;padding:1px 18px}
+#mv-6-1-15 button{cursor:pointer;background:transparent;font:40px/1.5 var(--serif);color:#ffdcaa;border:2px solid #baab88;padding:1px 18px}
 #mv-6-1-15 button:hover{background:#284852}
 #en-time{width:308px;accent-color:#ffb271;cursor:pointer}
 #en-ratio{width:202px;font-size:35px;text-align:center}

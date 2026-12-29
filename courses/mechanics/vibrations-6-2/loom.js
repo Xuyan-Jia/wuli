@@ -41,10 +41,10 @@ export function mountLoom(deck){
     const angle=beat===2?choice:beat===3&&choice===120?60:0;
     path('angle',angle?'M0 0H75A75 75 0 0 0 '+polar(75,angle)+'Z':'');
     const x=u[0],z=w[0];
-    path('guides','M0 0V330M'+u+'V295M'+w+'V330');
+    path('guides','M0 0V344M'+u+'V302M'+w+'V344');
     path('x1',arrow([0,260],[x,260]));
-    path('x2',arrow([x,295],[z,295]));
-    path('x',arrow([0,330],[z,330]));
+    path('x2',arrow([x,302],[z,302]));
+    path('x',arrow([0,344],[z,344]));
   }
   function stop(){
     cancelAnimationFrame(frame);frame=0;

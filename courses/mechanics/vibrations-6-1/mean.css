@@ -11,7 +11,7 @@
 #mv-6-1-17 .av-caption p{margin-top:20px}
 #mv-6-1-17 .av-caption input{width:367px;accent-color:#14646b;vertical-align:middle;cursor:pointer}
 #mv-6-1-17 output{display:inline-block;width:168px;text-align:center;font-variant-numeric:tabular-nums}
-#mv-6-1-17 button{font:36px/1.4 var(--av-song);color:#0c5458;border:2px solid #467675;padding:1px 20px;background:none;cursor:pointer}
+#mv-6-1-17 button{font:40px/1.4 var(--av-song);color:#0c5458;border:2px solid #467675;padding:1px 20px;background:none;cursor:pointer}
 #mv-6-1-17 button:hover{background:#d6e6de}
 #mv-6-1-17[data-beat="2"] #av-rule{cursor:ns-resize;touch-action:none}
 #mv-6-1-17 .av-caption>div,#mv-6-1-17 .av-proof>div,

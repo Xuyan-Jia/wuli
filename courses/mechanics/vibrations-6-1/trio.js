@@ -22,7 +22,7 @@ export function mountTrio(deck){
   function draw(deg){
     angle=deg;clock.value=deg;el('angle').value='θ = '+deg+'°';
     const reply=deg===270?'速度达到正峰值。再前进四分之一周期，哪个量会达到正峰值？':
-      deg===0||deg===360?'位移达到正峰值。三个正峰值依次出现，相邻两次相隔四分之一周期。':
+      deg===0||deg===360?'位移达到正峰值。加速度、速度、位移依次达峰，各隔 T/4。':
       deg===90?'速度达到负峰值，此时位移和加速度都为零。':
       deg===180?'':'观察三个水平投影，向右伸到最远时，对应的量达到正峰值。';
     el('prompt').style.display=reply?'none':'inline';

@@ -15,7 +15,7 @@
 #mv-6-1-03 .fl-read span:last-child{color:#87e1d7}
 #mv-6-1-03 output{font-variant-numeric:tabular-nums}
 #mv-6-1-03 .fl-controls{top:821px;gap:26px}
-#mv-6-1-03 button{font:32px/1.55 var(--song);color:#ffda9b;background:none;border:0;padding:0;cursor:pointer}
+#mv-6-1-03 button{font:40px/1.55 var(--song);color:#ffda9b;background:none;border:0;padding:0;cursor:pointer}
 #mv-6-1-03 button:hover{color:white}
 #mv-6-1-03 button:disabled{opacity:.45;cursor:default}
 #mv-6-1-03 input{appearance:none;background:transparent;accent-color:#ffd287;cursor:pointer;flex:1;height:40px}
@@ -23,7 +23,7 @@
 #mv-6-1-03 input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;background:#ffd287;border-radius:50%;margin-top:-10px}
 /* Stack the four derivations in one cell so KaTeX is laid out before the first tap. */
 #mv-6-1-03 .fl-paper{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;position:absolute;inset:0 0 0 986px;padding:0 43px;background:#f7f2e6;color:#18363c}
-#mv-6-1-03 .fl-top{font-size:28px;letter-spacing:1px;color:#53655d;border-bottom:2px solid #abb6ad;padding:54px 0 24px}
+#mv-6-1-03 .fl-top{font-size:40px;letter-spacing:0;color:#53655d;border-bottom:2px solid #abb6ad;padding:42px 0 18px}
 #mv-6-1-03 .fl-text{display:none;grid-area:2 / 1;align-self:start;visibility:hidden;margin-top:38px}
 #mv-6-1-03.fl-ready .fl-text{display:block}
 #mv-6-1-03 h2{font:600 46px/1.45 var(--song);margin-bottom:24px;color:#075d66}

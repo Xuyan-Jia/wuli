@@ -9,7 +9,7 @@ export function mountCompound(deck){
   let frame=0;
   function choose(i){
     votes.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-    el('hint').textContent=['圆盘有一部分质量靠近圆心。','质心位置相同，转动惯量也相同吗？','质量集中在边缘，转动起来更容易吗？'][i]||'想一想，质量分布会影响什么？';
+    el('hint').textContent=['圆盘有一部分质量靠近圆心。','质心位置相同，转动惯量也相同吗？','质量集中在边缘，更易转动吗？'][i]||'想一想，质量分布会影响什么？';
   }
   votes.forEach((b,i)=>b.onclick=()=>choose(i));
   function draw(n){

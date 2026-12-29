@@ -32,8 +32,9 @@
   <link rel="stylesheet" href="./fork.css">
   <link rel="stylesheet" href="./crossing.css">
   <link rel="stylesheet" href="./buoyancy.css">
+  <link rel="stylesheet" href="../vibrations/figures.css">
 </head>
-<body>
+<body id="vibrations-lesson">
 <a class="back-home" href="../vibrations/index.html">← 返回章节</a>
 <div class="reveal"><div class="slides">
 <section id="mv-6-1-01" data-background-color="#071822" data-step="0">
@@ -225,7 +226,7 @@
     </div>
   </div>
   <div class="fl-paper">
-    <p class="fl-top">水平轻弹簧　·　无摩擦　·　线性范围</p>
+    <p class="fl-top">水平轻弹簧·无摩擦·线性范围</p>
     <div class="fl-text fl-q">
       <h2>弹力总与速度反向吗？</h2>
       <p>观察滑块向右经过<br>下列位置时的弹力。</p>
@@ -298,7 +299,7 @@
   <div class="tr-tools" data-no-advance>
     <button id="tr-run">播放</button>
     <input id="tr-clock" aria-label="周期进度，百分比" type="range" min="0" max="100" step="0.1" value="50">
-    <button id="tr-end">端点</button><button id="tr-mid">平衡位置</button><button id="tr-reset">复位</button>
+    <button id="tr-end">端点</button><button id="tr-mid" aria-label="跳到位移过零的时刻">过零</button><button id="tr-reset">复位</button>
   </div>
   <footer>
     <p id="tr-q">提示：滑块到达端点时，位移曲线的切线朝哪个方向？</p>
@@ -328,7 +329,7 @@
   </svg>
   <div class="ms-tools" data-no-advance>
     <button id="ms-play">播放</button><input type="range" id="ms-time" min="0" max="4" step=".01" value="0" aria-label="时间，秒"><output id="ms-now"></output>
-    <span id="ms-key">┄ 原振动</span><output id="ms-values"></output>
+    <span id="ms-key">原振动</span><output id="ms-values"></output>
   </div>
   <footer>
     <div><h2>振幅是从哪里量起的？</h2><p>从平衡位置量到端点。两端点相距 \(2A\)。</p></div>
@@ -480,7 +481,7 @@
   </div>
   <footer>
     <p>从正水平轴起，逆时针读角度。指针的水平投影给出 \(\cos\theta\)。</p>
-    <p>\(-\sin\theta=\cos(\theta+\pi/2)\)　速度比位移超前 \(\pi/2\)，提前 \(T/4\) 到达正峰值。</p>
+    <p>\(-\sin\theta=\cos(\theta+\pi/2)\)　速度比位移超前 \(\pi/2\)，提前 \(T/4\) 达峰。</p>
     <p>加速度再超前 \(\pi/2\)，与位移反相。　\(a=-\omega^2x\)</p>
     <p><span id="tri-prompt">从加速度的正峰值出发，前进 \(T/4\)。哪一个量先到达正峰值？</span><span id="tri-feedback"></span></p>
   </footer>
@@ -509,7 +510,7 @@
     <g id="sp-note" text-anchor="middle" fill="#bad3db"><text x="596" y="418">虚线标出平衡时</text><text x="596" y="468">物块的上沿</text></g>
     <g id="sp-count" fill="#ffe0a5" text-anchor="middle"><text x="596" y="400">已完成的全振动</text><text id="sp-tally" x="596" y="459"></text></g>
   </svg>
-  <div class="sp-bottom">轻弹簧　·　无阻尼　·　只沿竖直方向平动</div>
+  <div class="sp-bottom">轻弹簧 · 无阻尼 · 只沿竖直方向平动</div>
   <div class="sp-controls" data-no-advance><button id="sp-run">释放</button><input id="sp-clock" type="range" min="0" max="100" step=".1" value="0" aria-label="串联振动周期百分比"><output id="sp-time"></output><button id="sp-reset">复位</button></div>
   <div class="sp-page">
     <div>
@@ -646,7 +647,7 @@
 <section id="mv-6-1-13" data-background-color="#081d2a" data-beat="0">
   <header>§ 6.1　简谐振动　 /　 13　　 教材例 6.1</header>
   <h1>同一段振动，两个计时起点</h1>
-  <div class="ex-data">\(A=12\,\mathrm{cm}\)　　 \(T=2\,\mathrm{s}\)　　 \(x_0=6\,\mathrm{cm}\)　　 \(v_0\gt0\)</div>
+  <div class="ex-data">\(A=12\,\mathrm{cm}\)\(T=2\,\mathrm{s}\)\(x_0=6\,\mathrm{cm}\)\(v_0\gt0\)</div>
   <svg class="ex-map" viewBox="0 0 890 505" role="img" aria-label="上方为振子的实际运动，下方为位移时间图。第二把时间尺从向左过零的一刻开始计时。">
     <defs>
       <radialGradient id="ex-orb" cx=".3" cy=".2" r=".85"><stop stop-color="#fffada"/><stop offset=".45" stop-color="#ffc873"/><stop offset="1" stop-color="#b44d1c"/></radialGradient>
@@ -678,7 +679,7 @@
     <div>
       <h2>从初始状态出发</h2>
       <p>物体沿 \(x\) 轴做简谐振动，<br>初始时向右运动。</p>
-      <p>①　求初相和振动方程。<br>②　求 \(0.5\,\mathrm s\) 时的位移、<br>　　 速度和加速度。<br>③　向左过零时重新计时，<br>　　 方程怎样变？</p>
+      <p>①　求初相和振动方程。<br>②　求 \(0.5\,\mathrm s\) 时的位移、<br>　　速度和加速度。<br>③　向左过零时重新计时，<br>　　方程怎样变？</p>
       <p>哪条曲线从起点向上走？</p>
       <div data-no-advance><button id="ex-plus">\( +\pi/3 \)</button><button id="ex-minus">\( -\pi/3 \)</button></div>
     </div>
@@ -794,7 +795,7 @@
     <path d="M20 430V512H874" fill="none" stroke="#99c2bf" stroke-width="5"/>
     <path id="en-coil" stroke="#c1ded7" fill="none" stroke-width="4"/>
     <circle id="en-ball" cy="478" r="33" fill="url(#en-pearl)" data-no-advance/>
-    <text id="en-pos" x="480" y="555" text-anchor="middle" fill="#fff3d4"/>
+    <text id="en-pos" x="480" y="547" text-anchor="middle" fill="#fff3d4"/>
   </svg>
   <div class="en-tools" data-no-advance><button id="en-play">释放</button><input type="range" id="en-time" min="0" max="1200" step="1" value="0" aria-label="一周期内的时刻"><output id="en-ratio"></output><button id="en-reset">复位</button></div>
   <div class="en-panel">
@@ -854,7 +855,7 @@
       <path id="tw-p" class="tw-energy" stroke="#ffab68"/>
       <path id="tw-k" class="tw-motion" stroke="#67eee0" stroke-dasharray="17 6"/>
     </g>
-    <g id="tw-pair" fill="#fff4dc" stroke="#fff4dc"><path d="M0 23V10H400V23M0 10V478M400 10V478" fill="none" stroke-width="2.5"/><rect x="145" y="0" width="110" height="39" fill="#10232f" stroke="none"/><text x="200" y="30" text-anchor="middle" stroke="none" font-style="italic">T/2</text></g>
+    <g id="tw-pair" fill="#fff4dc" stroke="#fff4dc"><path d="M0 31V21H400V31M0 21V478M400 21V478" fill="none" stroke-width="2.5"/><rect x="145" y="0" width="110" height="39" fill="#10232f" stroke="none"/><text x="200" y="35" text-anchor="middle" stroke="none" font-style="italic">T/2</text></g>
     <path id="tw-line" stroke="#e1ddc7" stroke-width="3"/>
     <g id="tw-a" stroke="#10232f" stroke-width="4">
       <circle r="13" fill="#fff4dc"/><circle class="tw-energy" r="14" fill="#ffab68"/><circle class="tw-motion" r="11" fill="#67eee0"/>
