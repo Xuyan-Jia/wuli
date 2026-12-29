@@ -44,81 +44,52 @@ const base='http://127.0.0.1:'+server.address().port+prefix;
 let browser;
 try{
     browser=await launch();
-{
-const p=await browser.newPage({hasTouch:true,isMobile:true,deviceScaleFactor:2.5,viewport:{width:820,height:368}});
-p.on('pageerror',err=>{bad.push(String(err));console.log('PAGEERR',String(err),p.url())});p.on('console',msg=>{if(msg.type()==='warning'||msg.type()==='error')console.log("WARNING",msg.text().slice(0,200))});
-for(const lesson of book.lessons.filter(l=>l.status==='published')){
- console.log('OPEN',lesson.id);await p.goto(base+lesson.path);
- await p.waitForSelector('html[data-offline="ready"]:not([data-wuli-startup])',{timeout:15000});
- await p.evaluate(()=>document.fonts.ready);await p.context().setOffline(true);
- console.log('READY',lesson.id,JSON.stringify(await p.evaluate(()=>{
-  let s=[...document.querySelectorAll('.slides>section')];return [document.documentElement.dataset.wuliPreparation,s.length,s.filter(el=>el.offsetWidth>0).length,s.filter(el=>el.dataset.prepaint).length,Math.round(performance.now()),document.querySelectorAll('[data-wuli-panel]').length,document.querySelectorAll('#mv-6-1-03.fl-ready .fl-text').length,document.querySelector('.slides>section.present')?.id,window.violations]
- })));
- const out=await p.evaluate(async()=>{
-   const stages=Array.from(document.querySelectorAll('.slides>section'));
-   const next=document.querySelector('[data-action=next]'),prev=document.querySelector('[data-action=prev]');
-   let states=[],sizes=[],stats=[],style=[];
-   function inspect(s,k){
-      const f=new Set([...s.querySelectorAll('.fragment.visible')].map(f=>f.dataset.fragmentIndex)).size;
-      if(!s.classList.contains('present')||f!==k||document.querySelector('.page-jump').value!==String(stages.indexOf(s)+1))throw Error(s.id+' want '+k+' got '+f);
-   }
-   let total=0;const seen=[];
-   for(const s of stages){
-     const n=new Set([...s.querySelectorAll('.fragment')].map(f=>f.dataset.fragmentIndex)).size;
-     total+=n+1;
-     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-     await new Promise(r=>requestIdleCallback(r,{timeout:90}));
-     seen.push([s,n]);
-     for(let k=0;k<=n;k++){
-       inspect(s,k);
-       let hash=0;
-       const box=s.getBoundingClientRect();
-       const shape=[...s.querySelectorAll('h1,h2,h3,canvas,svg:not(.katex svg),.katex,input,button,img,p,.fragment')].map((el,i)=>{
-         if(el.closest('aside.notes')||!el.getClientRects().length||getComputedStyle(el).visibility!=='visible')return '';
-         const b=el.getBoundingClientRect();
-         return [i,Math.round(b.x),Math.round(b.y),Math.round(b.width),Math.round(b.height)].join(',');
-       });
-       for(const c of shape.join('|'))hash=(Math.imul(31,hash)+c.charCodeAt(0))|0;
-       states.push(hash.toString(36));
-       if(next.disabled)break;
-       const t=performance.now();next.click();const after=performance.now();
-       const el=document.querySelector('.slides>section.present').offsetWidth;
-       stats.push([s.id,k,k===n?1:0,Math.round((after-t)*10),Math.round((performance.now()-t)*10)]);
-     }
-   }
-   if(states.length!==total||!next.disabled)throw Error('end of deck');
-   for(const [s,n] of seen.reverse()){
-     for(let k=n;k>=0;k--){
-       inspect(s,k);
-       if(!prev.disabled)prev.click();
-     }
-   }
-   if(!prev.disabled)throw Error('start of deck');
-   return [states.join('.'),stats,stages.length,stages[0].id];
- });
- console.log('GEO',lesson.id,out[2],out[0]);console.log('STATS',lesson.id,JSON.stringify(out[1]));
- await p.context().setOffline(false);
+const {readdir}=await import('node:fs/promises');
+for(const file of ['js/reveal.js','js/controllers/backgrounds.js','js/controllers/slides.js','js/controllers/slidecontent.js','dist/reveal.css']){
+ try{
+ const s=await readFile('node_modules/reveal.js/'+file,'utf8');
+ console.log('STYLE',file,s.replaceAll('}','}\n').split('\n').filter(l=>/setProperty|has-dark|has-light|background-color|classList\.(toggle|add)\(|setAttribute\('style/.test(l)).map(l=>l.trim().slice(0,160)).join(' | ').slice(0,2500));
+ }catch{}
 }
-await p.close();
-}{
-const p=await browser.newPage({hasTouch:true,isMobile:true,deviceScaleFactor:2.5,viewport:{width:820,height:368}});
-p.on('pageerror',err=>bad.push(String(err)));p.setDefaultTimeout(10000);
-for(const [id,page,steps] of [['kinematics-1-6',1,[1,4]],['kinematics-1-5',9,[1,3]],['dynamics-2-3',10,[0,2,3]],['mechanical-waves-7-4',3,[1,2]],['kinematics-1-1',3,[1]],['vibrations-6-1',3,[0,2,3]],['vibrations-6-1',25,[0]],['mechanical-waves-7-1',6,[0]],['kinematics-1-6',12,[0]],['work-energy-3-2',2,[0]]]){
- await p.goto(base+book.lessons.find(l=>l.id===id).path);
- await p.waitForSelector('html[data-offline="ready"]:not([data-wuli-startup])');
- await p.context().setOffline(true);
- await p.locator('.page-jump').fill(String(page));
- await p.locator('.page-jump').press('Enter');
- let k=0;
- for(const step of steps){
-    while(k<step){await p.locator('[data-action=next]').tap();k++}
-    await p.waitForTimeout(130);
-    const img=(await p.screenshot({type:'jpeg',quality:62,scale:'css'})).toString('base64');
-    for(let i=0;i<img.length;i+=6000)console.log('SHOT '+id+'-'+step+' '+img.slice(i,i+6000));
+for(const mode of ['default','lock','layers','content','contain','filter','window','light']){
+const p=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:820,height:368},deviceScaleFactor:2.5});
+await p.goto(base+book.lessons.find(l=>l.id==='vibrations-6-1').path);
+await p.waitForSelector('html[data-offline="ready"]');
+const out=await p.evaluate(async(mode)=>{
+const slides=Array.from(document.querySelectorAll('.slides>section')),next=document.querySelector('[data-action=next]');
+const style=document.createElement('style');document.head.append(style);
+const sel='.reveal:not(.overview) .slides>section.wuli-prepared:not(.present)';
+if(mode==='lock')style.textContent='.reveal .slides{--slide-scale:1;--slide-width:1600px;--slide-height:900px;--r-background-color:black;color:black}';
+if(mode==='layers')style.textContent=sel+'{transform:none!important;contain:strict!important}';
+if(mode==='content')style.textContent=sel+':not(.keep){content-visibility:hidden!important}';
+if(mode==='filter')style.textContent=sel+'{visibility:visible!important}';
+if(mode==='contain')style.textContent='.slides>section{contain:strict!important}';
+if(mode==='window')style.textContent=sel+':not(.keep){display:none!important}';
+if(mode==='light'){
+ for(const el of document.querySelectorAll('.reveal,.slides,html,body')){
+ const cl=el.classList;
+ for(const fn of ['add','toggle','remove']){const raw=cl[fn].bind(cl);cl[fn]=(...args)=>args[0].includes('background')?false:raw(...args)}
  }
- await p.context().setOffline(false);
 }
-await p.close();
+const timings=[],list=[];
+const ob=new MutationObserver(()=>{});
+ob.observe(document.documentElement,{attributes:true,attributeOldValue:true,subtree:true});
+for(let i=0;i<8;i++){
+  const s=slides[i];
+  if(['content','window'].includes(mode))slides.forEach((el,k)=>el.classList.toggle('keep',Math.abs(k-i)<=1));
+  const count=s.querySelectorAll('.fragment').length;
+  for(let n=0;n<count;n++) next.click();
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  void s.offsetWidth;
+  ob.takeRecords();let t=performance.now();next.click();let end=performance.now();void slides[i+1].offsetWidth;
+  timings.push([Math.round(end-t),Math.round(performance.now()-end)]);
+  if(mode==='default'&&i<4){
+   list.push(ob.takeRecords().filter(r=>[document.documentElement,document.body,document.querySelector('.reveal'),document.querySelector('.slides')].includes(r.target)).map(r=>[r.target.tagName,r.attributeName,r.oldValue,r.target.getAttribute(r.attributeName)]).map(v=>v.join('|')).filter((l,i,a)=>a.indexOf(l)===i));
+  }
 }
-assert.deepEqual(bad,[]);
+return [timings,list]
+},mode);
+console.log('COST',mode,JSON.stringify(out).slice(0,3800));
+await p.close()
+}
 }finally{await browser?.close();server.close()}
