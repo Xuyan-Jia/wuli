@@ -57,6 +57,7 @@ try{
         await page.waitForSelector('.reveal .slides section.present',{timeout:8000});
         await page.evaluate(()=>document.fonts.ready);
         await page.waitForSelector('html[data-offline="ready"]',{timeout:12000});
+        assert.equal(await page.locator('html').getAttribute('data-wuli-preparation'),'ready',lesson.id);
         // Cover both CSS-switched steps and JS-driven panels from different chapters.
         if(['work-energy-3-2','momentum-4-4','thermodynamics-8-7'].includes(lesson.id)){
             await page.waitForFunction(()=>[...document.querySelectorAll('.present [data-wuli-panel] .katex')]
@@ -155,8 +156,59 @@ try{
     // Test real lesson state after each tap. Avoid timing thresholds on shared runners.
     const vibration=book.lessons.find(l=>l.id==='vibrations-6-1'&&l.status==='published');
     if(vibration){
+        // Hold the background queue, turn a page and adjust an experiment
+        // before releasing it. Warming must not change the live lesson.
+        const busy=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:820,height:368}});
+        busy.setDefaultTimeout(10000);
+        busy.on('pageerror',e=>bad.push(String(e)));
+        await busy.addInitScript(()=>{
+            const idle=window.requestIdleCallback.bind(window);
+            const pending=[];
+            window.requestIdleCallback=(...args)=>pending.push(args);
+            window.resumeLessonWork=()=>{
+                window.requestIdleCallback=idle;
+                for(const args of pending)idle(...args);
+            };
+        });
+        await busy.goto(base+vibration.path);
+        await busy.waitForSelector('html[data-offline="cached"]:not([data-wuli-startup])');
+        await busy.locator('[data-action=next]').tap();
+        assert.equal(await busy.locator('#mv-6-1-01').getAttribute('data-step'),'1');
+        await busy.locator('.page-jump').fill('3');
+        await busy.locator('.page-jump').press('Enter');
+        await busy.waitForSelector('#mv-6-1-03.present');
+        await busy.locator('[data-action=next]').tap();
+        await busy.locator('#fl-phase').fill('135');
+        await busy.evaluate(()=>window.resumeLessonWork());
+        await busy.waitForSelector('html[data-offline="ready"][data-wuli-preparation="ready"]');
+        assert.equal(await busy.locator('.present#mv-6-1-03').getAttribute('data-stage'),'1');
+        assert.equal(await busy.locator('#fl-phase').inputValue(),'135');
+        // A structural change must invalidate even a same-task indexed query.
+        assert(await busy.evaluate(()=>{
+            const root=document.querySelector('.reveal'), selector='.slides>section';
+            const before=root.querySelectorAll(selector).length;
+            const extra=document.createElement('section');
+            root.querySelector('.slides').append(extra);
+            const after=root.querySelectorAll(selector).length;
+            extra.remove();
+            return after===before+1 && root.querySelectorAll(selector).length===before;
+        }));
+        await busy.close();
         await phone.goto(base+vibration.path);
         await phone.waitForSelector('html[data-offline="ready"]:not([data-wuli-startup])');
+        const before=await phone.evaluate(()=>{
+            const slides=[...document.querySelectorAll('.slides>section')];
+            const force=document.querySelector('#mv-6-1-03');
+            return [document.querySelector('.slides>section.present').id,
+                slides.every(s=>s.offsetWidth>0),
+                [...force.querySelectorAll('.fl-text .katex')].filter(n=>n.offsetWidth>0).length>0,
+                [...force.querySelectorAll('.fl-text')].filter(n=>n.offsetWidth>0).length,
+                force.querySelector('#fl-phase').value,
+                !!force.querySelector('#fl-front').getAttribute('d'),
+                force.querySelector('#fl-play').textContent];
+        });
+        assert.deepEqual(before,['mv-6-1-01',true,true,4,'300',true,'播放']);
+        console.log('Whole section laid out and oscillator ready before leaving page one');
         await phone.context().setOffline(true);
         try{
             const forward=phone.locator('[data-action=next]');

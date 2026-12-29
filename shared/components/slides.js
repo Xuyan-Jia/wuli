@@ -43,9 +43,23 @@ export async function createSlides(options = {}) {
     // Deliver steps only to the active page. Also notify the outgoing page
     // once, so its animation and media can stop when the presenter moves on.
     const handlers=new Map();
-    deck.onSlide=(id,event,handler)=>{
+    // A prepared frame uses the original SVG/canvas and the original control
+    // closures. Consume it only on the first visit at the same fragment.
+    const painters=new Map(),painted=new WeakSet(),seen=new WeakSet();
+    function firstFrame(slide){
+        if(seen.has(slide) || !slide.classList.contains('future') ||
+           slide.querySelector('.fragment.visible'))return;
+        const paint=painters.get(slide);
+        if(!paint)return;
+        paint(slide);
+        painted.add(slide);
+    }
+    seen.add(deck.getCurrentSlide());
+    deck.on('slidechanged',e=>seen.add(e.currentSlide));
+    deck.onSlide=(id,event,handler,canPrepare=false)=>{
         const owner=document.getElementById(id);
         if(!owner)return deck.on(event,handler);
+        if(canPrepare && event==='slidechanged')painters.set(owner,handler);
         if(!handlers.has(event)){
             const pages=new Map();
             handlers.set(event,pages);
@@ -53,7 +67,11 @@ export async function createSlides(options = {}) {
                 const current=deck.getCurrentSlide();
                 if(event==='slidechanged' && e.previousSlide!==current)
                     pages.get(e.previousSlide)?.forEach(fn=>fn(e));
-                pages.get(current)?.forEach(fn=>fn(e));
+                const reusable=event==='slidechanged' && painted.delete(current)
+                    && !current.querySelector('.fragment.visible');
+                pages.get(current)?.forEach(fn=>{
+                    if(!reusable || fn!==painters.get(current))fn(e);
+                });
             });
         }
         const pages=handlers.get(event);
@@ -247,7 +265,7 @@ export async function createSlides(options = {}) {
             style.textContent='.reveal .slides>section:not(.present) *{animation-play-state:paused!important} .reveal.fade .slides>section{transition-duration:160ms}';
             document.head.append(style);
         }
-        lessonNavigation(deck,sync);
+        lessonNavigation(deck,sync,firstFrame);
     }
     window.addEventListener('resize', refresh);
     document.addEventListener('fullscreenchange', () => {

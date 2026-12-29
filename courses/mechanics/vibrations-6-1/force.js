@@ -22,23 +22,28 @@ export function mountForce(deck){
     label.setAttribute('x',dx+Math.sign(dx)*30);
     label.setAttribute('y',12);
   }
-  function draw(angle){
-    phase=angle;
-    range.value=Math.round(phase/rad);
+  function geometry(angle){
     const {x,v,F}=state(angle);
     const cx=500+1600*x,fy=410-70*F;
-    el('mass').setAttribute('transform','translate('+cx+' 112)');
     // Draw the turns on their respective sides of the rail.
     const pitch=(cx-136)/10;
-    el('front').setAttribute('stroke-width',Math.min(6,pitch*.72));
-    el('back').setAttribute('stroke-width',Math.min(5,pitch*.60));
     let back='',front='M72 112H82V139';
     for(let j=0;j<10;j++){
       const u=82+pitch*j;
       back+='M'+u+' 139 C'+(u+.25*pitch)+' 139 '+(u+.25*pitch)+' 85 '+(u+.5*pitch)+' 85';
       front+='M'+(u+.5*pitch)+' 85 C'+(u+.75*pitch)+' 85 '+(u+.75*pitch)+' 139 '+(u+pitch)+' 139';
     }
-    el('front').setAttribute('d',front+'V112H'+(cx-45));
+    return {angle,x,v,F,cx,fy,pitch,back,front:front+'V112H'+(cx-45)};
+  }
+  const presets=[300,60,120,0].map(deg=>geometry(deg*rad));
+  function draw(angle){paint(geometry(angle))}
+  function paint({angle,x,v,F,cx,fy,pitch,front,back}){
+    phase=angle;
+    range.value=Math.round(phase/rad);
+    el('mass').setAttribute('transform','translate('+cx+' 112)');
+    el('front').setAttribute('stroke-width',Math.min(6,pitch*.72));
+    el('back').setAttribute('stroke-width',Math.min(5,pitch*.60));
+    el('front').setAttribute('d',front);
     el('back').setAttribute('d',back);
     arrow(arrows[0],cx,35,v*174);
     arrow(arrows[1],cx,180,F*114);
@@ -51,24 +56,13 @@ export function mountForce(deck){
   function stop(){
     cancelAnimationFrame(frame);frame=0;play.textContent='播放';
   }
-  // Paint the first panel first. Prepare the rest during the first quiet
-  // frame without blocking entry or delaying fast taps.
-  let queued=false;
-  function prepare(){
-    queued=false;
-    if(deck.getCurrentSlide()===slide)slide.classList.add('fl-ready');
-  }
   function sync(){
     stop();
     if(deck.getCurrentSlide()!==slide)return;
-    if(!queued && !slide.classList.contains('fl-ready')){
-      queued=true;
-      if(window.requestIdleCallback)requestIdleCallback(prepare,{timeout:300});
-      else setTimeout(prepare,80);
-    }
+    slide.classList.add('fl-ready');
     const stage=slide.querySelectorAll('.fragment.visible').length;
     slide.dataset.stage=stage;
-    draw([300,60,120,0][stage]*rad);
+    paint(presets[stage]);
   }
   range.oninput=()=>{stop();draw(+range.value*rad)};
   swap.onclick=()=>{stop();draw(2*Math.PI-phase)};

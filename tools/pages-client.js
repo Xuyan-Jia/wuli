@@ -3,7 +3,7 @@ async function prepare(files,version){
     const page=new URL(location.pathname,base);
     const status=document.createElement('output');
     status.setAttribute('role','status');
-    status.style.cssText='position:fixed;right:1rem;top:1rem;z-index:99999;color:#fff;background:#10222eee;border-radius:6px;padding:6px 12px;font:14px system-ui;pointer-events:none';
+    status.className='wuli-status';
     document.body.append(status);
     const show=(state,text)=>{
         document.documentElement.dataset.offline=state;
@@ -39,16 +39,15 @@ async function prepare(files,version){
             if(!html.includes('data-build="'+version+'"'))throw Error('版本已更新，请刷新');
             await cache.put(page,new Response(html,{headers:{'Content-Type':'text/html;charset=utf-8','X-Wuli-Version':version}}));
         }
-        // The cache contains bytes, not decoded font faces. Prepare the
-        // common math faces from the local cache before announcing readiness.
-        // Do not block the slide player or eagerly load the CJK font library.
-        if(document.fonts && document.querySelector('.instant-navigation .katex')){
-            const math=/^KaTeX_(?:Main|Math|AMS|Size[1-4])$/;
-            const fonts=Array.from(document.fonts).filter(face=>
-                math.test(face.family) && face.status==='unloaded');
-            await Promise.all(fonts.map(face=>face.load().catch(()=>{})));
+        // A connected cache does not imply a laid-out deck. The two jobs run
+        // concurrently. Never gate the toolbar or the slide on either one.
+        const root=document.documentElement;
+        if(document.querySelector('.reveal .slides') && !root.dataset.wuliPreparation){
+            show('cached','正在准备本节画面…');
+            await new Promise(resolve=>document.addEventListener('wuli-prepared',resolve,{once:true}));
         }
-        show('ready','✓ 本节可离线播放');
+        show('ready',root.dataset.wuliPreparation==='ready'
+            ?'本节已就绪\n可离线播放':'✓ 本节可离线播放');
     }catch(error){
         console.warn('离线准备失败',error);
         show('error','本节缓存未完成');

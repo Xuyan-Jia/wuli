@@ -1,25 +1,54 @@
-// Start costly decoration when a section opens, independent of navigation.
-// Yield between short batches of rows so even a direct jump stays responsive.
-// Keep print/export and the editor deterministic.
-export function prepareArt(generate,done=()=>{}){
-    const mobile=!import.meta.env.DEV && !new URLSearchParams(location.search).has('wuli-pdf')
-        && matchMedia('(pointer:coarse), (hover:none) and (max-width:1100px)').matches;
-    if(!mobile)return false;
-    const rows=generate();
-    function work(){
-        const end=performance.now()+3;
-        do{
-            const next=rows.next();
-            if(next.done){done(next.value);return;}
-        }while(performance.now()<end);
-        schedule();
-    }
-    function schedule(){
-        if(window.requestIdleCallback)requestIdleCallback(work,{timeout:40});
-        else setTimeout(work,0);
-    }
+// Share a single idle budget across the slide layouts and all artwork.
+// Never start another batch during a touch. Navigation never awaits this queue.
+const queue=[];
+let scheduled=false,contact=false;
+
+function schedule(){
+    if(contact || scheduled || !queue.length)return;
+    scheduled=true;
+    if(window.requestIdleCallback)requestIdleCallback(work,{timeout:150});
+    else setTimeout(work,16);
+}
+function work(deadline){
+    scheduled=false;
+    if(contact || !queue.length)return;
+    const end=performance.now()+4;
+    do {
+        const job=queue.shift();
+        try{
+            const step=job.rows.next();
+            if(step.done)job.resolve(step.value);
+            else queue.push(job);
+        }catch(error){job.reject(error)}
+    }while(queue.length && performance.now()<end && (!deadline || deadline.timeRemaining()>2));
     schedule();
+}
+function checkContact(e){
+    contact=e.touches.length>0;
+    if(!contact)schedule();
+}
+export function idleWork(rows){
+    const job=new Promise((resolve,reject)=>queue.push({rows,resolve,reject}));
+    schedule();
+    return job;
+}
+
+const artwork=[];
+export function prepareArt(generate,done=()=>{}){
+    if(import.meta.env.DEV || new URLSearchParams(location.search).has('wuli-pdf') ||
+        !document.querySelector('.reveal.instant-navigation'))return false;
+    artwork.push(idleWork(generate()).then(done).catch(error=>{
+        console.warn('插图预备失败',error);
+        return false;
+    }));
     return true;
+}
+
+export function prepareLesson(rows){
+    for(const type of ['touchstart','touchend','touchcancel'])
+        document.addEventListener(type,checkContact,{passive:true,capture:true});
+    // The lesson's mounts run after createSlides resolves, before the first idle callback.
+    return idleWork(rows).then(()=>Promise.all(artwork));
 }
 
 export function finishArt(rows){
