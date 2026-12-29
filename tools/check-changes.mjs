@@ -55,10 +55,7 @@ try{
    await p.waitForSelector(site===base?'html[data-offline="ready"]:not([data-wuli-startup])':'.presentation-toolbar .we-entry',{timeout:16000});
    await p.evaluate(()=>document.fonts.ready);
 await p.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
-await p.evaluate(async()=>{
- const fonts=Array.from(document.fonts).filter(f=>/^(KaTeX_|Wuli-)/.test(f.family));
- await Promise.all(fonts.map(f=>f.load()));await document.fonts.ready;
-});
+await p.waitForSelector('html[data-wuli-preparation="ready"]',{timeout:16000});await p.evaluate(()=>document.fonts.ready);
  };
  const shot=async(p,id)=>{
    const img=(await p.screenshot({type:'jpeg',quality:76,scale:'css'})).toString('base64');
@@ -77,11 +74,7 @@ for(const l of book.lessons.filter(l=>l.status==='published')){
  const pair=await Promise.all(pages.map(async(p,i)=>{
    await open(p,i?base:local,l.id);
    await p.addStyleTag({content:'*,*:before,*:after{transition:none!important}'});
-   await p.evaluate(async()=>{
-     const source=document.querySelector('.slides').textContent;
-     await document.fonts.load('40px "Zhuque Fangsong"',source).catch(()=>{});
-     await document.fonts.ready;
-   });
+   await p.evaluate(()=>document.fonts.ready);
    return p.evaluate(async totals=>{
      const states={},warnings=[],next=document.querySelector('[data-action=next]'),prev=document.querySelector('[data-action=prev]');
      const slides=Array.from(document.querySelectorAll('.slides>section'));

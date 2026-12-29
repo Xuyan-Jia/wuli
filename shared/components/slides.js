@@ -241,7 +241,7 @@ export async function createSlides(options = {}) {
         '.presentation-toolbar'
     ].join(',');
 
-    if(instant && !import.meta.env.DEV)bindTaps(container,bar,interactiveSelector,deck);
+    if(instant)bindTaps(container,bar,interactiveSelector,deck);
     container.addEventListener('click', event => {
         if (event.defaultPrevented || event.button !== 0) return;
         if (event.ctrlKey || event.metaKey ||
@@ -261,14 +261,11 @@ export async function createSlides(options = {}) {
     deck.on('fragmentshown', sync);
     deck.on('fragmenthidden', sync);
 
-    if(import.meta.env.DEV||exporting)deck.on('slidechanged',refresh);
-    else {
-        if(!instant){
-            const style=document.createElement('style');
-            style.textContent='.reveal .slides>section:not(.present) *{animation-play-state:paused!important} .reveal.fade .slides>section{transition-duration:160ms}';
-            document.head.append(style);
-        }
-        lessonNavigation(deck,sync,firstFrame,engine);
+    if(import.meta.env.DEV)deck.on('slidechanged',refresh);
+    if(!instant){
+        const style=document.createElement('style');
+        style.textContent='.reveal .slides>section:not(.present) *{animation-play-state:paused!important} .reveal.fade .slides>section{transition-duration:160ms}';
+        document.head.append(style);
     }
     window.addEventListener('resize', refresh);
     document.addEventListener('fullscreenchange', () => {
@@ -288,5 +285,8 @@ export async function createSlides(options = {}) {
           onEditorError(error);
         }
     }
+    // Start idle work after the editor import so lesson artwork can register
+    // in the same turn. Preview keeps native Reveal jumps and editable DOM.
+    lessonNavigation(deck,sync,import.meta.env.DEV?null:firstFrame,engine);
     return deck;
 }
