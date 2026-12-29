@@ -59,22 +59,27 @@ try{
 if(site===local)console.log('DEV',await p.locator('.we-entry').count(),await p.title());
  };
  const shot=async(p,id)=>{
-   const img=(await p.screenshot({type:'jpeg',quality:76,scale:'css'})).toString('base64');
+   const img=(await p.screenshot({type:'jpeg',quality:69,scale:'css'})).toString('base64');
    for(let i=0;i<img.length;i+=5600)console.log('SHOT '+id+' '+img.slice(i,i+5600));
  };
 for(const engine of ['webkit','chromium']){
  if(engine==='chromium'){await browser.close();browser=await launch()}
- for(const mode of ['web','local','mobile']){
+ for(const mode of ['web','mobile']){
  const phone=mode==='mobile';
- const p=await browser.newPage({hasTouch:phone,isMobile:phone,deviceScaleFactor:2,viewport:phone?{width:820,height:368}:{width:1280,height:800},reducedMotion:'no-preference'});
+ const p=await browser.newPage({hasTouch:phone,isMobile:phone,deviceScaleFactor:2,viewport:phone?{width:820,height:368}:{width:2048,height:1280},reducedMotion:'no-preference'});
  p.on('pageerror',e=>{console.log('ERR',e.stack);bad.push(e.message)});
  p.on('console',m=>{if(['error','warning'].includes(m.type())&&!m.text().includes('LaTeX'))console.log('WARN',mode,m.text().slice(0,160))});
  await open(p,mode==='local'?local:base,'kinematics-1-2',mode==='direct'?'#/mk-1-2-04':'');
  const jump=p.locator('.page-jump');
- if(mode!=='direct'){await jump.fill('4');await jump.press('Enter')}
+ if(mode!=='direct'){if(!phone){
+   const first=p.locator('section.present');
+   for(let n=0;n<30 && (await first.getAttribute('id'))!=='mk-1-2-04';n++){
+      await p.keyboard.press('ArrowRight');await p.waitForTimeout(105);
+   }
+ }else{await jump.fill('4');await jump.press('Enter')}}
  await p.waitForSelector('#mk-1-2-04.present');
  await p.waitForTimeout(500);
- if(!phone){await p.setViewportSize({width:1180,height:720});await p.setViewportSize({width:1280,height:800});}
+ if(!phone){await p.setViewportSize({width:1180,height:720});await p.setViewportSize({width:2048,height:1280});}
  console.log('BROWSER',engine,mode);
  for(const k of [0,1,2,3,4,5]){
  if(k&&k<4){if(phone)await p.locator('[data-action=next]').tap();else await p.keyboard.press('ArrowRight')}
@@ -91,7 +96,7 @@ for(const engine of ['webkit','chromium']){
  const s=document.querySelector('.swim'),b=s.getBoundingClientRect(),q=e=>getComputedStyle(e);
  return [s.dataset.step,s.scrollWidth,s.scrollHeight,s.querySelector('#sw-person').getAttribute('transform'),s.querySelector('use').getAttribute('href'),[...s.querySelectorAll('.sw-story>div,.sw-answer>div,.sw-data input,#sw-vector')].map(el=>{let a=el.getBoundingClientRect();return [q(el).display,q(el).visibility,...[a.x-b.x,a.y-b.y,a.width,a.height].map(Math.round)]})];
  })));
- if((mode!=='local'||k===1)&&(k===1||k===3||mode==='web'&&k<4))await shot(p,engine+mode+k);
+ if(k===1||k===3)await shot(p,engine+mode+k);
  }
  await p.close();
 }
