@@ -213,7 +213,7 @@ body.dark-slide .reveal {
 .reveal .slides [data-wuli-panel="inline"][style*="display: none;"],
 .reveal .slides [data-wuli-panel="hidden"][hidden] {
     display:block!important; position:absolute!important; inset:0 auto auto 0!important;
-    width:100%!important; visibility:hidden!important; pointer-events:none!important;
+    width:100%!important; visibility:hidden!important; opacity:0!important; pointer-events:none!important;
 }
 }
 

@@ -13,6 +13,13 @@ await build({mode:'release',build:{manifest:'manifest.json'},logLevel:'error',pl
     name:'pages-only',enforce:'pre',
     load(id){if(id.endsWith('/shared/components/section-export.js'))return 'export {};';}
 }]});
+const report=JSON.parse(await readFile('dist/manifest.json','utf8'));
+for(const [key,val] of Object.entries(report))if(key.includes('optics')||key.includes('kinematics-1-2')||val.file?.includes('optics-'))console.log('META',key,JSON.stringify(val).slice(0,500));
+const source=await readFile('dist/courses/mechanics/kinematics-1-2/index.html','utf8');console.log('HEAD',source.slice(0,800).replaceAll('\n',' '));
+for(const path of source.matchAll(/href=".*?(assets\/[^"]*?\.css)"/g)){
+ const str=await readFile('dist/'+path[1],'utf8');
+ console.log('SHEET',path[1],str.length,str.indexOf('.reveal .slides'),str.indexOf('KaTeX_Size1'),str.indexOf('.swim'),str.indexOf('--paper:'),str.slice(0,80));
+}
 await offline(catalog());
 const size=parseInt(execFileSync('du',['-sb','dist'],{encoding:'utf8'}));
 console.log('Website bytes',size);
@@ -66,14 +73,17 @@ for(const site of [local,base]){
  p.on('pageerror',e=>bad.push([p.url(),e.message]));
  pages.push(p);
 }
-let total=0;
+let total=0,formulas=0,changes=0,wraps=0;
 for(const lesson of book.lessons.filter(l=>l.status==='published')){
  const data=[];
  for(const [i,p] of pages.entries()){
    await open(p,i?base:local,lesson.id);
    await p.addStyleTag({content:'*,*::before,*::after{transition:none!important;animation:none!important}'});
    await p.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
-   await p.evaluate(()=>document.fonts.ready);
+   await p.evaluate(async()=>{
+    await Promise.allSettled([...document.fonts].filter(f=>/^KaTeX_/.test(f.family)||f.family.startsWith('Wuli-')).map(f=>f.load()));
+    await document.fonts.ready;
+   });
    data.push(await p.evaluate(async()=>{
      const result={},next=document.querySelector('[data-action=next]');
      for(const s of document.querySelectorAll('.slides>section')){
@@ -91,9 +101,15 @@ for(const lesson of book.lessons.filter(l=>l.status==='published')){
              const tag=el.id||el.classList[0]||el.tagName;
              const key=tag+'-'+pos++;
              const b=el.getBoundingClientRect();
+             if(el.matches('.katex')){
+                out['SIZE'+key]=[Math.round(parseFloat(getComputedStyle(el).fontSize)*100),el.getClientRects().length];
+             }
              if(!b.width||!b.height)continue;
              const c=getComputedStyle(el);
              if(c.visibility!=='visible'||+c.opacity===0)continue;
+             let hidden=false;
+             for(let parent=el.parentElement;parent&&parent!==s;parent=parent.parentElement)if(+getComputedStyle(parent).opacity===0){hidden=true;break}
+             if(hidden)continue;
              const box=[(b.left-rect.left)/k,(b.top-rect.top)/k,b.width/k,b.height/k,parseFloat(c.fontSize)].map(Math.round);
              out[key]=box;
           }
@@ -110,6 +126,17 @@ for(const lesson of book.lessons.filter(l=>l.status==='published')){
    const id=key.split('+')[0];
    for(const el of new Set([...Object.keys(a[key]),...Object.keys(bx)])){
      const before=a[key][el],after=bx[el];
+     if(el.startsWith('SIZE')){
+       formulas++;
+       if(!before||!after||before[0]!==after[0]){
+          if(changes<12)console.log('FONT',key,el,JSON.stringify([before,after]));
+          changes++;
+       }else if(before[1]>0 && after[1]>before[1]){
+          if(wraps<12)console.log('WRAP',key,el,JSON.stringify([before,after]));
+          wraps++;
+       }
+       continue;
+     }
      if(!before||!after||before.some((v,i)=>Math.abs(v-after[i])>(i===4?1:4))){
        const d=diffs[id]??={n:0,examples:[]};d.n++;
        if(d.examples.length<5)d.examples.push([key.split('+')[1],el,before,after]);
@@ -120,5 +147,5 @@ for(const lesson of book.lessons.filter(l=>l.status==='published')){
  console.log('CHECK',lesson.id,Object.keys(b).length,Object.keys(diffs).length);
 }
 for(const p of pages)await p.close();
-console.log('TOTAL',total);console.log('ERRORS',JSON.stringify(bad));assert.deepEqual(bad,[]);
+console.log('TOTAL',JSON.stringify({total,formulas,changes,wraps}));console.log('ERRORS',JSON.stringify(bad));assert.deepEqual(bad,[]);
 }finally{await browser?.close();server.close();await dev.close()}
