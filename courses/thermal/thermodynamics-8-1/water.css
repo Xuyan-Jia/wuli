@@ -1,9 +1,9 @@
 body.dark-slide{background:#08171e}
 #th-8-1-01{background:radial-gradient(ellipse at 76% 45%,#184250 0%,#0b232d 31%,#08171e 62%);color:#fbf4e4;--amber:#ffc27d}
-#th-8-1-01 .folio{position:absolute;left:88px;top:76px;color:var(--amber);font:28px/1.4 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:3px}
+#th-8-1-01 .folio{position:absolute;left:86px;top:58px;color:var(--amber);font:28px/1.4 KaTeX_Main,"Songti SC","Noto Serif CJK SC",serif;letter-spacing:3px}
 #th-8-1-01 .copy{position:absolute;left:86px;top:195px;display:none}
 #th-8-1-01 h1{font:600 82px/1.36 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:2px}
-#th-8-1-01 .copy p{font-size:42px;line-height:1.74;margin-top:47px;color:#d2e6e7}
+#th-8-1-01 .copy p{font-family:Arial,"Liberation Sans",var(--r-main-font);font-size:42px;line-height:1.74;margin-top:47px;color:#d2e6e7}
 #th-8-1-01 .copy span{color:var(--amber);font-weight:600}
 #th-8-1-01 .third p{margin-top:36px}
 #th-8-1-01 .scene{position:absolute;left:768px;top:22px;width:795px;height:680px}
@@ -16,7 +16,7 @@ body.dark-slide{background:#08171e}
 #th-8-1-01 input{accent-color:#ffbf76;width:192px;cursor:pointer}
 #th-8-1-01 .caption{font-size:22px;color:#c0d8dc}
 #th-8-1-01 .foot{position:absolute;left:88px;right:88px;top:709px;border-top:1px solid #54717a;padding-top:36px}
-#th-8-1-01 .foot p{display:none;font-size:41px;line-height:1.5;color:var(--amber)}
+#th-8-1-01 .foot p{display:none;font-family:Arial,"Liberation Sans",var(--r-main-font);font-size:41px;line-height:1.5;color:var(--amber)}
 #th-8-1-01[data-step="0"] :is(.first,#th81-predict),
 #th-8-1-01[data-step="1"] :is(.second,.micro,#th81-explain),
 #th-8-1-01[data-step="2"] :is(.third,#th81-ice),

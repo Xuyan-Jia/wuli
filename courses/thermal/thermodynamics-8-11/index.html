@@ -207,17 +207,17 @@
 <div id="rf-forward"><p class="rf-eq">\(a\to b\to c\to d\to a\)</p>
 <p>高温等温膨胀 \(a\to b\) 时吸热。<br>低温等温压缩 \(c\to d\) 时放热。</p><p>顺时针绕行一周，气体对外做净功，其大小等于阴影面积。</p></div></div>
 <div><h2>热端收到的能量从哪里来？</h2>
-<p>工质每循环一次，内能不变。它从冷源吸收 \(Q_2\)，外界又对它做功 \(A\)。</p>
+<p>工质每循环一次，内能不变。<br>它从冷源吸收 \(Q_2\)，外界又对它做功 \(A\)。</p>
 <p class="rf-eq">\(Q_1=Q_2+A\)</p>
-<p>每输入 1 J 的功，能从冷源取走多少焦耳的热量？</p>
+<p>每输入 1&nbsp;J 的功，<br>能从冷源取走多少焦耳的热量？</p>
 <p class="rf-eq">制冷系数　\(w=\dfrac{Q_2}{A}\)</p></div>
 <div><h2>用两个热源的温度求制冷系数</h2>
-<p>原循环可逆，反向运行时，两段等温过程的热量大小不变。</p>
+<p>原循环可逆，反向运行时，<br>两段等温过程的热量大小不变。</p>
 <p>\(\dfrac{Q_1}{Q_2}=\dfrac{T_1}{T_2}\)</p>
 <p>\(w_{\mathrm C}=\dfrac{Q_2}{Q_1-Q_2}=\dfrac{1}{Q_1/Q_2-1}\)</p>
 <p class="rf-eq">\(w_{\mathrm C}=\dfrac{T_2}{T_1-T_2}=\dfrac{300}{450-300}=2\)</p></div>
 <div><h2>冷源越冷，制冷越费功吗？</h2>
-<p>保持热端为 450 K。改变冷端温度，比较每输入 1 J 的功时的吸热量。</p>
+<p>保持热端为 450 K。改变冷端温度，<br>比较每输入 1 J 的功时的吸热量。</p>
 <label for="rf-slider">冷端温度　<output id="rf-temp" for="rf-slider"></output></label>
 <input id="rf-slider" type="range" min="150" max="375" step="5" value="225">
 <div id="rf-result"><span>\(w_{\mathrm C}=\dfrac{T_2}{450\,\mathrm K-T_2}=\)</span><output id="rf-cop"></output><button id="rf-reset">回到 300 K</button></div>
@@ -370,25 +370,25 @@
 </g></g></svg>
 <div id="ct-copy">
 <div><h2>假设有一台更高效的热机</h2>
-<p>两台热机只与同一对恒温热源换热。调整规模，让它们各做 40 J 净功。</p>
+<p>两台热机只与同一对恒温热源换热。<br>调整规模，让它们各做 40 J 净功。</p>
 <p>可逆卡诺机 \(R\) 的效率为</p>
 <p class="ct-eq">\(\eta_R=1-\dfrac{300}{450}=\dfrac13\)</p>
 <p>假想热机 \(X\) 只需吸热 100 J，效率就有 40%。这可能吗？</p></div>
 <div><h2>让 \(X\) 驱动反向运行的 \(R\)</h2>
-<p>\(R\) 可逆，反向时消耗 40 J 功，从冷源吸热 80 J，向热源放热 120 J。</p>
+<p>\(R\) 可逆，反向时消耗 40 J 功，<br>从冷源吸热 80 J，向热源放热 120 J。</p>
 <p class="ct-eq">热源净得　\(120-100=20\,\mathrm J\)</p>
 <p class="ct-eq">冷源净失　\(80-60=20\,\mathrm J\)</p>
 <p>\(X\) 输出的功恰好全部供给 \(R\)。两台装置都回到了初态。</p></div>
 <div><h2>看两个热源的净变化</h2>
-<p>保持 \(X\) 输出 40 J 净功，改变它的假设效率，观察净传热方向。</p>
+<p>保持 \(X\) 输出 40 J 净功，<br>改变它的假设效率，观察净传热方向。</p>
 <div id="ct-try"><button>25%</button><button>1/3</button><button>40%</button></div>
 <p class="ct-eq" id="ct-balance"></p><p id="ct-feedback" aria-live="polite"></p></div>
 <div><h2>任意热机都不能超过可逆机</h2>
 <p>设两机正向输出相同的净功 \(A\)。<br>若 \(\eta_X>\eta_R\)，则吸热量满足</p>
 <p class="ct-eq">\(Q_X=\dfrac A{\eta_X}&lt;\dfrac A{\eta_R}=Q_R\)</p>
-<p>把 \(R\) 倒转，唯一效果就是把 \(Q_R-Q_X\) 的热量从冷源送到热源，违反热力学第二定律。</p></div>
+<p>把 \(R\) 倒转，唯一效果就是把<br>\(Q_R-Q_X\) 的热量从冷源送到热源，<br>违反热力学第二定律。</p></div>
 <div><h2>卡诺定理</h2>
-<p>在同一对恒温热源之间，所有可逆热机的效率相等，与工质无关。</p>
+<p>在同一对恒温热源之间，所有<br>可逆热机的效率相等，与工质无关。</p>
 <p class="ct-eq">\(\eta_{\text{可逆}}=1-\dfrac{T_2}{T_1}\)</p>
 <p>若能达到上限，就能借逆向卡诺机消除全部影响。因此不可逆热机必有</p>
 <p class="ct-eq">\(\eta_{\text{不可逆}}&lt;\eta_{\text{可逆}}\)</p></div>
@@ -457,24 +457,24 @@
 <div><h2>从一个过程到完整循环</h2>
 <p>吸热为正，对外做功为正。内能变化只看初末态，功和热量还要看路径。</p>
 <p class="cd-eq">\(Q=\Delta U+A\)</p>
-<p>工质回到初态，\(\Delta U=0\)。蒸汽机吸收的热量分成两部分。</p>
+<p>工质回到初态，\(\Delta U=0\)。<br>蒸汽机吸收的热量分成两部分。</p>
 <p class="cd-eq">\(Q_{\text{锅炉}}=A+Q_{\text{汽机排热}}\)</p></div>
 <div><h2>第二定律给出两道上限</h2>
 <p>蒸汽机最多能把多少热量变成功？</p>
 <p class="cd-eq">\(\eta=\dfrac{A}{Q_{\text{锅炉}}}\leq 1-\dfrac{333}{483}\)</p>
-<p>靠这份功，制冷机最多能从水池吸收多少热量？</p>
+<p>靠这份功，制冷机最多能<br>从水池吸收多少热量？</p>
 <p class="cd-eq">\(w=\dfrac{Q_{\text{水池}}}{A}\leq\dfrac{288}{333-288}\)</p></div>
 <div><h2>换个边界，功去了哪里？</h2>
 <div id="cd-switch"><button>合在一起</button><button>分开看</button></div>
-<div id="cd-whole"><p>两台机器之间传递的功留在虚线内。穿过边界的只有热量。</p>
+<div id="cd-whole"><p>两台机器之间传递的功留在虚线内。<br>穿过边界的只有热量。</p>
 <p class="cd-eq">\(Q_{\text{供暖}}=Q_{\text{锅炉}}+Q_{\text{水池}}\)</p>
 <p>供暖量可以超过燃料放热量。多出的那一份，来自蓄水池。</p></div>
 <div id="cd-parts"><p>蒸汽机向暖气放热</p><p class="cd-eq">\(Q_{\text{汽机排热}}=Q_{\text{锅炉}}-A\)</p>
 <p>制冷机向暖气放热</p><p class="cd-eq">\(Q_{\text{冷机排热}}=Q_{\text{水池}}+A\)</p></div></div>
 <div><h2>课后练习　·　教材第 189 页</h2>
-<p><b>8.26</b>　热端升高 100 K 或冷端降低 100 K，哪种方法使卡诺效率提高得更多？</p>
-<p><b>8.27</b>　冰箱取出一定热量，最少要做多少功？给定取热速率时，怎样求最小功率？</p>
-<p><b>8.28</b>　回到左图。每燃烧 1 kg 燃料，理想情况下能为暖气提供多少热量？</p></div>
+<p><b>8.26</b>热端升高 100 K 或冷端降低 100 K，<br>哪种方法使卡诺效率提高得更多？</p>
+<p><b>8.27</b>冰箱取出一定热量，最少要做多少功？<br>给定取热速率时，怎样求最小功率？</p>
+<p><b>8.28</b>回到左图。每燃烧 1&nbsp;kg 燃料，<br>理想情况下能为暖气提供多少热量？</p></div>
 </div>
 <nav id="cd-nav"><button>预测</button><button>守恒</button><button>上限</button><button>边界</button><button>作业</button></nav>
 <div id="cd-foot"><p>从锅炉、蓄水池一直追到暖气。箭头表示能量传递方向，粗细不表示大小。</p>

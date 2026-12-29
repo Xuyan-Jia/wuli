@@ -20,7 +20,8 @@
 #aw-steps,#aw-copy>div,#aw-foot p,#th-8-7-04[data-mode="0"] #aw-area,#th-8-7-04:not([data-mode="0"]) #aw-strips{display:none}
 #th-8-7-04 #aw-copy p{margin-top:18px}
 #th-8-7-04 #aw-copy .aw-eq{font-size:40px}
-#th-8-7-04[data-mode="1"] #aw-copy p{margin-top:13px}
+#th-8-7-04[data-mode="1"] #aw-copy{top:214px}
+#th-8-7-04[data-mode="1"] #aw-copy p{margin-top:12px}
 #aw-nav{left:100px}
 #aw-caption,#aw-value{paint-order:stroke;stroke:#f7f0de;stroke-width:7px}
 #th-8-7-04[data-mode="0"] :is(#aw-copy>div,#aw-foot p):nth-child(1){display:block}

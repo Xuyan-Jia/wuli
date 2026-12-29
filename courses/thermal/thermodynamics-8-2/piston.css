@@ -6,7 +6,7 @@
 .eq-copy{position:absolute;left:941px;top:263px;width:644px}
 #th-8-2-01 h2{font:600 48px/1.4 var(--book82);color:var(--ochre)}
 #th-8-2-01 .eq-copy p{font-size:40px;line-height:1.65;margin-top:33px}
-#th-8-2-01 .eq-copy #eq-vars{line-height:2.2}
+#th-8-2-01 .eq-copy #eq-vars{font-size:37px;line-height:88px}
 #th-8-2-01 strong{color:var(--ochre);font-weight:600}
 #eq-gt,#eq-equal{margin-top:24px;font-size:42px;color:#116068}
 .eq-nav{display:flex;position:absolute;left:126px;top:681px;gap:15px}

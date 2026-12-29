@@ -33,4 +33,4 @@
 #th-8-9-02[data-frame="3"] #kv-cylinder,#th-8-9-02:is([data-frame="1"],[data-frame="2"]) #kv-fiction{display:block}
 #th-8-9-02[data-frame="1"] #kv-copy p{margin-top:14px}
 #th-8-9-02 #kv-pick button{padding:7px 17px}
-#kv-explain{color:#ffdc97}
+#kv-explain{color:#ffdc97;text-wrap:balance}

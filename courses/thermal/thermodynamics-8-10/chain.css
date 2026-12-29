@@ -14,7 +14,7 @@
 #th-8-10-03 button:hover{outline:2px solid #ffbf70;outline-offset:3px}
 #ch-foot{top:807px;font-size:34px}
 #ch-steps,#ch-copy>div,#ch-foot p{display:none}
-#ch-copy p{margin-top:20px}
+#ch-copy p{margin-top:20px;text-wrap:balance}
 #ch-nav{left:104px;top:740px}
 #ch-plot{width:730px}
 #ch-foot{font-size:33px}

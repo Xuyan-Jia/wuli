@@ -29,18 +29,19 @@ export function bindFluctuations(deck){
  }
  function plot(active){
   const c=context('chart');
-  const X=f=>125+490*f, gap=245/phase;
-  c.textAlign='center';c.font='25px Georgia,serif';
+  // Leave room for the full row label and the rightmost 100% tick.
+  const X=f=>152+451*f, gap=260/phase;
+  c.textAlign='center';c.font='26px Arial, "Liberation Sans", sans-serif';
   for(const p of [0,25,50,75,100]){
    const x=X(p/100);
-   c.fillStyle=p===50?gold:'#c3d8df';c.fillText(p+'%',x,287);
-   c.fillStyle=p===50?'#e1bd7d':'#41606b';c.fillRect(x-0.7,4,1.4,250);
+   c.fillStyle=p===50?gold:'#c3d8df';c.fillText(p+'%',x,305);
+   c.fillStyle=p===50?'#e1bd7d':'#41606b';c.fillRect(x-0.7,4,1.4,266);
   }
   for(let i=0;i<phase;i++){
    const y=7+(i+.5)*gap;
-   c.textAlign='left';c.font='30px Georgia,serif';c.fillStyle=i===phase-1?gold:'#e4f3ef';
-   c.fillText('N = '+sizes[i],0,y+10);
-   c.fillStyle='#46646a';c.fillRect(125,y,490,1);
+   c.textAlign='right';c.font='29px Arial, "Liberation Sans", sans-serif';c.fillStyle=i===phase-1?gold:'#e4f3ef';
+   c.fillText('N = '+sizes[i],X(0)-20,y+10);
+   c.fillStyle='#46646a';c.fillRect(X(0),y,X(1)-X(0),1);
    const radius=phase===1?6:phase===2?4.5:3.6;
    const data=rows[i];
    const height=gap-16;
@@ -72,7 +73,7 @@ export function bindFluctuations(deck){
    c.globalAlpha=.86;point(c,u,v,r,color);
   }
   c.globalAlpha=1;c.globalCompositeOperation='source-over';
-  el('l').textContent='左　'+left;el('r').textContent=n-left+'　右';
+  el('l').textContent='左\u2002'+left;el('r').textContent=n-left+'\u2002右';
   const percent=100*left/n,rounded=Number(percent.toFixed(2));
   el('value').textContent=left+' / '+n+(rounded===percent?' = ':' ≈ ')+rounded+'%';
   el('box').setAttribute('aria-label','左侧 '+left+'，右侧 '+(n-left));
