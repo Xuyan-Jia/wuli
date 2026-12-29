@@ -54,7 +54,11 @@ export async function createSlides(options = {}) {
            slide.querySelector('.fragment.visible'))return;
         const paint=painters.get(slide);
         if(!paint)return;
-        paint(slide);
+        const funcs=['requestAnimationFrame','setTimeout','setInterval','queueMicrotask'];
+        const natives=funcs.map(k=>window[k]);
+        funcs.forEach((k,i)=>{window[k]=(...a)=>{console.log('TIMER',slide.id,k);return natives[i].apply(window,a)}});
+        console.log('WARM',slide.id);
+        try{paint(slide)}finally{funcs.forEach((k,i)=>window[k]=natives[i])}
         painted.add(slide);
     }
     seen.add(deck.getCurrentSlide());
