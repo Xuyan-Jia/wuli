@@ -6,7 +6,7 @@
 #lm-graph text {font:38px KaTeX_Main,"Noto Serif CJK SC",serif;fill:#fcf7e1;text-anchor:middle}
 .limits:is([data-step="2"],[data-step="3"]) :is(#lm-screen,#lm-count) {display:block}
 #lm-screen {width:700px;height:700px;top:55px;left:53px}
-#lm-count {text-align:center;width:100%;top:771px;font:38px/1.5 KaTeX_Main,"Noto Serif CJK SC",serif;color:#ffd28b}
+#lm-count {text-align:center;width:100%;top:771px;font:40px/1.45 KaTeX_Main,"Noto Serif CJK SC",serif;color:#ffd28b}
 .lm-copy {position:absolute;left:825px;top:67px;width:764px}
 #lm-tag {font:27px/1.5 "Noto Sans CJK SC",sans-serif;letter-spacing:3px;color:#a0c8d5}
 .reveal #lm-title {font:700 70px/1.45 "Noto Serif CJK SC",serif;letter-spacing:1px;margin:22px 0 32px;color:#fff6d9}

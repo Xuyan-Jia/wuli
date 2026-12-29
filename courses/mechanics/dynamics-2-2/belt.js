@@ -43,7 +43,7 @@ export function bindBelt(deck){
     el('f').style.left=(x+dir*97)+'px';
     el('f').textContent=!step?'':dir?'滑动摩擦力向'+(dir>0?'右':'左'):'同速匀速，摩擦力为零';
     el('clock').value='时间 '+t.toFixed(2)+' s　'+(t<1?'加速中':'已与带面同速');
-    el('result').value=dir?('相对带面向'+(dir>0?'左':'右')+'滑，摩擦力向'+(dir>0?'右':'左')+'。'):'无其他水平力，随带匀速，摩擦力为零。';
+    el('result').value=dir?('相对带面向'+(dir>0?'左':'右')+'滑，摩擦力向'+(dir>0?'右':'左')+'。'):'无其他水平力，同速时摩擦力为零。';
     select(1,+onBelt);
     select(3,(initial-1)/2);
   }

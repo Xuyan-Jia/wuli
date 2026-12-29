@@ -1,12 +1,12 @@
-.lantern {position:absolute;inset:0;color:#fff7e5;font:36px/1.6 "Noto Serif CJK SC","Songti SC",serif}
+.lantern {position:absolute;inset:0;color:#fff7e5;font:40px/1.44 "Noto Serif CJK SC","Songti SC",serif}
 .lantern svg {position:absolute;inset:0;width:1600px;height:900px;pointer-events:none}
 #ln-forces text {font:italic bold 44px Georgia,serif}
-.ln-copy {position:absolute;left:895px;right:46px;top:95px}
+.ln-copy {position:absolute;left:895px;right:46px;top:85px}
 #ln-head {font-size:27px;color:#b5d5f0;letter-spacing:3px}
 .reveal #ln-title {font:700 74px/1.4 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:5px;margin:14px 0 38px}
 .ln-pages {border-top:2px solid #ae9b85;padding-top:33px}
 .ln-pages h3 {font:700 45px/1.52 "Noto Serif CJK SC","Songti SC",serif;color:#ffce83}
-.ln-pages p {margin:27px 0}
+.ln-pages p {margin:20px 0}
 #ln-setup {margin-top:0}
 .ln-vote,.ln-control {display:flex;align-items:center;gap:26px;margin:36px 0}
 .ln-vote button {font:inherit;color:#aafff3;border:2px solid #73c7be;border-radius:8px;padding:6px 32px;cursor:pointer;background:none}

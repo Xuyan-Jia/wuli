@@ -1,6 +1,6 @@
-.flex-lab {position:absolute;inset:0;background:#f7f1df;color:#132f3c;font-size:38px;line-height:1.62}
+.flex-lab {position:absolute;inset:0;background:#f7f1df;color:#132f3c;font-size:40px;line-height:1.52}
 .flex-scene,.flex-scene svg {position:absolute;inset:0;width:852px;height:900px}
-.flex-scene>p {position:absolute;left:0;width:100%;text-align:center;color:#fff0c7;font-size:34px;letter-spacing:2px}
+.flex-scene>p {position:absolute;left:0;width:100%;text-align:center;color:#fff0c7;font-size:40px;letter-spacing:2px}
 #flex-mode {top:74px}
 #flex-foot {top:754px;color:#bee2df}
 .flex-scene>span {position:absolute;left:454px;font:italic bold 48px Georgia,serif;text-shadow:0 2px 6px #102231}
@@ -19,7 +19,7 @@
 #flex-feedback,#flex-onball,#flex-values,.flex-parts strong {color:#00645c}
 #flex-onboard {color:#943618}
 #flex-given {margin-top:0;margin-bottom:38px}
-#flex-static {font-size:35px}
+#flex-static {font-size:40px}
 .flex-drag label {width:220px}
 .flex-drag input {width:372px;accent-color:#125551;cursor:ew-resize}
 .flex-drag output,.flex-reading {font:42px Georgia,"Noto Serif CJK SC",serif}
@@ -31,5 +31,5 @@
 .flex-lab[data-step="3"] .flex-parts>div:last-child {display:block}
 .flex-lab[data-step="3"] #flex-mode {background:#10303f;left:152px;width:548px}
 .flex-reading {color:#00645c}
-.flex-drag {margin:28px 0}
+.flex-drag {margin:22px 0}
 .flex-drag label {white-space:nowrap}

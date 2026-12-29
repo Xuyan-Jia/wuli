@@ -15,9 +15,10 @@
 #mob-two,#mob-ts,#mob-acc {color:#00645d}
 #mob-art {position:absolute;right:0;top:0;width:770px;height:900px}
 #mob-art text {text-anchor:middle;font:italic 47px KaTeX_Math,serif}
-#mob-art .mob-kg {font:44px KaTeX_Main,serif}
+#mob-art tspan {font:30px KaTeX_Main,serif}
+#mob-art .mob-kg {font:40px KaTeX_Main,serif}
 .mob-vote,.mob-play {margin-top:32px;display:flex;gap:25px;align-items:center}
-.mobile-lab button {background:transparent;color:#19373d;font:700 38px/1.5 "Noto Serif CJK SC",serif;cursor:pointer;border:2px solid;padding:6px 35px}
+.mobile-lab button {background:transparent;color:#19373d;font:700 40px/1.45 "Noto Serif CJK SC",serif;cursor:pointer;border:2px solid;padding:6px 35px}
 .mobile-lab button:hover,.mobile-lab button[aria-pressed=true],#mob-run {background:#17383e;color:#fff6e2;border-color:#17383e}
 #mob-time {width:326px;accent-color:#ae301c;cursor:ew-resize}
 #mob-read {font:44px KaTeX_Main,serif}

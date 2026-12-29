@@ -1,8 +1,8 @@
-.hk {position:absolute;inset:0;background:#f5f2e8;color:#182f39;font-size:36px;line-height:1.6}
+.hk {position:absolute;inset:0;background:#f5f2e8;color:#182f39;font-size:40px;line-height:1.44}
 .hk svg {position:absolute;inset:0;width:1600px;height:900px;pointer-events:none}
 .hk svg text {font:32px Georgia,serif;fill:#192f3c;text-anchor:middle}
 .reveal #hk-title,#hk-tag,#hk-read,.hk>span,.hk-copy,#hk-range,#hk-kval {position:absolute}
-.reveal #hk-title {left:90px;top:53px;font:700 65px/1.25 "Noto Serif CJK SC",serif}
+.reveal #hk-title {left:90px;top:62px;font:700 65px/1.25 "Noto Serif CJK SC",serif}
 #hk-tag {top:67px;left:472px;font-size:25px;color:#405963}
 #hk-read {top:52px;left:905px;font:42px/1.45 Georgia,serif;color:#a02e11}
 #hk-read .hk-force {position:absolute;left:340px;white-space:nowrap;color:#00665f}

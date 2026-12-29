@@ -1,6 +1,6 @@
-.sum-lab {position:absolute;inset:0;background:#fbf1db;color:#132f40;font-size:39px;line-height:1.58}
+.sum-lab {position:absolute;inset:0;background:#fbf1db;color:#132f40;font-size:40px;line-height:1.53}
 .sum-table {position:absolute;inset:0 auto 0 0;width:750px;background:radial-gradient(ellipse at center,#194857,#071c2e);color:#fff3d8}
-#sum-caption,#sum-scale,#sum-status {position:absolute;left:0;right:0;text-align:center;font-size:34px;top:65px;letter-spacing:2px}
+#sum-caption,#sum-scale,#sum-status {position:absolute;left:0;right:0;text-align:center;font-size:40px;top:65px;letter-spacing:2px}
 .sum-cases {position:absolute;inset:148px 27px 65px;display:grid;grid-template-columns:1fr 1fr;gap:32px 18px}
 .sum-cases button {position:relative;cursor:pointer;padding:0;background:none;border:0;color:#ffdc96}
 .sum-cases svg {width:312px;height:312px;display:block;margin:auto}

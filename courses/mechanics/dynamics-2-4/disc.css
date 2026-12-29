@@ -19,7 +19,7 @@
 #dc-time {width:370px;accent-color:#ae4226;cursor:ew-resize}
 .disc-lab button {border:2px solid #16565b;border-radius:5px;font:40px/1.5 "Noto Serif CJK SC",serif;color:#134c53;background:transparent;padding:2px 20px;cursor:pointer}
 .disc-lab button:hover,.disc-lab button[aria-pressed=true] {background:#114653;color:#ffefc7}
-#dc-views {position:absolute;top:654px;display:none}
+#dc-views {position:absolute;top:644px;display:none}
 .disc-lab:is([data-step="1"],[data-step="2"],[data-step="4"]) #dc-views {display:flex}
-#dc-key {position:absolute;top:740px;font:40px/1.4 "Noto Serif CJK SC",serif;color:#624832}
+#dc-key {position:absolute;top:726px;font:40px/1.4 "Noto Serif CJK SC",serif;color:#624832}
 .disc-lab[data-step="3"] :is(#dc-controls,#dc-art>g>circle[r="21"],#dc-art>g>circle[r="14"]) {display:none}
