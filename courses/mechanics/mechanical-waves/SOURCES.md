@@ -406,3 +406,9 @@
 - 《精简版 第七章 机械波》第 109、114 页。按讲义以接近为正。[MIT 纵向频移](https://courses.media.mit.edu/2022spring/mas836/lectures/Class12-RadarAndCoherent.pdf#page=27)与 [NASA 宇宙学红移](https://science.nasa.gov/mission/webb/science-overview/science-explainers/spectroscopy-101-beyond-temperature-and-composition/)用于区分局部相对运动与宇宙膨胀。
 - [SDSS DR7 谱线表](https://classic.sdss.org/dr7/algorithms/linestable.php)的氢线真空波长由 Å 换算为 nm，Hδ、Hγ、Hβ、Hα 分别取 410.289、434.168、486.268、656.461。仅模拟中心位置，线宽、颜色和速度幅度为课堂示意。
 - 参照[德国博物馆夫琅禾费光谱图](https://www.deutsches-museum.de/en/museum-island/exhibitions/classical-optics/tracing-fraunhofer/enigmas)的暗线标注、[NASA 频移动画](https://imagine.gsfc.nasa.gov/descriptions/blackhole_blobs.html)的运动对照及[红移交互实验](https://www.azrscorp.com/quickfix/simulations/hubbles-law-redshift-lab/)的谱线比对。双谱带、连线与滑块均为本页原创，无外部媒体依赖。
+
+### §7.7 P10　拓展 · 马赫锥与音爆
+
+精简讲义第 114 页之后的选讲。回到 §7.7 P03 的移动波源，用 [NASA Glenn 马赫角几何](https://www.grc.nasa.gov/www/k-12/airplane/machang.html)核对半顶角，用 [NASA T-38 纹影照片](https://www.nasa.gov/image-article/seeing-an-x-planes-sonic-boom/)对照真实激波。课堂图采用均匀介质中的点源和弱扰动近似。
+
+参考 [Purdue 马赫锥交互实验](https://engineering.purdue.edu/~wassgren/applet/java/machcone/index.html)的变速控制和[声障与激波动画](https://www.youtube.com/watch?v=Uw8zIOjzJbo)的速度分段。借鉴[巴拉《抽象的速度与声音》](https://www.guggenheim-venice.it/en/art/works/abstract-speed-sound/)中曲线交叠的节奏。波面、包络和到达时刻均由本页代码计算，未嵌入第三方媒体。

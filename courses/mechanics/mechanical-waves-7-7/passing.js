@@ -1,3 +1,4 @@
+import {bindCone} from './cone.js';
 import {bindSpectrum} from './spectrum.js';
 import {bindEcho} from './echo.js';
 import {bindBlood} from './blood.js';
@@ -17,6 +18,7 @@ createSlides().then(deck=>{
   bindBlood(deck);
   bindEcho(deck);
   bindSpectrum(deck);
+  bindCone(deck);
   bindReceiver(deck);
   const page=document.getElementById('mw-7-7-01');
   const c=page.querySelector('canvas').getContext('2d');

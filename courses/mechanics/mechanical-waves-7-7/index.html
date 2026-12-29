@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="./blood.css">
 <link rel="stylesheet" href="./echo.css">
 <link rel="stylesheet" href="./spectrum.css">
+<link rel="stylesheet" href="./cone.css">
 </head>
 <body class="dark-slide">
 <a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
@@ -178,6 +179,20 @@
 </div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">精简讲义第 109、114 页。上方是静止系参考波长，下方是模拟的观测谱。直线连接同一条氢吸收线。线宽、颜色、强度与相对速度为教学示意，速度刻意放大。前三步比较相对静止、沿视线以 0.04c 接近和远离。第四步是狭义相对论纵向多普勒公式，c 为真空光速，S 是光源静止系，R 是接收者静止系，V 为带符号的相对速度。光速不变，不能把声波公式里的声速换成光速。各谱线的波长比相同，故长波端位移更大。低速时 (λ_R−λ_S)/λ_S≈−V/c。末步另设共动星系，忽略引力和本动，尺度因子增至发射时的 1.05 倍，z=0.05。宇宙学红移反映光在传播期间宇宙尺度因子的变化，不宜直接用局部相对运动公式解释。单条谱线的偏移不足以区分红移机制。</aside>
+</section>
+<section id="mw-7-7-10" data-step="0" data-background-color="#081b24">
+<header><span>§ 7.7　多普勒效应　 /　 拓展</span><span>均匀静止空气　·　匀速直线飞行　·　弱扰动模型</span></header>
+<h2>飞机飞到头顶时，音爆就到了吗？</h2>
+<canvas width="1800" height="1120" aria-label="等时间隔发出的球面波在飞行纵截面上的圆形波前。金点表示当前波源。"></canvas>
+<div class="mach-copy">
+<div><h3>亚声速</h3><p>每个圆心都是波源过去的位置。声波向外传播，波源仍在每个球面内。</p><p>前方的波面更密，后方更疏。</p></div>
+<div><h3>恰好达到声速</h3><p>同一段时间内，波源前进的距离恰好等于声波传播的距离。</p><p>所有波面在波源处相切。</p></div>
+<div><h3>超声速　·　马赫锥</h3><p>波源跑到所有旧波面之前。球面的包络形成圆锥，半顶角为 \(\mu\)。</p><p>\(\sin\mu=\dfrac{u\,t}{v\,t}=\dfrac1M\)</p><p>飞得越快，锥角越小。</p></div>
+<div><h3>音爆到达地面</h3><p>飞机飞过头顶后，听者才听到音爆。此时飞机已向前飞了</p><p>\(d=h\cot\mu=\sqrt3\,h\)</p><p>音爆沿航线依次传到地面。</p></div>
+</div>
+<div class="mach-bar"><span>马赫数　\(M=v/u\)</span><output></output><label>调节马赫数<input aria-label="马赫数" type="range" min="11" max="30" value="20"></label><label>从头顶向前飞<input aria-label="飞行距离与高度之比，以千分之一为单位" type="range" min="0" max="2300" value="0"></label><button type="button">定位到达时刻</button><output></output></div>
+<div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+<aside class="notes">讲义后拓展。回看 §7.7 声源运动图，在空气参考系中比较飞行速度 v 与声速 u。把飞机近似为持续产生微弱扰动的点源，画出等时间隔的球面截线。恰好声速时，不能把亚声速的前方频率公式外推为可测的无穷大频率。第三步从当前波源向 t 前发出的球面作切线，半径垂直于切线。拖动滑块后回到 M=2，μ=30°。末步另取 M=2，高度 h，飞机已持续超声速飞行。先预测，再拖动或定位，比较正下方与锥面落地点。音爆不只发生在突破声速的一瞬。这里用马赫锥估计弱激波位置，实际飞机的机头机尾激波、有限振幅、风和声速随高度变化都会影响到达时刻。忽略地面反射。</aside>
 </section>
 </div></div>
 <script type="module" src="./passing.js"></script>
