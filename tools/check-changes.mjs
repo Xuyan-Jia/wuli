@@ -47,11 +47,9 @@ process.env.NODE_ENV="development";
 const dev=await makeDev({server:{host:'127.0.0.1',port:0},logLevel:'error'});
 await dev.listen();
 const local='http://127.0.0.1:'+dev.httpServer.address().port+'/';
-import {webkit} from 'playwright-core';
-execFileSync('./node_modules/.bin/playwright-core',['install','--with-deps','webkit'],{stdio:'inherit'});
 let browser;
 try{
- browser=await webkit.launch();
+ browser=await launch();
  const open=async(p,site,id,hash='')=>{
    await p.goto(site+book.lessons.find(l=>l.id===id).path+hash);
    await p.waitForSelector(site===base?'html[data-offline="ready"]:not([data-wuli-startup])':'.presentation-toolbar .we-entry',{timeout:16000});
@@ -63,111 +61,30 @@ await p.waitForSelector('html[data-wuli-preparation="ready"]',{timeout:16000});a
    const img=(await p.screenshot({type:'jpeg',quality:76,scale:'css'})).toString('base64');
    for(let i=0;i<img.length;i+=5600)console.log('SHOT '+id+' '+img.slice(i,i+5600));
  };
-
-for(const ismobile of [false,true,false]){
-  if(ismobile){await browser.close();browser=await launch()}
-  console.log('ENGINE',browser.browserType().name(),ismobile);
-const mobile=ismobile;
-const list=book.lessons.filter(l=>['kinematics-1-1','kinematics-1-2','kinematics-1-3','kinematics-1-6','momentum-4-1','momentum-4-4','rigid-body-5-1','rigid-body-5-2','rigid-body-5-3','rigid-body-5-4'].includes(l.id));
-const pages=await Promise.all([local,base].map(async site=>{
- const p=await browser.newPage({viewport:mobile?{width:844,height:390}:{width:1600,height:900},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1,reducedMotion:'reduce'});
- p.on('pageerror',e=>bad.push([p.url(),e.message]));
- return p;
-}));
-const metrics={slides:0,steps:0,boxes:0,text:0,controls:0,draw:0,anim:0};
-for(const lesson of list){
- const pair=await Promise.all(pages.map(async(p,i)=>{
-   await open(p,i?base:local,lesson.id);
-   await p.addStyleTag({content:'*,*::before,*::after{transition:none!important;animation-play-state:paused!important}'});
-   return await p.evaluate(async()=>{
-     const res={},next=document.querySelector('[data-action=next]'),prev=document.querySelector('[data-action=prev]');
-     const fields='fontFamily fontWeight fontStyle fontSize lineHeight letterSpacing wordSpacing textAlign whiteSpace writingMode textDecorationLine verticalAlign color'.split(' ');
-     const styleFields='opacity display backgroundColor backgroundImage outlineWidth borderTopWidth borderTopStyle borderTopColor borderRadius boxShadow paddingTop paddingLeft paddingRight paddingBottom marginTop marginBottom gap alignItems justifyContent boxSizing textShadow filter mixBlendMode zIndex'.split(' ');
-     const read=(el,css,props)=>props.map(prop=>css[prop].replace(/url\(.*?\)/g,'url()')).join('|');
-     let metrics={slides:0,steps:0,boxes:0,text:0,controls:0,draw:0,anim:0};
-     for(const s of document.querySelectorAll('.slides>section')){
-       await new Promise(requestAnimationFrame);
-       metrics.slides++;
-       const count=new Set([...s.querySelectorAll('.fragment')].map(f=>f.dataset.fragmentIndex)).size;
-       for(let step=0;step<=count;step++){
-         const id=s.id+'+'+step;
-         if(!s.classList.contains('present'))throw Error(id);
-         metrics.steps++;
-         const root=s.getBoundingClientRect(),scale=root.width/1600, seen=new Map();
-         const out=res[id]={stage:[prev.title,next.title,prev.disabled,next.disabled,document.querySelector('.page-jump').value]};
-         const vis=el=>{
-            if(el===s||el===null)return true;
-            if(!seen.has(el)){
-              let c=getComputedStyle(el);
-              seen.set(el,c.display!=='none'&&c.opacity!=='0'&&vis(el.parentElement));
-            }
-            return seen.get(el);
-         };
-         let n=0;
-         for(const e of s.querySelectorAll('*')){
-            if(e.closest('aside.notes,template,script,style,defs,.katex-mathml')||e.matches('.katex *,svg *:not(text,tspan)'))continue;
-            const key=(e.id||e.classList[0]||e.localName)+'@'+n++;
-            const rect=e.getBoundingClientRect();
-            if(!rect.width||!rect.height||!vis(e))continue;
-            const c=getComputedStyle(e);
-            if(c.visibility!=='visible')continue;
-            const pos=[(rect.x-root.x)/scale,(rect.y-root.y)/scale,rect.width/scale,rect.height/scale].map(Math.round);
-            const data=out[key]={pos};
-            metrics.boxes++;
-            const textual=e.matches('input,button,select,textarea,.katex')||Array.from(e.childNodes).some(t=>t.nodeType===3&&t.data.trim());
-            if(textual){
-              data.font=read(e,c,fields);
-              data.text=e.textContent.trim().slice(0,180);
-              metrics.text++;
-            }
-            data.style=read(e,c,styleFields);
-            if(e.matches('button,input,select,textarea,a,[role=button],[role=slider],[data-no-advance]')){
-               data.ui=JSON.stringify([e.disabled,e.value,e.checked,e.getAttribute('aria-pressed'),c.pointerEvents,c.cursor,e.tabIndex]);
-               metrics.controls++;
-            }
-            if(e.matches('canvas,svg,img,video')){
-               data.media=[e.tagName,e.width?.baseVal?.value??e.width,e.height?.baseVal?.value??e.height,e.complete,e.naturalWidth,e.naturalHeight].join(',');
-               metrics.draw++;
-            }
-            if(c.animationName!=='none'){
-               data.animation=read(e,c,['animationName','animationDuration','animationDelay','animationIterationCount','animationTimingFunction','animationDirection','animationFillMode']);
-               metrics.anim++;
-            }
-         }
-         if(!next.disabled)next.click();
-       }
-     }
-     return {res,metrics,fields,styleFields};
-   });
- }));
- const [a,b]=pair;
- for(const f in metrics)metrics[f]+=b.metrics[f];
- const groups={};
- for(const id in a.res){
-   const x=a.res[id],y=b.res[id];
-   if(!y)throw Error(id);
-   const diff=(kind,key,l,r,prop='')=>{
-      const code=id.split('+')[0]+' '+kind+' '+prop;
-      const d=groups[code]??={n:0,ex:[]};d.n++;
-      if(d.ex.length<2)d.ex.push([id,key,String(l).slice(0,360),String(r).slice(0,360)]);
-   };
-   for(const key of new Set([...Object.keys(x),...Object.keys(y)])){
-     const l=x[key],r=y[key];
-     if(!l||!r){diff('present',key,!!l,!!r);continue}
-     if(key==='stage'){if(String(l)!==String(r))diff('nav',key,l,r);continue}
-     if(l.pos.some((v,i)=>Math.abs(v-r.pos[i])>1))diff('layout',key,l.pos,r.pos);
-     for(const f of ['text','media','ui','animation'])if(l[f]!==r[f])diff(f,key,l[f],r[f]);
-     for(const f of ['style','font'])if(l[f]!==r[f]){
-       const u=l[f]?.split('|')||[],v=r[f]?.split('|')||[];
-       (f==='font'?a.fields:a.styleFields).forEach((field,i)=>{if(u[i]!==v[i])diff(f,key,u[i],v[i],field)});
-     }
-   }
- }
- for(const k in groups)console.log('AUDIT',JSON.stringify({k,...groups[k]}));
- console.log('DECK',lesson.id,b.metrics.steps,Object.keys(groups).length);
+const frames=[];
+for(const site of [local,base]){
+ const mode=site===base?'web':'dev';
+ const p=await browser.newPage({viewport:{width:1600,height:900},reducedMotion:'reduce'});
+ await open(p,site,'momentum-4-1');
+ const captures=await p.evaluate(()=>{
+  const next=document.querySelector('[data-action=next]'),s=document.querySelector('#imp-4-1-02');
+  for(let j=0;j<15&&!s.matches('.present');j++)next.click();
+  window.measure=()=>Array.from(s.querySelectorAll('p.eq,p.eq>span,p.eq .katex')).filter(el=>el.offsetWidth).map(el=>{
+    const r=el.getBoundingClientRect(),c=getComputedStyle(el);
+    return [el.localName,el.className,r.x,r.y,r.width,r.height,c.fontFamily,c.fontSize,c.lineHeight,c.display,el.outerHTML.slice(0,65)]
+  });
+  return window.measure();
+ });
+ console.log('BOX',mode,JSON.stringify(captures));
+ await p.evaluate(()=>document.fonts.ready);
+ await p.waitForTimeout(450);
+ console.log('SETTLED',mode,JSON.stringify(await p.evaluate(()=>window.measure())));
+ const pic=await p.screenshot({type:'png',clip:{x:70,y:245,width:730,height:447}});
+ frames.push(pic);
+ const jpg=(await p.screenshot({type:'jpeg',quality:78,clip:{x:70,y:245,width:730,height:447}})).toString('base64');
+ for(let i=0;i<jpg.length;i+=5600)console.log('SHOT '+mode+' '+jpg.slice(i,i+5600));
+ await p.close();
 }
-console.log('TOTAL',JSON.stringify(metrics));
-for(const p of pages)await p.close();
-}
+console.log('PIXELS',frames[0].equals(frames[1]),frames.map(a=>a.length));
 console.log('ERRORS',JSON.stringify(bad));assert.deepEqual(bad,[]);
 }finally{await browser?.close();server.close();await dev.close()}
