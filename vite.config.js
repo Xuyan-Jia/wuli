@@ -18,9 +18,11 @@ function lessonStyles(book){
             const link=/<link\b[^>]*\brel="stylesheet"[^>]*>/gi;
             const styles=html.match(link)||[];
             const theme=styles.find(tag=>/\/optics-[\w-]+\.css"/.test(tag));
-            if(!theme||styles[0]===theme)return;
+            if(!theme)return;
+            // Vite also appends extracted links after inline lesson overrides.
             const ordered=[theme,...styles.filter(tag=>tag!==theme)];
-            return html.replace(link,()=>ordered.shift());
+            return html.replace(link,'').replace(/<style\b|<\/head>/i,
+                anchor=>ordered.join('\n  ')+'\n'+anchor);
         }}
     };
 }

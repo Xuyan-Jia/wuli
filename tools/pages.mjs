@@ -58,10 +58,10 @@ try{
         await page.evaluate(()=>document.fonts.ready);
         await page.waitForSelector('html[data-offline="ready"]',{timeout:12000});
         assert.equal(await page.locator('html').getAttribute('data-wuli-preparation'),'ready',lesson.id);
-        // Simulate the classroom build after the entire section is warm.
+        // Check the cascade and layout after the entire section is warm.
         // A hidden panel laid out at width zero can keep that width on reveal.
         const preflight=await page.evaluate(()=>{
-            const sheets=Array.from(document.styleSheets).filter(sheet=>sheet.href);
+            const sheets=Array.from(document.styleSheets);
             const empty=[...document.querySelectorAll('.slides [data-wuli-panel]')].filter(el=>
                 el.getClientRects().length && !el.clientWidth && getComputedStyle(el).visibility==='hidden');
             return {

@@ -98,7 +98,8 @@ export function stepPanels(){
             const selector=':is('+hide.join(',')+')[data-wuli-panel="step"]:not([style*="display:"])'+except;
             const layer=postcss.atRule({name:'layer',params:'wuli-prepare'});
             const copy=postcss.rule({selector});
-            const box={display:'block',visibility:'hidden',position:'absolute',
+            // Animated labels may set visibility:visible inside a hidden panel.
+            const box={display:'block',visibility:'hidden',opacity:'0',position:'absolute',
                 inset:'0 auto auto 0',width:'100%','pointer-events':'none'};
             for(const [prop,value] of Object.entries(box))copy.append({prop,value,important:true});
             layer.append(copy);
