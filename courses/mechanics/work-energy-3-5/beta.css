@@ -1,13 +1,14 @@
 #we-3-5-03{background:#fcf4e4;color:#14364c;font:40px/1.47 Georgia,"Noto Serif CJK SC",serif}
 #we-3-5-03 .beta-plate{width:900px;height:900px;background:radial-gradient(ellipse at 38% 54%,#153f50,#081b31 78%)}
-#we-3-5-03 svg{display:block;width:900px;height:900px;max-height:none;max-width:none;margin:0}
-#we-3-5-03 text{font:38px Georgia,"Noto Serif CJK SC",serif;fill:#e4f6fa}
+#we-3-5-03 .beta-plate>svg{display:block;width:900px;height:900px;max-height:none;max-width:none;margin:0}
+#we-3-5-03 text{font:40px Georgia,"Noto Serif CJK SC",serif;fill:#e4f6fa}
 #we-3-5-03 .beta-caption{font-size:50px}
 #we-3-5-03 #beta-kind{fill:#ffda8e}
 #we-3-5-03 .beta-copy{position:absolute;left:944px;top:46px;width:612px}
 #we-3-5-03 header{display:flex;justify-content:space-between;font:30px/1.5 "Noto Sans CJK SC",sans-serif;border-bottom:2px solid #739499;padding-bottom:13px}
 #we-3-5-03 h1{font-size:58px;color:#123c55;margin:24px 0}
 #we-3-5-03 p,#we-3-5-03 article>div{margin:22px 0;text-wrap:pretty}
+#we-3-5-03 article:first-of-type p:first-of-type{text-wrap:balance}
 #we-3-5-03 .katex{font-size:1.05em}
 #we-3-5-03 article>div{color:#a43519}
 #we-3-5-03 .beta-key,#we-3-5-03 label{display:block;border-top:2px solid #729099;color:#04605b;padding-top:16px}

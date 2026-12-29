@@ -1,6 +1,6 @@
 #we-3-3-01{background:radial-gradient(ellipse at 26% 54%,#224856,#0c2131 49%,#0a1928);color:#fff6dc;font:40px/1.55 "Noto Serif CJK SC","Songti SC",serif}
 #we-3-3-01 .instrument{position:absolute;inset:0 auto 0 0;width:840px}
-#we-3-3-01 svg{display:block;width:840px;height:900px;max-height:none;max-width:none;margin:0}
+#we-3-3-01 .instrument>svg{display:block;width:840px;height:900px;max-height:none;max-width:none;margin:0}
 #vectors path{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
 #vectors text{font:italic 49px Georgia,serif;paint-order:stroke;stroke:#123041;stroke-width:7}
 #legend{fill:#ffda93;font-size:40px}
@@ -18,6 +18,7 @@
 #we-3-3-01[data-phase="1"] #scale,#we-3-3-01[data-phase="2"] #scale{opacity:.32}
 #we-3-3-01[data-phase="2"] #vectors{display:block}
 #we-3-3-01[data-phase="3"] #swing,#we-3-3-01:not([data-phase="3"]) #area,#we-3-3-01:not([data-phase="4"]) #measure{display:none}
+#we-3-3-01 :is(.a1,.a2) p{text-wrap:balance}
 #we-3-3-01 .a2 h1{margin:27px 0 22px}
 #we-3-3-01 .a2 p,#we-3-3-01 .a2 .eq{margin:18px 0}
 #we-3-3-01 .a4 .katex{white-space:nowrap}
