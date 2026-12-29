@@ -13,8 +13,8 @@ await build({mode:'release',build:{manifest:'manifest.json'},logLevel:'error',pl
     name:'pages-only',enforce:'pre',
     transform(code,id){
         if(!id.endsWith('/shared/components/lesson-navigation.js'))return;
-        return code.replace('const {next,prev,availableFragments}=deck;', '    name:'pages-only',enforce:'pre', window.indexed={steps:0,pages:0,invalid:false};')
-            .replace('valid=false;', '    name:'pages-only',enforce:'pre', window.indexed.invalid=true;')
+        return code.replace('const {next,prev,availableFragments}=deck;', '$& window.indexed={steps:0,pages:0,invalid:false};')
+            .replace('valid=false;', '$& window.indexed.invalid=true;')
             .replace('engine.fragments.update(j,','window.indexed.steps++;engine.fragments.update(j,')
             .replace('deck.setCurrentScrollPage(dest,','window.indexed.pages++;deck.setCurrentScrollPage(dest,');
     },
