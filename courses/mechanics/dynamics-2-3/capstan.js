@@ -1,3 +1,4 @@
+import {prepareArt} from '../../../shared/components/prepare-art.js';
 import katex from 'katex';
 
 const ink='#123940',red='#ad3c1e',green='#12665c',paper='#fff4d3';
@@ -82,14 +83,17 @@ export function bindCapstan(deck){
   // The two drawings are immutable. Preserve their SVG nodes between
   // steps and compute the rope tangents only once per drawing.
   const drawings=new Map();
-  function illustration(draw){
-    const root=el('art');
+  function drawing(draw){
     if(!drawings.has(draw)){
       const group=document.createElementNS('http://www.w3.org/2000/svg','g');
       group.innerHTML=draw();
       drawings.set(draw,group);
     }
-    const group=drawings.get(draw);
+    return drawings.get(draw);
+  }
+  prepareArt(function*(){drawing(drum);yield;drawing(element)});
+  function illustration(draw){
+    const root=el('art'),group=drawing(draw);
     if(group.parentNode!==root)root.replaceChildren(group);
   }
   function choose(n){

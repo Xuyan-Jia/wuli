@@ -1,3 +1,4 @@
+import {prepareArt,finishArt} from '../../../shared/components/prepare-art.js';
 import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 export function bindFluid(deck){
   const slide=document.getElementById('dyn-2-2-10');
@@ -28,7 +29,7 @@ export function bindFluid(deck){
   }
   // Stokes stream function in the meridional plane. Match each upstream
   // impact parameter b, then integrate dx/u_x to space equal-time tracers.
-  function streamlines(){
+  function* streamlines(){
     const result=[],a=105;
     for(let b=4;b<=242;b+=8){
       const pts=[];
@@ -45,18 +46,30 @@ export function bindFluid(deck){
         time+=4/ux;
         pts.push({x,y,time,ux});
       }
-      result.push(pts);
+      // Both halves of the same streamline are fixed in the ball's frame.
+      const paths=[-1,1].map(side=>{
+        const path=new Path2D();
+        for(const p of pts)path.lineTo(p.x,side*p.y);
+        return path;
+      });
+      result.push({pts,paths});
+      yield;
     }
     return result;
   }
+  // Do not solve the stream function when entering the page. If a jump
+  // beats the idle queue, finish only the missing rows, once.
+  const rows=streamlines();
+  prepareArt(()=>rows,result=>{if(result)lines=result});
   function flow(){
-    lines??=streamlines();
+    lines??=finishArt(rows);
     const v=step?speed.valueAsNumber:1;
     ctx.save();ctx.translate(430,330);
     ctx.beginPath();ctx.rect(-430,-211,860,422);ctx.clip();
     if(v)for(const side of [-1,1]){
-      lines.forEach((pts,i)=>{
-        line(pts.map(p=>[p.x,side*p.y]),i%4?'#5098ba66':'#7ecddd99',i%4?1.2:2);
+      lines.forEach(({pts,paths},i)=>{
+        ctx.strokeStyle=i%4?'#5098ba66':'#7ecddd99';ctx.lineWidth=i%4?1.2:2;
+        ctx.stroke(paths[side<0?0:1]);
         for(let j=1;j<pts.length;j++){
           const a=pts[j-1],b=pts[j],period=146;
           const shift=((phase*sign+i*73.7+side*18-a.time)%period+period)%period;
