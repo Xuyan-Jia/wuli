@@ -94,7 +94,7 @@ async function prepareDeck(deck,firstFrame){
 export function lessonNavigation(deck,sync,firstFrame,engine){
     const root=document.querySelector('.reveal');
     root.classList.add('wuli-player');
-    console.log('ENGINE',!!engine,!!engine?.location,!!engine?.fragments);if(engine)indexTurns(deck,engine,root);
+    if(engine)indexTurns(deck,engine,root);
     deck.on('slidechanged',sync);
     sync();
     prepareDeck(deck,firstFrame).catch(error=>{
@@ -111,9 +111,10 @@ export function lessonNavigation(deck,sync,firstFrame,engine){
 // Jumps, keyboard, overview and unsupported decks keep native navigation.
 function indexTurns(deck,engine,root){
     const stage=deck.getSlidesElement(),config=deck.getConfig();
+    console.log("ENGINE",JSON.stringify([!!engine.fragments?.update,!!engine.location?.writeURL,!!engine.backgrounds?.bubbleSlideContrastClassToElement,!!deck.setCurrentScrollPage,config.rtl,config.loop,config.autoSlide,config.fragments,config.fragmentInURL,config.controls,config.progress,config.slideNumber,config.showNotes,config.transition,config.backgroundTransition,stage.querySelector('section section,section[data-state],[data-auto-animate],.fragment.disabled,[data-src],iframe,video,audio,[data-background],[data-background-image],[data-background-video],[data-background-iframe],.r-fit-text')?.outerHTML.slice(0,80)]));
     if(!engine.fragments?.update || !engine.location?.writeURL ||
         !engine.backgrounds?.bubbleSlideContrastClassToElement || !deck.setCurrentScrollPage ||
-        config.rtl || config.loop || config.autoSlide || !config.fragments || config.fragmentInURL ||
+        config.rtl || config.loop || config.autoSlide || !config.fragments ||
         config.controls || config.progress || config.slideNumber || config.showNotes ||
         config.transition!=='none' || config.backgroundTransition!=='none' ||
         stage.querySelector('section section,section[data-state],[data-auto-animate],.fragment.disabled,'+
@@ -127,12 +128,12 @@ function indexTurns(deck,engine,root){
             if(!Number.isInteger(i) || i<0)return null;
             (groups[i]??=[]).push(el);
         }
-        const background=deck.getSlideBackground(h);
+        const background=deck.getSlideBackground(slide);
         return background && {slide,h,groups,background};
     });
-    if(pages.some(page=>!page))return;
+    if(pages.some(page=>!page))return;root.dataset.fast='yes';
     const bySlide=new Map(pages.map(page=>[page.slide,page]));
-    root.dataset.fast='yes';const {next,prev}=deck;
+    const {next,prev}=deck;
 
     // A live edit that changes the sequence invalidates the entire plan.
     // Drain pending mutations too, including edits in this very JS task.
@@ -165,7 +166,8 @@ function indexTurns(deck,engine,root){
         if(j>=-1 && j<groups.length){
             // Only these two groups can change. Reveal handles current-fragment,
             // visible, data-fragment, grouped events and the live announcement.
-            engine.fragments.update(j,[...groups[i]||[],...groups[j]||[]],slide);
+            engine.fragments.update(j,(groups[i]||[]).concat(groups[j]||[]),slide);
+            if(config.fragmentInURL)engine.location.writeURL();
             return true;
         }
         const target=pages[h+direction];

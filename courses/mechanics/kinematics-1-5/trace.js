@@ -1,3 +1,4 @@
+import {prepareArt} from '../../../shared/components/prepare-art.js';
 import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 const mint='#70ffcf',gold='#ffbd5d',white='#fff6dc',dim='#bbd9d2';
 const radians=d=>d*Math.PI/180;
@@ -9,8 +10,8 @@ function position(d,k,correct){
   const error=correct?k*drop*drop/2:k*drop;
   return {y,error,estimate:y+error};
 }
-function pen(c){
-  scaleCanvas(c);
+function pen(c,scale=true){
+  if(scale)scaleCanvas(c);
   function path(points,color,w=2,dash=[]){
     c.beginPath();c.setLineDash(dash);
     for(const [x,y] of points)c.lineTo(x,y);
@@ -41,7 +42,11 @@ function mechanism({c,path,dot},d,k,y){
   path([[x,63],pin],'#071e24',14);path([[x,63],pin],dim,8);
   for(const [u,v] of [[345,63],pin,[x,63]]){dot(u,v,9,white);dot(u,v,5,'#102c30')}
 }
-function graph({c,path,dot,text},k,correct,challenge){
+function graph(scope,k,correct,challenge){
+  const bg=document.createElement('canvas');
+  bg.width=scope.c.canvas.width;bg.height=scope.c.canvas.height;
+  const {c,path,text}=pen(bg.getContext('2d'),false);
+  c.scale(bg.width/840,bg.height/496);
   const X=d=>104+d*1.94,Y=y=>153-y*119;
   const limit=challenge ? .02 : correct ? .006 : .2;
   const E=e=>434-e*110/limit;
@@ -68,8 +73,8 @@ function graph({c,path,dot,text},k,correct,challenge){
   const g=c.createLinearGradient(0,324,0,434);g.addColorStop(0,'#ffb95863');g.addColorStop(1,'#ffc56708');
   c.fillStyle=g;c.fill();c.shadowColor=mint;c.shadowBlur=c.canvas.width<1680?0:14;path(exact,mint,6);
   c.shadowColor=gold;path(err,gold,4);c.shadowBlur=0;path(approx,gold,3.5,[13,10]);
-  const bg=document.createElement('canvas');bg.width=c.canvas.width;bg.height=c.canvas.height;bg.getContext('2d').drawImage(c.canvas,0,0);
   return d=>{
+    const {c,path,dot}=scope;
     c.drawImage(bg,0,0,840,496);
     const p=position(d,k,correct);
     path([[X(d),9],[X(d),436]],white,2,[6,5]);
@@ -92,6 +97,18 @@ export function bindTrace(deck){
     val.textContent='精确位置　'+(Math.abs(p.y)<.00005?0:p.y).toFixed(4)+' r';
     err.textContent='误差　'+p.error.toFixed(4)+' r';
   }
+  const plots=new Map();
+  function plot(k,correct,challenge){
+    if(k!==3)return graph(scope,k,correct,challenge);
+    const key=Number(correct)+2*Number(challenge);
+    if(!plots.has(key))plots.set(key,graph(scope,k,correct,challenge));
+    return plots.get(key);
+  }
+  prepareArt(function*(){
+    plot(3,false,false);yield;
+    plot(3,true,false);yield;
+    plot(3,true,true);
+  });
   let lastGraph;
   function refresh(){
     k=Number(rod.value);
@@ -99,7 +116,7 @@ export function bindTrace(deck){
     toggle.textContent=correct?'对照余弦近似':'切回修正近似';
     const key=[k,correct,step===4].join('/');
     if(key!==lastGraph){
-      paint=graph(scope,k,correct,step===4);
+      paint=plot(k,correct,step===4);
       lastGraph=key;
     }
     const max=position(90,k,true).error;
