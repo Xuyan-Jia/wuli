@@ -191,16 +191,13 @@ try{
             root.querySelector('.slides').append(extra);
             const after=root.querySelectorAll(selector).length;
             const active=root.querySelector('section.present');
-            const fragment=document.createElement('i');
-            fragment.className='fragment';
-            fragment.dataset.fragmentIndex='3';
-            active.append(fragment);
-            const next=document.querySelector('[data-action=next]');
-            for(let n=0;n<3;n++)next.click();
-            const visible=fragment.classList.contains('visible');
-            fragment.remove();
             extra.remove();
-            return visible && after===before+1 && root.querySelectorAll(selector).length===before;
+            active.querySelector('[data-fragment-index="2"]').remove();
+            const next=document.querySelector('[data-action=next]');
+            next.click();
+            next.click();
+            return !!root.querySelector('#mv-6-1-04.present') &&
+                after===before+1 && root.querySelectorAll(selector).length===before;
         }));
         await busy.close();
         await phone.goto(base+vibration.path);
