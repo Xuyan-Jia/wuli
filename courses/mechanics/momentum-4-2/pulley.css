@@ -22,5 +22,7 @@
 #sys-4-2-04[data-step="0"] .u0,#sys-4-2-04[data-step="1"] .u1,
 #sys-4-2-04[data-step="2"] .u2,#sys-4-2-04[data-step="3"] .u3,
 #sys-4-2-04[data-step="4"] .u4{display:flex}
-.pulley button[data-mass]{padding-inline:9px}
+.pu-foot [role="group"]{display:flex;gap:15px}
+.pulley button[data-mass]{padding-inline:10px;font-size:40px}
+#pu-answer{white-space:nowrap}
 .pulley .pu-red .katex,.pulley .pu-ink .katex{color:inherit}

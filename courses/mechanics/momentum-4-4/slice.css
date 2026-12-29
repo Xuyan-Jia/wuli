@@ -4,7 +4,7 @@
 .slice .katex,.slice .katex *{color:inherit}
 .slice .katex{font-size:1.03em}
 .sl-map{position:absolute;top:150px;left:0;width:760px;height:530px}
-.sl-map text{font:italic 42px Georgia,serif;text-anchor:middle;fill:#f4f3e0}
+.sl-map text{font:italic 42px "KaTeX_Main",serif;text-anchor:middle;fill:#f4f3e0}
 .sl-copy{position:absolute;inset:142px 0 115px 788px}
 .sl-copy>div{display:none;flex-direction:column;justify-content:space-evenly;height:100%}
 .sl-copy strong,.sl-result{color:#ffd592;font-weight:600}
@@ -13,6 +13,8 @@
 .sl-foot button{cursor:pointer;font:40px "Zhuque Fangsong",serif;color:#ebf8ff;background:#103048;border:1px solid #95bacc;border-radius:8px;padding:3px 24px}
 .sl-foot button[aria-pressed=true]{background:#ffd592;color:#092034}
 #sl-n{width:825px;accent-color:#ffbf70;cursor:pointer;height:52px;margin-right:35px}
-#sl-read,#sl-count{font:47px "Noto Sans CJK SC",sans-serif;color:#ffdb9c;font-variant-numeric:tabular-nums}
+#mass-4-4-03[data-step="2"] #sl-marker,#mass-4-4-03:not([data-step="2"]) #sl-estimate{display:none}
+.sl-estimate{font:45px "KaTeX_Main",serif;color:#ffdb9c}
+#sl-count{font:47px "Noto Sans CJK SC",sans-serif;color:#ffdb9c;font-variant-numeric:tabular-nums}
 #sl-count{width:105px;text-align:center}
 .sl-foot>div>span{margin-left:46px}

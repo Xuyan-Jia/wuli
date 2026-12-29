@@ -76,8 +76,8 @@ export function bindRain(deck){
     join.setAttribute('aria-pressed',after);
     wind.value=u;
     const a=(u-4)/5;
-    get('#rn-speed').value=u+' m/s';
-    get('#rn-result').value='水平加速度  '+a.toFixed(1)+' m/s²　'+(a<0?'减速':a>0?'加速':'车速不变');
+    get('#rn-speed').value=String(u).replace('-','−')+' m/s';
+    get('#rn-result').value='水平加速度  '+a.toFixed(1).replace('-','−')+' m/s²　'+(a<0?'减速':a>0?'加速':'车速不变');
   }
   for(const b of picks)b.onclick=()=>{for(const p of picks)p.setAttribute('aria-pressed',p===b)};
   join.onclick=()=>draw(join.getAttribute('aria-pressed')!=='true');

@@ -5,7 +5,7 @@
 .signed .katex{font-size:1.03em}
 .signed .pair{position:absolute;top:225px;left:0;right:0;display:grid;grid-template-columns:696px 696px;justify-content:space-between}
 .signed svg{width:696px;height:409px;display:block;font:32px KaTeX_Main,serif;fill:#d6eaed}
-.signed .reasoning{flex-direction:column;justify-content:space-evenly;padding-left:36px}
+.signed .reasoning{box-sizing:border-box;flex-direction:column;justify-content:space-evenly;padding-left:36px}
 .signed .gold,.signed output{color:#ffce83}
 .signed .mint{color:#76e9df}
 .signed .coral{color:#ff9d82}

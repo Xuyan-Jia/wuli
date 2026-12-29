@@ -3,6 +3,7 @@ const path=(d,c,w=0,dash='none')=>'<path d="'+d+'" '+(w?'stroke="'+c+'" stroke-w
 const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
 const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
 const text=(x,y,t,c=paper,f=44)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="'+f+'">'+t+'</text>';
+const velocity=i=>'<tspan font-style="italic">v</tspan><tspan dy="9" font-size="70%">'+i+'</tspan>';
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 function arrow(x,y,dx,dy,c){
   const d=Math.hypot(dx,dy);
@@ -41,14 +42,14 @@ function panorama(){
     path('M618 0H844L754 67H711Z',ink)+path('M735 0H844L754 67H735Z','#385661')+rect(707,62,52,12,ink)+
     stream(731,75,66)+rect(0,268,1440,42,ink)+truss+rect(0,262,1440,7,'#0b1e29')+
     repeat(5,i=>car(737+421*(i-2),239,.99))+
-    arrow(487,102,-145,0,ink)+text(461,80,'v₂',ink,47)+arrow(781,43,0,72,ink)+text(824,66,'v₁',ink,47);
+    arrow(487,102,-145,0,ink)+text(461,80,velocity(2),ink,47)+arrow(781,43,0,72,ink)+text(824,66,velocity(1),ink,47);
 }
 function diagram(step,joined){
   let s=rect(0,0,588,534,ink)+repeat(12,i=>path('M0 '+(i*47)+'h588','#203c48',1));
   if(step===1){
     s+=text(294,63,joined?'装入后':'装入前')+car(joined?250:295,408)+
-      path('M26 431H563','#b2c6bb',5)+arrow(231,240,-128,0,mint)+text(163,209,'v₂',mint,48);
-    if(!joined)s+=circle(335,134,24,gold)+text(419,146,'dm',gold)+arrow(335,170,0,99,gold)+text(385,230,'v₁',gold,48);
+      path('M26 431H563','#b2c6bb',5)+arrow(231,240,-128,0,mint)+text(163,209,velocity(2),mint,48);
+    if(!joined)s+=circle(335,134,24,gold)+text(419,146,'dm',gold)+arrow(335,170,0,99,gold)+text(385,230,velocity(1),gold,48);
     else s+=circle(250,292,24,gold);
     return s+text(294,502,joined?'M + dm':'M');
   }
@@ -64,7 +65,7 @@ function diagram(step,joined){
 function comparison(f){
   const width=n=>n*.2;
   return rect(0,0,588,534,ink)+text(294,67,'牵引力的两部分')+
-    text(294,161,'给煤加速　αv₂',mint,42)+text(294,225,'1000 N',mint,49)+
+    text(294,161,'给煤加速　α'+velocity(2),mint,42)+text(294,225,'1000 N',mint,49)+
     rect(74,262,width(1000),42,mint)+rect(274,262,width(f),42,gold)+
     path('M74 312H514',paper,2)+text(294,397,'克服阻力',gold,42)+text(294,466,f+' N',gold,49);
 }

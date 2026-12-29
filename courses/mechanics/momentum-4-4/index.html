@@ -106,13 +106,15 @@
         <path d="M66 10L58 31H74ZM755 463L735 455V471Z" fill="#cce3e8"/>
         <g class="wt-labels">
           <text x="28" y="42">y</text><text x="739" y="510">x</text><text x="36" y="502">O</text>
-          <text x="29" y="393">1</text><text x="29" y="309">2</text><text x="29" y="225">3</text><text x="29" y="141">4</text>
-          <text x="150" y="511">1</text><text x="402" y="511">4</text><text x="486" y="511">5</text><text x="654" y="511">7</text>
+          <g class="wt-ticks">
+            <text x="29" y="393">1</text><text x="29" y="309">2</text><text x="29" y="225">3</text><text x="29" y="141">4</text>
+            <text x="150" y="511">1</text><text x="402" y="511">4</text><text x="486" y="511">5</text><text x="654" y="511">7</text>
+          </g>
         </g>
         <path d="M150 379L402 127L654 379Z" fill="#31798e" fill-opacity=".21" stroke="#73acbd" stroke-width="2"/>
         <path d="M528 379L402 127" stroke="#ffac98" stroke-width="3" stroke-dasharray="8 8"/>
         <circle cx="528" cy="379" r="9" stroke="#d6e9ef" stroke-width="3" fill="#102c40"/>
-        <text x="541" y="432">C₁₂</text>
+        <text x="541" y="432">C<tspan dy="9" font-size="30" font-style="normal">12</tspan></text>
         <circle id="wt-halo" cx="402" cy="127" fill="#f79281" opacity=".15"/>
         <circle id="wt-top" cx="402" cy="127" fill="url(#wt-coral)"/>
         <text id="wt-k" x="508" y="108" style="fill:#ffb6a0"/>
@@ -130,7 +132,7 @@
         <path d="M66 339H739M150 267V352M654 287V352" stroke="#b6d7df" stroke-width="2"/>
         <path d="M752 339L731 331V347Z" fill="#b6d7df"/>
         <path d="M66 330V348M234 330V348M318 330V348M402 330V348M486 330V348M570 330V348" stroke="#b6d7df" stroke-width="2"/>
-        <text x="66" y="396">0</text><text x="150" y="396">1</text><text x="654" y="396">7</text><text x="739" y="396">x</text>
+        <text x="66" y="396">0</text><text x="150" y="396">1</text><text x="654" y="396">7</text><text x="739" y="396" style="font-style:italic">x</text>
         <g id="wt-middle">
           <path d="M402 208V339" stroke="#96b3c4" stroke-width="2" stroke-dasharray="7 8"/>
           <text x="402" y="187" style="font-style:normal">中点</text><text x="402" y="396">4</text>
@@ -189,7 +191,7 @@
       <path d="M78 4L69 27H87ZM751 340L729 332V348Z" fill="#c6e4ef"/>
       <text x="31" y="55">λ</text><text x="734" y="318">x</text>
       <text x="58" y="390">0</text><text x="702" y="390">L</text>
-      <path d="M390 340V467" stroke="#accbd7" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M390 340V351M390 398V467" stroke="#accbd7" stroke-width="2" stroke-dasharray="6 6"/>
       <text x="390" y="391">L/2</text>
       <rect id="sl-rod" x="78" y="409" width="624" height="42" rx="5"/>
       <rect x="78" y="409" width="624" height="42" rx="5" fill="url(#sl-sheen)"/>
@@ -197,6 +199,7 @@
       <g id="sl-pin">
         <path d="M-14 478L0 454L14 478Z" fill="#fff2ba"/>
         <text y="518" id="sl-marker">C</text>
+        <text y="516" id="sl-estimate">x<tspan dy="9" font-size="29">n</tspan></text>
       </g>
       <g id="sl-bracket">
         <path d="M78 248V232H234V248M156 232V413" fill="none" stroke="#d9f1ff" stroke-width="2.5"/>
@@ -206,7 +209,7 @@
     <div class="sl-copy">
       <div><strong>等长的两段，质量相等吗？</strong><span>细杆长 \(L\)，总质量为 \(M\)。<br>从左端起，线密度随位置增大。</span><span>\(\displaystyle \lambda(x)=\frac{2M}{L^2}x\)</span><span>质心在中点的哪一侧？</span></div>
       <div><strong>把杆等分成 \(n\) 段</strong><span>取每段中点 \(x_i\)，段长 \(\Delta x=L/n\)。</span><span>\(\Delta m_i=\lambda(x_i)\,\Delta x\)</span><span>把每段质量集中在它的中点，<br>按质量加权求平均。</span></div>
-      <div><strong>分得越细，估计值怎样变化？</strong><span>\(\displaystyle x_n=\frac{1}{M}\sum_{i=1}^{n}x_i\,\Delta m_i\)</span><output id="sl-read"></output><span>观察杆下的三角标记，<br>它会逐渐靠近哪个位置？</span></div>
+      <div><strong>分得越细，估计值怎样变化？</strong><span>\(\displaystyle x_n=\frac{1}{M}\sum_{i=1}^{n}x_i\,\Delta m_i\)</span><span class="sl-estimate">\(x_n/L\approx\) <output id="sl-read"></output></span><span>观察杆下的三角标记，<br>它会逐渐靠近哪个位置？</span></div>
       <div><strong>让每段的长度趋于零</strong><span>\(\displaystyle x_C=\lim_{n\to\infty}x_n=\frac{1}{M}\int_0^L x\,\mathrm dm\)</span><span>\(\mathrm dm=\lambda(x)\,\mathrm dx\)</span><span class="sl-result">\(\displaystyle x_C=\frac{2}{L^2}\int_0^L x^2\,\mathrm dx=\frac{2L}{3}\)</span></div>
       <div><strong>推广到任意连续质量分布</strong><span>\(\displaystyle \vec r_C=\frac{1}{M}\int\vec r\,\mathrm dm\)　\(\displaystyle M=\int\mathrm dm\)</span><span>线分布　　 \(\mathrm dm=\lambda\,\mathrm dl\)</span><span>面分布　　 \(\mathrm dm=\sigma\,\mathrm dS\)</span><span>体分布　　 \(\mathrm dm=\rho\,\mathrm dV\)</span></div>
     </div>
@@ -265,7 +268,7 @@
         <g stroke="#ffca7d" stroke-width="6" marker-end="url(#ba-tip)">
           <path d="M110 252v120"/><path id="ba-right" d="M640 252v120"/>
         </g>
-        <text x="134" y="364">mg₁</text><text x="545" y="364">mg₂</text>
+        <text x="134" y="364">mg<tspan dy="9" font-family="KaTeX_Main" font-size="27" font-style="normal">1</tspan></text><text x="545" y="364">mg<tspan dy="9" font-family="KaTeX_Main" font-size="27" font-style="normal">2</tspan></text>
         <circle cx="375" cy="252" r="12" fill="#86f8eb" stroke="#103644" stroke-width="3"/>
         <text x="362" y="224" style="fill:#86f8eb">C</text>
         <g id="ba-G"><path d="M0 237V477" stroke="#ffca7d" stroke-width="3" stroke-dasharray="9 7"/>
@@ -651,7 +654,7 @@
       <button id="dv-play">播放</button><button id="dv-reset">复位</button>
       <input type="range" id="dv-time" min="0" max="600" value="0" aria-label="离台到触水的时间">
       <output id="dv-clock"></output>
-      <span class="dv-hint">每隔 0.24 s 取样</span>
+      <span class="dv-hint">每隔 \(0.24\,\mathrm{s}\) 取样</span>
       <div class="dv-choices"><button id="dv-head">头部</button><button id="dv-hip">髋部</button></div>
     </div>
   </div>
