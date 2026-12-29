@@ -1,9 +1,9 @@
 #rb-5-4-12{--song:'Zhuque Fangsong','Noto Serif CJK SC',serif;--gold:#ffdb97;--mint:#80f5dd;background:radial-gradient(ellipse 610px 520px at 426px 493px,#25404c,#101829);color:#fff4de;font:42px/1.55 var(--song);overflow:hidden}
 #rb-5-4-12 :is(h2,p),#gm-lab,#gm-model{position:absolute;left:853px}
-#rb-5-4-12 #gm-folio{top:45px;left:78px;font-size:26px;letter-spacing:2px;color:var(--mint)}
+#rb-5-4-12 #gm-folio{top:56px;left:78px;font-size:26px;letter-spacing:2px;color:var(--mint)}
 #rb-5-4-12 h2{left:78px;top:92px;font:600 66px/1.22 var(--song)}
 #rb-5-4-12 #gm-model{left:34px;top:161px;width:780px;height:645px}
-#rb-5-4-12 [id^="gm-cap"]{left:18px;width:810px;text-align:center;top:797px;font-size:36px}
+#rb-5-4-12 [id^="gm-cap"]{left:18px;width:810px;text-align:center;top:797px;font-size:40px}
 #gm-question,#gm-fixed,#gm-test,#gm-history,#gm-compare{top:218px}
 #gm-fixed,#gm-test,#gm-history,#gm-compare{font-size:48px;color:var(--gold)}
 #gm-watch{top:418px;color:var(--mint)}

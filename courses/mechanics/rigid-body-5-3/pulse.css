@@ -1,6 +1,6 @@
 #rb-5-3-03{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--gold:#ffd181;--ice:#8de1cf;color:#fff2d9;background:#0b2332;font:42px/1.57 var(--face);overflow:hidden}
 #rb-5-3-03 :is(h2,p),#pulse-field,#pulse-meter,#pulse-player{position:absolute;left:78px}
-#pulse-folio{top:44px;letter-spacing:2px;font-size:25px;color:var(--ice)}
+#pulse-folio{top:56px;letter-spacing:2px;font-size:25px;color:var(--ice)}
 #rb-5-3-03 h2{top:92px;font:600 67px/1.22 var(--face)}
 #rb-5-3-03 #pulse-field{left:22px;top:186px;width:800px;height:560px}
 #rb-5-3-03 #pulse-caption{left:28px;top:747px;width:790px;text-align:center;font-size:40px;color:var(--ice)}

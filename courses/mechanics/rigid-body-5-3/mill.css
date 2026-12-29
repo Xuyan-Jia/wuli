@@ -1,6 +1,6 @@
 #rb-5-3-07{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--ink:#143344;--red:#a5331c;--green:#16645e;color:var(--ink);background:#f6efdb;font:42px/1.56 var(--face);overflow:hidden}
 #rb-5-3-07 :is(h2,p),#mill-machine,#mill-lab{position:absolute;left:814px}
-#rb-5-3-07 #mill-folio{top:44px;left:78px;color:var(--red);font-size:25px;letter-spacing:2px}
+#rb-5-3-07 #mill-folio{top:56px;left:78px;color:var(--red);font-size:25px;letter-spacing:2px}
 #rb-5-3-07 h2{top:92px;left:78px;font:600 67px/1.22 var(--face)}
 #rb-5-3-07 #mill-machine{left:38px;top:199px;width:750px;height:652px;font:italic 44px KaTeX_Main,serif;text-anchor:middle}
 #mill-block,#mill-load{fill:#fff6e2}

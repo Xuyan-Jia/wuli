@@ -1,10 +1,10 @@
 #rb-5-4-05{--ink:#fff4df;--mint:#9af0dc;--amber:#ffbd69;--song:'Zhuque Fangsong','Noto Serif CJK SC',serif;background:radial-gradient(ellipse at 28% 55%,#1c3441,#101925 60%);color:var(--ink);font:44px/1.5 var(--song);overflow:hidden}
 #rb-5-4-05 :is(h2,p),#reel-map,#reel-lab{position:absolute;left:878px}
-#rb-5-4-05 #reel-folio{top:45px;left:78px;color:var(--mint);font-size:26px;letter-spacing:2px}
+#rb-5-4-05 #reel-folio{top:56px;left:78px;color:var(--mint);font-size:26px;letter-spacing:2px}
 #rb-5-4-05 h2{top:92px;left:78px;font:600 66px/1.22 var(--song)}
 #rb-5-4-05 #reel-map{left:75px;top:175px;width:720px;height:625px;font:italic 44px KaTeX_Main,serif;fill:var(--ink)}
 #reel-map text{paint-order:stroke;stroke:#152330;stroke-width:6px}
-#rb-5-4-05 #reel-caption{top:791px;left:70px;width:730px;text-align:center;font-size:37px}
+#rb-5-4-05 #reel-caption{top:791px;left:70px;width:730px;text-align:center;font-size:40px}
 #reel-start,#reel-torque,#reel-ends,#reel-watch{top:218px}
 #reel-pull{top:418px;color:var(--mint)}
 #reel-question{top:626px;color:var(--amber);font-size:50px}
@@ -17,7 +17,7 @@
 #reel-energy{top:751px;color:var(--amber)}
 #reel-watch{color:var(--mint)}
 #reel-hint{top:310px}
-#reel-lab{top:471px;width:600px;font-size:39px}
+#reel-lab{top:471px;width:600px;font-size:40px}
 #reel-lab div{display:flex;align-items:center;justify-content:space-between;height:68px}
 #reel-lab div:nth-child(3){color:var(--amber)}
 #reel-lab output{font:42px KaTeX_Main,serif}

@@ -23,6 +23,9 @@ export function bindSlope(deck){
     const e=get(id);
     e.setAttribute('cx',X(t));e.setAttribute('cy',Y(theta(t)));e.style.display=show?'':'none';
   }
+  // Keep the mean bar attached to omega even if the browser changes Greek fonts.
+  const symbol=document.createElement('span'),reading=document.createTextNode('');
+  get('speed').replaceChildren(symbol,reading);
   function draw(value){
     slide.value=value;
     const u=value/200,dt=step===0?2:step===1?(200-value)/100:0;
@@ -37,7 +40,9 @@ export function bindSlope(deck){
     get('needle').setAttribute('transform','rotate('+(-theta(t)*180/Math.PI)+')');
     get('echo').style.display=step===0?'':'none';
     get('time').textContent=step===1?(dt?'Δt = '+num(dt)+' s':'Δt → 0'):'t = '+num(t)+' s';
-    get('speed').textContent=step===0?'θ = '+num(theta(t))+' rad':step===2&&!revealed?'ω = ?':(dt?'ω̄':'ω')+' = '+num(m)+' rad/s';
+    symbol.textContent=step===0?'θ':'ω';
+    symbol.classList.toggle('rb7-mean-speed',step===1&&dt>0);
+    reading.data=' = '+(step===0?num(theta(t))+' rad':step===2&&!revealed?'?':num(m)+' rad/s');
     slide.setAttribute('aria-valuetext',get('time').textContent);
     play.textContent=running?'暂停':value===200?'重放':'播放';
   }

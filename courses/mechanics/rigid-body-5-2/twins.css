@@ -1,6 +1,6 @@
 #rb-5-2-06{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;color:#17374a;background:#f6f2e5;font:42px/1.42 var(--face);overflow:hidden}
 #rb-5-2-06 :is(h2,p),#twin-instruments,#twin-controls,#twin-vote{position:absolute;left:78px}
-#twin-folio{top:44px;letter-spacing:2px;font-size:25px}
+#twin-folio{top:56px;letter-spacing:2px;font-size:25px}
 #rb-5-2-06 h2{top:92px;font:600 70px/1.22 var(--face)}
 #twin-set,#twin-rule,#twin-given{top:185px;font-size:40px}
 #rb-5-2-06 #twin-instruments{left:0;top:241px;width:1600px;height:465px}

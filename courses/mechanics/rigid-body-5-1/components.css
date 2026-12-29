@@ -22,7 +22,7 @@
 #rb10-disc{left:794px;top:29px;width:720px;height:720px}
 #rb10-disc text{font:italic 46px KaTeX_Main,serif;text-anchor:middle;fill:#fff4d8;stroke:#0b1d2b;stroke-width:6px;paint-order:stroke}
 #rb10-disc #rb10-ntext{fill:#79eee0}
-#rb-5-1-10 #rb10-controls{left:813px;top:763px;font-size:36px}
+#rb-5-1-10 #rb10-controls{left:813px;top:763px;font-size:40px}
 #rb10-slider{width:290px;accent-color:#ffca80;height:42px;cursor:pointer}
 #rb-5-1-10 button{font:40px var(--type);background:#102939;color:#ffe1a7;border:2px solid #d0ac74;border-radius:5px;padding:6px 17px;cursor:pointer}
 #rb-5-1-10 button[aria-pressed=true]{background:#ffca81;color:#091927}

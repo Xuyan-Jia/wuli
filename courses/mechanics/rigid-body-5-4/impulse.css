@@ -1,6 +1,6 @@
 #rb-5-4-09{--song:'Zhuque Fangsong','Noto Serif CJK SC',serif;--rust:#ac361d;--deep:#08675f;background:#f7f0dd;color:#203441;font:42px/1.52 var(--song);overflow:hidden}
 #rb-5-4-09 :is(h2,p),#im-graph,#im-machine,#im-lab{position:absolute;left:870px}
-#rb-5-4-09 #im-folio{top:45px;left:78px;font-size:26px;letter-spacing:2px;color:var(--deep)}
+#rb-5-4-09 #im-folio{top:56px;left:78px;font-size:26px;letter-spacing:2px;color:var(--deep)}
 #rb-5-4-09 h2{top:92px;left:78px;font:600 66px/1.22 var(--song)}
 #rb-5-4-09 #im-graph{left:24px;top:184px;width:830px;height:684px;font:39px KaTeX_Main,serif;fill:#203441}
 #im-graph .im-sub{font-size:28px}
@@ -19,7 +19,7 @@
 #im-end{top:772px}
 #im-sum{top:490px;color:var(--deep);font-size:47px}
 #im-system{top:600px}
-#im-internal{top:723px}
+#im-internal{top:711px}
 #rb-5-4-09[data-step="4"] #im-machine{left:1249px;top:303px;width:270px;height:270px}
 #im-lab{top:330px;width:645px}
 #im-lab output{display:block;font:43px/1.58 KaTeX_Main,serif}

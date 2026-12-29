@@ -30,7 +30,7 @@
 #rb-5-1-09:not([data-step="0"]) .rb9-first,
 #rb-5-1-09:not([data-step="1"]) .rb9-second,
 #rb-5-1-09:not([data-step="2"]) .rb9-third{display:none}
-#rb-5-1-09 #rb9-slow{left:806px;top:773px;font-size:36px}
+#rb-5-1-09 #rb9-slow{left:806px;top:773px;font-size:40px}
 #rb-5-1-09[data-step="2"] :is(#rb9-a,#rb9-b) circle{r:8px}
 #rb-5-1-09[data-step="2"] #rb9-a text{fill:#72ece4}
 #rb-5-1-09[data-step="2"] #rb9-b text{fill:#ffd569}

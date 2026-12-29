@@ -1,7 +1,7 @@
 #rb-5-4-01{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--ice:#92f2d9;--gold:#ffcf83;color:#fff4dc;background:#091829;font:44px/1.55 var(--face);overflow:hidden}
 #rb-5-4-01 :is(h2,p),#pass-sky,#pass-chart,#pass-lab,#pass-offset{position:absolute;left:928px}
 #rb-5-4-01 #pass-sky{top:0;left:0;width:1600px;height:900px}
-#rb-5-4-01 #pass-folio{top:45px;left:78px;font-size:26px;color:var(--ice);letter-spacing:2px}
+#rb-5-4-01 #pass-folio{top:56px;left:78px;font-size:26px;color:var(--ice);letter-spacing:2px}
 #rb-5-4-01 h2{top:95px;left:78px;font:600 70px/1.22 var(--face)}
 #rb-5-4-01 #pass-chart{top:176px;left:32px;width:860px;height:680px;font:italic 48px KaTeX_Main,serif;fill:#fff5d7}
 #pass-chart text{stroke:#092739;stroke-width:5px;paint-order:stroke}

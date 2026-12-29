@@ -1,6 +1,6 @@
 #rb-5-4-13{--song:'Zhuque Fangsong','Noto Serif CJK SC',serif;--ink:#14283b;--red:#9a2e1e;--green:#005e59;background:#fff0d1;color:var(--ink);font:42px/1.52 var(--song);overflow:hidden}
 #rb-5-4-13 :is(h2,p),#ft-vote,#ft-controls{position:absolute;left:838px}
-#rb-5-4-13 #ft-folio{top:43px;left:78px;font-size:26px;letter-spacing:2px;color:var(--green)}
+#rb-5-4-13 #ft-folio{top:56px;left:78px;font-size:26px;letter-spacing:2px;color:var(--green)}
 #rb-5-4-13 h2{left:78px;top:88px;font:600 63px/1.24 var(--song)}
 #ft-art{position:absolute;inset:0;width:1600px;height:900px;font-family:KaTeX_Main,serif}
 #rb-5-4-13 [id^="ft-cap"]{left:55px;top:755px;width:1490px;text-align:center;font-size:42px;color:#fff4d8}
@@ -20,6 +20,6 @@
 #ft-time{width:526px;accent-color:#ffcf88;cursor:pointer}
 #ft-sec{font:42px KaTeX_Main,serif}
 #ft-angle{position:absolute;left:925px;top:0;width:500px;color:#88f2da;font-size:46px}
-#rb-5-4-13 #ft-hint{left:1008px;top:784px;color:#fff4d8;font-size:39px}
+#rb-5-4-13 #ft-hint{left:1008px;top:784px;color:#fff4d8;font-size:40px}
 .ft-cues{position:absolute;width:1px;height:1px;overflow:hidden}
 #rb-5-4-13:not([data-step="0"]) .ft-a,#rb-5-4-13:not([data-step="1"]) .ft-b,#rb-5-4-13:not([data-step="2"]) .ft-c,#rb-5-4-13:not([data-step="3"]) .ft-d,#rb-5-4-13:not([data-step="4"]) .ft-e{display:none}

@@ -1,6 +1,6 @@
 #rb-5-3-06{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--ink:#143344;--red:#a32f1d;color:var(--ink);background:#f6efdb;font:42px/1.56 var(--face);overflow:hidden}
 #rb-5-3-06 :is(h2,p),#tip-dial,#tip-lab{position:absolute;left:806px}
-#rb-5-3-06 #tip-folio{top:44px;left:78px;color:var(--red);font-size:25px;letter-spacing:2px}
+#rb-5-3-06 #tip-folio{top:56px;left:78px;color:var(--red);font-size:25px;letter-spacing:2px}
 #rb-5-3-06 h2{top:92px;left:78px;font:600 67px/1.22 var(--face)}
 #rb-5-3-06 #tip-dial{left:24px;top:174px;width:790px;height:656px;fill:var(--ink);font:42px KaTeX_Main,serif}
 #tip-model,#tip-balance,#tip-limit,#tip-test{top:219px}

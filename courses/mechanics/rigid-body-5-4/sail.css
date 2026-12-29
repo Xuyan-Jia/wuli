@@ -1,6 +1,6 @@
 #rb-5-4-04{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--ice:#90eddb;--gold:#ffd081;background:radial-gradient(ellipse 720px 580px at 430px 490px,#163849,#09172a);color:#fff4dc;font:43px/1.54 var(--face);overflow:hidden}
 #rb-5-4-04 :is(h2,p),#sail-map,#sail-lab{position:absolute;left:922px}
-#rb-5-4-04 #sail-folio{top:45px;left:78px;font-size:26px;color:var(--ice);letter-spacing:2px}
+#rb-5-4-04 #sail-folio{top:56px;left:78px;font-size:26px;color:var(--ice);letter-spacing:2px}
 #rb-5-4-04 h2{top:92px;left:78px;font:600 66px/1.22 var(--face)}
 #rb-5-4-04 #sail-map{left:32px;top:174px;width:850px;height:670px;fill:#fff4dc;font:italic 46px KaTeX_Main,serif}
 #sail-map text{paint-order:stroke;stroke:#102a3e;stroke-width:5px}

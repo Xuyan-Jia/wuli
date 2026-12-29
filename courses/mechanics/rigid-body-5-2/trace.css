@@ -1,6 +1,6 @@
 #rb-5-2-12{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;color:#153545;background:#f5efdd;font:42px/1.5 var(--face);overflow:hidden}
 #rb-5-2-12 :is(h2,p),#trace-plot,#trace-lab{position:absolute;left:78px}
-#trace-folio{top:44px;font-size:25px;letter-spacing:2px}
+#trace-folio{top:56px;font-size:25px;letter-spacing:2px}
 #rb-5-2-12 h2{top:92px;font:600 68px/1.22 var(--face)}
 #trace-given{top:183px;font-size:40px}
 #rb-5-2-12 #trace-plot{top:256px;left:38px;width:850px;height:610px}
@@ -15,8 +15,8 @@
 #trace-lab button:disabled{color:#687579;background:transparent;border-color:#9baba9;cursor:default}
 #trace-lab output{display:block;color:#a53818;font:41px/1.5 KaTeX_Main,serif;text-align:center}
 #rb-5-2-12 :is(#trace-effective,#trace-k,#trace-b){top:397px;line-height:2.15}
-#rb-5-2-12 #trace-law{top:613px;font-size:46px;color:#006454}
-#rb-5-2-12 #trace-slope{top:759px;font-size:40px}
+#rb-5-2-12 #trace-law{top:601px;font-size:46px;color:#006454}
+#rb-5-2-12 #trace-slope{top:735px;font-size:40px}
 #rb-5-2-12 #trace-calc{top:636px;font-size:49px;color:#006454}
 #rb-5-2-12 #trace-friction{top:602px;color:#a53818}
 #rb-5-2-12 #trace-note{top:711px;font-size:40px}

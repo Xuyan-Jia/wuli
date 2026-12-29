@@ -1,6 +1,6 @@
 #rb-5-3-05{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--gold:#ffd181;--cyan:#8be4d1;color:#fff2d9;background:#0b2332;font:42px/1.58 var(--face);overflow:hidden}
 #rb-5-3-05 :is(h2,p),#fall-chart,#fall-player{position:absolute;left:871px}
-#rb-5-3-05 #fall-folio{top:44px;left:78px;color:var(--cyan);font-size:25px;letter-spacing:2px}
+#rb-5-3-05 #fall-folio{top:56px;left:78px;color:var(--cyan);font-size:25px;letter-spacing:2px}
 #rb-5-3-05 h2{top:92px;left:78px;font:600 67px/1.22 var(--face)}
 #rb-5-3-05 #fall-chart{left:18px;top:183px;width:820px;height:680px;fill:#fff2d9;font:italic 43px KaTeX_Main,serif}
 #fall-chart text{paint-order:stroke;stroke:#0b2332;stroke-width:5px}

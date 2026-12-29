@@ -1,9 +1,9 @@
 #rb-5-4-26{background:#f6f1e3;color:#152e37;font:42px/1.58 'Zhuque Fangsong','Noto Serif CJK SC',serif}
 #rb-5-4-26 :is(h2,svg,p,#br-panel){position:absolute;margin:0}
-#br-title{left:64px;top:38px;font:600 66px/1.3 'Zhuque Fangsong',serif}
+#br-title{left:64px;top:52px;font:600 66px/1.3 'Zhuque Fangsong',serif}
 #rb-5-4-26 #br-art{left:42px;top:135px;width:840px;height:622px;max-width:none;max-height:none}
 #br-art text{text-anchor:middle;font:37px KaTeX_Main,serif}
-#br-art [id^=br-name]{font:600 39px 'Zhuque Fangsong',serif}
+#br-art [id^=br-name]{font:600 40px 'Zhuque Fangsong',serif}
 #br-art :is(#br-ca,#br-cb){fill:none;stroke-width:6}
 #br-art [id^=br-path]{fill:none;stroke-width:11}
 #rb-5-4-26 p{left:920px;width:668px;top:262px}
@@ -14,7 +14,7 @@
 #rb-5-4-26 .br-c .br-eq{top:427px;line-height:1.88}
 #rb-5-4-26 .br-d .br-eq{top:387px;line-height:2.72}
 #rb-5-4-26 .br-e .br-eq{top:454px;font-size:41px;line-height:1.8}
-#rb-5-4-26 p.br-foot{top:774px;left:54px;width:1492px;text-align:center;border-top:2px solid #a5a38e;padding-top:15px;font-size:38px}
+#rb-5-4-26 p.br-foot{top:768px;left:54px;width:1492px;text-align:center;border-top:2px solid #a5a38e;padding-top:8px;font-size:40px;line-height:1.25}
 #br-panel{display:flex;align-items:center;gap:20px;top:653px;left:920px}
 #br-play{font:39px/1.5 'Zhuque Fangsong',serif;background:#193841;color:#fff4d9;border:none;border-radius:5px;padding:6px 24px;cursor:pointer}
 #br-time{width:300px;accent-color:#ab3919;height:58px;cursor:pointer}

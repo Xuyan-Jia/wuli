@@ -35,7 +35,7 @@ export function bindBend(deck){
     get('v').value=v.toFixed(1)+' m/s';
     get('read').textContent='所需倾角 '+deg.toFixed(1)+'°　所需摩擦力 '+ratio.toFixed(3)+' mg';
     get('state').textContent=v>limit?'抓地力不足，无法沿原弯道行驶':v===limit?'恰好达到静摩擦极限':'所需摩擦力小于最大静摩擦力';
-    note.textContent=step===4?'图示为过弯所需的力和倾角，超限会打滑。':intro;
+    note.textContent=step===4?'图示为所需的力和倾角，超限会打滑。':intro;
   }
   compare.onclick=()=>{upright=!upright;draw();};
   speed.oninput=draw;

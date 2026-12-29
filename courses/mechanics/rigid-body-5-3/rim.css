@@ -1,6 +1,6 @@
 #rb-5-3-08{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--gold:#ffd181;--ice:#8de1cf;color:#fff2d9;background:#0b2332;font:42px/1.55 var(--face);overflow:hidden}
 #rb-5-3-08 :is(h2,p),#rim-art,#rim-poles,#rim-lab,#rim-player,#rim-clock{position:absolute;left:825px}
-#rb-5-3-08 #rim-folio{top:44px;left:78px;color:var(--ice);font-size:25px;letter-spacing:2px}
+#rb-5-3-08 #rim-folio{top:56px;left:78px;color:var(--ice);font-size:25px;letter-spacing:2px}
 #rb-5-3-08 h2{top:92px;left:78px;font:600 67px/1.22 var(--face)}
 #rb-5-3-08 #rim-art{left:22px;top:187px;width:760px;height:650px;fill:#fff2d9;font:italic 46px KaTeX_Main,serif}
 #rim-art text{stroke:#0b2332;stroke-width:5px;paint-order:stroke}

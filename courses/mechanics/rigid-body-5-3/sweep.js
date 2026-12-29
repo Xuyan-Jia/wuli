@@ -28,7 +28,7 @@ export function bindSweep(deck){
     let g=base;
     if(step===0){
       g+=path(arc(180,r+25),teal,5)+'<path d="M113 410l-12 -27h24Z" fill="'+teal+'"/>';
-      g+=circle(ox-r,oy,10,paper,teal,4)+label(ox-r,oy+66,'π')+label(x,oy+66,'0');
+      g+=circle(ox-r,oy,10,paper,teal,4)+label(ox-r-38,oy+92,'π')+label(x+38,oy+92,'<tspan font-style="normal">0</tspan>');
     }else{
       for(const [lo,hi,shade] of [[0,Math.min(90,d),teal],[90,d,red]]){
         if(hi<=lo)continue;

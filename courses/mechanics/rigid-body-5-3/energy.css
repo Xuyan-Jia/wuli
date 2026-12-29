@@ -1,6 +1,6 @@
 #rb-5-3-01{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;color:#112e48;background:#f7f0df;font:43px/1.52 var(--face);overflow:hidden}
 #rb-5-3-01 :is(h2,p),#en-plate,#en-vote,#en-controls{position:absolute;left:78px}
-#en-folio{top:44px;letter-spacing:2px;font-size:25px}
+#en-folio{top:56px;letter-spacing:2px;font-size:25px}
 #rb-5-3-01 h2{top:92px;font:600 71px/1.22 var(--face)}
 #rb-5-3-01 #en-plate{left:0;top:0;width:1600px;height:900px;pointer-events:none}
 #en-plate text{font:44px KaTeX_Main,var(--face);fill:#112e48;text-anchor:middle}
@@ -17,7 +17,7 @@
 #rb-5-3-01 #en-sum{top:301px}
 #rb-5-3-01 #en-expand{top:427px}
 #rb-5-3-01 #en-result{top:659px;color:#ac321d;font-size:45px}
-#rb-5-3-01 #en-why,#rb-5-3-01 #en-answer{left:80px;width:1440px;text-align:center;top:788px}
+#rb-5-3-01 #en-why,#rb-5-3-01 #en-answer{left:80px;width:1440px;text-align:center;top:768px}
 #rb-5-3-01 :is(#en-hoop,#en-disc){left:100px;top:618px;width:640px;text-align:center}
 #rb-5-3-01 #en-disc{left:860px}
 #en-answer{color:#ac321d;font-size:48px}

@@ -1,9 +1,9 @@
 #rb-5-4-11{--song:'Zhuque Fangsong','Noto Serif CJK SC',serif;--brass:#ffda91;--mint:#90f6dc;background:radial-gradient(ellipse 710px 625px at 405px 493px,#1c4851,#081c26);color:#fff3db;font:42px/1.54 var(--song);overflow:hidden}
 #rb-5-4-11 :is(h2,p),#ir-map,#ir-lab{position:absolute;left:850px}
-#rb-5-4-11 #ir-folio{top:45px;left:78px;font-size:26px;letter-spacing:2px;color:var(--mint)}
+#rb-5-4-11 #ir-folio{top:56px;left:78px;font-size:26px;letter-spacing:2px;color:var(--mint)}
 #rb-5-4-11 h2{left:78px;top:92px;font:600 66px/1.22 var(--song)}
 #rb-5-4-11 #ir-map{left:47px;top:183px;width:742px;height:609px;font-family:KaTeX_Main,serif}
-#rb-5-4-11 [id^="ir-cap"]{left:15px;top:800px;width:812px;font-size:36px;text-align:center}
+#rb-5-4-11 [id^="ir-cap"]{left:15px;top:794px;width:832px;font-size:40px;text-align:center}
 #ir-start,#ir-law,#ir-split,#ir-labtitle,#ir-result{top:218px}
 #ir-law,#ir-split,#ir-labtitle,#ir-result{font-size:47px;color:var(--brass)}
 #ir-ask{top:490px;color:var(--brass);font-size:47px}
