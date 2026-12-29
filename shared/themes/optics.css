@@ -217,6 +217,14 @@ body.dark-slide .reveal {
 }
 }
 
+/* Reveal changes two inherited overlay variables on every change of paper
+   color. Its scrolling view is off. Keep these constants at the deck root
+   so changing the active background doesn't restyle every hidden formula. */
+.reveal.reveal-viewport.wuli-player {
+    --r-overlay-element-bg-color:240,240,240;
+    --r-overlay-element-fg-color:0,0,0;
+}
+
 /* Reveal still owns the current page, accessibility and fragment state.
    Preserve the fixed-size layout tree, but keep inactive pages out of view. */
 .reveal:not(.overview) .slides>section.wuli-prepared:not(.present) {

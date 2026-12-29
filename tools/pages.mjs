@@ -158,7 +158,7 @@ try{
     if(vibration){
         // Hold the background queue, turn a page and adjust an experiment
         // before releasing it. Warming must not change the live lesson.
-        const busy=await phone.context().newPage();
+        const busy=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:820,height:368}});
         busy.setDefaultTimeout(10000);
         busy.on('pageerror',e=>bad.push(String(e)));
         await busy.addInitScript(()=>{
@@ -189,7 +189,7 @@ try{
         const before=await phone.evaluate(()=>{
             const slides=[...document.querySelectorAll('.slides>section')];
             const force=document.querySelector('#mv-6-1-03');
-            return [document.querySelector('.present').id,
+            return [document.querySelector('.slides>section.present').id,
                 slides.every(s=>s.offsetWidth>0),
                 [...force.querySelectorAll('.fl-text .katex')].filter(n=>n.offsetWidth>0).length>0,
                 [...force.querySelectorAll('.fl-text')].filter(n=>n.offsetWidth>0).length,
