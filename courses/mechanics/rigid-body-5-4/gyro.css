@@ -1,13 +1,13 @@
 #rb-5-4-22{background:radial-gradient(ellipse at 31% 52%,#15414a,#082630 39%,#04171e 79%);color:#fff4db;font:42px/1.55 'Zhuque Fangsong','Noto Serif CJK SC',serif;--mint:#90f1db;--amber:#ffcb79}
 #rb-5-4-22 :is(h2,p,canvas,output,#gy-speed,#gy-panel){position:absolute;margin:0}
-#gy-title{left:68px;top:44px;font:600 64px/1.3 'Zhuque Fangsong',serif}
+#gy-title{left:68px;top:52px;font:600 64px/1.3 'Zhuque Fangsong',serif}
 #rb-5-4-22 #gy-art{left:0;top:127px;width:800px;height:640px;max-width:none;max-height:none}
 #rb-5-4-22 p{left:817px;width:755px;top:260px}
 #rb-5-4-22 p.gy-h{color:var(--amber);font-size:48px;top:158px}
 #rb-5-4-22 p.gy-eq{top:426px;font-size:45px}
 #rb-5-4-22 p.gy-end{top:589px;font-size:46px;color:var(--mint)}
 #rb-5-4-22 strong{color:var(--mint)}
-#rb-5-4-22 p.gy-foot{left:62px;width:1476px;top:761px;padding-top:21px;border-top:2px solid #467076;text-align:center;font-size:39px}
+#rb-5-4-22 p.gy-foot{left:62px;width:1476px;top:761px;padding-top:18px;border-top:2px solid #467076;text-align:center;font-size:40px}
 #gy-speed,#gy-panel{left:817px;top:421px;display:flex;align-items:center;gap:26px}
 #gy-panel{top:625px}
 #gy-time{width:466px;height:48px;accent-color:var(--amber)}

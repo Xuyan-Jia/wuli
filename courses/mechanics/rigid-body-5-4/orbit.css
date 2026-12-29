@@ -1,6 +1,6 @@
 #rb-5-4-02{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--ice:#90eddb;--gold:#ffce79;color:#fff4dc;background:radial-gradient(ellipse 650px 580px at 460px 500px,#133e51,#071626);font:43px/1.55 var(--face);overflow:hidden}
 #rb-5-4-02 :is(h2,p),#orr-field,#orr-tools,#orr-data{position:absolute;left:932px}
-#rb-5-4-02 #orr-folio{top:45px;left:78px;font-size:26px;color:var(--ice);letter-spacing:2px}
+#rb-5-4-02 #orr-folio{top:56px;left:78px;font-size:26px;color:var(--ice);letter-spacing:2px}
 #rb-5-4-02 h2{top:91px;left:78px;font:600 68px/1.22 var(--face)}
 #rb-5-4-02 #orr-field{top:188px;left:35px;width:850px;height:680px;fill:#fff5e0;font:italic 46px KaTeX_Main,serif}
 #orr-field text{stroke:#103142;stroke-width:5px;paint-order:stroke}

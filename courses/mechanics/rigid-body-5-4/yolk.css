@@ -1,19 +1,19 @@
 #rb-5-4-10{--song:'Zhuque Fangsong','Noto Serif CJK SC',serif;--egg:#ffca71;--shell:#82ecda;background:radial-gradient(ellipse 760px 640px at 432px 432px,#264054,#101c2d);color:#fff4dd;font:42px/1.55 var(--song);overflow:hidden}
 #rb-5-4-10 :is(h2,p),#yk-pair,#yk-meter,#yk-vote,#yk-lab{position:absolute;left:888px}
-#rb-5-4-10 #yk-folio{top:45px;left:78px;font-size:26px;letter-spacing:2px;color:var(--shell)}
+#rb-5-4-10 #yk-folio{top:56px;left:78px;font-size:26px;letter-spacing:2px;color:var(--shell)}
 #rb-5-4-10 h2{left:78px;top:92px;font:600 66px/1.22 var(--song)}
 #rb-5-4-10 #yk-pair{top:155px;left:19px;width:850px;height:488px}
 #rb-5-4-10 :is(#yk-A,#yk-B,#yk-boiled,#yk-raw){left:55px;top:565px;text-align:center;width:350px}
 #rb-5-4-10 :is(#yk-B,#yk-raw){left:481px}
 #rb-5-4-10 :is(#yk-A,#yk-B){top:590px}
-#rb-5-4-10 #yk-meter{top:645px;left:100px;width:690px;font-size:35px}
+#rb-5-4-10 #yk-meter{top:645px;left:100px;width:690px;font-size:40px}
 #yk-meter div,#yk-lab div{display:flex;align-items:center;gap:22px}
 #yk-meter i{display:block;background:#ffffff24;height:19px;width:446px}
 #yk-meter b{display:block;height:100%;background:var(--shell)}
 #yk-meter #yk-inner{background:var(--egg)}
 #yk-meter output,#yk-seconds{font:39px KaTeX_Main,serif}
-#rb-5-4-10 :is(#yk-caption,#yk-intro){left:31px;width:820px;top:776px;font-size:34px;text-align:center}
-#rb-5-4-10 #yk-intro{top:719px;font-size:39px;color:var(--shell)}
+#rb-5-4-10 :is(#yk-caption,#yk-intro){left:31px;width:820px;top:779px;font-size:40px;text-align:center}
+#rb-5-4-10 #yk-intro{top:719px;font-size:40px;color:var(--shell)}
 #yk-task{top:240px}
 #yk-ask{top:530px;color:var(--egg);font-size:44px}
 #yk-vote{top:665px;display:flex;gap:20px}
@@ -30,6 +30,6 @@
 #yk-duration{width:344px;accent-color:var(--egg);cursor:pointer}
 #yk-stage{display:block;margin:21px 0;color:var(--shell)}
 #yk-long{top:623px}
-#yk-model{top:789px;font-size:34px;color:var(--egg)}
+#yk-model{top:773px;font-size:40px;color:var(--egg)}
 .yk-cues{position:absolute;width:1px;height:1px;overflow:hidden}
 #rb-5-4-10:not([data-step="0"]) :is(.yk-a,#yk-A,#yk-B),#rb-5-4-10[data-step="0"] :is(.yk-reveal,.yk-cut),#rb-5-4-10:not([data-step="1"]) .yk-b,#rb-5-4-10:not([data-step="2"]) .yk-c,#rb-5-4-10:not([data-step="3"]) .yk-d{display:none}

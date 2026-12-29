@@ -1,11 +1,11 @@
 #rb-5-4-08{--song:'Zhuque Fangsong','Noto Serif CJK SC',serif;--gold:#ffe091;--mint:#86f2da;background:radial-gradient(ellipse 650px 550px at 433px 490px,#1c424b,#0c1e26);color:#fff3df;font:42px/1.55 var(--song);overflow:hidden}
 #rb-5-4-08 :is(h2,p),#sp-map,#sp-lab{position:absolute;left:864px}
-#rb-5-4-08 #sp-folio{top:45px;left:78px;font-size:26px;letter-spacing:2px;color:var(--mint)}
+#rb-5-4-08 #sp-folio{top:56px;left:78px;font-size:26px;letter-spacing:2px;color:var(--mint)}
 #rb-5-4-08 h2{top:92px;left:78px;font:600 66px/1.22 var(--song)}
 #rb-5-4-08 #sp-map{left:15px;top:161px;width:840px;height:650px;fill:#fff3df;font:italic 46px KaTeX_Main,serif}
 #sp-map text{paint-order:stroke;stroke:#102c35;stroke-width:6px}
 #sp-map .sp-sub{font-size:31px}
-#rb-5-4-08 [id^="sp-cap"]{left:16px;top:794px;width:840px;text-align:center;font-size:37px}
+#rb-5-4-08 [id^="sp-cap"]{left:16px;top:794px;width:840px;text-align:center;font-size:40px}
 #sp-given,#sp-which,#sp-aligned,#sp-add,#sp-compare{top:214px}
 #sp-which,#sp-aligned,#sp-add,#sp-compare{font-size:47px;color:var(--gold)}
 #sp-sum{top:422px;color:var(--gold)}

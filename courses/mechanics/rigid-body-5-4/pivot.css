@@ -1,10 +1,10 @@
 #rb-5-4-06{--song:'Zhuque Fangsong','Noto Serif CJK SC',serif;--rust:#ab2c1d;--sea:#116368;background:#f6f0df;color:#192d37;font:44px/1.52 var(--song);overflow:hidden}
 #rb-5-4-06 :is(h2,p),#pivot-map,#pivot-lab{position:absolute;left:854px}
-#rb-5-4-06 #pivot-folio{top:45px;left:78px;font-size:26px;letter-spacing:2px;color:var(--sea)}
+#rb-5-4-06 #pivot-folio{top:56px;left:78px;font-size:26px;letter-spacing:2px;color:var(--sea)}
 #rb-5-4-06 h2{top:92px;left:78px;font:600 66px/1.22 var(--song)}
 #rb-5-4-06 #pivot-map{left:24px;top:183px;width:800px;height:600px;fill:#192d37;font:italic 52px KaTeX_Main,serif}
 #pivot-map text{paint-order:stroke;stroke:#f6f0df;stroke-width:6px}
-#rb-5-4-06 :is(#pivot-caption,#pivot-parallel,#pivot-shade,#pivot-scale){top:787px;left:35px;width:788px;text-align:center;font-size:38px}
+#rb-5-4-06 :is(#pivot-caption,#pivot-parallel,#pivot-shade,#pivot-scale){top:787px;left:35px;width:788px;text-align:center;font-size:40px}
 #pivot-context,#pivot-rule,#pivot-theorem,#pivot-turn{top:215px}
 #pivot-p{top:463px;font-size:54px;color:var(--rust)}
 #pivot-q{top:655px;color:var(--sea);font-size:48px}

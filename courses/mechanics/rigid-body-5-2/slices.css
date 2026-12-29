@@ -1,9 +1,9 @@
 #rb-5-2-07{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;color:#17374a;background:#f6f2e5;font:42px/1.42 var(--face);overflow:hidden}
 #rb-5-2-07 :is(h2,p),#slices-plot,#slices-controls{position:absolute;left:78px}
-#slices-folio{top:44px;letter-spacing:2px;font-size:25px}
+#slices-folio{top:56px;letter-spacing:2px;font-size:25px}
 #rb-5-2-07 h2{top:92px;font:600 70px/1.22 var(--face)}
 #slices-set{top:185px;font-size:40px}
-#rb-5-2-07 #slices-plot{left:0;top:252px;width:1600px;height:412px}
+#rb-5-2-07 #slices-plot{left:0;top:252px;width:1600px;height:412px;overflow:visible}
 #slices-plot text{font:38px KaTeX_Main,serif;fill:#17374a;text-anchor:middle}
 #rb-5-2-07 :is(.sl-a,.sl-b,.sl-c) p{width:1444px;text-align:center;top:651px}
 #rb-5-2-07 :is(#slices-ask,#slices-limit){top:766px;color:#00645a;font-size:47px}

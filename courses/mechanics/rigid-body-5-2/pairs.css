@@ -1,6 +1,6 @@
 #rb-5-2-05{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;font:42px/1.48 var(--face);color:#fff4d9;background:radial-gradient(ellipse at 74% 40%,#1e414f,#0a1c29 76%);overflow:hidden}
 #rb-5-2-05 :is(h2,p),#pair5-art,#pair5-controls{position:absolute;left:78px}
-#pair5-folio{top:55px;font:26px var(--face);color:#b0cccf;letter-spacing:2px}
+#pair5-folio{top:60px;font:26px var(--face);color:#b0cccf;letter-spacing:2px}
 #rb-5-2-05 h2{top:128px;font:600 71px/1.25 var(--face)}
 #pair5-observe{top:259px}
 #pair5-reason{top:496px}
@@ -18,7 +18,7 @@
 #pair5-accel{top:787px;color:#8ceadb;font:46px KaTeX_Main,serif}
 #rb-5-2-05 #pair5-art{left:787px;top:6px;width:790px;height:690px;pointer-events:none}
 #pair5-art text{font:italic 43px KaTeX_Main,serif;text-anchor:middle;fill:#fff0cb;stroke:#122d3c;stroke-width:6px;paint-order:stroke}
-#rb-5-2-05 #pair5-controls{left:789px;top:706px;width:764px;text-align:center}
+#rb-5-2-05 #pair5-controls{left:789px;top:696px;width:764px;text-align:center}
 #pair5-controls :is(div){display:flex;align-items:center;justify-content:center;gap:18px}
 #pair5-controls #pair5-pair,#pair5-controls #pair5-time,#pair5-controls #pair5-caption{position:static;margin-top:14px;color:#b4eae1;white-space:nowrap}
 #pair5-slider{width:315px;accent-color:#ffcc78;cursor:pointer;height:46px}

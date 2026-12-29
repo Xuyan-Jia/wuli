@@ -1,12 +1,12 @@
 #rb-5-4-07{--song:'Zhuque Fangsong','Noto Serif CJK SC',serif;--sand:#ffe0a0;--sea:#90ede5;background:radial-gradient(ellipse at 29% 58%,#163445,#071423 61%);color:#fff4de;font:43px/1.52 var(--song);overflow:hidden}
 #rb-5-4-07 :is(h2,p),#fly-map,#fly-lab{position:absolute;left:876px}
-#rb-5-4-07 #fly-folio{top:45px;left:78px;font-size:26px;letter-spacing:2px;color:var(--sea)}
+#rb-5-4-07 #fly-folio{top:56px;left:78px;font-size:26px;letter-spacing:2px;color:var(--sea)}
 #rb-5-4-07 h2{top:92px;left:78px;font:600 66px/1.22 var(--song)}
 #rb-5-4-07 #fly-map{left:20px;top:163px;width:830px;height:650px;fill:var(--sand);font:italic 49px KaTeX_Main,serif}
 #fly-map text{paint-order:stroke;stroke:#102337;stroke-width:6px}
 #fly-map .fly-zh{font:36px var(--song)}
 #fly-map .fly-sub{font-size:32px}
-#rb-5-4-07 #fly-caption{left:24px;width:828px;top:798px;text-align:center;font-size:37px}
+#rb-5-4-07 #fly-caption{left:24px;width:828px;top:798px;text-align:center;font-size:40px}
 #fly-given,#fly-angular,#fly-energy,#fly-eliminate,#fly-try{top:214px}
 #fly-impact{top:451px;color:var(--sand)}
 #fly-question{top:640px;font-size:47px;color:var(--sea)}

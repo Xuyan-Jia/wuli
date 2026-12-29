@@ -16,7 +16,7 @@
 #grain-compare{top:731px;color:#00675e;font-size:40px}
 #rb-5-2-04 #grain-plate{left:784px;top:11px;width:804px;height:672px;pointer-events:none}
 #grain-plate text{font:italic 44px KaTeX_Main,serif;fill:#fff6e0;text-anchor:middle;stroke:#17374c;stroke-width:6px;paint-order:stroke}
-#grain-plate tspan{paint-order:stroke}
+#grain-plate tspan{paint-order:stroke;stroke-width:4px}
 #rb-5-2-04 #grain-controls{left:826px;top:769px;display:flex;gap:14px;align-items:center;white-space:nowrap}
 #grain-controls button{cursor:pointer;font:40px var(--face);padding:7px 16px;border-radius:5px;color:#17384d;border:2px solid #17384d;background:none}
 #grain-controls button[aria-pressed=true]{background:#17384d;color:#fff4dc}

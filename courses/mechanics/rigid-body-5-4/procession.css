@@ -1,12 +1,12 @@
 #rb-5-4-19{background:#faf1df;color:#142f44;font:43px/1.5 'Zhuque Fangsong','Noto Serif CJK SC',serif;--red:#b63320;--blue:#005b77}
 #rb-5-4-19 :is(h2,p,svg,.pr-cues,#pr-modes,#pr-seek,#pr-data){position:absolute;margin:0}
-#rb-5-4-19 h2{left:70px;top:47px;font:600 65px/1.2 'Zhuque Fangsong',serif}
+#rb-5-4-19 h2{left:70px;top:55px;font:600 65px/1.2 'Zhuque Fangsong',serif}
 #pr-art{inset:0;width:1600px;height:900px}
 #rb-5-4-19 p{left:787px;top:275px;width:785px}
 #rb-5-4-19 p.pr-head{top:174px;font-size:48px;color:var(--red)}
 #rb-5-4-19 p.pr-eq{top:445px;font-size:45px}
 #rb-5-4-19 p.pr-end{top:594px;color:var(--blue);font-size:45px}
-#rb-5-4-19 p.pr-base{top:795px;left:54px;width:1492px;text-align:center;font-size:42px;color:#fff4d8}
+#rb-5-4-19 p.pr-base{top:780px;left:54px;width:1492px;text-align:center;font-size:42px;color:#fff4d8}
 #rb-5-4-19 button{cursor:pointer;background:transparent;border:2px solid currentColor;color:var(--blue);font:41px/1.4 'Zhuque Fangsong',serif;padding:5px 26px;border-radius:7px}
 #rb-5-4-19 button[aria-pressed=true]{background:#115572;color:#fff4d8}
 #pr-modes,#pr-seek{left:787px;display:flex;gap:23px;align-items:center}

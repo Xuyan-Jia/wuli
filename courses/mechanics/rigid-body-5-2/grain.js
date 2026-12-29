@@ -17,7 +17,7 @@ export function bindGrain(deck){
   const layer=el('forces'),hot='#ff7544',cool='#76ecde',ivory='#fff1bf';
   function label(x,y,str,sub,color){
     const t=add(layer,'text',{x,y,style:'fill:'+color},str);
-    if(sub)add(t,'tspan',{'font-size':29,dy:10},sub);
+    if(sub)add(t,'tspan',{'font-size':30,dx:3,dy:10},sub);
   }
   let step;
   function draw(far){
@@ -50,7 +50,7 @@ export function bindGrain(deck){
       add(layer,'path',{d:'M'+(x-35)+' 0v-35h35',fill:'none',stroke:ivory,'stroke-width':3});
     }
     add(layer,'rect',{x:x-14,y:-14,width:28,height:28,rx:3,fill:'#ff6733',stroke:'#fff1ce','stroke-width':4});
-    label(x+(far?113:65),63,'Δm','i',ivory);
+    label(x+(far?123:65),63,'Δm','i',ivory);
     const readout=['r<sub>i</sub> = '+r.toFixed(2)+' m','a<sub>it</sub> = '+at.toFixed(1)+' m/s²','M<sub>i</sub> = '+(r*net).toFixed(3)+' N·m'];
     el('near').textContent=step?'0.20 m':'内圈';
     el('far').textContent=step?'0.40 m':'外圈';

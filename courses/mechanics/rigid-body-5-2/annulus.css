@@ -1,6 +1,6 @@
 #rb-5-2-10{--face:'Zhuque Fangsong','Noto Serif CJK SC',serif;--honey:#ffcc75;--ice:#8be2d8;color:#fff4dc;background:#102b38;font:42px/1.5 var(--face);overflow:hidden}
 #rb-5-2-10 :is(h2,p),#ann-disc,#ann-controls{position:absolute;left:78px}
-#ann-folio{top:44px;letter-spacing:2px;font-size:25px;color:var(--ice)}
+#ann-folio{top:56px;letter-spacing:2px;font-size:25px;color:var(--ice)}
 #rb-5-2-10 h2{top:92px;font:600 66px/1.22 var(--face)}
 #ann-setup{top:183px;font-size:40px}
 #rb-5-2-10 #ann-disc{top:241px;left:57px;width:720px;height:620px}
