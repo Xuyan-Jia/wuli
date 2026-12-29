@@ -1,4 +1,4 @@
-.fr-lab {position:absolute;inset:0;background:#0b252e;color:#fff6df;font-size:36px;line-height:1.55}
+.fr-lab {position:absolute;inset:0;background:#0b252e;color:#fff6df;font-size:40px;line-height:1.4}
 .fr-lab svg,.fr-lab>p,.fr-lab>span,.fr-lab>div,.reveal #fr-title {position:absolute}
 .fr-lab svg {inset:0;width:1600px;height:900px;pointer-events:none}
 .fr-lab svg text {font:31px Georgia,serif;fill:#d0e5e5;text-anchor:middle}
@@ -14,15 +14,15 @@
 #fr-x {left:707px;top:786px}
 .fr-question {left:80px;right:80px;top:464px;text-align:center}
 .fr-lab h3 {font:700 46px/1.4 "Noto Serif CJK SC",serif;color:#ffda92}
-.fr-question p,.fr-copy p {margin:21px 0}
+.fr-question p,.fr-copy p {margin:16px 0}
 .fr-choices,#fr-control {display:flex;gap:25px;align-items:center;margin:25px 0}
 .fr-choices {justify-content:center}
 .fr-lab button {font:inherit;padding:6px 29px;cursor:pointer;border-radius:5px;border:2px solid #80d9cc;color:#90f8e5;background:transparent}
 .fr-lab button:hover {box-shadow:inset 0 0 0 2px #80d9cc}
 .fr-lab button[aria-pressed=true] {background:#8bfae4;color:#0b252e}
 #fr-hint,#fr-balance,#fr-law,#fr-model {color:#86f7e5}
-.fr-copy {left:833px;top:465px;right:59px;font-size:35px}
-#fr-control {position:absolute;top:273px;left:0;right:0;font-size:31px}
+.fr-copy {left:833px;top:465px;right:59px;font-size:40px}
+#fr-control {position:absolute;top:266px;left:0;right:0;font-size:40px}
 #fr-range {accent-color:#ffab7b;cursor:ew-resize;flex:1;height:42px;min-width:0}
 #fr-play {padding:3px 18px}
 .fr-question,.fr-copy>div:where(:not(#fr-control)),.fr-lab[data-step="0"] :is(.fr-copy,#fr-plot,#fr-x,#fr-y,#fr-friction,#fr-drag),

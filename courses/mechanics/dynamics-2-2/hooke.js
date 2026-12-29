@@ -79,7 +79,7 @@ export function bindHooke(deck){
   }
   function vote(i){
     select(0,i);
-    el('hint').value=['再想想，弹簧要向哪边恢复原长？','向右推，弹簧才能恢复原长。'][i]??'先判断，再看力的方向。';
+    el('hint').value=['弹簧向哪边推才能恢复原长？','向右推，弹簧才能恢复原长。'][i]??'先判断，再看力的方向。';
   }
   groups.forEach((buttons,g)=>buttons.forEach((b,i)=>b.onclick=e=>{
     if(e.detail)b.blur();

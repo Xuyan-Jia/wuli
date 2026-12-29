@@ -2,7 +2,7 @@
 .fl-view {position:absolute;inset:0 auto 0 0;width:860px;background:#091f31}
 #fl-field {position:absolute;top:38px;left:0;width:860px;height:650px}
 .fl-view p {position:absolute;left:0;width:100%;text-align:center}
-#fl-scene {top:69px;color:#c1e8ee;font-size:35px;letter-spacing:2px}
+#fl-scene {top:69px;color:#c1e8ee;font-size:40px;letter-spacing:2px}
 #fl-key {top:638px;color:#ffda94;font-size:40px}
 .fl-controls {position:absolute;top:740px;left:42px;right:42px}
 .fl-controls>div {gap:26px;align-items:center;justify-content:center}

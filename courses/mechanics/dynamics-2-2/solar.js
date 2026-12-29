@@ -199,7 +199,7 @@ export function bindSolar(deck){
   answers.forEach((b,i)=>click(b,()=>{
     answers.forEach((a,j)=>a.setAttribute('aria-pressed',String(i===j)));
     const [,correct,explanation]=questions[question];
-    el('feedback').textContent=i===correct?explanation:'再想想，题目中的物质发生了什么变化？';
+    el('feedback').textContent=i===correct?explanation:'题目中的物质发生了什么变化？';
   }));
   click(el('next'),()=>{question=(question+1)%questions.length;quiz();});
   click(el('again'),()=>{ranges=!ranges;});

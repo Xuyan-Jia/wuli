@@ -1,4 +1,4 @@
-.atlas {position:absolute;inset:0;background:linear-gradient(108deg,#061525,#092438 56%,#071725);color:#f6f1dc;font-size:38px;line-height:1.57}
+.atlas {position:absolute;inset:0;background:linear-gradient(108deg,#061525,#092438 56%,#071725);color:#f6f1dc;font-size:40px;line-height:1.49}
 .atlas-map,.atlas-map svg {position:absolute;inset:0;width:808px;height:900px}
 .atlas-map>span {position:absolute;transform:translate(-50%,-50%);font:italic 40px Georgia,"Times New Roman",serif}
 .atlas-map .ax {top:378px;left:693px}
@@ -8,7 +8,7 @@
 #atlas-r,#atlas-fx,#atlas-unit,#atlas-size {color:#7defdf}
 #atlas-f,#atlas-form,#atlas-answer {color:#ffe282}
 #atlas-fy {color:#ffa584}
-.atlas-map>p {position:absolute;top:790px;width:100%;text-align:center;color:#bbd9db;font-size:34px}
+.atlas-map>p {position:absolute;top:790px;width:100%;text-align:center;color:#bbd9db;font-size:40px}
 .atlas-page {position:absolute;top:67px;left:844px;right:50px}
 #atlas-running {color:#a9ced4;font-size:28px;letter-spacing:3px}
 .reveal #atlas-title {font:700 66px/1.45 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:2px;margin:18px 0 25px}

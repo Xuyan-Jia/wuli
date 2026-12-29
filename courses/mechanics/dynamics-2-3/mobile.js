@@ -12,7 +12,7 @@ export function bindMobile(deck){
     return `<g id="mob-m${i+1}">
       <circle r="${r}" fill="${i===0?red:green}"/>
       <circle r="${r-7}" fill="none" stroke="#f7e9cd" stroke-width="1.6"/>
-      ${text(0,-8,variable('m',i+1),'#fff6e2')}
+      ${text(0,-15,variable('m',i+1),'#fff6e2')}
       <text y="36" class="mob-kg" fill="#fff6e2">${mass} kg</text>
     </g>`;
   }).join('');
