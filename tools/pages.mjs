@@ -278,7 +278,7 @@ try{
                 const groups=page.querySelectorAll('.fragment');
                 return page.querySelectorAll('.fragment.visible').length===groups.length &&
                     groups[groups.length-1].classList.contains('current-fragment') &&
-                    !page.hidden && !page.hasAttribute('aria-hidden') &&
+                    !page.hidden && !page.hasAttribute('aria-hidden') && !page.hasAttribute('inert') &&
                     document.querySelectorAll('.slide-background.present').length===1;
             }));
             await forward.tap();

@@ -47,7 +47,7 @@ export function bindFringe(deck){
     c.strokeStyle=gold;c.lineWidth=5;c.stroke();
     return fields[i]=image;
   }
-  prepareArt(function*(){field(false);yield;field(true)});
+  prepareArt(function*(){field(false);yield;field(true)},undefined,'34px KaTeX_Main');
   function probe(){
     const d=slider.value/100,i=intensity(d),x=X(d),y=Y(i);
     c.clearRect(0,0,900,492);c.drawImage(field(step===3),0,0,900,492);

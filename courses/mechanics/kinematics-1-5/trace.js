@@ -98,13 +98,15 @@ export function bindTrace(deck){
     err.textContent='误差　'+p.error.toFixed(4)+' r';
   }
   const plots=new Map();
+  const cachePlots=scope.c.canvas.width*scope.c.canvas.height*16<=24*1024*1024;
   function plot(k,correct,challenge){
-    if(k!==3)return graph(scope,k,correct,challenge);
+    if(k!==3 || !cachePlots)return graph(scope,k,correct,challenge);
     const key=Number(correct)+2*Number(challenge);
     if(!plots.has(key))plots.set(key,graph(scope,k,correct,challenge));
     return plots.get(key);
   }
   prepareArt(function*(){
+    if(!cachePlots)return;
     plot(3,false,false);yield;
     plot(3,true,false);yield;
     plot(3,true,true);

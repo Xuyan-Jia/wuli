@@ -112,11 +112,11 @@ export function lessonNavigation(deck,sync,firstFrame,engine){
 function indexTurns(deck,engine,root){
     const stage=deck.getSlidesElement(),config=deck.getConfig();
     if(!engine.fragments?.update || !engine.location?.writeURL ||
-        !engine.backgrounds?.bubbleSlideContrastClassToElement || !deck.setCurrentScrollPage ||
+        !engine.backgrounds?.bubbleSlideContrastClassToElement || !engine.getStatusText || !deck.setCurrentScrollPage ||
         config.rtl || config.loop || config.autoSlide || !config.fragments ||
         config.controls || config.progress || config.slideNumber || config.showNotes ||
         config.transition!=='none' || config.backgroundTransition!=='none' ||
-        stage.querySelector('section section,section[data-state],[data-auto-animate],.fragment.disabled,'+
+        stage.querySelector('section section,section[data-state],section[data-visibility],[data-auto-animate],.fragment.disabled,'+
             '[data-src],iframe,video,audio,[data-background],[data-background-image],'+
             '[data-background-video],[data-background-iframe],.r-fit-text'))return;
 
@@ -128,11 +128,26 @@ function indexTurns(deck,engine,root){
             (groups[i]??=[]).push(el);
         }
         const background=deck.getSlideBackground(slide);
-        return background && {slide,h,groups,background};
+        // Each edge is shared by a forward tap and its matching reverse.
+        const edges=groups.map((group,i)=>i?groups[i-1].concat(group):group);
+        return background && {slide,h,groups,edges,background};
     });
     if(pages.some(page=>!page))return;
     const bySlide=new Map(pages.map(page=>[page.slide,page]));
-    const {next,prev}=deck;
+    const {next,prev,availableFragments}=deck;
+    // Most lesson fragments are empty step markers. Reading computed style
+    // on these forces synchronous layout for an empty announcement. Leave
+    // real text, diagrams and media to Reveal's accessibility code.
+    const statusText=engine.getStatusText;
+    engine.getStatusText=node=>node?.nodeType===1 && !node.hasChildNodes() &&
+        (node.tagName==='SPAN'||node.tagName==='DIV') && node.classList.contains('fragment')
+        ? '' : statusText(node);
+    deck.availableFragments=()=>{
+        const page=bySlide.get(deck.getCurrentSlide());
+        if(!page || deck.isOverview() || deck.isScrollView())return availableFragments();
+        const i=Number(page.slide.dataset.fragment??-1);
+        return {prev:i>=0,next:i+1<page.groups.length};
+    };
 
     // A live edit that changes the sequence invalidates the entire plan.
     // Drain pending mutations too, including edits in this very JS task.
@@ -143,11 +158,14 @@ function indexTurns(deck,engine,root){
             for(const nodes of [record.addedNodes,record.removedNodes]){
                 for(const node of nodes){
                     if(node.nodeType!==1)continue;
-                    if(node.matches('section,.slides,.fragment') || node.querySelector('section,.slides,.fragment')){
+                    if(node.matches('section,.slides,.fragment') ||
+                       (node.childElementCount && node.querySelector('section,.slides,.fragment'))){
                         valid=false;
                         observer.disconnect();
                         deck.next=next;
                         deck.prev=prev;
+                        deck.availableFragments=availableFragments;
+                        engine.getStatusText=statusText;
                         return;
                     }
                 }
@@ -165,7 +183,7 @@ function indexTurns(deck,engine,root){
         if(j>=-1 && j<groups.length){
             // Only these two groups can change. Reveal handles current-fragment,
             // visible, data-fragment, grouped events and the live announcement.
-            engine.fragments.update(j,(groups[i]||[]).concat(groups[j]||[]),slide);
+            engine.fragments.update(j,current.edges[Math.max(i,j)],slide);
             if(config.fragmentInURL)engine.location.writeURL();
             return true;
         }
@@ -178,6 +196,7 @@ function indexTurns(deck,engine,root){
         for(const el of groups[i]||[])el.classList.remove('current-fragment');
         slide.classList.replace('present',past);
         slide.hidden=true;
+        slide.setAttribute('inert','');
         slide.setAttribute('aria-hidden','true');
         slide.style.display='none';
         background.classList.replace('present',past);
@@ -186,6 +205,7 @@ function indexTurns(deck,engine,root){
         const dest=target.slide,bg=target.background;
         dest.classList.replace(future,'present');
         dest.hidden=false;
+        dest.removeAttribute('inert');
         dest.removeAttribute('aria-hidden');
         dest.style.display=config.display;
         bg.classList.replace(future,'present');
