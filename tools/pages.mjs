@@ -183,6 +183,16 @@ try{
         await busy.waitForSelector('html[data-offline="ready"][data-wuli-preparation="ready"]');
         assert.equal(await busy.locator('.present#mv-6-1-03').getAttribute('data-stage'),'1');
         assert.equal(await busy.locator('#fl-phase').inputValue(),'135');
+        // A structural change must invalidate even a same-task indexed query.
+        assert(await busy.evaluate(()=>{
+            const root=document.querySelector('.reveal'), selector='.slides>section';
+            const before=root.querySelectorAll(selector).length;
+            const extra=document.createElement('section');
+            root.querySelector('.slides').append(extra);
+            const after=root.querySelectorAll(selector).length;
+            extra.remove();
+            return after===before+1 && root.querySelectorAll(selector).length===before;
+        }));
         await busy.close();
         await phone.goto(base+vibration.path);
         await phone.waitForSelector('html[data-offline="ready"]:not([data-wuli-startup])');

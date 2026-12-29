@@ -52,7 +52,7 @@ export async function createSlides(options = {}) {
         const paint=painters.get(slide);
         if(!paint)return;
         paint(slide);
-        painted.add(slide);slide.dataset.prepaint=1;
+        painted.add(slide);
     }
     seen.add(deck.getCurrentSlide());
     deck.on('slidechanged',e=>seen.add(e.currentSlide));
