@@ -1,9 +1,9 @@
 // Lessons use a fixed 1600 × 900 stage and draw at 2× for projection.
-// Match the backing store to a phone's landscape pixels, even if it starts
+// Match both preview and release to a phone’s landscape pixels, even if it starts
 // in portrait. Only opt in canvases drawn in logical units with a CSS size.
 export function scaleCanvas(ctx,base=2){
     const canvas=ctx.canvas;
-    if(import.meta.env.DEV || !matchMedia('(pointer:coarse), (hover:none) and (max-width:1100px)').matches ||
+    if(!matchMedia('(pointer:coarse), (hover:none) and (max-width:1100px)').matches ||
        new URLSearchParams(location.search).has('wuli-pdf')){
         ctx.scale(base,base);
         return base;

@@ -55,38 +55,118 @@ try{
    await p.waitForSelector(site===base?'html[data-offline="ready"]:not([data-wuli-startup])':'.presentation-toolbar .we-entry',{timeout:16000});
    await p.evaluate(()=>document.fonts.ready);
 await p.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
-await p.evaluate(async()=>{
- const fonts=Array.from(document.fonts).filter(f=>/^(KaTeX_|Wuli-)/.test(f.family));
- await Promise.all(fonts.map(f=>f.load()));await document.fonts.ready;
-});
+await p.waitForSelector('html[data-wuli-preparation="ready"]',{timeout:16000});await p.evaluate(()=>document.fonts.ready);
  };
  const shot=async(p,id)=>{
    const img=(await p.screenshot({type:'jpeg',quality:76,scale:'css'})).toString('base64');
    for(let i=0;i<img.length;i+=5600)console.log('SHOT '+id+' '+img.slice(i,i+5600));
  };
+for(const phone of [false,true]){console.log('PHONE',phone);
 
-const p=await browser.newPage({viewport:{width:1280,height:800}});
-p.on('console',m=>{if(/^(TIMER |WARM )/.test(m.text()))console.log(m.text())});
-p.on('pageerror',e=>bad.push([p.url(),e.message]));
-for(const l of book.lessons.filter(l=>l.status==='published')){
- await open(p,base,l.id);
- const entry=await p.evaluate(()=>[...document.querySelectorAll('section:not(.present)')].map(s=>[s.id,...s.getAnimations({subtree:true}).filter(a=>a.constructor.name==='CSSAnimation').map(a=>[a.animationName,a.playState,a.effect.getTiming().iterations])]).filter(l=>l.length>1));
- if(entry.length) console.log('HIDDEN',l.id,JSON.stringify(entry).slice(0,600));
- const an=await p.evaluate(()=>{
-   const next=document.querySelector('[data-action=next]');
-   const out={};
-   for(const s of document.querySelectorAll('.slides>section')){
-      let total=new Set([...s.querySelectorAll('.fragment')].map(f=>f.dataset.fragmentIndex)).size;
-      for(let k=0;k<=total;k++){
-        const a=s.getAnimations({subtree:true}).filter(a=>a.constructor.name==='CSSAnimation');
-        if(a.length)out[s.id+'+'+k]=Array.from(new Set(a.map(a=>a.animationName+':'+a.playState))).join(',');
-        if(!next.disabled)next.click();
-      }
+const mobile=phone;
+const list=book.lessons.filter(l=>l.status==='published');
+const pages=await Promise.all([local,base].map(async site=>{
+ const p=await browser.newPage({viewport:mobile?{width:844,height:390}:{width:1600,height:900},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1,reducedMotion:'no-preference'});
+ if(site===base&&!mobile)p.on('console',m=>{if(/^(TIMER |WARM )/.test(m.text()))console.log(m.text())});
+ p.on('pageerror',e=>bad.push([p.url(),e.message]));
+ return p;
+}));
+const metrics={slides:0,steps:0,boxes:0,text:0,controls:0,draw:0,anim:0};
+for(const lesson of list){
+ const pair=await Promise.all(pages.map(async(p,i)=>{
+   await p.emulateMedia({reducedMotion:'no-preference'});
+   await open(p,i?base:local,lesson.id);
+   await p.emulateMedia({reducedMotion:'reduce'});
+   await p.addStyleTag({content:'*,*::before,*::after{transition:none!important;animation-play-state:paused!important}'});
+   return await p.evaluate(async()=>{
+     const res={},next=document.querySelector('[data-action=next]'),prev=document.querySelector('[data-action=prev]');
+     const fields='fontFamily fontWeight fontStyle fontSize lineHeight letterSpacing wordSpacing textAlign whiteSpace writingMode textDecorationLine verticalAlign color'.split(' ');
+     const styleFields='opacity display backgroundColor backgroundImage outlineWidth borderTopWidth borderTopStyle borderTopColor borderRadius boxShadow paddingTop paddingLeft paddingRight paddingBottom marginTop marginBottom gap alignItems justifyContent boxSizing textShadow filter mixBlendMode zIndex'.split(' ');
+     const read=(el,css,props)=>props.map(prop=>css[prop].replace(/url\(.*?\)/g,'url()')).join('|');
+     let metrics={slides:0,steps:0,boxes:0,text:0,controls:0,draw:0,anim:0};
+     for(const s of document.querySelectorAll('.slides>section')){
+       await new Promise(requestAnimationFrame);
+       metrics.slides++;
+       const count=new Set([...s.querySelectorAll('.fragment')].map(f=>f.dataset.fragmentIndex)).size;
+       for(let step=0;step<=count;step++){
+         const id=s.id+'+'+step;
+         if(!s.classList.contains('present'))throw Error(id);
+         metrics.steps++;
+         const root=s.getBoundingClientRect(),scale=root.width/1600, seen=new Map();
+         const out=res[id]={stage:[prev.title,next.title,prev.disabled,next.disabled,document.querySelector('.page-jump').value]};
+         const vis=el=>{
+            if(el===s||el===null)return true;
+            if(!seen.has(el)){
+              let c=getComputedStyle(el);
+              seen.set(el,c.display!=='none'&&c.opacity!=='0'&&vis(el.parentElement));
+            }
+            return seen.get(el);
+         };
+         let n=0;
+         for(const e of s.querySelectorAll('*')){
+            if(e.closest('aside.notes,template,script,style,defs,.katex-mathml')||e.matches('.katex *,svg *:not(text,tspan)'))continue;
+            const key=(e.id||e.classList[0]||e.localName)+'@'+n++;
+            const rect=e.getBoundingClientRect();
+            if(!rect.width||!rect.height||!vis(e))continue;
+            const c=getComputedStyle(e);
+            if(c.visibility!=='visible')continue;
+            const pos=[(rect.x-root.x)/scale,(rect.y-root.y)/scale,rect.width/scale,rect.height/scale].map(Math.round);
+            const data=out[key]={pos};
+            metrics.boxes++;
+            const textual=e.matches('input,button,select,textarea,.katex')||Array.from(e.childNodes).some(t=>t.nodeType===3&&t.data.trim());
+            if(textual){
+              data.font=read(e,c,fields);
+              data.text=e.textContent.trim().slice(0,180);
+              metrics.text++;
+            }
+            data.style=read(e,c,styleFields);
+            if(e.matches('button,input,select,textarea,a,[role=button],[role=slider],[data-no-advance]')){
+               data.ui=JSON.stringify([e.disabled,e.value,e.checked,e.getAttribute('aria-pressed'),c.pointerEvents,c.cursor,e.tabIndex]);
+               metrics.controls++;
+            }
+            if(e.matches('canvas,svg,img,video')){
+               data.media=[e.tagName,e.width?.baseVal?.value??e.width,e.height?.baseVal?.value??e.height,e.complete,e.naturalWidth,e.naturalHeight].join(',');
+               metrics.draw++;
+            }
+            if(c.animationName!=='none'){
+               data.animation=read(e,c,['animationName','animationDuration','animationDelay','animationIterationCount','animationTimingFunction','animationDirection','animationFillMode']);
+               metrics.anim++;
+            }
+         }
+         if(!next.disabled)next.click();
+       }
+     }
+     return {res,metrics,fields,styleFields};
+   });
+ }));
+ const [a,b]=pair;
+ for(const f in metrics)metrics[f]+=b.metrics[f];
+ const groups={};
+ for(const id in a.res){
+   const x=a.res[id],y=b.res[id];
+   if(!y)throw Error(id);
+   const diff=(kind,key,l,r,prop='')=>{
+      const code=id.split('+')[0]+' '+kind+' '+prop;
+      const d=groups[code]??={n:0,ex:[]};d.n++;
+      if(d.ex.length<2)d.ex.push([id,key,String(l).slice(0,360),String(r).slice(0,360)]);
+   };
+   for(const key of new Set([...Object.keys(x),...Object.keys(y)])){
+     const l=x[key],r=y[key];
+     if(!l||!r){diff('present',key,!!l,!!r);continue}
+     if(key==='stage'){if(String(l)!==String(r))diff('nav',key,l,r);continue}
+     if(l.pos.some((v,i)=>Math.abs(v-r.pos[i])>1))diff('layout',key,l.pos,r.pos);
+     for(const f of ['text','media','ui','animation'])if(l[f]!==r[f])diff(f,key,l[f],r[f]);
+     for(const f of ['style','font'])if(l[f]!==r[f]){
+       const u=l[f]?.split('|')||[],v=r[f]?.split('|')||[];
+       (f==='font'?a.fields:a.styleFields).forEach((field,i)=>{if(u[i]!==v[i])diff(f,key,u[i],v[i],field)});
+     }
    }
-   return out;
- });
- if(Object.keys(an).length)console.log('CSSANI',l.id,JSON.stringify(an).slice(0,900));
+ }
+ for(const k in groups)console.log('AUDIT',JSON.stringify({k,...groups[k]}));
+ console.log('DECK',lesson.id,b.metrics.steps,Object.keys(groups).length);
 }
-await p.close();
+console.log('TOTAL',JSON.stringify(metrics));
+for(const p of pages)await p.close();
+}
 console.log('ERRORS',JSON.stringify(bad));assert.deepEqual(bad,[]);
 }finally{await browser?.close();server.close();await dev.close()}

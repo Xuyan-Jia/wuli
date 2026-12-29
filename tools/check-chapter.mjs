@@ -25,15 +25,19 @@ try{
             }else await tab.goto(base+l.path);
             await tab.locator('.presentation-toolbar .we-entry').waitFor();
             await tab.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
+            await tab.waitForSelector('html[data-wuli-preparation="ready"]',{timeout:16000});
             await tab.evaluate(()=>document.fonts.ready);
             const states=await tab.locator('.slides > section').evaluateAll(slides=>slides.map(s=>({
                 id:s.id,steps:1+new Set([...s.querySelectorAll('.fragment')].map(f=>f.dataset.fragmentIndex)).size
             })));
             assert(states.length && states.every(s=>s.id) && new Set(states.map(s=>s.id)).size===states.length,l.id+' · 页面标识缺失或重复');
             const next=tab.locator('[data-action=next]').first();
-            for(const {id,steps} of states)for(let i=0;i<steps;i++){
-                const actual=await tab.locator('.slides > section.present').evaluate(s=>[s.id,new Set([...s.querySelectorAll('.fragment.visible')].map(f=>f.dataset.fragmentIndex)).size]);
-                assert.deepEqual(actual,[id,i]);
+            for(const [page,{id,steps}] of states.entries())for(let i=0;i<steps;i++){
+                const actual=await tab.locator('.slides > section.present').evaluate(s=>[
+                    s.id,new Set([...s.querySelectorAll('.fragment.visible')].map(f=>f.dataset.fragmentIndex)).size,
+                    document.querySelector('.page-jump').value
+                ]);
+                assert.deepEqual(actual,[id,i,String(page+1)]);
                 if(id!==states.at(-1).id||i<steps-1)await next.evaluate(b=>b.click());
             }
             assert(await next.isDisabled());
