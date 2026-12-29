@@ -26,10 +26,9 @@ export function bindSlice(deck){
     get('pin').style.display=step>=2?'':'none';
     const centre=step===2 ? moment : (uniform ? .5 : 2/3);
     get('pin').setAttribute('transform','translate('+(78+624*centre)+' 0)');
-    get('marker').textContent=step===2?'xₙ':'C';
     get('count').value=n;
     slider.setAttribute('aria-valuetext',n+' 段');
-    get('read').value='xₙ / L ≈ '+moment.toFixed(5);
+    get('read').value=moment.toFixed(5);
     get('even').setAttribute('aria-pressed',uniform);
     get('rise').setAttribute('aria-pressed',!uniform);
     get('uniform').style.display=uniform?'':'none';

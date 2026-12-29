@@ -12,7 +12,7 @@
 .ba-foot>div{height:100%;align-items:center;justify-content:center;gap:26px;color:#aeedea}
 .ba-foot button{background:transparent;color:#fff4dc;font:38px "KaTeX_Main",serif;border:1px solid #6294aa;border-radius:32px;width:98px;height:62px;cursor:pointer}
 .ba-foot button[aria-pressed=true]{color:#08202d;background:#ffd08c}
-.ba-foot output{width:448px;text-align:left;color:#ffda9e;margin-left:36px}
+.ba-foot output{font-family:"KaTeX_Main","Zhuque Fangsong",serif;width:448px;text-align:left;color:#ffda9e;margin-left:36px}
 #ba-diam{transform:rotate(-28deg)}
 #mass-4-4-04:not([data-step="1"]) .ba-pair,
 #mass-4-4-04:not([data-step="2"]) .ba-origin,

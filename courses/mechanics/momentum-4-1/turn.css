@@ -12,7 +12,8 @@
 .turn .dial > span{position:absolute;color:#89eeea;font-size:40px;line-height:1}
 .turn .dial .p1{left:365px;top:480px}
 .turn .dial .p2{left:117px;top:242px}
-.turn .dial .net{left:313px;top:294px;color:#ffbe6c}
+.turn .dial .net{left:307px;top:294px;color:#ffbe6c}
+.turn .dial .net>span{padding-inline:6px}
 .turn-bar{position:absolute;inset:auto 0 0;border-top:1px solid #63818b;height:121px}
 .turn-bar>div{height:100%;align-items:center;justify-content:space-between}
 .turn-bar p:first-child{color:#ffda97}

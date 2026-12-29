@@ -7,11 +7,12 @@
 .cg-stage text{font:italic 42px Georgia,serif;text-anchor:middle}
 .cg-copy{position:absolute;inset:145px 0 120px 812px}
 .cg-copy>div{display:none;flex-direction:column;height:100%;justify-content:space-evenly}
-.cg-copy strong,#cg-dx{color:#ffd092;font-weight:600}
+.cg-copy strong{color:#ffd092;font-weight:600}
+#cg-dx{color:#ffd092;font:44px "KaTeX_Main",serif}
 .cg-foot{position:absolute;bottom:0;width:100%;border-top:1px solid #538096;color:#ffe3af}
 .cg-foot>*{display:none;align-items:center;justify-content:center;height:102px;gap:13px}
 .cg-foot button{cursor:pointer;background:#113753;border:1px solid #7bb6ce;border-radius:9px;color:white;font:40px "Zhuque Fangsong",serif;padding:2px 17px}
-.cg-foot button[data-mass]{font:italic 40px Georgia,serif;min-width:94px;height:62px}
+.cg-foot button[data-mass]{font:italic 40px "KaTeX_Main",serif;min-width:94px;height:62px}
 .cg-foot button[aria-pressed=true]{color:#082136;background:#ffce8b}
 #cg-time{width:423px;accent-color:#ffce8b;cursor:pointer;height:50px}
 .cg-foot div span{margin-left:25px}
