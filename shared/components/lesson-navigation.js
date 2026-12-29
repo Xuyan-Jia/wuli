@@ -14,6 +14,10 @@ function preparePanels(slide){
            !el.textContent.trim()||getComputedStyle(el).display!=='none')continue;
         if(el.querySelector(interactive))continue;
         if(el.querySelector('button,input,textarea,select') && !el.querySelector('.katex'))continue;
+        // A shrink-to-fit box with no visible children may start at zero
+        // width. Laying out a 100% wide panel there splits text and fractions
+        // into vertical stacks. Keep native hiding until it has a real box.
+        if(!el.parentElement.clientWidth)continue;
         panels.push(el);
     }
     // Batch writes after all reads. The cascade will handle subsequent steps.

@@ -58,6 +58,43 @@ try{
         await page.evaluate(()=>document.fonts.ready);
         await page.waitForSelector('html[data-offline="ready"]',{timeout:12000});
         assert.equal(await page.locator('html').getAttribute('data-wuli-preparation'),'ready',lesson.id);
+        // Simulate the classroom build after the entire section is warm.
+        // A hidden panel laid out at width zero can keep that width on reveal.
+        const preflight=await page.evaluate(()=>{
+            const sheets=Array.from(document.styleSheets).filter(sheet=>sheet.href);
+            const empty=[...document.querySelectorAll('.slides [data-wuli-panel]')].filter(el=>
+                el.getClientRects().length && !el.clientWidth && getComputedStyle(el).visibility==='hidden');
+            return {
+                themeFirst:[...sheets[0].cssRules].some(rule=>rule.selectorText==='.reveal .katex'),
+                empty:empty.map(el=>el.closest('section').id)
+            };
+        });
+        assert.deepEqual(preflight,{themeFirst:true,empty:[]},lesson.id+' · 主题顺序与隐藏内容宽度');
+        if(lesson.id==='kinematics-1-2'){
+            const jump=page.locator('.page-jump');
+            await jump.fill('4');
+            await jump.press('Enter');
+            const slide=page.locator('#mk-1-2-04.present');
+            await slide.waitFor();
+            for(const step of [0,1,2,3,2,1,0]){
+                const current=Number(await slide.getAttribute('data-step'));
+                if(current!==step)await page.keyboard.press(step>current?'ArrowRight':'ArrowLeft');
+                const state=await slide.evaluate(s=>{
+                    const box=s.querySelector('.sw-answer');
+                    const answers=[...box.children].filter(el=>!el.hidden);
+                    return {
+                        step:Number(s.dataset.step),
+                        visible:answers.length,
+                        fits:box.clientWidth>0 && s.scrollHeight<=s.clientHeight && answers.every(el=>
+                            getComputedStyle(el).visibility==='visible' && el.clientWidth>0 &&
+                            el.scrollWidth<=el.clientWidth && el.offsetHeight<=2*parseFloat(getComputedStyle(el).lineHeight)+1),
+                        size:Math.round(parseFloat(getComputedStyle(box.querySelector('.katex')).fontSize)*100)
+                    };
+                });
+                assert.deepEqual(state,{step,visible:step?1:0,fits:true,size:Math.round(43*1.07*100)},
+                    '§1.2 P04 · 两行公式和实时读数');
+            }
+        }
         // Cover both CSS-switched steps and JS-driven panels from different chapters.
         if(['work-energy-3-2','momentum-4-4','thermodynamics-8-7'].includes(lesson.id)){
             await page.waitForFunction(()=>[...document.querySelectorAll('.present [data-wuli-panel] .katex')]
