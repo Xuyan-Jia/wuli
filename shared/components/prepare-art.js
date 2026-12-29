@@ -34,10 +34,12 @@ export function idleWork(rows){
 }
 
 const artwork=[];
-export function prepareArt(generate,done=()=>{}){
+export function prepareArt(generate,done=()=>{},font){
     if(import.meta.env.DEV || new URLSearchParams(location.search).has('wuli-pdf') ||
         !document.querySelector('.reveal.instant-navigation'))return false;
-    artwork.push(idleWork(generate()).then(done).catch(error=>{
+    const start=()=>idleWork(generate());
+    const work=font && document.fonts ? document.fonts.load(font).then(start) : start();
+    artwork.push(work.then(done).catch(error=>{
         console.warn('插图预备失败',error);
         return false;
     }));
