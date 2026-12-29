@@ -8,7 +8,7 @@
 #mw-7-3-04 output{width:195px;text-align:center;color:#ffd085;font:39px KaTeX_Main,serif}
 #mw-7-3-04 .fl-steps{position:absolute;inset:686px 70px auto;text-align:center;border-top:1px solid #507583;font-size:41px}
 #mw-7-3-04 .fl-steps div{display:none}
-#mw-7-3-04 .fl-steps p:first-child{display:flex;align-items:center;justify-content:center;height:114px;color:#ffd085;white-space:pre}
+#mw-7-3-04 .fl-steps p:first-child{display:flex;align-items:center;justify-content:center;height:101px;color:#ffd085;white-space:pre}
 #mw-7-3-04[data-step="0"] .fl-steps div:first-child,
 #mw-7-3-04[data-step="1"] .fl-steps div:nth-child(2),
 #mw-7-3-04[data-step="2"] .fl-steps div:last-child{display:block}

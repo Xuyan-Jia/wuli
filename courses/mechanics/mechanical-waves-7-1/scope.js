@@ -31,7 +31,7 @@ export function bindScope(deck){
   function draw(){
     const shift=Number(range.value)/100;
     const aligned=shift===.25;
-    output.textContent=aligned?'¼ T　重合':shift.toFixed(2)+' T';
+    output.textContent=aligned?'T/4　重合':shift.toFixed(2)+' T';
     range.setAttribute('aria-valuetext',output.textContent);
     ctx.clearRect(0,0,1600,390);
     for(let i=0;i<=24;i++){

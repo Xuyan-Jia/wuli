@@ -10,7 +10,7 @@ html,body.dark-slide,body.dark-slide .reveal{background:#081429}
 #mw-7-4-01 button{font:inherit;background:none;color:inherit;border:none;cursor:pointer;padding:0}
 #mw-7-4-01 input{flex:1;accent-color:var(--gold);height:44px;cursor:ew-resize}
 #mw-7-4-01 output{width:242px;font:38px KaTeX_Main,serif;color:var(--gold);text-align:center}
-#mw-7-4-01 .fr-story{position:absolute;inset:730px 70px auto;text-align:center;font-size:40px;line-height:1.55}
+#mw-7-4-01 .fr-story{position:absolute;inset:722px 70px auto;text-align:center;font-size:40px;line-height:1.55}
 #mw-7-4-01 .fr-story p:first-child{color:var(--gold);font-size:44px}
 #mw-7-4-01 .fr-mode p,#mw-7-4-01 .fr-story div,#mw-7-4-01[data-step="0"] .fr-key{display:none}
 #mw-7-4-01[data-step="0"] :is(.fr-story,.fr-mode)>:first-child,

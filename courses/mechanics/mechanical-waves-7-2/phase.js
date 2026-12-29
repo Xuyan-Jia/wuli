@@ -18,7 +18,7 @@ export function bindPhase(deck){
   function draw(){
     const n=Number(input.value),angle=tau*n/8,X=O+n*L/8;
     const x=cx+R*Math.sin(angle),y=cy-R*Math.cos(angle);
-    const part=['0','⅛ λ','¼ λ','⅜ λ','½ λ','⅝ λ','¾ λ','⅞ λ','λ'][n];
+    const part=['0','λ/8','λ/4','3λ/8','λ/2','5λ/8','3λ/4','7λ/8','λ'][n];
     const delta=['0','−π/4','−π/2','−3π/4','−π','−5π/4','−3π/2','−7π/4','−2π'][n];
     output.textContent='x = '+part+'　 Δφ = '+delta;
     input.setAttribute('aria-valuetext',output.textContent);

@@ -40,7 +40,7 @@ export function bindRegions(deck){
         label(node?'波节':'波腹',u,41,gold);
       }
       line(u,337,u,347,paper);
-      label(['−¾','−½','−¼','0','¼','½','¾'][j+3],u,386,marked?gold:paper,38);
+      label(['−3/4','−1/2','−1/4','0','1/4','1/2','3/4'][j+3],u,386,marked?gold:paper,38);
     }
     line(X(.75),Y,1429,Y,paper);label('x / λ',1474,210);
     c.shadowBlur=15;c.shadowColor='#ffe9aeaa';c.lineWidth=6;c.strokeStyle=paper;

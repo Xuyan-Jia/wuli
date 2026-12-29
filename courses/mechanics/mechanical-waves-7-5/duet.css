@@ -10,8 +10,8 @@
 #mw-7-5-02 :is(.duet-read,.duet-rule){position:absolute;top:171px;left:1094px;width:430px}
 #mw-7-5-02 .duet-read canvas{height:360px}
 #mw-7-5-02 h3{font-size:41px;color:var(--gold);line-height:1.5}
-#mw-7-5-02 .duet-rule{display:none;font-size:34px;line-height:1.5}
-#mw-7-5-02 .duet-rule p{font-size:38px;margin-top:5px}
+#mw-7-5-02 .duet-rule{display:none;font-size:40px;line-height:1.39}
+#mw-7-5-02 .duet-rule p{font-size:40px;margin-top:5px}
 #mw-7-5-02 .duet-rule p:before{content:"";display:inline-block;width:24px;height:3px;background:var(--sky);vertical-align:middle;margin-right:19px}
 #mw-7-5-02 .duet-rule div{margin-top:16px}
 #mw-7-5-02[data-step="2"] .duet-read,#mw-7-5-02[data-step="0"] .duet-view,#mw-7-5-02:not([data-step="2"]) .duet-shift{display:none}
@@ -20,8 +20,8 @@
 #mw-7-5-02 button{cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit}
 #mw-7-5-02 input{flex:1;min-width:150px;accent-color:var(--gold);height:42px;cursor:ew-resize}
 #mw-7-5-02 output{width:120px;font:35px KaTeX_Main,serif;color:var(--gold)}
-#mw-7-5-02 .duet-copy{position:absolute;inset:735px 40px auto;text-align:center;font-size:36px;line-height:1.57}
-#mw-7-5-02 .duet-copy p:first-child{color:var(--gold);font-size:39px}
+#mw-7-5-02 .duet-copy{position:absolute;inset:727px 40px auto;text-align:center;font-size:40px;line-height:1.48}
+#mw-7-5-02 .duet-copy p:first-child{color:var(--gold);font-size:40px}
 #mw-7-5-02 .duet-copy div{display:none}
 #mw-7-5-02[data-step="0"] .duet-copy div:first-child,#mw-7-5-02[data-step="1"] .duet-copy div:nth-child(2),#mw-7-5-02[data-step="2"] .duet-copy div:last-child{display:block}
 #mw-7-5-02[data-step="2"][data-map="amp"] .duet-tools :is(button:first-child,input,output){display:none}

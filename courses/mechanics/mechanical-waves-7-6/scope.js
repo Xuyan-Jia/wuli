@@ -11,7 +11,7 @@ export function bindScope(deck){
   function line(x,y,u,v,col,w=2){
     c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke();
   }
-  function label(s,x,y,col=white,size=31){
+  function label(s,x,y,col=white,size=34){
     c.font=size+'px KaTeX_Main,serif';c.fillStyle=col;c.textAlign='center';c.fillText(s,x,y);
   }
   function panel(spatial,x,t){
@@ -26,11 +26,11 @@ export function bindScope(deck){
       line(x0,Y(i),X(1),Y(i),i===0?'#adcad9':'#a7c7e52b');
       if(i%2===0)label(String(i).replace('-','−'),x0-48,Y(i)+9);
     }
-    label('y / A',x0-52,74,white,26);
+    label('y / A',x0-52,74,white,30);
     for(let j=0;j<=4;j++){
       const v=j/4;
       line(X(v),Y(-2),X(v),Y(2),'#a7c7e54f');
-      label((spatial?['−½','−¼','0','¼','½']:['0','¼','½','¾','1'])[j],X(v),248);
+      label((spatial?['−1/2','−1/4','0','1/4','1/2']:['0','1/4','1/2','3/4','1'])[j],X(v),248);
     }
     label(spatial?'x/λ':'t/T',X(1)+41,128);
     if(step===0){

@@ -13,8 +13,8 @@
 #mw-7-7-07 output{font:45px KaTeX_Main,serif;color:var(--amber)}
 #mw-7-7-07 button{color:var(--aqua);font:40px var(--r-main-font);border-bottom:2px solid currentColor;margin-top:22px}
 #mw-7-7-07 button:disabled{color:#becaca}
-#mw-7-7-07 .blood-foot{position:absolute;inset:685px 20px auto;text-align:center;font-size:41px;line-height:1.4}
-#mw-7-7-07 .blood-foot p+p{color:var(--amber);margin-top:14px}
+#mw-7-7-07 .blood-foot{position:absolute;inset:677px 20px auto;text-align:center;font-size:41px;line-height:1.4}
+#mw-7-7-07 .blood-foot p+p{color:var(--amber);margin-top:10px}
 #mw-7-7-07 :is(.blood-copy,.blood-foot)>div{display:none}
 #mw-7-7-07[data-step="0"] :is(.blood-copy,.blood-foot)>div:first-child,
 #mw-7-7-07[data-step="1"] :is(.blood-copy,.blood-foot)>div:nth-child(2),

@@ -18,8 +18,8 @@ export function bindDelay(deck){
   }
   function draw(){
     const n=Number(slider.value),shift=n*L/8,P=O+shift;
-    const part=['','⅛','¼','⅜','½','⅝','¾','⅞',''][n];
-    out.textContent='x = '+part+' λ'+(step?'　Δt = '+part+' T':'');
+    const part=s=>['',s+'/8',s+'/4','3'+s+'/8',s+'/2','5'+s+'/8','3'+s+'/4','7'+s+'/8',s][n];
+    out.textContent='x = '+part('λ')+(step?'　Δt = '+part('T'):'');
     slider.setAttribute('aria-valuetext',out.textContent);
     ctx.clearRect(0,0,1600,430);
     function y(base,x,offset){return base-amp*Math.sin(2*Math.PI*(x-O+offset)/L)}

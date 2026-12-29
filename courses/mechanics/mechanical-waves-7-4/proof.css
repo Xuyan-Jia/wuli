@@ -2,9 +2,9 @@
 #mw-7-4-05 header{position:absolute;inset:42px 78px auto;display:flex;justify-content:space-between;color:var(--ice);font:27px var(--r-main-font);letter-spacing:1px}
 #mw-7-4-05 h2{position:absolute;top:87px;left:74px;font-size:63px}
 #mw-7-4-05 canvas{position:absolute;top:168px;left:44px;width:1030px;height:540px;max-width:none;max-height:none;pointer-events:none}
-#mw-7-4-05 .proof-copy{position:absolute;top:192px;left:1092px;width:438px;text-align:left;font-size:36px;line-height:1.55}
+#mw-7-4-05 .proof-copy{position:absolute;top:192px;left:1092px;width:438px;text-align:left;font-size:40px;line-height:1.44}
 #mw-7-4-05 h3{font-size:45px;line-height:1.4;color:var(--sun)}
-#mw-7-4-05 .proof-copy p{margin-top:22px}
+#mw-7-4-05 .proof-copy p{margin-top:16px}
 #mw-7-4-05 .proof-copy p:last-child{font-size:40px;color:var(--sun)}
 #mw-7-4-05 .proof-copy div:last-child p:nth-child(2){color:var(--ice)}
 #mw-7-4-05 .proof-copy div:last-child p:nth-child(3){color:var(--sun)}
@@ -23,4 +23,4 @@
 #mw-7-4-05 button[aria-pressed="true"]{border-bottom:3px solid currentColor}
 #mw-7-4-05 input{flex:1;accent-color:var(--sun);height:42px;cursor:ew-resize}
 #mw-7-4-05 output{font:36px KaTeX_Main,serif;width:190px;color:var(--sun)}
-#mw-7-4-05 .proof-caption{position:absolute;inset:790px 52px auto;font-size:39px;line-height:1.45;text-align:center}
+#mw-7-4-05 .proof-caption{position:absolute;inset:790px 52px auto;font-size:40px;line-height:1.45;text-align:center}

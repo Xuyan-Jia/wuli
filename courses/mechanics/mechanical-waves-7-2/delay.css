@@ -11,7 +11,7 @@
 #mw-7-2-02 input {flex:1;accent-color:var(--gold);height:54px;cursor:ew-resize}
 #mw-7-2-02 button {background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0;border:0}
 #mw-7-2-02 button:hover {color:white}
-#mw-7-2-02 output {width:398px;text-align:left;white-space:nowrap;font:43px KaTeX_Main,serif;color:var(--gold)}
+#mw-7-2-02 output {width:485px;text-align:left;white-space:nowrap;font:43px KaTeX_Main,serif;color:var(--gold)}
 #mw-7-2-02 .dl-bottom {position:absolute;inset:732px 85px auto;border-top:1px solid #51818a;padding-top:20px;font-size:43px;line-height:1.5}
 #mw-7-2-02 strong {color:var(--gold)}
 #mw-7-2-02 .dl-bottom p {display:none}

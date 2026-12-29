@@ -32,7 +32,7 @@ export function bindJoint(deck){
     const incident=x=>Math.cos(a-x),reflected=x=>r*Math.cos(a+x);
     const sum=x=>incident(x)+reflected(x);
     const transmitted=x=>(1+r)*Math.cos(a-z*x);
-    readout.value=['固定端　 r = −1','Z₂ = 3Z₁　 r = −½','Z₂ = Z₁/3　 r = +½','Z₂ = Z₁　 r = 0'][step];
+    readout.value=['固定端　 r = −1','Z₂ = 3Z₁　 r = −1/2','Z₂ = Z₁/3　 r = +1/2','Z₂ = Z₁　 r = 0'][step];
     clock.value=n%100?(+(n/400).toFixed(4))+' T':['0','T/4','T/2','3T/4','T'][n/100];
     c.clearRect(0,0,1520,420);
     label('入射波 A →',180,53,blue);

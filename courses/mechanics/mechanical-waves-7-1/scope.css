@@ -21,7 +21,7 @@
 #mw-7-1-12 strong {color:var(--gold)}
 #mw-7-1-12 .os-tools {display:flex;align-items:center;gap:30px;font:40px/1.4 var(--r-main-font)}
 #mw-7-1-12 .os-tools input {flex:1;accent-color:var(--gold);cursor:ew-resize;height:54px}
-#mw-7-1-12 output {color:var(--gold);width:210px}
+#mw-7-1-12 output {color:var(--gold);width:254px}
 #mw-7-1-12 button {background:none;color:var(--ice);border:0;font:inherit;cursor:pointer;padding:0}
 #mw-7-1-12 button:hover {color:white}
 #mw-7-1-12[data-step="0"] h2:nth-of-type(1),#mw-7-1-12[data-step="0"] .os-lines>div:nth-child(1),

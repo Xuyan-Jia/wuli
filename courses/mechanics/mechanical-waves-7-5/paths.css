@@ -3,9 +3,9 @@
 #mw-7-5-03 h2{position:absolute;top:82px;left:75px;font-size:62px}
 #mw-7-5-03 canvas{position:absolute;max-width:none;max-height:none;pointer-events:none}
 #mw-7-5-03 .paths-scene{top:173px;left:55px;width:820px;height:480px}
-#mw-7-5-03 .paths-copy{position:absolute;top:192px;left:896px;width:654px;font-size:35px;line-height:1.55}
+#mw-7-5-03 .paths-copy{position:absolute;top:192px;left:896px;width:654px;font-size:40px;line-height:1.43}
 #mw-7-5-03 h3{font-size:42px;color:var(--sun)}
-#mw-7-5-03 .paths-copy p{margin-top:30px}
+#mw-7-5-03 .paths-copy p{margin-top:22px}
 #mw-7-5-03 .paths-copy div:nth-child(-n+2) p:nth-child(2){color:var(--ice)}
 #mw-7-5-03 .paths-copy div:nth-child(-n+2) p:nth-child(3){color:var(--fire)}
 #mw-7-5-03 .paths-copy div:nth-child(3) p:last-child{color:var(--sun)}
@@ -21,5 +21,5 @@
 #mw-7-5-03[data-step="1"] :is(.paths-copy,.paths-foot)>:nth-child(2),
 #mw-7-5-03[data-step="2"] :is(.paths-copy,.paths-foot)>:nth-child(3),
 #mw-7-5-03[data-step="3"] :is(.paths-copy,.paths-foot)>:last-child{display:block}
-#mw-7-5-03 .paths-foot{position:absolute;inset:722px 60px auto;text-align:center;font-size:37px;line-height:1.59}
+#mw-7-5-03 .paths-foot{position:absolute;inset:722px 60px auto;text-align:center;font-size:40px;line-height:1.49}
 #mw-7-5-03 .paths-foot p:first-child{font-size:42px;color:var(--sun)}

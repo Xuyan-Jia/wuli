@@ -13,10 +13,11 @@
 <link rel="stylesheet" href="./layer.css">
 <link rel="stylesheet" href="./proof.css">
 <link rel="stylesheet" href="./bend.css">
+<link rel="stylesheet" href="../mechanical-waves/projection.css">
 </head>
 <body class="dark-slide">
-<a class="back-home" href="../mechanical-waves/index.html#sections">← 返回章节</a>
-<div class="reveal"><div class="slides">
+<a class="back-home mw-return" title="返回章节" aria-label="返回章节" href="../mechanical-waves/index.html#sections">← 返回章节</a>
+<div class="reveal mw-stage"><div class="slides">
 <section id="mw-7-4-01" data-step="0" data-background-color="#081429">
 <header><span>§ 7.4　惠更斯原理</span><span>HUYGENS’ PRINCIPLE　 /　 均匀、各向同性介质</span></header>
 <h1>下一刻的波面在哪里？</h1>
@@ -52,9 +53,9 @@
 <h2>挡板背后的水面会动吗？</h2>
 <canvas width="1040" height="520" aria-label="平面水波从左向右通过单缝。两条虚线是缝边沿入射方向的延长线，观察点 P 位于虚线外。"></canvas>
 <div class="slit-copy">
-<div><h3>先作预测</h3><p>平面波从左侧入射。虚线沿入射方向延伸，标出缝口正对的区域。</p><p>如果波只沿直线前进，虚线外的 \(P\) 点会怎样？</p></div>
+<div><h3>先作预测</h3><p>平面波从左侧入射。两条虚线之间是缝口正对的区域。</p><p>若波沿直线传播，\(P\) 点会振动吗？</p></div>
 <div><h3>波的衍射</h3><p>波绕过障碍物的边缘，传入几何阴影区，这种现象称为衍射。</p><p>缝口中央的波峰近似平直，边缘的波峰向两侧弯曲。</p></div>
-<div><h3>缩小缝宽</h3><p>缝口各处发出的子波向不同方向传播，在缝后叠加。</p><p>缝宽与波长相当或更小时，水波向两侧散开得更明显。</p></div>
+<div><h3>缩小缝宽</h3><p>子波从缝口各处向外传播，在缝后叠加。</p><p>缝宽与波长相当或更小时，水波向两侧散开得更明显。</p></div>
 </div>
 <div class="slit-legend">金色小球表示 \(P\) 点的竖直位移（放大）</div>
 <div class="slit-controls"><button type="button">播放</button><output></output><input type="range" min="1" max="8" step="1" aria-label="缝宽与波长之比，以半个波长为单位"><button type="button">复位</button></div>
@@ -68,9 +69,9 @@
 <canvas width="2000" height="1080" aria-label="沿法线两侧标出入射角和反射角，折射角在下方从法线量起。彩色短线表示等相位波面，箭头表示传播方向。"></canvas>
 <div class="layer-key"><p>介质 1　\(u_1\)</p><p>介质 2　\(u_2\)</p></div>
 <div class="layer-copy">
-<div><h3>入射波</h3><p>箭头垂直于波面，指向波传播的方向。</p><p>过入射点作界面的法线。入射方向与法线的夹角叫入射角 \(i\)。</p></div>
+<div><h3>入射波</h3><p>箭头垂直于波面，指向波传播的方向。</p><p>过入射点作法线。入射方向与法线的夹角叫入射角 \(i\)。</p></div>
 <div><h3>反射波</h3><p>一部分波返回原介质，传播方向与法线的夹角叫反射角 \(i'\)。</p><p>反射波与入射波的波速、频率相同，波长也相同。</p></div>
-<div><h3>折射波</h3><p>另一部分波进入介质 2，传播方向与法线的夹角叫折射角 \(r\)。</p><p>频率不变，波长随波速成比例变化。</p><p>\(\displaystyle \frac{\lambda_2}{\lambda_1}=\frac{u_2}{u_1}\)</p></div>
+<div><h3>折射波</h3><p>波进入介质 2 后，传播方向与法线的夹角叫折射角 \(r\)。</p><p>频率不变，波长随波速成比例变化。</p><p>\(\displaystyle \frac{\lambda_2}{\lambda_1}=\frac{u_2}{u_1}\)</p></div>
 </div>
 <div class="layer-controls"><button type="button">播放</button><span>\(i=40^\circ\)</span><span>\(u_2/u_1=\)</span><output></output><input type="range" min="50" max="120" step="5" value="65" aria-label="第二种介质与第一种介质的波速比，百分数"><button type="button">复位</button></div>
 <div class="layer-caption"><p>入射角从法线量起。图中波面与界面的锐角是多少？</p><p>比较法线两侧的波面间距。入射角和反射角有什么关系？</p><p>调节滑块。当波速比从 0.65 增大到 1，再增大到 1.20，折射波怎样偏转？</p></div>
@@ -84,7 +85,7 @@
 <div class="proof-copy">
 <div><h3>谁先到达界面？</h3><p>入射波面 \(AB\) 刚到达 \(A\) 时，\(B\) 还在界面上方。</p><p>沿传播方向从 \(B\) 作射线，与界面交于 \(C\)。</p><p>\(AB\perp BC\)</p></div>
 <div><h3>同一段时间</h3><p>入射波从 \(B\) 传到 \(C\) 需要 \(\Delta t\)。这段时间里，\(A\) 发出的子波也在原介质中传播。</p><p>到达 \(C\) 时，子波半径为</p><p>\(R_A=u_1\Delta t=BC\)</p></div>
-<div><h3>找出反射波面</h3><p>过 \(C\) 作各子波的公切线，最大圆弧的切点为 \(D\)。</p><p>\(CD\) 是反射波面。反射波沿 \(AD\) 方向传播。</p><p>\(AD\perp CD\)</p></div>
+<div><h3>找出反射波面</h3><p>过 \(C\) 作子波公切线，与最大圆弧相切于 \(D\)。</p><p>\(CD\) 是反射波面。反射波沿 \(AD\) 方向传播。</p><p>\(AD\perp CD\)</p></div>
 <div><h3>共用斜边 \(AC\)</h3><p>\(\displaystyle \sin i=\frac{BC}{AC}\)</p><p>\(\displaystyle \sin i'=\frac{AD}{AC}\)</p><p>\(BC=AD=u_1\Delta t\)</p><p>\(\displaystyle i'=i\)</p></div>
 </div>
 <div class="proof-time"><button type="button">重演</button><input type="range" min="0" max="100" value="100" aria-label="已用时间占总时间的百分比"><output></output></div>
@@ -101,12 +102,12 @@
 <div class="bend-copy">
 <div><h3>从 \(A\) 点开始计时</h3><p>入射波面 \(AC\) 刚到达界面。沿传播方向从 \(C\) 作射线，与界面交于 \(B\)。</p><p>入射波从 \(C\) 传到 \(B\) 所需的时间为</p><p>\(\displaystyle \Delta t=\frac{CB}{u_1}\)</p></div>
 <div><h3>同一段时间，两段路程</h3><p>入射波在介质 1 中前进，子波在介质 2 中扩展。</p><p>经过 \(\Delta t\)，两者分别走过</p><p>\(CB=u_1\Delta t\)</p><p>\(R_A=u_2\Delta t\)</p></div>
-<div><h3>作折射波面</h3><p>过 \(B\) 作各子波的公切线，最大圆弧的切点为 \(D\)。</p><p>\(BD\) 是折射波面。折射波沿半径 \(AD\) 的方向传播。</p><p>\(AD\perp BD\)</p><p>\(AD=u_2\Delta t\)</p></div>
+<div><h3>作折射波面</h3><p>过 \(B\) 作子波公切线，与最大圆弧相切于 \(D\)。</p><p>\(BD\) 是折射波面。折射波沿半径 \(AD\) 的方向传播。</p><p>\(AD\perp BD\)</p><p>\(AD=u_2\Delta t\)</p></div>
 <div><h3>消去共同的时间</h3><p>\(\displaystyle \sin i=\frac{CB}{AB}\)</p><p>\(\displaystyle \sin r=\frac{AD}{AB}\)</p><p>\(\displaystyle \frac{\sin i}{\sin r}=\frac{CB}{AD}=\frac{u_1}{u_2}\)</p></div>
 </div>
 <div class="bend-time"><button type="button">重演</button><input type="range" min="0" max="100" value="100" aria-label="经过时间占总时间的百分比"><output></output></div>
 <div class="bend-ratios"><span>\(u_2/u_1\)</span><button type="button" aria-pressed="true">0.65</button><button type="button" aria-pressed="false">1.00</button><button type="button" aria-pressed="false">1.25</button><output></output></div>
-<div class="bend-caption"><p>若 \(u_2 \lt u_1\)，经过同一段时间，子波半径比 \(CB\) 长还是短？</p><p>这里 \(u_2=0.65\,u_1\)，子波半径只有入射波前进距离的 \(65\%\)。</p><p>波面与传播方向垂直，界面与法线垂直，所以 \(\angle CAB=i\)，\(\angle DBA=r\)。</p><p>固定入射角，改变波速比。折射方向什么时候靠近法线，什么时候远离法线？</p></div>
+<div class="bend-caption"><p>若 \(u_2 \lt u_1\)，经过同一段时间，子波半径比 \(CB\) 长还是短？</p><p>这里 \(u_2=0.65\,u_1\)，子波半径只有入射波前进距离的 \(65\%\)。</p><p>波面与传播方向垂直，界面与法线垂直，所以 \(\angle CAB=i\)，\(\angle DBA=r\)。</p><p>固定入射角，改变波速比。折射波何时偏向法线，何时偏离法线？</p></div>
 <div hidden><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
 <aside class="notes">精简版第 65 页。按本页讲义重新标点，AB 在界面上，AC 和 BD 为两个波面。取斜入射，i 为 32°，只画同一波型的透射分量。两个介质中的 u 均为对应频率的相速度。第二步重演，标出先到 A 的子波和后续子波，注意同一时间内 CB 与子波半径不再相等。第三步找切点。最后两式相除先消去 AB，再消去 Δt。波速比小于、等于、大于 1 时，折射角依次小于、等于、大于入射角。讲义中的折射率形式可由 n=c/u 得到 sin i / sin r = n₂/n₁，注意次序。正入射时使用 u₂ sin i = u₁ sin r，避免 0/0。若 u₂ sin i 大于 u₁，则没有实数折射角，图中的预设均不触及该范围。</aside>
 </section>

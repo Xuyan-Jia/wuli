@@ -2,9 +2,9 @@
 #mw-7-7-10 header{position:absolute;inset:39px 78px auto;display:flex;justify-content:space-between;color:var(--aqua);font:27px var(--r-main-font);letter-spacing:1px}
 #mw-7-7-10 h2{position:absolute;left:74px;top:82px;font-size:62px;letter-spacing:2px}
 #mw-7-7-10 canvas{position:absolute;left:50px;top:176px;width:900px;height:560px;max-width:none;max-height:none;pointer-events:none;background:radial-gradient(ellipse at 59% 50%,#164854,#091e29 75%)}
-#mw-7-7-10 .mach-copy{position:absolute;left:1000px;right:60px;top:446px;transform:translateY(-50%);font-size:38px;line-height:1.58}
+#mw-7-7-10 .mach-copy{position:absolute;left:1000px;right:60px;top:446px;transform:translateY(-50%);font-size:40px;line-height:1.58}
 #mw-7-7-10 h3{font:500 46px var(--r-main-font);color:var(--aqua)}
-#mw-7-7-10 p{margin-top:26px}
+#mw-7-7-10 p{margin-top:26px;text-wrap:balance}
 #mw-7-7-10 p:nth-child(3){color:var(--amber)}
 #mw-7-7-10 .mach-bar{position:absolute;inset:763px 0 auto;display:flex;align-items:center;justify-content:center;gap:24px;font:35px var(--r-main-font);color:var(--aqua)}
 #mw-7-7-10 output{color:var(--amber)}

@@ -6,6 +6,7 @@
 #mw-7-5-05 h3{font-size:42px;color:var(--sun)}
 #mw-7-5-05 p{margin-top:26px}
 #mw-7-5-05 p:last-child{color:var(--ice)}
+#mw-7-5-05 .fr-copy>div:last-child p:last-child{margin-top:16px;text-align:center}
 #mw-7-5-05 .fr-tools{position:absolute;left:100px;top:670px;display:flex;align-items:center;gap:52px;color:var(--ice);font:38px var(--r-main-font)}
 #mw-7-5-05 label{display:flex;align-items:center;gap:26px}
 #mw-7-5-05 input{width:560px;accent-color:var(--sun);height:44px;cursor:ew-resize}

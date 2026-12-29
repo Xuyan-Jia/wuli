@@ -1,0 +1,28 @@
+/* The chapter uses a 1600 × 900 stage. Keep its top-left heading clear
+   of the chapter link without touching the shared navigation component. */
+@media screen and (min-width: 601px) and (pointer: fine), screen and (min-width: 1101px) {
+  .back-home.mw-return {top:3px;left:6px;padding:4px 8px}
+}
+@media screen and (min-width:601px) and (max-width:1550px) and (pointer:fine),
+       screen and (min-width:1101px) and (max-width:1550px) {
+  .back-home.mw-return {left:3px;font-size:0;padding:0;text-align:center;width:min(4vw,40px)}
+  .back-home.mw-return::before {content:"←";font:22px/34px system-ui,sans-serif}
+}
+
+/* At 16:9 the floating controls can cover the last line. Leave only the
+   extra space needed below the artwork, retaining the stage aspect ratio.
+   Wide touch screens already have controls in the side gutters. */
+@media screen and (max-height:899px) {
+  .mw-stage {--mw-clear:calc(54px - 3vh)}
+  .mw-stage:has(~ .presentation-toolbar) {
+    max-height:calc(var(--phone-h,100vh) - var(--mw-clear));
+    max-width:calc((var(--phone-h,100vh) - var(--mw-clear)) * 16 / 9);
+    margin-top:calc(var(--mw-clear) / -2);
+  }
+}
+@media screen and (min-width:1101px), screen and (min-width:601px) and (pointer:fine) {
+  :fullscreen .mw-stage {--mw-clear:0px}
+}
+@media screen and (pointer:coarse) and (max-width:1100px) and (min-aspect-ratio:2/1) {
+  .mw-stage {--mw-clear:0px}
+}

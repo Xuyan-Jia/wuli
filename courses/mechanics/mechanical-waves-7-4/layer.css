@@ -3,7 +3,7 @@
 #mw-7-4-04 h2{position:absolute;top:85px;left:74px;font-size:59px}
 #mw-7-4-04 canvas{position:absolute;top:168px;left:75px;width:1000px;height:540px;max-width:none;max-height:none;pointer-events:none}
 #mw-7-4-04 .layer-key{position:absolute;top:368px;left:95px;text-align:left;font:30px/70px var(--r-main-font)}
-#mw-7-4-04 .layer-copy{position:absolute;top:186px;left:1123px;width:406px;font-size:36px;line-height:1.5;text-align:left}
+#mw-7-4-04 .layer-copy{position:absolute;top:186px;left:1103px;width:430px;font-size:40px;line-height:1.43;text-align:left}
 #mw-7-4-04 h3{font-size:49px;color:var(--ice);line-height:1.4}
 #mw-7-4-04 .layer-copy p{margin:21px 0 0}
 #mw-7-4-04 .layer-copy div:nth-child(2) h3{color:var(--sun)}
@@ -18,7 +18,7 @@
 #mw-7-4-04 input{flex:1;height:42px;accent-color:var(--lilac);cursor:ew-resize}
 #mw-7-4-04 input:disabled{visibility:hidden}
 #mw-7-4-04 output{font:35px KaTeX_Main,serif;color:#fff8ec}
-#mw-7-4-04 .layer-caption{position:absolute;inset:792px 65px auto;text-align:center;font-size:39px;line-height:1.4}
+#mw-7-4-04 .layer-caption{position:absolute;inset:792px 65px auto;text-align:center;font-size:40px;line-height:1.4}
 #mw-7-4-04 .layer-controls>span{white-space:nowrap;color:#fff8ec;font-size:30px}
 #mw-7-4-04 .layer-controls>span:last-of-type,#mw-7-4-04 output{display:none}
 #mw-7-4-04[data-step="2"] .layer-controls>span:last-of-type,#mw-7-4-04[data-step="2"] output{display:block}
