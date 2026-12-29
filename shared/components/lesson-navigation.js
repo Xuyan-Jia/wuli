@@ -92,6 +92,7 @@ async function prepareDeck(deck,firstFrame){
 }
 
 export function lessonNavigation(deck,sync,firstFrame){
+    document.querySelector('.reveal').classList.add('wuli-player');
     deck.on('slidechanged',sync);
     sync();
     prepareDeck(deck,firstFrame).catch(error=>{

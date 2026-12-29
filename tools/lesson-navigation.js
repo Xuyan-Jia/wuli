@@ -1,6 +1,36 @@
 import {readFileSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 
+// Identify only the owner's guarded, synchronous reset function. Insert a
+// second way to enter that function, never a simulated slide/fragment event.
+function painter(code,ast,name){
+    const declarations=[];
+    function visit(node){
+        if(node?.type==='FunctionDeclaration' && node.id?.name===name)declarations.push(node);
+        if(!node?.type)return;
+        for(const child of Object.values(node)){
+            if(Array.isArray(child))child.forEach(visit);
+            else if(child?.type)visit(child);
+        }
+    }
+    visit(ast);
+    if(declarations.length!==1)return;
+    const fn=declarations[0];
+    if(fn.params.length || fn.async || fn.generator)return;
+    const body=code.slice(fn.body.start,fn.body.end);
+    if(/requestAnimationFrame|setInterval|setTimeout|deck\.slide\(|\.play\(/.test(body))return;
+    for(const item of fn.body.body){
+        if(item.type!=='IfStatement')continue;
+        const {start,end}=item.test;
+        const m=/^deck\.getCurrentSlide\(\)\s*!==\s*(\w+)$/.exec(code.slice(start,end));
+        if(!m)continue;
+        const head=code.slice(fn.start,fn.body.start);
+        if(!head.includes('()'))return;
+        return code.slice(0,fn.start)+head.replace('()','(wuliPreview)')+
+            code.slice(fn.body.start,end)+' && wuliPreview!=='+m[1]+code.slice(end);
+    }
+}
+
 // Lesson modules register one sync function for Reveal's three navigation
 // events. Only specialize that exact idiom when the owner is unambiguous.
 // Global listeners (toolbar, editor, lifecycle hooks) stay on the original API.
@@ -39,18 +69,9 @@ export function stepEvents(book){
             // Leave callbacks with arguments, timers or navigation alone.
             const call=/deck\.onSlide\("[\w-]+",\w+,\s*(\w+)\)/;
             const name=call.exec(result)?.[1];
-            if(name && !result.includes('wuliPreview')){
-                const declaration='function '+name+'()';
-                const start=result.indexOf(declaration);
-                const end=result.indexOf('deck.onSlide(',start);
-                const body=result.slice(start,end);
-                const guard=/if\s*\(\s*deck\.getCurrentSlide\(\)\s*!==\s*(\w+)\s*\)/;
-                if(start>=0 && end>start && result.lastIndexOf(declaration)===start &&
-                    guard.test(body.slice(0,220)) && !/requestAnimationFrame|setInterval|setTimeout|deck\.slide\(|\.play\(/.test(body)){
-                    const warm=body.replace(declaration,'function '+name+'(wuliPreview)')
-                        .replace(guard,'if(deck.getCurrentSlide()!==$1 && wuliPreview!==$1)');
-                    result=result.slice(0,start)+warm+result.slice(end).replace(call,m=>m.slice(0,-1)+',true)');
-                }
+            if(name && !result.includes('wuliPreview') && this.parse){
+                const warm=painter(result,this.parse(result),name);
+                if(warm)result=warm.replace(call,m=>m.slice(0,-1)+',true)');
             }
             return {code:result,map:null};
         }
