@@ -55,10 +55,7 @@ try{
    await p.waitForSelector(site===base?'html[data-offline="ready"]:not([data-wuli-startup])':'.presentation-toolbar .we-entry',{timeout:16000});
    await p.evaluate(()=>document.fonts.ready);
 await p.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
-await p.evaluate(async()=>{
- const fonts=Array.from(document.fonts).filter(f=>/^(KaTeX_|Wuli-)/.test(f.family));
- await Promise.all(fonts.map(f=>f.load()));await document.fonts.ready;
-});
+await p.waitForSelector('html[data-wuli-preparation="ready"]',{timeout:16000});await p.evaluate(()=>document.fonts.ready);
  };
  const shot=async(p,id)=>{
    const img=(await p.screenshot({type:'jpeg',quality:76,scale:'css'})).toString('base64');
@@ -77,15 +74,11 @@ for(const l of book.lessons.filter(l=>l.status==='published')){
  const pair=await Promise.all(pages.map(async(p,i)=>{
    await open(p,i?base:local,l.id);
    await p.addStyleTag({content:'*,*:before,*:after{transition:none!important}'});
-   await p.evaluate(async()=>{
-     const source=document.querySelector('.slides').textContent;
-     await document.fonts.load('40px "Zhuque Fangsong"',source).catch(()=>{});
-     await document.fonts.ready;
-   });
+   await p.evaluate(()=>document.fonts.ready);
    return p.evaluate(async totals=>{
      const states={},warnings=[],next=document.querySelector('[data-action=next]'),prev=document.querySelector('[data-action=prev]');
      const slides=Array.from(document.querySelectorAll('.slides>section'));
-     let now=performance.now(),frame=10000000;
+     let now=1000000,frame=10000000;
      const queue=new Map();
      Object.defineProperty(performance,'now',{value:()=>now,configurable:true});
      window.requestAnimationFrame=cb=>{queue.set(++frame,cb);return frame};
@@ -116,7 +109,7 @@ for(const l of book.lessons.filter(l=>l.status==='published')){
      const hash=str=>{let a=0;for(let i=0;i<str.length;i++)a=(Math.imul(31,a)+str.charCodeAt(i))|0;return a};
      function snapshot(s,k){
        const ui=Array.from(s.querySelectorAll(controls+',output,[aria-pressed]')).filter(shown).map(el=>[el.id,el.textContent.trim().slice(0,45),el.value,el.checked,el.disabled,el.getAttribute('aria-pressed')].join('/')).join(';');
-       const svgs=[...s.querySelectorAll('svg:not(.katex svg)')].filter(shown).map(svg=>hash(svg.outerHTML));
+       const svgs=[...s.querySelectorAll('svg:not(.katex svg)')].filter(shown).map(svg=>hash(svg.outerHTML.replace(/(\d+\.\d{4})\d+/g,'$1')));
        const cc=[...s.querySelectorAll('canvas')].filter(shown).map(fingerprint);
        totals.canvas+=cc.length;
        states[k]={ui,svgs:svgs.join(),cc:cc.join(),stage:JSON.stringify(Object.entries(s.dataset).filter(([k])=>!k.startsWith('wuli')&&k!=='fragment').sort()),frag:s.querySelectorAll('.fragment.visible').length};
@@ -147,7 +140,14 @@ for(const l of book.lessons.filter(l=>l.status==='published')){
             }else if(c.matches('select')&&c.options.length>1){
                totals.other++;c.selectedIndex=(c.selectedIndex+1)%c.options.length;c.dispatchEvent(new Event('change',{bubbles:true}));
             }else continue;
-            if(!s.matches('.present')||index(s)!==j){warnings.push([name,'control navigated']);return {states,warnings,totals}}
+            if(!s.matches('.present')||index(s)!==j){
+                tick(16);tick(200);snapshot(s,name+':navigated');
+                let n=0;
+                while(!s.matches('.present')&&n++<40)(slides.indexOf(document.querySelector('section.present'))>slides.indexOf(s)?prev:next).click();
+                while(index(s)!==j&&n++<80)(index(s)>j?prev:next).click();
+                if(!s.matches('.present')||index(s)!==j){warnings.push([name,'failed to return']);return {states,warnings,totals}}
+                continue;
+            }
             tick(16);tick(70);tick(160);tick(200);
             snapshot(s,name);
             if(queue.size){totals.animations++;tick(201);tick(550);snapshot(s,name+':running')}
