@@ -183,15 +183,24 @@ try{
         await busy.waitForSelector('html[data-offline="ready"][data-wuli-preparation="ready"]');
         assert.equal(await busy.locator('.present#mv-6-1-03').getAttribute('data-stage'),'1');
         assert.equal(await busy.locator('#fl-phase').inputValue(),'135');
-        // A structural change must invalidate even a same-task indexed query.
+        // A structural change must also invalidate the plan before the next click.
         assert(await busy.evaluate(()=>{
             const root=document.querySelector('.reveal'), selector='.slides>section';
             const before=root.querySelectorAll(selector).length;
             const extra=document.createElement('section');
             root.querySelector('.slides').append(extra);
             const after=root.querySelectorAll(selector).length;
+            const active=root.querySelector('section.present');
+            const fragment=document.createElement('i');
+            fragment.className='fragment';
+            fragment.dataset.fragmentIndex='3';
+            active.append(fragment);
+            const next=document.querySelector('[data-action=next]');
+            for(let n=0;n<3;n++)next.click();
+            const visible=fragment.classList.contains('visible');
+            fragment.remove();
             extra.remove();
-            return after===before+1 && root.querySelectorAll(selector).length===before;
+            return visible && after===before+1 && root.querySelectorAll(selector).length===before;
         }));
         await busy.close();
         await phone.goto(base+vibration.path);
@@ -212,6 +221,14 @@ try{
         await phone.context().setOffline(true);
         try{
             const forward=phone.locator('[data-action=next]');
+            // Distinguish an indexed turn from a silent fallback to Reveal's
+            // full-deck navigation without depending on runner speed.
+            await phone.evaluate(()=>{
+                const last=document.querySelector('.slides>section:last-of-type');
+                window.unrelatedChanges=0;
+                new MutationObserver(records=>window.unrelatedChanges+=records.length)
+                    .observe(last,{attributes:true,attributeFilter:['class','hidden','aria-hidden','style']});
+            });
             for(let n=1;n<=7;n++){
                 const slide=phone.locator('#mv-6-1-0'+n+'.present');
                 await slide.waitFor();
@@ -250,6 +267,26 @@ try{
                 }
                 if(n<7)await forward.tap();
             }
+            assert.equal(await phone.evaluate(()=>window.unrelatedChanges),0,'rewrote a distant slide');
+            await phone.locator('.page-jump').fill('3');
+            await phone.locator('.page-jump').press('Enter');
+            await phone.waitForSelector('#mv-6-1-03.present[data-stage="0"]');
+            await phone.locator('[data-action=prev]').tap();
+            await phone.waitForSelector('#mv-6-1-02.present');
+            assert(await phone.evaluate(()=>{
+                const page=document.querySelector('.slides>section.present');
+                const groups=page.querySelectorAll('.fragment');
+                return page.querySelectorAll('.fragment.visible').length===groups.length &&
+                    groups[groups.length-1].classList.contains('current-fragment') &&
+                    !page.hidden && !page.hasAttribute('aria-hidden') &&
+                    document.querySelectorAll('.slide-background.present').length===1;
+            }));
+            await forward.tap();
+            await phone.waitForSelector('#mv-6-1-03.present[data-stage="0"]');
+            await phone.keyboard.press('ArrowRight');
+            await phone.waitForSelector('#mv-6-1-03.present[data-stage="1"]');
+            await forward.tap();
+            await phone.waitForSelector('#mv-6-1-03.present[data-stage="2"]');
         }finally{await phone.context().setOffline(false)}
         console.log('§6.1 mobile offline navigation and oscillator passed');
     }
