@@ -91,10 +91,10 @@ async function prepareDeck(deck,firstFrame){
     return complete;
 }
 
-export function lessonNavigation(deck,sync,firstFrame){
+export function lessonNavigation(deck,sync,firstFrame,engine){
     const root=document.querySelector('.reveal');
     root.classList.add('wuli-player');
-    if(root.classList.contains('instant-navigation'))indexSlides(root);
+    if(engine)indexTurns(deck,engine,root);
     deck.on('slidechanged',sync);
     sync();
     prepareDeck(deck,firstFrame).catch(error=>{
@@ -106,32 +106,49 @@ export function lessonNavigation(deck,sync,firstFrame){
     });
 }
 
-// These published decks have one fixed, flat list of sections. Reveal
-// asks the deck root for it many times per turn, walking every formula,
-// chart and SVG. Reuse the native NodeLists only on that root. Leave
-// dynamic fragment, controls and content queries with the browser.
-function indexSlides(root){
-    const stage=root.querySelector('.slides');
-    const query=root.querySelectorAll;
-    if(!stage || stage.querySelector('section section') || root.querySelectorAll('.slides').length!==1)return;
-    const pages=query.call(root,'.slides>section');
-    const empty=query.call(root,'.slides>section>section');
-    const index=new Map([
-        ['.slides>section',pages],['.slides section',pages],
-        ['.slides>section>section',empty],['.slides>section.present>section',empty]
-    ]);
-    // A structural edit invalidates this optimization. Do not cache a
-    // mutable or nested deck, even when an edit and a query share a task.
+// Only the mobile, fixed-stage classroom player uses this plan. Keep Reveal
+// in charge of content, events, URL, accessibility and the current index.
+// Jumps, keyboard, overview and unsupported decks keep native navigation.
+function indexTurns(deck,engine,root){
+    const stage=deck.getSlidesElement(),config=deck.getConfig();
+    console.log("ENGINE",JSON.stringify([!!engine.fragments?.update,!!engine.location?.writeURL,!!engine.backgrounds?.bubbleSlideContrastClassToElement,!!deck.setCurrentScrollPage,config.rtl,config.loop,config.autoSlide,config.fragments,config.fragmentInURL,config.controls,config.progress,config.slideNumber,config.showNotes,config.transition,config.backgroundTransition,stage.querySelector('section section,section[data-state],[data-auto-animate],.fragment.disabled,[data-src],iframe,video,audio,[data-background],[data-background-image],[data-background-video],[data-background-iframe],.r-fit-text')?.outerHTML.slice(0,80)]));
+    if(!engine.fragments?.update || !engine.location?.writeURL ||
+        !engine.backgrounds?.bubbleSlideContrastClassToElement || !deck.setCurrentScrollPage ||
+        config.rtl || config.loop || config.autoSlide || !config.fragments ||
+        config.controls || config.progress || config.slideNumber || config.showNotes ||
+        config.transition!=='none' || config.backgroundTransition!=='none' ||
+        stage.querySelector('section section,section[data-state],[data-auto-animate],.fragment.disabled,'+
+            '[data-src],iframe,video,audio,[data-background],[data-background-image],'+
+            '[data-background-video],[data-background-iframe],.r-fit-text'))return;
+
+    const pages=deck.getSlides().map((slide,h)=>{
+        const groups=[];
+        for(const el of slide.querySelectorAll('.fragment')){
+            const i=Number(el.dataset.fragmentIndex);
+            if(!Number.isInteger(i) || i<0)return null;
+            (groups[i]??=[]).push(el);
+        }
+        const background=deck.getSlideBackground(slide);
+        return background && {slide,h,groups,background};
+    });
+    console.log("ENGINE",JSON.stringify(pages.map(p=>!!p)));if(pages.some(page=>!page))return;root.dataset.fast='yes';
+    const bySlide=new Map(pages.map(page=>[page.slide,page]));
+    const {next,prev}=deck;
+
+    // A live edit that changes the sequence invalidates the entire plan.
+    // Drain pending mutations too, including edits in this very JS task.
+    let valid=true;
     const observer=new MutationObserver(check);
     function check(records){
         for(const record of records){
             for(const nodes of [record.addedNodes,record.removedNodes]){
                 for(const node of nodes){
                     if(node.nodeType!==1)continue;
-                    if(node===stage || node.matches('section,.slides') || node.querySelector('section,.slides')){
+                    if(node.matches('section,.slides,.fragment') || node.querySelector('section,.slides,.fragment')){
+                        root.dataset.fast='invalid';valid=false;
                         observer.disconnect();
-                        index.clear();
-                        delete root.querySelectorAll;
+                        deck.next=next;
+                        deck.prev=prev;
                         return;
                     }
                 }
@@ -139,11 +156,55 @@ function indexSlides(root){
         }
     }
     observer.observe(root,{childList:true,subtree:true});
-    root.querySelectorAll=function(selector){
-        if(this===root && index.has(selector)){
-            check(observer.takeRecords());
-            if(index.has(selector))return index.get(selector);
+    function turn(direction){
+        check(observer.takeRecords());
+        if(!valid || deck.isOverview() || deck.isPaused() || deck.isScrollView() || deck.isPrintView())return false;
+        const current=bySlide.get(deck.getCurrentSlide());
+        if(!current)return false;
+        const {slide,h,groups,background}=current;
+        const i=Number(slide.dataset.fragment??-1),j=i+direction;
+        if(j>=-1 && j<groups.length){
+            // Only these two groups can change. Reveal handles current-fragment,
+            // visible, data-fragment, grouped events and the live announcement.
+            engine.fragments.update(j,(groups[i]||[]).concat(groups[j]||[]),slide);
+            if(config.fragmentInURL)engine.location.writeURL();
+            return true;
         }
-        return query.call(this,selector);
-    };
+        const target=pages[h+direction];
+        if(!target)return true;
+        const before=deck.dispatchEvent({type:'beforeslidechange',data:{indexh:target.h,indexv:0}});
+        if(before.defaultPrevented)return true;
+
+        const past=direction>0?'past':'future',future=direction>0?'future':'past';
+        for(const el of groups[i]||[])el.classList.remove('current-fragment');
+        slide.classList.replace('present',past);
+        slide.hidden=true;
+        slide.setAttribute('aria-hidden','true');
+        slide.style.display='none';
+        background.classList.replace('present',past);
+        background.style.display='none';
+
+        const dest=target.slide,bg=target.background;
+        dest.classList.replace(future,'present');
+        dest.hidden=false;
+        dest.removeAttribute('aria-hidden');
+        dest.style.display=config.display;
+        bg.classList.replace(future,'present');
+        bg.style.display='block';
+        engine.backgrounds.previousBackground=bg;
+        engine.backgrounds.bubbleSlideContrastClassToElement(dest,root);
+        deck.dispatchEvent({target:dest,type:'visible',bubbles:false});
+        if(target.groups.length){
+            const at=direction>0?-1:target.groups.length-1;
+            dest.dataset.fragment=String(at);
+            for(const el of target.groups[at]||[])el.classList.add('current-fragment');
+        }
+        // Reveal's single-page commit updates real internal indices, stops the
+        // old page, announces the new page and emits one slidechanged event.
+        deck.setCurrentScrollPage(dest,target.h,0);
+        engine.location.writeURL();
+        return true;
+    }
+    deck.next=options=>{if(options || !turn(1))return next(options)};
+    deck.prev=options=>{if(options || !turn(-1))return prev(options)};
 }

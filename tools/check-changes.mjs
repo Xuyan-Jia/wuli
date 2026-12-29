@@ -44,25 +44,19 @@ const base='http://127.0.0.1:'+server.address().port+prefix;
 let browser;
 try{
     browser=await launch();
+{
+const p=await browser.newPage({hasTouch:true,isMobile:true,deviceScaleFactor:2.5,viewport:{width:820,height:368}});
+p.on('pageerror',err=>{bad.push(String(err));console.log('PAGEERR',String(err),p.url())});p.on('requestfailed',req=>console.log('REQFAIL',req.url(),req.failure()?.errorText));p.on('console',msg=>{if(msg.text().startsWith('ACTIVE') || msg.text().startsWith('ENGINE'))console.log(msg.text());if((msg.type()==='warning'||msg.type()==='error')&&!msg.text().includes("LaTeX"))console.log("WARNING",msg.text().slice(0,200),msg.location().url)});
+for(const lesson of book.lessons.filter(l=>['vibrations-6-1','kinematics-1-1','thermodynamics-8-9','momentum-4-3'].includes(l.id))){
+ console.log('OPEN',lesson.id);await p.goto(base+lesson.path);
+ await p.waitForSelector('html[data-offline="ready"]:not([data-wuli-startup])',{timeout:15000});
+ await p.evaluate(()=>document.fonts.ready);await p.context().setOffline(true);
+ console.log('READY',lesson.id,JSON.stringify(await p.evaluate(()=>{
+  let s=[...document.querySelectorAll('.slides>section')];return [document.documentElement.dataset.wuliPreparation,s.length,s.filter(el=>el.offsetWidth>0).length,s.filter(el=>el.dataset.prepaint).length,Math.round(performance.now()),document.querySelectorAll('[data-wuli-panel]').length,document.querySelectorAll('#mv-6-1-03.fl-ready .fl-text').length,document.querySelector('.slides>section.present')?.id,window.violations]
+ })));
 
-
-for(const file of ['js/index.js','js/reveal.js','js/controllers/fragments.js','js/controllers/location.js','js/controllers/backgrounds.js','js/controllers/slidecontent.js','js/config.js','package.json']){
- const raw=await readFile('node_modules/reveal.js/'+file,'utf8').catch(()=>'');
- let src=raw.replace(/\/\*[^]*?\*\//g,'').replace(/^[\t ]*\/\/.*\n/gm,'\n').replace(/\n\s*\n/g,'\n').replace(/\t/g,' ');
- for(const [i,line] of src.split('\n').entries())console.log('R '+file+' '+line.trimEnd());
+ console.log("ACTIVE",lesson.id,await p.evaluate(()=>document.querySelector('.reveal').dataset.fast));await p.context().setOffline(false);
 }
-const p=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:820,height:368}});
-for(const l of book.lessons.filter(l=>l.status==='published')){
-  await p.goto(base+l.path);
-  await p.waitForSelector('.reveal.ready .slides>section.present');
-  const report=await p.evaluate(()=>{
-    let slides=[...document.querySelectorAll('.slides>section')];
-    return [document.querySelector('.reveal').className,slides.length,document.querySelectorAll('.backgrounds>.slide-background').length,
-    [...new Set(slides.flatMap(s=>[...s.attributes].map(a=>a.name)))].filter(k=>/^(data-(?:background|state|auto|visibility|transition)|hidden)/.test(k)),
-    document.querySelectorAll('.slides :is(iframe,video,audio,section section,img[data-src],.stretch,.r-stretch)').length,
-    [...new Set([...document.querySelectorAll('.fragment')].map(f=>f.className))].slice(0,4),location.hash];
-  });
-  console.log('FLAT',l.id,JSON.stringify(report));
+await p.close();
 }
-await p.close()
 }finally{await browser?.close();server.close()}

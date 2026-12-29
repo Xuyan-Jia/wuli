@@ -22,7 +22,7 @@ function painter(code,ast,name){
     for(const item of fn.body.body){
         if(item.type!=='IfStatement')continue;
         const {start,end}=item.test;
-        const m=/^deck\.getCurrentSlide\(\)\s*!==\s*(\w+)$/.exec(code.slice(start,end));
+        const m=/^deck\.getCurrentSlide\(\)\s*!==\s*(\w+(?:\.closest\(['"]section['"]\))?)$/.exec(code.slice(start,end));
         if(!m)continue;
         const head=code.slice(fn.start,fn.body.start);
         if(!head.includes('()'))return;

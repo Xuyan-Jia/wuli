@@ -1,3 +1,4 @@
+import {prepareArt} from '../../../shared/components/prepare-art.js';
 import {scaleCanvas} from '../../../shared/components/canvas-scale.js';
 import {bindOrbit} from './orbit.js';
 import {bindWedge} from './wedge.js';
@@ -159,12 +160,29 @@ function bind(deck){
   const el=document.querySelector('#mk-1-6-01'),get=s=>el.querySelector(s);
   const c=get('canvas').getContext('2d'),density=scaleCanvas(c,1.5);
   const layers=landscape(density);
+  const times=[0,100,100,50,25],presets=[];
+  // Compose the four fixed train/ground views once. Moving frames and
+  // user-selected times still use the live trajectory and parallax layers.
+  prepareArt(function*(){
+    const {width,height}=c.canvas;
+    if(width*height*4*4>20*1024*1024)return;
+    for(let i=1;i<times.length;i++){
+      const image=document.createElement('canvas');
+      image.width=width;image.height=height;
+      const ctx=image.getContext('2d');ctx.scale(density,density);
+      render(ctx,layers,i,times[i]/100,i===1||i===3);
+      presets[i]=image;
+      yield;
+    }
+  });
   const slider=get('input'),play=get('.sm-play'),note=get('.sm-note');
   const frames=[...el.querySelectorAll('.sm-frames button')],votes=[...el.querySelectorAll('.sm-vote button')];
   let step=0,train=false,frame=0,start=0;
   function draw(){
     const t=Number(slider.value)/100;
-    render(c,layers,step,t,train);
+    if(!frame && presets[step] && t===times[step]/100 && train===(step===1||step===3)){
+      c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(presets[step],0,0);c.restore();
+    }else render(c,layers,step,t,train);
     frames.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(train?0:1))));
     get('output').textContent=t.toFixed(2)+' s';
     get('.sm-speed span').textContent='水平　'+(train?0:4)+' m/s';
@@ -203,7 +221,7 @@ function bind(deck){
     play.hidden=slider.hidden=step===3;
     votes.forEach(b=>b.removeAttribute('aria-pressed'));
     note.textContent='选一个落点，再看两次回放。';
-    train=step===1||step===3;slider.value=[0,100,100,50,25][step];
+    train=step===1||step===3;slider.value=times[step];
     play.textContent=step===4?'播放':'回放';draw();
   }
   for(const event of ['slidechanged','fragmentshown','fragmenthidden'])deck.on(event,update);
