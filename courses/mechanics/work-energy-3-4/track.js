@@ -27,9 +27,9 @@ export function mountTrack(deck){
     set('frame','transform','translate('+x+' '+y+') rotate('+(-deg)+')');
     set('weight','d','M'+x+' '+y+'v131l-13-22m13 22 13-22');
     place('N',x+184*c,y-184*s+14);
-    place('f',x-170*s+29*c,y-170*c-29*s+12);
-    place('v',x+163*s+29*c,y+163*c-29*s+13);
-    place('G',x-23,y+181);
+    place('f',x-132*s+55*c,y-132*c-55*s+14);
+    place('v',x+138*s+60*c,y+138*c-60*s+14);
+    place('G',x-47,y+146);
     el('deg').textContent=deg+'°';
     el('note').textContent=stage===0?'从 A 静止释放，测得 B 点速率':'箭头只表示方向，不比较大小';
     const v=stage===3?speed.valueAsNumber/10:6;
