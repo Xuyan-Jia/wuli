@@ -92,7 +92,9 @@ async function prepareDeck(deck,firstFrame){
 }
 
 export function lessonNavigation(deck,sync,firstFrame){
-    document.querySelector('.reveal').classList.add('wuli-player');
+    const root=document.querySelector('.reveal');
+    root.classList.add('wuli-player');
+    if(root.classList.contains('instant-navigation'))indexSlides(root);
     deck.on('slidechanged',sync);
     sync();
     prepareDeck(deck,firstFrame).catch(error=>{
@@ -102,4 +104,46 @@ export function lessonNavigation(deck,sync,firstFrame){
         document.documentElement.dataset.wuliPreparation=complete?'ready':'partial';
         document.dispatchEvent(new Event('wuli-prepared'));
     });
+}
+
+// These published decks have one fixed, flat list of sections. Reveal
+// asks the deck root for it many times per turn, walking every formula,
+// chart and SVG. Reuse the native NodeLists only on that root. Leave
+// dynamic fragment, controls and content queries with the browser.
+function indexSlides(root){
+    const stage=root.querySelector('.slides');
+    const query=root.querySelectorAll;
+    if(!stage || stage.querySelector('section section') || root.querySelectorAll('.slides').length!==1)return;
+    const pages=query.call(root,'.slides>section');
+    const empty=query.call(root,'.slides>section>section');
+    const index=new Map([
+        ['.slides>section',pages],['.slides section',pages],
+        ['.slides>section>section',empty],['.slides>section.present>section',empty]
+    ]);
+    // A structural edit invalidates this optimization. Do not cache a
+    // mutable or nested deck, even when an edit and a query share a task.
+    const observer=new MutationObserver(check);
+    function check(records){
+        for(const record of records){
+            for(const nodes of [record.addedNodes,record.removedNodes]){
+                for(const node of nodes){
+                    if(node.nodeType!==1)continue;
+                    if(node===stage || node.matches('section,.slides') || node.querySelector('section,.slides')){
+                        observer.disconnect();
+                        index.clear();
+                        delete root.querySelectorAll;
+                        return;
+                    }
+                }
+            }
+        }
+    }
+    observer.observe(root,{childList:true,subtree:true});
+    root.querySelectorAll=function(selector){
+        if(this===root && index.has(selector)){
+            check(observer.takeRecords());
+            if(index.has(selector))return index.get(selector);
+        }
+        return query.call(this,selector);
+    };
 }

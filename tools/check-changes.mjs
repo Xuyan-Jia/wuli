@@ -44,6 +44,34 @@ const base='http://127.0.0.1:'+server.address().port+prefix;
 let browser;
 try{
     browser=await launch();
+for(const id of ['vibrations-6-1','kinematics-1-3','mechanical-waves-7-1','rigid-body-5-4']){
+ for(const cached of [false,true,true,false]){
+    const p=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:820,height:368}});
+    await p.goto(base+book.lessons.find(l=>l.id===id).path);
+    await p.waitForSelector('html[data-offline=ready]');
+    await p.context().setOffline(true);
+    const cdp=await p.context().newCDPSession(p);
+    await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+    const values=await p.evaluate(async cached=>{
+        const root=document.querySelector('.reveal');
+        const optimized=Object.hasOwn(root,'querySelectorAll');
+        if(!cached)delete root.querySelectorAll;
+        const slides=[...document.querySelectorAll('.slides>section')],next=document.querySelector('[data-action=next]');
+        const list=[];
+        for(let i=0;i<7;i++){
+            const s=slides[i];
+            for(let j=0;j<s.querySelectorAll('.fragment').length;j++)next.click();
+            await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+            const t=performance.now();next.click();const after=performance.now();
+            void slides[i+1].offsetWidth;
+            list.push([Math.round(after-t),Math.round(performance.now()-t)]);
+        }
+        return [optimized,list];
+    },cached);
+    console.log('PAIR',id,cached,JSON.stringify(values));
+    await p.close();
+ }
+}
 {
 const p=await browser.newPage({hasTouch:true,isMobile:true,deviceScaleFactor:2.5,viewport:{width:820,height:368}});
 p.on('pageerror',err=>{bad.push(String(err));console.log('PAGEERR',String(err),p.url())});p.on('console',msg=>{if(msg.type()==='warning'||msg.type()==='error')console.log("WARNING",msg.text().slice(0,200))});
