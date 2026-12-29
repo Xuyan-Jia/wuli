@@ -1,6 +1,36 @@
 import {readFileSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 
+// Identify only the owner's guarded, synchronous reset function. Insert a
+// second way to enter that function, never a simulated slide/fragment event.
+function painter(code,ast,name){
+    const declarations=[];
+    function visit(node){
+        if(node?.type==='FunctionDeclaration' && node.id?.name===name)declarations.push(node);
+        if(!node?.type)return;
+        for(const child of Object.values(node)){
+            if(Array.isArray(child))child.forEach(visit);
+            else if(child?.type)visit(child);
+        }
+    }
+    visit(ast);
+    if(declarations.length!==1)return;
+    const fn=declarations[0];
+    if(fn.params.length || fn.async || fn.generator)return;
+    const body=code.slice(fn.body.start,fn.body.end);
+    if(/requestAnimationFrame|setInterval|setTimeout|deck\.slide\(|\.play\(/.test(body))return;
+    for(const item of fn.body.body){
+        if(item.type!=='IfStatement')continue;
+        const {start,end}=item.test;
+        const m=/^deck\.getCurrentSlide\(\)\s*!==\s*(\w+)$/.exec(code.slice(start,end));
+        if(!m)continue;
+        const head=code.slice(fn.start,fn.body.start);
+        if(!head.includes('()'))return;
+        return code.slice(0,fn.start)+head.replace('()','(wuliPreview)')+
+            code.slice(fn.body.start,end)+' && wuliPreview!=='+m[1]+code.slice(end);
+    }
+}
+
 // Lesson modules register one sync function for Reveal's three navigation
 // events. Only specialize that exact idiom when the owner is unambiguous.
 // Global listeners (toolbar, editor, lifecycle hooks) stay on the original API.
@@ -31,9 +61,19 @@ export function stepEvents(book){
             }
             if(owners.size!==1)return;
             const owner=JSON.stringify([...owners][0]);
-            const result=code.replace(/(for\s*\(const\s+(\w+)\s+of\s+\[(?:['"](?:slidechanged|fragmentshown|fragmenthidden)['"],?\s*){3}\]\)\s*)deck\.on\((\2,\s*\w+\))/g,
+            let result=code.replace(/(for\s*\(const\s+(\w+)\s+of\s+\[(?:['"](?:slidechanged|fragmentshown|fragmenthidden)['"],?\s*){3}\]\)\s*)deck\.on\((\2,\s*\w+\))/g,
                 (_,loop,name,args)=>loop+'deck.onSlide('+owner+','+args);
-            if(result!==code)return {code:result,map:null};
+            if(result===code)return;
+            // Only the initial, synchronous drawing of an unvisited page is
+            // eligible. Never impersonate the current slide or emit a deck event.
+            // Leave callbacks with arguments, timers or navigation alone.
+            const call=/deck\.onSlide\("[\w-]+",\w+,\s*(\w+)\)/;
+            const name=call.exec(result)?.[1];
+            if(name && !result.includes('wuliPreview') && this.parse){
+                const warm=painter(result,this.parse(result),name);
+                if(warm)result=warm.replace(call,m=>m.slice(0,-1)+',true)');
+            }
+            return {code:result,map:null};
         }
     };
 }

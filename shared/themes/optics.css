@@ -217,11 +217,37 @@ body.dark-slide .reveal {
 }
 }
 
+/* Reveal changes two inherited overlay variables on every change of paper
+   color. Its scrolling view is off. Keep these constants at the deck root
+   so changing the active background doesn't restyle every hidden formula. */
+.reveal.reveal-viewport.wuli-player {
+    --r-overlay-element-bg-color:240,240,240;
+    --r-overlay-element-fg-color:0,0,0;
+}
+
 /* Reveal still owns the current page, accessibility and fragment state.
-   A prepared neighbor only keeps its layout tree until the next turn. */
-.reveal.instant-navigation:not(.overview) .slides>section.wuli-neighbor:not(.present) {
+   Preserve the fixed-size layout tree, but keep inactive pages out of view. */
+.reveal:not(.overview) .slides>section.wuli-prepared:not(.present) {
     display:block!important;
+    pointer-events:none!important;
+}
+.reveal.instant-navigation:not(.overview) .slides>section.wuli-prepared:not(.present) {
     opacity:0!important;
     visibility:hidden!important;
-    pointer-events:none!important;
+}
+
+/* Keep readiness feedback out of the teaching area when a phone has room. */
+body > .wuli-status {
+    position:fixed; right:1rem; top:1rem; z-index:99999; pointer-events:none;
+    color:white; background:#10222eee; border-radius:6px; padding:6px 12px;
+    font:14px/1.4 system-ui; text-align:center;
+}
+@media (orientation:landscape) and (min-width:calc(177.78vh + 148px)) and (min-height:320px) {
+    body > .wuli-status {
+        right:4px; top:8px; width:70px; box-sizing:border-box; padding:5px 2px;
+        font-size:12px; white-space:pre-line;
+    }
+}
+@media (orientation:portrait) and (max-width:700px) {
+    body > .wuli-status {top:auto; bottom:56px; right:8px}
 }
