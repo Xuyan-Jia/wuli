@@ -1,3 +1,4 @@
+import {prepareArt} from '../../../shared/components/prepare-art.js';
 import {bindTrough} from './trough.js';
 import {bindLaunch} from './launch.js';
 import {bindCarriage} from './carriage.js';
@@ -13,7 +14,9 @@ const dot=(x,y,r,c,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" o
 const line=(d,c,w,opacity=1,dash='none')=>'<path d="'+d+'" stroke="'+c+'" fill="none" stroke-width="'+w+'" opacity="'+opacity+'" stroke-dasharray="'+dash+'"/>';
 let step=0,gravity=false,frame=0,wide=true;
 
+const skies=new Map(),orbits=new Map();
 function backdrop(w,h){
+  if(skies.has(w))return skies.get(w);
   let seed=431;
   function random(){seed=seed*16807%2147483647;return seed/2147483647}
   let s='<defs><radialGradient id="or-cloud"><stop stop-color="#5685a9" stop-opacity=".32"/><stop offset="1" stop-color="#132844" stop-opacity="0"/></radialGradient></defs>';
@@ -24,7 +27,10 @@ function backdrop(w,h){
     s+=dot(x,y,r,i%9?'#c8ebff':'#ffddab',.12+random()*.62);
     if(i%107===0)s+=line('M'+(x-5)+' '+y+'h10M'+x+' '+(y-5)+'v10',white,1,.6);
   }
-  sky.innerHTML=s;
+  const group=document.createElementNS('http://www.w3.org/2000/svg','g');
+  group.innerHTML=s;
+  skies.set(w,group);
+  return group;
 }
 function light(id,c){
   return '<radialGradient id="'+id+'"><stop stop-color="'+white+'"/><stop offset=".19" stop-color="'+c+'"/><stop offset=".3" stop-color="'+c+'" stop-opacity=".36"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>';
@@ -52,7 +58,9 @@ function draw(k){
   const t=tau*k/360,p=state(t),start=state(0),end=state(tau);
   let s=defs;
   s+=line('M'+start.x+' '+start.y+'H'+end.x,'#bed5d8',2,.56,'8 10');
-  const points=Array.from({length:181},(_,i)=>state(i*tau/180));
+  const key=Number(gravity)+2*Number(wide);
+  if(!orbits.has(key))orbits.set(key,Array.from({length:181},(_,i)=>state(i*tau/180)));
+  const points=orbits.get(key);
   const curve=ps=>ps.map((a,j)=>(j?'L':'M')+a.x.toFixed(2)+' '+a.y.toFixed(2)).join('');
   if(gravity)s+=line(curve(points),white,2,.65);
   for(const [i,color] of [gold,blue].entries()){
@@ -118,8 +126,12 @@ createSlides().then(deck=>{
     wide=step===0;
     const [w,h]=wide?[1440,385]:[748,457];
     for(const layer of [sky,svg])layer.setAttribute('viewBox','0 0 '+w+' '+h);
-    backdrop(w,h);switchField(step>=3);draw(wide?315:225);stop();
+    const stars=backdrop(w,h);
+    if(stars.parentNode!==sky)sky.replaceChildren(stars);
+    switchField(step>=3);draw(wide?315:225);stop();
   }
   for(const event of ['fragmentshown','fragmenthidden','slidechanged'])deck.on(event,sync);
   sync();
+  // Two fixed sky sizes. Parse the second star field before switching views.
+  prepareArt(function*(){backdrop(748,457)});
 });

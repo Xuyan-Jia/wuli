@@ -22,6 +22,7 @@ export async function createSlides(options = {}) {
     const instant = !exporting && (matchMedia('(pointer:coarse), (hover:none) and (max-width:1100px)').matches ||
         (navigator.maxTouchPoints>0 && Math.min(screen.width,screen.height)<=600));
     container.classList.toggle('instant-navigation', instant);
+    let engine;
     const deck = new Reveal(container, {
         width:1600, height:900, margin:0,
         embedded:true,
@@ -36,6 +37,8 @@ export async function createSlides(options = {}) {
         loop:false, touch:false, fragments:true,
         keyboardCondition: e => !e.target?.closest?.('input, select, textarea, button, [contenteditable]'),
         ...deckOptions,
+        ...(instant && !import.meta.env.DEV && {plugins:[...(deckOptions.plugins||[]),
+            {id:'wuli-turns',init(instance){engine=instance}}]}),
         ...(instant && {transition:'none',backgroundTransition:'none',viewDistance:1,mobileViewDistance:1}),
         ...(exporting && {hash:false, keyboard:false, transition:'none'})
     });
@@ -265,7 +268,7 @@ export async function createSlides(options = {}) {
             style.textContent='.reveal .slides>section:not(.present) *{animation-play-state:paused!important} .reveal.fade .slides>section{transition-duration:160ms}';
             document.head.append(style);
         }
-        lessonNavigation(deck,sync,firstFrame);
+        lessonNavigation(deck,sync,firstFrame,engine);
     }
     window.addEventListener('resize', refresh);
     document.addEventListener('fullscreenchange', () => {
