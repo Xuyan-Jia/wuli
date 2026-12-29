@@ -55,10 +55,7 @@ try{
    await p.waitForSelector(site===base?'html[data-offline="ready"]:not([data-wuli-startup])':'.presentation-toolbar .we-entry',{timeout:16000});
    await p.evaluate(()=>document.fonts.ready);
 await p.waitForFunction(()=>!document.documentElement.hasAttribute('data-wuli-startup'));
-await p.evaluate(async()=>{
- const fonts=Array.from(document.fonts).filter(f=>/^(KaTeX_|Wuli-)/.test(f.family));
- await Promise.all(fonts.map(f=>f.load()));await document.fonts.ready;
-});
+await p.waitForSelector('html[data-wuli-preparation="ready"]',{timeout:16000});await p.evaluate(()=>document.fonts.ready);
  };
  const shot=async(p,id)=>{
    const img=(await p.screenshot({type:'jpeg',quality:76,scale:'css'})).toString('base64');
@@ -147,7 +144,7 @@ for(const lesson of list){
    const diff=(kind,key,l,r,prop='')=>{
       const code=id.split('+')[0]+' '+kind+' '+prop;
       const d=groups[code]??={n:0,ex:[]};d.n++;
-      if(d.ex.length<2)d.ex.push([id,key,String(l).slice(0,120),String(r).slice(0,120)]);
+      if(d.ex.length<2)d.ex.push([id,key,String(l).slice(0,360),String(r).slice(0,360)]);
    };
    for(const key of new Set([...Object.keys(x),...Object.keys(y)])){
      const l=x[key],r=y[key];
