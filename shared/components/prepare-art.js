@@ -35,7 +35,7 @@ export function idleWork(rows){
 
 const artwork=[];
 export function prepareArt(generate,done=()=>{},font){
-    if(import.meta.env.DEV || new URLSearchParams(location.search).has('wuli-pdf') ||
+    if(new URLSearchParams(location.search).has('wuli-pdf') ||
         !document.querySelector('.reveal.instant-navigation'))return false;
     const start=()=>idleWork(generate());
     const work=font && document.fonts ? document.fonts.load(font).then(start) : start();

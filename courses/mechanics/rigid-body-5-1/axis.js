@@ -2,6 +2,9 @@ export function bindAxis(deck){
   const page=document.getElementById('rb-5-1-13'),el=id=>page.querySelector('#rb13-'+id);
   const choices=[...el('vote').children],prompt=el('result').textContent;
   let side=1,sense=1,tilt=.68,frame,step;
+  // Make the initial dynamic label available to the section font loader.
+  const upward='角速度向上，ω > 0。';
+  el('sign').textContent=upward;
   // Orthographic elevation: in-plane y projects with sin(elevation), z with cos.
   function draw(s){
     tilt=s;
@@ -17,7 +20,7 @@ export function bindAxis(deck){
     el('w').setAttribute('y',-sense*z*387+14);
     el('v').setAttribute('y',-sense*s*320+14);
     el('v').style.opacity=Math.min(1,Math.abs(s)*5);
-    el('sign').textContent=sense>0?'角速度向上，ω > 0。':'角速度向下，ω < 0。';
+    el('sign').textContent=sense>0?upward:'角速度向下，ω < 0。';
     for(const id of ['upper','lower'])el(id).setAttribute('aria-pressed',String((id==='upper')===(side===1)));
   }
   function view(next){
