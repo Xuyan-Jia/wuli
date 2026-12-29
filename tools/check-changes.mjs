@@ -1,6 +1,6 @@
 import {execFileSync} from 'node:child_process';
 import {writeFileSync} from 'node:fs';
-const paths=["shared/components/lesson-navigation.js","shared/components/slides.js","tools/lesson-navigation.js","courses/mechanics/kinematics-1-6/summit.js","courses/mechanics/dynamics-2-2/fluid.js","courses/mechanics/momentum-4-3/orbit.js","courses/mechanics/kinematics-1-5/trace.js","courses/mechanics/dynamics-2-3/capstan.js","courses/mechanics/mechanical-waves-7-5/fringe.js"];
+const paths=["shared/components/lesson-navigation.js","shared/components/slides.js","tools/lesson-navigation.js","courses/mechanics/kinematics-1-6/summit.js","courses/mechanics/dynamics-2-2/fluid.js","courses/mechanics/momentum-4-3/orbit.js","courses/mechanics/kinematics-1-5/trace.js","courses/mechanics/dynamics-2-3/capstan.js","courses/mechanics/mechanical-waves-7-5/fringe.js","shared/components/prepare-art.js","tools/pages.mjs"];
 for(const [label,rev] of [['BEFORE','84047cc2b8c62201b125f3772b2ea416958d431e'],['AFTER','HEAD']]){
  console.log(label);
  for(const path of paths)writeFileSync(path,execFileSync('git',['show',rev+':'+path]));
