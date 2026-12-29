@@ -412,3 +412,11 @@
 精简讲义第 114 页之后的选讲。回到 §7.7 P03 的移动波源，用 [NASA Glenn 马赫角几何](https://www.grc.nasa.gov/www/k-12/airplane/machang.html)核对半顶角，用 [NASA T-38 纹影照片](https://www.nasa.gov/image-article/seeing-an-x-planes-sonic-boom/)对照真实激波。课堂图采用均匀介质中的点源和弱扰动近似。
 
 参考 [Purdue 马赫锥交互实验](https://engineering.purdue.edu/~wassgren/applet/java/machcone/index.html)的变速控制和[声障与激波动画](https://www.youtube.com/watch?v=Uw8zIOjzJbo)的速度分段。借鉴[巴拉《抽象的速度与声音》](https://www.guggenheim-venice.it/en/art/works/abstract-speed-sound/)中曲线交叠的节奏。波面、包络和到达时刻均由本页代码计算，未嵌入第三方媒体。
+
+### §7.7 P11　机械波章末回顾
+
+回扣章首页的弦上质点，依次回看 §§7.1–7.2 的相位传播、§7.3 的能流、§7.4 的衍射、§§7.5–7.6 的叠加和驻波、§7.7 的接收频率。每幅图均可暂停与拖动，时长为两个源周期，图间尺度独立。
+
+- [PhET 弦波教学指南](https://clixplatform.tiss.ac.in/phet/files/teachers-guide/wave-on-a-string-html-guide_en.pdf)的暂停比较和[驻波互动实验](https://frdsimulations.com/sim/wave/standing-waves)的寻波节任务，分别用于追踪单点、区分行波和驻波。
+- 参考 [MIT 波纹槽演示](https://www.youtube.com/watch?v=egRFqSKFmWQ)的俯视构图和 [UNSW Physclips](https://animations.physics.unsw.edu.au/jw/doppler.htm)对相对运动的分析，末步选静止声源、移动听者，直接数相遇次数。
+- 借鉴[杉本博司《海景》](https://www.singaporeartmuseum.sg/art-events/exhibitions/hiroshi-sugimoto)以水平线分割画面的方式，用同一条中轴比较不同物理过程。波形与轨迹均为本页实时绘制，未嵌入第三方媒体。
